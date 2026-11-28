@@ -1,0 +1,74 @@
+{
+  "archiveSha256": "d2954717364f7bf967970a574b5bc55251d131a563cf1fb385ccdd7961b5d063",
+  "verifiedFiles": 955,
+  "clientFiles": 929,
+  "checkedDeploymentSettings": [
+    "name",
+    "main",
+    "compatibility_date",
+    "compatibility_flags",
+    "assets",
+    "d1_databases",
+    "vars",
+    "no_bundle",
+    "observability",
+    "upload_source_maps"
+  ],
+  "astro": {
+    "homeSha256": "35765921f45133973f25ebdb25999bd34f5f22bf02552e39d349d0e2229fb9ee",
+    "checks": {
+      "/services/workflow-automation/": {
+        "status": 200
+      },
+      "/first-workflow": {
+        "status": 308,
+        "location": "/services/workflow-automation/#time-savings"
+      },
+      "/assistant-inbox": {
+        "status": 308,
+        "location": "/assistant-inbox/"
+      },
+      "/assistant-inbox/": {
+        "status": 200
+      },
+      "/api/assistant/admin/leads": {
+        "status": 401
+      },
+      "/__release_missing__/": {
+        "status": 404
+      },
+      "/api/assistant/config": {
+        "status": 200
+      }
+    }
+  },
+  "restoredV94": {
+    "homeSha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+    "checks": {
+      "/services/workflow-automation/": {
+        "status": 200
+      },
+      "/first-workflow": {
+        "status": 308,
+        "location": "/services/workflow-automation/#time-savings"
+      },
+      "/assistant-inbox": {
+        "status": 308,
+        "location": "/assistant-inbox/"
+      },
+      "/assistant-inbox/": {
+        "status": 200
+      },
+      "/api/assistant/admin/leads": {
+        "status": 401
+      },
+      "/__release_missing__/": {
+        "status": 404
+      },
+      "/api/assistant/config": {
+        "status": 200
+      }
+    }
+  },
+  "port": 51993
+}

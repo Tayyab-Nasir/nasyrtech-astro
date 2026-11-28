@@ -1,0 +1,1565 @@
+[
+  {
+    "path": "/",
+    "width": 390,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 31,
+        "violations": [
+          {
+            "rule": "aria-prohibited-attr",
+            "impact": "serious",
+            "help": "Elements must only use permitted ARIA attributes",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".studies-marquee"
+                ],
+                "html": "<div class=\"studies-marquee\" aria-label=\"Our creative capabilities\">"
+              }
+            ]
+          },
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  "a[data-project=\"CDRC\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"CDRC\" data-cursor=\"VIEW\" aria-label=\"Explore CDRC case study\" href=\"/case-studies/cdrc/\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  "a[data-project=\"Zoox\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"Zoox\" data-cursor=\"VIEW\" aria-label=\"Explore Zoox case study\" href=\"/case-studies/zoox/\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  "a[data-project=\"Boddle\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"Boddle\" data-cursor=\"VIEW\" aria-label=\"Explore Boddle case study\" href=\"/case-studies/boddle/\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  "a[data-project=\"Philips\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"Philips\" data-cursor=\"VIEW\" aria-label=\"Explore Philips case study\" href=\"/case-studies/animation-philips/\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore Branding & design\"]"
+                ],
+                "html": "<a class=\"service-media-clip pixel-target\" href=\"/services/branding-design/\" aria-label=\"Explore Branding & design\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore branding & design\"]"
+                ],
+                "html": "<a href=\"/services/branding-design/\" aria-label=\"Explore branding & design\" class=\"text-link\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 31,
+        "violations": [
+          {
+            "rule": "aria-prohibited-attr",
+            "impact": "serious",
+            "help": "Elements must only use permitted ARIA attributes",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".studies-marquee"
+                ],
+                "html": "<div class=\"studies-marquee\" aria-label=\"Our creative capabilities\">"
+              }
+            ]
+          },
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  "a[data-project=\"CDRC\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"CDRC\" data-cursor=\"VIEW\" aria-label=\"Explore CDRC case study\" href=\"/case-studies/cdrc/\" style=\"transform: none;\">"
+              },
+              {
+                "selector": [
+                  "a[data-project=\"Zoox\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"Zoox\" data-cursor=\"VIEW\" aria-label=\"Explore Zoox case study\" href=\"/case-studies/zoox/\" style=\"transform: none;\">"
+              },
+              {
+                "selector": [
+                  "a[data-project=\"Boddle\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"Boddle\" data-cursor=\"VIEW\" aria-label=\"Explore Boddle case study\" href=\"/case-studies/boddle/\" style=\"transform: none;\">"
+              },
+              {
+                "selector": [
+                  "a[data-project=\"Philips\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"Philips\" data-cursor=\"VIEW\" aria-label=\"Explore Philips case study\" href=\"/case-studies/animation-philips/\" style=\"transform: none;\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore Branding & design\"]"
+                ],
+                "html": "<a class=\"service-media-clip pixel-target\" href=\"/services/branding-design/\" aria-label=\"Explore Branding & design\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore branding & design\"]"
+                ],
+                "html": "<a href=\"/services/branding-design/\" aria-label=\"Explore branding & design\" class=\"text-link\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  },
+  {
+    "path": "/services/workflow-automation/",
+    "width": 390,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 29,
+        "violations": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".is-active > .method-number"
+                ],
+                "html": "<span class=\"method-number\">"
+              }
+            ]
+          },
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".panel-0"
+                ],
+                "html": "<a href=\"/services/generative-ai-development/\" aria-label=\"Explore Custom & generative AI\" class=\"capability-panel pixel-target panel-0\">"
+              },
+              {
+                "selector": [
+                  ".panel-1"
+                ],
+                "html": "<a href=\"/services/ai-chatbots-voice-agents/\" aria-label=\"Explore Chatbots & voice agents\" class=\"capability-panel pixel-target panel-1\">"
+              },
+              {
+                "selector": [
+                  ".panel-2"
+                ],
+                "html": "<a href=\"/contact/?service=ai-automation&offering=workflow-automation#project-brief\" aria-label=\"Plan a project: Workflow & commerce automation\" class=\"capability-panel pixel-target panel-2\">"
+              },
+              {
+                "selector": [
+                  ".portfolio-piece.pixel-target[data-cursor=\"VIEW\"]:nth-child(1)"
+                ],
+                "html": "<a href=\"/case-studies/whatsapp-workflow/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore WhatsApp workflow concept study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"email-outreach/\"]"
+                ],
+                "html": "<a href=\"/case-studies/email-outreach/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore Email outreach concept study\">"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 29,
+        "violations": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".is-active > .method-number"
+                ],
+                "html": "<span class=\"method-number\">"
+              }
+            ]
+          },
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".panel-0"
+                ],
+                "html": "<a href=\"/services/generative...\" data-inner-capabilit...=\"{\"title\":\"Custom & g...\" aria-label=\"Explore Custom & gen...\" class=\"capability-panel pix...\">"
+              },
+              {
+                "selector": [
+                  ".panel-1"
+                ],
+                "html": "<a href=\"/services/ai-chatbot...\" data-inner-capabilit...=\"{\"title\":\"Chatbots &...\" aria-label=\"Explore Chatbots & v...\" class=\"capability-panel pix...\">"
+              },
+              {
+                "selector": [
+                  ".panel-2"
+                ],
+                "html": "<a href=\"/contact/?service=ai...\" data-inner-capabilit...=\"{\"title\":\"Workflow &...\" aria-label=\"Plan a project: Work...\" class=\"capability-panel pix...\">"
+              },
+              {
+                "selector": [
+                  ".portfolio-piece.pixel-target[data-cursor=\"VIEW\"]:nth-child(1)"
+                ],
+                "html": "<a href=\"/case-studies/whatsa...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore WhatsApp wor...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"email-outreach/\"]"
+                ],
+                "html": "<a href=\"/case-studies/email-...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore Email outrea...\">"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  },
+  {
+    "path": "/pricing/",
+    "width": 390,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 28,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 28,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  },
+  {
+    "path": "/contact/",
+    "width": 390,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 27,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  "article:nth-child(1) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=1235%20Bay%20St.%2C%20Toronto%2C%20ON%20M5R%203K4%2C%20Canada\" aria-label=\"Open Toronto address in Google Maps\">"
+              },
+              {
+                "selector": [
+                  "article:nth-child(2) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=30%20N%20Gould%20St%20Ste%20R%2C%20Sheridan%2C%20WY%2082801%2C%20United%20States\" aria-label=\"Open Sheridan address in Google Maps\">"
+              },
+              {
+                "selector": [
+                  "article:nth-child(3) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=One%20Pierrepont%20Plaza%2C%20195%20Cadman%20Plz%20W%2C%2012th%20Floor%2C%20Brooklyn%2C%20NY%2011201%2C%20United%20States\" aria-label=\"Open Brooklyn address in Google Maps\">"
+              },
+              {
+                "selector": [
+                  "article:nth-child(4) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=Pinnacle%20Building%2C%2099%20Street%201%2C%20Office%20512%2C%20Sheikh%20Zayed%20Rd%2C%20Al%20Barsha%20First%2C%20Al%20Barsha%2C%20Dubai%2C%20United%20Arab%20Emirates\" ...>"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 27,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  "article:nth-child(1) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=1235%20Bay%20St.%2C%20Toronto%2C%20ON%20M5R%203K4%2C%20Canada\" aria-label=\"Open Toronto address in Google Maps\">"
+              },
+              {
+                "selector": [
+                  "article:nth-child(2) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=30%20N%20Gould%20St%20Ste%20R%2C%20Sheridan%2C%20WY%2082801%2C%20United%20States\" aria-label=\"Open Sheridan address in Google Maps\">"
+              },
+              {
+                "selector": [
+                  "article:nth-child(3) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=One%20Pierrepont%20Plaza%2C%20195%20Cadman%20Plz%20W%2C%2012th%20Floor%2C%20Brooklyn%2C%20NY%2011201%2C%20United%20States\" aria-label=\"Open Brooklyn address in Google Maps\">"
+              },
+              {
+                "selector": [
+                  "article:nth-child(4) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=Pinnacle%20Building%2C%2099%20Street%201%2C%20Office%20512%2C%20Sheikh%20Zayed%20Rd%2C%20Al%20Barsha%20First%2C%20Al%20Barsha%2C%20Dubai%2C%20United%20Arab%20Emirates\" ...>"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  },
+  {
+    "path": "/portfolio/",
+    "width": 390,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 24,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".portfolio-piece.pixel-target[data-cursor=\"VIEW\"]:nth-child(1)"
+                ],
+                "html": "<a href=\"/case-studies/tesla-cybertruck/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore Cybertruck 3D case study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"cdrc/\"]"
+                ],
+                "html": "<a href=\"/case-studies/cdrc/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore CDRC case study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"fastestvpn/\"]"
+                ],
+                "html": "<a href=\"/case-studies/fastestvpn/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore FastestVPN case study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"zoox/\"]"
+                ],
+                "html": "<a href=\"/case-studies/zoox/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore Zoox case study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"boddle/\"]"
+                ],
+                "html": "<a href=\"/case-studies/boddle/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore Boddle case study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"cobra-kai/\"]"
+                ],
+                "html": "<a href=\"/case-studies/cobra-kai/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore Cobra Kai case study\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore Cashopera case study\"]"
+                ],
+                "html": "<a href=\"/case-studies/animation-cashopera/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore Cashopera case study\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore Petlea case study\"]"
+                ],
+                "html": "<a href=\"/case-studies/animation-petlea/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore Petlea case study\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore Philips case study\"]"
+                ],
+                "html": "<a href=\"/case-studies/animation-philips/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore Philips case study\">"
+              },
+              {
+                "selector": [
+                  ".portfolio-piece.pixel-target[data-cursor=\"VIEW\"]:nth-child(10)"
+                ],
+                "html": "<a href=\"/case-studies/animation-quality-homes/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore Quality Homes case study\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore MediaOne case study\"]"
+                ],
+                "html": "<a href=\"/case-studies/animation-mediaone/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore MediaOne case study\">"
+              },
+              {
+                "selector": [
+                  ".portfolio-piece.pixel-target[data-cursor=\"VIEW\"]:nth-child(12)"
+                ],
+                "html": "<a href=\"/case-studies/animation-straightsource/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore StraightSource case study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"vora/\"]"
+                ],
+                "html": "<a href=\"/case-studies/vora/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore VORA concept study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"forme/\"]"
+                ],
+                "html": "<a href=\"/case-studies/forme/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore FORME concept study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"play-shift/\"]"
+                ],
+                "html": "<a href=\"/case-studies/play-shift/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore PLAY/SHIFT concept study\">"
+              },
+              {
+                "selector": [
+                  ".portfolio-exhibition-grid > a[href$=\"nasyrtech/\"]"
+                ],
+                "html": "<a href=\"/case-studies/nasyrtech/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore NasyrTech concept study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"orbit/\"]"
+                ],
+                "html": "<a href=\"/case-studies/orbit/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore ORBIT concept study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"pulse/\"]"
+                ],
+                "html": "<a href=\"/case-studies/pulse/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore PULSE concept study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"relay/\"]"
+                ],
+                "html": "<a href=\"/case-studies/relay/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore RELAY concept study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"signal/\"]"
+                ],
+                "html": "<a href=\"/case-studies/signal/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore SIGNAL concept study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"lumen/\"]"
+                ],
+                "html": "<a href=\"/case-studies/lumen/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore LUMEN concept study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"kinetic/\"]"
+                ],
+                "html": "<a href=\"/case-studies/kinetic/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore MAKE IT MOVE concept study\">"
+              },
+              {
+                "selector": [
+                  ".portfolio-piece.pixel-target[data-cursor=\"VIEW\"]:nth-child(23)"
+                ],
+                "html": "<a href=\"/case-studies/whatsapp-workflow/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore WhatsApp workflow concept study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"email-outreach/\"]"
+                ],
+                "html": "<a href=\"/case-studies/email-outreach/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore Email outreach concept study\">"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 24,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".portfolio-piece.pixel-target[data-cursor=\"VIEW\"]:nth-child(1)"
+                ],
+                "html": "<a href=\"/case-studies/tesla-...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore Cybertruck 3...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"cdrc/\"]"
+                ],
+                "html": "<a href=\"/case-studies/cdrc/\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore CDRC case st...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"fastestvpn/\"]"
+                ],
+                "html": "<a href=\"/case-studies/fastes...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore FastestVPN c...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"zoox/\"]"
+                ],
+                "html": "<a href=\"/case-studies/zoox/\" class=\"portfolio-piece pixel-target\" data-inner-card=\"{\"href\":\"/case-studies/zoox/\",\"name\":\"Zoox\",\"type\":\"Website, rider app & UI/UX project\",\"status\":\"completed\",\"categories\":[\"Websites\",\"Apps\",\"UI/UX\"]}\" data-cursor=\"VIEW\" aria-"
+              },
+              {
+                "selector": [
+                  "a[href$=\"boddle/\"]"
+                ],
+                "html": "<a href=\"/case-studies/boddle/\" class=\"portfolio-piece pixel-target\" data-inner-card=\"{\"href\":\"/case-studies/boddle/\",\"name\":\"Boddle\",\"type\":\"Educational game & interactive experience\",\"status\":\"completed\",\"categories\":[\"Games\",\"Apps\"]}\" data-cursor=\"VIEW\" ari"
+              },
+              {
+                "selector": [
+                  "a[href$=\"cobra-kai/\"]"
+                ],
+                "html": "<a href=\"/case-studies/cobra-...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore Cobra Kai ca...\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore Cashopera case study\"]"
+                ],
+                "html": "<a href=\"/case-studies/animat...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore Cashopera ca...\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore Petlea case study\"]"
+                ],
+                "html": "<a href=\"/case-studies/animation-petlea/\" class=\"portfolio-piece pixel-target\" data-inner-card=\"{\"href\":\"/case-studies/animation-petlea/\",\"name\":\"Petlea\",\"type\":\"2D explainer animation\",\"status\":\"completed\",\"categories\":[\"Motion & video\"]}\" data-cursor=\"VIEW\" "
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore Philips case study\"]"
+                ],
+                "html": "<a href=\"/case-studies/animat...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore Philips case...\">"
+              },
+              {
+                "selector": [
+                  ".portfolio-piece.pixel-target[data-cursor=\"VIEW\"]:nth-child(10)"
+                ],
+                "html": "<a href=\"/case-studies/animat...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore Quality Home...\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore MediaOne case study\"]"
+                ],
+                "html": "<a href=\"/case-studies/animat...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore MediaOne cas...\">"
+              },
+              {
+                "selector": [
+                  ".portfolio-piece.pixel-target[data-cursor=\"VIEW\"]:nth-child(12)"
+                ],
+                "html": "<a href=\"/case-studies/animat...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore StraightSour...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"vora/\"]"
+                ],
+                "html": "<a href=\"/case-studies/vora/\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore VORA concept...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"forme/\"]"
+                ],
+                "html": "<a href=\"/case-studies/forme/\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore FORME concep...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"play-shift/\"]"
+                ],
+                "html": "<a href=\"/case-studies/play-s...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore PLAY/SHIFT c...\">"
+              },
+              {
+                "selector": [
+                  ".portfolio-exhibition-grid > a[href$=\"nasyrtech/\"]"
+                ],
+                "html": "<a href=\"/case-studies/nasyrt...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore NasyrTech co...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"orbit/\"]"
+                ],
+                "html": "<a href=\"/case-studies/orbit/\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore ORBIT concep...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"pulse/\"]"
+                ],
+                "html": "<a href=\"/case-studies/pulse/\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore PULSE concep...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"relay/\"]"
+                ],
+                "html": "<a href=\"/case-studies/relay/\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore RELAY concep...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"signal/\"]"
+                ],
+                "html": "<a href=\"/case-studies/signal...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore SIGNAL conce...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"lumen/\"]"
+                ],
+                "html": "<a href=\"/case-studies/lumen/\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore LUMEN concep...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"kinetic/\"]"
+                ],
+                "html": "<a href=\"/case-studies/kineti...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore MAKE IT MOVE...\">"
+              },
+              {
+                "selector": [
+                  ".portfolio-piece.pixel-target[data-cursor=\"VIEW\"]:nth-child(23)"
+                ],
+                "html": "<a href=\"/case-studies/whatsa...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore WhatsApp wor...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"email-outreach/\"]"
+                ],
+                "html": "<a href=\"/case-studies/email-...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore Email outrea...\">"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  },
+  {
+    "path": "/case-studies/cdrc/",
+    "width": 390,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 24,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 24,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  },
+  {
+    "path": "/locations/",
+    "width": 390,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 27,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  "a[aria-describedby=\"address-toronto\"]"
+                ],
+                "html": "<a class=\"location-postcard pixel-target\" href=\"https://www.google.com/maps/search/?api=1&query=1235%20Bay%20St.%2C%20Toronto%2C%20ON%20M5R%203K4%2C%20Canada\" aria-label=\"Open the Toronto address in Google Maps\" aria-describedby=\"address-toronto\" data-cursor=\""
+              },
+              {
+                "selector": [
+                  "a[aria-describedby=\"address-sheridan\"]"
+                ],
+                "html": "<a class=\"location-postcard pixel-target\" href=\"https://www.google.com/maps/search/?api=1&query=30%20N%20Gould%20St%20Ste%20R%2C%20Sheridan%2C%20WY%2082801%2C%20United%20States\" aria-label=\"Open the Sheridan address in Google Maps\" aria-describedby=\"address-sh"
+              },
+              {
+                "selector": [
+                  "a[aria-describedby=\"address-brooklyn\"]"
+                ],
+                "html": "<a class=\"location-postcard pi...\" href=\"https://www.google.c...\" aria-label=\"Open the Brooklyn ad...\" aria-describedby=\"address-brooklyn\" data-cursor=\"MAP\">"
+              },
+              {
+                "selector": [
+                  "a[aria-describedby=\"address-dubai\"]"
+                ],
+                "html": "<a class=\"location-postcard pi...\" href=\"https://www.google.c...\" aria-label=\"Open the Dubai addre...\" aria-describedby=\"address-dubai\" data-cursor=\"MAP\">"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 27,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  "a[aria-describedby=\"address-toronto\"]"
+                ],
+                "html": "<a class=\"location-postcard pixel-target\" href=\"https://www.google.com/maps/search/?api=1&query=1235%20Bay%20St.%2C%20Toronto%2C%20ON%20M5R%203K4%2C%20Canada\" aria-label=\"Open the Toronto address in Google Maps\" aria-describedby=\"address-toronto\" data-cursor=\""
+              },
+              {
+                "selector": [
+                  "a[aria-describedby=\"address-sheridan\"]"
+                ],
+                "html": "<a class=\"location-postcard pixel-target\" href=\"https://www.google.com/maps/search/?api=1&query=30%20N%20Gould%20St%20Ste%20R%2C%20Sheridan%2C%20WY%2082801%2C%20United%20States\" aria-label=\"Open the Sheridan address in Google Maps\" aria-describedby=\"address-sh"
+              },
+              {
+                "selector": [
+                  "a[aria-describedby=\"address-brooklyn\"]"
+                ],
+                "html": "<a class=\"location-postcard pi...\" href=\"https://www.google.c...\" aria-label=\"Open the Brooklyn ad...\" aria-describedby=\"address-brooklyn\" data-cursor=\"MAP\">"
+              },
+              {
+                "selector": [
+                  "a[aria-describedby=\"address-dubai\"]"
+                ],
+                "html": "<a class=\"location-postcard pi...\" href=\"https://www.google.c...\" aria-label=\"Open the Dubai addre...\" aria-describedby=\"address-dubai\" data-cursor=\"MAP\">"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  },
+  {
+    "path": "/service-areas/toronto/",
+    "width": 390,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 28,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/?market=toronto\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 28,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/?market=toronto\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  },
+  {
+    "path": "/privacy-policy/",
+    "width": 390,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 25,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 25,
+        "violations": [
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  },
+  {
+    "path": "/",
+    "width": 1440,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 30,
+        "violations": [
+          {
+            "rule": "aria-prohibited-attr",
+            "impact": "serious",
+            "help": "Elements must only use permitted ARIA attributes",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".studies-marquee"
+                ],
+                "html": "<div class=\"studies-marquee\" aria-label=\"Our creative capabilities\">"
+              }
+            ]
+          },
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".nt-launcher-label > span"
+                ],
+                "html": "<span>Ideas start here.</span>"
+              }
+            ]
+          },
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  "a[data-project=\"CDRC\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"CDRC\" data-cursor=\"VIEW\" aria-label=\"Explore CDRC case study\" href=\"/case-studies/cdrc/\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  "a[data-project=\"Zoox\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"Zoox\" data-cursor=\"VIEW\" aria-label=\"Explore Zoox case study\" href=\"/case-studies/zoox/\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  "a[data-project=\"Boddle\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"Boddle\" data-cursor=\"VIEW\" aria-label=\"Explore Boddle case study\" href=\"/case-studies/boddle/\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  "a[data-project=\"Philips\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"Philips\" data-cursor=\"VIEW\" aria-label=\"Explore Philips case study\" href=\"/case-studies/animation-philips/\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore Branding & design\"]"
+                ],
+                "html": "<a class=\"service-media-clip pixel-target\" href=\"/services/branding-design/\" aria-label=\"Explore Branding & design\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore branding & design\"]"
+                ],
+                "html": "<a href=\"/services/branding-design/\" aria-label=\"Explore branding & design\" class=\"text-link\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  ".nt-launcher"
+                ],
+                "html": "<button class=\"nt-launcher\" aria-label=\"Open NasyrTech assistant\" aria-expanded=\"false\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 30,
+        "violations": [
+          {
+            "rule": "aria-prohibited-attr",
+            "impact": "serious",
+            "help": "Elements must only use permitted ARIA attributes",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".studies-marquee"
+                ],
+                "html": "<div class=\"studies-marquee\" aria-label=\"Our creative capabilities\">"
+              }
+            ]
+          },
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".nt-launcher-label > span"
+                ],
+                "html": "<span>Ideas start here.</span>"
+              }
+            ]
+          },
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  "a[data-project=\"CDRC\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"CDRC\" data-cursor=\"VIEW\" aria-label=\"Explore CDRC case study\" href=\"/case-studies/cdrc/\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  "a[data-project=\"Zoox\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"Zoox\" data-cursor=\"VIEW\" aria-label=\"Explore Zoox case study\" href=\"/case-studies/zoox/\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  "a[data-project=\"Boddle\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"Boddle\" data-cursor=\"VIEW\" aria-label=\"Explore Boddle case study\" href=\"/case-studies/boddle/\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  "a[data-project=\"Philips\"]"
+                ],
+                "html": "<a class=\"study-card \" data-project=\"Philips\" data-cursor=\"VIEW\" aria-label=\"Explore Philips case study\" href=\"/case-studies/animation-philips/\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore Branding & design\"]"
+                ],
+                "html": "<a class=\"service-media-clip pixel-target\" href=\"/services/branding-design/\" aria-label=\"Explore Branding & design\">"
+              },
+              {
+                "selector": [
+                  "a[aria-label=\"Explore branding & design\"]"
+                ],
+                "html": "<a href=\"/services/branding-design/\" aria-label=\"Explore branding & design\" class=\"text-link\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  ".nt-launcher"
+                ],
+                "html": "<button class=\"nt-launcher\" aria-label=\"Open NasyrTech assistant\" aria-expanded=\"false\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  },
+  {
+    "path": "/services/workflow-automation/",
+    "width": 1440,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 29,
+        "violations": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".is-active > .method-number"
+                ],
+                "html": "<span class=\"method-number\">"
+              },
+              {
+                "selector": [
+                  ".nt-launcher-label > span"
+                ],
+                "html": "<span>Ideas start here.</span>"
+              }
+            ]
+          },
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".panel-0"
+                ],
+                "html": "<a href=\"/services/generative-ai-development/\" aria-label=\"Explore Custom & generative AI\" class=\"capability-panel pixel-target panel-0\">"
+              },
+              {
+                "selector": [
+                  ".panel-1"
+                ],
+                "html": "<a href=\"/services/ai-chatbots-voice-agents/\" aria-label=\"Explore Chatbots & voice agents\" class=\"capability-panel pixel-target panel-1\">"
+              },
+              {
+                "selector": [
+                  ".panel-2"
+                ],
+                "html": "<a href=\"/contact/?service=ai-automation&offering=workflow-automation#project-brief\" aria-label=\"Plan a project: Workflow & commerce automation\" class=\"capability-panel pixel-target panel-2\">"
+              },
+              {
+                "selector": [
+                  ".portfolio-piece.pixel-target[data-cursor=\"VIEW\"]:nth-child(1)"
+                ],
+                "html": "<a href=\"/case-studies/whatsapp-workflow/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore WhatsApp workflow concept study\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"email-outreach/\"]"
+                ],
+                "html": "<a href=\"/case-studies/email-outreach/\" class=\"portfolio-piece pixel-target\" data-cursor=\"VIEW\" aria-label=\"Explore Email outreach concept study\">"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  ".nt-launcher"
+                ],
+                "html": "<button class=\"nt-launcher\" aria-label=\"Open NasyrTech assistant\" aria-expanded=\"false\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 29,
+        "violations": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".is-active > .method-number"
+                ],
+                "html": "<span class=\"method-number\">"
+              },
+              {
+                "selector": [
+                  ".nt-launcher-label > span"
+                ],
+                "html": "<span>Ideas start here.</span>"
+              }
+            ]
+          },
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".panel-0"
+                ],
+                "html": "<a href=\"/services/generative...\" data-inner-capabilit...=\"{\"title\":\"Custom & g...\" aria-label=\"Explore Custom & gen...\" class=\"capability-panel pix...\">"
+              },
+              {
+                "selector": [
+                  ".panel-1"
+                ],
+                "html": "<a href=\"/services/ai-chatbot...\" data-inner-capabilit...=\"{\"title\":\"Chatbots &...\" aria-label=\"Explore Chatbots & v...\" class=\"capability-panel pix...\">"
+              },
+              {
+                "selector": [
+                  ".panel-2"
+                ],
+                "html": "<a href=\"/contact/?service=ai...\" data-inner-capabilit...=\"{\"title\":\"Workflow &...\" aria-label=\"Plan a project: Work...\" class=\"capability-panel pix...\">"
+              },
+              {
+                "selector": [
+                  ".portfolio-piece.pixel-target[data-cursor=\"VIEW\"]:nth-child(1)"
+                ],
+                "html": "<a href=\"/case-studies/whatsa...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore WhatsApp wor...\">"
+              },
+              {
+                "selector": [
+                  "a[href$=\"email-outreach/\"]"
+                ],
+                "html": "<a href=\"/case-studies/email-...\" class=\"portfolio-piece pixe...\" data-inner-card=\"{\"href\":\"/case-studi...\" data-cursor=\"VIEW\" aria-label=\"Explore Email outrea...\">"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  ".nt-launcher"
+                ],
+                "html": "<button class=\"nt-launcher\" aria-label=\"Open NasyrTech assistant\" aria-expanded=\"false\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  },
+  {
+    "path": "/pricing/",
+    "width": 1440,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 28,
+        "violations": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".nt-launcher-label > span"
+                ],
+                "html": "<span>Ideas start here.</span>"
+              }
+            ]
+          },
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  ".nt-launcher"
+                ],
+                "html": "<button class=\"nt-launcher\" aria-label=\"Open NasyrTech assistant\" aria-expanded=\"false\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 28,
+        "violations": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".nt-launcher-label > span"
+                ],
+                "html": "<span>Ideas start here.</span>"
+              }
+            ]
+          },
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  ".nt-launcher"
+                ],
+                "html": "<button class=\"nt-launcher\" aria-label=\"Open NasyrTech assistant\" aria-expanded=\"false\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  },
+  {
+    "path": "/contact/",
+    "width": 1440,
+    "results": {
+      "original": {
+        "version": "4.14.0",
+        "passed": 27,
+        "violations": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".nt-launcher-label > span"
+                ],
+                "html": "<span>Ideas start here.</span>"
+              }
+            ]
+          },
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  "article:nth-child(1) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=1235%20Bay%20St.%2C%20Toronto%2C%20ON%20M5R%203K4%2C%20Canada\" aria-label=\"Open Toronto address in Google Maps\">"
+              },
+              {
+                "selector": [
+                  "article:nth-child(2) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=30%20N%20Gould%20St%20Ste%20R%2C%20Sheridan%2C%20WY%2082801%2C%20United%20States\" aria-label=\"Open Sheridan address in Google Maps\">"
+              },
+              {
+                "selector": [
+                  "article:nth-child(3) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=One%20Pierrepont%20Plaza%2C%20195%20Cadman%20Plz%20W%2C%2012th%20Floor%2C%20Brooklyn%2C%20NY%2011201%2C%20United%20States\" aria-label=\"Open Brooklyn address in Google Maps\">"
+              },
+              {
+                "selector": [
+                  "article:nth-child(4) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=Pinnacle%20Building%2C%2099%20Street%201%2C%20Office%20512%2C%20Sheikh%20Zayed%20Rd%2C%20Al%20Barsha%20First%2C%20Al%20Barsha%2C%20Dubai%2C%20United%20Arab%20Emirates\" ...>"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  ".nt-launcher"
+                ],
+                "html": "<button class=\"nt-launcher\" aria-label=\"Open NasyrTech assistant\" aria-expanded=\"false\">"
+              }
+            ]
+          }
+        ]
+      },
+      "astro": {
+        "version": "4.14.0",
+        "passed": 27,
+        "violations": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  ".nt-launcher-label > span"
+                ],
+                "html": "<span>Ideas start here.</span>"
+              }
+            ]
+          },
+          {
+            "rule": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "targets": [
+              {
+                "selector": [
+                  "article:nth-child(1) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=1235%20Bay%20St.%2C%20Toronto%2C%20ON%20M5R%203K4%2C%20Canada\" aria-label=\"Open Toronto address in Google Maps\">"
+              },
+              {
+                "selector": [
+                  "article:nth-child(2) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=30%20N%20Gould%20St%20Ste%20R%2C%20Sheridan%2C%20WY%2082801%2C%20United%20States\" aria-label=\"Open Sheridan address in Google Maps\">"
+              },
+              {
+                "selector": [
+                  "article:nth-child(3) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=One%20Pierrepont%20Plaza%2C%20195%20Cadman%20Plz%20W%2C%2012th%20Floor%2C%20Brooklyn%2C%20NY%2011201%2C%20United%20States\" aria-label=\"Open Brooklyn address in Google Maps\">"
+              },
+              {
+                "selector": [
+                  "article:nth-child(4) > .location-map-link"
+                ],
+                "html": "<a class=\"location-map-link\" href=\"https://www.google.com/maps/search/?api=1&query=Pinnacle%20Building%2C%2099%20Street%201%2C%20Office%20512%2C%20Sheikh%20Zayed%20Rd%2C%20Al%20Barsha%20First%2C%20Al%20Barsha%2C%20Dubai%2C%20United%20Arab%20Emirates\" ...>"
+              },
+              {
+                "selector": [
+                  ".lucky-brand"
+                ],
+                "html": "<a class=\"lucky-brand\" href=\"/contact/\" aria-label=\"Contact NasyrTech\" style=\"transform:none\">"
+              },
+              {
+                "selector": [
+                  ".nt-launcher"
+                ],
+                "html": "<button class=\"nt-launcher\" aria-label=\"Open NasyrTech assistant\" aria-expanded=\"false\">"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "increased": {}
+  }
+]

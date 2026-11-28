@@ -89,3 +89,20 @@ for (let round=1; round<=5; round++) {
     }
   }
 }
+report.summary = {};
+assert.equal(report.runs.length,60);
+for (const route of Object.keys(routes)) {
+  report.summary[route] = {};
+  for (const role of Object.keys(origins)) {
+    const rows = report.runs.filter(row => row.route===route && row.role===role);
+    assert.deepEqual(rows.map(row=>row.round).sort(),[1,2,3,4,5]);
+    report.summary[route][role] = Object.fromEntries(
+      ['jsBytes','htmlBytes','lcpMs','cls','tbtMs'].map(key => {
+        const sorted = rows.map(row=>row[key]).sort((a,b)=>a-b);
+        return [key,{median:sorted[2],min:sorted[0],max:sorted[4]}];
+      }));
+  }
+}
+await writeFile(output+'.tmp',JSON.stringify(report,null,2)+'\n');
+await rename(output+'.tmp',output);
+console.log('Completed 60 cold mobile measurements.');

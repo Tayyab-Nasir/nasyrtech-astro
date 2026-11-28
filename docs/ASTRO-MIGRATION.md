@@ -1,5 +1,7 @@
 # Local Astro migration — project boundaries
 
+The [delivery review](ASTRO-DELIVERY.md) records the verified Sites v94 source, current branch, package and preview. The following is the original local migration brief.
+
 The design, content, pricing, media and rights, original customer journeys, Worker APIs, and D1 schema are approved **as-is**. This is a static-rendering and JavaScript delivery change only. The original React 19/Vite 7 source of truth is commit `489e9e5a6b215e46681e12291896b157466498cf`; the pristine tree is `0e84e27aaa09902ac650437509896d96b3597285`. This project starts with that tree on its own local `main` and does not share the original repository's Git database, history, or remotes. Migration work is on `migration/astro-local`.
 
 **Source delivery and release:** use localhost for the preview; no tunnel. After the completed migration passes the review protocol, the founder authorizes creating a **new independent GitHub repository in `Tayyab-Nasir`**, private by default (`nasyrtech-astro`), and pushing the verified source. Do not create the repository early or assume an existing repository is ours to overwrite. Verify owner, visibility, and the exact reviewed commit at the destination. The migration PR belongs in the new repository only. Never write to the original repository. Do not enable deployments. Production traffic, DNS, D1, mail, calendar, analytics and prior rollback releases remain unchanged until the founder separately approves cutover.

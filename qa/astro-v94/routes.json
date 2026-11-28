@@ -1,0 +1,1130 @@
+{
+  "canonicalCount": 178,
+  "routes": {
+    "/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 173
+    },
+    "/about/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53
+    },
+    "/services/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 259
+    },
+    "/pricing/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53
+    },
+    "/portfolio/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 72
+    },
+    "/case-studies/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 72
+    },
+    "/contact/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 62
+    },
+    "/privacy-policy/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 65
+    },
+    "/terms-and-conditions/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 64
+    },
+    "/locations/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/service-areas/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 112
+    },
+    "/resources/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 58
+    },
+    "/resources/regional-launch-checklist/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 57
+    },
+    "/resources/game-hud-handoff/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 55
+    },
+    "/resources/gtm-engineering-sales-sequences/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 51
+    },
+    "/resources/website-redesign-handover/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 55
+    },
+    "/resources/tourism-website-redesign/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53
+    },
+    "/resources/sports-club-website-redesign/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 55
+    },
+    "/resources/website-enquiry-handoff/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53
+    },
+    "/resources/choose-first-workflow-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 54
+    },
+    "/resources/animated-explainer-brief/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 51
+    },
+    "/service-areas/toronto/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 77
+    },
+    "/service-areas/vancouver/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/austin/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/boston/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/chicago/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/dallas/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/denver/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/houston/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/los-angeles/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/miami/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/new-york/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/service-areas/san-francisco/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/seattle/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/sheridan/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/service-areas/washington-dc/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/london/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/dubai/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/service-areas/sydney/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/service-areas/montreal/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/calgary/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/ottawa/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/manchester/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/birmingham/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/edinburgh/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/melbourne/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/brisbane/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/perth/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/riyadh/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/jeddah/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/doha/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/kuwait-city/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/manama/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/muscat/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/abu-dhabi/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/singapore/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/kuala-lumpur/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/george-town/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/jakarta/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/manila/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/bangkok/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/service-areas/ho-chi-minh-city/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/services/branding-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/services/websites-ecommerce/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 115
+    },
+    "/services/apps-products/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 73
+    },
+    "/services/marketing-growth/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 116
+    },
+    "/services/animation-video/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 126
+    },
+    "/services/games-experiences/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 71
+    },
+    "/services/ai-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 119
+    },
+    "/services/ui-ux-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 61
+    },
+    "/services/mobile-app-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 59
+    },
+    "/services/social-media-marketing/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 58
+    },
+    "/services/custom-ai-solutions/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 61
+    },
+    "/services/generative-ai-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 61
+    },
+    "/services/ai-chatbots-voice-agents/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 61
+    },
+    "/services/workflow-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 64
+    },
+    "/services/animated-explainer-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 74
+    },
+    "/services/whiteboard-animation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/services/3d-product-animation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 80
+    },
+    "/services/animated-commercials/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/services/motion-graphics/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 82
+    },
+    "/services/brand-strategy/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66
+    },
+    "/services/brand-identity/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66
+    },
+    "/services/logo-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66
+    },
+    "/services/brand-guidelines/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66
+    },
+    "/services/packaging-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66
+    },
+    "/services/print-stationery/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66
+    },
+    "/services/brochure-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66
+    },
+    "/services/merchandise-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66
+    },
+    "/services/social-media-brand-assets/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66
+    },
+    "/services/art-direction/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66
+    },
+    "/services/website-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 89
+    },
+    "/services/landing-page-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 74
+    },
+    "/services/wordpress-webflow/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 75
+    },
+    "/services/shopify-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 71
+    },
+    "/services/walmart-store-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 68
+    },
+    "/services/ebay-store-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 68
+    },
+    "/services/ecommerce-product-pages/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 81
+    },
+    "/services/content-management/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 75
+    },
+    "/services/website-performance/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 68
+    },
+    "/services/technical-seo/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 68
+    },
+    "/services/store-integrations/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 68
+    },
+    "/services/product-discovery/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/interactive-prototypes/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/design-systems/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/web-app-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/ios-android-apps/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/saas-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/api-integrations/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/dashboard-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/app-testing/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/flutter-app-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/seo/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 78
+    },
+    "/services/social-media-management/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/services/content-strategy/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 82
+    },
+    "/services/google-ads-ppc/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 73
+    },
+    "/services/paid-social/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 73
+    },
+    "/services/ad-creative/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/services/campaign-optimization/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/services/email-marketing/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 83
+    },
+    "/services/cold-outreach/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/services/go-to-market/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 71
+    },
+    "/services/lead-generation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69
+    },
+    "/services/conversion-optimization/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 72
+    },
+    "/services/2d-animation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 79
+    },
+    "/services/whiteboard-explainer-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/services/3d-explainer-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/services/saas-product-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 73
+    },
+    "/services/product-demo-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 74
+    },
+    "/services/promotional-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 72
+    },
+    "/services/ugc-ad-creative/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/services/ai-avatar-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/services/social-video-ads/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 72
+    },
+    "/services/game-concepts/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/gameplay-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/game-ui-ux/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 71
+    },
+    "/services/game-prototypes/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/game-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/browser-games/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/mobile-games/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/game-testing/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/playable-brand-experiences/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/webgl-threejs/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/gamification/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67
+    },
+    "/services/ai-chatbots/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/services/ai-voice-agents/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/services/ai-assistants/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/services/business-process-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 96
+    },
+    "/services/whatsapp-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/services/whatsapp-bots/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70
+    },
+    "/services/inventory-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 75
+    },
+    "/services/ecommerce-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 74
+    },
+    "/services/customer-support-workflows/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 74
+    },
+    "/services/data-synchronization/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 77
+    },
+    "/case-studies/vora/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53
+    },
+    "/case-studies/forme/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53
+    },
+    "/case-studies/play-shift/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 54
+    },
+    "/case-studies/nasyrtech/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 54
+    },
+    "/case-studies/orbit/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53
+    },
+    "/case-studies/pulse/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52
+    },
+    "/case-studies/relay/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53
+    },
+    "/case-studies/signal/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 54
+    },
+    "/case-studies/lumen/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53
+    },
+    "/case-studies/kinetic/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53
+    },
+    "/case-studies/tesla-cybertruck/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 56
+    },
+    "/case-studies/cdrc/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 56
+    },
+    "/case-studies/fastestvpn/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 56
+    },
+    "/case-studies/zoox/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 56
+    },
+    "/case-studies/boddle/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 55
+    },
+    "/case-studies/cobra-kai/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 55
+    },
+    "/case-studies/whatsapp-workflow/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53
+    },
+    "/case-studies/email-outreach/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53
+    },
+    "/case-studies/animation-cashopera/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52
+    },
+    "/case-studies/animation-petlea/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52
+    },
+    "/case-studies/animation-philips/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52
+    },
+    "/case-studies/animation-quality-homes/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52
+    },
+    "/case-studies/animation-mediaone/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52
+    },
+    "/case-studies/animation-straightsource/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52
+    },
+    "/__astro-build-probe-not-found__/": {
+      "status": 404,
+      "fields": 25,
+      "differences": [],
+      "links": 49
+    }
+  },
+  "errors": [],
+  "matchingDocumentFields": {
+    "title": 179,
+    "meta": 179,
+    "canonical": 179,
+    "head_links": 179,
+    "jsonld": 179,
+    "headings": 179,
+    "links": 179,
+    "labels": 179,
+    "hidden_copy": 179,
+    "screen_reader_copy": 179,
+    "media": 179,
+    "crops": 179,
+    "controls": 179,
+    "targets": 179,
+    "noscript": 179,
+    "resources": 179,
+    "landmarks": 179,
+    "lang": 179,
+    "copy": 179,
+    "body_text": 179,
+    "visible_copy": 179,
+    "verbatim_body_text": 179,
+    "animated_words": 179,
+    "visible_headings": 179,
+    "credit_labels": 179
+  },
+  "anchorTargets": 617,
+  "inheritedNonStaticFragments": [],
+  "protectedFiles": 575,
+  "httpResources": [
+    "48f61ad783d99f29ee7efa50e1f3d201.txt",
+    "archivo-license.txt",
+    "robots.txt",
+    "route-manifest.json",
+    "service-areas-sitemap.xml",
+    "services-sitemap.xml",
+    "sitemap.xml",
+    "downloads/game-hud-state-matrix.csv",
+    "downloads/game-ui-ux-screen-brief.txt",
+    "downloads/regional-launch-brief.txt",
+    "downloads/sports-club-website-one-program-test.xlsx",
+    "downloads/toronto-reconciliation-production-brief.txt",
+    "downloads/website-redesign-brief.txt",
+    "downloads/website-redesign-url-map.csv",
+    "downloads/workflow-pilot-scorecard.csv"
+  ],
+  "redirectChecksPerBuild": 398,
+  "notFoundChecksPerBuild": 9,
+  "internalLinks": 12360
+}

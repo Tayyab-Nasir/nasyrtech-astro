@@ -1,5 +1,7 @@
 # NasyrTech — Astro edition
 
+Open the [v94 migration review](docs/ASTRO-DELIVERY.md) for the isolated preview, test receipts, visual comparisons, measurements and rollback procedure.
+
 This is the independent Astro migration of NasyrTech. Astro generates the public HTML; small browser modules bring back the original introduction, scroll and pointer interactions, maps, and studio assistant. The original Worker and D1 schema serve the enquiry and assistant APIs. The live website is not deployed from this checkout.
 
 ## Build and review locally

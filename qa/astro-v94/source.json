@@ -1,0 +1,50 @@
+{
+  "sitesProject": "appgprj_6ab9ffb129bc81918ade9ca3f962cf9d",
+  "sitesVersion": 94,
+  "sitesVersionId": "appgprj_6ab9ffb129bc81918ade9ca3f962cf9d~appgver_1dbd5291c500819193382522c7af12ab",
+  "successfulProductionDeployment": "appgdep_6b0a5b7f1bec8191b8d59f91cd98a225",
+  "sitesSource": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "sitesTree": "aa19a711a5ab14a130700342360126bb138d6398",
+  "sameTreeInMigrationHistory": "de16b7c6084f23182a86060dbf8ffdb44ebd8f7e",
+  "referencePackage": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "originalGithubMaster": "2b698acc50ea8f1a0acb7c3f18e772f94d18563e",
+  "founderCheckout": "5830f1f3e1dd5df5e154e0e10dc357d66eec5074",
+  "founderStatusEntries": 36,
+  "hermesHandoff": "aa4a34a686b6de22a25f2af9b61799ff735aab41",
+  "canonicalPages": 178,
+  "briefReferencePages": 177,
+  "addedCanonical": "/resources/sports-club-website-redesign/",
+  "publicResponses": [
+    {
+      "path": "/sitemap.xml",
+      "sha256": "f80aa8b9ff613b3f55118c7ebf2297beb38ae8e8416f88702262282ccc86fe35",
+      "publicByteMatch": true
+    },
+    {
+      "path": "/service-areas-sitemap.xml",
+      "sha256": "7222ff7126f3137311c67ff14814061666e8e4c6b98548aaa33bcc72cba33416",
+      "publicByteMatch": true
+    },
+    {
+      "path": "/services-sitemap.xml",
+      "sha256": "04780c6b3b0c5710460e6bef3802f7227885da61f8b6648b796e4b1f60f60eea",
+      "publicByteMatch": true
+    },
+    {
+      "path": "/robots.txt",
+      "sha256": "32e5dd6d2770e1fb565f667f8dd5422e01e1ea613129452f326e82e480d6fe68",
+      "publicByteMatch": true
+    },
+    {
+      "path": "/assets/index-MktSy_r5.js",
+      "sha256": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+      "publicByteMatch": true
+    },
+    {
+      "path": "/assets/index-DCHmJTcb.css",
+      "sha256": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "publicByteMatch": true
+    }
+  ],
+  "comparisonScope": "Production source identity from Sites. The route audit runs both local Workers. The direct unauthenticated homepage HTML probe returned HTTP 403. Prior Hermes evidence records 98 public HTML readbacks."
+}
