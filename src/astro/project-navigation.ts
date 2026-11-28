@@ -2,6 +2,9 @@ import { campaignMedium, campaignSourceFor, isLaunchJourney, isRedesignJourney, 
 import { requestedMarket, withProjectMarket, type Market } from '../market-index';
 
 export const projectRoute = /^\/(?:services|pricing|portfolio|case-studies|contact)\//;
+// A campaign article can be the origin of a project link, not a project destination.
+export const needsProjectLinkContext = (path: string) => projectRoute.test(path) ||
+  path === launchCampaign.articlePath || path === redesignCampaign.articlePath;
 export const marketFromQuery = () => requestedMarket(new URLSearchParams(window.location.search));
 export const redesignFromLocation = () => {
   const {pathname, search} = window.location;
@@ -17,7 +20,9 @@ export const marketChange = 'project-market-change';
 
 export function projectLinkFromLocation(path: string) {
   const launch=launchFromLocation();
-  return projectLinkFor(path,marketFromQuery(),location.pathname,
+  const current=location.pathname;
+  // The original provider accepts a requested market only on project pages.
+  return projectLinkFor(path,projectRoute.test(current) ? marketFromQuery() : undefined,current,
     launch ? {name:launchCampaign.name,source:launch} : redesignFromLocation());
 }
 

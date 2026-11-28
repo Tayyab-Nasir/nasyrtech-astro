@@ -2,7 +2,7 @@
 import type { Page } from '../routes';
 import { headFor, jsonLD, noscriptCSS } from '../../scripts/prerender.mjs';
 import { renderSourceRoute } from '../astro/StaticRoute';
-import { projectRoute } from '../astro/project-navigation';
+import { needsProjectLinkContext } from '../astro/project-navigation';
 import { contextAsset } from '../../scripts/astro/context-asset.mjs';
 import { uiPrelude } from '../../scripts/astro/ui-prelude.mjs';
 import baseCSS from '../astro/common.css?url';
@@ -16,7 +16,7 @@ const earlyControls = ['home','about','services','service','offering','specialty
 const earlyPrivacy = page.kind === 'privacy' ? await uiPrelude('privacy-start') : '';
 const earlyWorksheet = page.path === '/services/workflow-automation/' || page.kind === 'contact' ? await uiPrelude('worksheet-start') : '';
 const earlyAtlas = page.kind === 'service-areas' ? await uiPrelude('atlas-start') : '';
-const nativeLinks = projectRoute.test(page.path) ? `/assets/${(await contextAsset()).name}` : undefined;
+const nativeLinks = needsProjectLinkContext(page.path) ? `/assets/${(await contextAsset()).name}` : undefined;
 const { body, early } = renderSourceRoute(page, (await Astro.slots.render('default')) ?? '');
 ---
 <!doctype html>
