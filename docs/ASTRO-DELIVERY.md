@@ -20,6 +20,10 @@ The three public sitemaps, robots file, main JavaScript and main stylesheet matc
 
 The SEO verifier independently found 85 service pages, 255 numeric USD packages, 24 case studies and 41 city guides. Eight downloadable resources, the verification files, robots and the three sitemaps were checked against the original Worker responses. Nine optional wording edits across seven URLs are in the [separate editorial review list](../handoff/editorial/organic-enquiry-copy-v1.md).
 
+The two builds had the same document dimensions and heading geometry in every screenshot. Across the 105 pairs, the median share of pixels differing by more than 16 levels in any RGB channel was 0.33%. The largest difference was 4.50%, on the services page during a heading roll. Frame sampling confirmed intermediate glyph positions on both builds at all three widths. The CSS duration, delay and easing matched. Astro reached the settled position 161–332 ms earlier in those visits. The 30 reduced-motion pairs had zero pixels above the comparison threshold. [Heading animation measurements](../qa/astro-v94/heading-motion.json)
+
+The axe 4.14 audit covered nine mobile pages and four desktop pages. Every affected selector and rule matched v94. Existing findings included 75 visible-label and accessible-name mismatches, six contrast findings and two prohibited ARIA attributes counted across those views. The browser tests recorded three expected 503 diagnostics from deliberately probing disconnected booking endpoints. All normal journeys completed without unexpected browser errors. [Build and check totals](../qa/astro-v94/checks.json)
+
 ## Build and review
 
 Use Node 24.18.0, npm and Python 3. Put the Python executable on PATH for the Astro checks. The lockfile pins Astro 6.4.6. These commands run from the migration checkout.
@@ -36,6 +40,10 @@ npm run preview
 ```
 
 The preview freezes the built client and Worker together on loopback. It applies the eleven existing migrations to disposable local D1 and disables external providers. Each fresh review starts with its own data. To resume a previous test database, stop that local preview, then run `npm run preview -- --reuse-data <review-uuid>` on the same port. An open preview continues serving its original immutable build across rebuilds.
+
+The delivery build was reproduced from a clean Git worktree. The first build and the clean rebuild had the same client, Worker, migration and configuration fingerprint. This Windows machine reused verified locked dependencies through NTFS hardlinks. A separate offline `npm ci --dry-run` validated the install plan. The validation results include 10 built-site tests, two preview preflight tests, 148 Astro interaction and ownership tests, 201 assistant tests, and the native workerd integration suite.
+
+To reproduce the browser comparisons, start the verified v94 package with `node tests/astro/reference-preview.mjs "<original-dist>" 4873` and the Astro preview on port 4871. Both use isolated D1. The reference package receipt lives in `C:\Users\Asus\NasyrTech\Astro-Migration\evidence\current-reference\package.json` on this machine. The original wrapper applies the migrations before printing its ready message. The visual and accessibility tools accept `REFERENCE_PORT` and `ASTRO_PORT` to run against fresh local databases. For the performance run, set `LIGHTHOUSE_DIR` to the installed Lighthouse package directory and `CHROME_PATH` to the Chrome executable, then run `node tests/astro/benchmark.mjs <output.json>`.
 
 `npm run package:sites` prepares a private release archive locally. It includes only the client files, the Worker and its deployment configuration, the existing Sites project identity, and the Drizzle migrations and metadata. The production configuration retains the original Worker-first paths, DB binding, compatibility flags and observability. Sites supplies provider configuration when a release is deployed.
 

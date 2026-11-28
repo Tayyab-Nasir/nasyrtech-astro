@@ -1,0 +1,64 @@
+{
+  "build": {
+    "buildId": "81ef2f34fafd9a8bc1b7c15ac3aa4cb83b1ba1ca77608ef91bfb4d8abac21219",
+    "sourceRevision": "01c865c5bafa01b57b55dba1c7f944e708f258f3",
+    "sourceDirtyAtBuild": false,
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+    "sourceSha256": "835c47f0352e1f2f169546478254f2e204b27b4611be896174745c17d67fbfe0",
+    "node": "v24.18.0",
+    "versions": {
+      "astro": "6.4.6",
+      "@astrojs/react": "5.0.7",
+      "react": "19.3.0",
+      "react-dom": "19.3.0",
+      "vite": "7.3.7",
+      "esbuild": "0.28.2",
+      "wrangler": "4.154.0",
+      "miniflare": "5.20261019.2-beta"
+    }
+  },
+  "independentRebuildSameFingerprint": true,
+  "clientFiles": 929,
+  "sqlMigrations": 11,
+  "tests": {
+    "builtSite": 10,
+    "previewPreflight": 2,
+    "assistant": 201,
+    "astroInteractionsAndOwnership": 148,
+    "workerdIntegration": "passed with synthetic transports",
+    "seo": "passed",
+    "releaseSecretScan": "passed",
+    "browserJourneysExcludingConversion": 17,
+    "unexpectedBrowserConsoleErrors": 0
+  },
+  "reopenedFocusedDatabase": {
+    "assistant_leads": 1,
+    "assistant_bookings": 0,
+    "assistant_notifications": 0
+  },
+  "visuals": {
+    "pairs": 105,
+    "widths": [
+      390,
+      768,
+      1440
+    ],
+    "sourcesMatchDocumentSizeAndHeadingBox": true,
+    "reducedMotionPairs": 30,
+    "reducedPairsPixelIdentical": 27,
+    "reducedPairsNoChannelOver16": 30,
+    "medianFractionOver16": 0.0033272,
+    "largestFractionOver16": 0.0450015
+  },
+  "accessibility": {
+    "axeVersion": "4.14.0",
+    "pairedChecks": 13,
+    "rulesAndAffectedSelectorsEqual": true,
+    "inheritedOccurrences": {
+      "aria-prohibited-attr": 2,
+      "label-content-name-mismatch": 75,
+      "color-contrast": 6
+    }
+  },
+  "dependencySetup": "Build uses verified locked dependency files and shared NTFS hardlinks. An offline npm ci dry run from a separate manifest directory validated the install plan."
+}

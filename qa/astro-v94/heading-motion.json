@@ -1,0 +1,74 @@
+[
+  {
+    "role": "original",
+    "width": 390,
+    "geometry": 93,
+    "css": {
+      "duration": "0.65s",
+      "delay": "0.099s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "sampledIntermediatePositions": 16,
+    "firstSettledMs": 1129
+  },
+  {
+    "role": "astro",
+    "width": 390,
+    "geometry": 93,
+    "css": {
+      "duration": "0.65s",
+      "delay": "0.099s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "sampledIntermediatePositions": 13,
+    "firstSettledMs": 897
+  },
+  {
+    "role": "original",
+    "width": 768,
+    "geometry": 144,
+    "css": {
+      "duration": "0.65s",
+      "delay": "0.099s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "sampledIntermediatePositions": 8,
+    "firstSettledMs": 1208
+  },
+  {
+    "role": "astro",
+    "width": 768,
+    "geometry": 144,
+    "css": {
+      "duration": "0.65s",
+      "delay": "0.099s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "sampledIntermediatePositions": 8,
+    "firstSettledMs": 876
+  },
+  {
+    "role": "original",
+    "width": 1440,
+    "geometry": 234,
+    "css": {
+      "duration": "0.65s",
+      "delay": "0.099s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "sampledIntermediatePositions": 9,
+    "firstSettledMs": 1217
+  },
+  {
+    "role": "astro",
+    "width": 1440,
+    "geometry": 234,
+    "css": {
+      "duration": "0.65s",
+      "delay": "0.099s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "sampledIntermediatePositions": 8,
+    "firstSettledMs": 1056
+  }
+]
