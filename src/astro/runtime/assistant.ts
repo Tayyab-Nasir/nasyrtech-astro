@@ -1,4 +1,5 @@
 import { enhance } from './surface';
+import { rethrowOptionalPreload } from './surface-recovery';
 
 const installed = new WeakSet<Element>();
 
@@ -12,10 +13,10 @@ function offerCounts(page: string) {
       const browser = navigator as Navigator & {globalPrivacyControl?: boolean};
       if (browser.globalPrivacyControl === true || browser.doNotTrack === '1' ||
           window.__ntCountsWriteFailed || localStorage.getItem('nasyrtech-optional-counts') === 'off') return;
-      const {browserChoice} = await (choiceModule ??= import('../../analytics-choice'));
+      const {browserChoice} = await (choiceModule ??= import('../../analytics-choice').catch(rethrowOptionalPreload));
       if (started || browserChoice() !== 'on') return;
       started = true;
-      const {installSiteCounts} = await import('../../SiteAnalytics');
+      const {installSiteCounts} = await import('../../SiteAnalytics').catch(rethrowOptionalPreload);
       installSiteCounts(page); // Rechecks permission after the download.
     } catch { /* Blocked preference or sender: omit counts, never retry an import. */ }
   }

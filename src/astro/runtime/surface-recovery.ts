@@ -1,6 +1,7 @@
 // Optional imports must never reload a live document. Keep recovery outside
 // the React roots (and outside the shell which can be inert during the intro).
 const failed = new Map<Element, () => void>();
+const pendingPreloads = new Set<Event & {payload?: unknown}>();
 let notice: HTMLElement | undefined, message: HTMLParagraphElement, retry: HTMLButtonElement;
 let installed = false, untracked = false;
 
@@ -30,12 +31,27 @@ export function surfaceFailed(el: Element, attempt: () => void) {
 }
 export function surfaceRecovered(el: Element) { if (failed.delete(el)) paint(); }
 
+// Vite dispatches first, then rejects the import with that exact payload. Claim
+// one pending event, not a chunk name or a time window shared with other loads.
+export function rethrowOptionalPreload(reason: unknown): never {
+  for (const event of pendingPreloads) {
+    if ('payload' in event && Object.is(event.payload, reason)) {
+      pendingPreloads.delete(event);
+      break;
+    }
+  }
+  throw reason;
+}
+
 /** For entry/preload failures with no local retry owner. Do not preventDefault:
  * Vite must still reject the import so its owner can roll back native markup. */
 export function installSurfaceRecovery() {
   if (installed) return;
   installed = true;
-  window.addEventListener('vite:preloadError', () => {
-    window.setTimeout(() => { if (!failed.size) { untracked = true; paint(); } }, 0);
+  window.addEventListener('vite:preloadError', event => {
+    pendingPreloads.add(event);
+    window.setTimeout(() => {
+      if (pendingPreloads.delete(event) && !failed.size) { untracked = true; paint(); }
+    }, 0);
   });
 }

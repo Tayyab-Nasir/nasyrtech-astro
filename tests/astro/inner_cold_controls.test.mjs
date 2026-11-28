@@ -5,6 +5,7 @@ import { JSDOM } from 'jsdom';
 import Module from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readFile } from 'node:fs/promises';
 import { setImmediate as tick } from 'node:timers/promises';
 
 // No server, network, browser profile or dist. Use real route SSR and real installer.
@@ -14,7 +15,13 @@ import InnerPages from './src/InnerPages'; import {resolvePage} from './src/rout
 import { MotionEnabled } from './src/astro/MotionPreference';
 export function route(path){const page=resolvePage(path); return {kind:page.kind,html:renderToString(<MotionEnabled.Provider value={false}><InnerPages page={page} ready/></MotionEnabled.Provider>)};}
 export {installInner} from './src/astro/runtime/inner';`;
-const result=await build({stdin:{contents:source,resolveDir:repo,loader:'tsx'},bundle:true,write:false,format:'cjs',platform:'node',external:['react','react-dom','three','@react-three/fiber','fabric'],mainFields:['module','main'],jsx:'automatic',loader:{'.css':'empty'},logLevel:'silent'});
+// Hold only the real project presentation import; SSR and event owners are unchanged.
+let mediaGate;
+const holdMedia={name:'hold-case-media',setup(b){b.onLoad({filter:/[/\\]runtime[/\\]inner\.ts$/},async ({path:file})=>({
+  contents:(await readFile(file,'utf8')).replace(/import\('\.\/inner-project-media(?:-client)?'\)/,expr=>`globalThis.__caseMediaImport(()=>${expr})`),loader:'ts',resolveDir:path.dirname(file)
+}));}};
+globalThis.__caseMediaImport=load=>mediaGate?mediaGate(load):load();
+const result=await build({stdin:{contents:source,resolveDir:repo,loader:'tsx'},bundle:true,write:false,format:'cjs',platform:'node',external:['react','react-dom','three','@react-three/fiber','fabric'],mainFields:['module','main'],jsx:'automatic',loader:{'.css':'empty'},plugins:[holdMedia],logLevel:'silent'});
 const filename=path.join(repo,'inner-cold.in-memory.cjs'),mod=new Module(filename);mod.filename=filename;mod.paths=Module._nodeModulePaths(repo);mod._compile(result.outputFiles[0].text,filename);
 const {route,installInner}=mod.exports;
 const pages=new Map();
@@ -49,3 +56,77 @@ for(const [slug,title] of [['whatsapp-workflow','CRM handoff'],['email-outreach'
  const {w,q,all,close}=setup(`/case-studies/${slug}/`,'.workflow-concept');try{const steps=all('.workflow-steps button'),last=steps.at(-1);installInner();press(w,last);const immediate=q('.workflow-stage-number').textContent;await settle();assert.match(immediate,/5 \/ 5/);assert.equal(q('.workflow-steps [aria-pressed=true]'),last);assert.equal(q('.workflow-stage h3').textContent,title);assert.equal(w.document.activeElement,last);const next=q('.workflow-stage button');assert.match(next.textContent,/Replay the example/);next.focus();next.click();assert.match(q('.workflow-stage-number').textContent,/1 \/ 5/);assert.equal(w.document.activeElement,next);press(w,next,' ');assert.match(q('.workflow-stage-number').textContent,/2 \/ 5/);assert.ok(q('.workflow-stage blockquote').textContent.trim());assert.ok(q('.workflow-stage p').textContent.trim());}finally{close()}});
 test('a Space press spanning optional loading keeps the native FAQ target and default click',async()=>{
  const {w,q,all,close}=setup('/services/workflow-automation/','.specific-faq');try{installInner();const b=all('article button')[1];b.focus();b.dispatchEvent(new w.KeyboardEvent('keydown',{bubbles:true,cancelable:true,key:' '}));await settle();assert.ok(w.document.activeElement===b,'focus moved to a different node before Space keyup');b.dispatchEvent(new w.KeyboardEvent('keyup',{bubbles:true,cancelable:true,key:' '}));b.click();assert.equal(q('[aria-expanded=true]'),b);}finally{close()}});
+
+// First click in the published visitor probe, with independent parser and leaf holds.
+for(const phase of ['before boot','held component'])test(`CDRC Full homepage: one native activation ${phase}`,async()=>{
+ const {uiPrelude}=await import('../../scripts/astro/ui-prelude.mjs');const early=await uiPrelude('cold-buttons');
+ const {w,q,all,close}=setup('/case-studies/cdrc/','.project-media');
+ const gate=Promise.withResolvers();let entered=false;
+ mediaGate=load=>{entered=true;return gate.promise.then(load);};
+ const tab=name=>all('.project-media-tabs button').find(b=>b.textContent===name);
+ const install=()=>{installInner();w.dispatchEvent(new w.Event('nt:page-controls-installed'));};
+ try{
+  Function('document','window','Element','HTMLButtonElement',early)(w.document,w,w.Element,w.HTMLButtonElement);
+  const full=tab('Full homepage');assert.ok(full);assert.equal(q('.project-media :is(iframe,video)'),null);
+  if(phase==='held component')install();
+  full.focus();if(phase==='held component'){assert.ok(entered,'real project component request was held');press(w,full,' ');}else full.querySelector('svg').dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true}));
+  if(phase==='before boot')install();
+  gate.resolve();await settle();
+  assert.equal(q('.full-homepage-view a')?.getAttribute('href'),'/images/projects/cdrc-full-homepage.webp','first Full homepage activation must expose the native image link');
+  assert.equal(tab('Full homepage').getAttribute('aria-pressed'),'true');assert.equal(w.document.activeElement,tab('Full homepage'));
+  assert.equal(q('.project-media :is(iframe,video)'),null);assert.equal(q('.full-homepage-view a').target,'_blank');
+  press(w,tab('Live website'));await settle();assert.equal(q('.media-launch').textContent,'Load the live website');assert.equal(q('iframe'),null,'selecting Live is not consent to load');
+  press(w,tab('Watch the walkthrough'));await settle();q('.media-launch').click();await settle();assert.equal(q('video')?.getAttribute('src'),'/videos/cdrc-homepage-walkthrough.mp4');assert.ok(q('video').controls);
+  q('.close-media').click();await settle();assert.equal(q('video'),null);
+ }finally{gate.resolve();mediaGate=undefined;close();}
+});
+
+test('CDRC Space held through component arrival completes on its original Full homepage button',async()=>{
+ const {w,q,all,close}=setup('/case-studies/cdrc/','.project-media');const gate=Promise.withResolvers();let entered=false;
+ mediaGate=load=>{entered=true;return gate.promise.then(load);};
+ try{
+  installInner();const b=all('.project-media-tabs button').find(b=>b.textContent==='Full homepage');b.focus();
+  assert.ok(entered);assert.equal(b.dispatchEvent(new w.KeyboardEvent('keydown',{bubbles:true,cancelable:true,key:' '})),true);
+  gate.resolve();await settle();
+  assert.ok(b.isConnected&&w.document.activeElement===b,'Space target was replaced between keydown and its native keyup');
+  const up=b.dispatchEvent(new w.KeyboardEvent('keyup',{bubbles:true,cancelable:true,key:' '}));if(up)b.click();await settle();
+  assert.equal(q('.full-homepage-view a')?.getAttribute('href'),'/images/projects/cdrc-full-homepage.webp');
+ }finally{gate.resolve();mediaGate=undefined;close();}
+});
+
+test('CDRC a queued local-play click cannot consent to an external site',async()=>{
+ const {w,q,all,close}=setup('/case-studies/cdrc/','.project-media');const gate=Promise.withResolvers();mediaGate=load=>gate.promise.then(load);
+ try{
+  installInner();all('.project-media-tabs button').find(b=>b.textContent==='Live website').click();
+  const local=q('.media-launch');assert.equal(local.textContent,'Play the homepage walkthrough');local.click();
+  gate.resolve();await settle();assert.ok(!q('iframe'),'the clicked control did not say Load the live website');
+  assert.equal(q('.media-launch')?.textContent,'Load the live website');q('.media-launch').click();await settle();
+  assert.equal(q('iframe')?.getAttribute('src'),'https://cdrc-design-studio.netlify.app/');q('.close-media').click();await settle();assert.equal(q('iframe'),null);
+ }finally{gate.resolve();mediaGate=undefined;close();}
+});
+
+test('CDRC two cold activations reach the owner twice; links keep native modified clicks',async()=>{
+ const {uiPrelude}=await import('../../scripts/astro/ui-prelude.mjs');const early=await uiPrelude('cold-buttons');
+ const {w,q,all,close}=setup('/case-studies/cdrc/','.project-media');const gate=Promise.withResolvers();mediaGate=load=>gate.promise.then(load);
+ try{
+  Function('document','window','Element','HTMLButtonElement',early)(w.document,w,w.Element,w.HTMLButtonElement);
+  const original=q('.project-media-caption a'),full=all('.project-media-tabs button').find(b=>b.textContent==='Full homepage');let activations=0;
+  function nativeLink(type,init){let observed=false;w.document.addEventListener(type,e=>{observed=e.target===original&&!e.defaultPrevented;e.preventDefault();},{once:true});original.dispatchEvent(new w.MouseEvent(type,{bubbles:true,cancelable:true,...init}));assert.ok(observed,'anchor must reach its native default without interception');}
+  nativeLink('click',{ctrlKey:true});full.addEventListener('click',()=>activations++);press(w,full);full.click();
+  installInner();w.dispatchEvent(new w.Event('nt:page-controls-installed'));nativeLink('auxclick',{button:1});assert.equal(activations,0);
+  gate.resolve();await settle();assert.equal(activations,2,'two native activations, neither lost nor doubled');assert.equal(full.getAttribute('aria-pressed'),'true');
+  assert.ok(q('.project-media-caption a')===original);assert.equal(original.target,'_blank');assert.equal(original.getAttribute('href'),'https://cdrc-design-studio.netlify.app/');
+  assert.ok(!q('video,iframe'));
+ }finally{gate.resolve();mediaGate=undefined;close();}
+});
+
+test('CDRC a local-play Space already down cannot become external consent at keyup',async()=>{
+ const {w,q,all,close}=setup('/case-studies/cdrc/','.project-media');const gate=Promise.withResolvers();mediaGate=load=>gate.promise.then(load);
+ try{
+  installInner();all('.project-media-tabs button').find(b=>b.textContent==='Live website').click();
+  const local=q('.media-launch');local.focus();local.dispatchEvent(new w.KeyboardEvent('keydown',{bubbles:true,cancelable:true,key:' '}));
+  gate.resolve();await settle();assert.equal(q('.media-launch').textContent,'Load the live website');
+  const up=w.document.activeElement.dispatchEvent(new w.KeyboardEvent('keyup',{bubbles:true,cancelable:true,key:' '}));if(up&&local===w.document.activeElement&&local.isConnected)local.click();await settle();
+  assert.ok(!q('iframe'),'a press begun on local playback cannot activate a different external action');
+ }finally{gate.resolve();mediaGate=undefined;close();}
+});

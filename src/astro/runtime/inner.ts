@@ -5,6 +5,7 @@ import type { PortfolioEntry } from './inner-portfolio-piece';
 import type { FilmDetail } from './inner-film';
 import type { OriginalArt } from './inner-photo';
 import type { ProjectPresentation } from './inner-project-media';
+import { prepareCaseMedia } from './inner-case-arrival';
 
 // Everything below a loader is local to that surface. Even React's element
 // factory is deferred: reading a city guide or article needs no React root.
@@ -97,7 +98,10 @@ export function installInner(): void {
     bind(main,'.motion-film',() => import('./inner-film').then(m=>m.FilmPlayer),el=>({detail:JSON.parse(el.dataset.innerFilm!) as FilmDetail,compact:el.classList.contains('is-compact')}));
   }
   if (kind === 'case') {
-    bind(main,'[data-inner-media]',() => import('./inner-project-media').then(m=>m.ProjectMedia),el=>({project:JSON.parse(el.dataset.innerMedia!) as ProjectPresentation,art:art(el)}));
+    own(main,'[data-inner-media]',el=>prepareCaseMedia(el,async()=>{
+      const {hydrateProjectMedia}=await import('./inner-project-media-client');
+      return ()=>hydrateProjectMedia(el,{project:JSON.parse(el.dataset.innerMedia!) as ProjectPresentation,art:art(el)});
+    }));
     own(main,'[data-inner-workflow]',workflow);
     if (main.querySelector('.concept-identity')) void import('./inner-concept').then(m=>m.installConceptIdentity(main));
   }

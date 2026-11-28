@@ -1,5 +1,5 @@
 """Run against the parent's immutable loopback mount. No server, submissions, or remote requests."""
-import argparse, asyncio, hashlib, json, re
+import argparse, asyncio, hashlib, json, re, base64
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qsl, urldefrag, urlsplit
@@ -46,13 +46,31 @@ class NavigationBodies:
         allowed = url.scheme+'://'+url.netloc == self.base and url.path in (PATH, '/contact/') and req.method == 'GET'
         self.responses.append((response, asyncio.create_task(capture()) if allowed else None))
 
-    async def require(self, page, url, expected, mark):
+    async def require(self, page, url, expected, mark, *, native_popup=False):
         target = urldefrag(url).url
         def belongs(obj):
             try: return obj.frame is page.main_frame
             except Exception as ex: raise AssertionError('UNVERIFIED: navigation frame unavailable') from ex
         reqs = [r for r in self.requests[mark[0]:] if belongs(r)]
         matches = [(r,b) for r,b in self.responses[mark[1]:] if belongs(r)]
+        if not matches and native_popup:
+            assert urlsplit(target).path == '/contact/' and self.base == urlsplit(target).scheme+'://'+urlsplit(target).netloc
+            assert not reqs or (len(reqs)==1 and reqs[0].method=='GET' and reqs[0].url==target and not reqs[0].redirected_from and not reqs[0].redirected_to)
+            assert (await page.evaluate('window.opener === null')) and page.url==url
+            nav=await page.evaluate("performance.getEntriesByType('navigation').map(n=>[n.name,n.type,n.redirectCount,n.responseStatus,n.workerStart,n.decodedBodySize])")
+            assert len(nav)==1 and urldefrag(nav[0][0]).url==target and nav[0][1:5]==['navigate',0,200,0] and nav[0][5]==len(expected),nav
+            cd=await page.context.new_cdp_session(page);await cd.send('Page.enable');frame=(await cd.send('Page.getFrameTree'))['frameTree']['frame']
+            assert not frame.get('unreachableUrl') and urldefrag(frame['url']).url==target and frame['mimeType']=='text/html' and 'parentId' not in frame
+            history=await cd.send('Page.getNavigationHistory'); actual=[x for x in history['entries'] if x['url']!='about:blank']
+            assert len(actual)==1 and actual[0]['url']==url and actual[0]['transitionType']=='link' and history['entries'][history['currentIndex']]['id']==actual[0]['id'],history
+            # Prove the bytes Chromium already holds, not a replacement GET. Disconnect
+            # this fully settled tab and forbid new main documents; never reload or seek.
+            await cd.send('Network.enable');await cd.send('Network.emulateNetworkConditions',{'offline':True,'latency':0,'downloadThroughput':0,'uploadThroughput':0}); n=len(self.requests),len(self.responses)
+            try:
+                content=await cd.send('Page.getResourceContent',{'frameId':frame['id'],'url':target}); body=base64.b64decode(content['content'],validate=True) if content['base64Encoded'] else content['content'].encode('utf8')
+                assert body==expected and n==(len(self.requests),len(self.responses)) and await page.evaluate("performance.getEntriesByType('navigation').length") == 1,'first native document did not match the package offline'
+            finally:await cd.detach()
+            return {'verified':True,'witness':'Chrome first navigation + offline loaded document bytes','url':target,'status':200,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
         if not matches: raise AssertionError('UNVERIFIED: no first main-document browser response for this native tab')
         assert len(matches)==1, 'multiple main-document responses; cannot substitute a later navigation'
         response, pending = matches[0]; req = response.request
@@ -72,7 +90,7 @@ async def cold_control(page, section, mode, gate, row):
     name={'add':'Add a workflow','remove':'Remove this workflow','download':'Download worksheet'}[mode]
     button=section.get_by_role('button',name=name,exact=True);await button.focus()
     await button.evaluate('''b=>{const s=b.closest('section');window.__sheetProof={events:[],input:s.querySelector('.worksheet-fields input'),video:s.querySelector('video'),track:s.querySelector('track')};document.addEventListener('click',e=>{if(e.target.closest('button')===b)__sheetProof.events.push(e.isTrusted)},true)}''')
-    downloads=[];page.on('download',downloads.append)
+    downloads=[];page.on('download', lambda item: downloads.append(item))
     if mode=='download':
         async with page.expect_download() as downloaded:await button.press('Enter')
         file=await downloaded.value;assert file.page is page and file.suggested_filename=='nasyrtech-workflow-worksheet.txt'
@@ -112,7 +130,7 @@ async def run(browser,base,client,mode):
         except Exception as e:
             if not ctx.browser or 'closed' in str(e).lower():return
             errors.append(str(e));await r.abort()
-    await ctx.route('**/*',guard);await ctx.route_web_socket('**/*',lambda ws:ws.close());await ctx.add_init_script("localStorage.setItem('nasyrtech-optional-counts','off')")
+    await ctx.route('**/*',guard);await ctx.route_web_socket('**/*',lambda ws:ws.close());await ctx.add_init_script("if(location.origin==="+json.dumps(base)+")localStorage.setItem('nasyrtech-optional-counts','off')")
     witness=NavigationBodies(ctx,base);start=witness.mark();row={'case':mode,'documents':{'source':{'verified':False,'state':'UNVERIFIED'}}}
     ctx.on('page',lambda page:page.on('pageerror',lambda e:errors.append(str(e))))
     p=await ctx.new_page()
@@ -164,7 +182,7 @@ async def run(browser,base,client,mode):
             source_gate.set();contact_gate.set();await expect(form.locator('.brief-package-selection')).to_contain_text(re.compile('workflow automation',re.I));await expect(form.locator('.brief-market')).to_contain_text('Toronto, Canada');await expect(form.locator('[name=services]:checked')).to_have_count(1);await expect(form).to_contain_text('linkedin');await expect(note).to_have_value('My editable enquiry')
             assert await d.evaluate("performance.getEntriesByType('navigation').length===1 && performance.getEntriesByType('navigation')[0].type==='navigate' && performance.getEntriesByType('navigation')[0].redirectCount===0"),'not the first native navigation'
             row['handoff']={'tab':'same' if d is p else 'new','editedNoteRetained':True,'relativeLink':True}
-            row['documents']['contact']=await witness.require(d,d.url,dest,click_mark)
+            row['documents']['contact']=await witness.require(d,d.url,dest,click_mark,native_popup=d is not p)
             assert set(row['documents'])=={'source','contact'} and (seen=={PATH,'/contact/'} or (d is not p and seen=={PATH}))
         assert not errors,errors;assert not any(m=='POST' and path=='/api/assistant/leads' for m,path in blocked);row['ok']=True
     except Exception as ex:row.update(ok=False,error=repr(ex)[:900])

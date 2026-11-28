@@ -8,19 +8,22 @@ from playwright.async_api import async_playwright, expect
 from review_browser_support import browser_lock, CHROME_ARGS, origin
 
 CASES = {'cold':('/case-studies/whatsapp-workflow/',r'/inner\.[^/]+\.js$'),
+         'case-media-preboot':('/case-studies/cdrc/',r'/Site\.astro_astro_type_script_index_\d+_lang\.[^/]+\.js$'),
+         'case-media-leaf':('/case-studies/cdrc/',r'/inner-project-media(?:-client)?\.[^/]+\.js$'),
+         'case-media-space':('/case-studies/cdrc/',r'/inner-project-media(?:-client)?\.[^/]+\.js$'),
          'contact':('/contact/#faq',r'/inner\.[^/]+\.js$'),
          'home':('/#process',r'/home\.[^/]+\.js$'),
          'worksheet':('/services/workflow-automation/#time-savings',r'/(?:WorkflowWorksheet|WorksheetIsland)\.[^/]+\.js$'),
          'privacy':('/privacy-policy/#analytics',r'/AssistantLauncher\.[^/]+\.js$')}
 
 async def case(browser,base,client,kind):
-    url,pattern=CASES[kind]; delay=asyncio.Event(); held=[]; errors=[]; blocked=[]
+    url,pattern=CASES[kind]; delay=asyncio.Event(); holding=asyncio.Event(); held=[]; errors=[]; blocked=[]
     ctx=await browser.new_context(reduced_motion='reduce',service_workers='block',viewport={'width':1280,'height':800})
     async def guard(route):
         req=route.request; u=urlsplit(req.url)
         if u.scheme+'://'+u.netloc!=base or req.method!='GET' or u.path.startswith(('/api/','/cdn-cgi/')):
             blocked.append([req.method,u.path]);return await route.abort()
-        if re.search(pattern,u.path):held.append(u.path);await delay.wait()
+        if re.search(pattern,u.path):held.append(u.path);holding.set();await delay.wait()
         await route.continue_()
     await ctx.route('**/*',guard);await ctx.route_web_socket('**/*',lambda w:w.close())
     await ctx.add_init_script("localStorage.setItem('nasyrtech-optional-counts','off');sessionStorage.setItem('nasyrtech-intro-3d-seen','true');")
@@ -30,7 +33,20 @@ async def case(browser,base,client,kind):
         response=await p.goto(base+url,wait_until='commit');assert response and response.status==200
         original=(client/urlsplit(url).path.strip('/')/'index.html').read_bytes();assert await response.body()==original
         result['documentSha256']=hashlib.sha256(original).hexdigest()
-        if kind=='cold':
+        if kind.startswith('case-media-'):
+            media=p.locator('[data-inner-media]');full=media.get_by_role('button',name='Full homepage');link=media.locator('.full-homepage-view a');await full.focus();await full.scroll_into_view_if_needed()
+            await asyncio.wait_for(holding.wait(),5);assert not await media.locator('video,iframe').count()
+            await full.evaluate('b=>{window.firstCaseButton=b;}')
+            if kind=='case-media-space':
+                await p.keyboard.down('Space');delay.set();await expect(media).to_have_attribute('data-astro-surface','ready')
+                assert await full.evaluate('b=>b===window.firstCaseButton && document.activeElement===b');await p.keyboard.up('Space')
+            else:
+                await full.click();delay.set()
+            await expect(link).to_be_visible();await expect(link).to_have_attribute('href','/images/projects/cdrc-full-homepage.webp');await expect(link).to_have_attribute('target','_blank');await expect(full).to_be_focused()
+            await media.get_by_role('button',name='Live website').press('Enter');await expect(media.get_by_role('button',name='Load the live website')).to_be_visible();await expect(media.locator('iframe')).to_have_count(0)
+            await media.get_by_role('button',name='Watch the walkthrough').click();await media.locator('.media-launch').click();await expect(media.locator('video[controls]')).to_have_attribute('src','/videos/cdrc-homepage-walkthrough.mp4')
+            await media.get_by_role('button',name='Close active media').click();await expect(media.locator('video,iframe')).to_have_count(0)
+        elif kind=='cold':
             last=p.locator('.workflow-steps button').last;await last.wait_for();await last.press('Enter');delay.set()
             await expect(last).to_have_attribute('aria-pressed','true');await expect(p.locator('.workflow-stage-number')).to_contain_text('5 / 5')
         elif kind=='contact':
