@@ -1,82 +1,62 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { analyticsChannelFor, countablePage, worksheetPath, type AnalyticsEvent } from '../shared/site-analytics';
-import {browserChoice, choiceEvent, choiceStatus, privacySignal, storeChoice, type Choice} from './analytics-choice';
+import { browserChoice, choiceEvent, choiceStatus, storeChoice } from './analytics-choice';
+import { publishSiteCounts, useSiteCounts } from './worksheet-events';
 import './site-analytics.css';
 
-
-type Settings = {choice: Choice; choose: (enabled: boolean) => void; count: (event: AnalyticsEvent) => void};
-// One controller owns the original per-page event set and privacy decisions. A
-// worksheet or preference widget in a different React root reads that same controller.
-const initial: Settings = {choice: 'loading', choose: () => {}, count: () => {}};
-let currentSettings = initial;
-const subscribers = new Set<() => void>();
-const subscribe = (fn: () => void) => { subscribers.add(fn); return () => { subscribers.delete(fn); }; };
-const getSettings = () => currentSettings;
-const serverSettings = () => initial;
-function publish(settings: Settings) {
-  currentSettings = settings;
-  subscribers.forEach(notify => notify());
+// Preserve dedupe across bfcache and a React strict-effect remount. A consumer
+// never queues actions for later delivery.
+const ledgers = new WeakMap<Document, Map<string, Set<AnalyticsEvent>>>();
+const refusedTransport = new WeakSet<Document>();
+export function installSiteCounts(page: string) {
+  const doc = document;
+  let pages = ledgers.get(document);
+  if (!pages) ledgers.set(document, pages = new Map());
+  let events = pages.get(page);
+  if (!events) pages.set(page, events = new Set());
+  const sent = events;
+  let active = true;
+  async function count(event: AnalyticsEvent) {
+    if (!active || refusedTransport.has(doc) || browserChoice() !== 'on' || document.visibilityState !== 'visible' ||
+        !countablePage(page) || sent.has(event) || (event !== 'page_open' && page !== worksheetPath)) return;
+    sent.add(event); // At most one attempt, including a rejected request.
+    const channel = analyticsChannelFor(page, new URLSearchParams(location.search));
+    try {
+      const response = await fetch('/api/site-count', {
+        method: 'POST', mode: 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer',
+        cache: 'no-store', redirect: 'error', keepalive: true, headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({event, page, channel}),
+      });
+      if (!response.ok) refusedTransport.add(doc);
+    } catch { refusedTransport.add(doc); } // No retry, alternate transport or endpoint.
+  }
+  const opened = () => count('page_open');
+  const restore = () => {
+    const choice = browserChoice();
+    publishSiteCounts({choice, choose: storeChoice, count});
+    if (choice === 'on') opened();
+  };
+  window.addEventListener('pageshow', restore);
+  window.addEventListener('storage', restore);
+  window.addEventListener(choiceEvent, restore);
+  document.addEventListener('visibilitychange', opened);
+  restore();
+  return () => {
+    active = false;
+    window.removeEventListener('pageshow', restore);
+    window.removeEventListener('storage', restore);
+    window.removeEventListener(choiceEvent, restore);
+    document.removeEventListener('visibilitychange', opened);
+    publishSiteCounts(null);
+  };
 }
 
-
+// Keep the original App's SSR interface. Astro starts measurement outside
+// every visible surface, so a missing sender cannot take their UI down.
 export function SiteAnalytics({page, children}: {page: string; children: ReactNode}) {
-  const [choice, setChoice] = useState<Choice>('loading');
-  const current = useRef<Choice>('loading');
-  const sent = useRef({page, events: new Set<AnalyticsEvent>()});
-  useEffect(() => {
-    const restore = () => {
-      current.current = browserChoice();
-      setChoice(current.current);
-    };
-    restore();
-    window.addEventListener('pageshow', restore);
-    window.addEventListener(choiceEvent, restore);
-    window.addEventListener('storage', restore);
-    return () => {
-      window.removeEventListener('pageshow', restore);
-      window.removeEventListener(choiceEvent, restore);
-      window.removeEventListener('storage', restore);
-    };
-  }, []);
-
-  const choose = useCallback((enabled: boolean) => {
-    const value = storeChoice(enabled);
-    current.current = value;
-    setChoice(value);
-  }, []);
-
-  const count = useCallback((event: AnalyticsEvent) => {
-    if (current.current !== 'on' || privacySignal() || document.visibilityState !== 'visible' ||
-        !countablePage(page)) return;
-    if (sent.current.page !== page) sent.current = {page, events: new Set<AnalyticsEvent>()};
-    if (sent.current.events.has(event)) return;
-    if (event !== 'page_open' && page !== worksheetPath) return;
-    sent.current.events.add(event);
-    const channel = analyticsChannelFor(page, new URLSearchParams(location.search));
-    void fetch('/api/site-count', {
-      method: 'POST', mode: 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer',
-      cache: 'no-store', redirect: 'error', keepalive: true, headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({event, page, channel}),
-    }).catch(() => { /* Measurement never blocks the visit, download or enquiry. */ });
-  }, [page]);
-
-  useEffect(() => {
-    if (choice !== 'on') return;
-    const opened = () => count('page_open');
-    opened();
-    document.addEventListener('visibilitychange', opened);
-    return () => document.removeEventListener('visibilitychange', opened);
-  }, [choice, count]);
-
-  useEffect(() => {
-    const settings = {choice, choose, count};
-    publish(settings);
-    return () => { if (currentSettings === settings) publish(initial); };
-  }, [choice, choose, count]);
+  useEffect(() => installSiteCounts(page), [page]);
   return <>{children}</>;
 }
-
-export const useSiteCounts = () => useSyncExternalStore(subscribe, getSettings, serverSettings);
 
 export function AnalyticsChoices() {
   const {choice, choose} = useSiteCounts();

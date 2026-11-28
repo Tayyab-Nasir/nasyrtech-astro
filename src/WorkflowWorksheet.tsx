@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useSiteCounts } from './SiteAnalytics';
+import { createElement, useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
+import { useSiteCounts } from './worksheet-events';
 import { ArrowUpRight, DownloadSimple, Plus } from '@phosphor-icons/react';
 import { AnimatedWords } from './astro/WordMotion';
 import { markets } from './market-index';
-import { prepareWorksheet, readEditor, saveWorksheet } from './astro/native/worksheet-handoff';
-import { assessWorkflow, duration, examples, fields, setupRecovery, validField, workflowDecision, worksheetNote, type Workflow } from './workflow-worksheet';
+import { changeWorksheetRows, downloadWorksheet, initialWorksheetRows, prepareWorksheet, readEditor, saveWorksheet, worksheetPreview } from './astro/native/worksheet-handoff';
+import { fields, validField, type Workflow } from './workflow-worksheet';
 import './workflow-worksheet.css';
 
 // Ship only canonical slugs to the early link, not the entire market copy/catalog.
@@ -13,27 +13,26 @@ const marketSlugs = markets.map(m => m.slug).join(' ');
 export function WorkflowWorksheet({ contact }: { contact:string }) {
   const worksheet = useRef<HTMLElement>(null);
   const {choice, count} = useSiteCounts();
-  const [tasks, setTasks] = useState<Workflow[]>(examples);
-  const [active, setActive] = useState(1);
+  const [{tasks,active}, setRows] = useState(initialWorksheetRows);
+  const [adopted, setAdopted] = useState(false);
 
   const task = tasks.find(item => item.id === active)!;
-  const results = tasks.map(item => ({ task: item, result: assessWorkflow(item) }));
-  const pilot = results.filter(entry => entry.task.ready && entry.result && entry.result.saved > 0)
-    .sort((a, b) => b.result!.saved - a.result!.saved || a.result!.weeks! - b.result!.weeks!)[0];
-  const label = (item: Workflow) => item.name.trim() || 'Workflow ' + item.id;
+  const preview = worksheetPreview<ReactElement>(tasks,(tag,cls,children,key)=>createElement(tag,{className:cls??undefined,key},...children));
 
   useLayoutEffect(() => {
     const section = worksheet.current!;
     // Adopt native edits in the first commit, before an unrelated render can
     // reset the controlled inputs. Do not mount a second tree or touch the film.
     const state = prepareWorksheet(section);
-    setTasks(readEditor(section, state));
-    setActive(state.active);
+    setRows({tasks:readEditor(section, state),active:state.active});
+    state.live = true; state.controls = undefined;
+    setAdopted(true);
   }, []);
   useLayoutEffect(() => {
+    if (!adopted) return;
     const state = prepareWorksheet(worksheet.current!);
-    state.tasks = tasks; state.active = active; state.live = true;
-  }, [tasks, active]);
+    state.tasks = tasks; state.active = active;
+  }, [adopted, tasks, active]);
 
   useEffect(() => {
     const section = worksheet.current;
@@ -55,25 +54,12 @@ export function WorkflowWorksheet({ contact }: { contact:string }) {
   }, [choice, count]);
 
   function update(changes: Partial<Workflow>) {
-    setTasks(items => items.map(item => item.id === active ? { ...item, ...changes } : item));
-  }
-  function addTask() {
-    if (tasks.length >= 3) return;
-    const id = Math.max(...tasks.map(item => item.id)) + 1;
-    setTasks([...tasks, { id, name: '', runs: '', manual: '', review: '', percent: '', extra: '', setup: '', ready: false }]);
-    setActive(id);
+    setRows(rows => ({...rows,tasks:rows.tasks.map(item => item.id === rows.active ? {...item,...changes} : item)}));
   }
   function download() {
-    const note = 'First workflow worksheet | NasyrTech\nPlanning estimates from the entered assumptions\n\n'
-      + worksheetNote(tasks) + '\n\nWeekly time released = cases × (manual minutes − review minutes − exception rate × extra minutes).\n'
-      + 'Setup recovery in weeks = setup hours × 60 ÷ weekly minutes released.\n'
-      + 'Confirm the rule, name the exception owner and measure a pilot before rollout.\nhttps://www.nasyrtech.com/services/workflow-automation/#time-savings';
-    const url = URL.createObjectURL(new Blob([note], { type: 'text/plain;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url; link.download = 'nasyrtech-workflow-worksheet.txt';
-    document.body.append(link); link.click(); link.remove();
+    const section = worksheet.current!;
+    downloadWorksheet(readEditor(section,prepareWorksheet(section)));
     count('worksheet_download');
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   return <section ref={worksheet} className="section workflow-worksheet" data-inner-contact={contact} data-worksheet-markets={marketSlugs} id="time-savings" aria-labelledby="worksheet-title">
@@ -82,8 +68,8 @@ export function WorkflowWorksheet({ contact }: { contact:string }) {
     <div className="worksheet-board">
       <div className="worksheet-editor">
         <div className="worksheet-picker" role="group" aria-label="Choose a workflow to edit">
-          {tasks.map((item, i) => <button key={item.id} type="button" suppressHydrationWarning aria-pressed={item.id === active} onClick={() => setActive(item.id)}>Workflow {i + 1}</button>)}
-          {tasks.length < 3 && <button type="button" onClick={addTask} aria-label="Add a workflow"><Plus size={16} aria-hidden="true"/> Add</button>}
+          {tasks.map((item, i) => <button key={item.id} type="button" suppressHydrationWarning aria-pressed={item.id === active} onClick={() => setRows(rows => ({...rows,active:item.id}))}>{'Workflow ' + (i + 1)}</button>)}
+          {tasks.length < 3 && <button type="button" onClick={() => setRows(rows => changeWorksheetRows(rows,'add'))} aria-label="Add a workflow"><Plus size={16} aria-hidden="true"/> Add</button>}
         </div>
         <label className="worksheet-name">Workflow name<input maxLength={72} value={task.name} onChange={event => update({ name: event.target.value })} placeholder="Name the task"/></label>
         <p className="worksheet-input-help">The two examples are editable. Use timings from a typical week.</p>
@@ -97,21 +83,12 @@ export function WorkflowWorksheet({ contact }: { contact:string }) {
         </div>
         <label className="worksheet-owner"><input type="checkbox" checked={task.ready} onChange={event => update({ ready: event.target.checked })}/>
           <span>We have a repeatable rule and a person responsible for exceptions.</span></label>
-        {tasks.length > 1 && <button type="button" className="worksheet-remove" onClick={() => {
-          const rest = tasks.filter(item => item.id !== active); setTasks(rest); setActive(rest[0].id);
-        }}>Remove this workflow</button>}
+        {tasks.length > 1 && <button type="button" className="worksheet-remove" onClick={() => setRows(rows => changeWorksheetRows(rows,'remove'))}>Remove this workflow</button>}
       </div>
       <div className="worksheet-results">
         <h3>Weekly time comparison</h3>
-        <div aria-live="polite" aria-atomic="true" className="worksheet-estimates">{results.map(({task: item, result}) =>
-          <div className="worksheet-result" key={item.id}>
-            <div className="worksheet-result-name"><strong>{label(item)}</strong><span>{result ? workflowDecision(item, result.saved) : 'Inputs incomplete'}</span></div>
-            {result ? <><p className="worksheet-figure">{duration(Math.abs(result.saved))}<span> {result.saved < 0 ? 'added' : 'released'} / week</span></p>
-              <p className="worksheet-calculation">{duration(result.current)} today · {duration(result.future)} after automation<br/>Setup recovery: {setupRecovery(result.weeks)}</p></>
-              : <p className="worksheet-calculation">Enter all six values. Cases must be whole numbers and the exception rate must be between 0 and 100%.</p>}
-          </div>)}</div>
-        <p className="worksheet-recommendation">{pilot ? <>Pilot <strong>{label(pilot.task)}</strong> first. It has the largest estimated time saving among workflows with a rule and an owner.</>
-          : 'Choose a pilot once a workflow saves time, has a repeatable rule and has an owner for exceptions.'}</p>
+        <div aria-live="polite" aria-atomic="true" className="worksheet-estimates">{preview.cards}</div>
+        <p className="worksheet-recommendation">{preview.recommendation}</p>
         <div className="worksheet-actions"><button type="button" onClick={download}><DownloadSimple size={18} aria-hidden="true"/>Download worksheet</button>
           <a href={contact} suppressHydrationWarning onClick={e => { saveWorksheet(worksheet.current!, e.nativeEvent); count('worksheet_brief_start'); }}>Use in my project brief <ArrowUpRight size={18} aria-hidden="true"/></a></div>
       </div>

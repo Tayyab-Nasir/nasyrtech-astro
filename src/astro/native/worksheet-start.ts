@@ -1,4 +1,4 @@
-import { prepareWorksheet, saveWorksheet, selectColdWorkflow } from './worksheet-handoff';
+import { editColdWorksheet, handleColdWorksheetButton, prepareWorksheet, saveWorksheet } from './worksheet-handoff';
 import { keepWorksheetForContact, requestedWorksheet } from '../../workflow-worksheet';
 
 const whenParsed = (fn: () => void) => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, {once:true}) : fn();
@@ -10,10 +10,16 @@ function openChannel(id: string) {
 }
 if (location.pathname === '/services/workflow-automation/') {
   let channel: BroadcastChannel | undefined;
+  document.addEventListener('input', e => {
+    const section = e.target instanceof HTMLInputElement && e.target.closest<HTMLElement>('#time-savings.workflow-worksheet');
+    if (section) editColdWorksheet(section);
+  }, true);
   document.addEventListener('click', e => {
-    const button = e.target instanceof Element && e.target.closest<HTMLButtonElement>('.worksheet-picker button[aria-pressed]');
+    const button = e.target instanceof Element && e.target.closest<HTMLButtonElement>('.worksheet-picker button, .worksheet-remove, .worksheet-actions button');
     const section = button && button.closest<HTMLElement>('#time-savings.workflow-worksheet');
-    if (section && button && !e.defaultPrevented) selectColdWorkflow(section, button);
+    // Consume only the button click actually handled here; React must not queue
+    // the same discrete event during hydration. Keys and links keep their defaults.
+    if (section && button && !e.defaultPrevented && handleColdWorksheetButton(section, button)) e.stopPropagation();
   }, true);
   const sync = () => { const section = document.querySelector<HTMLElement>('#time-savings.workflow-worksheet'); if (section) prepareWorksheet(section); };
   // Parser-time capture: no dependency on module delivery / DOMContentLoaded. Never

@@ -2,14 +2,19 @@
 import argparse, asyncio, hashlib, json, re
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, urldefrag, urlsplit
 from uuid import UUID
 from playwright.async_api import async_playwright, expect
 from review_browser_support import browser_lock, CHROME_ARGS, origin
 
+if not __debug__: raise RuntimeError('Run without -O: navigation and package assertions must be enabled')
+
 PATH = '/services/workflow-automation/'
 Q = '?utm_source=linkedin&utm_medium=organic_social&utm_campaign=first-workflow&market=toronto#time-savings'
 KEY = 'nasyrtech-workflow-worksheet'
+CASES = ('add','remove','download','cold','warm','new-tab','middle','video')
+# Actual immutable original download after typing 50 cases, second row untouched.
+ORIGINAL_FILE = (993, 'c48dd8117e8688cd1e9690bec724f4968c90ec4ad5078f874b575cdd92540ed3')
 class Islands(HTMLParser):
     def __init__(self): super().__init__(); self.modules=[]
     def handle_starttag(self,tag,attrs):
@@ -17,6 +22,74 @@ class Islands(HTMLParser):
 
 def asset(client,path,name):
     data=(client/path.strip('/')/'index.html').read_bytes(); parser=Islands(); parser.feed(data.decode()); found=[u for u in parser.modules if name in u]; assert len(found)==1,(name,parser.modules); return data,urlsplit(found[0]).path
+
+class NavigationBodies:
+    """Record browser responses before the gesture; never fetch a missing body."""
+    def __init__(self, ctx, base):
+        self.base, self.requests, self.responses = base, [], []
+        ctx.on('request', self._request)
+        ctx.on('response', self._response)
+
+    def mark(self): return len(self.requests), len(self.responses)
+
+    def _request(self, req):
+        if req.is_navigation_request() and req.resource_type == 'document': self.requests.append(req)
+
+    def _response(self, response):
+        req = response.request
+        if not req.is_navigation_request() or req.resource_type != 'document': return
+        url = urlsplit(response.url)
+        async def capture():
+            try: return await asyncio.wait_for(response.body(), 10), None
+            except Exception as ex: return None, str(ex)
+        # Only collect bodies of the two authorized same-origin documents.
+        allowed = url.scheme+'://'+url.netloc == self.base and url.path in (PATH, '/contact/') and req.method == 'GET'
+        self.responses.append((response, asyncio.create_task(capture()) if allowed else None))
+
+    async def require(self, page, url, expected, mark):
+        target = urldefrag(url).url
+        def belongs(obj):
+            try: return obj.frame is page.main_frame
+            except Exception as ex: raise AssertionError('UNVERIFIED: navigation frame unavailable') from ex
+        reqs = [r for r in self.requests[mark[0]:] if belongs(r)]
+        matches = [(r,b) for r,b in self.responses[mark[1]:] if belongs(r)]
+        if not matches: raise AssertionError('UNVERIFIED: no first main-document browser response for this native tab')
+        assert len(matches)==1, 'multiple main-document responses; cannot substitute a later navigation'
+        response, pending = matches[0]; req = response.request
+        assert not reqs or (len(reqs)==1 and reqs[0] is req), 'ambiguous or repeated native document navigation'
+        assert req.url == response.url == target and req.method == 'GET', 'wrong native document destination/method'
+        assert req.redirected_from is None and req.redirected_to is None, 'redirected native document'
+        assert response.status==200 and not response.from_service_worker and response.headers.get('content-type','').split(';')[0].lower()=='text/html', 'not an unmodified HTTP 200 HTML document'
+        if pending is None: raise AssertionError('UNVERIFIED: no authorized first response body')
+        body, error = await pending
+        if body is None: raise AssertionError('UNVERIFIED: first native response body unavailable: '+str(error))
+        assert body == expected, 'first native document bytes differ from the named package'
+        return {'verified':True,'witness':'browser-context response.body','url':target,'status':response.status,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
+
+async def cold_control(page, section, mode, gate, row):
+    runs=section.get_by_role('spinbutton',name='Cases per week')
+    await runs.focus();await runs.press('Control+a');await runs.press('5');await runs.press('0');await expect(runs).to_have_value('50')
+    name={'add':'Add a workflow','remove':'Remove this workflow','download':'Download worksheet'}[mode]
+    button=section.get_by_role('button',name=name,exact=True);await button.focus()
+    await button.evaluate('''b=>{const s=b.closest('section');window.__sheetProof={events:[],input:s.querySelector('.worksheet-fields input'),video:s.querySelector('video'),track:s.querySelector('track')};document.addEventListener('click',e=>{if(e.target.closest('button')===b)__sheetProof.events.push(e.isTrusted)},true)}''')
+    downloads=[];page.on('download',downloads.append)
+    if mode=='download':
+        async with page.expect_download() as downloaded:await button.press('Enter')
+        file=await downloaded.value;assert file.page is page and file.suggested_filename=='nasyrtech-workflow-worksheet.txt'
+        path=await file.path();assert path is not None
+        data=path.read_bytes();digest=hashlib.sha256(data).hexdigest();assert (len(data),digest)==ORIGINAL_FILE,'native download differs from immutable original'
+        row['download']={'filename':file.suggested_filename,'bytes':len(data),'sha256':digest}
+    else:await button.click()
+    count,selected,value={'add':(3,'Workflow 3',''),'remove':(1,'Workflow 1','1'),'download':(2,'Workflow 1','50')}[mode]
+    picker=section.locator('.worksheet-picker button[aria-pressed]')
+    await expect(picker).to_have_count(count);await expect(section.get_by_role('button',name=selected,exact=True)).to_have_attribute('aria-pressed','true');await expect(runs).to_have_value(value)
+    gate.set();await page.wait_for_function("document.querySelector('#time-savings').__ntWorksheet?.live===true")
+    await expect(picker).to_have_count(count);await expect(section.locator('.worksheet-result')).to_have_count(count);await expect(runs).to_have_value(value)
+    assert await section.evaluate("s=>__sheetProof.input===s.querySelector('.worksheet-fields input') && __sheetProof.video===s.querySelector('video') && __sheetProof.track===s.querySelector('track')")
+    await section.locator('.worksheet-name input').fill('Post-release edit')
+    await expect(section.locator('.worksheet-result-name strong').filter(has_text=re.compile('^Post-release edit$'))).to_have_count(1)
+    assert await page.evaluate('__sheetProof.events')==[True] and len(downloads)==int(mode=='download'),'not exactly one trusted activation and its expected download count'
+    row.update(trustedButtonClicks=1,rowsAfterRelease=count,selected=selected)
 
 async def run(browser,base,client,mode):
     source,src=asset(client,PATH,'WorksheetIsland'); dest,dst=asset(client,'/contact/','ContactIsland'); source_gate=asyncio.Event(); contact_gate=asyncio.Event(); seen=set(); held=[]; errors=[]; blocked=[]
@@ -40,24 +113,47 @@ async def run(browser,base,client,mode):
             if not ctx.browser or 'closed' in str(e).lower():return
             errors.append(str(e));await r.abort()
     await ctx.route('**/*',guard);await ctx.route_web_socket('**/*',lambda ws:ws.close());await ctx.add_init_script("localStorage.setItem('nasyrtech-optional-counts','off')")
-    p=await ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));row={'case':mode}
+    witness=NavigationBodies(ctx,base);start=witness.mark();row={'case':mode,'documents':{'source':{'verified':False,'state':'UNVERIFIED'}}}
+    ctx.on('page',lambda page:page.on('pageerror',lambda e:errors.append(str(e))))
+    p=await ctx.new_page()
     try:
         await p.goto(base+PATH+Q,wait_until='commit');sec=p.locator('#time-savings');await sec.wait_for()
+        row['documents']['source']=await witness.require(p,base+PATH+Q,source,start)
         if mode=='warm':await expect(p.locator('astro-island:not([ssr]) #time-savings')).to_be_visible()
         else:
             for _ in range(100):
                 if src in held:break
                 await asyncio.sleep(.025)
             assert src in held and await sec.evaluate("s=>s.closest('astro-island').hasAttribute('ssr')"),'worksheet hold did not attach'
-        if mode=='video':
+        if mode in ('add','remove','download'):
+            await cold_control(p,sec,mode,source_gate,row);assert seen=={PATH}
+        elif mode=='video':
+            await sec.locator('track').evaluate('t=>window.beforeCaptions=t')
             await sec.locator('.worksheet-film summary').press('Enter');v=sec.locator('video');await v.evaluate("v=>{window.beforeFilm=v;v.textTracks[0].mode='showing'}");await v.press('Space');await p.wait_for_function('!beforeFilm.paused && beforeFilm.currentTime>1.5 && beforeFilm.textTracks[0].cues?.length>0');row['timeBefore']=await v.evaluate('v=>v.currentTime');source_gate.set();await expect(p.locator('astro-island:not([ssr]) #time-savings')).to_be_visible();await p.wait_for_function("t=>beforeFilm===document.querySelector('.worksheet-film video') && !beforeFilm.paused && beforeFilm.currentTime>t+.4 && beforeFilm.textTracks[0].mode==='showing'",arg=row['timeBefore']);row['timeAfter']=await v.evaluate('v=>v.currentTime');assert seen=={PATH}
+            assert await sec.locator('track').evaluate('t=>t===beforeCaptions'),'caption node replaced'
         else:
             runs=sec.get_by_role('spinbutton',name='Cases per week');await runs.focus();await runs.press('Control+a');await runs.press('5');await runs.press('0');await expect(runs).to_have_value('50');link=sec.get_by_role('link',name='Use in my project brief');await link.focus()
-            if mode=='new-tab':
-                async with ctx.expect_page() as opened:await link.click(modifiers=['Control'])
-                d=await opened.value;assert await d.evaluate('window.opener === null'),'expected an openerless new tab'
+            # A safety check before an unintercepted first popup navigation, NOT its evidence.
+            href=await link.get_attribute('href'); assert href and href.startswith('/contact/?') and not urlsplit(href).netloc
+            assert await link.evaluate('a=>a.href')==base+href,'unsafe resolved contact origin'
+            click_mark=witness.mark()
+            row['documents']['contact']={'verified':False,'state':'UNVERIFIED'}
+            if mode in ('new-tab','middle'):
+                async with ctx.expect_page() as opened:
+                    if mode=='middle':await link.click(button='middle')
+                    else:await link.click(modifiers=['Control'])
+                d=await opened.value;assert d is not p and set(ctx.pages)=={p,d} and p.url==base+PATH+Q,'wrong native tab'
             else:await link.press('Enter');d=p
-            await d.wait_for_url('**/contact/**',wait_until='commit');q=dict(parse_qsl(urlsplit(d.url).query));wid=q.pop('worksheet');assert UUID(wid).version==4 and q==dict(service='ai-automation',offering='workflow-automation',market='toronto',utm_source='linkedin',utm_medium='organic_social',utm_campaign='first-workflow') and urlsplit(d.url).fragment=='project-brief',q
+            await d.wait_for_url('**/contact/**',wait_until='commit');assert d.url==base+href,'first destination differs from the native link'
+            if d is not p:
+                assert await d.evaluate('window.opener === null'),'expected an openerless new tab'
+                cdp=await ctx.new_cdp_session(d)
+                try: history=await cdp.send('Page.getNavigationHistory')
+                finally: await cdp.detach()
+                entries=[e['url'] for e in history['entries'] if urlsplit(e['url']).scheme in ('http','https')]
+                assert entries==[d.url] and history['entries'][history['currentIndex']]['url']==d.url,'not the first HTTP history entry in the new tab'
+            else:assert ctx.pages==[p],'ordinary navigation opened another tab'
+            q=dict(parse_qsl(urlsplit(d.url).query));wid=q.pop('worksheet');assert UUID(wid).version==4 and q==dict(service='ai-automation',offering='workflow-automation',market='toronto',utm_source='linkedin',utm_medium='organic_social',utm_campaign='first-workflow') and urlsplit(d.url).fragment=='project-brief',q
             form=d.locator('#project-brief');note=form.locator('textarea[name=message]');await expect(note).to_have_value(re.compile(r'Route an enquiry\nCases per week = 50,[\s\S]*3 h 30 min released[\s\S]*Prepare a weekly report'))
             actual=await d.evaluate('(k)=>JSON.parse(sessionStorage.getItem(k))',KEY);assert actual['id']==wid and actual['note']==await note.input_value();row.update(worksheet=wid,noteSha256=hashlib.sha256(actual['note'].encode()).hexdigest());await note.fill('My editable enquiry')
             if mode!='warm':
@@ -65,10 +161,14 @@ async def run(browser,base,client,mode):
                     if dst in held:break
                     await asyncio.sleep(.025)
                 assert dst in held and await form.evaluate("s=>s.closest('astro-island').hasAttribute('ssr')")
-            source_gate.set();contact_gate.set();await expect(form.locator('.brief-package-selection')).to_contain_text(re.compile('workflow automation',re.I));await expect(form.locator('.brief-market')).to_contain_text('Toronto, Canada');await expect(form.locator('[name=services]:checked')).to_have_count(1);await expect(form).to_contain_text('linkedin');await expect(note).to_have_value('My editable enquiry');assert seen=={PATH,'/contact/'}
+            source_gate.set();contact_gate.set();await expect(form.locator('.brief-package-selection')).to_contain_text(re.compile('workflow automation',re.I));await expect(form.locator('.brief-market')).to_contain_text('Toronto, Canada');await expect(form.locator('[name=services]:checked')).to_have_count(1);await expect(form).to_contain_text('linkedin');await expect(note).to_have_value('My editable enquiry')
+            assert await d.evaluate("performance.getEntriesByType('navigation').length===1 && performance.getEntriesByType('navigation')[0].type==='navigate' && performance.getEntriesByType('navigation')[0].redirectCount===0"),'not the first native navigation'
+            row['handoff']={'tab':'same' if d is p else 'new','editedNoteRetained':True,'relativeLink':True}
+            row['documents']['contact']=await witness.require(d,d.url,dest,click_mark)
+            assert set(row['documents'])=={'source','contact'} and (seen=={PATH,'/contact/'} or (d is not p and seen=={PATH}))
         assert not errors,errors;assert not any(m=='POST' and path=='/api/assistant/leads' for m,path in blocked);row['ok']=True
-    except Exception as ex:row.update(ok=False,error=str(ex)[:900])
-    finally:source_gate.set();contact_gate.set();row.update(held=held,errors=errors,blockedBeforeNetwork=blocked);await ctx.close()
+    except Exception as ex:row.update(ok=False,error=repr(ex)[:900])
+    finally:source_gate.set();contact_gate.set();row.update(held=held,errors=errors,blockedBeforeNetwork=blocked,interceptedExactDocuments=sorted(seen));await ctx.close()
     return row
 
 async def main(a):
@@ -81,4 +181,4 @@ async def main(a):
             finally:await b.close()
     report={'buildId':receipt['buildId'],'revision':receipt['sourceRevision'],'rows':rows,'ok':all(r['ok'] for r in rows)};print(json.dumps(report,indent=2));return 0 if report['ok'] else 1
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--package',type=Path,required=True);ap.add_argument('--port',type=int,required=True);ap.add_argument('--chrome',default='C:/Program Files/Google/Chrome/Application/chrome.exe');ap.add_argument('--cases',nargs='+',choices=['cold','warm','new-tab','video'],default=['cold','warm','new-tab','video']);raise SystemExit(asyncio.run(main(ap.parse_args())))
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--package',type=Path,required=True);ap.add_argument('--port',type=int,required=True);ap.add_argument('--chrome',default='C:/Program Files/Google/Chrome/Application/chrome.exe');ap.add_argument('--cases',nargs='+',choices=CASES,default=CASES);raise SystemExit(asyncio.run(main(ap.parse_args())))

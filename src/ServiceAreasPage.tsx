@@ -20,5 +20,5 @@ export function MarketHeroImage({ slug, alt, atlas = false }: { slug: string; al
 }
 
 export default function ServiceAreasPage() {
-  return <div className="service-area-page"><ServiceAreaAtlas/><CityDirectory/></div>;
+  return <div className="service-area-page"><ServiceAreaAtlas sourcePreview/><CityDirectory/></div>;
 }

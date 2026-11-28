@@ -10,8 +10,13 @@ ORIGIN = 'http://atlas.invalid'
 AREAS = '/service-areas/'
 LINK = '.market-atlas-intro .atlas-guide-link'
 DIRECTORY = '#markets .directory-country li a'
+SCENARIOS = ('preboot-flat', 'leaf-flat', 'new-tab', 'ordinary', 'middle', 'no-js')
+CITY_STATE = r'''s=>({slug:s.querySelector('select').value, href:s.querySelector('.atlas-guide-link').getAttribute('href'),
+  name:s.querySelector('.atlas-guide-link').getAttribute('aria-label'), place:s.querySelector('[aria-live] span').textContent,
+  focus:s.querySelector('[aria-live] strong').textContent, coordinates:s.querySelector('.atlas-point-source').textContent.replace(/\s+/g,' ').trim(),
+  citation:s.querySelector('.atlas-point-source').getAttribute('href')})'''
 
-async def run(chrome, fixture):
+async def run(chrome, fixture, scenarios):
     expected = {m['slug']: m for m in fixture['expected']}
     all_links = [m['href'] for m in expected.values()]
     assert len(set(all_links)) == len(all_links) == 41
@@ -30,15 +35,17 @@ async def run(chrome, fixture):
                     if (u.scheme+'://'+u.netloc != ORIGIN or req.method != 'GET'):
                         denied.append(req.url); return await route.abort()
                     if req.resource_type == 'document' and u.path in fixture['pages']:
-                        html = '<!doctype html><body data-page-kind="service-areas"><main id="main">'+fixture['pages'][u.path]+'</main>'
+                        html = '<!doctype html><head><style>'+fixture['css']+'</style></head><body data-page-kind="service-areas"><main id="main">'+fixture['pages'][u.path]+'</main>'
                         if u.path == AREAS:
                             html += '<script>'+fixture['prelude']+'</script><script type="module" src="/__atlas/entry.js"></script>'
                         return await route.fulfill(body=html+'</body>', content_type='text/html; charset=utf-8')
                     if u.path.startswith('/__atlas/'):
                         name = u.path.split('/')[-1]
-                        if name == fixture['leaf']:
+                        if name == ('entry.js' if action == 'preboot-flat' else fixture['leaf']):
                             held.set(); await release.wait()
                         return await route.fulfill(body=fixture['assets'][name], content_type='text/javascript')
+                    if u.path == '/images/locations/world-land.svg':
+                        return await route.fulfill(path=ROOT/'public/images/locations/world-land.svg', content_type='image/svg+xml')
                     if req.resource_type in ('image','font','media'):
                         return await route.fulfill(status=204)
                     denied.append(u.path); await route.abort()
@@ -49,15 +56,14 @@ async def run(chrome, fixture):
                 link = page.locator(LINK)
                 async def state(slug):
                     m=expected[slug]
-                    actual=await page.locator('.market-atlas-intro').evaluate('''s=>({
-                      slug:s.querySelector('select').value, href:s.querySelector('.atlas-guide-link').getAttribute('href'),
-                      name:s.querySelector('.atlas-guide-link').getAttribute('aria-label'),
-                      place:s.querySelector('[aria-live] span').textContent,focus:s.querySelector('[aria-live] strong').textContent})''')
+                    actual=await page.locator('.market-atlas-intro').evaluate(CITY_STATE)
                     assert actual==m, (action,actual,m)
                 async def directory():
                     assert await page.locator(DIRECTORY).evaluate_all("els=>els.map(a=>a.getAttribute('href'))") == all_links
                 try:
-                    await page.goto(ORIGIN+AREAS,wait_until='domcontentloaded'); await directory()
+                    await page.goto(ORIGIN+AREAS,wait_until='commit' if action=='preboot-flat' else 'domcontentloaded')
+                    if action=='preboot-flat': await page.wait_for_function("document.readyState !== 'loading'")
+                    await directory()
                     if not js:
                         assert not await page.locator('#atlas-city').is_visible(); assert await link.is_visible()
                         await state('toronto')
@@ -65,6 +71,29 @@ async def run(chrome, fixture):
                         assert page.url==ORIGIN+expected['dubai']['href']; return
                     await asyncio.wait_for(held.wait(),5)
                     assert not await page.locator('[data-astro-surface] .market-atlas-intro').count()
+                    if action in ('preboot-flat','leaf-flat'):
+                        flat=page.get_by_role('button',name='Flat map',exact=True)
+                        assert await flat.is_enabled()
+                        await flat.focus(); await page.evaluate("window.atlasScrollKeys=[];document.addEventListener('keydown',e=>atlasScrollKeys.push([e.key,e.defaultPrevented]))")
+                        for key in ('ArrowDown','Home','End'): await page.keyboard.press(key)
+                        assert await page.evaluate('atlasScrollKeys')==[[k,False] for k in ('ArrowDown','Home','End')]
+                        if action=='preboot-flat': await flat.click()
+                        else: await flat.press('Space')
+                        viewport=page.locator('.market-atlas-intro .atlas-viewport')
+                        assert await viewport.get_attribute('data-mode')=='map' and await flat.get_attribute('aria-pressed')=='true'
+                        assert await viewport.get_attribute('data-ready')=='false' and await viewport.locator('.atlas-flat-land').count()==1
+                        await page.select_option('#atlas-city','dubai');await state('dubai')
+                        focused=page.locator('.atlas-point-source') if action=='preboot-flat' else flat
+                        await focused.focus()  # deliberately never navigate the external citation
+                        await page.evaluate('''() => {window.firstAtlas=[];const state='''+CITY_STATE+''';const append=Node.prototype.appendChild;
+                          Node.prototype.appendChild=function(n){const r=append.call(this,n);if(n.matches?.('.market-atlas-intro')&&n.isConnected) firstAtlas.push([n.querySelector('.atlas-viewport').dataset.mode,state(n)]);return r;};}''')
+                        release.set()
+                        await page.locator('[data-astro-surface="ready"] .market-atlas-intro').wait_for()
+                        assert await page.evaluate('firstAtlas')==[['map',expected['dubai']]]
+                        assert await focused.evaluate('el=>el===document.activeElement');await state('dubai')
+                        await viewport.scroll_into_view_if_needed();await page.wait_for_function('''()=>document.querySelector('.market-atlas-intro .atlas-viewport[data-mode="map"][data-ready="true"] canvas')!==null''')
+                        assert await viewport.locator('canvas').evaluate('''c=>{const b=c.getContext('2d');return b&&c.width>1&&c.height>1&&b.getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)}'''), 'real Fabric canvas must draw'
+                        return
                     await page.select_option('#atlas-city','dubai')
                     if action=='ordinary':
                         await link.click(); assert page.url==ORIGIN+expected['dubai']['href']
@@ -102,7 +131,7 @@ async def run(chrome, fixture):
                 finally:
                     release.set(); await ctx.close()
                     assert not denied and not errors,(action,denied,errors)
-            for action in ('new-tab','ordinary','middle','no-js'):
+            for action in scenarios:
                 await scenario(action); print(action+': passed',flush=True)
         finally: await browser.close()
 
@@ -111,6 +140,8 @@ if __name__=='__main__':
     args.add_argument('--chrome',default='C:/Program Files/Google/Chrome/Application/chrome.exe')
     args.add_argument('--lock',type=Path,default=ROOT.parent/'evidence/astra-r2/browser-lab.lock')
     args.add_argument('--reviewed',action='store_true',help='negative control: use the 3c86c35 atlas and its missing prelude in memory')
+    args.add_argument('--baseline-06adced',action='store_true',help='replay the independently reviewed atlas and parser in memory')
+    args.add_argument('--scenario',choices=SCENARIOS,action='append',help='limit replay to named scenarios (repeatable)')
     a=args.parse_args()
-    f=json.loads(subprocess.check_output(['node','tests/astro/atlas_first_fixture.mjs']+(['--reviewed'] if a.reviewed else []),cwd=ROOT))
-    with browser_lock(a.lock,timeout=25): asyncio.run(run(a.chrome,f))
+    f=json.loads(subprocess.check_output(['node','tests/astro/atlas_first_fixture.mjs']+(['--reviewed'] if a.reviewed else [])+(['--baseline-06adced'] if a.baseline_06adced else []),cwd=ROOT))
+    with browser_lock(a.lock,timeout=25): asyncio.run(run(a.chrome,f,a.scenario or SCENARIOS))

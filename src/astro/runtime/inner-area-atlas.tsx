@@ -7,13 +7,16 @@ import { AnimatedWords } from '../WordMotion';
 import { PhysicsLink } from '../../PhysicsControl';
 import { marketCountries, marketPath, markets } from '../../market-index';
 
-export default function ServiceAreaAtlas() {
-  const [mode, setMode] = useState<AtlasMode>('globe');
+const sourcePage = () => typeof document === 'undefined' ? null : document.querySelector<HTMLElement>('.service-area-page');
+const citationHref = (slug: string) => `https://www.geonames.org/${marketCoordinates[slug].geoname}/`;
+
+export default function ServiceAreaAtlas({ sourcePreview = false }: { sourcePreview?: boolean } = {}) {
+  const [mode, setMode] = useState<AtlasMode>(() => sourcePage()?.dataset.atlasMode === 'map' ? 'map' : 'globe');
   const [globeAvailable, setGlobeAvailable] = useState(true);
   const [selected, setSelected] = useState<AtlasSelection<string>>(() => {
     // The source atlas is detached before the live tree is rendered. Its page
     // survives the swap and carries only the visitor's most recent native choice.
-    const city = typeof document !== 'undefined' && document.querySelector<HTMLElement>('.service-area-page')?.dataset.atlasCity;
+    const city = sourcePage()?.dataset.atlasCity;
     return city && markets.some(item => item.slug === city) ? {id: city, visits: 1} : {id: 'toronto', visits: 0};
   });
   const select = useCallback((id: string) => setSelected(previous => ({id, visits: previous.visits + 1})), []);
@@ -21,8 +24,11 @@ export default function ServiceAreaAtlas() {
   const market = markets.find(item => item.slug === selected.id)!;
   const point = marketCoordinates[market.slug];
   useEffect(() => {
-    if ((navigator as Navigator & {connection?: {saveData: boolean}}).connection?.saveData) setMode('map');
+    if (!sourcePage()?.dataset.atlasMode && (navigator as Navigator & {connection?: {saveData: boolean}}).connection?.saveData) setMode('map');
   }, []);
+
+  const viewport = (kind: AtlasMode) => <AtlasViewport cities={marketMapCities} geography={marketGeography} offsets={marketLabelOffsets}
+    name="Service area" mode={kind} selected={selected} onSelect={select} onGlobeUnavailable={showFlatMap}/>;
 
   return <section className="section locations-page locations-intro market-atlas-intro" aria-labelledby="service-atlas-title">
     <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Service areas</span></nav>
@@ -34,13 +40,13 @@ export default function ServiceAreaAtlas() {
         </div>
         <div className="atlas-chart">
           <div className="atlas-tools market-map-control" role="group" aria-label="Map view">
-            <button type="button" disabled={!globeAvailable} aria-pressed={mode === 'globe'} onClick={() => setMode('globe')}><GlobeHemisphereWest size={17} aria-hidden="true"/>Globe</button>
-            <button type="button" aria-pressed={mode === 'map'} onClick={() => setMode('map')}><MapTrifold size={17} aria-hidden="true"/>Flat map</button>
+            <button type="button" data-atlas-mode="globe" disabled={!globeAvailable} aria-pressed={mode === 'globe'} onClick={() => setMode('globe')}><GlobeHemisphereWest size={17} aria-hidden="true"/>Globe</button>
+            <button type="button" data-atlas-mode="map" aria-pressed={mode === 'map'} onClick={() => setMode('map')}><MapTrifold size={17} aria-hidden="true"/>Flat map</button>
           </div>
-          <AtlasViewport cities={marketMapCities} geography={marketGeography} offsets={marketLabelOffsets} name="Service area"
-            mode={mode} selected={selected} onSelect={select} onGlobeUnavailable={showFlatMap}/>
+          {viewport(mode)}
+          {sourcePreview && <template data-atlas-alternate="">{viewport('map')}</template>}
           <div className="atlas-chart-caption"><span className="market-map-control"><ArrowsOutCardinal size={15} aria-hidden="true"/>{mode === 'globe' ? 'Drag to rotate' : 'Select a city'}</span>
-            <a className="atlas-point-source" href={'https://www.geonames.org/' + point.geoname + '/'}>{coordinateLabel(point)} <span>· GeoNames</span><span className="sr-only">, {market.city} coordinates</span></a>
+            <a className="atlas-point-source" href={citationHref(market.slug)}><span data-atlas-coordinates="">{coordinateLabel(point)}</span> <span>· GeoNames</span><span className="sr-only">, {market.city} coordinates</span></a>
           </div>
         </div>
       </div>
@@ -50,7 +56,10 @@ export default function ServiceAreaAtlas() {
           <select id="atlas-city" value={selected.id} onChange={event => select(event.target.value)}>
             {marketCountries.map(country => <optgroup key={country} label={country}>
               {markets.filter(item => item.country === country).map(item => <option key={item.slug} value={item.slug}
-                data-guide={marketPath(item.slug)} data-focus={item.focus}>{item.city}</option>)}
+                data-guide={marketPath(item.slug)} data-focus={item.focus}
+                data-coordinates={sourcePreview ? coordinateLabel(marketCoordinates[item.slug]) : undefined}
+                data-citation={sourcePreview ? citationHref(item.slug) : undefined}
+                data-marker={sourcePreview ? markets.indexOf(item) : undefined}>{item.city}</option>)}
             </optgroup>)}
           </select>
         </div>

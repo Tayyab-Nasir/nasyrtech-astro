@@ -1,7 +1,29 @@
 import { enhance } from './surface';
-import { installPrivacyChoices } from '../native/privacy-controls';
 
 const installed = new WeakSet<Element>();
+
+// This preflight only refuses work; the optional reader must still authorize the sender.
+function offerCounts(page: string) {
+  let choiceModule: Promise<typeof import('../../analytics-choice')> | undefined;
+  let started = false;
+  async function check() {
+    if (started) return;
+    try {
+      const browser = navigator as Navigator & {globalPrivacyControl?: boolean};
+      if (browser.globalPrivacyControl === true || browser.doNotTrack === '1' ||
+          window.__ntCountsWriteFailed || localStorage.getItem('nasyrtech-optional-counts') === 'off') return;
+      const {browserChoice} = await (choiceModule ??= import('../../analytics-choice'));
+      if (started || browserChoice() !== 'on') return;
+      started = true;
+      const {installSiteCounts} = await import('../../SiteAnalytics');
+      installSiteCounts(page); // Rechecks permission after the download.
+    } catch { /* Blocked preference or sender: omit counts, never retry an import. */ }
+  }
+  window.addEventListener('pageshow', check);
+  window.addEventListener('storage', check);
+  window.addEventListener('nt:optional-counts-change', check);
+  void check();
+}
 
 export function installAssistant() {
   const shell = document.querySelector('#root > [data-motion]');
@@ -12,16 +34,21 @@ export function installAssistant() {
   // Keep the client root inside the same inert/aria-hidden shell as the original.
   const slot = document.createElement('span');
   shell.insertBefore(slot, shell.querySelector(':scope > #site-menu'));
-  // Exclude the rendered legal/error document even if its static file is served under an alias.
-  const kind = document.body.dataset.pageKind;
-  const path = kind === 'not-found' ? '/404/' : kind === 'privacy' ? '/privacy-policy/' :
-    kind === 'terms' ? '/terms-and-conditions/' : location.pathname.replace(/\/?$/, '/');
   enhance(slot, async () => {
-    const [{default: React}, {default: AssistantLauncher}, {SiteAnalytics}] = await Promise.all([
-      import('react'), import('../../AssistantLauncher'), import('../../SiteAnalytics'),
+    const [{default: React}, {default: AssistantLauncher}] = await Promise.all([
+      import('react'), import('../../AssistantLauncher'),
     ]);
-    return ({intro}) => React.createElement(SiteAnalytics, {page: path, children: React.createElement(AssistantLauncher, {ready: !intro})});
+    return ({intro}) => React.createElement(AssistantLauncher, {ready: !intro});
   }, 'now');
 
-  if (kind === 'privacy') installPrivacyChoices();
+  const kind = document.body.dataset.pageKind;
+  if (kind === 'privacy') {
+    // The published controls have already bound in the parser. Standalone shells
+    // without that prelude can bind them independently of the launcher.
+    if (document.querySelector('#analytics .counts-settings:not([data-privacy-ready="true"])')) {
+      void import('../native/privacy-controls').then(m => m.installPrivacyChoices()).catch(() => {});
+    }
+  } else if (kind !== 'terms' && kind !== 'not-found') {
+    offerCounts(location.pathname.replace(/\/?$/, '/'));
+  }
 }
