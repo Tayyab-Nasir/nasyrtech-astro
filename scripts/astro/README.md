@@ -19,6 +19,7 @@ These commands are for the local migration review PC and **are not build depende
 
 ```sh
 python -B tests/astro/compare_public.py
+python -B tests/astro/review_http.py     # all documents and linked JS/CSS, listener PID and actual byte hashes
 python -B tests/astro/replay_slice.py --only conversion
 python -B tests/astro/replay_slice.py --only pricing-keyboard
 # Optional independent readback again after a conversion:

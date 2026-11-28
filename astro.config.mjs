@@ -1,16 +1,13 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import { cp } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { join } from 'node:path';
+import { publishAssets } from './scripts/astro/public-assets.mjs';
 
 const publicSource = fileURLToPath(new URL('./public/', import.meta.url));
 const sourceAssets = {
   name: 'published-source-assets',
   hooks: { 'astro:build:done': async ({ dir }) => {
-    // The tracked single-URL legacy sitemap is only a placeholder. The real
-    // Astro endpoint owns this name. Every other public file is copied as-is.
-    await cp(publicSource, fileURLToPath(dir), { recursive: true, filter: path => path !== join(publicSource, 'sitemap.xml') });
+    await publishAssets(publicSource, fileURLToPath(dir));
   } },
 };
 
