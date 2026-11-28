@@ -48,6 +48,18 @@ const worksheet = page.path === '/services/workflow-automation/' ? offeringConta
             } else if (event.button !== 0) return;
             event.preventDefault();
             event.stopPropagation();
+            // On the canonical SSR page, reselecting its current tab needs no
+            // new content. Commit the same URL as the live select() now, not
+            // after hydration. This selection also resets any queued compare
+            // or different tab: the visible, collapsed offer is the final one.
+            if (button.getAttribute('aria-selected') === 'true') {
+              const path = entry.querySelector('#pricing-plan-panel')?.dataset.pricingPath;
+              if (path) {
+                history.replaceState(null, '', path);
+                pending.length = 0;
+                return;
+              }
+            }
             pending.push(button.id || null); // The comparison button has no id.
           }
           entry.addEventListener('click', capture, true);
@@ -65,5 +77,5 @@ const worksheet = page.path === '/services/workflow-automation/' ? offeringConta
     </script><PricingIsland client:pricing={JSON.stringify({index:pricingIndex,integrity:nativePricingIntegrity()})} /></div>}
   {page.kind === 'contact' && <ContactIsland client:load />}
   {worksheet && <WorksheetIsland contact={worksheet} client:load />}
-  {page.kind === 'home' && <ContactIsland client:visible={{rootMargin:'200px'}} />}
+  {page.kind === 'home' && <ContactIsland client:load />}
 </Site>

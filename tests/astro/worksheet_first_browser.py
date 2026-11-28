@@ -48,38 +48,92 @@ class NavigationBodies:
 
     async def require(self, page, url, expected, mark, *, native_popup=False):
         target = urldefrag(url).url
+        main_frame = page.main_frame
         def belongs(obj):
-            try: return obj.frame is page.main_frame
+            try: return obj.frame is main_frame
             except Exception as ex: raise AssertionError('UNVERIFIED: navigation frame unavailable') from ex
-        reqs = [r for r in self.requests[mark[0]:] if belongs(r)]
-        matches = [(r,b) for r,b in self.responses[mark[1]:] if belongs(r)]
+        def observations():
+            # Read from the gesture mark, never from a counter taken after an await.
+            assert page.main_frame is main_frame, 'native main frame changed'
+            reqs = [r for r in self.requests[mark[0]:] if belongs(r)]
+            matches = [(r,b) for r,b in self.responses[mark[1]:] if belongs(r)]
+            assert len(matches) <= 1, 'multiple main-document responses; cannot substitute a later navigation'
+            assert len(reqs) <= 1, 'ambiguous or repeated native document navigation'
+            if reqs and matches:
+                assert reqs[0] is matches[0][0].request, 'response is not the observed main-document request'
+            req = matches[0][0].request if matches else (reqs[0] if reqs else None)
+            if req is not None:
+                assert req.url == target and req.method == 'GET', 'wrong native document destination/method'
+                assert req.redirected_from is None and req.redirected_to is None, 'redirected native document'
+            return reqs, matches
+
+        initial, matches = observations()
         if not matches and native_popup:
             assert urlsplit(target).path == '/contact/' and self.base == urlsplit(target).scheme+'://'+urlsplit(target).netloc
-            assert not reqs or (len(reqs)==1 and reqs[0].method=='GET' and reqs[0].url==target and not reqs[0].redirected_from and not reqs[0].redirected_to)
-            assert (await page.evaluate('window.opener === null')) and page.url==url
-            nav=await page.evaluate("performance.getEntriesByType('navigation').map(n=>[n.name,n.type,n.redirectCount,n.responseStatus,n.workerStart,n.decodedBodySize])")
-            assert len(nav)==1 and urldefrag(nav[0][0]).url==target and nav[0][1:5]==['navigate',0,200,0] and nav[0][5]==len(expected),nav
-            cd=await page.context.new_cdp_session(page);await cd.send('Page.enable');frame=(await cd.send('Page.getFrameTree'))['frameTree']['frame']
-            assert not frame.get('unreachableUrl') and urldefrag(frame['url']).url==target and frame['mimeType']=='text/html' and 'parentId' not in frame
-            history=await cd.send('Page.getNavigationHistory'); actual=[x for x in history['entries'] if x['url']!='about:blank']
-            assert len(actual)==1 and actual[0]['url']==url and actual[0]['transitionType']=='link' and history['entries'][history['currentIndex']]['id']==actual[0]['id'],history
-            # Prove the bytes Chromium already holds, not a replacement GET. Disconnect
-            # this fully settled tab and forbid new main documents; never reload or seek.
-            await cd.send('Network.enable');await cd.send('Network.emulateNetworkConditions',{'offline':True,'latency':0,'downloadThroughput':0,'uploadThroughput':0}); n=len(self.requests),len(self.responses)
+            assert (await page.evaluate('window.opener === null')) and page.url == url
+            nav = await page.evaluate("performance.getEntriesByType('navigation').map(n=>[n.name,n.type,n.redirectCount,n.responseStatus,n.workerStart,n.decodedBodySize])")
+            assert len(nav)==1 and urldefrag(nav[0][0]).url==target and nav[0][1:5]==['navigate',0,200,0] and nav[0][5]==len(expected), nav
+            cd = await page.context.new_cdp_session(page)
+
+            # CDP can see a *new* navigation even when Playwright missed the first
+            # request. Never mistake that later pair for delayed delivery of the first.
+            commits, document_requests = [], []
+            def committed(event):
+                f = event['frame']
+                if 'parentId' not in f: commits.append((f.get('id'), f.get('loaderId')))
+            def requested(event):
+                if event.get('type') == 'Document': document_requests.append(event.get('frameId'))
+            cd.on('Page.frameNavigated', committed)
+            cd.on('Network.requestWillBeSent', requested)
+
+            async def document_identity():
+                frame = (await cd.send('Page.getFrameTree'))['frameTree']['frame']
+                assert not frame.get('unreachableUrl') and urldefrag(frame['url']).url==target and frame['mimeType']=='text/html' and 'parentId' not in frame
+                assert frame.get('id') and frame.get('loaderId'), 'UNVERIFIED: missing main frame or document loader identity'
+                return frame['id'], frame['loaderId']
+
+            async def entry_id():
+                history = await cd.send('Page.getNavigationHistory')
+                actual = [x for x in history['entries'] if x['url'] != 'about:blank']
+                assert len(actual)==1 and actual[0]['url']==url and actual[0]['transitionType']=='link' and history['entries'][history['currentIndex']]['id']==actual[0]['id'], history
+                return actual[0]['id']
+
             try:
-                content=await cd.send('Page.getResourceContent',{'frameId':frame['id'],'url':target}); body=base64.b64decode(content['content'],validate=True) if content['base64Encoded'] else content['content'].encode('utf8')
-                assert body==expected and n==(len(self.requests),len(self.responses)) and await page.evaluate("performance.getEntriesByType('navigation').length") == 1,'first native document did not match the package offline'
-            finally:await cd.detach()
-            return {'verified':True,'witness':'Chrome first navigation + offline loaded document bytes','url':target,'status':200,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
+                await cd.send('Page.enable')
+                identity = await document_identity()
+                first_entry = await entry_id()
+                await cd.send('Network.enable')
+                await cd.send('Network.emulateNetworkConditions', {'offline':True,'latency':0,'downloadThroughput':0,'uploadThroughput':0})
+                # Only the existing, disconnected resource. No reload, navigation or GET.
+                cache_error = 'empty CDP result'
+                try:
+                    content = await cd.send('Page.getResourceContent', {'frameId':identity[0], 'url':target})
+                except Exception as ex:
+                    content = None
+                    cache_error = str(ex)
+                assert await page.evaluate("performance.getEntriesByType('navigation').length") == 1
+                assert await entry_id() == first_entry, 'first native history entry changed'
+                assert await document_identity() == identity, 'first native frame/loader changed'
+            finally:
+                await cd.detach()
+            # Detach itself can yield a real response. No await on the cached return path.
+            reqs, matches = observations()
+            assert all(c == identity for c in commits) and identity[0] not in document_requests and None not in document_requests, 'ambiguous main-document navigation during offline observation'
+            assert page.url == url, 'native tab changed destination'
+            if not matches:
+                assert len(reqs) == len(initial), 'unpaired main-document request while observing cached bytes'
+                if content is None: raise AssertionError('UNVERIFIED: offline document content unavailable: '+cache_error)
+                body = base64.b64decode(content['content'],validate=True) if content['base64Encoded'] else content['content'].encode('utf8')
+                assert body == expected, 'first native document did not match the package offline'
+                return {'verified':True,'witness':'Chrome first navigation + offline loaded document bytes','url':target,'status':200,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
         if not matches: raise AssertionError('UNVERIFIED: no first main-document browser response for this native tab')
-        assert len(matches)==1, 'multiple main-document responses; cannot substitute a later navigation'
-        response, pending = matches[0]; req = response.request
-        assert not reqs or (len(reqs)==1 and reqs[0] is req), 'ambiguous or repeated native document navigation'
-        assert req.url == response.url == target and req.method == 'GET', 'wrong native document destination/method'
-        assert req.redirected_from is None and req.redirected_to is None, 'redirected native document'
+        response, pending = matches[0]
+        assert response.url == target, 'wrong native document destination'
         assert response.status==200 and not response.from_service_worker and response.headers.get('content-type','').split(';')[0].lower()=='text/html', 'not an unmodified HTTP 200 HTML document'
         if pending is None: raise AssertionError('UNVERIFIED: no authorized first response body')
         body, error = await pending
+        observations()  # A second main navigation or redirect during body() invalidates this proof.
+        if native_popup: assert page.url == url, 'native tab changed destination'
         if body is None: raise AssertionError('UNVERIFIED: first native response body unavailable: '+str(error))
         assert body == expected, 'first native document bytes differ from the named package'
         return {'verified':True,'witness':'browser-context response.body','url':target,'status':response.status,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}

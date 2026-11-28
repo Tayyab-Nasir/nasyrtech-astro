@@ -138,3 +138,125 @@ test('no JavaScript leaves the original brand offer and native tier links withou
   assert.equal(doc.querySelector('#pricing-plan-panel').getAttribute('aria-labelledby'),'pricing-service-brand-strategy');
   assert.equal(doc.querySelector('.pricing-plan.is-featured a').getAttribute('href'),'/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief');
 });
+
+// The existing press() models the UA's uncancelled Enter/Space click. Observe the
+// selected state and native URLs immediately, without sleeps or ready-status polling.
+const brandPath='/pricing/?category=branding-design&service=brand-strategy#packages';
+const brandContact='/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief';
+function observeHistory(w){
+  const writes=[];
+  const replace=w.history.replaceState.bind(w.history);
+  w.history.replaceState=(state,title,url)=>{writes.push(String(url));return replace(state,title,url);};
+  return writes;
+}
+for(const [phase,control,activation] of [
+  ['parser','#pricing-category-0','Enter'], ['held','#pricing-category-0','Enter'],
+  ['held','#pricing-service-brand-strategy',' '], ['parser','#pricing-category-0','Home'],
+  ['held','#pricing-service-brand-strategy','pointer'],
+]){
+  test(`selected cold ${control} ${JSON.stringify(activation)} publishes the URL in the ${phase} phase`,async t=>{
+    const {$,w,start,press,click,mount}=await fixture(t);
+    if(phase==='held')start();
+    const tab=$(control),quote=$('.pricing-plan.is-featured a');
+    const writes=observeHistory(w),length=w.history.length;
+    assert.equal(tab.getAttribute('aria-selected'),'true');
+    assert.equal(w.location.href,canonical,'a passive visit must remain canonical');
+    assert.equal(quote.getAttribute('href'),brandContact);
+    if(activation==='pointer')click(tab);else press(tab,activation);
+    assert.equal(tab.getAttribute('aria-selected'),'true');
+    assert.equal(w.location.pathname+w.location.search+w.location.hash,brandPath,'selected before hydration: URL must already identify the offer');
+    assert.equal($('#pricing-plan-panel').getAttribute('aria-labelledby'),'pricing-service-brand-strategy');
+    assert.equal(quote.getAttribute('href'),brandContact);
+    await mount();
+    assert.equal(w.location.pathname+w.location.search+w.location.hash,brandPath);
+    assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact);
+    assert.deepEqual(writes,[brandPath],'one activation must not replay a second replace');
+    assert.equal(w.history.length,length,'selection replaces, never pushes');
+  });
+}
+
+test('cold reselect supersedes pending selections and compare, but not a later compare',async t=>{
+  const {$,w,press,start,mount}=await fixture(t);start();
+  const compare=$('.pricing-compare-toggle'),brand=$('#pricing-category-0');
+  press(compare,' ');press($('#pricing-category-1'),'Enter');
+  assert.equal(w.location.href,canonical,'do not publish a new offer while old native tiers are on screen');
+  assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact);
+  const writes=observeHistory(w);
+  press(brand,'Enter');
+  assert.equal(w.location.pathname+w.location.search+w.location.hash,brandPath);
+  press(compare,' ');await mount();
+  assert.equal($('#pricing-category-0').getAttribute('aria-selected'),'true');
+  assert.equal(compare.getAttribute('aria-expanded'),'true');
+  assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact);
+  assert.deepEqual(writes,[brandPath],'no older queued action changes the later explicit selection');
+});
+
+test('hydration never overwrites a later native fragment after a cold reselect',async t=>{
+  const {$,w,press,mount}=await fixture(t);const length=w.history.length;
+  press($('#pricing-category-0'),'Enter');
+  assert.equal(w.history.length,length);
+  w.location.hash='faq'; // Native fragment navigation after the activation creates an entry.
+  await mount();assert.equal(w.location.hash,'#faq');assert.equal(w.history.length,length+1);
+  const back=new Promise(resolve=>w.addEventListener('popstate',resolve,{once:true}));
+  w.history.back();await back;
+  assert.equal(w.location.pathname+w.location.search+w.location.hash,brandPath);
+});
+
+test('selected tab remains passive on focus, Tab, modified or nonprimary activation, and mount',async t=>{
+  const {$,w,start,key,click,mount}=await fixture(t);start();
+  const tab=$('#pricing-category-0'),writes=observeHistory(w);tab.focus();
+  for(const [k,mod] of [['Tab',{}],['Home',{ctrlKey:true}],['Enter',{altKey:true}]])assert.equal(key(tab,k,mod),true);
+  for(const mod of [{ctrlKey:true},{metaKey:true},{shiftKey:true},{altKey:true},{button:1},{button:2}])assert.equal(click(tab,mod),true);
+  await mount();assert.equal(w.location.href,canonical);assert.deepEqual(writes,[]);
+});
+
+const journeyFamilies=[['branding-design','brand-strategy'],['websites-ecommerce','website-design'],['apps-products','product-discovery'],['marketing-growth','seo'],['animation-video','2d-animation'],['games-experiences','game-concepts'],['ai-automation','custom-ai-solutions']];
+for(const phase of ['parser','held','live'])test(`frozen keyboard sequence: all categories, tiers, roving focus (${phase})`,async t=>{
+  const {$,w,start,press,mount}=await fixture(t);
+  if(phase==='held')start();else if(phase==='live')await mount();
+  const length=w.history.length;
+  assert.equal(w.document.querySelectorAll('.pricing-category-tabs [role=tab]').length,journeyFamilies.length);
+  for(const [i,[category,service]] of journeyFamilies.entries()){
+    const tab=$(`#pricing-category-${i}`);
+    if(i===0&&phase!=='live')press(tab,'Enter');else await act(async()=>press(tab,'Enter'));
+    // Same ordering as journeys.py: no wait for mount/URL before reading selected tab + URL.
+    assert.equal(tab.getAttribute('aria-selected'),'true');
+    assert.equal(w.location.pathname+w.location.search+w.location.hash,`/pricing/?category=${category}&service=${service}#packages`);
+    assert.equal($('#pricing-plan-panel').getAttribute('aria-labelledby'),`pricing-service-${service}`);
+    const cards=[...w.document.querySelectorAll('.pricing-plan')];assert.equal(cards.length,3);
+    for(const card of cards)assert.equal(card.querySelector('a').getAttribute('href'),`/contact/?service=${category}&offering=${service}&package=${card.querySelector('h4').textContent}#project-brief`);
+    if(i===0&&phase!=='live')await mount();
+  }
+  for(const [from,key,destination] of [
+    ['#pricing-category-6','Home','pricing-category-0'],['#pricing-category-0','End','pricing-category-6'],
+    ['#pricing-category-6','ArrowRight','pricing-category-0'],['#pricing-service-brand-strategy','End','pricing-service-art-direction'],
+    ['#pricing-service-art-direction','Home','pricing-service-brand-strategy'],
+  ]){
+    await act(async()=>press($(from),key));
+    assert.equal(w.document.activeElement.id,destination);assert.equal($(`#${destination}`).getAttribute('aria-selected'),'true');
+  }
+  assert.equal(w.location.pathname+w.location.search+w.location.hash,brandPath);assert.equal(w.history.length,length);
+});
+
+for(const assetOK of [true,false])test(`native query with market and campaign: ${assetOK?'available':'missing'} dynamic offer`,async t=>{
+  const tags='&utm_source=linkedin&utm_medium=organic_social&utm_campaign=website_redesign_brief';
+  const search=query+tags+'#packages';const asset=Promise.withResolvers();
+  const {$,entry,w,start,press,mount}=await fixture(t,search,()=>asset.promise);
+  const link=()=>$('.pricing-plan.is-featured a').getAttribute('href');
+  const contact='/contact/?service=websites-ecommerce&offering=website-design&package=Complete&market=toronto'+tags+'#project-brief';
+  const nativeSettled=new Promise(resolve=>{
+    const observer=new w.MutationObserver(()=>{if($('.pricing-compare-toggle').disabled){observer.disconnect();resolve();}});
+    observer.observe(entry,{subtree:true,attributes:true,attributeFilter:['disabled']});
+  });
+  start();assert.equal(entry.inert,true);
+  asset.resolve(assetOK?{ok:true,json:async()=>({slug:'website-design',html:webMarkup})}:{ok:false});
+  await nativeSettled;
+  if(assetOK){assert.equal(entry.inert,false);assert.equal(link(),contact);assert.equal($('.pricing-compare-toggle').disabled,true);}
+  else {assert.equal(entry.inert,true);assert.equal(entry.style.visibility,'hidden');}
+  await mount();assert.equal(entry.inert,false);assert.equal(link(),contact);
+  await act(async()=>press($('#pricing-category-1'),'Enter'));
+  assert.equal(w.location.pathname+w.location.search+w.location.hash,'/pricing/'+search);assert.equal(link(),contact);
+  await act(async()=>press($('#pricing-category-0'),'Enter'));
+  assert.equal(w.location.search,'?category=branding-design&service=brand-strategy&market=toronto');
+  assert.equal(link(),brandContact.replace('#project-brief','&market=toronto#project-brief'));
+});

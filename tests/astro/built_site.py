@@ -171,6 +171,10 @@ class BuiltSite(unittest.TestCase):
                     self.assertNotEqual(a.get('type'),'module')
                     self.assertTrue((CLIENT/a['src'].lstrip('/')).is_file())
 
+    def test_home_enquiry_starts_before_scrolling(self):
+        forms = [a for a in doc('/').attrs('astro-island') if 'ContactIsland.' in a.get('component-url', '')]
+        self.assertEqual([a.get('client') for a in forms], ['load'], 'Resolve the original offscreen form state on page load')
+
     def test_native_pricing_assets_match_their_build_integrity(self):
         import html
         from urllib.parse import urlsplit, parse_qs
