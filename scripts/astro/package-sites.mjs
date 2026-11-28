@@ -43,7 +43,7 @@ try {
   const config = {name:'nasyrtech',main,compatibility_date,compatibility_flags,assets,
     d1_databases:[{binding:'DB',database_name:'nasyrtech-assistant',
       database_id:'00000000-0000-4000-8000-000000000000',migrations_dir:'../../drizzle'}],
-    no_bundle:true, vars:{}};
+    no_bundle:true, upload_source_maps:true, observability:{enabled:true}, vars:{}};
   await writeFile(join(stage,'server/wrangler.json'),JSON.stringify(config,null,2)+'\n');
   verifyReleaseSecrets(stage);
   const archive=join(temp,'release.tar.gz');

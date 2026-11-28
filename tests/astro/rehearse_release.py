@@ -136,6 +136,12 @@ if __name__=='__main__':
     args = parser.parse_args()
     assert 49152<=args.port<=65535
     result = stage_archive(args.archive,args.stage)
+    baseline_config = json.loads((args.reference/'server/wrangler.json').read_bytes())
+    release_config = json.loads((args.stage/'server/wrangler.json').read_bytes())
+    required_fields = ('name','main','compatibility_date','compatibility_flags','assets','d1_databases',
+                       'vars','no_bundle','observability','upload_source_maps')
+    assert all(baseline_config[key]==release_config[key] for key in required_fields)
+    result['checkedDeploymentSettings'] = list(required_fields)
     for label,dist in [('astro',args.stage),('restoredV94',args.reference)]:
         result[label] = boot(dist,args.port)
     assert result['astro']['checks']==result['restoredV94']['checks']
