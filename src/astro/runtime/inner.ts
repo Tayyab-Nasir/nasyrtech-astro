@@ -6,6 +6,7 @@ import type { FilmDetail } from './inner-film';
 import type { OriginalArt } from './inner-photo';
 import type { ProjectPresentation } from './inner-project-media';
 import { prepareCaseMedia } from './inner-case-arrival';
+import { installUseCase } from './inner-use-case-controls';
 
 // Everything below a loader is local to that surface. Even React's element
 // factory is deferred: reading a city guide or article needs no React root.
@@ -84,7 +85,7 @@ export function installInner(): void {
   }
   if (kind === 'service' || kind === 'specialty') {
     bind(main,'[data-inner-capability]',() => import('./inner-capability').then(m=>m.default),el=>JSON.parse(el.dataset.innerCapability!));
-    bind(main,'.use-case-stage',() => import('./inner-use-case').then(m=>m.default),el=>({story:{uses:JSON.parse(el.dataset.innerUses!)}}));
+    own(main,'.use-case-stage',installUseCase);
     own(main,'.specific-faq',specificFaq);
     // Production: the worksheet is a real, in-place hydrated Astro island. A
     // build-only/standalone component fixture may still supply bare source HTML.

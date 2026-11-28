@@ -25,7 +25,7 @@ function arrowTabs(event:KeyboardEvent<HTMLButtonElement>,index:number,count:num
 
 export default function PricingConfigurator({initialSlug}: {initialSlug?:string} = {}) {
   const nativeSeed=pricingEntry()?.dataset.pricingSeed;
-  const [selection,setSelection]=useState(()=>selectionFor(initialSlug ?? nativeSeed)),[expanded,setExpanded]=useState(false),enabled=useSiteMotion();
+  const [selection,setSelection]=useState(()=>selectionFor(initialSlug ?? nativeSeed)),[expanded,setExpanded]=useState(()=>!initialSlug && pricingEntry()?.dataset.pricingExpanded==='true'),enabled=useSiteMotion();
   const [buttonsPending,setButtonsPending]=useState(Boolean(pricingEntry()?.dataset.pricingLocked));
   useLayoutEffect(()=>{ if(buttonsPending) setButtonsPending(false); },[buttonsPending]);
   const projectLink=usePageProjectLink({path:'/pricing/',kind:'pricing'},Boolean(nativeSeed));

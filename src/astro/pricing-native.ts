@@ -1,6 +1,5 @@
 import type { ClientDirective } from 'astro';
-import { exposePricing, requestedPricingSlug, type PricingIndex } from './pricing-intent';
-import { projectLinkFromLocation } from './project-navigation';
+import type { PricingIndex } from './pricing-intent';
 
 // Astro calls this when the SSR island has finished parsing, BEFORE React owns
 // it. The selected native view and the component module can arrive independently.
@@ -10,14 +9,10 @@ const pricingNative: ClientDirective = async (load, options, island) => {
   if (!entry) return (await loading)();
   const {index,integrity}: {index:PricingIndex;integrity:Record<string,string>} = JSON.parse(options.value);
   const first = index[0].offers[0];
-  const section = island.querySelector<HTMLElement>('#packages')!;
-  const original = section.cloneNode(true) as HTMLElement;
-  const cache = new Map<string,Promise<HTMLElement>>();
-  let active = true;
-  Object.assign(entry,{pricingLink:projectLinkFromLocation});
-
-  function view(slug:string):Promise<HTMLElement> {
-    if (slug === first) return Promise.resolve(original);
+  const cache = new Map<string,Promise<void>>();
+  // Verified responses seed later choices; never replace a focused/newer panel.
+  function view(slug:string):Promise<void> {
+    if (slug === first) return Promise.resolve();
     const prior = cache.get(slug);
     if (prior) return prior;
     const request = (async()=>{
@@ -32,48 +27,16 @@ const pricingNative: ClientDirective = async (load, options, island) => {
       const result=template.content.firstElementChild as HTMLElement|null;
       if (template.content.childElementCount!==1 || result?.id!=='packages' || result.querySelector('script') ||
           result.querySelector('#pricing-plan-panel')?.getAttribute('aria-labelledby')!==`pricing-service-${slug}`) throw new Error('Wrong pricing selection');
-      return result;
+      entry!.dispatchEvent(new CustomEvent('pricing:verified',{detail:{slug,panel:result.querySelector('#pricing-service-panel')!}}));
     })();
-    cache.set(slug,request); return request;
+    cache.set(slug,request);
+    request.catch(()=>cache.delete(slug)); // Retry on deliberate input, not a timer.
+    return request;
   }
-  let revision=0;
-  async function select(slug:string) {
-    const ticket=++revision;
-    try {
-      if (island.querySelector('#pricing-plan-panel')?.getAttribute('aria-labelledby')!==`pricing-service-${slug}`) {
-        const next=await view(slug);
-        if (!active || revision!==ticket) return;
-        const focus=document.activeElement;
-        const current=island.querySelector('#pricing-service-panel')!;
-        const restore=current.contains(focus) ? focus?.id : '';
-        const replacement=next.querySelector('#pricing-service-panel')!.cloneNode(true) as HTMLElement;
-        exposePricing(replacement.querySelector<HTMLElement>('#pricing-plan-panel')!);
-        for (const link of replacement.querySelectorAll('a[href^="/"]')) link.setAttribute('href',projectLinkFromLocation(link.getAttribute('href')!));
-        for (const tab of island.querySelectorAll<HTMLButtonElement>('.pricing-category-tabs button')) {
-          const selected=tab.id===replacement.getAttribute('aria-labelledby');
-          tab.setAttribute('aria-selected',String(selected)); tab.tabIndex=selected?0:-1;
-        }
-        if (entry!.dataset.pricingLocked) replacement.querySelector<HTMLButtonElement>('.pricing-compare-toggle')!.disabled=true;
-        current.replaceWith(replacement);
-        if (restore) document.getElementById(restore)?.focus({preventScroll:true});
-        entry!.dataset.pricingSeed=slug;
-      }
-    } catch { /* Leave the stale offer gated for URL reconciliation by React. */ }
-  }
-  const choice=()=>{ void select(entry.dataset.pricingChoice!); };
-  entry.addEventListener('pricing:choice',choice);
-  if (entry.inert) {
-    const slug=requestedPricingSlug(index,new URLSearchParams(location.search));
-    await select(slug);
-    const seed=entry.dataset.pricingSeed ?? first;
-    entry.dataset.pricingSeed=seed;
-    for (const link of island.querySelectorAll('a[href^="/"]')) link.setAttribute('href',projectLinkFromLocation(link.getAttribute('href')!));
-    entry.dataset.pricingLocked='true';
-    island.querySelector<HTMLButtonElement>('.pricing-compare-toggle')!.disabled=true;
-    if (seed===slug) exposePricing(entry);
-  } else if (entry.dataset.pricingChoice) choice();
+  const choice=()=>{const slug=entry.dataset.pricingChoice||entry.dataset.pricingSeed;if(slug) void view(slug).catch(()=>{});};
+  entry.addEventListener('pricing:choice',choice);choice();
   const hydrate=await loading;
-  active=false; entry.removeEventListener('pricing:choice',choice);
+  entry.removeEventListener('pricing:choice',choice);
   await hydrate();
 };
 export default pricingNative;
