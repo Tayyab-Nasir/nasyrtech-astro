@@ -24,6 +24,12 @@ The two builds had the same document dimensions and heading geometry in every sc
 
 The axe 4.14 audit covered nine mobile pages and four desktop pages. Every affected selector and rule matched v94. Existing findings included 75 visible-label and accessible-name mismatches, six contrast findings and two prohibited ARIA attributes counted across those views. The browser tests recorded three expected 503 diagnostics from deliberately probing disconnected booking endpoints. All normal journeys completed without unexpected browser errors. [Build and check totals](../qa/astro-v94/checks.json)
 
+## Mobile performance
+
+Median largest contentful paint improved on all six routes. Home went from 3.49 to 2.56 seconds, workflow automation from 5.83 to 3.26 seconds and the CDRC case study from 4.93 to 2.68 seconds. External JavaScript fell by 38–55% on the five inner pages and by 0.9% on the homepage with its first-visit 3D intro enabled.
+
+Astro's homepage transferred 0.7% more HTML and JavaScript combined. Its median layout shift moved from 0.0108 to 0.0118. Median total blocking time increased on home, workflow automation and contact. Home had the widest spread, from 1.44 to 3.62 seconds on Astro. The [full performance report](../qa/astro-v94/PERFORMANCE.md) includes all four requested metrics, document overhead, sample ranges and the individual measurements.
+
 ## Build and review
 
 Use Node 24.18.0, npm and Python 3. Put the Python executable on PATH for the Astro checks. The lockfile pins Astro 6.4.6. These commands run from the migration checkout.
@@ -41,7 +47,11 @@ npm run preview
 
 The preview freezes the built client and Worker together on loopback. It applies the eleven existing migrations to disposable local D1 and disables external providers. Each fresh review starts with its own data. To resume a previous test database, stop that local preview, then run `npm run preview -- --reuse-data <review-uuid>` on the same port. An open preview continues serving its original immutable build across rebuilds.
 
+The final phone-width check opened the Focused package through the pricing page on port 4871, verified the $499 prefill and reopened the original receipt in read-only SQLite. The lead count was one before and after. The running preview matched the clean rebuild by its complete artifact fingerprint. [Final preview check](../qa/astro-v94/preview.json)
+
 The delivery build was reproduced from a clean Git worktree. The first build and the clean rebuild had the same client, Worker, migration and configuration fingerprint. This Windows machine reused verified locked dependencies through NTFS hardlinks. A separate offline `npm ci --dry-run` validated the install plan. The validation results include 10 built-site tests, two preview preflight tests, 148 Astro interaction and ownership tests, 201 assistant tests, and the native workerd integration suite.
+
+The additional interaction tests compare against the original source checkout at `../reference/92e3337`. With that checkout in place, run `node --import tsx --test --test-concurrency=1 tests/astro/*.test.mjs tests/astro/use_case_ownership.test.cjs`.
 
 To reproduce the browser comparisons, start the verified v94 package with `node tests/astro/reference-preview.mjs "<original-dist>" 4873` and the Astro preview on port 4871. Both use isolated D1. The reference package receipt lives in `C:\Users\Asus\NasyrTech\Astro-Migration\evidence\current-reference\package.json` on this machine. The original wrapper applies the migrations before printing its ready message. The visual and accessibility tools accept `REFERENCE_PORT` and `ASTRO_PORT` to run against fresh local databases. For the performance run, set `LIGHTHOUSE_DIR` to the installed Lighthouse package directory and `CHROME_PATH` to the Chrome executable, then run `node tests/astro/benchmark.mjs <output.json>`.
 

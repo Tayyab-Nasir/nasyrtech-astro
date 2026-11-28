@@ -1,0 +1,28 @@
+{
+  "origin": "http://127.0.0.1:4871",
+  "build": "81ef2f34fafd9a8bc1b7c15ac3aa4cb83b1ba1ca77608ef91bfb4d8abac21219",
+  "frozenSource": "012384989e93ab504d4c637eb3a3a2f0032745c5",
+  "byteIdenticalCleanRebuild": "01c865c5bafa01b57b55dba1c7f944e708f258f3",
+  "status": 200,
+  "focusedLink": "/contact/?service=branding-design&offering=brand-strategy&package=Focused#project-brief",
+  "priceUSD": 499,
+  "existingReceipt": "NT-ef241f2c-1c8a-4b0e-bd7f-5885fb89845b",
+  "countsBefore": {
+    "assistant_leads": 1,
+    "assistant_bookings": 0,
+    "assistant_notifications": 0
+  },
+  "countsAfter": {
+    "assistant_leads": 1,
+    "assistant_bookings": 0,
+    "assistant_notifications": 0
+  },
+  "newLeadRequests": 0,
+  "browserDiagnostics": [],
+  "isolatedCapabilities": {
+    "leadCapture": true,
+    "calendarConnected": false,
+    "emailConnected": false,
+    "aiAvailable": false
+  }
+}

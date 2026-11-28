@@ -32,7 +32,7 @@ def stage_archive(archive, stage):
             assert not path.is_absolute() and '..' not in path.parts and path.parts[0] in ('client','server','.openai')
             if member.isdir():
                 continue
-            assert member.isfile() and name not in seen, name
+            assert member.isfile() and name not in seen and (name in expected or name=='server/wrangler.json'), name
             seen.add(name)
             dest = stage.joinpath(*path.parts)
             dest.parent.mkdir(parents=True, exist_ok=True)
