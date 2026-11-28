@@ -114,6 +114,17 @@ class BuiltSite(unittest.TestCase):
                 keys = [a.get('property') or a.get('name') for a in d.attrs('meta')]
                 self.assertEqual([k for k in keys if k and (k.startswith('og:') or k == 'twitter:card')], ['og:type','og:site_name','og:url','og:image','og:image:alt','twitter:card','og:title','og:description'])
 
+    def test_market_context_ready_before_links_are_actionable(self):
+        for route, expected in [('/services/website-design/', True), ('/pricing/',True), ('/contact/',True), ('/service-areas/toronto/',False), ('/',False)]:
+            with self.subTest(route=route):
+                scripts=[(a,head) for a,_,head in doc(route).scripts if 'data-project-link-context' in a]
+                self.assertEqual(len(scripts),int(expected))
+                for a,head in scripts:
+                    self.assertTrue(head)
+                    self.assertNotIn('defer',a); self.assertNotIn('async',a)
+                    self.assertNotEqual(a.get('type'),'module')
+                    self.assertTrue((CLIENT/a['src'].lstrip('/')).is_file())
+
     def test_artwork_stylesheets(self):
         # Digests of the two approved, served stylesheets. This check reads only
         # newly compiled candidate bytes, never uses reference CSS as an input.

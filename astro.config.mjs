@@ -1,6 +1,9 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import { fileURLToPath } from 'node:url';
+import { writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { contextAsset } from './scripts/astro/context-asset.mjs';
 import { publishAssets } from './scripts/astro/public-assets.mjs';
 
 const publicSource = fileURLToPath(new URL('./public/', import.meta.url));
@@ -8,6 +11,8 @@ const sourceAssets = {
   name: 'published-source-assets',
   hooks: { 'astro:build:done': async ({ dir }) => {
     await publishAssets(publicSource, fileURLToPath(dir));
+    const asset=await contextAsset();
+    await writeFile(join(fileURLToPath(dir),'assets',asset.name),asset.bytes);
   } },
 };
 
