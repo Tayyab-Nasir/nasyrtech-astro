@@ -2,6 +2,7 @@ import { ArrowUpRight, Asterisk } from '@phosphor-icons/react';
 import { AnimatedWords } from './MotionExperience';
 import { studioContact } from '../shared/studio-locations';
 import ContactForm from './astro/ContactForm';
+import { enquiryCatalog } from './astro/enquiry-catalog.server';
 import { WidgetSlot } from './astro/WidgetSlot';
 
 export default function ContactSection({ standalone = false, ready = true }: { standalone?: boolean; ready?: boolean }) {
@@ -38,7 +39,7 @@ export default function ContactSection({ standalone = false, ready = true }: { s
                 </p>
               </div>
               <noscript><p>Enable JavaScript to send your enquiry through this form.</p></noscript>
-              <WidgetSlot fallback={<ContactForm/>}/>
+              <WidgetSlot fallback={<ContactForm {...enquiryCatalog}/>}/>
             </div>
           </section>);
 }
