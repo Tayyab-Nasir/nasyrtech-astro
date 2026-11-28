@@ -3,7 +3,14 @@ import { readFile, access } from "node:fs/promises";
 import { runnerImport } from "vite";
 import { checkInitialCaseCss } from "./check-initial-case-css.mjs";
 
-const html = await readFile("dist/client/index.html", "utf8");
+async function readDocument(file) {
+  const source = await readFile(file, "utf8");
+  // Parser-time pricing code contains HTML strings for subsequent choices.
+  // Only actual markup and structured data count toward crawlable elements.
+  return source.replace(/(<script\b[^>]*>)([\s\S]*?)<\/script>/gi, (whole, tag) =>
+    /\btype="application\/ld\+json"/i.test(tag) ? whole : tag + '</script>');
+}
+const html = await readDocument("dist/client/index.html");
 const documents = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
 const organization = documents.find(item => item["@type"] === "Organization");
 const faq = documents.find(item => item["@type"] === "FAQPage");
@@ -36,7 +43,7 @@ for (const slug of ['toronto', 'vancouver', 'new-york', 'sheridan', 'san-francis
   assert(marketRoutes.some(route => route.path === `/service-areas/${slug}/`), `Missing city guide: ${slug}`);
 }
 const torontoPath = '/services/explainer-videos-toronto/';
-const pageHtml = new Map(await Promise.all(routes.map(async route => [route.path, await readFile(route.path === "/" ? "dist/client/index.html" : `dist/client${route.path}index.html`, "utf8")])));
+const pageHtml = new Map(await Promise.all(routes.map(async route => [route.path, await readDocument(`dist/client${route.path}index.html`)])));
 const tourismGuide = pageHtml.get('/resources/tourism-website-redesign/');
 assert(pageHtml.get('/resources/')?.includes('href="/resources/tourism-website-redesign/"') && tourismGuide?.includes('/images/resources/tourism-website.webp') && tourismGuide.includes('"@type":"Article"') && tourismGuide.includes('imaginary destination'), 'Tourism guide must be linked, illustrated and expose article metadata.');
 await access('dist/client/images/resources/tourism-website.webp');

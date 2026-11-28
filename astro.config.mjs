@@ -60,6 +60,15 @@ export default defineConfig({
     // Astro targets esnext for scripts; the approved Vite 7 CSS used its baseline
     // browsers. Keep their actual declarations (including Safari prefixes).
     build: { cssTarget: ['chrome107','edge107','firefox104','safari16'],
-      rollupOptions: { output: { assetFileNames: 'assets/[name]-[hash][extname]' } } },
+      rollupOptions: { output: {
+        assetFileNames: 'assets/[name]-[hash][extname]',
+        onlyExplicitManualChunks: true,
+        manualChunks(id) {
+          const path = id.replaceAll('\\', '/');
+          if (/\/node_modules\/(?:react|react-dom|scheduler)\//.test(path)) return 'react-runtime';
+          if (/\/node_modules\/(?:framer-motion|motion-dom|motion-utils)\//.test(path)) return 'motion';
+          if (path.includes('/node_modules/gsap/')) return 'timeline';
+        },
+      } } },
   },
 });

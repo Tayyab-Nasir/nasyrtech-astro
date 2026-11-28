@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowUpRight, Plus, Check } from "@phosphor-icons/react";
-import { services } from "../content";
 import { PhysicsButton } from "../PhysicsControl";
-import { offerings } from '../service-offerings';
-import { planNames, requestedPlan, priceSummary } from '../pricing-data';
-import type { Offering } from '../service-offerings';
+import type { EnquiryCatalog } from './enquiry-catalog.server';
 import type { LeadInput } from '../../shared/assistant';
 import { removeRequestedMarket, useRequestedMarket } from '../project-market-links';
 import { loadContactConfig, submitContactRequest } from '../contact-request';
 import { campaignBriefLine, campaignName, campaignSourceFor, launchCampaign, redesignCampaign, type CampaignTag } from '../../shared/workflow-campaign';
 import { requestedWorksheet } from '../workflow-worksheet';
 
-export default function ContactForm() {
+type EnquiryOffer = EnquiryCatalog['offers'][number];
+export default function ContactForm({services, offers}: EnquiryCatalog) {
   const [receipt, setReceipt] = useState('');
   const [pending, setPending] = useState(false);
   const [emailAvailable, setEmailAvailable] = useState(false);
@@ -20,7 +18,7 @@ export default function ContactForm() {
   const [configAttempt, setConfigAttempt] = useState(0);
   const [formError, setFormError] = useState("");
   const attempt = useRef<{key:string; signature:string} | null>(null);
-  const [packageRequest,setPackageRequest]=useState<{item:Offering;plan:ReturnType<typeof requestedPlan>}|null>(null);
+  const [packageRequest,setPackageRequest]=useState<{item:EnquiryOffer;plan?:EnquiryOffer['plans'][number]}|null>(null);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const market = useRequestedMarket();
   const [campaign, setCampaign] = useState<CampaignTag>();
@@ -29,7 +27,7 @@ export default function ContactForm() {
   const selectedPackage = packageRequest && selectedServices.includes(services[packageRequest.item.parent].title) ? packageRequest : null;
   const enquiryCampaign = selectedPackage ? campaign : undefined;
   useEffect(() => {
-    const query = new URLSearchParams(window.location.search), item = offerings.find(o => o.slug === query.get('offering'));
+    const query = new URLSearchParams(window.location.search), item = offers.find(o => o.slug === query.get('offering'));
     const name = item?.slug === launchCampaign.offering ? launchCampaign.name
       : item?.slug === redesignCampaign.offering ? redesignCampaign.name
       : item?.slug === 'workflow-automation' ? campaignName : undefined;
@@ -41,7 +39,7 @@ export default function ContactForm() {
         messageField.current.value = worksheet;
       }
     }
-    if (item) { const name = query.get('package'); setPackageRequest({item,plan:planNames.some(plan=>plan===name)?requestedPlan(item,name):undefined}); }
+    if (item) setPackageRequest({item, plan:item.plans.find(plan => plan.name === query.get('package'))});
     const selected = services.find(service => service.id === query.get('service'));
     setSelectedServices(selected ? [selected.title] : []);
   }, []);
@@ -100,7 +98,7 @@ export default function ContactForm() {
         <span>Project market <strong>{market.city}, {market.country}</strong></span>
         <button type="button" onClick={removeRequestedMarket} aria-label="Remove project market">Remove</button>
       </div>}
-      {selectedPackage&&<div className="brief-package-selection" role="status"><span>Your selected service</span><strong>{selectedPackage.item.title}</strong>{selectedPackage.plan?<><p>{selectedPackage.plan.name} / {priceSummary(selectedPackage.plan)}</p><p>{selectedPackage.plan.summary}</p><small>No payment is taken. This package will be included in your enquiry.</small></>:<p>Choose a package on our pricing page or describe your project below.</p>}</div>}
+      {selectedPackage&&<div className="brief-package-selection" role="status"><span>Your selected service</span><strong>{selectedPackage.item.title}</strong>{selectedPackage.plan?<><p>{selectedPackage.plan.name} / {selectedPackage.plan.price}</p><p>{selectedPackage.plan.summary}</p><small>No payment is taken. This package will be included in your enquiry.</small></>:<p>Choose a package on our pricing page or describe your project below.</p>}</div>}
       <div className="field-grid">
         <label>
           First name

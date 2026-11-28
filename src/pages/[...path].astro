@@ -6,6 +6,7 @@ import PricingIsland from '../astro/PricingIsland';
 import { pricingIndex } from '../astro/pricing-index';
 import { nativePricingIntegrity, nativePricingBoot } from '../astro/pricing-views.server';
 import ContactIsland from '../astro/ContactIsland';
+import { enquiryCatalog } from '../astro/enquiry-catalog.server';
 import WorksheetIsland from '../astro/WorksheetIsland';
 import { offerings, offeringContact } from '../service-offerings';
 
@@ -18,7 +19,7 @@ const worksheet = page.path === '/services/workflow-automation/' ? offeringConta
 ---
 <Site page={page}>
   {page.kind === 'pricing' && <div data-pricing-entry style="display:contents"><script is:inline set:html={nativePricingBoot()} /><PricingIsland client:pricing={JSON.stringify({index:pricingIndex,integrity:nativePricingIntegrity()})} /><script is:inline>document.currentScript.parentElement.pricingInitialize();</script></div>}
-  {page.kind === 'contact' && <ContactIsland client:load />}
+  {page.kind === 'contact' && <ContactIsland {...enquiryCatalog} client:load />}
   {worksheet && <WorksheetIsland contact={worksheet} client:load />}
-  {page.kind === 'home' && <ContactIsland client:load />}
+  {page.kind === 'home' && <ContactIsland {...enquiryCatalog} client:load />}
 </Site>

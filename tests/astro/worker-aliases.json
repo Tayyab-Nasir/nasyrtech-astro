@@ -1,0 +1,260 @@
+[
+  {
+    "method": "HEAD",
+    "target": "/assistant-inbox",
+    "status": 308,
+    "location": "/assistant-inbox/"
+  },
+  {
+    "method": "HEAD",
+    "target": "/assistant-inbox/index.html",
+    "status": 308,
+    "location": "/assistant-inbox/"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow",
+    "status": 308,
+    "location": "/services/workflow-automation/#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/",
+    "status": 308,
+    "location": "/services/workflow-automation/#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/?keep=a%2Fb&tag=1&tag=2",
+    "status": 308,
+    "location": "/services/workflow-automation/?keep=a%2Fb&tag=1&tag=2#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/facebook",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=facebook#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/facebook/",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=facebook#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/facebook/?keep=1",
+    "status": 308,
+    "location": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=facebook#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/ig",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/ig/",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/ig/?keep=1",
+    "status": 308,
+    "location": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/ig?utm_source=old&tag=1&tag=2",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_source=instagram&tag=1&tag=2&utm_campaign=first-workflow&utm_medium=organic_social#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/instagram",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/instagram/",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/instagram/?keep=1",
+    "status": 308,
+    "location": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/linkedin",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/linkedin/",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/linkedin/?keep=1",
+    "status": 308,
+    "location": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/quora",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=quora#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/quora/",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=quora#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/quora/?keep=1",
+    "status": 308,
+    "location": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=quora#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/reddit",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=reddit#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/reddit/",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=reddit#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/reddit/?keep=1",
+    "status": 308,
+    "location": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=reddit#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/stackoverflow",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=stackoverflow#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/stackoverflow/",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=stackoverflow#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/stackoverflow/?keep=1",
+    "status": 308,
+    "location": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=stackoverflow#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/threads",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=threads#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/threads/",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=threads#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/threads/?keep=1",
+    "status": 308,
+    "location": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=threads#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/youtube",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=youtube#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/youtube/",
+    "status": 308,
+    "location": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=youtube#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/first-workflow/youtube/?keep=1",
+    "status": 308,
+    "location": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=youtube#time-savings"
+  },
+  {
+    "method": "GET",
+    "target": "/game-brief",
+    "status": 308,
+    "location": "/services/game-ui-ux/#game-interface-brief"
+  },
+  {
+    "method": "GET",
+    "target": "/game-brief/",
+    "status": 308,
+    "location": "/services/game-ui-ux/#game-interface-brief"
+  },
+  {
+    "method": "GET",
+    "target": "/game-brief/?utm_source=qa",
+    "status": 308,
+    "location": "/services/game-ui-ux/?utm_source=qa#game-interface-brief"
+  },
+  {
+    "method": "GET",
+    "target": "/pricing?package=review",
+    "status": 307,
+    "location": "/pricing/?package=review"
+  },
+  {
+    "method": "GET",
+    "target": "/privacy",
+    "status": 308,
+    "location": "{ORIGIN}/privacy-policy/"
+  },
+  {
+    "method": "GET",
+    "target": "/privacy/",
+    "status": 308,
+    "location": "{ORIGIN}/privacy-policy/"
+  },
+  {
+    "method": "GET",
+    "target": "/privacy?keep=1",
+    "status": 308,
+    "location": "{ORIGIN}/privacy-policy/"
+  },
+  {
+    "method": "GET",
+    "target": "/services/explainer-videos-toronto",
+    "status": 308,
+    "location": "/service-areas/toronto/#animation"
+  },
+  {
+    "method": "GET",
+    "target": "/services/explainer-videos-toronto/",
+    "status": 308,
+    "location": "/service-areas/toronto/#animation"
+  },
+  {
+    "method": "GET",
+    "target": "/services/explainer-videos-toronto/?source=qa",
+    "status": 308,
+    "location": "/service-areas/toronto/?source=qa#animation"
+  }
+]
