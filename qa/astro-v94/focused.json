@@ -1,0 +1,33 @@
+{
+  "build": "bbc44f4f46d99f1710055dd31a81e9e36f6f9e4aa07c24d8262e30c038eb6035",
+  "revision": "5d6cc9f81f84cca4d36775b7241f4bf67a02db24",
+  "contact": "/contact/?service=branding-design&offering=brand-strategy&package=Focused#project-brief",
+  "service": "Services: Branding & design",
+  "offering": "brand-strategy",
+  "package": "Focused",
+  "priceUSD": 499,
+  "requiredFields": true,
+  "consentValidated": true,
+  "receipt": "NT-ef241f2c-1c8a-4b0e-bd7f-5885fb89845b",
+  "http": 201,
+  "posts": 1,
+  "before": {
+    "assistant_leads": 0,
+    "assistant_bookings": 0,
+    "assistant_notifications": 0
+  },
+  "after": {
+    "assistant_leads": 1,
+    "assistant_bookings": 0,
+    "assistant_notifications": 0,
+    "site_daily_counts": 0
+  },
+  "browserErrors": [],
+  "blockedRequests": [
+    {
+      "method": "POST",
+      "path": "/api/site-count"
+    }
+  ],
+  "verification": "Browser reached the receipt and disabled submit. The initial harness exited at its optional-count assertion. Reconciled independently against the Worker log and read-only D1 without a second submission. Pre-submit read covered leads, bookings and notifications."
+}
