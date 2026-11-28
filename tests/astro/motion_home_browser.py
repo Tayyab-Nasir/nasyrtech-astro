@@ -77,7 +77,7 @@ def run(args):
             else:expect(btn).to_have_attribute('aria-label','Pause motion')
             before=btn.get_attribute('aria-label');btn.press('Enter');hold_hero=False
             for route,part in held_hero:route.fulfill(status=200,content_type='text/javascript',body=modules[part])
-            if args.fixture:expect(p.locator('[data-astro-surface="ready"] > .cinematic-hero')).to_have_count(1)
+            if args.fixture:expect(p.locator('[data-astro-surface="ready"] > .hero-backdrop-anchor')).to_have_count(1)
             assert before=='Pause motion',before
             expect(p.locator('[data-motion]').first).to_have_attribute('data-motion','off');expect(btn).to_have_attribute('aria-label','Enable motion');expect(btn).to_be_focused();assert p.evaluate("localStorage.getItem('nasyrtech-motion')")=='off';return {'before':before,'heldModules':len(held_hero),'oneActivationAfterMount':'off','focusRetained':True}
         if args.case and 'first-hero-control-during-load' in args.case:check('first-hero-control-during-load',first_hero_control)

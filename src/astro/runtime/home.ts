@@ -8,11 +8,11 @@ const elementFactory = () => import('react').then(({ default: React }) => React.
 
 // Only the registration mechanism is static. In particular a hero visit must not
 // evaluate the work/service catalogues, or attempt to initialize the 3D scene.
-function section(selector: string, load: () => Promise<ComponentType>) {
+function section(selector: string, load: () => Promise<ComponentType>, when: 'near' | 'now' = 'near') {
   enhance(selector, async () => {
     const [createElement, Component] = await Promise.all([elementFactory(), load()]);
     return () => createElement(Component);
-  }, 'near');
+  }, when);
 }
 
 const installed = new WeakSet<Element>();
@@ -25,12 +25,10 @@ export function installHome(): void {
   installed.add(owner);
 
   prepareHeroControl(hero);
-  enhance(hero, async () => {
-    const [createElement, { default: Hero }, { toggleMotion }] = await Promise.all([
-      elementFactory(), import('./home-hero'), import('./state'),
-    ]);
-    return ({ intro, motion }) => createElement(Hero, { intro, motion, toggleMotion });
-  }, 'now');
+  // Keep the first-painted heading, caption, links and focused controls in place.
+  // The shared shell already owns their word rolls, springs and GSAP entrances.
+  section('.hero-backdrop-anchor', () => import('./home-hero').then(m => m.HeroBackdrop), 'now');
+  section('.typewriter-slot', () => import('./home-hero').then(m => m.TypewriterWord), 'now');
 
   section('.creative-ticker', () => import('./home-ticker').then(m => m.default));
   section('#work.case-studies', () => import('../../CaseStudies').then(m => m.default));

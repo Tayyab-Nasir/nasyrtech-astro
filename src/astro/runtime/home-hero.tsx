@@ -3,6 +3,7 @@ import { AnimatedWords, HeroBackdrop, TypewriterWord } from '../../MotionExperie
 import { PhysicsLink, PhysicsButton } from '../../PhysicsControl';
 
 const heroServiceLabels = ["Branding", "Digital", "Motion", "AI"];
+export { HeroBackdrop, TypewriterWord };
 export type HomeHeroProps = { intro: boolean; motion: boolean; toggleMotion: () => void };
 
 // Shared with the build-only page; loading the hero never imports the page's other sections.
