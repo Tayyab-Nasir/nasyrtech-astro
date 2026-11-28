@@ -6,6 +6,7 @@ import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {compileFunction} from 'node:vm';
+import {createHash} from 'node:crypto';
 import {transform as astroCompile} from '@astrojs/compiler';
 import {experimental_AstroContainer as Container} from 'astro/container';
 import {build,transform} from 'esbuild';
@@ -17,8 +18,9 @@ import reactClient from '@astrojs/react/client.js';
 const repo=fileURLToPath(new URL('../../',import.meta.url));
 const require=createRequire(import.meta.url);
 function load(code){const m={exports:{}};compileFunction(code,['module','exports','require'])(m,m.exports,require);return m.exports;}
-const code=await build({stdin:{contents:`export {default as Pricing} from './src/astro/PricingIsland'; export {default as directive} from './src/astro/pricing-native'; export {pricingIndex as index} from './src/astro/pricing-index';`,resolveDir:repo},platform:'node',format:'cjs',jsx:'automatic',mainFields:['module','main'],external:['react','react-dom'],bundle:true,write:false});
-const {Pricing,directive,index}=load(code.outputFiles[0].text);
+const code=await build({stdin:{contents:`export {default as Pricing} from './src/astro/PricingIsland'; export {default as directive} from './src/astro/pricing-native'; export {pricingIndex as index} from './src/astro/pricing-index'; export {nativePricingView,nativePricingIntegrity} from './src/astro/pricing-views.server';`,resolveDir:repo},platform:'node',format:'cjs',jsx:'automatic',mainFields:['module','main'],external:['react','react-dom'],bundle:true,write:false});
+const {Pricing,directive,index,nativePricingView,nativePricingIntegrity}=load(code.outputFiles[0].text);
+const integrity=nativePricingIntegrity();
 const markup=renderToString(createElement(Pricing));
 const webMarkup=renderToString(createElement(Pricing,{initialSlug:'website-design'}));
 const route=await readFile(new URL('../../src/pages/[...path].astro',import.meta.url),'utf8');
@@ -29,7 +31,7 @@ const fragment=wrapper.replace(widget,'<Fragment set:html={Astro.props.widget} /
 const compiled=await astroCompile(fragment,{filename:'cold-pricing-fixture.astro',compressHTML:true,resolvePath:id=>id});
 const component=load((await transform(compiled.code,{format:'cjs',loader:'ts'})).code).default;
 const container=await Container.create();
-const html=await container.renderToString(component,{props:{widget:`<astro-island ssr>${markup}</astro-island>`}});
+const html=await container.renderToString(component,{props:{widget:`<astro-island ssr opts='${JSON.stringify({name:"PricingIsland",value:JSON.stringify({index})})}'>${markup}</astro-island>`}});
 const canonical='https://example.invalid/pricing/';
 const query='?category=websites-ecommerce&service=website-design&market=toronto';
 
@@ -44,7 +46,7 @@ async function fixture(t,search='',fetchView=()=>{throw Error('unexpected fetch'
   let mounted=false;
   const held=Promise.withResolvers();
   let done;
-  const start=()=>{done=directive(()=>held.promise,{value:JSON.stringify({index,integrity:{'website-design':'fixture'}})},island);};
+  const start=()=>{done=directive(()=>held.promise,{value:JSON.stringify({index,integrity})},island);};
   const mount=async()=>{if(!done)start();await act(async()=>{held.resolve(async()=>{await reactClient(island)(Pricing,{},{},{client:'pricing'});island.removeAttribute('ssr');mounted=true;});await done;});};
   t.after(async()=>{if(mounted)await act(async()=>island.dispatchEvent(new w.Event('astro:unmount')));dom.window.close();for(const [k,d] of saved){if(d)Object.defineProperty(globalThis,k,d);else delete globalThis[k];}});
   const $=s=>doc.querySelector(s);
@@ -117,7 +119,7 @@ test('query keeps wrong fallback inert; the native website quote and modified li
   const quote=()=>$('.pricing-plan.is-featured .pricing-quote strong').textContent;
   const href='/contact/?service=websites-ecommerce&offering=website-design&package=Complete&market=toronto#project-brief';
   start();assert.equal(entry.inert,true);assert.equal(entry.style.visibility,'hidden');
-  assert.equal(request.url,'/assets/pricing-views/website-design.json');assert.equal(request.opts.mode,'same-origin');assert.equal(request.opts.integrity,'fixture');
+  assert.equal(request.url,'/assets/pricing-views/website-design.json');assert.equal(request.opts.mode,'same-origin');assert.equal(request.opts.integrity,integrity['website-design']);
   asset.resolve({ok:true,json:async()=>({slug:'website-design',html:webMarkup})});await new Promise(setImmediate);
   assert.equal(entry.inert,false);assert.equal($('.pricing-compare-toggle').disabled,true);
   assert.equal(quote(),'$2,499');const link=$('.pricing-plan.is-featured a');assert.equal(link.getAttribute('href'),href);
@@ -179,8 +181,8 @@ test('cold reselect supersedes pending selections and compare, but not a later c
   const {$,w,press,start,mount}=await fixture(t);start();
   const compare=$('.pricing-compare-toggle'),brand=$('#pricing-category-0');
   press(compare,' ');press($('#pricing-category-1'),'Enter');
-  assert.equal(w.location.href,canonical,'do not publish a new offer while old native tiers are on screen');
-  assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact);
+  assert.equal(new URLSearchParams(w.location.search).get('service'),'website-design');
+  assert.ok(gated($('.pricing-plan.is-featured a')),'the previous tier is not an available quote during the switch');
   const writes=observeHistory(w);
   press(brand,'Enter');
   assert.equal(w.location.pathname+w.location.search+w.location.hash,brandPath);
@@ -259,4 +261,61 @@ for(const assetOK of [true,false])test(`native query with market and campaign: $
   await act(async()=>press($('#pricing-category-0'),'Enter'));
   assert.equal(w.location.search,'?category=branding-design&service=brand-strategy&market=toronto');
   assert.equal(link(),brandContact.replace('#project-brief','&market=toronto#project-brief'));
+});
+// A different family must be the *first* action on a fresh SSR document.
+// Check the actual DOM default at click/auxclick, not a handler's intended URL.
+const expectedView=slug=>new JSDOM(renderToString(createElement(Pricing,{initialSlug:slug}))).window.document;
+const snapshot=doc=>[...doc.querySelectorAll('.pricing-plan')].map(card=>[card.querySelector('h4').textContent,card.querySelector('.pricing-quote strong').textContent,card.querySelector('.pricing-fit').textContent,card.querySelector('a').getAttribute('href')]);
+const viewResponse=slug=>{const {json}=nativePricingView(slug);if(integrity[slug])assert.equal('sha256-'+createHash('sha256').update(json).digest('base64'),integrity[slug]);return {ok:true,json:async()=>JSON.parse(json)};};
+const gated=el=>!!el.closest('[inert]')||!!el.closest('[style*="visibility: hidden"]');
+for(const [i,[family,slug]] of journeyFamilies.entries())for(const phase of ['parser','held'])test(`first ${phase} category ${family}: no actionable previous quote`,async t=>{
+  const view=Promise.withResolvers(),requests=[];
+  const {$,w,start,press,click,mount}=await fixture(t,'',(url,opts)=>{requests.push([url,opts.integrity]);return view.promise;});
+  const writes=observeHistory(w),len=w.history.length,tab=$(`#pricing-category-${i}`);if(phase==='held')start();
+  press(tab,i%2?'Enter':' ');
+  const link=()=>$('.pricing-plan.is-featured a');
+  assert.ok(gated(link())||link().getAttribute('href').includes(`offering=${slug}&`),'previous offer is still actionable on the first input');
+  if(phase==='parser')start();view.resolve(viewResponse(slug));await new Promise(setImmediate);
+  assert.equal(gated(link()),false);assert.equal(tab.getAttribute('aria-selected'),'true');assert.equal(w.document.activeElement.id,tab.id);
+  assert.equal($('#pricing-plan-panel').getAttribute('aria-labelledby'),`pricing-service-${slug}`);
+  const expected=expectedView(slug);assert.equal($('.pricing-selected-service h3').textContent,expected.querySelector('.pricing-selected-service h3').textContent);
+  assert.deepEqual(snapshot(w.document),snapshot(expected));
+  assert.deepEqual(requests,i?[[`/assets/pricing-views/${slug}.json`,integrity[slug]]]:[]);
+  const events=[];const capture=e=>{events.push([e.defaultPrevented,e.target.getAttribute('href')]);e.preventDefault();};
+  link().addEventListener('click',capture);link().addEventListener('auxclick',capture);
+  for(const mod of [{},{ctrlKey:true},{metaKey:true},{shiftKey:true}])click(link(),mod);
+  link().dispatchEvent(new w.MouseEvent('auxclick',{button:1,bubbles:true,cancelable:true}));
+  assert.deepEqual(events,Array(5).fill([false,expected.querySelector('.pricing-plan.is-featured a').getAttribute('href')]));
+  await mount();assert.deepEqual(snapshot(w.document),snapshot(expected));assert.equal(w.history.length,len);assert.deepEqual(writes,[`/pricing/?category=${family}&service=${slug}#packages`]);
+});
+
+test('cold service first, repeated activation and out-of-order family views retain last intent',async t=>{
+  const waiting=new Map(),requests=[];
+  const {$,w,start,press,mount}=await fixture(t,'',url=>{const slug=url.split('/').pop().split('.')[0];requests.push(slug);const r=Promise.withResolvers();waiting.set(slug,r);return r.promise;});
+  start();const writes=observeHistory(w);const select=id=>press($('#'+id),'Enter');
+  select('pricing-service-logo-design');assert.ok(gated($('.pricing-plan.is-featured a')),'stale brand offer exposed');select('pricing-service-logo-design');
+  waiting.get('logo-design').resolve(viewResponse('logo-design'));await new Promise(setImmediate);assert.deepEqual(snapshot(w.document),snapshot(expectedView('logo-design')));assert.equal(w.document.activeElement.id,'pricing-service-logo-design');
+  select('pricing-category-1');select('pricing-category-2');waiting.get('product-discovery').resolve(viewResponse('product-discovery'));await new Promise(setImmediate);
+  waiting.get('website-design').resolve(viewResponse('website-design'));await new Promise(setImmediate);assert.deepEqual(snapshot(w.document),snapshot(expectedView('product-discovery')));
+  assert.equal(w.document.activeElement.id,'pricing-category-2');await mount();assert.deepEqual(snapshot(w.document),snapshot(expectedView('product-discovery')));
+  assert.deepEqual(requests,['logo-design','website-design','product-discovery']);assert.deepEqual(writes.map(p=>new URL(p,canonical).searchParams.get('service')),['logo-design','logo-design','website-design','product-discovery']);
+});
+
+
+test('outgoing cold selection from a campaign arrival keeps only applicable context',async t=>{
+  const tags='&utm_source=linkedin&utm_medium=organic_social&utm_campaign=website_redesign_brief';
+  const requests=[];const {$,w,start,press,mount}=await fixture(t,query+tags,url=>{const slug=url.split('/').pop().split('.')[0];requests.push(slug);return Promise.resolve(viewResponse(slug));});
+  start();await new Promise(setImmediate);const writes=observeHistory(w);press($('#pricing-category-1'),'Enter');
+  assert.ok($('.pricing-plan.is-featured a').getAttribute('href').includes('&market=toronto'+tags));
+  press($('#pricing-category-0'),' ');assert.ok(gated($('.pricing-plan.is-featured a')));await new Promise(setImmediate);
+  assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact.replace('#','&market=toronto#'));assert.equal(gated($('.pricing-plan.is-featured a')),false);
+  await mount();assert.deepEqual(requests,['website-design']);assert.deepEqual(writes,['/pricing/'+query+tags+'#packages',brandPath.replace('#','&market=toronto#')]);
+});
+
+test('pending optional selection stays gated on failure and cannot overwrite a live choice',async t=>{
+  const pending=Promise.withResolvers();const {$,w,start,press,mount}=await fixture(t,'',url=>url.includes('website-design')?Promise.resolve({ok:false}):pending.promise);
+  start();press($('#pricing-category-1'),'Enter');await new Promise(setImmediate);assert.ok(gated($('.pricing-plan.is-featured a')));
+  press($('#pricing-category-2'),'Enter');await mount();assert.deepEqual(snapshot(w.document),snapshot(expectedView('product-discovery')));
+  await act(async()=>press($('#pricing-category-0'),'Enter'));pending.resolve(viewResponse('product-discovery'));await new Promise(setImmediate);
+  assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact);assert.equal(gated($('.pricing-plan.is-featured a')),false);
 });

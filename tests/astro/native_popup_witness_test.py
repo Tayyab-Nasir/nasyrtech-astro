@@ -25,6 +25,7 @@ class Tab:
         if 'window.opener' in expression: return True
         return len(self.nav) if 'length' in expression else self.nav
     async def send(self, command, opts=None):
+        if command=='Target.getTargetInfo':return {'targetInfo':{'type':'page','targetId':getattr(self,'target','main')}}
         if command in ('Page.enable','Network.enable'): return {}
         if command=='Page.getFrameTree':return {'frameTree':{'frame':self.frame}}
         if command=='Page.getNavigationHistory':return {'entries':self.history,'currentIndex':len(self.history)-1}
@@ -37,9 +38,50 @@ class Tab:
         raise AssertionError('unexpected browser/network operation: '+command)
     async def detach(self): self.closed=True
 
+class RecordingBrowser:
+    """Replay the Chrome event shapes on the browser session, separate from the late tab CDP."""
+    def __init__(self):
+        self.listeners = {}; self.events = []; self.recording = False; self.loss = False
+
+    async def new_browser_cdp_session(self): return self
+    def on(self, name, callback): self.listeners[name] = callback
+    async def detach(self): pass
+    async def send(self, method, params=None):
+        if method=='Target.getTargets':return {'targetInfos':[{'targetId':x} for x in getattr(self,'existing',[])]}
+        if method=='Tracing.start':
+            assert not self.recording and params['transferMode']=='ReportEvents'
+            self.recording = True
+        elif method=='Tracing.end':
+            assert self.recording; self.recording = False
+            self.listeners['Tracing.dataCollected']({'value': self.events})
+            self.listeners['Tracing.tracingComplete']({'dataLossOccurred': self.loss})
+        else: raise AssertionError('unexpected browser operation: '+method)
+        return {}
+
+    def document(self, tab, *, status=200):
+        assert self.recording, 'navigation must follow arming'
+        frame, loader, url = (tab.frame[k] for k in ('id','loaderId','url'))
+        payloads = (
+            ('navigationStart','R',{'frame':frame,'data':{'navigationId':loader,'documentLoaderURL':url,'isOutermostMainFrame':True}}),
+            ('ResourceSendRequest','I',{'data':{'frame':frame,'requestId':loader,'resourceType':'Document','requestMethod':'GET','url':url}}),
+            ('ResourceReceiveResponse','I',{'data':{'frame':frame,'requestId':loader,'statusCode':status,'mimeType':tab.frame['mimeType'],'fromCache':False,'fromServiceWorker':False}}),
+            ('CommitLoad','X',{'data':{'frame':frame,'url':url,'isOutermostMainFrame':True}}),
+            ('ResourceFinish','I',{'data':{'requestId':loader,'didFail':False,'decodedBodyLength':len(tab.content)}}),
+        )
+        for name, phase, args in payloads:
+            self.events.append({'cat':'blink.user_timing' if name=='navigationStart' else 'devtools.timeline','name':name,'ph':phase,'ts':len(self.events),'args':args})
+
+
+async def anchored(witness, tab=None, browser=None):
+    browser = browser or RecordingBrowser()
+    mark = await witness.popup_mark(browser)
+    browser.document(tab or Tab())
+    return mark
+
+
 class NativeTabProof(unittest.IsolatedAsyncioTestCase):
     async def exercise(self, tab, intervening=None):
-        ctx=Context(); test=NavigationBodies(ctx,BASE); mark=test.mark()
+        ctx=Context(); test=NavigationBodies(ctx,BASE); mark=await anchored(test, tab)
         if intervening:intervening(ctx,tab)
         return await test.require(tab,URL,BODY,mark,native_popup=True)
     async def test_bracketed_browser_cached_bytes_only(self):
@@ -98,7 +140,7 @@ class LateNativeEvidence(unittest.IsolatedAsyncioTestCase):
             for opts, error in (({}, None), ({'body': b'X' + BODY[1:]}, 'bytes differ'),
                                 ({'failure': True}, 'UNVERIFIED: first native response body unavailable')):
                 with self.subTest(phase=phase, opts=opts):
-                    ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark()
+                    ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = await anchored(witness)
                     tab = TimedTab(phase, lambda p: ctx.send(p, **opts))
                     check = witness.require(tab, URL, BODY, mark, native_popup=True)
                     if error:
@@ -112,20 +154,20 @@ class LateNativeEvidence(unittest.IsolatedAsyncioTestCase):
             with self.subTest(key=key, value=value):
                 tab = TimedTab(('Page.getResourceContent', 1), lambda p: p.frame.update({key: value}))
                 ctx = Context(); witness = NavigationBodies(ctx, BASE)
-                with self.assertRaises(AssertionError): await witness.require(tab, URL, BODY, witness.mark(), native_popup=True)
+                with self.assertRaises(AssertionError): await witness.require(tab, URL, BODY, await anchored(witness), native_popup=True)
                 self.assertTrue(tab.fired)
         for key in ('loaderId', 'id'):
             with self.subTest(missing=key):
                 tab = Tab(); del tab.frame[key]; ctx = Context(); witness = NavigationBodies(ctx, BASE)
-                with self.assertRaises(AssertionError): await witness.require(tab, URL, BODY, witness.mark(), native_popup=True)
+                with self.assertRaises(AssertionError): await witness.require(tab, URL, BODY, await anchored(witness), native_popup=True)
         tab = TimedTab(('Page.getResourceContent', 1), lambda p: p.history[0].update(id=3))
         ctx = Context(); witness = NavigationBodies(ctx, BASE)
-        with self.assertRaises(AssertionError): await witness.require(tab, URL, BODY, witness.mark(), native_popup=True)
+        with self.assertRaises(AssertionError): await witness.require(tab, URL, BODY, await anchored(witness), native_popup=True)
 
     async def test_no_second_navigation_or_unpaired_late_request(self):
         for kind in ('two pairs', 'duplicate request', 'duplicate response', 'different request', 'unpaired request'):
             with self.subTest(kind=kind):
-                ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark()
+                ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = await anchored(witness)
                 def emit(p):
                     # Replay exactly the chosen subset of the prearmed context's callbacks.
                     events = {}; maker = Context()
@@ -147,7 +189,7 @@ class LateNativeEvidence(unittest.IsolatedAsyncioTestCase):
         for native in (False, True):
             for part in ('request', 'response', 'both'):
                 with self.subTest(native=native, part=part):
-                    ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark(); tab = Tab()
+                    ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = await anchored(witness); tab = Tab()
                     on_response = ctx.handlers['response']
                     def install(response):
                         async def body():
@@ -168,7 +210,7 @@ class LateNativeEvidence(unittest.IsolatedAsyncioTestCase):
             ('Page.frameNavigated', {'frame':{'id':'main', 'loaderId':'next', 'url':URL}}),
         ):
             with self.subTest(event=event):
-                ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark(); listeners = {}
+                ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = await anchored(witness); listeners = {}
                 def late(p):
                     if event in listeners: listeners[event](payload)
                     ctx.send(p)  # An observed good body is not proof against a second navigation.
@@ -177,7 +219,7 @@ class LateNativeEvidence(unittest.IsolatedAsyncioTestCase):
                     await witness.require(tab, URL, BODY, mark, native_popup=True)
 
     async def test_main_frame_replaced_during_strict_body_is_not_the_same_tab_proof(self):
-        ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark(); tab = Tab()
+        ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = await anchored(witness); tab = Tab()
         record = ctx.handlers['response']
         def install(response):
             async def body():
@@ -191,12 +233,102 @@ class LateNativeEvidence(unittest.IsolatedAsyncioTestCase):
             await witness.require(tab, URL, BODY, mark, native_popup=True)
 
     async def test_unrelated_tab_activity_cannot_supply_or_invalidate_cached_proof(self):
-        ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark()
+        ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = await anchored(witness)
         tab = TimedTab(('Page.getResourceContent', 1), lambda p: ctx.send(Tab(), body=b'other'))
         result = await witness.require(tab, URL, BODY, mark, native_popup=True)
         self.assertTrue(tab.fired and tab.offline and tab.closed)
         self.assertEqual(result['witness'], 'Chrome first navigation + offline loaded document bytes')
         self.assertEqual(result['sha256'], hashlib.sha256(BODY).hexdigest())
+
+
+
+
+class FirstCommitChronology(unittest.IsolatedAsyncioTestCase):
+    async def test_trace_must_belong_to_a_new_native_page_target(self):
+        for old, target in ((['main'],'main'), ([], 'other')):
+            with self.subTest(old=old, target=target):
+                ctx = Context(); w = NavigationBodies(ctx,BASE); browser = RecordingBrowser()
+                browser.existing = old; tab = Tab(); tab.target = target
+                mark = await anchored(w,tab,browser)
+                with self.assertRaisesRegex(AssertionError, 'UNVERIFIED'):
+                    await w.require(tab,URL,BODY,mark,native_popup=True)
+
+    async def test_anchored_first_and_replacement_with_and_without_response(self):
+        # The browser chronology predates any attachment/evaluation on the new tab.
+        for phase in (('opener',1), ('Page.enable',1), ('Page.getFrameTree',1), ('Page.getFrameTree',2), ('detach',1)):
+            for pair in (False, True):
+                for replacement in (False, True):
+                    with self.subTest(phase=phase, pair=pair, replacement=replacement):
+                        ctx = Context(); w = NavigationBodies(ctx, BASE); browser = RecordingBrowser()
+                        def event(p):
+                            if replacement:
+                                p.frame['loaderId'] = 'second'; p.content = BODY; browser.document(p)
+                            if 'Page.frameNavigated' in getattr(p, 'listeners', {}):
+                                p.listeners['Page.frameNavigated']({'frame': dict(p.frame)})
+                            if pair: ctx.send(p)
+                        tab = TimedTab(phase, event, content=(b'X'+BODY[1:]) if replacement else BODY)
+                        mark = await anchored(w, tab, browser)
+                        proof = w.require(tab, URL, BODY, mark, native_popup=True)
+                        if replacement:
+                            with self.assertRaisesRegex(AssertionError, 'UNVERIFIED|frame/loader changed'): await proof
+                        else:
+                            result = await proof
+                            self.assertEqual(result['firstDocument']['loaderId'], 'first')
+                            self.assertEqual(result['sha256'], hashlib.sha256(BODY).hexdigest())
+                            self.assertIn('response.body' if pair else 'offline', result['witness'])
+                        self.assertTrue(tab.fired)
+
+    async def test_preobservation_replacement_with_only_second_pair_already_delivered(self):
+        ctx = Context(); w = NavigationBodies(ctx, BASE); browser = RecordingBrowser()
+        tab = Tab(content=b'X'+BODY[1:]); mark = await anchored(w, tab, browser)
+        tab.frame['loaderId'] = 'second'; tab.content = BODY; browser.document(tab); ctx.send(tab)
+        with self.assertRaisesRegex(AssertionError, 'UNVERIFIED'):
+            await w.require(tab, URL, BODY, mark, native_popup=True)
+
+    async def test_incomplete_or_wrong_trace_never_confirms_good_bytes(self):
+        for problem in ('no start','no commit','different loader','other frame','loss',304,302,500):
+            with self.subTest(problem=problem):
+                ctx = Context(); w = NavigationBodies(ctx, BASE); tab = Tab(); browser = RecordingBrowser()
+                mark = await w.popup_mark(browser)
+                browser.document(tab, status=problem if isinstance(problem,int) else 200)
+                if problem=='loss': browser.loss=True
+                if problem=='no start': del browser.events[0]
+                if problem=='no commit': del browser.events[3]
+                if problem=='different loader': browser.events[0]['args']['data']['navigationId']='earlier'
+                if problem=='other frame': browser.events[0]['args']['frame']='other'
+                with self.assertRaisesRegex(AssertionError, 'UNVERIFIED'):
+                    await w.require(tab, URL, BODY, mark, native_popup=True)
+
+    async def test_late_actual_redirect_304_or_error_wins_over_good_cache(self):
+        for opts in ({'status':304}, {'status':502}, {'redirect':True}):
+            with self.subTest(opts=opts):
+                ctx = Context(); w = NavigationBodies(ctx, BASE)
+                tab = TimedTab(('detach',1),lambda t:ctx.send(t,**opts)); mark = await anchored(w,tab)
+                with self.assertRaisesRegex(AssertionError,'HTTP 200|redirected'):
+                    await w.require(tab, URL, BODY, mark, native_popup=True)
+                self.assertTrue(tab.fired)
+
+    async def test_wrong_first_byte_replaced_before_first_loader_sample(self):
+        for phase in (('Page.getFrameTree', 1), ('Page.getFrameTree', 2), ('attach', 1)):
+            for pair in (False, True):
+                with self.subTest(phase=phase, pair=pair):
+                    ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark()
+                    def replace(p):
+                        p.frame['loaderId'] = 'second'; p.content = BODY
+                        if 'Page.frameNavigated' in getattr(p, 'listeners', {}):
+                            p.listeners['Page.frameNavigated']({'frame': dict(p.frame)})
+                        if pair: ctx.send(p)
+                    tab = TimedTab(phase, replace, content=b'X'+BODY[1:])
+                    with self.assertRaisesRegex(AssertionError, 'UNVERIFIED|frame/loader changed'):
+                        await witness.require(tab, URL, BODY, mark, native_popup=True)
+                    self.assertTrue(tab.fired)
+
+    async def test_lone_good_response_after_unobserved_replacement_is_not_proof(self):
+        ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark()
+        tab = Tab(content=b'X'+BODY[1:]); tab.frame['loaderId'] = 'second'; tab.content = BODY
+        ctx.send(tab)
+        with self.assertRaisesRegex(AssertionError, 'UNVERIFIED'):
+            await witness.require(tab, URL, BODY, mark, native_popup=True)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

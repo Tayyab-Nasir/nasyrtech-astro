@@ -23,6 +23,61 @@ class Islands(HTMLParser):
 def asset(client,path,name):
     data=(client/path.strip('/')/'index.html').read_bytes(); parser=Islands(); parser.feed(data.decode()); found=[u for u in parser.modules if name in u]; assert len(found)==1,(name,parser.modules); return data,urlsplit(found[0]).path
 
+class PopupTrace:
+    """Browser-wide recording starts before the native gesture, not on popup attachment."""
+    NAMES = {'navigationStart', 'CommitLoad', 'ResourceSendRequest', 'ResourceReceiveResponse', 'ResourceFinish'}
+
+    def __init__(self, cd):
+        self.cd, self.events = cd, []
+        self.complete = asyncio.get_running_loop().create_future()
+        cd.on('Tracing.dataCollected', self._collect)
+        cd.on('Tracing.tracingComplete', lambda e: self.complete.done() or self.complete.set_result(e))
+
+    def _collect(self, batch):
+        self.events.extend(e for e in batch['value'] if e.get('name') in self.NAMES)
+
+    async def finish(self):
+        cd, self.cd = self.cd, None
+        if cd is None: return
+        try:
+            await cd.send('Tracing.end')
+            result = await asyncio.wait_for(self.complete, 10)
+            assert result.get('dataLossOccurred') is False, 'UNVERIFIED: incomplete browser trace'
+        except Exception as ex:
+            raise AssertionError('UNVERIFIED: incomplete browser trace: '+str(ex)) from ex
+        finally: await cd.detach()
+
+    def first_document(self, identity, target, size):
+        frame, loader = identity
+        def rows(name):
+            category, phase = ('blink.user_timing','R') if name=='navigationStart' else ('devtools.timeline','X' if name=='CommitLoad' else 'I')
+            for e in self.events:
+                if e.get('name')!=name or category not in e.get('cat','').split(',') or e.get('ph')!=phase: continue
+                args = e.get('args', {}); data = args.get('data', {})
+                if name=='ResourceFinish':
+                    if data.get('requestId')!=loader: continue
+                elif (args if name=='navigationStart' else data).get('frame')!=frame: continue
+                yield e, data
+        def only(items, label):
+            found = list(items)
+            assert len(found)==1, f'UNVERIFIED: expected one {label} for the popup, saw {len(found)}'
+            return found[0]
+        # A new renderer may report an empty bootstrap navigation. Do not discard
+        # a different HTTP URL, another same-URL commit, or a second document GET.
+        start, nav = only(((e,d) for e,d in rows('navigationStart') if d.get('documentLoaderURL') not in ('','about:blank')), 'navigation start')
+        commit, doc = only(((e,d) for e,d in rows('CommitLoad') if d.get('url')!='about:blank'), 'root commit')
+        assert all(e['ts'] < commit['ts'] for e,d in rows('CommitLoad') if d.get('url')=='about:blank'), 'UNVERIFIED: later blank root commit'
+        request, req = only(((e,d) for e,d in rows('ResourceSendRequest') if d.get('resourceType')=='Document'), 'document request')
+        reply, res = only(((e,d) for e,d in rows('ResourceReceiveResponse') if d.get('requestId')==loader), 'document response')
+        _, end = only(rows('ResourceFinish'), 'completed document body')
+        assert nav.get('isOutermostMainFrame') is True and doc.get('isOutermostMainFrame') is True, 'UNVERIFIED: not a root document'
+        assert nav.get('navigationId')==req.get('requestId')==loader and req.get('requestMethod')=='GET', 'UNVERIFIED: no matching first navigation loader/request'
+        assert all(urldefrag(u).url==target for u in (nav.get('documentLoaderURL'),doc.get('url'),req.get('url'))), 'UNVERIFIED: wrong first trace destination'
+        assert start['ts']<=commit['ts'] and request['ts']<=reply['ts'], 'UNVERIFIED: inconsistent browser chronology'
+        assert res.get('statusCode')==200 and res.get('mimeType')=='text/html' and res.get('fromServiceWorker') is False and res.get('fromCache') is False, 'UNVERIFIED: not a direct HTTP 200 HTML response'
+        assert end.get('didFail') is False and end.get('decodedBodyLength')==size, 'UNVERIFIED: missing complete first response'
+        return {'frameId':frame,'loaderId':loader,'requestId':req['requestId'],'anchor':'pre-gesture Chrome navigationStart + CommitLoad'}
+
 class NavigationBodies:
     """Record browser responses before the gesture; never fetch a missing body."""
     def __init__(self, ctx, base):
@@ -30,7 +85,20 @@ class NavigationBodies:
         ctx.on('request', self._request)
         ctx.on('response', self._response)
 
-    def mark(self): return len(self.requests), len(self.responses)
+    async def popup_mark(self, browser):
+        cd = await browser.new_browser_cdp_session()
+        self.trace = PopupTrace(cd)
+        try:
+            self.trace.existing = {t['targetId'] for t in (await cd.send('Target.getTargets'))['targetInfos']}
+            await cd.send('Tracing.start', {'categories':'-*,blink.user_timing,devtools.timeline', 'options':'record-until-full', 'transferMode':'ReportEvents'})
+        except Exception as ex:
+            self.trace = None
+            await cd.detach()
+            raise AssertionError('UNVERIFIED: cannot arm popup chronology') from ex
+
+        return (len(self.requests), len(self.responses), self.trace)
+
+    def mark(self): return len(self.requests), len(self.responses), None
 
     def _request(self, req):
         if req.is_navigation_request() and req.resource_type == 'document': self.requests.append(req)
@@ -67,41 +135,60 @@ class NavigationBodies:
                 assert req.redirected_from is None and req.redirected_to is None, 'redirected native document'
             return reqs, matches
 
+        def receipt(body, witness):
+            return {'verified':True,'witness':witness,'url':target,'status':200,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
+
+        async def actual(matches):
+            response, pending = matches[0]
+            assert response.url==target, 'wrong native document destination'
+            assert response.status==200 and not response.from_service_worker and response.headers.get('content-type','').split(';')[0].lower()=='text/html', 'not an unmodified HTTP 200 HTML document'
+            if pending is None: raise AssertionError('UNVERIFIED: no authorized first response body')
+            body, error = await pending
+            observations()
+            if body is None: raise AssertionError('UNVERIFIED: first native response body unavailable: '+str(error))
+            assert body==expected, 'first native document bytes differ from the named package'
+            return receipt(body, 'browser-context response.body')
+
         initial, matches = observations()
-        if not matches and native_popup:
-            assert urlsplit(target).path == '/contact/' and self.base == urlsplit(target).scheme+'://'+urlsplit(target).netloc
-            assert (await page.evaluate('window.opener === null')) and page.url == url
-            nav = await page.evaluate("performance.getEntriesByType('navigation').map(n=>[n.name,n.type,n.redirectCount,n.responseStatus,n.workerStart,n.decodedBodySize])")
-            assert len(nav)==1 and urldefrag(nav[0][0]).url==target and nav[0][1:5]==['navigate',0,200,0] and nav[0][5]==len(expected), nav
-            cd = await page.context.new_cdp_session(page)
+        if not native_popup:
+            if not matches: raise AssertionError('UNVERIFIED: no first main-document browser response for this native tab')
+            return await actual(matches)
+        assert urlsplit(target).path == '/contact/' and self.base == urlsplit(target).scheme+'://'+urlsplit(target).netloc
+        assert (await page.evaluate('window.opener === null')) and page.url == url
+        nav = await page.evaluate("performance.getEntriesByType('navigation').map(n=>[n.name,n.type,n.redirectCount,n.responseStatus,n.workerStart,n.decodedBodySize])")
+        assert len(nav)==1 and urldefrag(nav[0][0]).url==target and nav[0][1:5]==['navigate',0,200,0] and nav[0][5]==len(expected), nav
+        cd = await page.context.new_cdp_session(page)
 
-            # CDP can see a *new* navigation even when Playwright missed the first
-            # request. Never mistake that later pair for delayed delivery of the first.
-            commits, document_requests = [], []
-            def committed(event):
-                f = event['frame']
-                if 'parentId' not in f: commits.append((f.get('id'), f.get('loaderId')))
-            def requested(event):
-                if event.get('type') == 'Document': document_requests.append(event.get('frameId'))
-            cd.on('Page.frameNavigated', committed)
-            cd.on('Network.requestWillBeSent', requested)
+        # CDP can see a *new* navigation even when Playwright missed the first
+        # request. Never mistake that later pair for delayed delivery of the first.
+        commits, document_requests = [], []
+        def committed(event):
+            f = event['frame']
+            if 'parentId' not in f: commits.append((f.get('id'), f.get('loaderId')))
+        def requested(event):
+            if event.get('type') == 'Document': document_requests.append(event.get('frameId'))
+        cd.on('Page.frameNavigated', committed)
+        cd.on('Network.requestWillBeSent', requested)
 
-            async def document_identity():
-                frame = (await cd.send('Page.getFrameTree'))['frameTree']['frame']
-                assert not frame.get('unreachableUrl') and urldefrag(frame['url']).url==target and frame['mimeType']=='text/html' and 'parentId' not in frame
-                assert frame.get('id') and frame.get('loaderId'), 'UNVERIFIED: missing main frame or document loader identity'
-                return frame['id'], frame['loaderId']
+        async def document_identity():
+            frame = (await cd.send('Page.getFrameTree'))['frameTree']['frame']
+            assert not frame.get('unreachableUrl') and urldefrag(frame['url']).url==target and frame['mimeType']=='text/html' and 'parentId' not in frame
+            assert frame.get('id') and frame.get('loaderId'), 'UNVERIFIED: missing main frame or document loader identity'
+            return frame['id'], frame['loaderId']
 
-            async def entry_id():
-                history = await cd.send('Page.getNavigationHistory')
-                actual = [x for x in history['entries'] if x['url'] != 'about:blank']
-                assert len(actual)==1 and actual[0]['url']==url and actual[0]['transitionType']=='link' and history['entries'][history['currentIndex']]['id']==actual[0]['id'], history
-                return actual[0]['id']
+        async def entry_id():
+            history = await cd.send('Page.getNavigationHistory')
+            actual = [x for x in history['entries'] if x['url'] != 'about:blank']
+            assert len(actual)==1 and actual[0]['url']==url and actual[0]['transitionType']=='link' and history['entries'][history['currentIndex']]['id']==actual[0]['id'], history
+            return actual[0]['id']
 
-            try:
-                await cd.send('Page.enable')
-                identity = await document_identity()
-                first_entry = await entry_id()
+        try:
+            await cd.send('Page.enable')
+            identity = await document_identity()
+            target_info = (await cd.send('Target.getTargetInfo'))['targetInfo']
+            assert target_info.get('type')=='page' and target_info.get('targetId')==identity[0], 'UNVERIFIED: root frame is not the popup target'
+            first_entry = await entry_id()
+            if not matches:
                 await cd.send('Network.enable')
                 await cd.send('Network.emulateNetworkConditions', {'offline':True,'latency':0,'downloadThroughput':0,'uploadThroughput':0})
                 # Only the existing, disconnected resource. No reload, navigation or GET.
@@ -111,32 +198,28 @@ class NavigationBodies:
                 except Exception as ex:
                     content = None
                     cache_error = str(ex)
-                assert await page.evaluate("performance.getEntriesByType('navigation').length") == 1
-                assert await entry_id() == first_entry, 'first native history entry changed'
-                assert await document_identity() == identity, 'first native frame/loader changed'
-            finally:
-                await cd.detach()
-            # Detach itself can yield a real response. No await on the cached return path.
-            reqs, matches = observations()
-            assert all(c == identity for c in commits) and identity[0] not in document_requests and None not in document_requests, 'ambiguous main-document navigation during offline observation'
-            assert page.url == url, 'native tab changed destination'
-            if not matches:
-                assert len(reqs) == len(initial), 'unpaired main-document request while observing cached bytes'
-                if content is None: raise AssertionError('UNVERIFIED: offline document content unavailable: '+cache_error)
-                body = base64.b64decode(content['content'],validate=True) if content['base64Encoded'] else content['content'].encode('utf8')
-                assert body == expected, 'first native document did not match the package offline'
-                return {'verified':True,'witness':'Chrome first navigation + offline loaded document bytes','url':target,'status':200,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
-        if not matches: raise AssertionError('UNVERIFIED: no first main-document browser response for this native tab')
-        response, pending = matches[0]
-        assert response.url == target, 'wrong native document destination'
-        assert response.status==200 and not response.from_service_worker and response.headers.get('content-type','').split(';')[0].lower()=='text/html', 'not an unmodified HTTP 200 HTML document'
-        if pending is None: raise AssertionError('UNVERIFIED: no authorized first response body')
-        body, error = await pending
-        observations()  # A second main navigation or redirect during body() invalidates this proof.
-        if native_popup: assert page.url == url, 'native tab changed destination'
-        if body is None: raise AssertionError('UNVERIFIED: first native response body unavailable: '+str(error))
-        assert body == expected, 'first native document bytes differ from the named package'
-        return {'verified':True,'witness':'browser-context response.body','url':target,'status':response.status,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
+            assert await page.evaluate("performance.getEntriesByType('navigation').length") == 1
+            assert await entry_id() == first_entry, 'first native history entry changed'
+            assert await document_identity() == identity, 'UNVERIFIED: first native frame/loader changed'
+        finally:
+            await cd.detach()
+        reqs, matches = observations()
+        assert all(c==identity for c in commits) and identity[0] not in document_requests and None not in document_requests, 'UNVERIFIED: ambiguous main-document navigation during observation'
+        trace = mark[2]
+        assert trace is not None and identity[0] not in trace.existing, 'UNVERIFIED: no pre-gesture chronology for a new page target'
+        if matches:
+            answer = await actual(matches)  # An observed failure never falls back to cache.
+        else:
+            assert len(reqs)==len(initial) and not reqs, 'UNVERIFIED: unpaired main-document request'
+            if content is None: raise AssertionError('UNVERIFIED: offline document content unavailable: '+cache_error)
+            body = base64.b64decode(content['content'],validate=True) if content['base64Encoded'] else content['content'].encode('utf8')
+            assert body==expected, 'first native document did not match the package offline'
+            answer = receipt(body, 'Chrome first navigation + offline loaded document bytes')
+        await trace.finish()
+        assert observations()==(reqs,matches), 'UNVERIFIED: new main-document evidence while closing trace'
+        assert page.url==url, 'native tab changed destination'
+        answer['firstDocument'] = {**trace.first_document(identity, target, len(expected)), 'targetId':target_info['targetId']}
+        return answer
 
 async def cold_control(page, section, mode, gate, row):
     runs=section.get_by_role('spinbutton',name='Cases per week')
@@ -208,7 +291,7 @@ async def run(browser,base,client,mode):
             # A safety check before an unintercepted first popup navigation, NOT its evidence.
             href=await link.get_attribute('href'); assert href and href.startswith('/contact/?') and not urlsplit(href).netloc
             assert await link.evaluate('a=>a.href')==base+href,'unsafe resolved contact origin'
-            click_mark=witness.mark()
+            click_mark = await witness.popup_mark(browser) if mode in ('new-tab','middle') else witness.mark()
             row['documents']['contact']={'verified':False,'state':'UNVERIFIED'}
             if mode in ('new-tab','middle'):
                 async with ctx.expect_page() as opened:
@@ -240,7 +323,12 @@ async def run(browser,base,client,mode):
             assert set(row['documents'])=={'source','contact'} and (seen=={PATH,'/contact/'} or (d is not p and seen=={PATH}))
         assert not errors,errors;assert not any(m=='POST' and path=='/api/assistant/leads' for m,path in blocked);row['ok']=True
     except Exception as ex:row.update(ok=False,error=repr(ex)[:900])
-    finally:source_gate.set();contact_gate.set();row.update(held=held,errors=errors,blockedBeforeNetwork=blocked,interceptedExactDocuments=sorted(seen));await ctx.close()
+    finally:
+        trace = getattr(witness, 'trace', None)
+        if trace and trace.cd:
+            try: await trace.finish()
+            except Exception as ex: row.update(ok=False,error=repr(ex)[:900])
+        source_gate.set();contact_gate.set();row.update(held=held,errors=errors,blockedBeforeNetwork=blocked,interceptedExactDocuments=sorted(seen));await ctx.close()
     return row
 
 async def main(a):

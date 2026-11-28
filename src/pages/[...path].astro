@@ -27,52 +27,52 @@ const worksheet = page.path === '/services/workflow-automation/' ? offeringConta
         if (location.search) {
           entry.inert = true;
           entry.style.visibility = 'hidden';
-        } else {
-          // Canonical buttons are already visible. Keep only their normal
-          // activations until React owns them; anchors and Tab remain native.
-          const pending = [];
-          function capture(event) {
-            let button = event.target.closest?.('#packages button[role="tab"], #packages button.pricing-compare-toggle');
-            if (!button || button.disabled || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-            if (event.type === 'keydown') {
-              if (button.getAttribute('role') !== 'tab') return;
-              const list = button.parentElement;
-              switch (event.key) {
-                case 'ArrowLeft': button = button.previousElementSibling || list.lastElementChild; break;
-                case 'ArrowRight': button = button.nextElementSibling || list.firstElementChild; break;
-                case 'Home': button = list.firstElementChild; break;
-                case 'End': button = list.lastElementChild; break;
-                default: return; // Enter/Space generate exactly one native click.
-              }
-              button.focus(); // Don't steal focus later if the visitor Tabs away.
-            } else if (event.button !== 0) return;
-            event.preventDefault();
-            event.stopPropagation();
-            // On the canonical SSR page, reselecting its current tab needs no
-            // new content. Commit the same URL as the live select() now, not
-            // after hydration. This selection also resets any queued compare
-            // or different tab: the visible, collapsed offer is the final one.
-            if (button.getAttribute('aria-selected') === 'true') {
-              const path = entry.querySelector('#pricing-plan-panel')?.dataset.pricingPath;
-              if (path) {
-                history.replaceState(null, '', path);
-                pending.length = 0;
-                return;
-              }
-            }
-            pending.push(button.id || null); // The comparison button has no id.
-          }
-          entry.addEventListener('click', capture, true);
-          entry.addEventListener('keydown', capture, true);
-          entry.addEventListener('pricing:ready', () => {
-            entry.removeEventListener('click', capture, true);
-            entry.removeEventListener('keydown', capture, true);
-            for (const id of pending) {
-              const button = id ? document.getElementById(id) : entry.querySelector('button.pricing-compare-toggle');
-              if (button instanceof HTMLButtonElement && entry.contains(button)) button.click();
-            }
-          }, {once:true});
         }
+        // The stale panel becomes non-actionable in the input's own turn,
+        // even if Astro has not started the directive. Never intercept a link.
+        let compare = false, families;
+        function capture(event) {
+          let button = event.target.closest?.('#packages button[role="tab"], #packages button.pricing-compare-toggle');
+          if (!button || entry.inert || button.disabled || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          if (event.type === 'keydown') {
+            if (button.getAttribute('role') !== 'tab') return;
+            const list = button.parentElement;
+            switch (event.key) {
+              case 'ArrowLeft': button = button.previousElementSibling || list.lastElementChild; break;
+              case 'ArrowRight': button = button.nextElementSibling || list.firstElementChild; break;
+              case 'Home': button = list.firstElementChild; break;
+              case 'End': button = list.lastElementChild; break;
+              default: return; // Enter/Space generate one native click.
+            }
+            button.focus();
+            button.scrollIntoView?.({block:'nearest',inline:'nearest',behavior:'smooth'});
+          } else if (event.button !== 0) return;
+          event.preventDefault(); event.stopPropagation();
+          if (button.getAttribute('role') !== 'tab') { compare = !compare; return; }
+          // Reuse Astro's already serialized, catalog-generated index. Nothing
+          // is added to the sealed SSR views or to the visible document.
+          families ??= JSON.parse(JSON.parse(button.closest('astro-island').getAttribute('opts')).value).index;
+          const familyTab = button.id.startsWith('pricing-category-');
+          const service = button.id.slice('pricing-service-'.length);
+          const group = familyTab ? families[Number(button.id.slice('pricing-category-'.length))] : families.find(g => g.offers.includes(service));
+          const slug = familyTab ? group.offers[0] : service;
+          const path = '/pricing/?' + new URLSearchParams({category:group.category, service:slug}) + '#packages';
+          compare = false;
+          const panel = entry.querySelector('#pricing-plan-panel');
+          const waiting = panel.getAttribute('aria-labelledby') !== 'pricing-service-' + slug;
+          panel.inert = waiting;
+          panel.style.visibility = waiting ? 'hidden' : '';
+          history.replaceState(null, '', entry.pricingLink ? entry.pricingLink(path) : path);
+          entry.dataset.pricingChoice = slug;
+          entry.dispatchEvent(new Event('pricing:choice'));
+        }
+        entry.addEventListener('click', capture, true);
+        entry.addEventListener('keydown', capture, true);
+        entry.addEventListener('pricing:ready', () => {
+          entry.removeEventListener('click', capture, true);
+          entry.removeEventListener('keydown', capture, true);
+          if (compare) entry.querySelector('button.pricing-compare-toggle')?.click();
+        }, {once:true});
       }
     </script><PricingIsland client:pricing={JSON.stringify({index:pricingIndex,integrity:nativePricingIntegrity()})} /></div>}
   {page.kind === 'contact' && <ContactIsland client:load />}
