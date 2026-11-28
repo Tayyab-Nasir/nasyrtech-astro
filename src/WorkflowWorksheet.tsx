@@ -4,13 +4,10 @@ import { ArrowUpRight, DownloadSimple, Plus } from '@phosphor-icons/react';
 import { campaignName, workflowCampaignSource } from '../shared/workflow-campaign';
 import { AnimatedWords } from './MotionExperience';
 import { requestedMarket } from './market-index';
-import { offerings, offeringContact } from './service-offerings';
 import { assessWorkflow, duration, examples, fields, keepWorksheetForContact, setupRecovery, validField, workflowDecision, worksheetNote, type Workflow } from './workflow-worksheet';
 import './workflow-worksheet.css';
 
-const contact = offeringContact(offerings.find(item => item.slug === 'workflow-automation')!);
-
-export function WorkflowWorksheet() {
+export function WorkflowWorksheet({ contact }: { contact:string }) {
   const worksheet = useRef<HTMLElement>(null);
   const {choice, count} = useSiteCounts();
   const [tasks, setTasks] = useState<Workflow[]>(examples);
@@ -81,7 +78,7 @@ export function WorkflowWorksheet() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  return <section ref={worksheet} className="section workflow-worksheet" id="time-savings" aria-labelledby="worksheet-title">
+  return <section ref={worksheet} className="section workflow-worksheet" data-inner-contact={contact} id="time-savings" aria-labelledby="worksheet-title">
     <div className="worksheet-heading"><h2 id="worksheet-title"><AnimatedWords text="What should you automate first?"/></h2>
       <p>Compare the time your team spends on up to three workflows. Allow for the people who review routine cases and fix exceptions.</p></div>
     <div className="worksheet-board">

@@ -6,6 +6,7 @@ import { projectRoute } from '../astro/project-navigation';
 import { contextAsset } from '../../scripts/astro/context-asset.mjs';
 import baseCSS from '../astro/common.css?url';
 import innerCSS from '../astro/inner.css?url';
+import assistantStyle from '../assistant-panel.css?url';
 import archivo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
 interface Props { page: Page }
 const {page} = Astro.props;
@@ -20,6 +21,7 @@ const { body, early } = renderSourceRoute(page, (await Astro.slots.render('defau
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <Fragment set:html={early} />
+    <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" />
     <meta name="theme-color" content="#fcfcfa" />
     <title>{head.title}</title>
     <meta name="description" content={head.description} />
@@ -36,9 +38,11 @@ const { body, early } = renderSourceRoute(page, (await Astro.slots.render('defau
     <link rel="preload" as="font" href={archivo} type="font/woff2" crossorigin />
     {nativeLinks && <script is:inline data-project-link-context src={nativeLinks}></script>}
   </head>
-  <body>
+  <body data-page-kind={page.kind} data-page-index={page.index} data-assistant-style={assistantStyle}>
     <div id="root" set:html={body} />
     <noscript><style is:inline set:html={noscriptCSS} /></noscript>
-
+    <script>
+      import '../astro/runtime/boot';
+    </script>
   </body>
 </html>

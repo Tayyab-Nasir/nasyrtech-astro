@@ -48,7 +48,7 @@ export function ServiceMarketExamples({ family, offering }: { family: string; of
   const remaining = allCities.filter(example => !featured.includes(example))
     .sort((a, b) => a.market.city.localeCompare(b.market.city, 'en'));
 
-  return <section className="section service-market-examples" aria-labelledby="service-market-heading">
+  return <section className="section service-market-examples" data-inner-market-order={JSON.stringify(allCities.map(({market})=>[market.slug,market.country]))} aria-labelledby="service-market-heading">
     <div className="section-intro">
       <h2 id="service-market-heading"><AnimatedWords text="Project briefs by city"/></h2>
       <a className="text-link" href="/service-areas/#markets">All city guides <ArrowUpRight size={18} aria-hidden="true"/></a>

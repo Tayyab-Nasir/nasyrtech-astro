@@ -1,4 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { PageActive, SiteScroll, usePageActive } from './astro/runtime/contexts';
+export { usePageActive, useSiteScroll } from './astro/runtime/contexts';
 import type { PropsWithChildren, ReactNode } from "react";
 import type { HTMLMotionProps } from "framer-motion";
 import {
@@ -21,10 +23,6 @@ import { MotionEnabled, useSiteMotion } from './astro/MotionPreference';
 import { RollLetters } from './astro/WordMotion';
 export { AnimatedWords } from './astro/WordMotion';
 export { initialMotion, rememberMotion, useSiteMotion } from './astro/MotionPreference';
-const PageActive = createContext(true);
-export const usePageActive = () => useContext(PageActive);
-const SiteScroll = createContext<(top: number) => void>(top => { if (typeof window !== 'undefined') window.scrollTo({ top, behavior: 'instant' }); });
-export const useSiteScroll = () => useContext(SiteScroll);
 
 export function MotionExperience({
   enabled,

@@ -1,15 +1,26 @@
-# NasyrTech
+# NasyrTech — Astro edition
 
-A responsive digital-agency site built with React 19, TypeScript, Vite, Framer Motion, GSAP and Lenis. It uses self-hosted Archivo variable type, original generated WebP concept artwork, and a cinematic video hero.
+This is the independent Astro migration of NasyrTech. Astro generates the public HTML; small browser modules bring back the original introduction, scroll and pointer interactions, maps, and studio assistant. The original Worker and D1 schema serve the enquiry and assistant APIs. The live website is not deployed from this checkout.
 
-## Run
+## Build and review locally
+
+Use the Node version in `.nvmrc` if present, or Node 24.18.0 (the tested version), npm, Git and Python. No production `.env`, mail, calendar, model credentials or Cloudflare account are required.
 
 ```sh
 npm ci
-npm run dev
 npm run build
+npm run test:astro
+npm run verify:seo
+npm run verify:release
+npm run test:assistant
 npm run preview
 ```
+
+The preview prints its IPv4-loopback URL and immutable package path. It pairs `dist/client` with the compiled Worker and eleven migrations in a new local D1. Ctrl+C stops it. If the normal review port is occupied, use `npm run preview -- --port 52982` with an unused high port. Rebuilding does not silently switch a running preview. Do not use live credentials or turn on a deployment to review it.
+
+See [migration boundaries](docs/ASTRO-MIGRATION.md) for publication and cutover rules. What follows is the design and content team's **historical source-site documentation**. Counts, routes, deployment instructions and framework descriptions below apply to earlier source-site revisions, not to this Astro package.
+
+## Original project history
 
 The [official Locations page](https://www.nasyrtech.com/locations/) lists the four published studio addresses with permanent city anchors and street maps. The contact page, footer, assistant and search markup share those details from `shared/studio-locations.ts`. The [Service areas directory](https://www.nasyrtech.com/service-areas/) uses an interactive globe to link to 41 city guides in 16 countries for websites, automation, marketing and animation. The [launch guide](docs/locations-launch.md) covers market selection, social drafts and search measurement.
 

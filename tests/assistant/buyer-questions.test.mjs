@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buyerQuestions} from '../../src/buyer-questions.ts';
 test('buyer answers are distinct and do not promise search or business outcomes',()=>{
-  assert.equal(Object.keys(buyerQuestions).length,8);
+  // Published service routes, not an outdated count (which also misses substitutions).
+  assert.deepEqual(Object.keys(buyerQuestions).sort(), [
+    'ai-chatbots','ai-voice-agents','custom-ai-solutions','go-to-market','landing-page-design',
+    'shopify-development','website-design','whatsapp-automation','workflow-automation',
+  ]);
   const titles=[];
   for(const [service,items] of Object.entries(buyerQuestions)) {
     assert.equal(items.length,['workflow-automation','website-design'].includes(service) ? 3 : 2);

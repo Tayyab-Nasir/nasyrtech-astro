@@ -1,0 +1,63 @@
+import { useCallback, useEffect, useState } from 'react';
+import { ArrowDown, ArrowUpRight, ArrowsOutCardinal, GlobeHemisphereWest, MapTrifold } from '@phosphor-icons/react';
+import { AtlasViewport, type AtlasSelection } from '../../AtlasViewport';
+import { coordinateLabel, type AtlasMode } from '../../location-cartography';
+import { marketCoordinates, marketGeography, marketLabelOffsets, marketMapCities } from '../../market-geography';
+import { AnimatedWords } from '../WordMotion';
+import { PhysicsLink } from '../../PhysicsControl';
+import { marketCountries, marketPath, markets } from '../../market-index';
+
+export default function ServiceAreaAtlas() {
+  const [mode, setMode] = useState<AtlasMode>('globe');
+  const [globeAvailable, setGlobeAvailable] = useState(true);
+  const [selected, setSelected] = useState<AtlasSelection<string>>({id: 'toronto', visits: 0});
+  const select = useCallback((id: string) => setSelected(previous => ({id, visits: previous.visits + 1})), []);
+  const showFlatMap = useCallback(() => { setGlobeAvailable(false); setMode('map'); }, []);
+  const market = markets.find(item => item.slug === selected.id)!;
+  const point = marketCoordinates[market.slug];
+  useEffect(() => {
+    if ((navigator as Navigator & {connection?: {saveData: boolean}}).connection?.saveData) setMode('map');
+  }, []);
+
+  return <section className="section locations-page locations-intro market-atlas-intro" aria-labelledby="service-atlas-title">
+    <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Service areas</span></nav>
+    <div className="atlas-board">
+      <div className="atlas-main">
+        <div className="atlas-copy"><h1 id="service-atlas-title"><AnimatedWords text="Services"/><br/> <em><AnimatedWords text="by city."/></em></h1>
+          <p>Find a project example for your city. Work with NasyrTech remotely on website design, automation, digital marketing or animation.</p>
+          <PhysicsLink className="atlas-address-cta" href="#markets"><ArrowDown size={18} weight="bold" aria-hidden="true"/>Find your city</PhysicsLink>
+        </div>
+        <div className="atlas-chart">
+          <div className="atlas-tools market-map-control" role="group" aria-label="Map view">
+            <button type="button" disabled={!globeAvailable} aria-pressed={mode === 'globe'} onClick={() => setMode('globe')}><GlobeHemisphereWest size={17} aria-hidden="true"/>Globe</button>
+            <button type="button" aria-pressed={mode === 'map'} onClick={() => setMode('map')}><MapTrifold size={17} aria-hidden="true"/>Flat map</button>
+          </div>
+          <AtlasViewport cities={marketMapCities} geography={marketGeography} offsets={marketLabelOffsets} name="Service area"
+            mode={mode} selected={selected} onSelect={select} onGlobeUnavailable={showFlatMap}/>
+          <div className="atlas-chart-caption"><span className="market-map-control"><ArrowsOutCardinal size={15} aria-hidden="true"/>{mode === 'globe' ? 'Drag to rotate' : 'Select a city'}</span>
+            <a className="atlas-point-source" href={'https://www.geonames.org/' + point.geoname + '/'}>{coordinateLabel(point)} <span>· GeoNames</span><span className="sr-only">, {market.city} coordinates</span></a>
+          </div>
+        </div>
+      </div>
+      <div className="market-atlas-index">
+        <div className="atlas-select-field market-map-control">
+          <label htmlFor="atlas-city">City guide</label>
+          <select id="atlas-city" value={selected.id} onChange={event => select(event.target.value)}>
+            {marketCountries.map(country => <optgroup key={country} label={country}>
+              {markets.filter(item => item.country === country).map(item => <option key={item.slug} value={item.slug}>{item.city}</option>)}
+            </optgroup>)}
+          </select>
+        </div>
+        <div className="atlas-guide-preview">
+          <div aria-live="polite" aria-atomic="true"><span>{market.city} / {market.country}</span><strong>{market.focus}</strong></div>
+          <PhysicsLink className="atlas-guide-link" href={marketPath(market.slug)} aria-label={'Explore guide for ' + market.city}>Explore guide <ArrowUpRight size={19} aria-hidden="true"/></PhysicsLink>
+        </div>
+      </div>
+    </div>
+    <div className="market-atlas-footnote">
+      <a className="atlas-directory-link" href="/locations/">Studio locations <ArrowUpRight size={16} aria-hidden="true"/></a>
+      <small>Coastlines by <a href="https://www.naturalearthdata.com/">Natural Earth</a>. City points by <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</small>
+    </div>
+    <noscript><style>{'.market-atlas-intro .market-map-control,.market-atlas-intro .atlas-pin{display:none}.market-atlas-intro .atlas-guide-preview{grid-column:1/-1}'}</style></noscript>
+  </section>;
+}

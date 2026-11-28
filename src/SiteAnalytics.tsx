@@ -1,10 +1,21 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { analyticsChannelFor, countablePage, worksheetPath, type AnalyticsEvent } from '../shared/site-analytics';
 import './site-analytics.css';
 
 type Choice = 'loading' | 'on' | 'off' | 'blocked' | 'unavailable';
 type Settings = {choice: Choice; choose: (enabled: boolean) => void; count: (event: AnalyticsEvent) => void};
-const Preferences = createContext<Settings>({choice: 'loading', choose: () => {}, count: () => {}});
+// One controller owns the original per-page event set and privacy decisions. A
+// worksheet or preference widget in a different React root reads that same controller.
+const initial: Settings = {choice: 'loading', choose: () => {}, count: () => {}};
+let currentSettings = initial;
+const subscribers = new Set<() => void>();
+const subscribe = (fn: () => void) => { subscribers.add(fn); return () => { subscribers.delete(fn); }; };
+const getSettings = () => currentSettings;
+const serverSettings = () => initial;
+function publish(settings: Settings) {
+  currentSettings = settings;
+  subscribers.forEach(notify => notify());
+}
 const preferenceKey = 'nasyrtech-optional-counts';
 
 function privacySignal() {
@@ -75,10 +86,15 @@ export function SiteAnalytics({page, children}: {page: string; children: ReactNo
     return () => document.removeEventListener('visibilitychange', opened);
   }, [choice, count]);
 
-  return <Preferences.Provider value={{choice, choose, count}}>{children}</Preferences.Provider>;
+  useEffect(() => {
+    const settings = {choice, choose, count};
+    publish(settings);
+    return () => { if (currentSettings === settings) publish(initial); };
+  }, [choice, choose, count]);
+  return <>{children}</>;
 }
 
-export const useSiteCounts = () => useContext(Preferences);
+export const useSiteCounts = () => useSyncExternalStore(subscribe, getSettings, serverSettings);
 
 export function AnalyticsChoices() {
   const {choice, choose} = useSiteCounts();

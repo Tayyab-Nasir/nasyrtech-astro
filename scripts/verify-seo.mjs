@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import { runnerImport } from "vite";
+import { checkInitialCaseCss } from "./check-initial-case-css.mjs";
 
 const html = await readFile("dist/client/index.html", "utf8");
 const documents = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
@@ -257,7 +258,7 @@ for(const slug of ['whatsapp-workflow','email-outreach']) {
  assert(page.includes('Synthetic')||page.includes('synthetic'),`${slug}: sample data disclosure`);
  assert(page.includes('concept')&&page.includes('Replay'),`${slug}: interactive original concept`);
  assert(!page.includes('class="section local-film"')&&!page.includes('Play the film'),`${slug}: closing film section must be removed`);
- assert(/<link rel="stylesheet" href="\/assets\/InnerPages-/.test(page),`${slug}: media layout must be styled before hydration`);
+ await checkInitialCaseCss(slug, page, path=>readFile('dist/client'+path,'utf8'));
 }
 for(const file of ['videos/whatsapp-workflow-hd.mp4','videos/whatsapp-workflow-4k.mp4','videos/email-outreach-hd.mp4','images/projects/whatsapp-film-poster.webp','images/projects/email-outreach-film-poster.webp']) await access(`dist/client/${file}`);
 for(const [route,document] of pageHtml) {
