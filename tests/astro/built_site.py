@@ -62,6 +62,7 @@ class BuiltSite(unittest.TestCase):
         self.assertNotIn('/404/', paths)
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
         for name, expected in [('sitemap.xml', paths), ('service-areas-sitemap.xml', [p for p in paths if p.startswith('/service-areas/')]), ('services-sitemap.xml', [p for p in paths if p.startswith('/services/')])]:
+            # Test fixture is this checkout’s local build output, never an external XML upload.
             tree = ET.parse(CLIENT / name)
             self.assertEqual([el.text for el in tree.findall('s:url/s:loc', ns)], [ORIGIN+p for p in expected])
         for p in paths:
@@ -90,10 +91,36 @@ class BuiltSite(unittest.TestCase):
                     if a.get('rel') in ('stylesheet','modulepreload'):
                         self.assertTrue((CLIENT/a['href'].lstrip('/')).is_file(),a)
         pricing = doc('/pricing/')
-        self.assertIn('Choose complete',' '.join(pricing.data))
+        self.assertIn('Choose complete',' '.join(''.join(pricing.data).split()))
         self.assertTrue(any(not head and json.loads(s).get('@type')=='FAQPage' for a,s,head in pricing.scripts if a.get('type')=='application/ld+json'))
         self.assertTrue(any(a.get('type')=='submit' and 'disabled' in a for a in doc('/contact/').attrs('button')))
         self.assertTrue(any('market=toronto' in a.get('href','') and '/services/website-design/' in a['href'] for a in doc('/service-areas/toronto/').attrs('a')))
+
+    def test_source_image_preloads_and_social_head(self):
+        # React's renderToString emitted these from the source images (not from
+        # page.image, which is a social card). Only regional high-priority links
+        # must move directly after the viewport declaration on the head.
+        for route, expected in [('/', 1), ('/case-studies/boddle/', 1), ('/case-studies/forme/', 2), ('/portfolio/', 2), ('/locations/', 1), ('/resources/', 1), ('/pricing/', 0), ('/service-areas/toronto/', 1)]:
+            with self.subTest(route=route):
+                d = doc(route)
+                hints = [a for a in d.attrs('link') if a.get('rel') == 'preload' and a.get('as') == 'image']
+                self.assertEqual(len(hints), expected)
+                self.assertTrue(all(a.get('href') or a.get('imagesrcset') for a in hints))
+                if route in ('/', '/service-areas/toronto/', '/case-studies/boddle/'):
+                    self.assertEqual(hints[0].get('fetchpriority'), 'high')
+                if route == '/service-areas/toronto/':
+                    pos = next(i for i, (t,a) in enumerate(d.tags) if t=='meta' and a.get('name')=='viewport')
+                    self.assertEqual(d.tags[pos+1], ('link', hints[0]))
+                keys = [a.get('property') or a.get('name') for a in d.attrs('meta')]
+                self.assertEqual([k for k in keys if k and (k.startswith('og:') or k == 'twitter:card')], ['og:type','og:site_name','og:url','og:image','og:image:alt','twitter:card','og:title','og:description'])
+
+    def test_artwork_stylesheets(self):
+        # Digests of the two approved, served stylesheets. This check reads only
+        # newly compiled candidate bytes, never uses reference CSS as an input.
+        expect = ['c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3',
+                  '9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c']
+        urls = [a['href'] for a in doc('/pricing/').attrs('link') if a.get('rel')=='stylesheet']
+        self.assertEqual([hashlib.sha256((CLIENT / u.lstrip('/')).read_bytes()).hexdigest() for u in urls], expect)
 
     def test_not_found(self):
         self.assertTrue((CLIENT/'404.html').is_file(), 'Missing standalone 404.html')

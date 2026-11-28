@@ -6,6 +6,9 @@ dist/
 .wrangler/
 .playwright-mcp/
 *.tsbuildinfo
+.astro/
+.astro-local/
+.astro-evidence/
 *.zip
 .impeccable/cache/
 .impeccable/review/

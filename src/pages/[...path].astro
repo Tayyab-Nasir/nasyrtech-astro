@@ -1,0 +1,18 @@
+---
+import { pages, type Page } from '../routes';
+import Site from '../layouts/Site.astro';
+
+import PricingIsland from '../astro/PricingIsland';
+import ContactIsland from '../astro/ContactIsland';
+
+export function getStaticPaths() {
+  return pages.map(page => ({ params: { path: page.path.slice(1, -1) || undefined }, props: { page } }));
+}
+interface Props { page: Page }
+const {page} = Astro.props;
+---
+<Site page={page}>
+  {page.kind === 'pricing' && <PricingIsland client:load />}
+  {page.kind === 'contact' && <ContactIsland client:load />}
+  {page.kind === 'home' && <ContactIsland client:visible={{rootMargin:'200px'}} />}
+</Site>

@@ -1,0 +1,45 @@
+---
+import type { Page } from '../routes';
+import { headFor, jsonLD, noscriptCSS } from '../../scripts/prerender.mjs';
+import { renderSourceRoute } from '../astro/StaticRoute';
+import baseCSS from '../astro/common.css?url';
+import innerCSS from '../astro/inner.css?url';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+interface Props { page: Page }
+const {page} = Astro.props;
+const head = headFor(page);
+const { body, early } = renderSourceRoute(page, (await Astro.slots.render('default')) ?? '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <Fragment set:html={early} />
+    <meta name="theme-color" content="#fcfcfa" />
+    <title>{head.title}</title>
+    <meta name="description" content={head.description} />
+    <link rel="canonical" href={head.canonical} />
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="NasyrTech" />
+    {['url','image','image:alt'].map(key => <meta property={`og:${key}`} content={head.social[key]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    {['title','description'].map(key => <meta property={`og:${key}`} content={head.social[key]} />)}
+    {Object.entries({...head.twitter,...head.verification}).map(([name,content]) => <meta name={name} content={content} />)}
+    {head.noindex && <meta name="robots" content="noindex,follow" />}
+    {head.schemas.map(schema => <script type="application/ld+json" is:inline set:html={jsonLD(schema)} />)}
+    <link rel="stylesheet" href={baseCSS} />
+    {page.kind !== 'home' && <link rel="stylesheet" href={innerCSS} />}
+    <link rel="preload" as="font" href={archivo} type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="root" set:html={body} />
+    <noscript><style is:inline set:html={noscriptCSS} /></noscript>
+    <script>
+      const query = new URLSearchParams(location.search);
+      if (query.has('market') || query.has('utm_campaign')) {
+        import('../astro/contextual-links').then(({enhanceContextualLinks}) => enhanceContextualLinks());
+      }
+    </script>
+  </body>
+</html>

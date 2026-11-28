@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { once } from 'node:events';
+import { mkdir, readFile, cp, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:net';
+import { join } from 'node:path';
+import { root, server, client, sha, hashFile, fileTree, wranglerConfig } from './package-utils.mjs';
+
+if (process.argv.length !== 2) throw new Error('Local review has a fixed loopback port and accepts no remote or configuration flags.');
+const receipt=JSON.parse(await readFile(join(server,'local-preview.json'),'utf8'));
+assert.deepEqual([receipt.scope,receipt.host,receipt.port],['loopback-only-production-build','127.0.0.1',4871]);
+const probe=createServer(); probe.listen(4871,'127.0.0.1'); await once(probe,'listening'); await new Promise(resolve=>probe.close(resolve));
+// Freeze an exact package for this review. A later rebuild cannot silently switch
+// the pages underneath a benchmark, or change the Worker used with this database.
+const run=join(root,'.astro-local',randomUUID()), buildDir=join(run,'package'), cwd=join(buildDir,'server');
+const state=join(run,'d1'), home=join(run,'home'), temp=join(run,'temp');
+await Promise.all([mkdir(cwd,{recursive:true}),mkdir(state,{recursive:true}),mkdir(home,{recursive:true}),mkdir(temp,{recursive:true})]);
+await cp(client,join(buildDir,'client'),{recursive:true});
+for(const name of ['index.js','wrangler.json','local-preview.json','drizzle']) await cp(join(server,name),join(cwd,name),{recursive:true});
+const config=JSON.parse(await readFile(join(cwd,'wrangler.json'),'utf8'));
+assert.deepEqual(config,wranglerConfig(),'Refusing an altered or non-local Worker configuration');
+const artifact={clientTree:await fileTree(join(buildDir,'client')),workerSha256:await hashFile(join(cwd,'index.js')),
+  migrations:await fileTree(join(cwd,'drizzle')),wranglerSha256:await hashFile(join(cwd,'wrangler.json'))};
+assert.equal(sha(JSON.stringify(artifact)),receipt.buildId,'Packaged bytes changed since build');
+const keep=/^(Path|PATHEXT|SystemRoot|SystemDrive|WINDIR|COMSPEC|ProgramFiles(?:\(x86\))?|PROCESSOR_ARCHITECTURE|NUMBER_OF_PROCESSORS)$/i;
+const env=Object.fromEntries(Object.entries(process.env).filter(([key])=>keep.test(key)));
+Object.assign(env,{HOME:home,USERPROFILE:home,LOCALAPPDATA:home,APPDATA:home,XDG_CONFIG_HOME:home,XDG_CACHE_HOME:home,
+  TMP:temp,TEMP:temp,TMPDIR:temp,CI:'true',NO_COLOR:'1',ASTRO_TELEMETRY_DISABLED:'1',NO_UPDATE_NOTIFIER:'1',
+  WRANGLER_SEND_METRICS:'false',CLOUDFLARE_CF_FETCH_ENABLED:'false',CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV:'false',
+  NODE_OPTIONS:`--require "${join(root,'scripts/astro/loopback-only.cjs').replaceAll('\\','/')}"`});
+const bin=join(root,'node_modules/wrangler/bin/wrangler.js');
+const scope=['--local','--config',join(cwd,'wrangler.json'),'--persist-to',state];
+let child;
+const stop=()=>child?.kill('SIGTERM');
+process.once('SIGINT',stop);process.once('SIGTERM',stop);
+async function runLocal(args) {
+  child=spawn(process.execPath,[bin,...args],{cwd,env,stdio:['ignore','inherit','inherit'],windowsHide:true});
+  const [code,signal]=await once(child,'exit'); child=undefined;
+  if(code!==0) throw new Error(`Local Wrangler exited: ${signal || code}`);
+}
+await runLocal(['d1','migrations','apply','DB',...scope]);
+const url='http://127.0.0.1:4871';
+console.log(`Serving immutable Astro build ${receipt.buildId} at ${url}\nSource revision: ${receipt.sourceRevision}; dirty at build: ${receipt.sourceDirtyAtBuild}\nDisposable review: ${run}\nNo HMR, tunnel, remote bindings, or provider credentials.`);
+await writeFile(join(run,'review.json'),JSON.stringify({url,buildId:receipt.buildId,workerSha256:receipt.workerSha256,sourceRevision:receipt.sourceRevision,disposableD1:state},null,2)+'\n');
+await runLocal(['dev',...scope,'--ip','127.0.0.1','--port','4871','--inspector-ip','127.0.0.1','--inspector-port','0','--no-live-reload','--no-bundle','--no-show-interactive-dev-session','--no-tunnel']);

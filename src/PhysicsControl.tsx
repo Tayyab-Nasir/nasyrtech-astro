@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import type { PointerEvent } from "react";
 import { motion, useSpring } from "framer-motion";
 import type { HTMLMotionProps } from "framer-motion";
-import { useSiteMotion } from "./MotionExperience";
+import { useSiteMotion } from "./astro/MotionPreference";
 
 function usePhysics() {
   const enabled = useSiteMotion();

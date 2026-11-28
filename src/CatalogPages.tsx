@@ -1,9 +1,10 @@
+import { WidgetSlot } from './astro/WidgetSlot';
+import PricingConfigurator from './astro/PricingConfigurator';
 import { buyerQuestions } from './buyer-questions';
 import { ServiceMarketExamples } from './ServiceMarketExamples';
-import { useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import { useState } from 'react';
 import { motion as m } from 'framer-motion';
-import { ArrowUpRight, ArrowRight, Check, PenNib, Code, DeviceMobile, Megaphone, FilmStrip, GameController, Circuitry, MagnifyingGlass, Plus } from '@phosphor-icons/react';
+import { ArrowUpRight, PenNib, Code, DeviceMobile, Megaphone, FilmStrip, GameController, Circuitry, MagnifyingGlass, Plus } from '@phosphor-icons/react';
 import { services } from './content';
 import { AnimatedWords, useSiteMotion } from './MotionExperience';
 import { PhysicsLink } from './PhysicsControl';
@@ -12,9 +13,8 @@ import { PortfolioCard, ServiceProcess } from './ShowcaseExperience';
 import { serviceStories } from './showcase-content';
 import { servicePath } from './routes';
 import { offerings, offeringPath, offeringContact, pricingPath } from './service-offerings';
-import type { Offering } from './service-offerings';
 import { PixelReveal } from './PixelReveal';
-import { plansFor, money, billingLabel, priceSummary } from './pricing-data';
+import { plansFor, priceSummary } from './pricing-data';
 import ServicesBento from './ServicesBento';
 import { pricingFaqs } from './pricing-faq-data';
 import { useProjectLink } from './project-market-links';
@@ -95,48 +95,12 @@ export function OfferingPage({index,ready}:{index:number;ready:boolean}) {
   </>;
 }
 
-function initialSelection(){
-  if(typeof window==='undefined')return {family:0,slug:offerings[0].slug};
-  const query=new URLSearchParams(window.location.search),requested=offerings.find(i=>i.slug===query.get('service'));
-  const family=requested?.parent??Math.max(0,services.findIndex(s=>s.id===query.get('category')));
-  return {family,slug:requested?.slug??offerings.find(i=>i.parent===family)!.slug};
-}
-function arrowTabs(event:KeyboardEvent<HTMLButtonElement>,index:number,count:number,choose:(index:number)=>void){
-  const next=event.key==='ArrowRight'?(index+1)%count:event.key==='ArrowLeft'?(index+count-1)%count:event.key==='Home'?0:event.key==='End'?count-1:null;
-  if(next===null)return;event.preventDefault();choose(next);const buttons=event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');buttons?.[next]?.focus();buttons?.[next]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
-}
-
 export default function PricingPage({ready}:{ready:boolean}) {
-  const [selection,setSelection]=useState({family:0,slug:offerings[0].slug}),[expanded,setExpanded]=useState(false),enabled=useSiteMotion();
   const projectLink=useProjectLink();
-  useEffect(() => {
-    setSelection(initialSelection());
-  }, []);
-  const categoryTabs=useRef<HTMLDivElement>(null),serviceTabs=useRef<HTMLDivElement>(null);
-  const family=services[selection.family],familyOffers=offerings.filter(item=>item.parent===selection.family),item=familyOffers.find(i=>i.slug===selection.slug)??familyOffers[0],Icon=icons[selection.family],plans=plansFor(item);
-  useEffect(()=>{for(const container of [categoryTabs.current,serviceTabs.current]){if(!container||container.scrollWidth<=container.clientWidth)continue;const selected=container.querySelector<HTMLButtonElement>('[aria-selected="true"]');if(selected)container.scrollTo({left:selected.offsetLeft-(container.clientWidth-selected.offsetWidth)/2,behavior:enabled?'smooth':'instant'});}},[selection,enabled]);
-  function select(next:Offering){setSelection({family:next.parent,slug:next.slug});setExpanded(false);if(typeof window!=='undefined')window.history.replaceState(null,'',projectLink(pricingPath(services[next.parent].id,next.slug)));}
   const faqs=pricingFaqs;
   return <>
     <section className="section pricing-hero"><span className="catalog-kicker">Packages / built around your ambition</span><h1><AnimatedWords text="The right scope." play={ready}/><br/><span className="soft-word"><AnimatedWords text="A clear price." play={ready}/></span></h1><div><p>Choose a service. Compare the possibilities.<br/>Clear USD pricing. Defined deliverables. Your next move.</p><span>One-time projects & monthly programs.<br/>For ambitious clients worldwide.</span></div></section>
-    <section className="section pricing-configurator" id="packages" aria-labelledby="packages-title"><div className="pricing-section-label"><h2 id="packages-title">Find your package</h2><span>01 / Choose your direction</span></div><div ref={categoryTabs} className="pricing-category-tabs" role="tablist" aria-label="Service categories">{services.map((s,index)=>{const TabIcon=icons[index];return <button key={s.id} id={`pricing-category-${index}`} role="tab" tabIndex={selection.family===index?0:-1} aria-selected={selection.family===index} aria-controls="pricing-service-panel" onKeyDown={e=>arrowTabs(e,index,services.length,i=>select(offerings.find(o=>o.parent===i)!))} onClick={()=>select(offerings.find(o=>o.parent===index)!)}><TabIcon size={23}/><span>{s.title}</span></button>;})}</div>
-      <div id="pricing-service-panel" role="tabpanel" aria-labelledby={`pricing-category-${selection.family}`}><div className="pricing-section-label"><span>02 / Choose your service</span><a className="text-link" href={projectLink(servicePath(family.id))}>Explore {family.title.toLowerCase()} <ArrowUpRight size={17}/></a></div><div ref={serviceTabs} className="pricing-service-tabs" role="tablist" aria-label={`${family.title} services`}>{familyOffers.map((offer,i)=><button key={offer.slug} role="tab" id={`pricing-service-${offer.slug}`} tabIndex={item.slug===offer.slug?0:-1} aria-selected={item.slug===offer.slug} aria-controls="pricing-plan-panel" onKeyDown={e=>arrowTabs(e,i,familyOffers.length,n=>select(familyOffers[n]))} onClick={()=>select(offer)}>{offer.title}</button>)}</div>
-      <div role="tabpanel" id="pricing-plan-panel" aria-labelledby={`pricing-service-${item.slug}`}>
-        <m.div key={item.slug} initial={enabled?{opacity:0,y:15}:false} animate={{opacity:1,y:0}} transition={{duration:.3}}>
-          <div className="pricing-selected-service"><div><Icon size={32} weight="light"/><h3><AnimatedWords text={item.title}/></h3></div><p>{item.intro}</p><a className="text-link" href={projectLink(offeringPath(item))}>See the service <ArrowUpRight size={17}/></a></div>
-          <div className="pricing-plan-grid">{plans.map((plan,i)=><m.article key={plan.name} className={`pricing-plan ${i===1?'is-featured':''} pixel-target`} whileHover={enabled?{y:-7}:undefined} transition={{type:'spring',stiffness:170,damping:22}}>
-            <div className="pricing-plan-top"><span>0{i+1} / {i===0?'One priority':i===1?'The full picture':'More possibilities'}</span>{i===1&&<span className="pricing-plan-badge">Recommended</span>}</div>
-            <h4>{plan.name}</h4><p className="pricing-fit">{plan.summary}</p>
-            <div className="pricing-quote"><strong>{money(plan.price)}</strong><span>{billingLabel(plan.billing)}</span></div>
-            <div className="pricing-plan-details"><span>{plan.delivery}</span><span>{plan.revisions}</span></div>
-            <ul>{plan.features.slice(0,expanded?plan.features.length:4).map(feature=><li key={feature}><Check size={17}/><span>{feature}</span></li>)}</ul>
-            <PhysicsLink className={`pill-button ${i===1?'light':'dark'}`} href={projectLink(offeringContact(item,plan.name))}>Choose {plan.name.toLowerCase()} <ArrowUpRight size={18}/></PhysicsLink><PixelReveal compact label="Make your next move."/>
-          </m.article>)}</div>
-        </m.div>
-        <button className="pricing-compare-toggle text-link" onClick={()=>setExpanded(v=>!v)} aria-expanded={expanded} aria-controls="pricing-plan-panel">{expanded?'Show the essentials':'Compare all inclusions'}<ArrowRight size={20}/></button>
-        <div className="pricing-scope-note"><strong>Included scope. Clear boundaries.</strong><p>{plans[0].note}</p><p>All prices are in USD, excluding applicable taxes. Delivery windows start after approved content and access are ready. Additional work requires your agreement before it begins.</p></div>
-      </div></div>
-    </section>
+    <WidgetSlot fallback={<PricingConfigurator/>}/>
     <section className="section pricing-custom"><span className="catalog-kicker">Have a bigger picture in mind?</span><h2><AnimatedWords text="Connect the services."/><br/><AnimatedWords text="Build your next chapter."/></h2><p>Branding to launch. Product to campaign. AI to everyday operations.<br/>Choose your packages. We’ll connect the delivery.</p><PhysicsLink href={projectLink("/services/#service-directory")} className="pill-button light">Explore every service <ArrowUpRight size={21}/></PhysicsLink></section>
     <Questions items={faqs} label="Prices, package scope, delivery and working together."/>
   </>;
