@@ -2,7 +2,7 @@
 // Install Lighthouse separately from the website's runtime dependencies.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -10,9 +10,15 @@ import { pathToFileURL } from 'node:url';
 const requireLab = createRequire(resolve(process.env.LIGHTHOUSE_DIR || 'node_modules/lighthouse', 'package.json'));
 const lighthouse = (await import(pathToFileURL(requireLab.resolve('lighthouse')).href)).default;
 const {launch} = await import(pathToFileURL(requireLab.resolve('chrome-launcher')).href);
+const {default:puppeteer} = await import(pathToFileURL(requireLab.resolve('puppeteer-core')).href);
 const routes = {home:'/', service:'/services/workflow-automation/', pricing:'/pricing/', contact:'/contact/',
   case:'/case-studies/cdrc/', regional:'/service-areas/toronto/'};
-const origins = {original:'http://127.0.0.1:4873', astro:'http://127.0.0.1:4871'};
+const origins = Object.fromEntries(Object.entries({
+  original:process.env.REFERENCE_PORT || '4873', astro:process.env.ASTRO_PORT || '4871',
+}).map(([role,port]) => {
+  assert(/^\d{4,5}$/.test(port) && Number(port)<65536);
+  return [role,'http://127.0.0.1:'+port];
+}));
 const output = resolve(process.argv[2] || '.astro-evidence/benchmark.json');
 const hashes = {};
 for (const [role, origin] of Object.entries(origins)) {
@@ -22,10 +28,12 @@ for (const [role, origin] of Object.entries(origins)) {
   const config = await (await fetch(origin + '/api/assistant/config')).json();
   assert(config.leadCapture && !config.calendarConnected && !config.emailConnected && !config.aiAvailable);
 }
-const report = {homeSHA256:hashes, routes, runs:[]};
+const protocol = 'mobile-foreground-devtools-4x-normal-motion-9s-v1';
+const report = {protocol, homeSHA256:hashes, routes, runs:[]};
 try {
   const saved = JSON.parse(await readFile(output,'utf8'));
   assert.deepEqual(saved.homeSHA256, hashes, 'The measured build changed');
+  assert.equal(saved.protocol, protocol, 'The measurement protocol changed');
   Object.assign(report, saved);
 } catch (error) { if (error.code !== 'ENOENT') throw error; }
 await mkdir(dirname(output), {recursive:true});
@@ -41,14 +49,26 @@ for (let round=1; round<=5; round++) {
       ]});
       try {
         const url = origins[role] + path;
+        const browser = await puppeteer.connect({browserURL:'http://127.0.0.1:'+chrome.port});
+        const [page] = await browser.pages();
+        await page.bringToFront();
+        await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
         const {lhr} = await lighthouse(url, {port:chrome.port, logLevel:'error', output:'json',
-          onlyAudits:auditIds, formFactor:'mobile', throttlingMethod:'simulate', maxWaitForLoad:45000});
+          onlyAudits:auditIds, formFactor:'mobile', throttlingMethod:'devtools',
+          pauseAfterLoadMs:9000, pauseAfterFcpMs:9000, maxWaitForLoad:45000}, undefined, page);
         assert(!lhr.runtimeError, JSON.stringify(lhr.runtimeError));
         const audits = lhr.audits;
         const entries = audits['network-requests'].details.items;
         const scripts = entries.filter(r => r.resourceType === 'Script' && r.statusCode === 200);
         const doc = entries.find(r => r.resourceType === 'Document' && r.url === url);
         assert(doc?.statusCode === 200 && scripts.length && scripts.every(r => r.url.startsWith(origins[role] + '/')));
+        const visit = await page.evaluate(() => ({visible:document.visibilityState,
+          motion:document.querySelector('[data-motion]')?.getAttribute('data-motion'),
+          intro:sessionStorage.getItem('nasyrtech-intro-3d-seen')}));
+        assert(visit.visible==='visible' && visit.motion==='on', JSON.stringify(visit));
+        if (route === 'home') assert(visit.intro==='true' && scripts.some(r => r.url.includes('BrandDepthScene')) &&
+          scripts.some(r => r.url.includes('three.module')), 'First-visit 3D capture incomplete: '+JSON.stringify(
+            entries.filter(r=>/\.js(?:$|\?)/.test(r.url)).map(r=>[r.url.split('/').pop(),r.resourceType,r.statusCode,r.transferSize])));
         const metrics = Object.fromEntries(auditIds.slice(0,3).map((id,i) =>
           [['lcpMs','cls','tbtMs'][i], audits[id].numericValue]));
         assert(Object.values(metrics).every(Number.isFinite), JSON.stringify(metrics));
@@ -56,11 +76,15 @@ for (let round=1; round<=5; round++) {
         report.browser = lhr.environment.hostUserAgent;
         report.throttling = lhr.configSettings.throttling;
         report.viewport = lhr.configSettings.screenEmulation;
+        report.method = lhr.configSettings.throttlingMethod;
+        report.afterLoadMs = lhr.configSettings.pauseAfterLoadMs;
         const row = {round,role,route,jsBytes:scripts.reduce((n,r)=>n+r.transferSize,0),
-          htmlBytes:doc.transferSize, scriptCount:scripts.length,...metrics, warnings:lhr.runWarnings};
+          htmlBytes:doc.transferSize, scriptCount:scripts.length,visit,...metrics, warnings:lhr.runWarnings};
         report.runs.push(row);
-        await writeFile(output, JSON.stringify(report,null,2)+'\n');
+        await writeFile(output+'.tmp', JSON.stringify(report,null,2)+'\n');
+        await rename(output+'.tmp', output);
         console.log(round,role,route,row.jsBytes, Math.round(row.lcpMs), row.cls.toFixed(4), Math.round(row.tbtMs));
+        await browser.disconnect();
       } finally { await chrome.kill(); }
     }
   }
