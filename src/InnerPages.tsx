@@ -37,6 +37,7 @@ import GameHudHandoffArticle from './GameHudHandoffArticle';
 import GtmEngineeringArticle from './GtmEngineeringArticle';
 import WebsiteRedesignHandoverArticle from './WebsiteRedesignHandoverArticle';
 import TourismWebsiteArticle from './TourismWebsiteArticle';
+import SportsClubWebsiteArticle from './SportsClubWebsiteArticle';
 
 function PageHeading({ first, second, body, ready }: { first: string; second: string; body: string; ready: boolean }) {
   return <section className="inner-hero section">
@@ -177,6 +178,7 @@ export default function InnerPages({page,ready}:{page:Page;ready:boolean}) {
   if(page.path==='/resources/gtm-engineering-sales-sequences/')return <GtmEngineeringArticle/>;
   if(page.path==='/resources/website-redesign-handover/')return <WebsiteRedesignHandoverArticle/>;
   if(page.path==='/resources/tourism-website-redesign/')return <TourismWebsiteArticle/>;
+  if(page.path==='/resources/sports-club-website-redesign/')return <SportsClubWebsiteArticle/>;
   if(page.kind==='resource-article')return page.path==='/resources/choose-first-workflow-automation/' ? <FirstWorkflowArticle/> : page.path==='/resources/animated-explainer-brief/' ? <ExplainerBriefArticle/> : <EnquiryHandoffArticle/>;
   if(page.kind==='locations')return <LocationsPage/>;
   if(page.kind==='service-areas')return <ServiceAreasPage/>;
