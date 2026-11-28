@@ -1,0 +1,111 @@
+angler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+\u2394 Local server updated and ready
+\u2394 Reloading local server...
+[wrangler:info] \u2728 Parsed 3 valid header rules.
+
+Traceback (most recent call last):
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\evidence\editorial-sync\prove_editorial.py", line 194, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\evidence\editorial-sync\prove_editorial.py", line 154, in main
+    with astro_worker(candidate_client,built) as backend: new=fetch(candidate_client)
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\evidence\editorial-sync\prove_editorial.py", line 124, in astro_worker
+    else: raise TimeoutError('Our packaged Worker did not become ready')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: Our packaged Worker did not become ready

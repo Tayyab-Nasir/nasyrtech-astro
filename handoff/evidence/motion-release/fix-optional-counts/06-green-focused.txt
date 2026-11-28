@@ -1,0 +1,27 @@
+Command: export CI=1 ASTRO_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 npm_config_offline=true npm_config_audit=false npm_config_fund=false npm_config_update_notifier=false NODE_OPTIONS="--require=C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/scripts/astro/loopback-only.cjs"; node --test --test-concurrency=1 tests/astro/motion_assistant_optional_counts.test.mjs
+Exit: 0
+✔ real boot, launcher and worksheet survive rejected analytics-choice.ts (631.7358ms)
+✔ real boot, launcher and worksheet survive rejected SiteAnalytics.tsx (570.3604ms)
+✔ saved Off does not evaluate the measurement sender (169.0954ms)
+✔ GPC does not evaluate the measurement sender (187.8297ms)
+✔ DNT does not evaluate the measurement sender (188.5606ms)
+✔ original: failed local opt-out on privacy followed by a fresh document (231.9297ms)
+✔ candidate: failed local opt-out on privacy followed by a fresh document (308.9815ms)
+✔ original: visible worksheet counts original events once; rejected POST never replays (92.3399ms)
+✔ candidate: visible worksheet counts original events once; rejected POST never replays (278.3122ms)
+✔ original: allowed worksheet preserves all four event bodies, once per event (107.7456ms)
+✔ candidate: allowed worksheet preserves all four event bodies, once per event (228.8403ms)
+✔ after an endpoint refusal, later worksheet actions do not probe that transport again (197.3597ms)
+✔ privacy: rejected optional code cannot change the native shell or parser controls (141.2305ms)
+✔ terms: rejected optional code cannot change the native shell or parser controls (113.1367ms)
+✔ 404: rejected optional code cannot change the native shell or parser controls (104.7117ms)
+✔ storage changes can start measurement once; an Off already in storage wins before its event is delivered (181.9774ms)
+✔ if both storage writes fail, the veto is document-only and stale On is not claimed to be erased (200.8186ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6601.63

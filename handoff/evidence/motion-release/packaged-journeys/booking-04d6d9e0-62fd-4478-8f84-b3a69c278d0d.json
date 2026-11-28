@@ -1,0 +1,100 @@
+{
+  "layer": "actual server/booking.ts + node:sqlite :memory: + injected fake calendar; no HTTP, no persisted contact fixtures",
+  "run": "04d6d9e0-62fd-4478-8f84-b3a69c278d0d",
+  "fixedClock": "2030-01-07T13:00:00.000Z",
+  "fixtureLeadIds": [
+    "8b7aff0a-dd04-4687-a450-01a557ff34d6",
+    "866da5c3-7db6-4f32-a424-54be10d18545"
+  ],
+  "migrations": [
+    "0000_heavy_agent_zero.sql",
+    "0001_melodic_zarda.sql",
+    "0002_useful_moon_knight.sql",
+    "0003_fresh_madame_masque.sql",
+    "0004_nappy_spencer_smythe.sql",
+    "0005_slimy_smasher.sql",
+    "0006_strange_yellow_claw.sql",
+    "0007_lead_qualification.sql",
+    "0008_lead_service_attribution.sql",
+    "0009_lead_campaign_source.sql",
+    "0010_site_daily_counts.sql"
+  ],
+  "cases": [
+    {
+      "testId": "ASTRA-R2-B01-04d6d9e0",
+      "contract": "explicit agreement and saved calendar consent required",
+      "observed": {
+        "notConfirmed": "not_found",
+        "noSavedConsent": "not_found",
+        "calendarCalls": 0
+      }
+    },
+    {
+      "testId": "ASTRA-R2-B02-04d6d9e0",
+      "contract": "local availability includes matching slot",
+      "observed": {
+        "offered": 5,
+        "truncated": false
+      }
+    },
+    {
+      "testId": "ASTRA-R2-B03-04d6d9e0",
+      "contract": "hold rejects overlapping second request before insert",
+      "observed": {
+        "same": "held",
+        "overlap": "slot_unavailable",
+        "inserts": 0
+      }
+    },
+    {
+      "testId": "ASTRA-R2-B04-04d6d9e0",
+      "contract": "explicit fixture booking succeeds only against the fake gateway",
+      "observed": {
+        "state": "confirmed",
+        "conference": "pending",
+        "realInvite": false
+      }
+    },
+    {
+      "testId": "ASTRA-R2-B05-04d6d9e0",
+      "contract": "retry does not write another appointment",
+      "observed": {
+        "state": "confirmed",
+        "fakeInserts": 1
+      }
+    },
+    {
+      "testId": "ASTRA-R2-B06-04d6d9e0",
+      "contract": "status reconciles without replaying the write",
+      "observed": {
+        "state": "confirmed",
+        "conference": "unavailable",
+        "fakeInserts": 1,
+        "fakeReadbacks": 1
+      }
+    },
+    {
+      "testId": "ASTRA-R2-B07-04d6d9e0",
+      "contract": "one fixture booking, no notification queue or network",
+      "observed": {
+        "bookingRows": [
+          {
+            "state": "confirmed",
+            "conference": "unavailable"
+          }
+        ],
+        "notifications": 0,
+        "network": 0
+      }
+    }
+  ],
+  "calls": {
+    "busy": 2,
+    "insert": 1,
+    "reconcile": 1,
+    "network": 0
+  },
+  "ok": true,
+  "sourceSHA256": "7f049ea8822208ae38e01d357c29fa4272560d082be7f6b25e2b1751b883b25b",
+  "runnerSHA256": "4f6e4918b1de427f2dd8f680f7bbf372e6873323700a8e4a6b410799a6ed49ee"
+}

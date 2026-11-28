@@ -1,0 +1,73 @@
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+✔ cold website category Enter before even the directive starts survives React commit (492.1185ms)
+✔ cold primary pointer on service tab while the directive loader is held (190.6892ms)
+✔ a cold activation follows its control if the SSR nodes are replaced at handoff (211.6348ms)
+✔ cold comparison Space expands exactly once and next live activation collapses (149.5616ms)
+✔ cold roving tab key selects the next category and keeps keyboard focus (180.1145ms)
+✔ cold Tab, modified keys, nonprimary clicks and native package links are not consumed (75.9093ms)
+✔ verbatim left pricing section boundary (27.5466ms)
+✔ verbatim right pricing section boundary (28.9789ms)
+✔ query keeps wrong fallback inert; the native website quote and modified link work before React (203.3424ms)
+✔ failed native view cannot expose the wrong offer while React is held (174.9201ms)
+✔ no JavaScript leaves the original brand offer and native tier links without a gate (28.7922ms)
+✔ selected cold #pricing-category-0 "Enter" publishes the URL in the parser phase (86.8614ms)
+✔ selected cold #pricing-category-0 "Enter" publishes the URL in the held phase (85.3455ms)
+✔ selected cold #pricing-service-brand-strategy " " publishes the URL in the held phase (97.1139ms)
+✔ selected cold #pricing-category-0 "Home" publishes the URL in the parser phase (96.848ms)
+✔ selected cold #pricing-service-brand-strategy "pointer" publishes the URL in the held phase (77.2088ms)
+✔ cold reselect supersedes pending selections and compare, but not a later compare (262.958ms)
+✔ hydration never overwrites a later native fragment after a cold reselect (85.8316ms)
+✔ selected tab remains passive on focus, Tab, modified or nonprimary activation, and mount (63.7805ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (parser) (556.9309ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (held) (564.3453ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (live) (534.5608ms)
+✔ native query with market and campaign: available dynamic offer (271.7133ms)
+✔ native query with market and campaign: missing dynamic offer (237.8741ms)
+✔ first parser category branding-design: no actionable previous quote (163.1515ms)
+✔ first held category branding-design: no actionable previous quote (174.3008ms)
+✔ first parser category websites-ecommerce: no actionable previous quote (260.0493ms)
+✔ first held category websites-ecommerce: no actionable previous quote (262.2883ms)
+✔ first parser category apps-products: no actionable previous quote (251.7257ms)
+✔ first held category apps-products: no actionable previous quote (242.084ms)
+✔ first parser category marketing-growth: no actionable previous quote (256.2914ms)
+✔ first held category marketing-growth: no actionable previous quote (263.7476ms)
+✔ first parser category animation-video: no actionable previous quote (224.6958ms)
+✔ first held category animation-video: no actionable previous quote (230.0875ms)
+✔ first parser category games-experiences: no actionable previous quote (200.3536ms)
+✔ first held category games-experiences: no actionable previous quote (243.1049ms)
+✔ first parser category ai-automation: no actionable previous quote (242.1444ms)
+✔ first held category ai-automation: no actionable previous quote (247.626ms)
+✔ cold service first, repeated activation and out-of-order family views retain last intent (363.9721ms)
+✔ outgoing cold selection from a campaign arrival keeps only applicable context (178.7277ms)
+✔ pending optional selection stays actionable on failure and cannot overwrite a live choice (290.5371ms)
+✔ synchronous all 85 offers, second choice, focus and all plan fields: parser (5336.3762ms)
+✔ synchronous all 85 offers, second choice, focus and all plan fields: held (5345.8051ms)
+RETRY {"attempts":2,"path":"/pricing/?category=websites-ecommerce&service=website-design#packages","selected":"true","panel":"pricing-service-website-design","price":"$2,499","href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","actionable":true}
+SECOND {"next":"ui-ux-design","found":true,"serviceList":"Websites & e-commerce services","explore":"/services/websites-ecommerce/"}
+COLD parser Enter delayed {"path":"/pricing/?category=websites-ecommerce&service=website-design#packages","selected":"true","panel":"pricing-service-website-design","price":"$2,499","href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","actionable":true}
+COLD held pointer delayed {"path":"/pricing/?category=websites-ecommerce&service=website-design#packages","selected":"true","panel":"pricing-service-website-design","price":"$2,499","href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","actionable":true}
+✔ independent a later deliberate retry can recover after a transient rejected view (171.9854ms)
+✔ independent second Website service is reachable before first asset resolves (118.7965ms)
+✔ independent immediate parser Enter delayed (110.9937ms)
+✔ independent immediate held pointer delayed (121.2603ms)
+COLD held Enter rejected {"path":"/pricing/?category=websites-ecommerce&service=website-design#packages","selected":"true","panel":"pricing-service-website-design","price":"$2,499","href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","actionable":true}
+✔ independent immediate held Enter rejected (110.7182ms)
+NATIVE [["click",0,false,false,"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief"],["click",0,true,false,"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief"],["auxclick",1,false,false,"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief"]] WRITES ["/pricing/?category=websites-ecommerce&service=website-design#packages","/pricing/?category=apps-products&service=product-discovery#packages","/pricing/?category=branding-design&service=brand-strategy#packages"]
+✔ independent accepted selected view native click, Ctrl/middle defaults; second choice and hydration (218.5924ms)
+✔ independent unrecognized query not carried into selected contacts or history (160.9544ms)
+▲ [WARNING] "esbuild" should be marked as external for use with "require.resolve" [require-resolve-not-external]
+
+    ../../../../../../motion-integration/node_modules/esbuild/lib/main.js:1950:36:
+      1950 │   const libMainJS = require.resolve("esbuild");
+           ╵                                     ~~~~~~~~~
+
+FIXTURE {"names":84,"bytes":1740771,"matched":84,"sri":84,"fixtureSHA":"5d1f506f98b60616bbd09f7e376ed38ea745ecc5b3ef8faabb00a6e5e8845f09"}
+✔ independent real pricing response: exactly all 84 published names bytes and SRI (1567.2964ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25509.576

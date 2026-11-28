@@ -1,0 +1,5324 @@
+{
+ "mode": "diagnostic only; two independent pairs; raw CSS-pixel PNGs",
+ "uiApproval": null,
+ "roi": [
+  192,
+  85,
+  1067,
+  558
+ ],
+ "qualification": {
+  "selection": "repair-6725852",
+  "revision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "tree": "c66dba337d22f400206a6f6e806382918d185345",
+  "reviewedParent": "5aabe04b8847ee32ad968f18c78eb1d0e5940217",
+  "reviewId": "799f330c-8764-44cc-bcf3-32e3fe89ae25",
+  "package": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\799f330c-8764-44cc-bcf3-32e3fe89ae25\\package",
+  "buildId": "9db46498b1cf20c1b8fb6ff7db4ccc45c1f44a932dd0aa8eb61f39f6781c7b5f",
+  "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+  "origin": "http://127.0.0.1:52986",
+  "homeSha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+  "reviewReceiptSha256": "5cc6b904b003efcd9c6057abcf3630663f11a3392878ed40abb5ea7543110126",
+  "buildReceiptSha256": "e90a2b9087bb4c5d2b9e81a629a14d8f57a19b406dd8a614192e29e82b048c52"
+ },
+ "referenceSeal": {
+  "files": 802,
+  "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "tree": "aa19a711a5ab14a130700342360126bb138d6398"
+ },
+ "start": {
+  "reference": {
+   "at": "2026-11-28T12:44:43.793568+00:00",
+   "origin": "http://127.0.0.1:4873",
+   "identity": {
+    "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+    "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+    "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004"
+   },
+   "listener": {
+    "address": "http://127.0.0.1:4873",
+    "pid": 42272,
+    "createdEpoch": 1795845329.4400868,
+    "image": "workerd.exe",
+    "provenLauncherPids": [
+     3812
+    ],
+    "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+   },
+   "matchedBytesSHA256": {
+    "/": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+    "/resources/sports-club-website-redesign/": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+    "/assets/HomePage-isRiqidh.js": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+    "/assets/InnerPages-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+    "/assets/InnerPages-CBtpeilP.js": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+    "/assets/index-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+    "/assets/index-MktSy_r5.js": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+    "/assets/motion-D8oSs74E.js": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+    "/assets/timeline-a3sj5zmn.js": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8"
+   },
+   "migrations": {
+    "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+    "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+    "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+    "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+    "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+    "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+    "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+    "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+    "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+    "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+    "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+   }
+  },
+  "scratch": {
+   "at": "2026-11-28T12:44:44.978028+00:00",
+   "origin": "http://127.0.0.1:52986",
+   "identity": {
+    "sourceRevision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+    "buildId": "9db46498b1cf20c1b8fb6ff7db4ccc45c1f44a932dd0aa8eb61f39f6781c7b5f",
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+   },
+   "listener": {
+    "pid": 32556,
+    "created": 1795867929.3025863,
+    "mountedRoot": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\799f330c-8764-44cc-bcf3-32e3fe89ae25\\package",
+    "address": "http://127.0.0.1:52986"
+   },
+   "matchedBytesSHA256": {
+    "/": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+    "/resources/sports-club-website-redesign/": "8cdd1d32dd2a0dc170c53de9cf30791c6b7f4e09516f48e1990930d6a67b5ef1",
+    "/assets/ContactIsland.BmYVwMZN.js": "d4789736102a7640fd780cfbb551883165ae174b2d1e0ad9f3908fc94a4fe05e",
+    "/assets/Site.astro_astro_type_script_index_0_lang.C-wn5GIz.js": "cb7685264116db55c3dad26cb285dd8f838378e4a38c1374b09ceba39b646a58",
+    "/assets/client.DbS_d84l.js": "a698c35d5b159b58cac1928fa78e56cfc7dfc7027801dcae9a3e44c6e17aa719",
+    "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+    "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+   },
+   "migrations": {
+    "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+    "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+    "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+    "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+    "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+    "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+    "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+    "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+    "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+    "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+    "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+   }
+  }
+ },
+ "guards": {
+  "reference": {
+   "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+   },
+   "locks": [
+    {
+     "browserLock": {
+      "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+      "offset": 0,
+      "length": 1,
+      "waitStarted": "2026-11-28T12:44:46.569+00:00",
+      "maxWaitSeconds": 15,
+      "acquired": "2026-11-28T12:44:46.569+00:00",
+      "waitSeconds": 0.0,
+      "released": "2026-11-28T12:44:52.955+00:00"
+     }
+    },
+    {
+     "browserLock": {
+      "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+      "offset": 0,
+      "length": 1,
+      "waitStarted": "2026-11-28T12:45:01.772+00:00",
+      "maxWaitSeconds": 15,
+      "acquired": "2026-11-28T12:45:01.772+00:00",
+      "waitSeconds": 0.0,
+      "released": "2026-11-28T12:45:09.774+00:00"
+     }
+    }
+   ],
+   "allowedMethods": {
+    "GET": 54
+   },
+   "blocked": {
+    "GET /api/assistant/config [fetch]": 2,
+    "POST /api/site-count [fetch]": 2
+   },
+   "netEndpoints": [
+    {
+     "target": 4873,
+     "sink": 38206,
+     "events": [
+      {
+       "type": "UDP_CONNECT",
+       "key": "address",
+       "address": "[2001:4860:4860::8888]:443",
+       "events": 5
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:38206']",
+       "events": 16
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:38206",
+       "events": 16
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:4873']",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:4873",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "remote_address",
+       "address": "127.0.0.1:4873",
+       "events": 6
+      }
+     ]
+    },
+    {
+     "target": 4873,
+     "sink": 49778,
+     "events": [
+      {
+       "type": "UDP_CONNECT",
+       "key": "address",
+       "address": "[2001:4860:4860::8888]:443",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:49778']",
+       "events": 16
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:49778",
+       "events": 16
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:4873']",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:4873",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "remote_address",
+       "address": "127.0.0.1:4873",
+       "events": 6
+      }
+     ]
+    }
+   ],
+   "chromiumRouteProbes": [
+    {
+     "sources": [
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "source_dependency": {
+         "id": 13,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 14,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 156,
+       "params": {
+        "source_dependency": {
+         "id": 155,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 156,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 156,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 156,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 156,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 218,
+       "params": {
+        "source_dependency": {
+         "id": 217,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 218,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 218,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 218,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 218,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 225,
+       "params": {
+        "source_dependency": {
+         "id": 224,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 225,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 225,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 225,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 225,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 238,
+       "params": {
+        "source_dependency": {
+         "id": 237,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 238,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 238,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 238,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 238,
+       "params": {}
+      }
+     ],
+     "udpTrafficEvents": []
+    },
+    {
+     "sources": [
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 13,
+       "params": {
+        "source_dependency": {
+         "id": 12,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 13,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 13,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 13,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 13,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 156,
+       "params": {
+        "source_dependency": {
+         "id": 155,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 156,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 156,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 156,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 156,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 218,
+       "params": {
+        "source_dependency": {
+         "id": 217,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 218,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 218,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 218,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 218,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 225,
+       "params": {
+        "source_dependency": {
+         "id": 224,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 225,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 225,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 225,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 225,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 233,
+       "params": {
+        "source_dependency": {
+         "id": 232,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 233,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 233,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 233,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 233,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 240,
+       "params": {
+        "source_dependency": {
+         "id": 239,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 240,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 240,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 240,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 240,
+       "params": {}
+      }
+     ],
+     "udpTrafficEvents": []
+    }
+   ],
+   "socketAudit": [
+    {
+     "ipSocketAttemptEndpoints": [
+      "127.0.0.1:38206",
+      "127.0.0.1:4873"
+     ],
+     "expectedVisitorPort": 4873,
+     "closedProxyPort": 38206,
+     "browserIPv6LocalRouteLookupsWithoutDatagrams": 5,
+     "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+     "ipSocketAttemptEndpoints": [
+      "127.0.0.1:4873",
+      "127.0.0.1:49778"
+     ],
+     "expectedVisitorPort": 4873,
+     "closedProxyPort": 49778,
+     "browserIPv6LocalRouteLookupsWithoutDatagrams": 6,
+     "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+   ]
+  },
+  "scratch": {
+   "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+   },
+   "locks": [
+    {
+     "browserLock": {
+      "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+      "offset": 0,
+      "length": 1,
+      "waitStarted": "2026-11-28T12:44:53.224+00:00",
+      "maxWaitSeconds": 15,
+      "acquired": "2026-11-28T12:44:53.224+00:00",
+      "waitSeconds": 0.0,
+      "released": "2026-11-28T12:45:01.303+00:00"
+     }
+    },
+    {
+     "browserLock": {
+      "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+      "offset": 0,
+      "length": 1,
+      "waitStarted": "2026-11-28T12:45:10.051+00:00",
+      "maxWaitSeconds": 15,
+      "acquired": "2026-11-28T12:45:10.051+00:00",
+      "waitSeconds": 0.0,
+      "released": "2026-11-28T12:45:17.588+00:00"
+     }
+    }
+   ],
+   "allowedMethods": {
+    "GET": 166
+   },
+   "blocked": {
+    "GET /assets/analytics-choice.z_NPeNQQ.js [script]": 2,
+    "GET /api/assistant/config [fetch]": 2
+   },
+   "netEndpoints": [
+    {
+     "target": 52986,
+     "sink": 45598,
+     "events": [
+      {
+       "type": "UDP_CONNECT",
+       "key": "address",
+       "address": "[2001:4860:4860::8888]:443",
+       "events": 4
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:45598']",
+       "events": 16
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:45598",
+       "events": 16
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:52986']",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:52986",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "remote_address",
+       "address": "127.0.0.1:52986",
+       "events": 6
+      }
+     ]
+    },
+    {
+     "target": 52986,
+     "sink": 32806,
+     "events": [
+      {
+       "type": "UDP_CONNECT",
+       "key": "address",
+       "address": "[2001:4860:4860::8888]:443",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:32806']",
+       "events": 16
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:32806",
+       "events": 16
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:52986']",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:52986",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "remote_address",
+       "address": "127.0.0.1:52986",
+       "events": 6
+      }
+     ]
+    }
+   ],
+   "chromiumRouteProbes": [
+    {
+     "sources": [
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "source_dependency": {
+         "id": 13,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 14,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 342,
+       "params": {
+        "source_dependency": {
+         "id": 341,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 342,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 342,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 342,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 342,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 447,
+       "params": {
+        "source_dependency": {
+         "id": 446,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 447,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 447,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 447,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 447,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 460,
+       "params": {
+        "source_dependency": {
+         "id": 459,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 460,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 460,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 460,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 460,
+       "params": {}
+      }
+     ],
+     "udpTrafficEvents": []
+    },
+    {
+     "sources": [
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "source_dependency": {
+         "id": 13,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 14,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 336,
+       "params": {
+        "source_dependency": {
+         "id": 335,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 336,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 336,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 336,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 336,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 442,
+       "params": {
+        "source_dependency": {
+         "id": 441,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 442,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 442,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 442,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 442,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 449,
+       "params": {
+        "source_dependency": {
+         "id": 448,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 449,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 449,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 449,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 449,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 457,
+       "params": {
+        "source_dependency": {
+         "id": 456,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 457,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 457,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 457,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 457,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 464,
+       "params": {
+        "source_dependency": {
+         "id": 463,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 464,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 464,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 464,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 464,
+       "params": {}
+      }
+     ],
+     "udpTrafficEvents": []
+    }
+   ],
+   "socketAudit": [
+    {
+     "ipSocketAttemptEndpoints": [
+      "127.0.0.1:45598",
+      "127.0.0.1:52986"
+     ],
+     "expectedVisitorPort": 52986,
+     "closedProxyPort": 45598,
+     "browserIPv6LocalRouteLookupsWithoutDatagrams": 4,
+     "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+     "ipSocketAttemptEndpoints": [
+      "127.0.0.1:32806",
+      "127.0.0.1:52986"
+     ],
+     "expectedVisitorPort": 52986,
+     "closedProxyPort": 32806,
+     "browserIPv6LocalRouteLookupsWithoutDatagrams": 6,
+     "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+   ]
+  }
+ },
+ "visits": {
+  "1-reference": {
+   "responseHeaders": {
+    "cache-control": "public, max-age=0, must-revalidate",
+    "content-encoding": "gzip",
+    "content-type": "text/html; charset=utf-8"
+   },
+   "documents": [
+    {
+     "path": "/",
+     "status": 200,
+     "sha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+    }
+   ],
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "approach": [
+    {
+     "ready": true,
+     "at": 3209.5,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 3217.899999976158,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 3226.2000000476837,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 3234.600000023842,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    }
+   ],
+   "paints": [
+    {
+     "phase": "pre",
+     "before": {
+      "ready": true,
+      "at": 3240.399999976158,
+      "scrollY": 3917,
+      "route": "/",
+      "local": true,
+      "normal": true,
+      "visible": true,
+      "focusOK": true,
+      "selectedCount": 1,
+      "expandedCount": 1,
+      "controls": "service-detail-1 service-copy-websites-ecommerce",
+      "viewport": [
+       1440,
+       900,
+       1
+      ],
+      "motion": "on",
+      "active": "websites-ecommerce",
+      "detail": "service-copy-websites-ecommerce",
+      "expanded": "true",
+      "source": "/images/services/websites-ecommerce-1440.webp",
+      "natural": [
+       792,
+       445
+      ],
+      "gallery": [
+       57.59375,
+       72,
+       1324.8125,
+       571
+      ],
+      "panel": [
+       117.59375,
+       73,
+       964.8125,
+       569
+      ],
+      "clip": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "image": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "caption": [
+       189.59375,
+       576,
+       879.8125,
+       54
+      ],
+      "rails": [
+       [
+        57.59375,
+        0
+       ],
+       [
+        117.59375,
+        1
+       ],
+       [
+        1082.40625,
+        0
+       ],
+       [
+        1142.40625,
+        0
+       ],
+       [
+        1202.40625,
+        0
+       ],
+       [
+        1262.40625,
+        0
+       ],
+       [
+        1322.40625,
+        0
+       ]
+      ],
+      "paint": [
+       "cover",
+       "50% 50%",
+       "matrix(1, 0, 0, 1, 0, 0)",
+       "451.906px 284.5px",
+       "1",
+       "none",
+       "1",
+       "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "effect": [
+       false,
+       false,
+       false,
+       0
+      ],
+      "running": []
+     },
+     "after": {
+      "ready": true,
+      "at": 4949.600000023842,
+      "scrollY": 3917,
+      "route": "/",
+      "local": true,
+      "normal": true,
+      "visible": true,
+      "focusOK": true,
+      "selectedCount": 1,
+      "expandedCount": 1,
+      "controls": "service-detail-1 service-copy-websites-ecommerce",
+      "viewport": [
+       1440,
+       900,
+       1
+      ],
+      "motion": "on",
+      "active": "websites-ecommerce",
+      "detail": "service-copy-websites-ecommerce",
+      "expanded": "true",
+      "source": "/images/services/websites-ecommerce-1440.webp",
+      "natural": [
+       792,
+       445
+      ],
+      "gallery": [
+       57.59375,
+       72,
+       1324.8125,
+       571
+      ],
+      "panel": [
+       117.59375,
+       73,
+       964.8125,
+       569
+      ],
+      "clip": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "image": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "caption": [
+       189.59375,
+       576,
+       879.8125,
+       54
+      ],
+      "rails": [
+       [
+        57.59375,
+        0
+       ],
+       [
+        117.59375,
+        1
+       ],
+       [
+        1082.40625,
+        0
+       ],
+       [
+        1142.40625,
+        0
+       ],
+       [
+        1202.40625,
+        0
+       ],
+       [
+        1262.40625,
+        0
+       ],
+       [
+        1322.40625,
+        0
+       ]
+      ],
+      "paint": [
+       "cover",
+       "50% 50%",
+       "matrix(1, 0, 0, 1, 0, 0)",
+       "451.906px 284.5px",
+       "1",
+       "none",
+       "1",
+       "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "effect": [
+       false,
+       false,
+       false,
+       0
+      ],
+      "running": []
+     },
+     "png": "pre.png",
+     "sha256": "3e03516de9f37dd6167a82931401552de9df8782b5d7840bccf6706703dd1d02",
+     "paintedEdges": [
+      178,
+      1081
+     ],
+     "bezelX": 673
+    },
+    {
+     "phase": "post",
+     "before": {
+      "ready": true,
+      "at": 5040.600000023842,
+      "scrollY": 3917,
+      "route": "/",
+      "local": true,
+      "normal": true,
+      "visible": true,
+      "focusOK": true,
+      "selectedCount": 1,
+      "expandedCount": 1,
+      "controls": "service-detail-1 service-copy-websites-ecommerce",
+      "viewport": [
+       1440,
+       900,
+       1
+      ],
+      "motion": "on",
+      "active": "websites-ecommerce",
+      "detail": "service-copy-websites-ecommerce",
+      "expanded": "true",
+      "source": "/images/services/websites-ecommerce-1440.webp",
+      "natural": [
+       792,
+       445
+      ],
+      "gallery": [
+       57.59375,
+       72,
+       1324.8125,
+       571
+      ],
+      "panel": [
+       117.59375,
+       73,
+       964.8125,
+       569
+      ],
+      "clip": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "image": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "caption": [
+       189.59375,
+       576,
+       879.8125,
+       54
+      ],
+      "rails": [
+       [
+        57.59375,
+        0
+       ],
+       [
+        117.59375,
+        1
+       ],
+       [
+        1082.40625,
+        0
+       ],
+       [
+        1142.40625,
+        0
+       ],
+       [
+        1202.40625,
+        0
+       ],
+       [
+        1262.40625,
+        0
+       ],
+       [
+        1322.40625,
+        0
+       ]
+      ],
+      "paint": [
+       "cover",
+       "50% 50%",
+       "matrix(1, 0, 0, 1, 0, 0)",
+       "451.906px 284.5px",
+       "1",
+       "none",
+       "1",
+       "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "effect": [
+       false,
+       false,
+       false,
+       0
+      ],
+      "running": []
+     },
+     "after": {
+      "ready": true,
+      "at": 5273.799999952316,
+      "scrollY": 3917,
+      "route": "/",
+      "local": true,
+      "normal": true,
+      "visible": true,
+      "focusOK": true,
+      "selectedCount": 1,
+      "expandedCount": 1,
+      "controls": "service-detail-1 service-copy-websites-ecommerce",
+      "viewport": [
+       1440,
+       900,
+       1
+      ],
+      "motion": "on",
+      "active": "websites-ecommerce",
+      "detail": "service-copy-websites-ecommerce",
+      "expanded": "true",
+      "source": "/images/services/websites-ecommerce-1440.webp",
+      "natural": [
+       792,
+       445
+      ],
+      "gallery": [
+       57.59375,
+       72,
+       1324.8125,
+       571
+      ],
+      "panel": [
+       117.59375,
+       73,
+       964.8125,
+       569
+      ],
+      "clip": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "image": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "caption": [
+       189.59375,
+       576,
+       879.8125,
+       54
+      ],
+      "rails": [
+       [
+        57.59375,
+        0
+       ],
+       [
+        117.59375,
+        1
+       ],
+       [
+        1082.40625,
+        0
+       ],
+       [
+        1142.40625,
+        0
+       ],
+       [
+        1202.40625,
+        0
+       ],
+       [
+        1262.40625,
+        0
+       ],
+       [
+        1322.40625,
+        0
+       ]
+      ],
+      "paint": [
+       "cover",
+       "50% 50%",
+       "matrix(1, 0, 0, 1, 0, 0)",
+       "451.906px 284.5px",
+       "1",
+       "none",
+       "1",
+       "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "effect": [
+       false,
+       false,
+       false,
+       0
+      ],
+      "running": []
+     },
+     "png": "post.png",
+     "sha256": "3e03516de9f37dd6167a82931401552de9df8782b5d7840bccf6706703dd1d02",
+     "paintedEdges": [
+      178,
+      1081
+     ],
+     "bezelX": 673
+    }
+   ],
+   "between": [
+    {
+     "ready": true,
+     "at": 5009.399999976158,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 5017.899999976158,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 5026.100000023842,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 5034.700000047684,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    }
+   ],
+   "asset": {
+    "path": "/images/services/websites-ecommerce-1440.webp",
+    "packageSha256": "4afa713e520adfb66661bef2eef00083910bb6c977be67afa7493ed4f4223925",
+    "actual": [
+     {
+      "status": 200,
+      "sha256": "4afa713e520adfb66661bef2eef00083910bb6c977be67afa7493ed4f4223925",
+      "bytes": 131468,
+      "type": "image/webp"
+     }
+    ]
+   },
+   "withinVisitRawROI": {
+    "size": [
+     875,
+     473
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   }
+  },
+  "1-scratch": {
+   "responseHeaders": {
+    "cache-control": "public, max-age=0, must-revalidate",
+    "content-encoding": "gzip",
+    "content-type": "text/html; charset=utf-8"
+   },
+   "documents": [
+    {
+     "path": "/",
+     "status": 200,
+     "sha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b"
+    }
+   ],
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "approach": [
+    {
+     "ready": true,
+     "at": 3601.100000023842,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 3609.600000023842,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 3617.7999999523163,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 3626.399999976158,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    }
+   ],
+   "paints": [
+    {
+     "phase": "pre",
+     "before": {
+      "ready": true,
+      "at": 3632.899999976158,
+      "scrollY": 3917,
+      "route": "/",
+      "local": true,
+      "normal": true,
+      "visible": true,
+      "focusOK": true,
+      "selectedCount": 1,
+      "expandedCount": 1,
+      "controls": "service-detail-1 service-copy-websites-ecommerce",
+      "viewport": [
+       1440,
+       900,
+       1
+      ],
+      "motion": "on",
+      "active": "websites-ecommerce",
+      "detail": "service-copy-websites-ecommerce",
+      "expanded": "true",
+      "source": "/images/services/websites-ecommerce-1440.webp",
+      "natural": [
+       792,
+       445
+      ],
+      "gallery": [
+       57.59375,
+       72,
+       1324.8125,
+       571
+      ],
+      "panel": [
+       117.59375,
+       73,
+       964.8125,
+       569
+      ],
+      "clip": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "image": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "caption": [
+       189.59375,
+       576,
+       879.8125,
+       54
+      ],
+      "rails": [
+       [
+        57.59375,
+        0
+       ],
+       [
+        117.59375,
+        1
+       ],
+       [
+        1082.40625,
+        0
+       ],
+       [
+        1142.40625,
+        0
+       ],
+       [
+        1202.40625,
+        0
+       ],
+       [
+        1262.40625,
+        0
+       ],
+       [
+        1322.40625,
+        0
+       ]
+      ],
+      "paint": [
+       "cover",
+       "50% 50%",
+       "matrix(1, 0, 0, 1, 0, 0)",
+       "451.906px 284.5px",
+       "1",
+       "none",
+       "1",
+       "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "effect": [
+       false,
+       false,
+       false,
+       0
+      ],
+      "running": []
+     },
+     "after": {
+      "ready": true,
+      "at": 5171.699999928474,
+      "scrollY": 3917,
+      "route": "/",
+      "local": true,
+      "normal": true,
+      "visible": true,
+      "focusOK": true,
+      "selectedCount": 1,
+      "expandedCount": 1,
+      "controls": "service-detail-1 service-copy-websites-ecommerce",
+      "viewport": [
+       1440,
+       900,
+       1
+      ],
+      "motion": "on",
+      "active": "websites-ecommerce",
+      "detail": "service-copy-websites-ecommerce",
+      "expanded": "true",
+      "source": "/images/services/websites-ecommerce-1440.webp",
+      "natural": [
+       792,
+       445
+      ],
+      "gallery": [
+       57.59375,
+       72,
+       1324.8125,
+       571
+      ],
+      "panel": [
+       117.59375,
+       73,
+       964.8125,
+       569
+      ],
+      "clip": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "image": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "caption": [
+       189.59375,
+       576,
+       879.8125,
+       54
+      ],
+      "rails": [
+       [
+        57.59375,
+        0
+       ],
+       [
+        117.59375,
+        1
+       ],
+       [
+        1082.40625,
+        0
+       ],
+       [
+        1142.40625,
+        0
+       ],
+       [
+        1202.40625,
+        0
+       ],
+       [
+        1262.40625,
+        0
+       ],
+       [
+        1322.40625,
+        0
+       ]
+      ],
+      "paint": [
+       "cover",
+       "50% 50%",
+       "matrix(1, 0, 0, 1, 0, 0)",
+       "451.906px 284.5px",
+       "1",
+       "none",
+       "1",
+       "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "effect": [
+       false,
+       false,
+       false,
+       0
+      ],
+      "running": []
+     },
+     "png": "pre.png",
+     "sha256": "3e03516de9f37dd6167a82931401552de9df8782b5d7840bccf6706703dd1d02",
+     "paintedEdges": [
+      178,
+      1081
+     ],
+     "bezelX": 673
+    },
+    {
+     "phase": "post",
+     "before": {
+      "ready": true,
+      "at": 5224.299999952316,
+      "scrollY": 3917,
+      "route": "/",
+      "local": true,
+      "normal": true,
+      "visible": true,
+      "focusOK": true,
+      "selectedCount": 1,
+      "expandedCount": 1,
+      "controls": "service-detail-1 service-copy-websites-ecommerce",
+      "viewport": [
+       1440,
+       900,
+       1
+      ],
+      "motion": "on",
+      "active": "websites-ecommerce",
+      "detail": "service-copy-websites-ecommerce",
+      "expanded": "true",
+      "source": "/images/services/websites-ecommerce-1440.webp",
+      "natural": [
+       792,
+       445
+      ],
+      "gallery": [
+       57.59375,
+       72,
+       1324.8125,
+       571
+      ],
+      "panel": [
+       117.59375,
+       73,
+       964.8125,
+       569
+      ],
+      "clip": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "image": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "caption": [
+       189.59375,
+       576,
+       879.8125,
+       54
+      ],
+      "rails": [
+       [
+        57.59375,
+        0
+       ],
+       [
+        117.59375,
+        1
+       ],
+       [
+        1082.40625,
+        0
+       ],
+       [
+        1142.40625,
+        0
+       ],
+       [
+        1202.40625,
+        0
+       ],
+       [
+        1262.40625,
+        0
+       ],
+       [
+        1322.40625,
+        0
+       ]
+      ],
+      "paint": [
+       "cover",
+       "50% 50%",
+       "matrix(1, 0, 0, 1, 0, 0)",
+       "451.906px 284.5px",
+       "1",
+       "none",
+       "1",
+       "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "effect": [
+       false,
+       false,
+       false,
+       0
+      ],
+      "running": []
+     },
+     "after": {
+      "ready": true,
+      "at": 6899.100000023842,
+      "scrollY": 3917,
+      "route": "/",
+      "local": true,
+      "normal": true,
+      "visible": true,
+      "focusOK": true,
+      "selectedCount": 1,
+      "expandedCount": 1,
+      "controls": "service-detail-1 service-copy-websites-ecommerce",
+      "viewport": [
+       1440,
+       900,
+       1
+      ],
+      "motion": "on",
+      "active": "websites-ecommerce",
+      "detail": "service-copy-websites-ecommerce",
+      "expanded": "true",
+      "source": "/images/services/websites-ecommerce-1440.webp",
+      "natural": [
+       792,
+       445
+      ],
+      "gallery": [
+       57.59375,
+       72,
+       1324.8125,
+       571
+      ],
+      "panel": [
+       117.59375,
+       73,
+       964.8125,
+       569
+      ],
+      "clip": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "image": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "caption": [
+       189.59375,
+       576,
+       879.8125,
+       54
+      ],
+      "rails": [
+       [
+        57.59375,
+        0
+       ],
+       [
+        117.59375,
+        1
+       ],
+       [
+        1082.40625,
+        0
+       ],
+       [
+        1142.40625,
+        0
+       ],
+       [
+        1202.40625,
+        0
+       ],
+       [
+        1262.40625,
+        0
+       ],
+       [
+        1322.40625,
+        0
+       ]
+      ],
+      "paint": [
+       "cover",
+       "50% 50%",
+       "matrix(1, 0, 0, 1, 0, 0)",
+       "451.906px 284.5px",
+       "1",
+       "none",
+       "1",
+       "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "effect": [
+       false,
+       false,
+       false,
+       0
+      ],
+      "running": []
+     },
+     "png": "post.png",
+     "sha256": "3e03516de9f37dd6167a82931401552de9df8782b5d7840bccf6706703dd1d02",
+     "paintedEdges": [
+      178,
+      1081
+     ],
+     "bezelX": 673
+    }
+   ],
+   "between": [
+    {
+     "ready": true,
+     "at": 5192.799999952316,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 5201.399999976158,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 5209.899999976158,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 5217.699999928474,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    }
+   ],
+   "asset": {
+    "path": "/images/services/websites-ecommerce-1440.webp",
+    "packageSha256": "4afa713e520adfb66661bef2eef00083910bb6c977be67afa7493ed4f4223925",
+    "actual": [
+     {
+      "status": 200,
+      "sha256": "4afa713e520adfb66661bef2eef00083910bb6c977be67afa7493ed4f4223925",
+      "bytes": 131468,
+      "type": "image/webp"
+     }
+    ]
+   },
+   "withinVisitRawROI": {
+    "size": [
+     875,
+     473
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   }
+  },
+  "2-reference": {
+   "responseHeaders": {
+    "cache-control": "public, max-age=0, must-revalidate",
+    "content-encoding": "gzip",
+    "content-type": "text/html; charset=utf-8"
+   },
+   "documents": [
+    {
+     "path": "/",
+     "status": 200,
+     "sha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+    }
+   ],
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "approach": [
+    {
+     "ready": true,
+     "at": 3427.399999976158,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 3435.7999999523163,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 3444,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 3452.5,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    }
+   ],
+   "paints": [
+    {
+     "phase": "pre",
+     "before": {
+      "ready": true,
+      "at": 3460.5,
+      "scrollY": 3917,
+      "route": "/",
+      "local": true,
+      "normal": true,
+      "visible": true,
+      "focusOK": true,
+      "selectedCount": 1,
+      "expandedCount": 1,
+      "controls": "service-detail-1 service-copy-websites-ecommerce",
+      "viewport": [
+       1440,
+       900,
+       1
+      ],
+      "motion": "on",
+      "active": "websites-ecommerce",
+      "detail": "service-copy-websites-ecommerce",
+      "expanded": "true",
+      "source": "/images/services/websites-ecommerce-1440.webp",
+      "natural": [
+       792,
+       445
+      ],
+      "gallery": [
+       57.59375,
+       72,
+       1324.8125,
+       571
+      ],
+      "panel": [
+       117.59375,
+       73,
+       964.8125,
+       569
+      ],
+      "clip": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "image": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "caption": [
+       189.59375,
+       576,
+       879.8125,
+       54
+      ],
+      "rails": [
+       [
+        57.59375,
+        0
+       ],
+       [
+        117.59375,
+        1
+       ],
+       [
+        1082.40625,
+        0
+       ],
+       [
+        1142.40625,
+        0
+       ],
+       [
+        1202.40625,
+        0
+       ],
+       [
+        1262.40625,
+        0
+       ],
+       [
+        1322.40625,
+        0
+       ]
+      ],
+      "paint": [
+       "cover",
+       "50% 50%",
+       "matrix(1, 0, 0, 1, 0, 0)",
+       "451.906px 284.5px",
+       "1",
+       "none",
+       "1",
+       "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "effect": [
+       false,
+       false,
+       false,
+       0
+      ],
+      "running": []
+     },
+     "after": {
+      "ready": true,
+      "at": 5156.799999952316,
+      "scrollY": 3917,
+      "route": "/",
+      "local": true,
+      "normal": true,
+      "visible": true,
+      "focusOK": true,
+      "selectedCount": 1,
+      "expandedCount": 1,
+      "controls": "service-detail-1 service-copy-websites-ecommerce",
+      "viewport": [
+       1440,
+       900,
+       1
+      ],
+      "motion": "on",
+      "active": "websites-ecommerce",
+      "detail": "service-copy-websites-ecommerce",
+      "expanded": "true",
+      "source": "/images/services/websites-ecommerce-1440.webp",
+      "natural": [
+       792,
+       445
+      ],
+      "gallery": [
+       57.59375,
+       72,
+       1324.8125,
+       571
+      ],
+      "panel": [
+       117.59375,
+       73,
+       964.8125,
+       569
+      ],
+      "clip": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "image": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "caption": [
+       189.59375,
+       576,
+       879.8125,
+       54
+      ],
+      "rails": [
+       [
+        57.59375,
+        0
+       ],
+       [
+        117.59375,
+        1
+       ],
+       [
+        1082.40625,
+        0
+       ],
+       [
+        1142.40625,
+        0
+       ],
+       [
+        1202.40625,
+        0
+       ],
+       [
+        1262.40625,
+        0
+       ],
+       [
+        1322.40625,
+        0
+       ]
+      ],
+      "paint": [
+       "cover",
+       "50% 50%",
+       "matrix(1, 0, 0, 1, 0, 0)",
+       "451.906px 284.5px",
+       "1",
+       "none",
+       "1",
+       "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "effect": [
+       false,
+       false,
+       false,
+       0
+      ],
+      "running": []
+     },
+     "png": "pre.png",
+     "sha256": "3e03516de9f37dd6167a82931401552de9df8782b5d7840bccf6706703dd1d02",
+     "paintedEdges": [
+      178,
+      1081
+     ],
+     "bezelX": 673
+    },
+    {
+     "phase": "post",
+     "before": {
+      "ready": true,
+      "at": 5217.299999952316,
+      "scrollY": 3917,
+      "route": "/",
+      "local": true,
+      "normal": true,
+      "visible": true,
+      "focusOK": true,
+      "selectedCount": 1,
+      "expandedCount": 1,
+      "controls": "service-detail-1 service-copy-websites-ecommerce",
+      "viewport": [
+       1440,
+       900,
+       1
+      ],
+      "motion": "on",
+      "active": "websites-ecommerce",
+      "detail": "service-copy-websites-ecommerce",
+      "expanded": "true",
+      "source": "/images/services/websites-ecommerce-1440.webp",
+      "natural": [
+       792,
+       445
+      ],
+      "gallery": [
+       57.59375,
+       72,
+       1324.8125,
+       571
+      ],
+      "panel": [
+       117.59375,
+       73,
+       964.8125,
+       569
+      ],
+      "clip": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "image": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "caption": [
+       189.59375,
+       576,
+       879.8125,
+       54
+      ],
+      "rails": [
+       [
+        57.59375,
+        0
+       ],
+       [
+        117.59375,
+        1
+       ],
+       [
+        1082.40625,
+        0
+       ],
+       [
+        1142.40625,
+        0
+       ],
+       [
+        1202.40625,
+        0
+       ],
+       [
+        1262.40625,
+        0
+       ],
+       [
+        1322.40625,
+        0
+       ]
+      ],
+      "paint": [
+       "cover",
+       "50% 50%",
+       "matrix(1, 0, 0, 1, 0, 0)",
+       "451.906px 284.5px",
+       "1",
+       "none",
+       "1",
+       "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "effect": [
+       false,
+       false,
+       false,
+       0
+      ],
+      "running": []
+     },
+     "after": {
+      "ready": true,
+      "at": 6856.5,
+      "scrollY": 3917,
+      "route": "/",
+      "local": true,
+      "normal": true,
+      "visible": true,
+      "focusOK": true,
+      "selectedCount": 1,
+      "expandedCount": 1,
+      "controls": "service-detail-1 service-copy-websites-ecommerce",
+      "viewport": [
+       1440,
+       900,
+       1
+      ],
+      "motion": "on",
+      "active": "websites-ecommerce",
+      "detail": "service-copy-websites-ecommerce",
+      "expanded": "true",
+      "source": "/images/services/websites-ecommerce-1440.webp",
+      "natural": [
+       792,
+       445
+      ],
+      "gallery": [
+       57.59375,
+       72,
+       1324.8125,
+       571
+      ],
+      "panel": [
+       117.59375,
+       73,
+       964.8125,
+       569
+      ],
+      "clip": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "image": [
+       177.59375,
+       73,
+       903.8125,
+       569
+      ],
+      "caption": [
+       189.59375,
+       576,
+       879.8125,
+       54
+      ],
+      "rails": [
+       [
+        57.59375,
+        0
+       ],
+       [
+        117.59375,
+        1
+       ],
+       [
+        1082.40625,
+        0
+       ],
+       [
+        1142.40625,
+        0
+       ],
+       [
+        1202.40625,
+        0
+       ],
+       [
+        1262.40625,
+        0
+       ],
+       [
+        1322.40625,
+        0
+       ]
+      ],
+      "paint": [
+       "cover",
+       "50% 50%",
+       "matrix(1, 0, 0, 1, 0, 0)",
+       "451.906px 284.5px",
+       "1",
+       "none",
+       "1",
+       "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "effect": [
+       false,
+       false,
+       false,
+       0
+      ],
+      "running": []
+     },
+     "png": "post.png",
+     "sha256": "3e03516de9f37dd6167a82931401552de9df8782b5d7840bccf6706703dd1d02",
+     "paintedEdges": [
+      178,
+      1081
+     ],
+     "bezelX": 673
+    }
+   ],
+   "between": [
+    {
+     "ready": true,
+     "at": 5185.899999976158,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 5194.399999976158,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 5202.399999976158,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    },
+    {
+     "ready": true,
+     "at": 5210.799999952316,
+     "scrollY": 3917,
+     "route": "/",
+     "local": true,
+     "normal": true,
+     "visible": true,
+     "focusOK": true,
+     "selectedCount": 1,
+     "expandedCount": 1,
+     "controls": "service-detail-1 service-copy-websites-ecommerce",
+     "viewport": [
+      1440,
+      900,
+      1
+     ],
+     "motion": "on",
+     "active": "websites-ecommerce",
+     "detail": "service-copy-websites-ecommerce",
+     "expanded": "true",
+     "source": "/images/services/websites-ecommerce-1440.webp",
+     "natural": [
+      792,
+      445
+     ],
+     "gallery": [
+      57.59375,
+      72,
+      1324.8125,
+      571
+     ],
+     "panel": [
+      117.59375,
+      73,
+      964.8125,
+      569
+     ],
+     "clip": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "image": [
+      177.59375,
+      73,
+      903.8125,
+      569
+     ],
+     "caption": [
+      189.59375,
+      576,
+      879.8125,
+      54
+     ],
+     "rails": [
+      [
+       57.59375,
+       0
+      ],
+      [
+       117.59375,
+       1
+      ],
+      [
+       1082.40625,
+       0
+      ],
+      [
+       1142.40625,
+       0
+      ],
+      [
+       1202.40625,
+       0
+      ],
+      [
+       1262.40625,
+       0
+      ],
+      [
+       1322.40625,
+       0
+      ]
+     ],
+     "paint": [
+      "cover",
+      "50% 50%",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "451.906px 284.5px",
+      "1",
+      "none",
+      "1",
+      "matrix(1, 0, 0, 1, 0, 0)"
+     ],
+     "effect": [
+      false,
+      false,
+      false,
+      0
+     ],
+     "running": []
+    }
+   ],
+   "asset": {
+    "path": "/images/services/websites-ecommerce-1440.webp",
+    "packageSha256": "4afa713e520adfb66661bef2eef00083910bb6c977be67afa7493ed4f4223925",
+    "actual": [
+     {
+      "status": 200,
+      "sha256": "4afa713e520adfb66661bef2eef00083910bb6c977be67afa7493ed4f4223925",
+      "bytes": 131468,
+      "type": "image/webp"
+     }
+    ]
+   },
+   "withinVisitRawROI": {
+    "size": [
+     875,
+     473
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   }
+  },
+  "2-scratch": {
+   "responseHeaders": {
+    "cache-control": "public, max-age=0, must-revalidate",
+    "content-encoding": "gzip",
+    "content-type": "text/html; charset=utf-8"
+   },
+   "documents": [
+    {
+     "path": "/",
+     "status": 200,
+     "sha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b"
+    }
+   ],
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "unmatched": "Page.wait_for_function: Timeout 4500ms exceeded."
+  }
+ },
+ "pairs": [
+  {
+   "leftDelta": 0,
+   "rightDelta": 0,
+   "bezelDelta": 0,
+   "matchedGeometry": true,
+   "matchedPaintStyle": true,
+   "roi": {
+    "size": [
+     875,
+     473
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "roiTrigger": false
+  },
+  null
+ ],
+ "guardVerified": true,
+ "end": {
+  "reference": {
+   "at": "2026-11-28T12:45:18.125232+00:00",
+   "origin": "http://127.0.0.1:4873",
+   "identity": {
+    "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+    "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+    "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004"
+   },
+   "listener": {
+    "address": "http://127.0.0.1:4873",
+    "pid": 42272,
+    "createdEpoch": 1795845329.4400868,
+    "image": "workerd.exe",
+    "provenLauncherPids": [
+     3812
+    ],
+    "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+   },
+   "matchedBytesSHA256": {
+    "/": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+    "/resources/sports-club-website-redesign/": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+    "/assets/HomePage-isRiqidh.js": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+    "/assets/InnerPages-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+    "/assets/InnerPages-CBtpeilP.js": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+    "/assets/index-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+    "/assets/index-MktSy_r5.js": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+    "/assets/motion-D8oSs74E.js": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+    "/assets/timeline-a3sj5zmn.js": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8"
+   },
+   "migrations": {
+    "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+    "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+    "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+    "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+    "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+    "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+    "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+    "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+    "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+    "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+    "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+   }
+  },
+  "scratch": {
+   "at": "2026-11-28T12:45:19.859798+00:00",
+   "origin": "http://127.0.0.1:52986",
+   "identity": {
+    "sourceRevision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+    "buildId": "9db46498b1cf20c1b8fb6ff7db4ccc45c1f44a932dd0aa8eb61f39f6781c7b5f",
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+   },
+   "listener": {
+    "pid": 32556,
+    "created": 1795867929.3025863,
+    "mountedRoot": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\799f330c-8764-44cc-bcf3-32e3fe89ae25\\package",
+    "address": "http://127.0.0.1:52986"
+   },
+   "matchedBytesSHA256": {
+    "/": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+    "/resources/sports-club-website-redesign/": "8cdd1d32dd2a0dc170c53de9cf30791c6b7f4e09516f48e1990930d6a67b5ef1",
+    "/assets/ContactIsland.BmYVwMZN.js": "d4789736102a7640fd780cfbb551883165ae174b2d1e0ad9f3908fc94a4fe05e",
+    "/assets/Site.astro_astro_type_script_index_0_lang.C-wn5GIz.js": "cb7685264116db55c3dad26cb285dd8f838378e4a38c1374b09ceba39b646a58",
+    "/assets/client.DbS_d84l.js": "a698c35d5b159b58cac1928fa78e56cfc7dfc7027801dcae9a3e44c6e17aa719",
+    "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+    "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+   },
+   "migrations": {
+    "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+    "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+    "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+    "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+    "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+    "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+    "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+    "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+    "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+    "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+    "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+   }
+  }
+ },
+ "result": "unmatched"
+}

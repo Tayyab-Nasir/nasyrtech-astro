@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "layer": "offline qualification only; no affirmative UI event simulated",
+  "browserLaunches": 0,
+  "socketListeners": 0,
+  "buildId": "06c99d24dded96b8c0f1c8b4d92790d744851f364b6488f59247dd568e3100bd",
+  "sourceRevision": "be024942aa141f687fb58a009dd363ff05c3a5de",
+  "artifact": {
+    "clientTree": {
+      "count": 949,
+      "sha256": "51c03d97a89d2b249ec87f8accb3af0b8443e99a5391a515fbbd04f3d0395c29"
+    },
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+    "migrations": {
+      "count": 11,
+      "sha256": "40cc82016b743f2d8c6a633b24dea1619162f2df95eeb976cea3c52c2406ba4b"
+    },
+    "wranglerSha256": "cfb3ba180964af57dddd4791d60b08d7526d6b7232167a28f1dfc73e69469461"
+  },
+  "staticManifestEntries": 88,
+  "manifestSha256": "ee24801b5f6e5597aa91c924635d48eaf5df4a7d82819a552d583732d737e997",
+  "rejected": [
+    "sourceRevision",
+    "buildId",
+    "sourceDirtyAtBuild",
+    "POST https://consent-contrast.invalid/about/ document",
+    "GET https://consent-contrast.invalid/private/ document",
+    "GET https://consent-contrast.invalid/about/?x=1 document",
+    "GET https://consent-contrast.invalid/about/#q document",
+    "GET https://consent-contrast.invalid/about/ script",
+    "GET https://www.nasyrtech.com/about/ document",
+    "GET http://127.0.0.1:4871/about/ document",
+    "GET https://consent-contrast.invalid/assets/%2e%2e/index.js script",
+    "GET https://consent-contrast.invalid/api/site-count fetch",
+    "GET wss://consent-contrast.invalid/socket websocket",
+    "off",
+    "duplicate",
+    "wrong payload",
+    "wrong origin",
+    "GPC",
+    "DNT",
+    "cookies",
+    "other API",
+    "real TCP",
+    "UDP transfer",
+    "TCP transfer",
+    "successful TCP"
+  ],
+  "strictOriginal": {
+    "original": "evidence\\motion-release\\visitor-qa\\isolated-runs\\350fb00a-5025-45d8-bd64-950d83bd3c6e\\result.json",
+    "sha256": "221e70353d3562d3f7c2a53b493f3093fb50423387f4a5d422f61fa598a4f29c",
+    "caseTotal": 14,
+    "passed": 12,
+    "consent": "Timeout 5500ms exceeded while waiting for event \"response\"",
+    "blockedChoiceRequestsAllJourneys": 27,
+    "siteCounts": [],
+    "failures": [
+      "assistant",
+      "consent"
+    ]
+  },
+  "actualPackagedGET": {
+    "before": {
+      "assistant_leads": 0,
+      "assistant_bookings": 0,
+      "assistant_notifications": 0,
+      "counts": []
+    },
+    "after": {
+      "assistant_leads": 0,
+      "assistant_bookings": 0,
+      "assistant_notifications": 0,
+      "counts": []
+    },
+    "status": 405,
+    "headers": {
+      "allow": "POST",
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "x-robots-tag": "noindex"
+    },
+    "body": "",
+    "databaseFile": "jobs\\6384da0e-2ecc-4b9b-bab3-dd54b56d37f7\\dispatch\\d1\\consent-contrast-memory\\7cc02b664fe49b121e4cec9df3a35c204d3c22348a86abecf67fe47411c64dad.sqlite",
+    "reopenedReadOnly": true,
+    "externalWorkerAttempts": 0,
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+  },
+  "actualPackagedGPC": {
+    "before": {
+      "assistant_leads": 0,
+      "assistant_bookings": 0,
+      "assistant_notifications": 0,
+      "counts": []
+    },
+    "after": {
+      "assistant_leads": 0,
+      "assistant_bookings": 0,
+      "assistant_notifications": 0,
+      "counts": []
+    },
+    "status": 204,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "x-robots-tag": "noindex"
+    },
+    "body": "",
+    "databaseFile": "jobs\\633f730a-43a6-496d-856f-366065bc1d5e\\dispatch\\d1\\consent-contrast-memory\\7cc02b664fe49b121e4cec9df3a35c204d3c22348a86abecf67fe47411c64dad.sqlite",
+    "reopenedReadOnly": true,
+    "externalWorkerAttempts": 0,
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+  }
+}

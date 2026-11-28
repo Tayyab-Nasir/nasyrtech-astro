@@ -1,0 +1,85 @@
+{
+  "base": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "patchSha256": "7c40e25a11967284d54beb9d5c01fa6843a40bba305ac0413c4a35d11a140a64",
+  "priorPhysicalSha256": "7935d83f71131ad1c5a45db62560269aa202a57c2121fe808aed09854d20f648",
+  "startUTC": "2026-11-28T15:10:32.586149+00:00",
+  "results": {
+    "base": {
+      "cmd": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/astro/use_case_ownership.test.cjs"
+      ],
+      "exit": 1,
+      "sha256": "c98adbcbb71ff810ffd6619713a8e8d00718a519d8c1181dab7b396a4634711a",
+      "tests": 7,
+      "pass": 0,
+      "fail": 7,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "candidate": {
+      "cmd": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/astro/use_case_ownership.test.cjs"
+      ],
+      "exit": 0,
+      "sha256": "06e7ae357b33c070df20e5a9a19102172697d81dcfca95e3b7a41fd18805270b",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "surface": {
+      "cmd": [
+        "node",
+        "--import",
+        "file:///C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/resumed-release/r4-motion/legacy-deps.mjs",
+        "--test",
+        "--test-reporter=tap",
+        "tests/astro/motion_runtime.test.mjs"
+      ],
+      "exit": 0,
+      "sha256": "5c4b86a0092012a6066480f648c54d715ce20adc731e01860edbfe7f3a280852",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "controller-tsc": {
+      "cmd": [
+        "node",
+        "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit",
+        "--strict",
+        "--skipLibCheck",
+        "--target",
+        "ES2022",
+        "--module",
+        "ESNext",
+        "--moduleResolution",
+        "bundler",
+        "--lib",
+        "ES2022,DOM,DOM.Iterable",
+        "src/astro/runtime/inner-use-case-controls.ts"
+      ],
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "qualifiedOfflineOnly": true,
+  "scope": "Installer DOM/animation-call fixtures and scoped type check only; no R4 browser clocks, package, listener, install, or shared app change.",
+  "staticApplyCheck": true,
+  "guardGitSha256": "a59ab97881623f825864cb1716884b37393f23b21d4d6cd8b1922e887b9bd5fb",
+  "guardCheckoutSha256": "119c1944237e0a3bae3e314986f7c2c65361831088e7c35a64e8af45217dc9d1",
+  "baseBlobFiles": 25,
+  "comparedFiles": 27,
+  "testSha256": "c30d11e7e8e6c349c74aec623c62b8fdd7e4fd6d3b5eea9e826893fa9c5eef23",
+  "sharedTreeRemainsClean": true,
+  "finishedUTC": "2026-11-28T15:10:39.979601+00:00"
+}

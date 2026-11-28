@@ -1,0 +1,36 @@
+$ python -I -B evidence/motion-release/consent-final/test_offline.py
+test_bound_actual_package_and_drift (__main__.Adverse.test_bound_actual_package_and_drift) ... ok
+test_count_boundary (__main__.Adverse.test_count_boundary) ... ok
+test_db_owner_and_stored_delta (__main__.Adverse.test_db_owner_and_stored_delta) ... ok
+test_denied_decisions (__main__.Adverse.test_denied_decisions) ... ok
+test_static_surface (__main__.Adverse.test_static_surface) ... ok
+test_reviewed_archive_rebinds_without_approving_it (__main__.Binding.test_reviewed_archive_rebinds_without_approving_it) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.681s
+
+OK
+exit 0
+
+$ python -I -B evidence/motion-release/consent-final/consent_gate.py preflight
+{
+  "reviewId": "f48ee881-6cb1-4f43-affa-2f45883a6c74",
+  "revision": "5aabe04b8847ee32ad968f18c78eb1d0e5940217",
+  "buildId": "d6e0cc299eb70cf7e0ff837c2388e09b3bed57aeeb50021d3af31267f09b7aa8",
+  "manifestSha256": "2f7de42a5cf1c07076a7f129327b419a344366b6889cc4411dfa14645cbaa04e",
+  "protocolSha256": "38f86fe3397da3067b7658a3063df73465f732fb4134fc48ae78ff4d4b15ab6e",
+  "fixtures": 88,
+  "fixtureBytes": 7847930,
+  "parentMountReceiptSha256": "82e4ae8ef94dc544ac41baf5271b7ec789901489d0dac071f3a026e4fb9edca4",
+  "browserResult": null,
+  "storedDelta": null
+}
+exit 0
+
+$ node --check evidence/motion-release/consent-final/driver.mjs
+
+exit 0
+
+$ python -I -B evidence/motion-release/consent-final/consent_gate.py run --decision-sha256 0000000000000000000000000000000000000000000000000000000000000000
+REFUSED: [WinError 2] The system cannot find the file specified: 'C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\consent-final\\decision.json'
+exit 2

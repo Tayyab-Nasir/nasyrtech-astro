@@ -1,0 +1,226 @@
+{
+  "note": "Per fresh isolated UUID; no fixture or booking-double row belongs to a shared frontend. A missing database readback is not a success. Do not count the same contract twice.",
+  "runs": [
+    {
+      "receipt": "isolated-runs/48550e9a-849a-43c0-963d-5377f5b0bbdc/result.json",
+      "target": "reference",
+      "passed": false,
+      "cases": {
+        "assistant": "fail",
+        "offline-booking": "fail"
+      },
+      "fatal": null,
+      "bookingContracts": 7,
+      "persistedTotals": {
+        "assistant_leads": 0,
+        "assistant_bookings": 0,
+        "assistant_notifications": 0
+      },
+      "upstream": {
+        "methods": {
+          "GET": 36
+        },
+        "api": [],
+        "html": [
+          "/about/"
+        ]
+      },
+      "externalWorkerAttempts": [
+        "http://127.0.0.1:31391",
+        "http://127.0.0.1:31391"
+      ],
+      "proof": {
+        "emptyAtStartup": true,
+        "onePostIfSelected": true,
+        "freshDatabaseTotals": true,
+        "readbackAgrees": true
+      },
+      "guardrails": {
+        "packagedApiAndSchema": true,
+        "gatewayExit0": true,
+        "noExternalWorker": false,
+        "noDeniedUpstreamRequest": true,
+        "sharedStaticGETOnly": true,
+        "locksReleased": true,
+        "networkAudited": true,
+        "noPageErrors": true,
+        "noUnexpectedConsole": false
+      }
+    },
+    {
+      "receipt": "isolated-runs/a5c92786-77be-436d-a527-910f1f445f56/result.json",
+      "target": "reference",
+      "passed": true,
+      "cases": {
+        "conversion": "pass"
+      },
+      "fatal": null,
+      "bookingContracts": 0,
+      "persistedTotals": {
+        "assistant_leads": 1,
+        "assistant_bookings": 0,
+        "assistant_notifications": 0
+      },
+      "upstream": {
+        "methods": {
+          "GET": 61
+        },
+        "api": [],
+        "html": [
+          "/contact/",
+          "/pricing/",
+          "/service-areas/toronto/",
+          "/services/website-design/"
+        ]
+      },
+      "externalWorkerAttempts": [],
+      "proof": {
+        "emptyAtStartup": true,
+        "onePostIfSelected": true,
+        "freshDatabaseTotals": true,
+        "readbackAgrees": true,
+        "scopedBeforeZero": true,
+        "scopedAfterOne": true,
+        "submissionKeyBound": true,
+        "receiptMatches": true,
+        "syntheticMatches": true,
+        "serviceFamily": true,
+        "offering": true,
+        "tier": true,
+        "market": true,
+        "consent": true
+      },
+      "guardrails": {
+        "packagedApiAndSchema": true,
+        "gatewayExit0": true,
+        "noExternalWorker": true,
+        "noDeniedUpstreamRequest": true,
+        "sharedStaticGETOnly": true,
+        "locksReleased": true,
+        "networkAudited": true,
+        "noPageErrors": true,
+        "noUnexpectedConsole": true
+      }
+    },
+    {
+      "receipt": "isolated-runs/b90aa6fb-a6d9-483c-9a5e-29619d60c36c/result.json",
+      "target": "reference",
+      "passed": true,
+      "cases": {
+        "assistant": "pass",
+        "offline-booking": "pass",
+        "consent": "pass"
+      },
+      "fatal": null,
+      "bookingContracts": 7,
+      "persistedTotals": {
+        "assistant_leads": 0,
+        "assistant_bookings": 0,
+        "assistant_notifications": 0
+      },
+      "upstream": {
+        "methods": {
+          "GET": 175
+        },
+        "api": [],
+        "html": [
+          "/",
+          "/about/",
+          "/privacy-policy/"
+        ]
+      },
+      "externalWorkerAttempts": [],
+      "proof": {
+        "emptyAtStartup": true,
+        "onePostIfSelected": true,
+        "freshDatabaseTotals": true,
+        "readbackAgrees": true
+      },
+      "guardrails": {
+        "packagedApiAndSchema": true,
+        "gatewayExit0": true,
+        "noExternalWorker": true,
+        "noDeniedUpstreamRequest": true,
+        "sharedStaticGETOnly": true,
+        "locksReleased": true,
+        "networkAudited": true,
+        "noPageErrors": true,
+        "noUnexpectedConsole": true
+      }
+    },
+    {
+      "receipt": "isolated-runs/c95989b5-3ff9-4d77-8b4c-b38e2bf9b847/result.json",
+      "target": "reference",
+      "passed": false,
+      "cases": {
+        "conversion": "fail",
+        "worksheet": "pass"
+      },
+      "fatal": null,
+      "bookingContracts": 0,
+      "persistedTotals": {
+        "assistant_leads": 0,
+        "assistant_bookings": 0,
+        "assistant_notifications": 0
+      },
+      "upstream": {
+        "methods": {
+          "GET": 76
+        },
+        "api": [],
+        "html": [
+          "/contact/",
+          "/pricing/",
+          "/service-areas/toronto/",
+          "/services/website-design/",
+          "/services/workflow-automation/"
+        ]
+      },
+      "externalWorkerAttempts": [],
+      "proof": {
+        "emptyAtStartup": true,
+        "onePostIfSelected": false,
+        "freshDatabaseTotals": false,
+        "readbackAgrees": false,
+        "scopedBeforeZero": false,
+        "scopedAfterOne": false,
+        "submissionKeyBound": false,
+        "receiptMatches": false,
+        "syntheticMatches": false,
+        "serviceFamily": false,
+        "offering": false,
+        "tier": false,
+        "market": false,
+        "consent": false
+      },
+      "guardrails": {
+        "packagedApiAndSchema": true,
+        "gatewayExit0": true,
+        "noExternalWorker": true,
+        "noDeniedUpstreamRequest": true,
+        "sharedStaticGETOnly": true,
+        "locksReleased": true,
+        "networkAudited": true,
+        "noPageErrors": true,
+        "noUnexpectedConsole": true
+      }
+    },
+    {
+      "receipt": "isolated-runs/f55fc7ea-2bf2-41fa-ae2a-725070cef4cf/result.json",
+      "target": "reference",
+      "passed": false,
+      "cases": {},
+      "fatal": "Browser lab lock still held; no browser launched",
+      "bookingContracts": 0,
+      "persistedTotals": null,
+      "upstream": {
+        "methods": {},
+        "api": [],
+        "html": []
+      },
+      "externalWorkerAttempts": [],
+      "proof": {},
+      "guardrails": {}
+    }
+  ]
+}

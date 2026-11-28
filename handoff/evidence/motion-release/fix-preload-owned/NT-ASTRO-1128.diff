@@ -1,0 +1,133 @@
+--- a/src/astro/runtime/assistant.ts
++++ b/src/astro/runtime/assistant.ts
+@@ -1,4 +1,5 @@
+ import { enhance } from './surface';
++import { rejectOptionalImport } from './surface-recovery';
+ 
+ const installed = new WeakSet<Element>();
+ 
+@@ -12,10 +13,10 @@
+       const browser = navigator as Navigator & {globalPrivacyControl?: boolean};
+       if (browser.globalPrivacyControl === true || browser.doNotTrack === '1' ||
+           window.__ntCountsWriteFailed || localStorage.getItem('nasyrtech-optional-counts') === 'off') return;
+-      const {browserChoice} = await (choiceModule ??= import('../../analytics-choice'));
++      const {browserChoice} = await (choiceModule ??= import('../../analytics-choice').catch(rejectOptionalImport));
+       if (started || browserChoice() !== 'on') return;
+       started = true;
+-      const {installSiteCounts} = await import('../../SiteAnalytics');
++      const {installSiteCounts} = await import('../../SiteAnalytics').catch(rejectOptionalImport);
+       installSiteCounts(page); // Rechecks permission after the download.
+     } catch { /* Blocked preference or sender: omit counts, never retry an import. */ }
+   }
+--- a/src/astro/runtime/surface-recovery.ts
++++ b/src/astro/runtime/surface-recovery.ts
+@@ -3,6 +3,14 @@
+ const failed = new Map<Element, () => void>();
+ let notice: HTMLElement | undefined, message: HTMLParagraphElement, retry: HTMLButtonElement;
+ let installed = false, untracked = false;
++let pendingPreloads: Set<unknown> | undefined;
++
++// Only the import's own rejection can claim its preceding Vite event. Leave
++// the promise rejected so the caller's usual failure path still runs.
++export function rejectOptionalImport(error: unknown): never {
++  if (error !== null && typeof error === 'object') pendingPreloads?.delete(error);
++  throw error;
++}
+ 
+ function paint() {
+   if (!failed.size && !untracked) { notice?.remove(); notice = undefined; return; }
+@@ -35,7 +43,14 @@
+ export function installSurfaceRecovery() {
+   if (installed) return;
+   installed = true;
+-  window.addEventListener('vite:preloadError', () => {
+-    window.setTimeout(() => { if (!failed.size) { untracked = true; paint(); } }, 0);
++  window.addEventListener('vite:preloadError', event => {
++    if (!pendingPreloads) {
++      const batch = pendingPreloads = new Set<unknown>();
++      window.setTimeout(() => {
++        pendingPreloads = undefined;
++        if (batch.size && !failed.size) { untracked = true; paint(); }
++      }, 0);
++    }
++    pendingPreloads.add((event as Event & {payload?: unknown}).payload);
+   });
+ }
+--- a/tests/astro/motion_assistant_optional_counts.test.mjs
++++ b/tests/astro/motion_assistant_optional_counts.test.mjs
+@@ -42,7 +42,14 @@
+   if(signal)Object.defineProperty(w.navigator,signal,{value:signal==='doNotTrack'?'1':true});
+   const set=w.Storage.prototype.setItem;w.Storage.prototype.setItem=function(k,v){if((this===w.localStorage&&localReadonly)||(this===w.sessionStorage&&sessionReadonly))throw Error('read-only storage');return set.call(this,k,v);};
+   if(hidden)Object.defineProperty(d,'visibilityState',{configurable:true,value:'hidden'});
+-  w.checkOptional=name=>{seen.push(name);if(deny.includes(name)){refused.push(name);throw Error('visitor blocked '+name);}};
++  w.checkOptional=name=>{
++    seen.push(name);if(!deny.includes(name))return;
++    // Vite dispatches the exception before rejecting the import with the same object.
++    const error=new w.TypeError('Failed to fetch dynamically imported module');
++    const event=new w.Event('vite:preloadError',{cancelable:true});event.payload=error;
++    w.dispatchEvent(event);
++    if(!event.defaultPrevented){refused.push(name);throw error;}
++  };
+   w.fetch=async(url,init)=>{requests.push([url,init]);if(url==='/api/site-count'&&!sinkFails)return {ok:true,status:204};throw TypeError('request blocked in memory');};
+   w.URL.createObjectURL=()=>'blob:local-fixture';w.URL.revokeObjectURL=()=>{};
+   let downloads=0;w.HTMLAnchorElement.prototype.click=function(){if(this.download)downloads++;};
+@@ -54,6 +61,9 @@
+   const f=realm(t,{deny:[blocked],saved:'on'});
+   await assert.doesNotReject(()=>f.api.boot(),'optional refusal prevented site entry');
+   await until(()=>f.q('.nt-launcher'),'optional refusal prevented the real launcher');
++  await until(()=>f.refused.length===1,'Vite must still reject the optional import');
++  await new Promise(resolve=>f.w.setTimeout(resolve,0));
++  assert.equal(f.q('aside.preload-recovery'),null,'optional refusal must not cover the launcher');
+   const motion=f.q('footer button');motion.click();assert.equal(f.q('[data-motion]').dataset.motion,'on');motion.click();assert.equal(f.q('[data-motion]').dataset.motion,'off');
+   await assert.doesNotReject(()=>f.api.editor(),'optional refusal prevented the real editor');
+   await until(()=>f.q('.worksheet-picker button[aria-label]'),'editor did not mount');
+--- a/tests/astro/surface_recovery.test.mjs
++++ b/tests/astro/surface_recovery.test.mjs
+@@ -29,7 +29,7 @@
+     const rel=path.relative(root,a.path).replaceAll('\\','/');
+     const original=old&&relevant.test(a.path)?execFileSync('git',['show',`${old}:${rel}`],{cwd:root,encoding:'utf8'}):await readFile(a.path,'utf8');
+     // Hold unrelated decorative work in a DOM without layout or media playback.
+-    return {loader:a.path.endsWith('.tsx')?'tsx':'ts',resolveDir:path.dirname(a.path),contents:original.replace(/import\(['"]\.\/(?:shell-engine|home-hero)['"]\)/g,'new Promise(()=>{})').replace(/import\((['"])(\.\/surface-react|\.\/inner-area-atlas|\.\.\/\.\.\/ServicesGallery|\.\.\/\.\.\/AssistantLauncher)\1\)/g,(all,_q,id)=>`globalThis.__surfaceGate(${JSON.stringify(id)},()=>${all})`)};
++    return {loader:a.path.endsWith('.tsx')?'tsx':'ts',resolveDir:path.dirname(a.path),contents:original.replace(/import\(['"]\.\/(?:shell-engine|home-hero)['"]\)/g,'new Promise(()=>{})').replace(/(?<!typeof )import\((['"])(\.\/surface-react|\.\/inner-area-atlas|\.\.\/\.\.\/ServicesGallery|\.\.\/\.\.\/(?:AssistantLauncher|analytics-choice))\1\)/g,(all,_q,id)=>`globalThis.__surfaceGate(${JSON.stringify(id)},()=>${all})`)};
+   });
+ }};
+ const {outputFiles}=await build({absWorkingDir:root,stdin:{contents:source,resolveDir:root,loader:'tsx'},bundle:true,write:false,format:'cjs',platform:'node',external:['react','react-dom','three','@react-three/fiber','fabric'],mainFields:['module','main'],jsx:'automatic',loader:{'.css':'empty'},plugins:[plugin],logLevel:'silent'});
+@@ -49,6 +49,7 @@
+   return {w,app:fresh(),q:s=>w.document.querySelector(s),seen,reloads:()=>reloads,async close(){for(const dispose of mounts)dispose();await tick();await tick();w.close();for(const [k,d] of previous)if(d)Object.defineProperty(globalThis,k,d);else delete globalThis[k];}};
+ }
+ const hold=()=>Promise.withResolvers();
++function viteEvent(w,payload){const event=new w.Event('vite:preloadError',{cancelable:true});event.payload=payload;w.dispatchEvent(event);return event;}
+ async function until(check,message){for(let i=0;i<100;i++){if(check())return;await tick();}assert.ok(check(),message);}
+ const details=s=>[...s.querySelectorAll('.service-gallery-detail')];
+ const destinations=items=>items.map(i=>[i.id,[...i.querySelectorAll('a[href]')].map(a=>[a.textContent.trim(),a.getAttribute('href')])]);
+@@ -70,7 +71,7 @@
+   const gate=hold();let failing=true,calls=0;const env=setup('<form id="project-brief"><textarea name="project"></textarea></form>',(id,load)=>{if(id===blocked){calls++;if(failing)return gate.promise;}return load();});
+   const {w,app,q}=env;try{
+     const draft=q('textarea');draft.value='Unsent studio enquiry';draft.focus();draft.dispatchEvent(new w.Event('input',{bubbles:true}));
+-    await app.boot();await until(()=>calls>0,'assistant dependency was not requested');const preload=new w.Event('vite:preloadError',{cancelable:true});w.dispatchEvent(preload);assert.equal(preload.defaultPrevented,false);gate.reject(new Error('optional chunk unavailable'));
++    await app.boot();await until(()=>calls>0,'assistant dependency was not requested');const reason=new w.TypeError('optional chunk unavailable');assert.equal(viteEvent(w,reason).defaultPrevented,false);gate.reject(reason);
+     await until(()=>q('.preload-recovery[role="alert"]'),'an absent launcher must not fail silently');
+     await new Promise(r=>w.setTimeout(r,5));const notice=q('.preload-recovery');assert.match(notice.textContent,/could not load|unavailable/i);assert.match(notice.textContent,/assistant/i);assert.equal(notice.closest('[hidden],[inert]'),null);
+     assert.equal(notice.querySelector('a')?.getAttribute('href'),'mailto:contact@nasyrtech.com');assert.equal(q('textarea'),draft);assert.equal(w.document.activeElement,draft);assert.equal(env.reloads(),0);
+@@ -82,6 +83,21 @@
+   const env=setup('<form><textarea></textarea></form>',(id,load)=>id===assistant?new Promise(()=>{}):load());const {app,w,q}=env;
+   try{const field=q('textarea');if(edited){field.value='Keep these words';field.focus();field.dispatchEvent(new w.Event('input',{bubbles:true}));}await app.boot();const event=new w.Event('vite:preloadError',{cancelable:true});w.dispatchEvent(event);w.dispatchEvent(new w.Event('vite:preloadError',{cancelable:true}));await new Promise(r=>w.setTimeout(r,5));assert.equal(event.defaultPrevented,false,'Vite must still reject to its local owner');assert.equal(w.document.querySelectorAll('.preload-recovery[role="alert"]').length,1,'entry did not offer a manual recovery');assert.equal(q('textarea'),field);assert.equal(field.value,edited?'Keep these words':'');assert.equal(env.reloads(),0);}finally{await env.close();}
+ });
++for(const optionalFirst of [true,false])test(`an unrelated preload still reports during a refused counts import (optional first=${optionalFirst})`,async()=>{
++  const gate=hold();let entered=false;
++  const env=setup('',(id,load)=>{if(id==='../../analytics-choice'){entered=true;return gate.promise;}return load();});
++  const {app,w,q}=env;try{
++    await app.boot();await until(()=>entered,'the optional import was not in flight');
++    // Same message, different identities. Both events precede the owner's catch and recovery timers.
++    const optional=new w.TypeError('Failed to fetch dynamically imported module'),essential=new w.TypeError(optional.message);
++    for(const error of optionalFirst?[optional,essential]:[essential,optional])assert.equal(viteEvent(w,error).defaultPrevented,false);
++    gate.reject(optional);
++    await new Promise(resolve=>w.setTimeout(resolve,0));
++    assert.match(q('.preload-recovery')?.textContent??'',/Part of this page could not load/);
++    assert.equal(q('.preload-recovery button').hidden,true,'unowned failure has no local retry');
++    await until(()=>q('.nt-launcher'),'independent assistant did not mount');assert.equal(env.reloads(),0);
++  }finally{await env.close();}
++});
+ const key=(w,element,k)=>{const event=new w.KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true});element.dispatchEvent(event);return event.defaultPrevented;};
+ test('entry: an ordinary Flat map button leaves ArrowDown, Home and End to the browser while its atlas leaf is held',async()=>{
+   let entered=false;const gate=hold(),env=setup(fresh().staticAtlas(),(id,load)=>{if(id==='./inner-area-atlas'){entered=true;return gate.promise.then(load);}return id===assistant?new Promise(()=>{}):load();});const {app,w,q}=env;

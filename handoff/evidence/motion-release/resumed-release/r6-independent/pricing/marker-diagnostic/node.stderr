@@ -1,0 +1,37 @@
+Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  <PricingIsland>
+    <ScopedMotion>
+      <PricingConfigurator initialSlug={undefined}>
+        <section className="section pr..." id="packages" aria-labelledby="packages-t...">
+          <div>
+          <div>
+          <div id="pricing-se..." role="tabpanel" aria-labelledby="pricing-ca...">
+            <div>
+            <div>
+            <div suppressHydrationWarning={true} role="tabpanel" id="pricing-pl..." aria-labelledby="pricing-se...">
+              <motion.div>
+              <button>
++             <div className="pricing-scope-note">
+-             <script>
+
+    at throwOnHydrationMismatch (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:5547:11)
+    at beginWork (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:12446:17)
+    at runWithFiberInDEV (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:1045:30)
+    at performUnitOfWork (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:19176:22)
+    at workLoopSync (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:19004:41)
+    at renderRootConcurrent (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:19151:15)
+    at performWorkOnRoot (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:18014:11)
+    at performWorkOnRootViaSchedulerTask (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:20665:7)
+    at flushActQueue (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react\cjs\react.development.js:664:34)
+    at C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react\cjs\react.development.js:923:21

@@ -1,0 +1,129 @@
+{
+  "startedUTC": "2026-11-28T16:28:34.983980+00:00",
+  "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "scope": "Fresh, in-process replay with sealed markup/synthetic worksheet bytes; no physical or packaged trial.",
+  "parentOfflineChecksPassed": true,
+  "physicalAllowance": false,
+  "collectorQualified": false,
+  "runs": {
+    "reviewer": {
+      "exit": 0,
+      "stdoutBytes": 3186,
+      "stderrBytes": 0,
+      "stdoutSha256": "1b589b39a2589585f1dbc7d8c42357bb06644c8b9fb5d359dd5837995cfe51e5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "supplemental": {
+      "exit": 0,
+      "stdoutBytes": 9882,
+      "stderrBytes": 0,
+      "stdoutSha256": "95c5c58f52373be1f7db80246b98f671a2e21c66c6e09b5e1d990de981ef067b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen": {
+      "exit": 0,
+      "stdoutBytes": 6929,
+      "stderrBytes": 0,
+      "stdoutSha256": "0d61d53d2ee9fde06d47804b4b01e5f55a76791a7c53beada56ed13685ae9809",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "worksheet": {
+      "exit": 0,
+      "stdoutBytes": 281,
+      "stderrBytes": 0,
+      "stdoutSha256": "b5ca3f6f723adaf20e945bc175a96a58d9cdecde4070087cc08446e8696c1f95",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "handoffManifests": {
+    "pricing": [
+      "8d54b6ba8e6d23ce0438846897e76df37d614f45986c3dba5a53ad816cc3fde9",
+      29
+    ],
+    "worksheet": [
+      "1f6735d04d1b009f6b6258930922e2ae7d6f0f246ffeb9e7466d8da796bc2049",
+      3
+    ]
+  },
+  "priorAdverseReceiptSha256": "4a3259231575bf1ff08f371ab7ab733b9b21270784b06b9db6509e993a6474a5",
+  "initialFailedAuthorDiagnosticRetained": true,
+  "archivedChecksNotRerun": {
+    "r5AdverseOutputExact": true,
+    "r5PricingMatched": 5,
+    "r5SupplementalMatched": 11,
+    "r6PricingSuite": {
+      "tests": 53,
+      "pass": 53,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "targetedTypes": "Targeted pricing-first.ts diagnostics: 0",
+    "componentWrapperDeltaRawGzipBrotli": [
+      536,
+      209,
+      264
+    ]
+  },
+  "gitBefore": [
+    "## build/motion-parity",
+    "?? %SystemDrive%/"
+  ],
+  "source": {
+    "files": 35,
+    "changed": [
+      "src/astro/pricing-first.ts"
+    ],
+    "r5": "b567b2841f9601a3c38a01c4cbd0cad4dbed658c57faf68a2d3aeeaccdc5e723",
+    "r6": "afe04d6ee180f09a52b218fadb5afa1aef95d4f2c606b2f91352ecf81f93d756",
+    "patchOrder": [
+      "27b8151e63a4dd46035d98a4b2e58ad36534da96c80e955c49bbabe2a4ba08f1",
+      "19b1c0b76bd070ed666a41e3262c7bbd505825f3b409b22b7ca006292c5a7944",
+      "237c7d54d0a6d390bf9203504c8b0f02c45136d85f9018a5ed3f96370071d25c"
+    ],
+    "canonicalBlobs": true
+  },
+  "pricing": {
+    "reviewSchedulesPassed": 6,
+    "supplementalPassed": 21,
+    "retainedQuote": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+    "secondSpace": [
+      "second Space on current focus",
+      "Compare",
+      "false",
+      "3/4/4"
+    ],
+    "frozen": {
+      "page": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6",
+      "island": "d297a86d31c67bf0b5b7d9e96f53d22c5eb6949f1154429186cfe897133b02fc",
+      "uid": "19tFOQ",
+      "prefix": "r1",
+      "payloads": 84,
+      "bytes": 1740771
+    },
+    "nativeNavigationTested": false,
+    "marketScope": "Supplemental partial-market fixtures trigger the supplied change helper; direct cold market entry under separate review."
+  },
+  "worksheet": {
+    "finding": "UNPROVABLE_THROUGH_CLOSE",
+    "proofSHA256": "402892eb5756b4f4c166c18badc481e5dba6ab49ddcfa57c897e05439311584f",
+    "proofBytes": 80727,
+    "freshByteComparison": true,
+    "equalObservableRecords": 63,
+    "ordinaryEntry": 2,
+    "changedEntry": 3,
+    "ordinaryAndLateTranscript": "2719c3ee484144664e1f3bbaa3cd60923cd27c7eb090a0f58de049e264a9fb8e",
+    "earlierTranscript": "f994ca9286487bba967e1d6eff87aea17501eaedf0e0bff2dbadb6637f5928b5",
+    "r5OldOracleMatched": 6,
+    "jointUnsupportedRowsWithheld": 10,
+    "publishedAndDiagnosticDigests": null,
+    "physicalFirstBytesProved": false
+  },
+  "gitAfter": [
+    "## build/motion-parity",
+    "?? %SystemDrive%/"
+  ],
+  "privateSourceWorkspaceRemoved": true,
+  "endedUTC": "2026-11-28T16:28:43.487461+00:00"
+}

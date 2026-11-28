@@ -1,0 +1,49 @@
+$ node --test tests/astro/pricing_cold.test.mjs
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+✔ cold website category Enter before even the directive starts survives React commit (260.5453ms)
+✔ cold primary pointer on service tab while the directive loader is held (113.8599ms)
+✔ a cold activation follows its control if the SSR nodes are replaced at handoff (99.3101ms)
+✔ cold comparison Space expands exactly once and next live activation collapses (82.3714ms)
+✔ cold roving tab key selects the next category and keeps keyboard focus (110.7692ms)
+✔ cold Tab, modified keys, nonprimary clicks and native package links are not consumed (86.7966ms)
+✔ verbatim left pricing section boundary (26.6369ms)
+✔ verbatim right pricing section boundary (24.6195ms)
+✔ query keeps wrong fallback inert; the native website quote and modified link work before React (132.3689ms)
+✔ failed native view cannot expose the wrong offer while React is held (117.9293ms)
+✔ no JavaScript leaves the original brand offer and native tier links without a gate (27.8055ms)
+✔ selected cold #pricing-category-0 "Enter" publishes the URL in the parser phase (78.7718ms)
+✔ selected cold #pricing-category-0 "Enter" publishes the URL in the held phase (85.3619ms)
+✔ selected cold #pricing-service-brand-strategy " " publishes the URL in the held phase (70.2946ms)
+✔ selected cold #pricing-category-0 "Home" publishes the URL in the parser phase (71.8604ms)
+✔ selected cold #pricing-service-brand-strategy "pointer" publishes the URL in the held phase (67.8596ms)
+✔ cold reselect supersedes pending selections and compare, but not a later compare (107.0601ms)
+✔ hydration never overwrites a later native fragment after a cold reselect (103.4012ms)
+✔ selected tab remains passive on focus, Tab, modified or nonprimary activation, and mount (67.506ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (parser) (390.3981ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (held) (368.8776ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (live) (375.6563ms)
+✔ native query with market and campaign: available dynamic offer (161.5373ms)
+✔ native query with market and campaign: missing dynamic offer (126.4051ms)
+✔ first parser category branding-design: no actionable previous quote (98.3885ms)
+✔ first held category branding-design: no actionable previous quote (105.3552ms)
+✔ first parser category websites-ecommerce: no actionable previous quote (129.0277ms)
+✔ first held category websites-ecommerce: no actionable previous quote (131.8655ms)
+✔ first parser category apps-products: no actionable previous quote (143.2297ms)
+✔ first held category apps-products: no actionable previous quote (110.0376ms)
+✔ first parser category marketing-growth: no actionable previous quote (134.7344ms)
+✔ first held category marketing-growth: no actionable previous quote (129.715ms)
+✔ first parser category animation-video: no actionable previous quote (107.0885ms)
+✔ first held category animation-video: no actionable previous quote (111.5184ms)
+✔ first parser category games-experiences: no actionable previous quote (105.3518ms)
+✔ first held category games-experiences: no actionable previous quote (97.1739ms)
+✔ first parser category ai-automation: no actionable previous quote (115.2902ms)
+✔ first held category ai-automation: no actionable previous quote (126.4874ms)
+✔ cold service first, repeated activation and out-of-order family views retain last intent (245.0567ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7653.1143

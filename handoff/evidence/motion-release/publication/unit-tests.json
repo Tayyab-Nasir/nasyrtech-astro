@@ -1,0 +1,16 @@
+{
+ "cases": [
+  "test_bad_transport_target (__main__.Admission.test_bad_transport_target) ... ok",
+  "test_exact_loopback (__main__.Admission.test_exact_loopback) ... ok",
+  "test_interim_and_pricing_only_cannot_be_final (__main__.Admission.test_interim_and_pricing_only_cannot_be_final) ... ok",
+  "test_private_file_rejected_even_when_hash_consistent (__main__.Admission.test_private_file_rejected_even_when_hash_consistent) ... ok",
+  "test_same_count_route_and_fragment_substitutions (__main__.Admission.test_same_count_route_and_fragment_substitutions) ... ok",
+  "test_stale_body (__main__.Admission.test_stale_body) ... ok",
+  "test_unknown_file_or_unhashed_framework_refused (__main__.Admission.test_unknown_file_or_unhashed_framework_refused) ... ok"
+ ],
+ "command": "python -B test_publication.py",
+ "count": 7,
+ "exit": 0,
+ "testSourceSha256": "3caaf5e8468ef134b66adf0df54dfbf14bbebf1126f2c8913e6cdcfc509bfdf8",
+ "utc": "2026-11-28T07:59:46.536429+00:00"
+}

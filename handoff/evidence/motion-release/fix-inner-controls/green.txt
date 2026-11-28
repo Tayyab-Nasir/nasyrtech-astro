@@ -1,0 +1,19 @@
+✔ parser-time native click before install is replayed exactly once on the original FAQ button (323.89ms)
+✔ /services/websites-ecommerce/ first service method is synchronous and survives optional work (196.8106ms)
+✔ /services/workflow-automation/ first service method is synchronous and survives optional work (118.1177ms)
+✔ /services/website-design/ first service method is synchronous and survives optional work (179.9187ms)
+✔ /services/websites-ecommerce/ first FAQ switch and second click close exactly once (92.7294ms)
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+✔ /services/workflow-automation/ first FAQ switch and second click close exactly once (67.8291ms)
+✔ portfolio first Motion & video matches exact membership/order/status before and after grid adoption (487.4364ms)
+✔ whatsapp-workflow first action on last step; Replay and Next each advance once (105.2177ms)
+✔ email-outreach first action on last step; Replay and Next each advance once (132.225ms)
+✔ a Space press spanning optional loading keeps the native FAQ target and default click (99.6281ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3749.7344

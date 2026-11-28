@@ -1,0 +1,11 @@
+{
+  "candidate": {
+    "sourceRevision": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+    "buildId": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+    "reviewId": "656fd9cc-ab91-42aa-98fb-dfa07f65c707",
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+    "previewReceipt": "integration/editorial-162a916/refreshed-preview.json"
+  },
+  "decision": "NOT_APPROVED_TEST_FIXTURE",
+  "warning": "Rejection fixture only; cannot enable sampling."
+}

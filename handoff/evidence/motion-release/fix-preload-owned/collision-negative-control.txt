@@ -1,0 +1,48 @@
+✖ an unrelated preload still reports during a refused counts import (optional first=true) (158.2421ms)
+✖ an unrelated preload still reports during a refused counts import (optional first=false) (49.7896ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1692.7253
+
+✖ failing tests:
+
+test at tests\astro\surface_recovery.test.mjs:86:41
+✖ an unrelated preload still reports during a refused counts import (optional first=true) (158.2421ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Part of this page could not load/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/fix-preload-owned/candidate/tests/astro/surface_recovery.test.mjs:96:12)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processTimers (node:internal/timers:538:9)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /Part of this page could not load/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\astro\surface_recovery.test.mjs:86:41
+✖ an unrelated preload still reports during a refused counts import (optional first=false) (49.7896ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Part of this page could not load/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/fix-preload-owned/candidate/tests/astro/surface_recovery.test.mjs:96:12)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /Part of this page could not load/,
+    operator: 'match',
+    diff: 'simple'
+  }

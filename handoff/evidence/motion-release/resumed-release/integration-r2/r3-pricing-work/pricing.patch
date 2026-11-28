@@ -1,0 +1,427 @@
+diff --git a/src/astro/pricing-first.ts b/src/astro/pricing-first.ts
+new file mode 100644
+--- /dev/null
++++ b/src/astro/pricing-first.ts
+@@ -0,0 +1,72 @@
++import { inflateSync, strFromU8 } from 'three/examples/jsm/libs/fflate.module.js';
++import { projectLinkFor, redesignFromLocation } from './project-navigation';
++import type { Market } from '../market-index';
++declare const PRICING_MARKETS: string[];
++function projectLinkFromLocation(path:string){
++ const slug=new URLSearchParams(location.search).get('market');
++ // On /pricing/ only the redesign journey can be a campaign origin.
++ return projectLinkFor(path,slug && PRICING_MARKETS.includes(slug)?{slug} as Market:undefined,'/pricing/',redesignFromLocation());
++}
++import { requestedPricingSlug, type PricingIndex } from './pricing-intent';
++
++declare const PRICING_TABLE: string;
++const entry=document.currentScript!.parentElement!;
++let index: PricingIndex, table: [Array<string|number[]>,number[]], compare=false;
++const verified=new Map<string,HTMLElement>();
++const remember=(e:Event)=>{const {slug,panel}=(e as CustomEvent).detail;verified.set(slug,panel);};
++entry.addEventListener('pricing:verified',remember);
++function groups(){return index ??= JSON.parse(JSON.parse(entry.querySelector('astro-island')!.getAttribute('opts')!).value).index;}
++function unpack(slug:string){
++ const saved=verified.get(slug);if(saved)return saved.cloneNode(true) as HTMLElement;
++ table ??= JSON.parse(strFromU8(inflateSync(Uint8Array.from(atob(PRICING_TABLE),c=>c.charCodeAt(0)))));
++ function expand(id:number):string{const atom=table[0][id];return typeof atom==='string'?atom:atom.map(expand).join('');}
++ const template=document.createElement('template');template.innerHTML=expand(table[1][groups().flatMap(g=>g.offers).indexOf(slug)]);
++ return template.content.firstElementChild as HTMLElement;
++}
++function offer(slug:string){
++ const current=entry.querySelector<HTMLElement>('#pricing-service-panel')!, group=groups().findIndex(g=>g.offers.includes(slug));
++ const same=current.querySelector('#pricing-plan-panel')!.getAttribute('aria-labelledby')==='pricing-service-'+slug;
++ const next=same?current:unpack(slug);
++ for(const a of next.querySelectorAll('a[href^="/"]'))a.setAttribute('href',projectLinkFromLocation(a.getAttribute('href')!));
++ if(!same){const focus=current.contains(document.activeElement)?document.activeElement?.id:'';current.replaceWith(next);if(focus)document.getElementById(focus)?.focus({preventScroll:true});}
++ for(const [i,tab] of [...entry.querySelectorAll<HTMLButtonElement>('.pricing-category-tabs button')].entries()){
++   tab.setAttribute('aria-selected',String(i===group));tab.tabIndex=i===group?0:-1;
++ }
++ entry.dataset.pricingSeed=slug;
++}
++function initialize(){
++ if(!location.search||entry.dataset.pricingSeed)return;
++ offer(requestedPricingSlug(groups(),new URLSearchParams(location.search)));
++ entry.inert=false;entry.style.removeProperty('visibility');
++}
++Object.assign(entry,{pricingInitialize:initialize});
++if(location.search){entry.inert=true;entry.style.visibility='hidden';}
++function capture(event:MouseEvent|KeyboardEvent){
++ let button=(event.target as Element)?.closest<HTMLButtonElement>('#packages button[role="tab"],#packages .pricing-compare-toggle');
++ if(!button||entry.inert||button.disabled||event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
++ if('key' in event){
++   if(button.getAttribute('role')!=='tab')return;
++   const list=button.parentElement!;
++   switch(event.key){
++    case 'ArrowLeft':button=(button.previousElementSibling||list.lastElementChild) as HTMLButtonElement;break;
++    case 'ArrowRight':button=(button.nextElementSibling||list.firstElementChild) as HTMLButtonElement;break;
++    case 'Home':button=list.firstElementChild as HTMLButtonElement;break;
++    case 'End':button=list.lastElementChild as HTMLButtonElement;break;
++    default:return; // Enter/Space generate one native click.
++   }
++   button.focus();button.scrollIntoView?.({block:'nearest',inline:'nearest',behavior:'smooth'});
++ } else if(event.button!==0)return;
++ event.preventDefault();event.stopPropagation();
++ if(button.getAttribute('role')!=='tab'){compare=!compare;return;}
++ const slug=button.id.startsWith('pricing-category-')?groups()[Number(button.id.slice('pricing-category-'.length))].offers[0]:button.id.slice('pricing-service-'.length);
++ const group=groups().find(g=>g.offers.includes(slug))!;
++ const path='/pricing/?'+new URLSearchParams({category:group.category,service:slug})+'#packages';
++ compare=false;offer(slug);history.replaceState(null,'',projectLinkFromLocation(path));
++ entry.dataset.pricingChoice=slug;entry.dispatchEvent(new Event('pricing:choice'));
++}
++entry.addEventListener('click',capture,true);entry.addEventListener('keydown',capture,true);
++entry.addEventListener('pricing:ready',()=>{
++ entry.removeEventListener('click',capture,true);entry.removeEventListener('keydown',capture,true);
++ entry.removeEventListener('pricing:verified',remember);verified.clear();
++ if(compare)entry.querySelector<HTMLButtonElement>('.pricing-compare-toggle')?.click();
++},{once:true});
+diff --git a/src/astro/pricing-native.ts b/src/astro/pricing-native.ts
+--- a/src/astro/pricing-native.ts
++++ b/src/astro/pricing-native.ts
+@@ -1,6 +1,5 @@
+ import type { ClientDirective } from 'astro';
+-import { exposePricing, requestedPricingSlug, type PricingIndex } from './pricing-intent';
+-import { projectLinkFromLocation } from './project-navigation';
++import type { PricingIndex } from './pricing-intent';
+ 
+ // Astro calls this when the SSR island has finished parsing, BEFORE React owns
+ // it. The selected native view and the component module can arrive independently.
+@@ -10,14 +9,10 @@
+   if (!entry) return (await loading)();
+   const {index,integrity}: {index:PricingIndex;integrity:Record<string,string>} = JSON.parse(options.value);
+   const first = index[0].offers[0];
+-  const section = island.querySelector<HTMLElement>('#packages')!;
+-  const original = section.cloneNode(true) as HTMLElement;
+-  const cache = new Map<string,Promise<HTMLElement>>();
+-  let active = true;
+-  Object.assign(entry,{pricingLink:projectLinkFromLocation});
+-
+-  function view(slug:string):Promise<HTMLElement> {
+-    if (slug === first) return Promise.resolve(original);
++  const cache = new Map<string,Promise<void>>();
++  // Verified responses seed later choices; never replace a focused/newer panel.
++  function view(slug:string):Promise<void> {
++    if (slug === first) return Promise.resolve();
+     const prior = cache.get(slug);
+     if (prior) return prior;
+     const request = (async()=>{
+@@ -32,48 +27,16 @@
+       const result=template.content.firstElementChild as HTMLElement|null;
+       if (template.content.childElementCount!==1 || result?.id!=='packages' || result.querySelector('script') ||
+           result.querySelector('#pricing-plan-panel')?.getAttribute('aria-labelledby')!==`pricing-service-${slug}`) throw new Error('Wrong pricing selection');
+-      return result;
++      entry!.dispatchEvent(new CustomEvent('pricing:verified',{detail:{slug,panel:result.querySelector('#pricing-service-panel')!}}));
+     })();
+-    cache.set(slug,request); return request;
++    cache.set(slug,request);
++    request.catch(()=>cache.delete(slug)); // Retry on deliberate input, not a timer.
++    return request;
+   }
+-  let revision=0;
+-  async function select(slug:string) {
+-    const ticket=++revision;
+-    try {
+-      if (island.querySelector('#pricing-plan-panel')?.getAttribute('aria-labelledby')!==`pricing-service-${slug}`) {
+-        const next=await view(slug);
+-        if (!active || revision!==ticket) return;
+-        const focus=document.activeElement;
+-        const current=island.querySelector('#pricing-service-panel')!;
+-        const restore=current.contains(focus) ? focus?.id : '';
+-        const replacement=next.querySelector('#pricing-service-panel')!.cloneNode(true) as HTMLElement;
+-        exposePricing(replacement.querySelector<HTMLElement>('#pricing-plan-panel')!);
+-        for (const link of replacement.querySelectorAll('a[href^="/"]')) link.setAttribute('href',projectLinkFromLocation(link.getAttribute('href')!));
+-        for (const tab of island.querySelectorAll<HTMLButtonElement>('.pricing-category-tabs button')) {
+-          const selected=tab.id===replacement.getAttribute('aria-labelledby');
+-          tab.setAttribute('aria-selected',String(selected)); tab.tabIndex=selected?0:-1;
+-        }
+-        if (entry!.dataset.pricingLocked) replacement.querySelector<HTMLButtonElement>('.pricing-compare-toggle')!.disabled=true;
+-        current.replaceWith(replacement);
+-        if (restore) document.getElementById(restore)?.focus({preventScroll:true});
+-        entry!.dataset.pricingSeed=slug;
+-      }
+-    } catch { /* Leave the stale offer gated for URL reconciliation by React. */ }
+-  }
+-  const choice=()=>{ void select(entry.dataset.pricingChoice!); };
+-  entry.addEventListener('pricing:choice',choice);
+-  if (entry.inert) {
+-    const slug=requestedPricingSlug(index,new URLSearchParams(location.search));
+-    await select(slug);
+-    const seed=entry.dataset.pricingSeed ?? first;
+-    entry.dataset.pricingSeed=seed;
+-    for (const link of island.querySelectorAll('a[href^="/"]')) link.setAttribute('href',projectLinkFromLocation(link.getAttribute('href')!));
+-    entry.dataset.pricingLocked='true';
+-    island.querySelector<HTMLButtonElement>('.pricing-compare-toggle')!.disabled=true;
+-    if (seed===slug) exposePricing(entry);
+-  } else if (entry.dataset.pricingChoice) choice();
++  const choice=()=>{const slug=entry.dataset.pricingChoice||entry.dataset.pricingSeed;if(slug) void view(slug).catch(()=>{});};
++  entry.addEventListener('pricing:choice',choice);choice();
+   const hydrate=await loading;
+-  active=false; entry.removeEventListener('pricing:choice',choice);
++  entry.removeEventListener('pricing:choice',choice);
+   await hydrate();
+ };
+ export default pricingNative;
+diff --git a/src/astro/pricing-views.server.ts b/src/astro/pricing-views.server.ts
+--- a/src/astro/pricing-views.server.ts
++++ b/src/astro/pricing-views.server.ts
+@@ -1,6 +1,9 @@
++import { deflateRawSync } from 'node:zlib';
++import { buildSync } from 'esbuild';
+ import { createHash } from 'node:crypto';
+ import { createElement } from 'react';
+ import { renderToString } from 'react-dom/server';
++import { markets } from '../market-index';
+ import { offerings } from '../service-offerings';
+ import PricingIsland from './PricingIsland';
+ 
+@@ -20,3 +23,34 @@
+ export function nativePricingIntegrity() {
+   return Object.fromEntries(offerings.slice(1).map(({slug})=>[slug,nativePricingView(slug).integrity]));
+ }
++
++// Intern repeated SSR subtrees before DEFLATE: each cold choice is the actual
++// published panel (including its icons, animated letters, details and anchors).
++// Never maintain a parallel price list or inject untrusted location text as HTML.
++let boot: string;
++export function nativePricingBoot(root = process.cwd()) {
++  if (boot) return boot;
++  const atoms: (string | number[])[] = [], keys = new Map<string, number>();
++  function intern(value: string | number[]) {
++    const key = typeof value === 'string' ? ':' + value : value.join(',');
++    let id = keys.get(key);
++    if (id === undefined) { id = atoms.length; atoms.push(value); keys.set(key,id); }
++    return id;
++  }
++  const roots = offerings.map(({slug}) => {
++    const html = JSON.parse(nativePricingView(slug).json).html as string;
++    const start = html.indexOf('<div id="pricing-service-panel"'), end = html.lastIndexOf('</section>');
++    if (start < 0 || end < start) throw Error('Missing pricing panel: '+slug);
++    const stack: number[][] = [[]];
++    for (const token of html.slice(start,end).match(/<[^>]+>|[^<]+/g)!) {
++      if (/^<[a-z]/i.test(token) && !token.endsWith('/>')) stack.push([]);
++      stack[stack.length-1].push(intern(token));
++      if (token.startsWith('</')) { const node = intern(stack.pop()!); stack[stack.length-1].push(node); }
++    }
++    if (stack.length !== 1 || stack[0].length !== 1) throw Error('Unbalanced pricing panel: '+slug);
++    return stack[0][0];
++  });
++  const packed = deflateRawSync(JSON.stringify([atoms,roots]),{level:9}).toString('base64');
++  const script = buildSync({absWorkingDir:root,entryPoints:['src/astro/pricing-first.ts'],bundle:true,platform:'browser',format:'iife',minify:true,write:false,legalComments:'none',define:{PRICING_TABLE:JSON.stringify(packed),PRICING_MARKETS:JSON.stringify(markets.map(m=>m.slug))}});
++  return boot = script.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
++}
+diff --git a/src/pages/[...path].astro b/src/pages/[...path].astro
+--- a/src/pages/[...path].astro
++++ b/src/pages/[...path].astro
+@@ -4,7 +4,7 @@
+ 
+ import PricingIsland from '../astro/PricingIsland';
+ import { pricingIndex } from '../astro/pricing-index';
+-import { nativePricingIntegrity } from '../astro/pricing-views.server';
++import { nativePricingIntegrity, nativePricingBoot } from '../astro/pricing-views.server';
+ import ContactIsland from '../astro/ContactIsland';
+ import WorksheetIsland from '../astro/WorksheetIsland';
+ import { offerings, offeringContact } from '../service-offerings';
+@@ -17,64 +17,7 @@
+ const worksheet = page.path === '/services/workflow-automation/' ? offeringContact(offerings.find(o => o.slug === 'workflow-automation')!) : undefined;
+ ---
+ <Site page={page}>
+-  {page.kind === 'pricing' && <div data-pricing-entry style="display:contents"><script is:inline>
+-      // Keep the script, island and wrapper tags adjacent: whitespace between
+-      // them would add text at the two original section boundaries.
+-      // Synchronous, before the first fallback anchor is parsed. No JavaScript
+-      // means no gate: the approved canonical pricing remains a native document.
+-      {
+-        const entry = document.currentScript.parentElement;
+-        if (location.search) {
+-          entry.inert = true;
+-          entry.style.visibility = 'hidden';
+-        }
+-        // The stale panel becomes non-actionable in the input's own turn,
+-        // even if Astro has not started the directive. Never intercept a link.
+-        let compare = false, families;
+-        function capture(event) {
+-          let button = event.target.closest?.('#packages button[role="tab"], #packages button.pricing-compare-toggle');
+-          if (!button || entry.inert || button.disabled || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+-          if (event.type === 'keydown') {
+-            if (button.getAttribute('role') !== 'tab') return;
+-            const list = button.parentElement;
+-            switch (event.key) {
+-              case 'ArrowLeft': button = button.previousElementSibling || list.lastElementChild; break;
+-              case 'ArrowRight': button = button.nextElementSibling || list.firstElementChild; break;
+-              case 'Home': button = list.firstElementChild; break;
+-              case 'End': button = list.lastElementChild; break;
+-              default: return; // Enter/Space generate one native click.
+-            }
+-            button.focus();
+-            button.scrollIntoView?.({block:'nearest',inline:'nearest',behavior:'smooth'});
+-          } else if (event.button !== 0) return;
+-          event.preventDefault(); event.stopPropagation();
+-          if (button.getAttribute('role') !== 'tab') { compare = !compare; return; }
+-          // Reuse Astro's already serialized, catalog-generated index. Nothing
+-          // is added to the sealed SSR views or to the visible document.
+-          families ??= JSON.parse(JSON.parse(button.closest('astro-island').getAttribute('opts')).value).index;
+-          const familyTab = button.id.startsWith('pricing-category-');
+-          const service = button.id.slice('pricing-service-'.length);
+-          const group = familyTab ? families[Number(button.id.slice('pricing-category-'.length))] : families.find(g => g.offers.includes(service));
+-          const slug = familyTab ? group.offers[0] : service;
+-          const path = '/pricing/?' + new URLSearchParams({category:group.category, service:slug}) + '#packages';
+-          compare = false;
+-          const panel = entry.querySelector('#pricing-plan-panel');
+-          const waiting = panel.getAttribute('aria-labelledby') !== 'pricing-service-' + slug;
+-          panel.inert = waiting;
+-          panel.style.visibility = waiting ? 'hidden' : '';
+-          history.replaceState(null, '', entry.pricingLink ? entry.pricingLink(path) : path);
+-          entry.dataset.pricingChoice = slug;
+-          entry.dispatchEvent(new Event('pricing:choice'));
+-        }
+-        entry.addEventListener('click', capture, true);
+-        entry.addEventListener('keydown', capture, true);
+-        entry.addEventListener('pricing:ready', () => {
+-          entry.removeEventListener('click', capture, true);
+-          entry.removeEventListener('keydown', capture, true);
+-          if (compare) entry.querySelector('button.pricing-compare-toggle')?.click();
+-        }, {once:true});
+-      }
+-    </script><PricingIsland client:pricing={JSON.stringify({index:pricingIndex,integrity:nativePricingIntegrity()})} /></div>}
++  {page.kind === 'pricing' && <div data-pricing-entry style="display:contents"><script is:inline set:html={nativePricingBoot()} /><PricingIsland client:pricing={JSON.stringify({index:pricingIndex,integrity:nativePricingIntegrity()})} /><script is:inline>document.currentScript.parentElement.pricingInitialize();</script></div>}
+   {page.kind === 'contact' && <ContactIsland client:load />}
+   {worksheet && <WorksheetIsland contact={worksheet} client:load />}
+   {page.kind === 'home' && <ContactIsland client:load />}
+diff --git a/tests/astro/pricing_cold.test.mjs b/tests/astro/pricing_cold.test.mjs
+--- a/tests/astro/pricing_cold.test.mjs
++++ b/tests/astro/pricing_cold.test.mjs
+@@ -18,8 +18,8 @@
+ const repo=fileURLToPath(new URL('../../',import.meta.url));
+ const require=createRequire(import.meta.url);
+ function load(code){const m={exports:{}};compileFunction(code,['module','exports','require'])(m,m.exports,require);return m.exports;}
+-const code=await build({stdin:{contents:`export {default as Pricing} from './src/astro/PricingIsland'; export {default as directive} from './src/astro/pricing-native'; export {pricingIndex as index} from './src/astro/pricing-index'; export {nativePricingView,nativePricingIntegrity} from './src/astro/pricing-views.server';`,resolveDir:repo},platform:'node',format:'cjs',jsx:'automatic',mainFields:['module','main'],external:['react','react-dom'],bundle:true,write:false});
+-const {Pricing,directive,index,nativePricingView,nativePricingIntegrity}=load(code.outputFiles[0].text);
++const code=await build({stdin:{contents:`export {default as Pricing} from './src/astro/PricingIsland'; export {default as directive} from './src/astro/pricing-native'; export {pricingIndex as index} from './src/astro/pricing-index'; export {nativePricingBoot,nativePricingView,nativePricingIntegrity} from './src/astro/pricing-views.server';`,resolveDir:repo},platform:'node',format:'cjs',jsx:'automatic',mainFields:['module','main'],external:['react','react-dom','esbuild'],bundle:true,write:false});
++const {Pricing,directive,index,nativePricingBoot,nativePricingView,nativePricingIntegrity}=load(code.outputFiles[0].text);
+ const integrity=nativePricingIntegrity();
+ const markup=renderToString(createElement(Pricing));
+ const webMarkup=renderToString(createElement(Pricing,{initialSlug:'website-design'}));
+@@ -27,11 +27,11 @@
+ const wrapper=route.match(/<div data-pricing-entry\b[\s\S]*?<\/div>/)[0];
+ const widget=/<PricingIsland\s+client:pricing=[\s\S]*?\/>/;
+ assert.match(wrapper,widget);
+-const fragment=wrapper.replace(widget,'<Fragment set:html={Astro.props.widget} />');
++const fragment=wrapper.replace("nativePricingBoot()","Astro.props.boot").replace(widget,'<Fragment set:html={Astro.props.widget} />');
+ const compiled=await astroCompile(fragment,{filename:'cold-pricing-fixture.astro',compressHTML:true,resolvePath:id=>id});
+ const component=load((await transform(compiled.code,{format:'cjs',loader:'ts'})).code).default;
+ const container=await Container.create();
+-const html=await container.renderToString(component,{props:{widget:`<astro-island ssr opts='${JSON.stringify({name:"PricingIsland",value:JSON.stringify({index})})}'>${markup}</astro-island>`}});
++const html=await container.renderToString(component,{props:{boot:nativePricingBoot(repo),widget:`<astro-island ssr opts='${JSON.stringify({name:"PricingIsland",value:JSON.stringify({index})})}'>${markup}</astro-island>`}});
+ const canonical='https://example.invalid/pricing/';
+ const query='?category=websites-ecommerce&service=website-design&market=toronto';
+ 
+@@ -118,10 +118,10 @@
+   const {$,entry,w,start,click,mount}=await fixture(t,query,(url,opts)=>{request={url,opts};return asset.promise;});
+   const quote=()=>$('.pricing-plan.is-featured .pricing-quote strong').textContent;
+   const href='/contact/?service=websites-ecommerce&offering=website-design&package=Complete&market=toronto#project-brief';
+-  start();assert.equal(entry.inert,true);assert.equal(entry.style.visibility,'hidden');
++  start();assert.equal(entry.inert,false);assert.equal(quote(),'$2,499');assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),href);
+   assert.equal(request.url,'/assets/pricing-views/website-design.json');assert.equal(request.opts.mode,'same-origin');assert.equal(request.opts.integrity,integrity['website-design']);
+   asset.resolve({ok:true,json:async()=>({slug:'website-design',html:webMarkup})});await new Promise(setImmediate);
+-  assert.equal(entry.inert,false);assert.equal($('.pricing-compare-toggle').disabled,true);
++  assert.equal(entry.inert,false);assert.equal($('.pricing-compare-toggle').disabled,false);
+   assert.equal(quote(),'$2,499');const link=$('.pricing-plan.is-featured a');assert.equal(link.getAttribute('href'),href);
+   const native=[];w.document.addEventListener('click',e=>{if(e.target===link){native.push(e.defaultPrevented);e.preventDefault();}});
+   for(const mod of [{},{ctrlKey:true},{metaKey:true}])click(link,mod);assert.deepEqual(native,[false,false,false]);
+@@ -130,7 +130,7 @@
+ 
+ test('failed native view cannot expose the wrong offer while React is held',async t=>{
+   const {$,entry,start,mount}=await fixture(t,query,async()=>({ok:false}));start();await new Promise(setImmediate);
+-  assert.equal(entry.inert,true);assert.equal(entry.style.visibility,'hidden');assert.equal($('#pricing-plan-panel').getAttribute('aria-labelledby'),'pricing-service-brand-strategy');
++  assert.equal(entry.inert,false);assert.equal($('#pricing-plan-panel').getAttribute('aria-labelledby'),'pricing-service-website-design');assert.equal($('.pricing-plan.is-featured .pricing-quote strong').textContent,'$2,499');
+   await mount();assert.equal(entry.inert,false);assert.equal($('#pricing-plan-panel').getAttribute('aria-labelledby'),'pricing-service-website-design');assert.equal($('.pricing-plan.is-featured .pricing-quote strong').textContent,'$2,499');
+ });
+ 
+@@ -182,13 +182,13 @@
+   const compare=$('.pricing-compare-toggle'),brand=$('#pricing-category-0');
+   press(compare,' ');press($('#pricing-category-1'),'Enter');
+   assert.equal(new URLSearchParams(w.location.search).get('service'),'website-design');
+-  assert.ok(gated($('.pricing-plan.is-featured a')),'the previous tier is not an available quote during the switch');
++  assert.deepEqual(snapshot(w.document),snapshot(expectedView('website-design')));
+   const writes=observeHistory(w);
+   press(brand,'Enter');
+   assert.equal(w.location.pathname+w.location.search+w.location.hash,brandPath);
+-  press(compare,' ');await mount();
++  const liveCompare=$('.pricing-compare-toggle');press(liveCompare,' ');await mount();
+   assert.equal($('#pricing-category-0').getAttribute('aria-selected'),'true');
+-  assert.equal(compare.getAttribute('aria-expanded'),'true');
++  assert.equal(liveCompare.getAttribute('aria-expanded'),'true');
+   assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact);
+   assert.deepEqual(writes,[brandPath],'no older queued action changes the later explicit selection');
+ });
+@@ -246,15 +246,9 @@
+   const {$,entry,w,start,press,mount}=await fixture(t,search,()=>asset.promise);
+   const link=()=>$('.pricing-plan.is-featured a').getAttribute('href');
+   const contact='/contact/?service=websites-ecommerce&offering=website-design&package=Complete&market=toronto'+tags+'#project-brief';
+-  const nativeSettled=new Promise(resolve=>{
+-    const observer=new w.MutationObserver(()=>{if($('.pricing-compare-toggle').disabled){observer.disconnect();resolve();}});
+-    observer.observe(entry,{subtree:true,attributes:true,attributeFilter:['disabled']});
+-  });
+-  start();assert.equal(entry.inert,true);
++  start();assert.equal(entry.inert,false);assert.equal(link(),contact);
+   asset.resolve(assetOK?{ok:true,json:async()=>({slug:'website-design',html:webMarkup})}:{ok:false});
+-  await nativeSettled;
+-  if(assetOK){assert.equal(entry.inert,false);assert.equal(link(),contact);assert.equal($('.pricing-compare-toggle').disabled,true);}
+-  else {assert.equal(entry.inert,true);assert.equal(entry.style.visibility,'hidden');}
++  await new Promise(setImmediate);assert.equal(entry.inert,false);assert.equal(link(),contact);
+   await mount();assert.equal(entry.inert,false);assert.equal(link(),contact);
+   await act(async()=>press($('#pricing-category-1'),'Enter'));
+   assert.equal(w.location.pathname+w.location.search+w.location.hash,'/pricing/'+search);assert.equal(link(),contact);
+@@ -274,7 +268,7 @@
+   const writes=observeHistory(w),len=w.history.length,tab=$(`#pricing-category-${i}`);if(phase==='held')start();
+   press(tab,i%2?'Enter':' ');
+   const link=()=>$('.pricing-plan.is-featured a');
+-  assert.ok(gated(link())||link().getAttribute('href').includes(`offering=${slug}&`),'previous offer is still actionable on the first input');
++  assert.equal(gated(link()),false);assert.deepEqual(snapshot(w.document),snapshot(expectedView(slug)));
+   if(phase==='parser')start();view.resolve(viewResponse(slug));await new Promise(setImmediate);
+   assert.equal(gated(link()),false);assert.equal(tab.getAttribute('aria-selected'),'true');assert.equal(w.document.activeElement.id,tab.id);
+   assert.equal($('#pricing-plan-panel').getAttribute('aria-labelledby'),`pricing-service-${slug}`);
+@@ -293,7 +287,7 @@
+   const waiting=new Map(),requests=[];
+   const {$,w,start,press,mount}=await fixture(t,'',url=>{const slug=url.split('/').pop().split('.')[0];requests.push(slug);const r=Promise.withResolvers();waiting.set(slug,r);return r.promise;});
+   start();const writes=observeHistory(w);const select=id=>press($('#'+id),'Enter');
+-  select('pricing-service-logo-design');assert.ok(gated($('.pricing-plan.is-featured a')),'stale brand offer exposed');select('pricing-service-logo-design');
++  select('pricing-service-logo-design');assert.deepEqual(snapshot(w.document),snapshot(expectedView('logo-design')));select('pricing-service-logo-design');
+   waiting.get('logo-design').resolve(viewResponse('logo-design'));await new Promise(setImmediate);assert.deepEqual(snapshot(w.document),snapshot(expectedView('logo-design')));assert.equal(w.document.activeElement.id,'pricing-service-logo-design');
+   select('pricing-category-1');select('pricing-category-2');waiting.get('product-discovery').resolve(viewResponse('product-discovery'));await new Promise(setImmediate);
+   waiting.get('website-design').resolve(viewResponse('website-design'));await new Promise(setImmediate);assert.deepEqual(snapshot(w.document),snapshot(expectedView('product-discovery')));
+@@ -307,15 +301,31 @@
+   const requests=[];const {$,w,start,press,mount}=await fixture(t,query+tags,url=>{const slug=url.split('/').pop().split('.')[0];requests.push(slug);return Promise.resolve(viewResponse(slug));});
+   start();await new Promise(setImmediate);const writes=observeHistory(w);press($('#pricing-category-1'),'Enter');
+   assert.ok($('.pricing-plan.is-featured a').getAttribute('href').includes('&market=toronto'+tags));
+-  press($('#pricing-category-0'),' ');assert.ok(gated($('.pricing-plan.is-featured a')));await new Promise(setImmediate);
++  press($('#pricing-category-0'),' ');assert.equal(gated($('.pricing-plan.is-featured a')),false);assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact.replace('#','&market=toronto#'));await new Promise(setImmediate);
+   assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact.replace('#','&market=toronto#'));assert.equal(gated($('.pricing-plan.is-featured a')),false);
+   await mount();assert.deepEqual(requests,['website-design']);assert.deepEqual(writes,['/pricing/'+query+tags+'#packages',brandPath.replace('#','&market=toronto#')]);
+ });
+ 
+-test('pending optional selection stays gated on failure and cannot overwrite a live choice',async t=>{
++test('pending optional selection stays actionable on failure and cannot overwrite a live choice',async t=>{
+   const pending=Promise.withResolvers();const {$,w,start,press,mount}=await fixture(t,'',url=>url.includes('website-design')?Promise.resolve({ok:false}):pending.promise);
+-  start();press($('#pricing-category-1'),'Enter');await new Promise(setImmediate);assert.ok(gated($('.pricing-plan.is-featured a')));
++  start();press($('#pricing-category-1'),'Enter');await new Promise(setImmediate);assert.equal(gated($('.pricing-plan.is-featured a')),false);assert.deepEqual(snapshot(w.document),snapshot(expectedView('website-design')));
+   press($('#pricing-category-2'),'Enter');await mount();assert.deepEqual(snapshot(w.document),snapshot(expectedView('product-discovery')));
+   await act(async()=>press($('#pricing-category-0'),'Enter'));pending.resolve(viewResponse('product-discovery'));await new Promise(setImmediate);
+   assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact);assert.equal(gated($('.pricing-plan.is-featured a')),false);
+ });
++
++// Cold correctness is the same DOM contract as the actual SSR offer, not merely the absence of a wrong URL.
++function immediatePanel(doc,slug){
++  const panel=doc.querySelector('#pricing-service-panel'), wanted=expectedView(slug).querySelector('#pricing-service-panel');
++  assert.equal(panel.textContent,wanted.textContent,slug+' all visible/editorial text');
++  assert.equal(panel.outerHTML,wanted.outerHTML,slug+' markup, SVGs, animation scaffolding, all plans, revisions and native hrefs');
++  assert.equal(gated(panel.querySelector('a')),false);
++}
++for(const phase of ['parser','held'])test('synchronous all 85 offers, second choice, focus and all plan fields: '+phase,async t=>{
++ const {$,w,start,press}=await fixture(t,'',()=>new Promise(()=>{}));if(phase==='held')start();const writes=observeHistory(w),len=w.history.length;
++ for(const [i,group] of index.entries()){
++   const cat=$('#pricing-category-'+i);press(cat,'Enter');immediatePanel(w.document,group.offers[0]);assert.equal(w.document.activeElement,cat);
++   for(const slug of group.offers){press($('#pricing-service-'+slug),' ');immediatePanel(w.document,slug);assert.equal(w.document.activeElement.id,'pricing-service-'+slug);}
++ }
++ assert.equal(writes.length,index.length+index.flatMap(g=>g.offers).length);assert.equal(w.history.length,len);
++});

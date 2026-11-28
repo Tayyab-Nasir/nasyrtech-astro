@@ -1,0 +1,7 @@
+{
+  "occupied_port_launcher_refused": true,
+  "exit_code": 1,
+  "original_listener_unchanged": true,
+  "original_home_sha256_unchanged": true,
+  "no_other_ports_targeted": true
+}

@@ -1,0 +1,11 @@
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+✔ partial SSR choice, native defaults, second offer and Compare handoff (false) (383.3437ms)
+✔ partial SSR choice, native defaults, second offer and Compare handoff (true) (288.1825ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3319.0505

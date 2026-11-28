@@ -1,0 +1,704 @@
+{
+  "mode": "static GET only, motion states sampled; no benchmark",
+  "start": {
+    "at": "2026-11-28T07:47:13.384585+00:00",
+    "origin": "http://127.0.0.1:4873",
+    "identity": {
+      "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+      "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+      "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004"
+    },
+    "listener": {
+      "address": "http://127.0.0.1:4873",
+      "pid": 42272,
+      "createdEpoch": 1795845329.4400868,
+      "image": "workerd.exe",
+      "provenLauncherPids": [
+        3812
+      ],
+      "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+    },
+    "matchedBytesSHA256": {
+      "/": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+      "/resources/sports-club-website-redesign/": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+      "/assets/HomePage-isRiqidh.js": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+      "/assets/InnerPages-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+      "/assets/InnerPages-CBtpeilP.js": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+      "/assets/index-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/index-MktSy_r5.js": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+      "/assets/motion-D8oSs74E.js": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+      "/assets/timeline-a3sj5zmn.js": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "cases": [
+    {
+      "case": "no-webgl-brand",
+      "checks": {
+        "three-scene-unavailable-visible-logo-fallback-only": {
+          "pass": true,
+          "observed": {
+            "webgl": "unavailable by deliberate control",
+            "threeSceneRendered": false,
+            "fallback": {
+              "visible": true,
+              "opacity": 1,
+              "logo": true
+            },
+            "appCanvases": []
+          }
+        },
+        "no-unexpected-console-errors": {
+          "pass": false,
+          "observed": [
+            "THREE.WebGLRenderer: Error creating WebGL context.",
+            "Error: Error creating WebGL context.\n    at new qy (http://127.0.0.1:4873/assets/three.module-OVSDvS2o.js:3832:20819)\n    at um (http://127.0.0.1:4873/assets/BrandDepthScene-C94BVFNc.js:1:21145)\n    at j (http://127.0.0.1:4873/assets/BrandD"
+          ]
+        }
+      },
+      "started": "2026-11-28T07:47:33.610736+00:00",
+      "documents": [
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "THREE.WebGLRenderer: Error creating WebGL context.",
+        "Error: Error creating WebGL context.\n    at new qy (http://127.0.0.1:4873/assets/three.module-OVSDvS2o.js:3832:20819)\n    at um (http://127.0.0.1:4873/assets/BrandDepthScene-C94BVFNc.js:1:21145)\n    at j (http://127.0.0.1:4873/assets/BrandD"
+      ],
+      "images": [
+        "about-3d-unavailable-visible-fallback.jpg",
+        "no-webgl-brand-assertion-failure.jpg"
+      ],
+      "status": "fail",
+      "ended": "2026-11-28T07:47:36.957087+00:00"
+    },
+    {
+      "case": "case-cover-gallery",
+      "checks": {
+        "/case-studies/pulse/-source-preserved-or-parallax": {
+          "pass": true,
+          "observed": {
+            "preserveFrameExpected": false,
+            "localImageOffsetRange": 32.63800048828125,
+            "rows": [
+              {
+                "scroll": 0,
+                "matrix": [
+                  1.14,
+                  0,
+                  0,
+                  1.14,
+                  0,
+                  -20.651
+                ],
+                "localDelta": -65.20953369140625
+              },
+              {
+                "scroll": 294,
+                "matrix": [
+                  1.14,
+                  0,
+                  0,
+                  1.14,
+                  0,
+                  -5.023
+                ],
+                "localDelta": -49.58154296875
+              },
+              {
+                "scroll": 614,
+                "matrix": [
+                  1.14,
+                  0,
+                  0,
+                  1.14,
+                  0,
+                  11.987
+                ],
+                "localDelta": -32.571533203125
+              }
+            ]
+          }
+        },
+        "narrative-next-case-key-focus": {
+          "pass": true,
+          "observed": {
+            "href": "/case-studies/relay/",
+            "focus": true,
+            "armedCells": 96
+          }
+        },
+        "/case-studies/boddle/-source-preserved-or-parallax": {
+          "pass": true,
+          "observed": {
+            "preserveFrameExpected": true,
+            "localImageOffsetRange": 0,
+            "rows": [
+              {
+                "scroll": 0,
+                "matrix": [
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "localDelta": 0
+              },
+              {
+                "scroll": 346,
+                "matrix": [
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "localDelta": 0
+              },
+              {
+                "scroll": 666,
+                "matrix": [
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "localDelta": 0
+              }
+            ]
+          }
+        },
+        "completed-gallery-native-game-brief-link": {
+          "pass": true,
+          "observed": {
+            "path": "/services/game-ui-ux/",
+            "status": 200,
+            "sha256": "b536e9daa520de1d5c7fc30603dfed5a378ae16d720c1126f7175a92b26ded2c"
+          }
+        }
+      },
+      "started": "2026-11-28T07:47:36.961078+00:00",
+      "documents": [
+        {
+          "path": "/case-studies/pulse/",
+          "status": 200,
+          "sha256": "44a8eb6c153b46b15ddc1d4cc8630337a6c8852f408083c8df208c318ae91eca"
+        },
+        {
+          "path": "/case-studies/relay/",
+          "status": 200,
+          "sha256": "bb24ba7aae44092386b73939cdf3cbf62e14e9b2798c80b62d84e69195f52ee8"
+        },
+        {
+          "path": "/case-studies/boddle/",
+          "status": 200,
+          "sha256": "d1a3a8453a98223b00bfcd1075ca851fa91c15b1d4e1c316a80eb9198f8814c8"
+        },
+        {
+          "path": "/services/game-ui-ux/",
+          "status": 200,
+          "sha256": "b536e9daa520de1d5c7fc30603dfed5a378ae16d720c1126f7175a92b26ded2c"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:47:41.486233+00:00"
+    },
+    {
+      "case": "launcher",
+      "checks": {
+        "home-launcher-first-action": {
+          "pass": true,
+          "observed": {
+            "visible": true,
+            "presses": 1
+          }
+        },
+        "home-minimize-escape-return-focus": {
+          "pass": true,
+          "observed": {
+            "expanded": "false",
+            "focus": "nt-launcher"
+          }
+        },
+        "inner-launcher-first-action": {
+          "pass": true,
+          "observed": {
+            "visible": true,
+            "presses": 1
+          }
+        },
+        "inner-minimize-escape-return-focus": {
+          "pass": true,
+          "observed": {
+            "expanded": "false",
+            "focus": "nt-launcher"
+          }
+        }
+      },
+      "started": "2026-11-28T07:47:41.491228+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+        },
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "images": [
+        "home-assistant-static-only.jpg",
+        "inner-assistant-static-only.jpg"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:47:44.914824+00:00"
+    }
+  ],
+  "requested": [
+    "no-webgl-brand",
+    "case-cover-gallery",
+    "launcher"
+  ],
+  "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+  },
+  "locks": [
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:47:13.736+00:00",
+        "maxWaitSeconds": 55,
+        "acquired": "2026-11-28T07:47:32.952+00:00",
+        "waitSeconds": 19.218,
+        "released": "2026-11-28T07:47:45.205+00:00"
+      }
+    }
+  ],
+  "allowedMethods": {
+    "GET": 123
+  },
+  "blocked": {
+    "POST /api/site-count [fetch]": 5,
+    "GET /api/assistant/config [fetch]": 3
+  },
+  "netEndpoints": [
+    {
+      "target": 4873,
+      "sink": 5261,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 7
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:5261']",
+          "events": 37
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:5261",
+          "events": 37
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4873']",
+          "events": 30
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4873",
+          "events": 30
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4873",
+          "events": 30
+        }
+      ]
+    }
+  ],
+  "chromiumRouteProbes": [
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 163,
+          "params": {
+            "source_dependency": {
+              "id": 162,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 163,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 163,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 163,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 163,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 173,
+          "params": {
+            "source_dependency": {
+              "id": 172,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 173,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 173,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 173,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 173,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 300,
+          "params": {
+            "source_dependency": {
+              "id": 299,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 300,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 300,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 300,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 300,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 479,
+          "params": {
+            "source_dependency": {
+              "id": 478,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 479,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 479,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 479,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 479,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 677,
+          "params": {
+            "source_dependency": {
+              "id": 676,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 677,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 677,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 677,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 677,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 715,
+          "params": {
+            "source_dependency": {
+              "id": 714,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 715,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 715,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 715,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 715,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    }
+  ],
+  "socketAudit": [
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:4873",
+        "127.0.0.1:5261"
+      ],
+      "expectedVisitorPort": 4873,
+      "closedProxyPort": 5261,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 7,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+  ],
+  "end": {
+    "at": "2026-11-28T07:47:45.579814+00:00",
+    "origin": "http://127.0.0.1:4873",
+    "identity": {
+      "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+      "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+      "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004"
+    },
+    "listener": {
+      "address": "http://127.0.0.1:4873",
+      "pid": 42272,
+      "createdEpoch": 1795845329.4400868,
+      "image": "workerd.exe",
+      "provenLauncherPids": [
+        3812
+      ],
+      "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+    },
+    "matchedBytesSHA256": {
+      "/": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+      "/resources/sports-club-website-redesign/": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+      "/assets/HomePage-isRiqidh.js": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+      "/assets/InnerPages-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+      "/assets/InnerPages-CBtpeilP.js": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+      "/assets/index-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/index-MktSy_r5.js": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+      "/assets/motion-D8oSs74E.js": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+      "/assets/timeline-a3sj5zmn.js": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "guardPassed": true,
+  "completed": true,
+  "allChecksPass": false
+}

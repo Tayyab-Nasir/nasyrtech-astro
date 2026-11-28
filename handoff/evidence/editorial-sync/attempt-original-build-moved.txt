@@ -1,0 +1,77 @@
+Command: python -B -c 'import sys,unittest;from pathlib import Path;sys.path.insert(0,"tests/astro");import built_site as b;b.CLIENT=Path('"'"'C:/Users/Asus/NasyrTech/Astro-Migration/reference/92e3337/dist/client'"'"'); s=unittest.TestSuite(b.BuiltSite(n) for n in ['"'"'test_publication'"'"', '"'"'test_sports_club_editorial'"'"']);r=unittest.TextTestRunner(verbosity=2).run(s);sys.exit(not r.wasSuccessful())'
+Working directory: C:\Users\Asus\NasyrTech\Astro-Migration\site
+Exit: 1
+
+test_publication (built_site.BuiltSite.test_publication) ... FAIL
+test_sports_club_editorial (built_site.BuiltSite.test_sports_club_editorial) ... 
+  test_sports_club_editorial (built_site.BuiltSite.test_sports_club_editorial) [resource directory entry] ... ERROR
+  test_sports_club_editorial (built_site.BuiltSite.test_sports_club_editorial) [article body, links, labels and metadata] ... FAIL
+  test_sports_club_editorial (built_site.BuiltSite.test_sports_club_editorial) (asset='/images/resources/sports-club-cover.webp') ... FAIL
+  test_sports_club_editorial (built_site.BuiltSite.test_sports_club_editorial) (asset='/downloads/sports-club-website-one-program-test.xlsx') ... FAIL
+  test_sports_club_editorial (built_site.BuiltSite.test_sports_club_editorial) [article sitemap date] ... ERROR
+
+======================================================================
+ERROR: test_sports_club_editorial (built_site.BuiltSite.test_sports_club_editorial) [resource directory entry]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\site\tests/astro\built_site.py", line 83, in test_sports_club_editorial
+    hub = (CLIENT/'resources/index.html').read_text(encoding='utf8')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\reference\\92e3337\\dist\\client\\resources\\index.html'
+
+======================================================================
+ERROR: test_sports_club_editorial (built_site.BuiltSite.test_sports_club_editorial) [article sitemap date]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\site\tests/astro\built_site.py", line 113, in test_sports_club_editorial
+    urls = ET.parse(CLIENT/'sitemap.xml').findall('{*}url')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\xml\etree\ElementTree.py", line 1219, in parse
+    tree.parse(source, parser)
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\xml\etree\ElementTree.py", line 570, in parse
+    source = open(source, "rb")
+             ^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\reference\\92e3337\\dist\\client\\sitemap.xml'
+
+======================================================================
+FAIL: test_publication (built_site.BuiltSite.test_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\site\tests/astro\built_site.py", line 61, in test_publication
+    self.assertTrue(manifest.is_file(), 'Missing built source-route manifest in dist/client')
+AssertionError: False is not true : Missing built source-route manifest in dist/client
+
+======================================================================
+FAIL: test_sports_club_editorial (built_site.BuiltSite.test_sports_club_editorial) [article body, links, labels and metadata]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\site\tests/astro\built_site.py", line 86, in test_sports_club_editorial
+    self.assertTrue(route.is_file(), SPORTS_PATH)
+AssertionError: False is not true : /resources/sports-club-website-redesign/
+
+======================================================================
+FAIL: test_sports_club_editorial (built_site.BuiltSite.test_sports_club_editorial) (asset='/images/resources/sports-club-cover.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\site\tests/astro\built_site.py", line 110, in test_sports_club_editorial
+    self.assertTrue(file.is_file(), asset)
+AssertionError: False is not true : /images/resources/sports-club-cover.webp
+
+======================================================================
+FAIL: test_sports_club_editorial (built_site.BuiltSite.test_sports_club_editorial) (asset='/downloads/sports-club-website-one-program-test.xlsx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\site\tests/astro\built_site.py", line 110, in test_sports_club_editorial
+    self.assertTrue(file.is_file(), asset)
+AssertionError: False is not true : /downloads/sports-club-website-one-program-test.xlsx
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.019s
+
+FAILED (failures=4, errors=2)

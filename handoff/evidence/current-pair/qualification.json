@@ -1,0 +1,256 @@
+{
+  "utc": "2026-11-28T06:53:51.044090+00:00",
+  "currentPairTimingRuns": 0,
+  "chromeLaunches": 0,
+  "checkOnlySha256": "f02529ebb35a3abd4b670b27e48c7186436fe80d3ae069a3580ccdc1d6b6159b",
+  "protocolSha256": "c41b679aa503e73ab92dff42f83d4e3f5bed1253be531d94cb4d1c019bc8038a",
+  "negativeCount": 30,
+  "negativeNetworkCalls": 0,
+  "negativeControls": [
+    {
+      "case": "swapped original",
+      "refusal": "role/origin mismatch"
+    },
+    {
+      "case": "swapped candidate",
+      "refusal": "role/origin mismatch"
+    },
+    {
+      "case": "historical 4870",
+      "refusal": "role/origin mismatch"
+    },
+    {
+      "case": "outside loopback",
+      "refusal": "role/origin mismatch"
+    },
+    {
+      "case": "userinfo host trick",
+      "refusal": "role/origin mismatch"
+    },
+    {
+      "case": "lookalike localhost",
+      "refusal": "role/origin mismatch"
+    },
+    {
+      "case": "forbidden path /api/site-count",
+      "refusal": "disallowed GET path"
+    },
+    {
+      "case": "forbidden path /cdn-cgi/rum",
+      "refusal": "disallowed GET path"
+    },
+    {
+      "case": "forbidden path /analytics.js",
+      "refusal": "disallowed GET path"
+    },
+    {
+      "case": "forbidden path /assets/%252e%252e/api/site-count",
+      "refusal": "disallowed GET path"
+    },
+    {
+      "case": "forbidden path //other.invalid/script.js",
+      "refusal": "disallowed GET path"
+    },
+    {
+      "case": "forbidden path /pricing/?analytics=1",
+      "refusal": "disallowed GET path"
+    },
+    {
+      "case": "stale sourceRevision",
+      "refusal": "stale preview sourceRevision"
+    },
+    {
+      "case": "stale reviewId",
+      "refusal": "stale preview reviewId"
+    },
+    {
+      "case": "stale buildId",
+      "refusal": "stale preview buildId"
+    },
+    {
+      "case": "stale workerSha256",
+      "refusal": "stale preview workerSha256"
+    },
+    {
+      "case": "stale mount PID",
+      "refusal": "stale candidate process/mount receipt"
+    },
+    {
+      "case": "swapped mounted package",
+      "refusal": "wrong mounted candidate cwd"
+    },
+    {
+      "case": "actual current original body passed for candidate",
+      "refusal": "body digest mismatch: swapped home"
+    },
+    {
+      "case": "one-byte corruption in actual linked candidate asset",
+      "refusal": "body digest mismatch: /assets/ContactIsland.D7T0yBMu.js"
+    },
+    {
+      "case": "actual build tuple corrupted in memory",
+      "refusal": "mounted candidate artifact/buildId mismatch"
+    },
+    {
+      "case": "no ready receipt",
+      "refusal": "no explicit --ready receipt; browser collection forbidden"
+    },
+    {
+      "case": "interim pin cannot be promoted",
+      "refusal": "interim candidate is check-only; later accepted revision/build/review required"
+    },
+    {
+      "case": "explicit interim JSON also refused",
+      "refusal": "interim candidate is check-only; later accepted revision/build/review required"
+    },
+    {
+      "case": "CDN preconnect/request",
+      "refusal": "browser policy denied"
+    },
+    {
+      "case": "mutating method",
+      "refusal": "browser policy denied"
+    },
+    {
+      "case": "same-origin metric",
+      "refusal": "browser policy denied"
+    },
+    {
+      "case": "other local port",
+      "refusal": "browser policy denied"
+    },
+    {
+      "case": "speculative public socket in in-memory NetLog",
+      "refusal": "out-of-scope socket endpoint in NetLog"
+    },
+    {
+      "case": "NetLog with no visitor socket",
+      "refusal": "NetLog lacks actual target socket; fail closed"
+    }
+  ],
+  "positiveChecks": [
+    "All 12 saved HTTP route receipts and all directly linked JS/CSS digests match their mounted files; inline executable source re-parsed.",
+    "Visitor socket accepted; out-of-scope socket refused in synthetic NetLog (not live browser evidence).",
+    "Candidate Astro artifact tuple reproduced its clean, pinned buildId."
+  ],
+  "identity": {
+    "original": {
+      "documentGETs": 6,
+      "directLocalAssetGETs": 7,
+      "totalGETs": 13
+    },
+    "candidate": {
+      "documentGETs": 6,
+      "directLocalAssetGETs": 6,
+      "totalGETs": 12
+    }
+  },
+  "inlineSourcesByRoute": {
+    "original": {
+      "home": 0,
+      "workflow": 0,
+      "pricing": 0,
+      "contact": 0,
+      "cdrc": 0,
+      "toronto": 0
+    },
+    "candidate": {
+      "home": 4775,
+      "workflow": 0,
+      "pricing": 4533,
+      "contact": 4533,
+      "cdrc": 0,
+      "toronto": 0
+    }
+  },
+  "offlineHistoricalScorerControls": [
+    {
+      "archive": "astra-r2/lab/original/performance/home/run-01",
+      "cutoffMs": 18000,
+      "onlyHistorical": true,
+      "metrics": {
+        "lcpMs": 2446.401,
+        "cls": 0.009602732917849487,
+        "tbtMs": 2661.3339999999985,
+        "ttiMs": 11347.496,
+        "jsEncodedBodyBytes": 508553,
+        "jsWireBytes": 510866
+      },
+      "checksumsBeforeEqualAfter": true,
+      "inputSHA256": {
+        "trace.json.gz": "64105c0a8cb60893e4e39b73c0e0089d8a420f132a4cfc26dcaea9778d30a817",
+        "devtoolslog.json.gz": "4bc49abdb3b0413bf1c8f12489ccb5249fc72fb5bfb7181d0a8b8808ea50e2d4",
+        "raw.json": "35a3b4cc7e4b3428b7766157964e739781b01f408572e5873a4897da68876323",
+        "metrics.json": "ac20922a4aa12752bedf00492545ba35962fd3c9d4b8068a4f1940a18ea6fd4e"
+      }
+    },
+    {
+      "archive": "astra-r2/lab/original/performance/home/run-04",
+      "cutoffMs": 18000,
+      "onlyHistorical": true,
+      "metrics": {
+        "lcpMs": 2464.304,
+        "cls": 0.00956013708094538,
+        "tbtMs": null,
+        "ttiMs": null,
+        "jsEncodedBodyBytes": 508553,
+        "jsWireBytes": 510898
+      },
+      "checksumsBeforeEqualAfter": true,
+      "inputSHA256": {
+        "trace.json.gz": "d91edb5e096d5e83f3412dd987a41d722ac1fc154ae7657183067765100e948d",
+        "devtoolslog.json.gz": "7c7b2f8daa0847e8e089c6b925d6dda0e5e361a544125ed89210df7717c7308a",
+        "raw.json": "55b2b05fb049fcbbf7556b903daa76384f9a2dd233d7ae5eceb76bafcd303b75",
+        "metrics.json": "8221cb497fd9278cde0c1063501f97f899e2152f186a0083db04ba40e6808621"
+      }
+    },
+    {
+      "archive": "astra-r2/lab/original/performance/home/run-01",
+      "cutoffMs": 14000,
+      "onlyHistorical": true,
+      "metrics": {
+        "lcpMs": 2446.401,
+        "cls": 0.007479236718778348,
+        "tbtMs": null,
+        "ttiMs": null,
+        "jsEncodedBodyBytes": 508553,
+        "jsWireBytes": 510866
+      },
+      "checksumsBeforeEqualAfter": true,
+      "inputSHA256": {
+        "trace.json.gz": "64105c0a8cb60893e4e39b73c0e0089d8a420f132a4cfc26dcaea9778d30a817",
+        "devtoolslog.json.gz": "4bc49abdb3b0413bf1c8f12489ccb5249fc72fb5bfb7181d0a8b8808ea50e2d4",
+        "raw.json": "35a3b4cc7e4b3428b7766157964e739781b01f408572e5873a4897da68876323",
+        "metrics.json": "ac20922a4aa12752bedf00492545ba35962fd3c9d4b8068a4f1940a18ea6fd4e"
+      }
+    },
+    {
+      "archive": "astra-r2/lab/original/performance/workflow/run-01",
+      "cutoffMs": 18000,
+      "onlyHistorical": true,
+      "metrics": {
+        "lcpMs": 4099.76,
+        "cls": 0,
+        "tbtMs": 1767.257999999999,
+        "ttiMs": 5781.29,
+        "jsEncodedBodyBytes": 357164,
+        "jsWireBytes": 359145
+      },
+      "checksumsBeforeEqualAfter": true,
+      "inputSHA256": {
+        "trace.json.gz": "d92b5b6a38bf8ca96be92e720fec9d7bb1a9e78bd8703907492ea1342fee23f9",
+        "devtoolslog.json.gz": "26b17f8b38322883d905642c155bb102eebcdfaabd5c6469c7dc574a469cc6c3",
+        "raw.json": "9a0ef09b1b94958fcf06d785aa7b654cdc15721681684d03d96dd49f70ef83f6",
+        "metrics.json": "d3785387f299540e13ddf3618714621568777c4f624bb5c2dd2eb78f77864383"
+      }
+    }
+  ],
+  "plannedScheduleOnly": {
+    "primaryVisits": 60,
+    "visualGroups": 36,
+    "visualPhasesIfPresent": 144,
+    "fallbackNumberedVisitsIfTriggeredAndBothPilotsObserved": 10,
+    "fallbackWarmupsIfTriggered": 2
+  },
+  "browserRuntimeExercised": false
+}

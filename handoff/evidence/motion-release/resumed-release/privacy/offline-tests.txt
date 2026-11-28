@@ -1,0 +1,101 @@
+$ python -I -B evidence/motion-release/resumed-release/privacy/test_offline.py
+test_both_strict_runs_remain_failed_not_opt_out_passes (__main__.OfflinePrivacy.test_both_strict_runs_remain_failed_not_opt_out_passes) ... ok
+test_current_exact_fixture_is_not_affirmative_authorization (__main__.OfflinePrivacy.test_current_exact_fixture_is_not_affirmative_authorization) ... ok
+test_deny_negative_phases_wrong_build_and_false_204 (__main__.OfflinePrivacy.test_deny_negative_phases_wrong_build_and_false_204) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.495s
+
+OK
+exit 0
+
+$ node --no-warnings --experimental-vm-modules evidence/motion-release/resumed-release/privacy/negative.mjs
+PASS saved Off: zero transport calls
+PASS GPC vetoes saved On: zero transport calls
+PASS DNT vetoes saved On: zero transport calls
+PASS session veto beats saved On: zero transport calls
+PASS unreadable storage: zero transport calls
+PASS document write failure: zero transport calls
+PASS hidden About: zero transport calls
+PASS privacy page: zero transport calls
+PASS terms page: zero transport calls
+exit 0
+
+$ python -I -B evidence/motion-release/resumed-release/privacy/consent_gate.py preflight
+{
+  "reviewId": "799f330c-8764-44cc-bcf3-32e3fe89ae25",
+  "revision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "buildId": "9db46498b1cf20c1b8fb6ff7db4ccc45c1f44a932dd0aa8eb61f39f6781c7b5f",
+  "manifestSha256": "bd4ddba451be273f4521af62eec1813a97dc98dce59a0e1ca02103b2baf7f4b3",
+  "protocolSha256": "7848b99c8b2e19833e5a3aa95b6531fdfaa41b8e061bf6e8d2323da508c8394d",
+  "fixtures": 88,
+  "fixtureBytes": 7847930,
+  "parentMountReceiptSha256": "ce6d3b1b0ba113c7de4a956b4c7fe690323d6a37c2ab46c771e98b4f5930c56a",
+  "browserResult": null,
+  "storedDelta": null
+}
+exit 0
+
+$ python -I -B evidence/motion-release/resumed-release/privacy/replay.py
+{
+  "revision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "build": "9db46498b1cf20c1b8fb6ff7db4ccc45c1f44a932dd0aa8eb61f39f6781c7b5f",
+  "review": "799f330c-8764-44cc-bcf3-32e3fe89ae25",
+  "parentReceiptSha256": "ce6d3b1b0ba113c7de4a956b4c7fe690323d6a37c2ab46c771e98b4f5930c56a",
+  "manifestSha256": "bd4ddba451be273f4521af62eec1813a97dc98dce59a0e1ca02103b2baf7f4b3",
+  "protocolSha256": "7848b99c8b2e19833e5a3aa95b6531fdfaa41b8e061bf6e8d2323da508c8394d",
+  "fixtureFiles": 88,
+  "fixtureBytes": 7847930,
+  "history": [
+    {
+      "run": "350fb00a-5025-45d8-bd64-950d83bd3c6e",
+      "revision": "be024942aa141f687fb58a009dd363ff05c3a5de",
+      "suitePassed": 12,
+      "suiteTotal": 14,
+      "readerDeniedSuiteWide": 27,
+      "countPosts": 0,
+      "siteCounts": [],
+      "consent": "TIMEOUT",
+      "error": "Timeout 5500ms exceeded while waiting for event \"response\""
+    },
+    {
+      "run": "c2a67331-8a3d-48f5-a0de-63f5477d2123",
+      "revision": "5aabe04b8847ee32ad968f18c78eb1d0e5940217",
+      "suitePassed": 12,
+      "suiteTotal": 14,
+      "readerDeniedSuiteWide": 27,
+      "countPosts": 0,
+      "siteCounts": [],
+      "consent": "TIMEOUT",
+      "error": "Timeout 5500ms exceeded while waiting for event \"response\""
+    }
+  ],
+  "archivedNegativeWorkerOnly": {
+    "GET": 405,
+    "GPC": 204,
+    "aggregateDelta": 0
+  },
+  "executionAuthorized": false,
+  "browserResult": null,
+  "affirmativeHTTP": null,
+  "storedDelta": null
+}
+exit 0
+
+$ node --check evidence/motion-release/resumed-release/privacy/driver.mjs
+
+exit 0
+
+$ python -I -B evidence/motion-release/consent-final/test_offline.py
+test_bound_actual_package_and_drift (__main__.Adverse.test_bound_actual_package_and_drift) ... ok
+test_count_boundary (__main__.Adverse.test_count_boundary) ... ok
+test_db_owner_and_stored_delta (__main__.Adverse.test_db_owner_and_stored_delta) ... ok
+test_denied_decisions (__main__.Adverse.test_denied_decisions) ... ok
+test_static_surface (__main__.Adverse.test_static_surface) ... ok
+test_reviewed_archive_rebinds_without_approving_it (__main__.Binding.test_reviewed_archive_rebinds_without_approving_it) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.497s
+
+OK
+exit 0

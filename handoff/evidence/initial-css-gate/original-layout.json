@@ -1,0 +1,241 @@
+{
+  "source": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "matchedPairs": [
+    {
+      "package": "original",
+      "slug": "whatsapp-workflow",
+      "name": "oracle",
+      "htmlSHA256": "0238e120bcd5f8268d212b6620ac755be9d38c6984ba9fe6c701aafa00a4856d",
+      "initialHead": [
+        "<link rel=\"stylesheet\" crossorigin href=\"/assets/index-DCHmJTcb.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/InnerPages-B0a_8M0r.css\" />"
+      ],
+      "styles": [
+        {
+          "href": "/assets/index-DCHmJTcb.css",
+          "sha256": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+          "bytes": 145549
+        },
+        {
+          "href": "/assets/InnerPages-B0a_8M0r.css",
+          "sha256": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+          "bytes": 49785
+        }
+      ]
+    },
+    {
+      "package": "original",
+      "slug": "email-outreach",
+      "name": "oracle",
+      "htmlSHA256": "b5130dc19f4aac1a6a7903b97425ab02c7a94c2cbec93afa925b67be5c7c64cb",
+      "initialHead": [
+        "<link rel=\"stylesheet\" crossorigin href=\"/assets/index-DCHmJTcb.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/InnerPages-B0a_8M0r.css\" />"
+      ],
+      "styles": [
+        {
+          "href": "/assets/index-DCHmJTcb.css",
+          "sha256": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+          "bytes": 145549
+        },
+        {
+          "href": "/assets/InnerPages-B0a_8M0r.css",
+          "sha256": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+          "bytes": 49785
+        }
+      ]
+    },
+    {
+      "package": "astro",
+      "slug": "whatsapp-workflow",
+      "name": "oracle",
+      "htmlSHA256": "867aa6be2529256f06eee9a1d8a5e7113955b0aaa1bdd8a03e697c4aface44f8",
+      "initialHead": [
+        "<link rel=\"stylesheet\" href=\"/assets/common-DCHmJTcb.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/inner-B0a_8M0r.css\">"
+      ],
+      "styles": [
+        {
+          "href": "/assets/common-DCHmJTcb.css",
+          "sha256": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+          "bytes": 145549
+        },
+        {
+          "href": "/assets/inner-B0a_8M0r.css",
+          "sha256": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+          "bytes": 49785
+        }
+      ]
+    },
+    {
+      "package": "astro",
+      "slug": "email-outreach",
+      "name": "oracle",
+      "htmlSHA256": "81c80e49bc5a87938fb0a679cb18373c7b72312058d3477ac0360a22136d6692",
+      "initialHead": [
+        "<link rel=\"stylesheet\" href=\"/assets/common-DCHmJTcb.css\">",
+        "<link rel=\"stylesheet\" href=\"/assets/inner-B0a_8M0r.css\">"
+      ],
+      "styles": [
+        {
+          "href": "/assets/common-DCHmJTcb.css",
+          "sha256": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+          "bytes": 145549
+        },
+        {
+          "href": "/assets/inner-B0a_8M0r.css",
+          "sha256": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+          "bytes": 49785
+        }
+      ]
+    }
+  ],
+  "originalParsedRules": [
+    {
+      "originalSheet": "index-DCHmJTcb.css",
+      "context": "unconditional",
+      "selector": ".case-cover",
+      "declarations": {
+        "padding": "0 var(--gutter)",
+        "max-width": "1700px",
+        "margin": "auto"
+      }
+    },
+    {
+      "originalSheet": "index-DCHmJTcb.css",
+      "context": "unconditional",
+      "selector": ".inner-image-stage",
+      "declarations": {
+        "aspect-ratio": "1.85",
+        "overflow": "hidden",
+        "background": "var(--night,#0b1026)"
+      }
+    },
+    {
+      "originalSheet": "index-DCHmJTcb.css",
+      "context": "unconditional",
+      "selector": ".inner-image-stage img",
+      "declarations": {
+        "width": "100%",
+        "height": "100%",
+        "object-fit": "cover"
+      }
+    },
+    {
+      "originalSheet": "index-DCHmJTcb.css",
+      "context": "unconditional",
+      "selector": ".inner-image-stage.is-site-capture",
+      "declarations": {
+        "aspect-ratio": "1265 / 712"
+      }
+    },
+    {
+      "originalSheet": "index-DCHmJTcb.css",
+      "context": "media (max-width:800px)",
+      "selector": ".inner-image-stage",
+      "declarations": {
+        "aspect-ratio": "1.4"
+      }
+    },
+    {
+      "originalSheet": "index-DCHmJTcb.css",
+      "context": "unconditional",
+      "selector": ".case-index-image,.next-case-media",
+      "declarations": {
+        "display": "block",
+        "position": "relative",
+        "overflow": "hidden"
+      }
+    },
+    {
+      "originalSheet": "InnerPages-B0a_8M0r.css",
+      "context": "unconditional",
+      "selector": ".portfolio-media>img.source-art,.case-index-image>img.source-art,.next-case-media>img.source-art,.study-card>img.source-art",
+      "declarations": {
+        "object-fit": "contain",
+        "transform": "none !important"
+      }
+    },
+    {
+      "originalSheet": "InnerPages-B0a_8M0r.css",
+      "context": "unconditional",
+      "selector": ".inner-image-stage.is-site-capture img",
+      "declarations": {
+        "object-fit": "contain",
+        "transform": "none !important"
+      }
+    },
+    {
+      "originalSheet": "InnerPages-B0a_8M0r.css",
+      "context": "unconditional",
+      "selector": ".workflow-workspace",
+      "declarations": {
+        "background": "#f0f2f7",
+        "border": "1px solid #dce0e8",
+        "border-radius": "12px",
+        "overflow": "hidden"
+      }
+    },
+    {
+      "originalSheet": "InnerPages-B0a_8M0r.css",
+      "context": "unconditional",
+      "selector": ".workflow-layout",
+      "declarations": {
+        "display": "grid",
+        "grid-template-columns": "1fr 1.7fr"
+      }
+    },
+    {
+      "originalSheet": "InnerPages-B0a_8M0r.css",
+      "context": "unconditional",
+      "selector": ".workflow-steps",
+      "declarations": {
+        "padding": "28px",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "12px"
+      }
+    },
+    {
+      "originalSheet": "InnerPages-B0a_8M0r.css",
+      "context": "unconditional",
+      "selector": ".workflow-stage",
+      "declarations": {
+        "padding": "50px",
+        "background": "#0b1026",
+        "color": "#fff",
+        "position": "relative",
+        "min-height": "410px"
+      }
+    },
+    {
+      "originalSheet": "InnerPages-B0a_8M0r.css",
+      "context": "media (max-width:760px)",
+      "selector": ".workflow-layout",
+      "declarations": {
+        "grid-template-columns": "1fr"
+      }
+    },
+    {
+      "originalSheet": "InnerPages-B0a_8M0r.css",
+      "context": "media (max-width:760px)",
+      "selector": ".workflow-steps",
+      "declarations": {
+        "padding": "20px",
+        "display": "grid",
+        "grid-template-columns": "1fr 1fr",
+        "gap": "8px"
+      }
+    },
+    {
+      "originalSheet": "InnerPages-B0a_8M0r.css",
+      "context": "media (max-width:760px)",
+      "selector": ".workflow-stage",
+      "declarations": {
+        "padding": "30px",
+        "min-height": "400px"
+      }
+    }
+  ],
+  "criterion": "Selected source geometry is asserted at 390, 760, 761 and 1440 CSS pixels, with default and scripting-disabled HTML parsing. Ordered CSS file pairs match byte-for-byte on both real paths."
+}

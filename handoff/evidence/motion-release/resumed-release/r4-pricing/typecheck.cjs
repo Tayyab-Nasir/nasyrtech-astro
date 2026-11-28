@@ -1,0 +1,8 @@
+// Read-only in-memory diagnostic. Run from motion-integration with the stated offline preload.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const {createRequire}=require('node:module'),req=createRequire(path.resolve('package.json')),ts=req('typescript'),{JSDOM,VirtualConsole}=req('jsdom');
+const W=process.cwd(),mini=path.resolve(process.argv[2]),rd=p=>fs.readFileSync(p,'utf8');
+const deps=['src/astro/pricing-first.ts','src/astro/pricing-native.ts','src/astro/pricing-views.server.ts','src/astro/PricingConfigurator.tsx'];
+const cfg=ts.parseJsonConfigFileContent(ts.readConfigFile(path.join(W,'tsconfig.json'),ts.sys.readFile).config,ts.sys,W),host=ts.createCompilerHost(cfg.options);const hr=host.readFile,he=host.fileExists;
+const lookup=p=>deps.find(f=>path.resolve(W,f)===path.resolve(p));host.readFile=p=>lookup(p)?rd(path.join(mini,lookup(p))):hr(p);host.fileExists=p=>!!lookup(p)||he(p);host.writeFile=()=>{throw Error('no emit authorized');};
+const prog=ts.createProgram([...new Set([...cfg.fileNames,...deps.map(f=>path.join(W,f).replaceAll('\\','/'))])],cfg.options,host);const diagnostics=deps.flatMap(f=>{const file=prog.getSourceFile(path.resolve(W,f));return prog.getSemanticDiagnostics(file).map(d=>({file:f,line:file.getLineAndCharacterOfPosition(d.start).line+1,code:d.code,msg:ts.flattenDiagnosticMessageText(d.messageText,' ')}));}); const all=ts.getPreEmitDiagnostics(prog);console.log('TS',ts.version,'targeted',deps.length,JSON.stringify(diagnostics),'FULL worktree src config overlaid:',all.length);for(const d of all.slice(0,40))console.log(d.file?.fileName,d.code,ts.flattenDiagnosticMessageText(d.messageText,' '));if(diagnostics.length||all.length)process.exitCode=1;

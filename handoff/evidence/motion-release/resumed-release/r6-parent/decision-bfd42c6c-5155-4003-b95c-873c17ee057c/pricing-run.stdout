@@ -1,0 +1,3 @@
+start 2026-11-28T16:46:01.636547+00:00
+{"label": "parent", "revision": "048d12980ee8e27a6464d7ff27761f911294d46f", "manifestEntries": 29, "sourceFiles": 35, "nodeExit": 1, "stdoutBytes": 21486, "stdoutSha256": "73122d36376f31b1941fd79321e386acf62096f5f27ea38e66c4298000386dfd", "stderrBytes": 0, "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "allocatedBefore": 380928, "allocatedAfter": 405504, "preloads": ["a59ab97881623f825864cb1716884b37393f23b21d4d6cd8b1922e887b9bd5fb", "2cb8a5bbb7cd2ea2aba298d87c20f9e56eb5be35d71cf77cbd314badc81b57f0"], "elapsedSecondsBeforeCleanup": 4.844}
+end 2026-11-28T16:46:06.493936+00:00 elapsed 4.859 private tree removed

@@ -1,0 +1,170 @@
+{
+  "target": "fixture",
+  "cases": 12,
+  "passed": 12,
+  "results": [
+    {
+      "case": "intro",
+      "status": "PASS",
+      "detail": {
+        "fresh": "keyboard skip; tab loop; focus; inert",
+        "replay": "restores invoker",
+        "pausedAutoExitMs": 308
+      },
+      "guardDenied": [
+        [
+          "GET",
+          "127.0.0.1",
+          "/api/assistant/config"
+        ]
+      ]
+    },
+    {
+      "case": "menu",
+      "status": "PASS",
+      "detail": {
+        "nativeModal": true,
+        "escapeRestoresFocus": true,
+        "nativeNavigation": "/locations/"
+      },
+      "guardDenied": []
+    },
+    {
+      "case": "motion",
+      "status": "PASS",
+      "detail": {
+        "heroDistinctTransforms": 167,
+        "revealDistinctTransforms": 33,
+        "manifesto": "changed on scroll",
+        "cursor": "spring + link icon",
+        "progress": "positive",
+        "footerFilm": "played then paused"
+      },
+      "guardDenied": [
+        [
+          "GET",
+          "127.0.0.1",
+          "/api/assistant/config"
+        ]
+      ]
+    },
+    {
+      "case": "deadline",
+      "status": "PASS",
+      "detail": {
+        "motionAutoExitMs": 5376,
+        "hash": "about",
+        "viewportTop": 32,
+        "scene": {
+          "ready": true,
+          "fallback": true,
+          "draws": 3328
+        }
+      },
+      "guardDenied": []
+    },
+    {
+      "case": "reduced",
+      "status": "PASS",
+      "detail": {
+        "os": "reduce",
+        "autoExitMs": 281,
+        "shellAssets": [
+          "entry.js",
+          "chunk-L3A72ZEN.js",
+          "chunk-ZBTRRHXL.js",
+          "chunk-OOJM4CTU.js",
+          "shell-still-RRUSDLDG.js"
+        ],
+        "shellLibraries": []
+      },
+      "guardDenied": []
+    },
+    {
+      "case": "links",
+      "status": "PASS",
+      "detail": {
+        "anchors": 46,
+        "urlAndSemanticsSha256": "f519e19b29536f2baabc9a5aa85103adc1024f697fb575e5950c8d6097aeec3d",
+        "market": "toronto",
+        "addresses": 4,
+        "social": 5
+      },
+      "guardDenied": [
+        [
+          "GET",
+          "127.0.0.1",
+          "/api/assistant/config"
+        ]
+      ]
+    },
+    {
+      "case": "legal",
+      "status": "PASS",
+      "detail": {
+        "untouchedLegalHeading": "rolled",
+        "scroller": "active",
+        "shellAssets": [
+          "entry.js",
+          "chunk-L3A72ZEN.js",
+          "chunk-ZBTRRHXL.js",
+          "chunk-OOJM4CTU.js",
+          "shell-engine-TKNY6SQI.js",
+          "chunk-SHGHCZH6.js",
+          "chunk-AQYGANZH.js"
+        ],
+        "shellLibraries": [
+          "lenis"
+        ]
+      },
+      "guardDenied": []
+    },
+    {
+      "case": "scroll-driver",
+      "status": "PASS",
+      "detail": {
+        "menu": "Lenis stopped, wheel held, Escape resumed",
+        "wheelPositions": 13,
+        "sharedScrollToY": "animated to 1050",
+        "driverPositions": 71,
+        "pausedScrollToY": "synchronous native 400"
+      },
+      "guardDenied": []
+    },
+    {
+      "case": "preference-change",
+      "status": "PASS",
+      "detail": {
+        "osChangedDuringOpening": "intro ended, motion off, focus and deep link restored"
+      },
+      "guardDenied": []
+    },
+    {
+      "case": "blocked-intro",
+      "status": "PASS",
+      "detail": {
+        "earlyEscape": true,
+        "deniedChunk": "page released",
+        "originalOverflow": "clip"
+      },
+      "guardDenied": []
+    },
+    {
+      "case": "blocked-renderer",
+      "status": "PASS",
+      "detail": {
+        "sharedRendererFailure": "immediate release and focus without waiting for watchdog"
+      },
+      "guardDenied": []
+    },
+    {
+      "case": "blocked-stalled",
+      "status": "PASS",
+      "detail": {
+        "stalledWithoutInputMs": 5414,
+        "restored": "page, invoker, no invisible trap"
+      },
+      "guardDenied": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+Command: export CI=1 ASTRO_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 npm_config_offline=true npm_config_audit=false npm_config_fund=false npm_config_update_notifier=false NODE_OPTIONS="--require=C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/scripts/astro/loopback-only.cjs"; node --test --test-concurrency=1 tests/astro/motion_assistant_optional_counts.test.mjs
+Exit: 0
+✔ real boot, launcher and worksheet survive rejected analytics-choice.ts (667.0295ms)
+✔ real boot, launcher and worksheet survive rejected SiteAnalytics.tsx (613.4617ms)
+✔ saved Off does not evaluate the measurement sender (224.268ms)
+✔ GPC does not evaluate the measurement sender (222.5101ms)
+✔ DNT does not evaluate the measurement sender (233.4476ms)
+✔ original: failed local opt-out on privacy followed by a fresh document (277.4407ms)
+✔ candidate: failed local opt-out on privacy followed by a fresh document (333.4122ms)
+✔ original: visible worksheet counts original events once; rejected POST never replays (111.3237ms)
+✔ candidate: visible worksheet counts original events once; rejected POST never replays (282.5101ms)
+✔ original: allowed worksheet preserves all four event bodies, once per event (110.4634ms)
+✔ candidate: allowed worksheet preserves all four event bodies, once per event (278.0349ms)
+✔ after an endpoint refusal, later worksheet actions do not probe that transport again (233.611ms)
+✔ privacy: rejected optional code cannot change the native shell or parser controls (171.3709ms)
+✔ terms: rejected optional code cannot change the native shell or parser controls (180.7408ms)
+✔ 404: rejected optional code cannot change the native shell or parser controls (163.2855ms)
+✔ storage changes can start measurement once; an Off already in storage wins before its event is delivered (247.1432ms)
+✔ if both storage writes fail, the veto is document-only and stale On is not claimed to be erased (117.2207ms)
+✔ the actual boot, launcher and island static import closures exclude both optional modules (16.0166ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7396.9758

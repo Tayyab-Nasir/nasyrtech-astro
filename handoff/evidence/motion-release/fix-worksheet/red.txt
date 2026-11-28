@@ -1,0 +1,5 @@
+node --test tests/astro/worksheet_first_action.test.mjs
+Before any worksheet change, actual component SSR, native input edited from 25 to 50 and first link activated without Astro/React:
+✖ first cold activation stores actual 50-case work; destination adopts it as editable input before React
+AssertionError: expected URL query to equal {service:'ai-automation', offering:'workflow-automation', market:'toronto', utm_campaign:'first-workflow', utm_medium:'organic_social', utm_source:'linkedin'} after removing worksheet ID. Actual: {service:'ai-automation', offering:'workflow-automation'}.
+1 test, 0 pass, 1 fail. This was an in-memory DOM run, not a browser navigation. The existing independent old-package red retaining Toronto on the non-island path is documented separately in evidence/review-tools/motion-3c86-review.md.

@@ -1,0 +1,41 @@
+Command: node --test tests/astro/pricing_cold.test.mjs
+Exit: 1
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+✔ cold website category Enter before even the directive starts survives React commit (361.9134ms)
+✔ cold primary pointer on service tab while the directive loader is held (116.3536ms)
+✖ a cold activation follows its control if the SSR nodes are replaced at handoff (85.1733ms)
+✔ cold comparison Space expands exactly once and next live activation collapses (121.8402ms)
+✔ cold roving tab key selects the next category and keeps keyboard focus (128.8701ms)
+✔ cold Tab, modified keys, nonprimary clicks and native package links are not consumed (68.0179ms)
+✔ verbatim left pricing section boundary (22.1426ms)
+✔ verbatim right pricing section boundary (21.595ms)
+✔ query keeps wrong fallback inert; the native website quote and modified link work before React (128.2175ms)
+✔ failed native view cannot expose the wrong offer while React is held (101.3508ms)
+✔ no JavaScript leaves the original brand offer and native tier links without a gate (25.9005ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4765.163
+
+✖ failing tests:
+
+test at tests\astro\pricing_cold.test.mjs:75:1
+✖ a cold activation follows its control if the SSR nodes are replaced at handoff (85.1733ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'false' !== 'true'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:78:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'false',
+    expected: 'true',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

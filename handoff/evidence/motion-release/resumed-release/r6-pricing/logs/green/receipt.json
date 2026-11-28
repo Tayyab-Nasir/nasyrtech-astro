@@ -1,0 +1,131 @@
+{
+  "mode": "green",
+  "startedUTC": "2026-11-28T16:13:04.634123+00:00",
+  "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "parentReceiptSha256": "4a3259231575bf1ff08f371ab7ab733b9b21270784b06b9db6509e993a6474a5",
+  "runs": {
+    "reviewer": {
+      "rc": 0,
+      "stdoutBytes": 3186,
+      "stdoutSha256": "1b589b39a2589585f1dbc7d8c42357bb06644c8b9fb5d359dd5837995cfe51e5",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "broad": {
+      "rc": 0,
+      "stdoutBytes": 6929,
+      "stdoutSha256": "0d61d53d2ee9fde06d47804b4b01e5f55a76791a7c53beada56ed13685ae9809",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "regression": {
+      "rc": 0,
+      "stdoutBytes": 9882,
+      "stdoutSha256": "95c5c58f52373be1f7db80246b98f671a2e21c66c6e09b5e1d990de981ef067b",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "types": {
+      "rc": 0,
+      "stdoutBytes": 41,
+      "stdoutSha256": "bb32332688a69095a6a70bf45c15dab22b0660dde5d6cca4acdc86784c1715a3",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "size": {
+      "rc": 0,
+      "stdoutBytes": 249,
+      "stdoutSha256": "0b73beb6360c2189886f37c46546c3a568a611aa9ac65c9765f1240f15c5a255",
+      "stderrBytes": 193,
+      "stderrSha256": "bf82a5bd30da0e38b3b5e1c96655be4a3aa8765e586be47a66ff23331735586e"
+    },
+    "suite": {
+      "rc": 0,
+      "stdoutBytes": 7404,
+      "stdoutSha256": "21d88ff17386ef70c9848d74e61d537cbf2670089dc3cac2ab52b443e8cca348",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "ok": true,
+  "source": {
+    "files": 35,
+    "changed": [
+      "src/astro/pricing-first.ts"
+    ],
+    "old": "b567b2841f9601a3c38a01c4cbd0cad4dbed658c57faf68a2d3aeeaccdc5e723",
+    "new": "afe04d6ee180f09a52b218fadb5afa1aef95d4f2c606b2f91352ecf81f93d756",
+    "patch": "237c7d54d0a6d390bf9203504c8b0f02c45136d85f9018a5ed3f96370071d25c",
+    "strictThreePatchSequence": true
+  },
+  "locatorOnly": {
+    "up": "c3351ed67da6bd95709cc70f3f7d8994ec4939a0cb63bf9a1173a8399c912522",
+    "reach": "8ce5ef13c5f1e2e637ef5963de970e67db5a00e74bf9e40d7b0a158b5a00ae9f"
+  },
+  "privateAllocatedBeforeRuns": 520192,
+  "reviewerMatched": 6,
+  "frozen": {
+    "page": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6",
+    "island": "d297a86d31c67bf0b5b7d9e96f53d22c5eb6949f1154429186cfe897133b02fc",
+    "uid": "19tFOQ",
+    "prefix": "r1",
+    "payloads": 84,
+    "bytes": 1740771
+  },
+  "supplemental": {
+    "total": 21,
+    "passed": 21,
+    "failed": []
+  },
+  "size": {
+    "r5": {
+      "pricingWrapper": [
+        228601,
+        40095,
+        31307
+      ],
+      "inlineScripts": [
+        199630,
+        35306,
+        27586
+      ]
+    },
+    "r6": {
+      "pricingWrapper": [
+        229137,
+        40304,
+        31571
+      ],
+      "inlineScripts": [
+        200166,
+        35510,
+        27738
+      ]
+    },
+    "delta": {
+      "pricingWrapper": [
+        536,
+        209,
+        264
+      ],
+      "inlineScripts": [
+        536,
+        204,
+        152
+      ]
+    }
+  },
+  "suite": {
+    "tests": 53,
+    "pass": 53,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "unchangedR5Mini": true,
+  "trackedIndexUnchanged": true,
+  "privateAllocatedAfterRuns": 565248,
+  "endedUTC": "2026-11-28T16:13:35.477022+00:00",
+  "seconds": 30.84
+}

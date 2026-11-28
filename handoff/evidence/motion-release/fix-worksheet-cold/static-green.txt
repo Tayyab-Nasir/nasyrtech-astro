@@ -1,0 +1,19 @@
+$ node node_modules/typescript/bin/tsc --noEmit --skipLibCheck --target ES2022 --module ESNext --moduleResolution bundler --jsx react-jsx --lib ES2022,DOM,DOM.Iterable src/WorkflowWorksheet.tsx src/astro/native/worksheet-start.ts && git diff --check -- src/WorkflowWorksheet.tsx src/astro/native/worksheet-start.ts src/astro/native/worksheet-handoff.ts tests/astro/worksheet_first_action.test.mjs tests/astro/worksheet_first_browser.py && python -B tests/astro/worksheet_first_browser.py --help
+warning: in the working copy of 'src/astro/native/worksheet-handoff.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/astro/native/worksheet-start.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/astro/worksheet_first_action.test.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/astro/worksheet_first_browser.py', LF will be replaced by CRLF the next time Git touches it
+usage: worksheet_first_browser.py [-h] --package PACKAGE --port PORT
+                                  [--chrome CHROME]
+                                  [--cases {add,remove,download,cold,warm,new-tab,middle,video} [{add,remove,download,cold,warm,new-tab,middle,video} ...]]
+
+Run against the parent's immutable loopback mount. No server, submissions, or
+remote requests.
+
+options:
+  -h, --help            show this help message and exit
+  --package PACKAGE
+  --port PORT
+  --chrome CHROME
+  --cases {add,remove,download,cold,warm,new-tab,middle,video} [{add,remove,download,cold,warm,new-tab,middle,video} ...]
+EXIT 0

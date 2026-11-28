@@ -1,0 +1,37 @@
+{
+  "after_runtime": {
+    "isolated_aggregate_counts": {
+      "assistant_bookings": 0,
+      "assistant_leads": 0,
+      "assistant_notifications": 0,
+      "assistant_sessions": 0,
+      "site_daily_counts": 0
+    },
+    "isolated_sqlite_path": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\reference\\92e3337\\.sites-runtime\\reference-qa\\d1-state\\d1\\miniflare-D1DatabaseObject\\faaf2b0445ab934c3aac48ddf0cdfade8f9bac050be98993748742cdd2cb05fb.sqlite",
+    "launcher_node_pid": 3812,
+    "listener": "127.0.0.1:4873",
+    "listener_pid": 42272,
+    "migrations": 11,
+    "process": "workerd.exe",
+    "sealed_runtime_asset_directory": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\reference\\92e3337\\.sites-runtime\\reference-qa\\stash\\71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5\\dist\\client",
+    "workerd_parent_chain_contains_launcher": true
+  },
+  "all_saved_200_visitor_hashes_reproduced": 226,
+  "at_utc": "2026-11-28T05:56:10+00:00",
+  "before_listener_pid": 47972,
+  "canonical_200_and_exact": 178,
+  "no_public_requests": true,
+  "not_found_reproduced": {
+    "equals_sealed_404": true,
+    "path": "/__reference-qa-absent__/",
+    "status": 404
+  },
+  "package_sha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "worker_redirect_reproduced": {
+    "expected_packaged_worker_target_matched": true,
+    "followed_redirect": false,
+    "method": "GET",
+    "path": "/game-brief/",
+    "status": 308
+  }
+}

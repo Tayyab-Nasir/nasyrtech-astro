@@ -1,0 +1,29 @@
+# Additional unchanged B2 control matrix, with R3 transport only. No browser or socket.
+from pathlib import Path
+setup=(Path(__file__).parent/'offline-probe.txt').read_text(encoding='utf-8').split('clock=time.monotonic();',1)[0];exec(compile(setup,'probe setup','exec'))
+sys.path.insert(0,str(A));import native_popup_witness_test as f,worksheet_first_browser as g
+spec=importlib.util.spec_from_file_location('independent',B/'independent.py');v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+b=f.RecordingBrowser();b.recording=True;b.document(f.Tab());v.TEMPLATE=b.events
+class Bus(v.Bus):
+    async def new_browser_cdp_session(self):
+        if hasattr(self,'net'): return self.net
+        self.net=f.MemoryNetwork();nets.append(self.net);return self
+    async def send(self,k,args=None):
+        if k=='Target.getTargets': return {'targetInfos':[{'targetId':'source','type':'page','browserContextId':'isolated','url':f.BASE+g.PATH+g.Q}]}
+        return await super().send(k,args)
+    def doc(self,loader,**kw):
+        super().doc(loader,**kw); payload=(v.BAD if case in ('replace','bad') and loader=='first' else RuntimeError('evicted') if case=='unreadable' else v.BODY);self.net.document('popup',loader,v.DEST,payload)
+v.Bus=Bus;nets=[];rows=[];hooks=[]
+async def main():
+    global case
+    for case,pair in [('replace',False),('replace',True),('bad',False),('bad',True),('304',True),('redirect',True),('unreadable',True),('valid',False),('valid',True)]:
+        o=await v.check(g,case,pair);assert o['accepted']==(case=='valid') and not o['bodyReadFromRequest']; rows.append([case,pair,o['accepted'],o.get('reason'),nets[-1].reads])
+    for phase in [('Page.getFrameTree',1),('Page.getFrameTree',2),('attach',1)]:
+        for pair in (False,True):
+            c=f.Context();w=g.NavigationBodies(c,f.BASE);t=f.TimedTab(phase,lambda p:c.send(p) if pair else None)
+            try: await w.require(t,f.URL,f.BODY,w.mark(),native_popup=True)
+            except AssertionError as ex: hooks.append([phase,pair,t.fired,str(ex)])
+            else: raise AssertionError('unarmed witness passed')
+asyncio.run(main());blob=json.dumps({'unchangedIndependentExtra':rows,'unarmedHookFired':hooks},indent=2).encode();assert shutil.disk_usage(OUT).free-len(blob)>1342177280 and len(blob)+sum(x.stat().st_size for x in OUT.iterdir() if x.is_file())<1048576
+with (OUT/'adverse-results.json').open('xb') as out: out.write(blob)
+print('controls',rows,'no-mark hooks',hooks)

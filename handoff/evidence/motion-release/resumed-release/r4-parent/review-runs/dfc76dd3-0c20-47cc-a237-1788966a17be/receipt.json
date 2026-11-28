@@ -1,0 +1,54 @@
+{
+  "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "startedUTC": "2026-11-28T15:16:11.487396+00:00",
+  "failingIndependentProbesReproduced": true,
+  "scope": "Offline assessment; no physical trial, clean application change, browser, listener, package or release. Source acquisition and draft retention are separate observations.",
+  "inputsSha256": {
+    "evidence\\motion-release\\resumed-release\\r4-independent\\pricing\\REVIEW.md": "979ad663c791d5dc16c1001e9be301764321367ef15e4e8d08bb150640843533",
+    "evidence\\motion-release\\resumed-release\\r4-independent\\worksheet\\REVIEW.md": "97522629881be6e1df3d1e9533803760468420f1fad3dc9f016abaf260125f36",
+    "evidence\\motion-release\\resumed-release\\r4-independent\\pricing\\probe.cjs": "d6d460e6319c21c726ea207e73a7c75776ccfbf50861e203221ce77defd3e00f",
+    "evidence\\motion-release\\resumed-release\\r4-independent\\worksheet\\probe.py": "18256016752eea0c4fad4b762bdb80a20d8ba08b767f64af92f04868a137a205",
+    "evidence\\motion-release\\resumed-release\\r4-independent\\worksheet\\observed.json": "a67473b1a5b8e38e4d8cc5d4c992dc9a0bb265aa7eea622c3b06234feb7ddf7e",
+    "evidence\\motion-release\\resumed-release\\r4-independent\\pricing\\probe.log": "e18aefadd040bcaa58b3fe574877b7cf4cef921cd3bd82164adce4f0869a4dfa",
+    "evidence\\motion-release\\resumed-release\\r4-independent\\pricing\\original.log": "06c5c5bc7dd4dd81c63c647cbec860fd6cb022e5de6f04fbc8d730809f4bf802",
+    "evidence\\motion-release\\resumed-release\\r4-pricing\\pricing.patch": "27b8151e63a4dd46035d98a4b2e58ad36534da96c80e955c49bbabe2a4ba08f1",
+    "evidence\\motion-release\\resumed-release\\r4-worksheet\\stream_diagnostic.py": "b327760b0179f4003ad55af58527ed5b6a033229d32269b53e77676e50ba9bbc",
+    "evidence\\motion-release\\resumed-release\\r4-worksheet\\parent_canary.py": "a8555514fdf5a345e2654ba03801927364ab96442af288f2b5b7a766926b2bd0",
+    "evidence\\motion-release\\resumed-release\\r4-parent\\no-sockets.cjs": "2cb8a5bbb7cd2ea2aba298d87c20f9e56eb5be35d71cf77cbd314badc81b57f0",
+    "motion-integration\\scripts\\astro\\loopback-only.cjs": "119c1944237e0a3bae3e314986f7c2c65361831088e7c35a64e8af45217dc9d1",
+    "motion-integration\\dist\\client\\pricing\\index.html": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6",
+    "evidence\\motion-release\\publication\\pricing-fixture.json": "5d1f506f98b60616bbd09f7e376ed38ea745ecc5b3ef8faabb00a6e5e8845f09"
+  },
+  "runs": {
+    "worksheet": {
+      "exit": 1,
+      "sha256": "48e5edb25500e5d94b8b2b319412b06c293f889b74815ae557aa75118d6dfe2d"
+    },
+    "pricing": {
+      "exit": 1,
+      "sha256": "ed384bffdaa2cf60691487a95d202769d0a8bfda7c3aa94ad3936f9d55a19385"
+    }
+  },
+  "worksheet": {
+    "cases": 11,
+    "failedExpectations": [
+      "identified short",
+      "late duplicate finish",
+      "late duplicate wire",
+      "trace duplicate",
+      "trace missing"
+    ],
+    "independentRowResultsReproduced": true
+  },
+  "pricing": {
+    "sourceFilesFromGitOrPatch": 35,
+    "partialCompareFocus": "BODY",
+    "secondActivationClosed": false,
+    "postParseControlClosed": true,
+    "earliestWebComplete": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief",
+    "assetCount": 84,
+    "assetBytes": 1740771
+  },
+  "finishedUTC": "2026-11-28T15:16:15.998901+00:00",
+  "integrationTreeClean": true
+}

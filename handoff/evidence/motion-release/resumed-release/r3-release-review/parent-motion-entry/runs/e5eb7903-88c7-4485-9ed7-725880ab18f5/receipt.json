@@ -1,0 +1,2503 @@
+{
+ "scope": "One scripted scroll per fresh visitor at 390x844@2 touch, CSS/DOM timing; not phone touch input, a raster comparison, benchmark or UI approval. No app changes.",
+ "pin": {
+  "selection": "repair-048d129",
+  "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "tree": "c4bb170e5b26fe659562d94558415a8369f96b42",
+  "reviewedParent": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "reviewId": "10f6be22-7fc7-4d84-ba74-5d46a57af855",
+  "package": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\10f6be22-7fc7-4d84-ba74-5d46a57af855\\package",
+  "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+  "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+  "origin": "http://127.0.0.1:52987",
+  "homeSha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+  "reviewReceiptSha256": "ba343236a4feb4e34f972cea1da26a4a2c72525b6cb8702db4f2c8c17409b9b2",
+  "buildReceiptSha256": "c3cbf4d1547f1cdb0a37e9f1a3fec21732ac18fda645dba9daede15a3833cf8f"
+ },
+ "referenceSeal": {
+  "files": 802,
+  "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "tree": "aa19a711a5ab14a130700342360126bb138d6398"
+ },
+ "start": {
+  "reference": {
+   "at": "2026-11-28T14:38:14.432691+00:00",
+   "origin": "http://127.0.0.1:4873",
+   "identity": {
+    "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+    "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+    "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004"
+   },
+   "listener": {
+    "address": "http://127.0.0.1:4873",
+    "pid": 42272,
+    "createdEpoch": 1795845329.4400868,
+    "image": "workerd.exe",
+    "provenLauncherPids": [
+     3812
+    ],
+    "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+   },
+   "matchedBytesSHA256": {
+    "/": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+    "/resources/sports-club-website-redesign/": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+    "/assets/HomePage-isRiqidh.js": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+    "/assets/InnerPages-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+    "/assets/InnerPages-CBtpeilP.js": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+    "/assets/index-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+    "/assets/index-MktSy_r5.js": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+    "/assets/motion-D8oSs74E.js": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+    "/assets/timeline-a3sj5zmn.js": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8"
+   },
+   "migrations": {
+    "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+    "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+    "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+    "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+    "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+    "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+    "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+    "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+    "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+    "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+    "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+   }
+  },
+  "scratch": {
+   "at": "2026-11-28T14:38:15.615431+00:00",
+   "origin": "http://127.0.0.1:52987",
+   "identity": {
+    "sourceRevision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+    "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+   },
+   "listener": {
+    "pid": 16828,
+    "created": 1795870252.2200024,
+    "mountedRoot": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\10f6be22-7fc7-4d84-ba74-5d46a57af855\\package",
+    "address": "http://127.0.0.1:52987"
+   },
+   "matchedBytesSHA256": {
+    "/": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+    "/resources/sports-club-website-redesign/": "8cdd1d32dd2a0dc170c53de9cf30791c6b7f4e09516f48e1990930d6a67b5ef1",
+    "/assets/ContactIsland.BmYVwMZN.js": "d4789736102a7640fd780cfbb551883165ae174b2d1e0ad9f3908fc94a4fe05e",
+    "/assets/Site.astro_astro_type_script_index_0_lang.C-wn5GIz.js": "cb7685264116db55c3dad26cb285dd8f838378e4a38c1374b09ceba39b646a58",
+    "/assets/client.DbS_d84l.js": "a698c35d5b159b58cac1928fa78e56cfc7dfc7027801dcae9a3e44c6e17aa719",
+    "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+    "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+   },
+   "migrations": {
+    "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+    "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+    "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+    "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+    "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+    "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+    "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+    "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+    "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+    "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+    "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+   }
+  }
+ },
+ "guards": {
+  "reference": {
+   "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+   },
+   "locks": [
+    {
+     "browserLock": {
+      "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+      "offset": 0,
+      "length": 1,
+      "waitStarted": "2026-11-28T14:38:34.513+00:00",
+      "maxWaitSeconds": 20,
+      "acquired": "2026-11-28T14:38:34.513+00:00",
+      "waitSeconds": 0.0,
+      "released": "2026-11-28T14:38:41.375+00:00"
+     }
+    },
+    {
+     "browserLock": {
+      "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+      "offset": 0,
+      "length": 1,
+      "waitStarted": "2026-11-28T14:38:56.107+00:00",
+      "maxWaitSeconds": 20,
+      "acquired": "2026-11-28T14:38:56.107+00:00",
+      "waitSeconds": 0.0,
+      "released": "2026-11-28T14:39:02.839+00:00"
+     }
+    }
+   ],
+   "allowedMethods": {
+    "GET": 32
+   },
+   "blocked": {
+    "POST /api/site-count [fetch]": 2
+   },
+   "netEndpoints": [
+    {
+     "target": 4873,
+     "sink": 7528,
+     "events": [
+      {
+       "type": "UDP_CONNECT",
+       "key": "address",
+       "address": "[2001:4860:4860::8888]:443",
+       "events": 3
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:7528']",
+       "events": 14
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:7528",
+       "events": 14
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:4873']",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:4873",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "remote_address",
+       "address": "127.0.0.1:4873",
+       "events": 6
+      }
+     ]
+    },
+    {
+     "target": 4873,
+     "sink": 57901,
+     "events": [
+      {
+       "type": "UDP_CONNECT",
+       "key": "address",
+       "address": "[2001:4860:4860::8888]:443",
+       "events": 3
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:57901']",
+       "events": 14
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:57901",
+       "events": 14
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:4873']",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:4873",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "remote_address",
+       "address": "127.0.0.1:4873",
+       "events": 6
+      }
+     ]
+    }
+   ],
+   "chromiumRouteProbes": [
+    {
+     "sources": [
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "source_dependency": {
+         "id": 13,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 14,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 164,
+       "params": {
+        "source_dependency": {
+         "id": 163,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 164,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 164,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 164,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 164,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 177,
+       "params": {
+        "source_dependency": {
+         "id": 176,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 177,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 177,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 177,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 177,
+       "params": {}
+      }
+     ],
+     "udpTrafficEvents": []
+    },
+    {
+     "sources": [
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "source_dependency": {
+         "id": 13,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 14,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 164,
+       "params": {
+        "source_dependency": {
+         "id": 163,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 164,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 164,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 164,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 164,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 177,
+       "params": {
+        "source_dependency": {
+         "id": 176,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 177,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 177,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 177,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 177,
+       "params": {}
+      }
+     ],
+     "udpTrafficEvents": []
+    }
+   ],
+   "socketAudit": [
+    {
+     "ipSocketAttemptEndpoints": [
+      "127.0.0.1:4873",
+      "127.0.0.1:7528"
+     ],
+     "expectedVisitorPort": 4873,
+     "closedProxyPort": 7528,
+     "browserIPv6LocalRouteLookupsWithoutDatagrams": 3,
+     "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+     "ipSocketAttemptEndpoints": [
+      "127.0.0.1:4873",
+      "127.0.0.1:57901"
+     ],
+     "expectedVisitorPort": 4873,
+     "closedProxyPort": 57901,
+     "browserIPv6LocalRouteLookupsWithoutDatagrams": 3,
+     "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+   ]
+  },
+  "scratch": {
+   "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+   },
+   "locks": [
+    {
+     "browserLock": {
+      "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+      "offset": 0,
+      "length": 1,
+      "waitStarted": "2026-11-28T14:38:41.588+00:00",
+      "maxWaitSeconds": 20,
+      "acquired": "2026-11-28T14:38:41.588+00:00",
+      "waitSeconds": 0.0,
+      "released": "2026-11-28T14:38:48.489+00:00"
+     }
+    },
+    {
+     "browserLock": {
+      "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+      "offset": 0,
+      "length": 1,
+      "waitStarted": "2026-11-28T14:38:48.791+00:00",
+      "maxWaitSeconds": 20,
+      "acquired": "2026-11-28T14:38:48.791+00:00",
+      "waitSeconds": 0.0,
+      "released": "2026-11-28T14:38:55.676+00:00"
+     }
+    }
+   ],
+   "allowedMethods": {
+    "GET": 112
+   },
+   "blocked": {
+    "GET /assets/analytics-choice.z_NPeNQQ.js [script]": 2
+   },
+   "netEndpoints": [
+    {
+     "target": 52987,
+     "sink": 37726,
+     "events": [
+      {
+       "type": "UDP_CONNECT",
+       "key": "address",
+       "address": "[2001:4860:4860::8888]:443",
+       "events": 3
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:37726']",
+       "events": 14
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:37726",
+       "events": 14
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:52987']",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:52987",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "remote_address",
+       "address": "127.0.0.1:52987",
+       "events": 6
+      }
+     ]
+    },
+    {
+     "target": 52987,
+     "sink": 45140,
+     "events": [
+      {
+       "type": "UDP_CONNECT",
+       "key": "address",
+       "address": "[2001:4860:4860::8888]:443",
+       "events": 4
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:45140']",
+       "events": 14
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:45140",
+       "events": 14
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "address_list",
+       "address": "['127.0.0.1:52987']",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT_ATTEMPT",
+       "key": "address",
+       "address": "127.0.0.1:52987",
+       "events": 6
+      },
+      {
+       "type": "TCP_CONNECT",
+       "key": "remote_address",
+       "address": "127.0.0.1:52987",
+       "events": 6
+      }
+     ]
+    }
+   ],
+   "chromiumRouteProbes": [
+    {
+     "sources": [
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "source_dependency": {
+         "id": 13,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 14,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 286,
+       "params": {
+        "source_dependency": {
+         "id": 285,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 286,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 286,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 286,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 286,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 337,
+       "params": {
+        "source_dependency": {
+         "id": 336,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 337,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 337,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 337,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 337,
+       "params": {}
+      }
+     ],
+     "udpTrafficEvents": []
+    },
+    {
+     "sources": [
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "source_dependency": {
+         "id": 13,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 14,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 14,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 14,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 286,
+       "params": {
+        "source_dependency": {
+         "id": 285,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 286,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 286,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 286,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 286,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 300,
+       "params": {
+        "source_dependency": {
+         "id": 299,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 300,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 300,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 300,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 300,
+       "params": {}
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 1,
+       "id": 339,
+       "params": {
+        "source_dependency": {
+         "id": 338,
+         "type": 49
+        }
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 1,
+       "id": 339,
+       "params": {
+        "address": "[2001:4860:4860::8888]:443"
+       }
+      },
+      {
+       "type": "UDP_CONNECT",
+       "phase": 2,
+       "id": 339,
+       "params": {}
+      },
+      {
+       "type": "UDP_LOCAL_ADDRESS",
+       "phase": 0,
+       "id": 339,
+       "params": {
+        "localAddressAssigned": true
+       }
+      },
+      {
+       "type": "SOCKET_ALIVE",
+       "phase": 2,
+       "id": 339,
+       "params": {}
+      }
+     ],
+     "udpTrafficEvents": []
+    }
+   ],
+   "socketAudit": [
+    {
+     "ipSocketAttemptEndpoints": [
+      "127.0.0.1:37726",
+      "127.0.0.1:52987"
+     ],
+     "expectedVisitorPort": 52987,
+     "closedProxyPort": 37726,
+     "browserIPv6LocalRouteLookupsWithoutDatagrams": 3,
+     "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+     "ipSocketAttemptEndpoints": [
+      "127.0.0.1:45140",
+      "127.0.0.1:52987"
+     ],
+     "expectedVisitorPort": 52987,
+     "closedProxyPort": 45140,
+     "browserIPv6LocalRouteLookupsWithoutDatagrams": 4,
+     "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+   ]
+  }
+ },
+ "visits": {
+  "1-reference": {
+   "responseHeaders": {
+    "cache-control": "public, max-age=0, must-revalidate",
+    "content-encoding": "gzip",
+    "content-type": "text/html; charset=utf-8"
+   },
+   "documents": [
+    {
+     "path": "/services/workflow-automation/",
+     "status": 200,
+     "sha256": "a2337d8704545af741ee8a25795ee34ba3ebda1a10f88b1bb69bc25c5cf0e941"
+    }
+   ],
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "entry": {
+    "cue": 3205.1,
+    "frames": [
+     {
+      "mark": "pre",
+      "t": 3204.9,
+      "dt": -0.2,
+      "rings": [
+       {
+        "node": 1,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2595.93,
+        "start": 607.27,
+        "duration": 14000,
+        "angle": 91.75,
+        "transform": "matrix(-0.030581, 0.999532, -0.999532, -0.030581, 0, 0)",
+        "apex": [
+         137,
+         6370.36
+        ]
+       },
+       {
+        "node": 2,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 2595.93,
+        "start": 607.27,
+        "duration": 14000,
+        "angle": -51.02,
+        "transform": "matrix(0.629, -0.777405, 0.777405, 0.629, 0, 0)",
+        "apex": [
+         137,
+         6355.36
+        ]
+       },
+       {
+        "node": 3,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2595.93,
+        "start": 607.27,
+        "duration": 14000,
+        "angle": 120.26,
+        "transform": "matrix(-0.503964, 0.863725, -0.863725, -0.503964, 0, 0)",
+        "apex": [
+         175.37,
+         6340.96
+        ]
+       }
+      ],
+      "apex": [
+       175.37,
+       6340.96
+      ],
+      "top": 5944.7,
+      "y": 0,
+      "visible": false,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": null
+     },
+     {
+      "mark": "0",
+      "t": 3217.1,
+      "dt": 12,
+      "rings": [
+       {
+        "node": 1,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2605.83,
+        "start": 607.27,
+        "duration": 14000,
+        "angle": 92.01,
+        "transform": "matrix(-0.0350217, 0.999387, -0.999387, -0.0350217, 0, 0)",
+        "apex": [
+         137,
+         497.36
+        ]
+       },
+       {
+        "node": 2,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 2605.83,
+        "start": 607.27,
+        "duration": 14000,
+        "angle": -51.31,
+        "transform": "matrix(0.625058, -0.780578, 0.780578, 0.625058, 0, 0)",
+        "apex": [
+         137,
+         482.36
+        ]
+       },
+       {
+        "node": 3,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2605.83,
+        "start": 607.27,
+        "duration": 14000,
+        "angle": 120.49,
+        "transform": "matrix(-0.507425, 0.861696, -0.861696, -0.507425, 0, 0)",
+        "apex": [
+         175.6,
+         468.11
+        ]
+       }
+      ],
+      "apex": [
+       175.6,
+       468.11
+      ],
+      "top": 71.7,
+      "y": 5873,
+      "visible": true,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": null
+     },
+     {
+      "mark": "250",
+      "t": 3462.8,
+      "dt": 257.7,
+      "rings": [
+       {
+        "node": 1,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2853.93,
+        "start": 607.27,
+        "duration": 14000,
+        "angle": 98.39,
+        "transform": "matrix(-0.145854, 0.989306, -0.989306, -0.145854, 0, 0)",
+        "apex": [
+         137,
+         497.36
+        ]
+       },
+       {
+        "node": 2,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 2853.93,
+        "start": 607.27,
+        "duration": 14000,
+        "angle": -58.58,
+        "transform": "matrix(0.521318, -0.853363, 0.853363, 0.521318, 0, 0)",
+        "apex": [
+         137,
+         482.36
+        ]
+       },
+       {
+        "node": 3,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2853.93,
+        "start": 607.27,
+        "duration": 14000,
+        "angle": 126.25,
+        "transform": "matrix(-0.591336, 0.806425, -0.806425, -0.591336, 0, 0)",
+        "apex": [
+         181.05,
+         472.27
+        ]
+       }
+      ],
+      "apex": [
+       181.05,
+       472.27
+      ],
+      "top": 71.7,
+      "y": 5873,
+      "visible": true,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": null
+     },
+     {
+      "mark": "500",
+      "t": 3711.5,
+      "dt": 506.4,
+      "rings": [
+       {
+        "node": 1,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 3101.73,
+        "start": 607.27,
+        "duration": 14000,
+        "angle": 104.76,
+        "transform": "matrix(-0.254749, 0.967007, -0.967007, -0.254749, 0, 0)",
+        "apex": [
+         137,
+         497.36
+        ]
+       },
+       {
+        "node": 2,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 3101.73,
+        "start": 607.27,
+        "duration": 14000,
+        "angle": -65.84,
+        "transform": "matrix(0.409345, -0.91238, 0.91238, 0.409345, 0, 0)",
+        "apex": [
+         137,
+         482.36
+        ]
+       },
+       {
+        "node": 3,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 3101.73,
+        "start": 607.27,
+        "duration": 14000,
+        "angle": 132,
+        "transform": "matrix(-0.669188, 0.743093, -0.743093, -0.669188, 0, 0)",
+        "apex": [
+         185.43,
+         476.93
+        ]
+       }
+      ],
+      "apex": [
+       185.43,
+       476.93
+      ],
+      "top": 71.7,
+      "y": 5873,
+      "visible": true,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": null
+     }
+    ],
+    "changes": [],
+    "apexKind": "computed ellipse CSS geometry, not raster pixels"
+   }
+  },
+  "1-scratch": {
+   "responseHeaders": {
+    "cache-control": "public, max-age=0, must-revalidate",
+    "content-encoding": "gzip",
+    "content-type": "text/html; charset=utf-8"
+   },
+   "documents": [
+    {
+     "path": "/services/workflow-automation/",
+     "status": 200,
+     "sha256": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023"
+    }
+   ],
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "entry": {
+    "cue": 3211.5,
+    "frames": [
+     {
+      "mark": "pre",
+      "t": 3211.4,
+      "dt": -0.1,
+      "rings": [
+       {
+        "node": 1,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2830.81,
+        "start": 377.99,
+        "duration": 14000,
+        "angle": 97.79,
+        "transform": "matrix(-0.135583, 0.990766, -0.990766, -0.135583, 0, 0)",
+        "apex": [
+         137,
+         6370.36
+        ]
+       },
+       {
+        "node": 2,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 2830.81,
+        "start": 377.99,
+        "duration": 14000,
+        "angle": -57.9,
+        "transform": "matrix(0.531364, -0.847144, 0.847144, 0.531364, 0, 0)",
+        "apex": [
+         137,
+         6355.36
+        ]
+       },
+       {
+        "node": 3,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2830.81,
+        "start": 377.99,
+        "duration": 14000,
+        "angle": 125.72,
+        "transform": "matrix(-0.583758, 0.811928, -0.811928, -0.583758, 0, 0)",
+        "apex": [
+         180.58,
+         6344.86
+        ]
+       }
+      ],
+      "apex": [
+       180.58,
+       6344.86
+      ],
+      "top": 5944.7,
+      "y": 0,
+      "visible": false,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": null
+     },
+     {
+      "mark": "0",
+      "t": 3223.5,
+      "dt": 12,
+      "rings": [
+       {
+        "node": 1,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2840.81,
+        "start": 377.99,
+        "duration": 14000,
+        "angle": 98.05,
+        "transform": "matrix(-0.140028, 0.990148, -0.990148, -0.140028, 0, 0)",
+        "apex": [
+         137,
+         497.36
+        ]
+       },
+       {
+        "node": 2,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 2840.81,
+        "start": 377.99,
+        "duration": 14000,
+        "angle": -58.2,
+        "transform": "matrix(0.527027, -0.849849, 0.849849, 0.527027, 0, 0)",
+        "apex": [
+         137,
+         482.36
+        ]
+       },
+       {
+        "node": 3,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2840.81,
+        "start": 377.99,
+        "duration": 14000,
+        "angle": 125.95,
+        "transform": "matrix(-0.587043, 0.809556, -0.809556, -0.587043, 0, 0)",
+        "apex": [
+         180.78,
+         472.04
+        ]
+       }
+      ],
+      "apex": [
+       180.78,
+       472.04
+      ],
+      "top": 71.7,
+      "y": 5873,
+      "visible": true,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": null
+     },
+     {
+      "mark": "250",
+      "t": 3468.3,
+      "dt": 256.8,
+      "rings": [
+       {
+        "node": 4,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 138.31,
+        "start": 3327.89,
+        "duration": 14000,
+        "angle": 28.56,
+        "transform": "matrix(0.878347, 0.478024, -0.478024, 0.878347, 0, 0)",
+        "apex": [
+         137,
+         500.85
+        ]
+       },
+       {
+        "node": 5,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 138.31,
+        "start": 3327.89,
+        "duration": 14000,
+        "angle": 20.95,
+        "transform": "matrix(0.933895, 0.357547, -0.357547, 0.933895, 0, 0)",
+        "apex": [
+         137,
+         485.85
+        ]
+       },
+       {
+        "node": 6,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 138.31,
+        "start": 3327.89,
+        "duration": 14000,
+        "angle": 63.21,
+        "transform": "matrix(0.450712, 0.89267, -0.89267, 0.450712, 0, 0)",
+        "apex": [
+         102.35,
+         469.23
+        ]
+       }
+      ],
+      "apex": [
+       102.35,
+       469.23
+      ],
+      "top": 71.7,
+      "y": 5873,
+      "visible": true,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 3.4909,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": "ready"
+     },
+     {
+      "mark": "500",
+      "t": 3716.2,
+      "dt": 504.7,
+      "rings": [
+       {
+        "node": 4,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 386.51,
+        "start": 3327.89,
+        "duration": 14000,
+        "angle": 34.94,
+        "transform": "matrix(0.819765, 0.5727, -0.5727, 0.819765, 0, 0)",
+        "apex": [
+         137,
+         497.37
+        ]
+       },
+       {
+        "node": 5,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 386.51,
+        "start": 3327.89,
+        "duration": 14000,
+        "angle": 13.68,
+        "transform": "matrix(0.971628, 0.236515, -0.236515, 0.971628, 0, 0)",
+        "apex": [
+         137,
+         482.37
+        ]
+       },
+       {
+        "node": 6,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 386.51,
+        "start": 3327.89,
+        "duration": 14000,
+        "angle": 68.97,
+        "transform": "matrix(0.358817, 0.933408, -0.933408, 0.358817, 0, 0)",
+        "apex": [
+         109.07,
+         462.6
+        ]
+       }
+      ],
+      "apex": [
+       109.07,
+       462.6
+      ],
+      "top": 71.7,
+      "y": 5873,
+      "visible": true,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0.0080719,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": "ready"
+     }
+    ],
+    "changes": [
+     {
+      "dt": 107.4,
+      "ring": 0,
+      "oldNode": 1,
+      "newNode": 4,
+      "oldStart": 377.99,
+      "newStart": null,
+      "oldClock": 2919.91,
+      "newClock": 0
+     },
+     {
+      "dt": 107.4,
+      "ring": 1,
+      "oldNode": 2,
+      "newNode": 5,
+      "oldStart": 377.99,
+      "newStart": null,
+      "oldClock": 2919.91,
+      "newClock": 0
+     },
+     {
+      "dt": 107.4,
+      "ring": 2,
+      "oldNode": 3,
+      "newNode": 6,
+      "oldStart": 377.99,
+      "newStart": null,
+      "oldClock": 2919.91,
+      "newClock": 0
+     },
+     {
+      "dt": 129.5,
+      "ring": 0,
+      "oldNode": 4,
+      "newNode": 4,
+      "oldStart": null,
+      "newStart": 3327.89,
+      "oldClock": 0,
+      "newClock": 9.51
+     },
+     {
+      "dt": 129.5,
+      "ring": 1,
+      "oldNode": 5,
+      "newNode": 5,
+      "oldStart": null,
+      "newStart": 3327.89,
+      "oldClock": 0,
+      "newClock": 9.51
+     },
+     {
+      "dt": 129.5,
+      "ring": 2,
+      "oldNode": 6,
+      "newNode": 6,
+      "oldStart": null,
+      "newStart": 3327.89,
+      "oldClock": 0,
+      "newClock": 9.51
+     }
+    ],
+    "apexKind": "computed ellipse CSS geometry, not raster pixels"
+   }
+  },
+  "2-scratch": {
+   "responseHeaders": {
+    "cache-control": "public, max-age=0, must-revalidate",
+    "content-encoding": "gzip",
+    "content-type": "text/html; charset=utf-8"
+   },
+   "documents": [
+    {
+     "path": "/services/workflow-automation/",
+     "status": 200,
+     "sha256": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023"
+    }
+   ],
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "entry": {
+    "cue": 3206.7,
+    "frames": [
+     {
+      "mark": "pre",
+      "t": 3206.6,
+      "dt": -0.1,
+      "rings": [
+       {
+        "node": 1,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2826.27,
+        "start": 378.73,
+        "duration": 14000,
+        "angle": 97.68,
+        "transform": "matrix(-0.133562, 0.99104, -0.99104, -0.133562, 0, 0)",
+        "apex": [
+         137,
+         6370.36
+        ]
+       },
+       {
+        "node": 2,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 2826.27,
+        "start": 378.73,
+        "duration": 14000,
+        "angle": -57.77,
+        "transform": "matrix(0.53333, -0.845907, 0.845907, 0.53333, 0, 0)",
+        "apex": [
+         137,
+         6355.36
+        ]
+       },
+       {
+        "node": 3,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2826.27,
+        "start": 378.73,
+        "duration": 14000,
+        "angle": 125.61,
+        "transform": "matrix(-0.582262, 0.813001, -0.813001, -0.582262, 0, 0)",
+        "apex": [
+         180.49,
+         6344.78
+        ]
+       }
+      ],
+      "apex": [
+       180.49,
+       6344.78
+      ],
+      "top": 5944.7,
+      "y": 0,
+      "visible": false,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": null
+     },
+     {
+      "mark": "0",
+      "t": 3226.1,
+      "dt": 19.4,
+      "rings": [
+       {
+        "node": 1,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2836.17,
+        "start": 378.73,
+        "duration": 14000,
+        "angle": 97.93,
+        "transform": "matrix(-0.137964, 0.990437, -0.990437, -0.137964, 0, 0)",
+        "apex": [
+         137,
+         497.36
+        ]
+       },
+       {
+        "node": 2,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 2836.17,
+        "start": 378.73,
+        "duration": 14000,
+        "angle": -58.06,
+        "transform": "matrix(0.529043, -0.848595, 0.848595, 0.529043, 0, 0)",
+        "apex": [
+         137,
+         482.36
+        ]
+       },
+       {
+        "node": 3,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2836.17,
+        "start": 378.73,
+        "duration": 14000,
+        "angle": 125.84,
+        "transform": "matrix(-0.585518, 0.810659, -0.810659, -0.585518, 0, 0)",
+        "apex": [
+         180.69,
+         471.96
+        ]
+       }
+      ],
+      "apex": [
+       180.69,
+       471.96
+      ],
+      "top": 71.7,
+      "y": 5873,
+      "visible": true,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": null
+     },
+     {
+      "mark": "250",
+      "t": 3465.1,
+      "dt": 258.4,
+      "rings": [
+       {
+        "node": 4,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 149.06,
+        "start": 3314.14,
+        "duration": 14000,
+        "angle": 28.83,
+        "transform": "matrix(0.87603, 0.482256, -0.482256, 0.87603, 0, 0)",
+        "apex": [
+         137,
+         500.34
+        ]
+       },
+       {
+        "node": 5,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 149.06,
+        "start": 3314.14,
+        "duration": 14000,
+        "angle": 20.63,
+        "transform": "matrix(0.935846, 0.35241, -0.35241, 0.935846, 0, 0)",
+        "apex": [
+         137,
+         485.34
+        ]
+       },
+       {
+        "node": 6,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 149.06,
+        "start": 3314.14,
+        "duration": 14000,
+        "angle": 63.46,
+        "transform": "matrix(0.446819, 0.894624, -0.894624, 0.446819, 0, 0)",
+        "apex": [
+         102.63,
+         468.58
+        ]
+       }
+      ],
+      "apex": [
+       102.63,
+       468.58
+      ],
+      "top": 71.7,
+      "y": 5873,
+      "visible": true,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 2.98523,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": "ready"
+     },
+     {
+      "mark": "500",
+      "t": 3713.9,
+      "dt": 507.2,
+      "rings": [
+       {
+        "node": 4,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 396.76,
+        "start": 3314.14,
+        "duration": 14000,
+        "angle": 35.2,
+        "transform": "matrix(0.817122, 0.576465, -0.576465, 0.817122, 0, 0)",
+        "apex": [
+         137,
+         497.36
+        ]
+       },
+       {
+        "node": 5,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 396.76,
+        "start": 3314.14,
+        "duration": 14000,
+        "angle": 13.38,
+        "transform": "matrix(0.972854, 0.231421, -0.231421, 0.972854, 0, 0)",
+        "apex": [
+         137,
+         482.36
+        ]
+       },
+       {
+        "node": 6,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 396.76,
+        "start": 3314.14,
+        "duration": 14000,
+        "angle": 69.21,
+        "transform": "matrix(0.354937, 0.93489, -0.93489, 0.354937, 0, 0)",
+        "apex": [
+         109.36,
+         462.48
+        ]
+       }
+      ],
+      "apex": [
+       109.36,
+       462.48
+      ],
+      "top": 71.7,
+      "y": 5873,
+      "visible": true,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0.0035155,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": "ready"
+     }
+    ],
+    "changes": [
+     {
+      "dt": 98.1,
+      "ring": 0,
+      "oldNode": 1,
+      "newNode": 4,
+      "oldStart": 378.73,
+      "newStart": null,
+      "oldClock": 2905.37,
+      "newClock": 0
+     },
+     {
+      "dt": 98.1,
+      "ring": 1,
+      "oldNode": 2,
+      "newNode": 5,
+      "oldStart": 378.73,
+      "newStart": null,
+      "oldClock": 2905.37,
+      "newClock": 0
+     },
+     {
+      "dt": 98.1,
+      "ring": 2,
+      "oldNode": 3,
+      "newNode": 6,
+      "oldStart": 378.73,
+      "newStart": null,
+      "oldClock": 2905.37,
+      "newClock": 0
+     },
+     {
+      "dt": 121.5,
+      "ring": 0,
+      "oldNode": 4,
+      "newNode": 4,
+      "oldStart": null,
+      "newStart": 3314.14,
+      "oldClock": 0,
+      "newClock": 9.36
+     },
+     {
+      "dt": 121.5,
+      "ring": 1,
+      "oldNode": 5,
+      "newNode": 5,
+      "oldStart": null,
+      "newStart": 3314.14,
+      "oldClock": 0,
+      "newClock": 9.36
+     },
+     {
+      "dt": 121.5,
+      "ring": 2,
+      "oldNode": 6,
+      "newNode": 6,
+      "oldStart": null,
+      "newStart": 3314.14,
+      "oldClock": 0,
+      "newClock": 9.36
+     }
+    ],
+    "apexKind": "computed ellipse CSS geometry, not raster pixels"
+   }
+  },
+  "2-reference": {
+   "responseHeaders": {
+    "cache-control": "public, max-age=0, must-revalidate",
+    "content-encoding": "gzip",
+    "content-type": "text/html; charset=utf-8"
+   },
+   "documents": [
+    {
+     "path": "/services/workflow-automation/",
+     "status": 200,
+     "sha256": "a2337d8704545af741ee8a25795ee34ba3ebda1a10f88b1bb69bc25c5cf0e941"
+    }
+   ],
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "entry": {
+    "cue": 3207.6,
+    "frames": [
+     {
+      "mark": "pre",
+      "t": 3207.4,
+      "dt": -0.2,
+      "rings": [
+       {
+        "node": 1,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2620.99,
+        "start": 584.91,
+        "duration": 14000,
+        "angle": 92.4,
+        "transform": "matrix(-0.0418236, 0.999125, -0.999125, -0.0418236, 0, 0)",
+        "apex": [
+         137,
+         6370.36
+        ]
+       },
+       {
+        "node": 2,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 2620.99,
+        "start": 584.91,
+        "duration": 14000,
+        "angle": -51.76,
+        "transform": "matrix(0.618988, -0.7854, 0.7854, 0.618988, 0, 0)",
+        "apex": [
+         137,
+         6355.36
+        ]
+       },
+       {
+        "node": 3,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2620.99,
+        "start": 584.91,
+        "duration": 14000,
+        "angle": 120.84,
+        "transform": "matrix(-0.51271, 0.858562, -0.858562, -0.51271, 0, 0)",
+        "apex": [
+         175.96,
+         6341.35
+        ]
+       }
+      ],
+      "apex": [
+       175.96,
+       6341.35
+      ],
+      "top": 5944.7,
+      "y": 0,
+      "visible": false,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": null
+     },
+     {
+      "mark": "0",
+      "t": 3220.7,
+      "dt": 13.1,
+      "rings": [
+       {
+        "node": 1,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2630.99,
+        "start": 584.91,
+        "duration": 14000,
+        "angle": 92.65,
+        "transform": "matrix(-0.0463072, 0.998927, -0.998927, -0.0463072, 0, 0)",
+        "apex": [
+         137,
+         497.36
+        ]
+       },
+       {
+        "node": 2,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 2630.99,
+        "start": 584.91,
+        "duration": 14000,
+        "angle": -52.05,
+        "transform": "matrix(0.614966, -0.788554, 0.788554, 0.614966, 0, 0)",
+        "apex": [
+         137,
+         482.36
+        ]
+       },
+       {
+        "node": 3,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2630.99,
+        "start": 584.91,
+        "duration": 14000,
+        "angle": 121.08,
+        "transform": "matrix(-0.516185, 0.856477, -0.856477, -0.516185, 0, 0)",
+        "apex": [
+         176.2,
+         468.51
+        ]
+       }
+      ],
+      "apex": [
+       176.2,
+       468.51
+      ],
+      "top": 71.7,
+      "y": 5873,
+      "visible": true,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": null
+     },
+     {
+      "mark": "250",
+      "t": 3462.1,
+      "dt": 254.5,
+      "rings": [
+       {
+        "node": 1,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2874.99,
+        "start": 584.91,
+        "duration": 14000,
+        "angle": 98.93,
+        "transform": "matrix(-0.155201, 0.987883, -0.987883, -0.155201, 0, 0)",
+        "apex": [
+         137,
+         497.36
+        ]
+       },
+       {
+        "node": 2,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 2874.99,
+        "start": 584.91,
+        "duration": 14000,
+        "angle": -59.2,
+        "transform": "matrix(0.512099, -0.858927, 0.858927, 0.512099, 0, 0)",
+        "apex": [
+         137,
+         482.36
+        ]
+       },
+       {
+        "node": 3,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 2874.99,
+        "start": 584.91,
+        "duration": 14000,
+        "angle": 126.74,
+        "transform": "matrix(-0.598198, 0.801348, -0.801348, -0.598198, 0, 0)",
+        "apex": [
+         181.46,
+         472.65
+        ]
+       }
+      ],
+      "apex": [
+       181.46,
+       472.65
+      ],
+      "top": 71.7,
+      "y": 5873,
+      "visible": true,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": null
+     },
+     {
+      "mark": "500",
+      "t": 3714.7,
+      "dt": 507.1,
+      "rings": [
+       {
+        "node": 1,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 3128.49,
+        "start": 584.91,
+        "duration": 14000,
+        "angle": 105.45,
+        "transform": "matrix(-0.266347, 0.963877, -0.963877, -0.266347, 0, 0)",
+        "apex": [
+         137,
+         497.36
+        ]
+       },
+       {
+        "node": 2,
+        "style": "orbit-turn",
+        "direction": "reverse",
+        "state": "running",
+        "clock": 3128.49,
+        "start": 584.91,
+        "duration": 14000,
+        "angle": -66.62,
+        "transform": "matrix(0.396824, -0.917895, 0.917895, 0.396824, 0, 0)",
+        "apex": [
+         137,
+         482.36
+        ]
+       },
+       {
+        "node": 3,
+        "style": "orbit-turn",
+        "direction": "normal",
+        "state": "running",
+        "clock": 3128.49,
+        "start": 584.91,
+        "duration": 14000,
+        "angle": 132.63,
+        "transform": "matrix(-0.677207, 0.735792, -0.735792, -0.677207, 0, 0)",
+        "apex": [
+         185.83,
+         477.45
+        ]
+       }
+      ],
+      "apex": [
+       185.83,
+       477.45
+      ],
+      "top": 71.7,
+      "y": 5873,
+      "visible": true,
+      "selected": "Customer support",
+      "title": "Customer support",
+      "detailY": 0,
+      "on": true,
+      "viewport": [
+       390,
+       844,
+       2
+      ],
+      "surface": null
+     }
+    ],
+    "changes": [],
+    "apexKind": "computed ellipse CSS geometry, not raster pixels"
+   }
+  }
+ },
+ "uiApproval": null,
+ "guardVerified": true,
+ "end": {
+  "reference": {
+   "at": "2026-11-28T14:39:03.823831+00:00",
+   "origin": "http://127.0.0.1:4873",
+   "identity": {
+    "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+    "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+    "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004"
+   },
+   "listener": {
+    "address": "http://127.0.0.1:4873",
+    "pid": 42272,
+    "createdEpoch": 1795845329.4400868,
+    "image": "workerd.exe",
+    "provenLauncherPids": [
+     3812
+    ],
+    "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+   },
+   "matchedBytesSHA256": {
+    "/": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+    "/resources/sports-club-website-redesign/": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+    "/assets/HomePage-isRiqidh.js": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+    "/assets/InnerPages-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+    "/assets/InnerPages-CBtpeilP.js": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+    "/assets/index-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+    "/assets/index-MktSy_r5.js": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+    "/assets/motion-D8oSs74E.js": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+    "/assets/timeline-a3sj5zmn.js": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8"
+   },
+   "migrations": {
+    "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+    "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+    "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+    "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+    "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+    "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+    "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+    "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+    "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+    "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+    "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+   }
+  },
+  "scratch": {
+   "at": "2026-11-28T14:39:05.419540+00:00",
+   "origin": "http://127.0.0.1:52987",
+   "identity": {
+    "sourceRevision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+    "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+   },
+   "listener": {
+    "pid": 16828,
+    "created": 1795870252.2200024,
+    "mountedRoot": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\10f6be22-7fc7-4d84-ba74-5d46a57af855\\package",
+    "address": "http://127.0.0.1:52987"
+   },
+   "matchedBytesSHA256": {
+    "/": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+    "/resources/sports-club-website-redesign/": "8cdd1d32dd2a0dc170c53de9cf30791c6b7f4e09516f48e1990930d6a67b5ef1",
+    "/assets/ContactIsland.BmYVwMZN.js": "d4789736102a7640fd780cfbb551883165ae174b2d1e0ad9f3908fc94a4fe05e",
+    "/assets/Site.astro_astro_type_script_index_0_lang.C-wn5GIz.js": "cb7685264116db55c3dad26cb285dd8f838378e4a38c1374b09ceba39b646a58",
+    "/assets/client.DbS_d84l.js": "a698c35d5b159b58cac1928fa78e56cfc7dfc7027801dcae9a3e44c6e17aa719",
+    "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+    "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+   },
+   "migrations": {
+    "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+    "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+    "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+    "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+    "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+    "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+    "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+    "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+    "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+    "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+    "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+   }
+  }
+ },
+ "comparison": {
+  "outcome": "repeatable-candidate-only-ring-restart",
+  "issues": [],
+  "visits": {
+   "1-reference": {
+    "ringNodeReplaced": false,
+    "clockRestarted": false,
+    "cue": 3205.1,
+    "marks": [
+     {
+      "ms": -0.2,
+      "clock0": 2595.93,
+      "apex": [
+       175.37,
+       6340.96
+      ]
+     },
+     {
+      "ms": 12,
+      "clock0": 2605.83,
+      "apex": [
+       175.6,
+       468.11
+      ]
+     },
+     {
+      "ms": 257.7,
+      "clock0": 2853.93,
+      "apex": [
+       181.05,
+       472.27
+      ]
+     },
+     {
+      "ms": 506.4,
+      "clock0": 3101.73,
+      "apex": [
+       185.43,
+       476.93
+      ]
+     }
+    ]
+   },
+   "1-scratch": {
+    "ringNodeReplaced": true,
+    "clockRestarted": true,
+    "cue": 3211.5,
+    "marks": [
+     {
+      "ms": -0.1,
+      "clock0": 2830.81,
+      "apex": [
+       180.58,
+       6344.86
+      ]
+     },
+     {
+      "ms": 12,
+      "clock0": 2840.81,
+      "apex": [
+       180.78,
+       472.04
+      ]
+     },
+     {
+      "ms": 256.8,
+      "clock0": 138.31,
+      "apex": [
+       102.35,
+       469.23
+      ]
+     },
+     {
+      "ms": 504.7,
+      "clock0": 386.51,
+      "apex": [
+       109.07,
+       462.6
+      ]
+     }
+    ]
+   },
+   "2-reference": {
+    "ringNodeReplaced": false,
+    "clockRestarted": false,
+    "cue": 3207.6,
+    "marks": [
+     {
+      "ms": -0.2,
+      "clock0": 2620.99,
+      "apex": [
+       175.96,
+       6341.35
+      ]
+     },
+     {
+      "ms": 13.1,
+      "clock0": 2630.99,
+      "apex": [
+       176.2,
+       468.51
+      ]
+     },
+     {
+      "ms": 254.5,
+      "clock0": 2874.99,
+      "apex": [
+       181.46,
+       472.65
+      ]
+     },
+     {
+      "ms": 507.1,
+      "clock0": 3128.49,
+      "apex": [
+       185.83,
+       477.45
+      ]
+     }
+    ]
+   },
+   "2-scratch": {
+    "ringNodeReplaced": true,
+    "clockRestarted": true,
+    "cue": 3206.7,
+    "marks": [
+     {
+      "ms": -0.1,
+      "clock0": 2826.27,
+      "apex": [
+       180.49,
+       6344.78
+      ]
+     },
+     {
+      "ms": 19.4,
+      "clock0": 2836.17,
+      "apex": [
+       180.69,
+       471.96
+      ]
+     },
+     {
+      "ms": 258.4,
+      "clock0": 149.06,
+      "apex": [
+       102.63,
+       468.58
+      ]
+     },
+     {
+      "ms": 507.2,
+      "clock0": 396.76,
+      "apex": [
+       109.36,
+       462.48
+      ]
+     }
+    ]
+   }
+  },
+  "uiApproval": null
+ },
+ "exit": 1
+}

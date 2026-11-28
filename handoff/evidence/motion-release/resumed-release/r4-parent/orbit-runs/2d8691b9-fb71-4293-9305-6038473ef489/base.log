@@ -1,0 +1,140 @@
+TAP version 13
+# Subtest: workflow: near preserves the original three rings
+not ok 1 - workflow: near preserves the original three rings
+  ---
+  duration_ms: 1338.8484
+  type: 'test'
+  location: 'C:\\Users\\Asus\\AppData\\Local\\hermes\\cache\\scratch\\nt-orbit-0mjqvoi5\\fixture\\tests\\astro\\use_case_ownership.test.cjs:60:64'
+  failureType: 'testCodeFailure'
+  error: 'near replaced existing orbit nodes'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Users\Asus\AppData\Local\hermes\cache\scratch\nt-orbit-0mjqvoi5\fixture\tests\astro\use_case_ownership.test.cjs:64:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: workflow: focus preserves the original three rings
+not ok 2 - workflow: focus preserves the original three rings
+  ---
+  duration_ms: 51.2861
+  type: 'test'
+  location: 'C:\\Users\\Asus\\AppData\\Local\\hermes\\cache\\scratch\\nt-orbit-0mjqvoi5\\fixture\\tests\\astro\\use_case_ownership.test.cjs:60:64'
+  failureType: 'testCodeFailure'
+  error: 'focus replaced existing orbit nodes'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Users\Asus\AppData\Local\hermes\cache\scratch\nt-orbit-0mjqvoi5\fixture\tests\astro\use_case_ownership.test.cjs:64:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: workflow: hover preserves the original three rings
+not ok 3 - workflow: hover preserves the original three rings
+  ---
+  duration_ms: 37.179
+  type: 'test'
+  location: 'C:\\Users\\Asus\\AppData\\Local\\hermes\\cache\\scratch\\nt-orbit-0mjqvoi5\\fixture\\tests\\astro\\use_case_ownership.test.cjs:60:64'
+  failureType: 'testCodeFailure'
+  error: 'hover replaced existing orbit nodes'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Users\Asus\AppData\Local\hermes\cache\scratch\nt-orbit-0mjqvoi5\fixture\tests\astro\use_case_ownership.test.cjs:64:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: workflow: current option preserves the original three rings
+not ok 4 - workflow: current option preserves the original three rings
+  ---
+  duration_ms: 47.245
+  type: 'test'
+  location: 'C:\\Users\\Asus\\AppData\\Local\\hermes\\cache\\scratch\\nt-orbit-0mjqvoi5\\fixture\\tests\\astro\\use_case_ownership.test.cjs:60:64'
+  failureType: 'testCodeFailure'
+  error: 'current option replaced existing orbit nodes'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Users\Asus\AppData\Local\hermes\cache\scratch\nt-orbit-0mjqvoi5\fixture\tests\astro\use_case_ownership.test.cjs:64:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+# Subtest: workflow: first changed choice exactly once, repeat is inert (normal)
+not ok 5 - workflow: first changed choice exactly once, repeat is inert (normal)
+  ---
+  duration_ms: 41.1838
+  type: 'test'
+  location: 'C:\\Users\\Asus\\AppData\\Local\\hermes\\cache\\scratch\\nt-orbit-0mjqvoi5\\fixture\\tests\\astro\\use_case_ownership.test.cjs:78:3'
+  failureType: 'testCodeFailure'
+  error: 'button lost focus before keyup'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    press (C:\Users\Asus\AppData\Local\hermes\cache\scratch\nt-orbit-0mjqvoi5\fixture\tests\astro\use_case_ownership.test.cjs:74:81)
+    async TestContext.<anonymous> (C:\Users\Asus\AppData\Local\hermes\cache\scratch\nt-orbit-0mjqvoi5\fixture\tests\astro\use_case_ownership.test.cjs:81:5)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: workflow: first changed choice exactly once, repeat is inert (OS reduced)
+not ok 6 - workflow: first changed choice exactly once, repeat is inert (OS reduced)
+  ---
+  duration_ms: 39.3235
+  type: 'test'
+  location: 'C:\\Users\\Asus\\AppData\\Local\\hermes\\cache\\scratch\\nt-orbit-0mjqvoi5\\fixture\\tests\\astro\\use_case_ownership.test.cjs:78:3'
+  failureType: 'testCodeFailure'
+  error: 'button lost focus before keyup'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    press (C:\Users\Asus\AppData\Local\hermes\cache\scratch\nt-orbit-0mjqvoi5\fixture\tests\astro\use_case_ownership.test.cjs:74:81)
+    async TestContext.<anonymous> (C:\Users\Asus\AppData\Local\hermes\cache\scratch\nt-orbit-0mjqvoi5\fixture\tests\astro\use_case_ownership.test.cjs:81:5)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: workflow: first changed choice exactly once, repeat is inert (user paused)
+not ok 7 - workflow: first changed choice exactly once, repeat is inert (user paused)
+  ---
+  duration_ms: 34.8965
+  type: 'test'
+  location: 'C:\\Users\\Asus\\AppData\\Local\\hermes\\cache\\scratch\\nt-orbit-0mjqvoi5\\fixture\\tests\\astro\\use_case_ownership.test.cjs:78:3'
+  failureType: 'testCodeFailure'
+  error: 'button lost focus before keyup'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    press (C:\Users\Asus\AppData\Local\hermes\cache\scratch\nt-orbit-0mjqvoi5\fixture\tests\astro\use_case_ownership.test.cjs:74:81)
+    async TestContext.<anonymous> (C:\Users\Asus\AppData\Local\hermes\cache\scratch\nt-orbit-0mjqvoi5\fixture\tests\astro\use_case_ownership.test.cjs:81:5)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2202.2743

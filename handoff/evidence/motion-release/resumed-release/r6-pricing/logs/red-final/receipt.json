@@ -1,0 +1,50 @@
+{
+  "mode": "red",
+  "startedUTC": "2026-11-28T16:11:50.879115+00:00",
+  "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "parentReceiptSha256": "4a3259231575bf1ff08f371ab7ab733b9b21270784b06b9db6509e993a6474a5",
+  "runs": {
+    "reviewer": {
+      "rc": 1,
+      "stdoutBytes": 3013,
+      "stdoutSha256": "fef0a88f0ed61dfd5dd4491c63fe44cf676b8b0edf670796575a7e7d4f79b37c",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "regression": {
+      "rc": 1,
+      "stdoutBytes": 7105,
+      "stdoutSha256": "809908b25c0e1b1237e6ff9e6125e8e4dd4d5515a8bc2ae661ac15ce5500cb68",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "ok": true,
+  "locatorOnly": {
+    "up": "4cd8be0732d5a11a8b8f22d82886d24938772d884d87b24b598865995b211a52",
+    "reach": "e3037a6fd67ff30c58c10a1449dc1e5757afd610cb93a205caec85b2b46cd8d2"
+  },
+  "privateAllocatedBeforeRuns": 81920,
+  "reviewerMatched": 5,
+  "supplemental": {
+    "total": 21,
+    "passed": 11,
+    "failed": [
+      "Focused-cut",
+      "Focused-cut-Toronto",
+      "Complete-cut",
+      "Complete-cut-Toronto",
+      "Connected-cut",
+      "Connected-cut-Toronto",
+      "outside-duplicate",
+      "intervening-Compare",
+      "intervening-id",
+      "late-choice"
+    ]
+  },
+  "unchangedR5Mini": true,
+  "trackedIndexUnchanged": true,
+  "privateAllocatedAfterRuns": 94208,
+  "endedUTC": "2026-11-28T16:11:56.301737+00:00",
+  "seconds": 5.42
+}

@@ -1,0 +1,125 @@
+{
+  "scope": "parent offline replay only; no R4 app integration, browser, mounted test, physical canary or performance claim",
+  "startUTC": "2026-11-28T14:54:48.725402+00:00",
+  "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "hashes": {
+    "r4-pricing/pricing.patch": "27b8151e63a4dd46035d98a4b2e58ad36534da96c80e955c49bbabe2a4ba08f1",
+    "r4-pricing/prefix.cjs": "655d586715dfe2d8e6b4bc11f9fb72786ab463df0190eb1360e18a0a621297ba",
+    "r4-pricing/parser-handoff.inc": "a4244a23eeaa721eed50304704773e233c9dee4fda835e7002fcef179d7543de",
+    "r4-pricing/resolve.cjs": "fb23a08ae20fab71f8f49da23a64fb611b3518263a0b07f91308cebca54d592b",
+    "r4-pricing/bridge.mjs": "c4979324529482d049b23a1cfdc427b011b77082d790c08b49decfd3bb357f7d",
+    "r4-pricing/typecheck.cjs": "3cd32822b2a0ee10cd0aea05762fbca124e79c340f08d560f72932f15aeb60c4",
+    "r4-pricing/RESULT.md": "1520839c75a6eaa1f9b4d209f8bcca5e63ceae35bd76ee3d3a1b7aa5650dd375",
+    "r4-pricing/final-combined.log": "d64a8a7e99d1e4023537532d20b1f96649ee5ac855e907839256c541bef1b78a",
+    "r4-pricing/final-prefix.log": "6f3c0ae5bf789dd46dfb62d51c851e8d05ec4e81b459e86911b673e59710bd1d",
+    "r4-pricing/final-red-r3.log": "a9d40bbc16948db9fdd895a530fe512de8c5b4012e389a41a976d2f73cb3aa89",
+    "r4-pricing/final-bytes.log": "1f114a2505d5d0f6ac6ac41daf768cde5f54ace02a5e84b9341f61fb49b9c27d",
+    "r4-pricing/types.log": "2d98d79ca556086a575054c31dd14631b0ba7f4d57c6690cb04742adc14d6d6e",
+    "r4-pricing/verification.log": "d78fdead9d573526e0bdd9ed4574e1adbe3e2f80149585ca3d38857c8b2cf557",
+    "r4-worksheet/SHA256SUMS.txt": "189402231743e30a0c74cbdd8f636da5f052677cb9d2853b3dd80269ad26ab9c",
+    "r4-worksheet/green.json": "740ac31f3edf189a789a709c10d4301abbdf6aed511677c6a09ef00f5925d081",
+    "r4-worksheet/HANDOFF.md": "02f37b307948f17bca606c72ce40a05ab2bad3264882ce49931751dd6ae5f070",
+    "r4-worksheet/offline_controls.py": "18d3bd6b30a9dc4fcbc7133c8de1d61c301bb1538299e8d39bf145b7f62cd338",
+    "r4-worksheet/parent_canary.py": "a8555514fdf5a345e2654ba03801927364ab96442af288f2b5b7a766926b2bd0",
+    "r4-worksheet/qualify_offline.py": "2dc0422bb6b17de2317be918fee04518e57c217c391d91ff3fde50b4da885f03",
+    "r4-worksheet/red.json": "76472b593d4ae3215cd94691e1348100edda9e9310d2b19cc782506a8bd37be7",
+    "r4-worksheet/stream_diagnostic.py": "b327760b0179f4003ad55af58527ed5b6a033229d32269b53e77676e50ba9bbc"
+  },
+  "results": {
+    "worksheet-matrix": {
+      "exit": 0,
+      "outputSha256": "ad7546e03454fb1e6626576159b2673d0886dda3ab5ff36b9dad30d6cafe2ef4",
+      "tests": 28,
+      "skips": 0,
+      "cases": 19,
+      "states": {
+        "VERIFIED": 2,
+        "UNVERIFIED": 16,
+        "MISMATCH": 1
+      }
+    },
+    "worksheet-offline-wrapper": {
+      "exit": 0,
+      "outputSha256": "3d6c38d4a081d457b28ac4f1c00b4f648355a64d7e05fd2c21cb336e68b5be7e"
+    },
+    "prefix-r3": {
+      "exit": 1,
+      "outputSha256": "a9d40bbc16948db9fdd895a530fe512de8c5b4012e389a41a976d2f73cb3aa89",
+      "passed": 2,
+      "failed": 8
+    },
+    "prefix-r4": {
+      "exit": 0,
+      "outputSha256": "6f3c0ae5bf789dd46dfb62d51c851e8d05ec4e81b459e86911b673e59710bd1d",
+      "passed": 10,
+      "failed": 0
+    },
+    "pricing-combined": {
+      "exit": 0,
+      "outputSha256": "87092ecb341ba59d0b4d7e722921329603aaebb814019110926de6f74855546e",
+      "tests": 53,
+      "pass": 53,
+      "fail": 0,
+      "skipped": 0
+    },
+    "pricing-bytes": {
+      "exit": 0,
+      "outputSha256": "1f114a2505d5d0f6ac6ac41daf768cde5f54ace02a5e84b9341f61fb49b9c27d",
+      "before": {
+        "pricingWrapper": [
+          32519,
+          9640,
+          8065
+        ],
+        "inlineScripts": [
+          3565,
+          1379,
+          1110
+        ]
+      },
+      "after": {
+        "pricingWrapper": [
+          228483,
+          40072,
+          31297
+        ],
+        "inlineScripts": [
+          199512,
+          35285,
+          27548
+        ]
+      },
+      "wrapperDelta": [
+        195964,
+        30432,
+        23232
+      ]
+    },
+    "pricing-typecheck": {
+      "exit": 0,
+      "outputSha256": "2d98d79ca556086a575054c31dd14631b0ba7f4d57c6690cb04742adc14d6d6e"
+    }
+  },
+  "qualifiedOfflineOnly": true,
+  "sourceFilesFromGitOrPatch": 35,
+  "priorPhysicalOnly": {
+    "sha256": "bf1c5abda61f5286ce10f75e1f4ca660686ff31fdd1ef100b3876c076d36bbe6",
+    "rows": [
+      {
+        "case": "new-tab",
+        "noteEditObserved": true,
+        "firstResponseVerified": false,
+        "sha256": null
+      },
+      {
+        "case": "middle",
+        "noteEditObserved": true,
+        "firstResponseVerified": false,
+        "sha256": null
+      }
+    ]
+  },
+  "finishedUTC": "2026-11-28T14:55:39.731326+00:00",
+  "physicalCanaryRan": false,
+  "sharedAppChanged": false
+}

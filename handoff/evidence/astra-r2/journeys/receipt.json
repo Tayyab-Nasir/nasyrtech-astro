@@ -1,0 +1,311 @@
+{
+  "ticket": "NT-ASTRO-1128",
+  "iteration": "ASTRA-R2",
+  "target": "frozen local reference only",
+  "verifiedAtUtc": "2026-11-28T04:03:45.967845+00:00",
+  "application": {
+    "commit": "489e9e5a6b215e46681e12291896b157466498cf",
+    "status": ""
+  },
+  "frontend": "http://127.0.0.1:4870",
+  "workerOriginDuringTest": "http://127.0.0.1:4872",
+  "workerSHA256": "1f2c05f693d2e23f5c5ffdc972c147e3189160b0c84a055d62a858012234501e",
+  "referenceHealthAfter": 200,
+  "entries": {
+    "accepted": "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/result.json",
+    "sticky": "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/sticky-geometry.json",
+    "bookingContracts": "contracts/1a81e236-0d31-4eec-9f87-1b121229500a/result.json",
+    "database": "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/d1/d1/miniflare-D1DatabaseObject/fa65c69e44d36be57060bbf450dffac5a0f711a8c649d255175d3f96e62ce2d8.sqlite",
+    "screenshots": [
+      "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/booking-offline-ui.png",
+      "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/conversion-receipt.png",
+      "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/mobile-seven-panels.png",
+      "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/selected-pricing-form.png",
+      "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/sticky-1-branding-design.png",
+      "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/sticky-7-ai-automation.png"
+    ]
+  },
+  "runId": "80248f6c-0bcb-44c2-b946-93b5f6558e95",
+  "browser": "151.0.7922.34",
+  "started": "2026-11-28T03:59:41.353+00:00",
+  "ended": "2026-11-28T04:01:03.061+00:00",
+  "browserCounts": {
+    "pass": 14,
+    "fail": 0
+  },
+  "cases": [
+    {
+      "case": "conversion",
+      "status": "pass",
+      "testId": "ASTRA-R2-01-80248f6c"
+    },
+    {
+      "case": "intro-motion",
+      "status": "pass",
+      "testId": "ASTRA-R2-02-80248f6c"
+    },
+    {
+      "case": "mobile-seven-panels",
+      "status": "pass",
+      "testId": "ASTRA-R2-03-80248f6c"
+    },
+    {
+      "case": "desktop-sticky",
+      "status": "pass",
+      "testId": "ASTRA-R2-04-80248f6c"
+    },
+    {
+      "case": "keyboard-reduced",
+      "status": "pass",
+      "testId": "ASTRA-R2-05-80248f6c"
+    },
+    {
+      "case": "menu-focus-disclosures",
+      "status": "pass",
+      "testId": "ASTRA-R2-06-80248f6c"
+    },
+    {
+      "case": "pricing-keyboard",
+      "status": "pass",
+      "testId": "ASTRA-R2-07-80248f6c"
+    },
+    {
+      "case": "catalog-portfolio-filters",
+      "status": "pass",
+      "testId": "ASTRA-R2-08-80248f6c"
+    },
+    {
+      "case": "case-media",
+      "status": "pass",
+      "testId": "ASTRA-R2-09-80248f6c"
+    },
+    {
+      "case": "maps",
+      "status": "pass",
+      "testId": "ASTRA-R2-10-80248f6c"
+    },
+    {
+      "case": "worksheet",
+      "status": "pass",
+      "testId": "ASTRA-R2-11-80248f6c"
+    },
+    {
+      "case": "assistant",
+      "status": "pass",
+      "testId": "ASTRA-R2-12-80248f6c"
+    },
+    {
+      "case": "consent",
+      "status": "pass",
+      "testId": "ASTRA-R2-13-80248f6c"
+    },
+    {
+      "case": "offline-booking",
+      "status": "pass",
+      "testId": "ASTRA-R2-14-80248f6c"
+    }
+  ],
+  "conversion": {
+    "submittedOnce": 1,
+    "submissionId": "a27687b1-2a91-40a5-8520-a9b6a735d2f7",
+    "receipt": "NT-8b07b203-b8ba-449d-a219-7dc9a3cce132",
+    "http": 201,
+    "family": "Websites & e-commerce",
+    "market": "Toronto, Canada",
+    "offering": "website-design",
+    "tier": "Complete",
+    "displayedPrice": "$2,499",
+    "scopeSQL": "SELECT id,email,offering,plan,brief,status,calendar_consent,email_consent,idempotency_key,consent_version FROM assistant_leads WHERE idempotency_key = ? AND email = ?",
+    "before": 0,
+    "after": 1,
+    "zeroAtStartup": {
+      "assistant_leads": 0,
+      "assistant_bookings": 0,
+      "assistant_notifications": 0
+    },
+    "finalOwnedD1Totals": {
+      "assistant_leads": 1,
+      "assistant_bookings": 0,
+      "assistant_notifications": 0
+    }
+  },
+  "databaseHadMigrations": 11,
+  "offlineVerification": {
+    "ok": true,
+    "run": "80248f6c-0bcb-44c2-b946-93b5f6558e95",
+    "counts": {
+      "pass": 14,
+      "fail": 0
+    },
+    "checks": {
+      "completedRequestedCases": true,
+      "uniqueR2TestIds": true,
+      "diskMatchesWorker": true,
+      "before0After1": true,
+      "receiptAndKey": true,
+      "selectedFamilyOfferingTier": true,
+      "singleSyntheticIntake": true,
+      "resultPassed": true,
+      "allGuards": true,
+      "allProofs": true
+    },
+    "diskFile": "d1\\d1\\miniflare-D1DatabaseObject\\fa65c69e44d36be57060bbf450dffac5a0f711a8c649d255175d3f96e62ce2d8.sqlite",
+    "submissionId": "a27687b1-2a91-40a5-8520-a9b6a735d2f7",
+    "scopedBefore": 0,
+    "scopedAfter": 1,
+    "ownedTotals": {
+      "assistant_leads": 1,
+      "assistant_bookings": 0,
+      "assistant_notifications": 0
+    },
+    "receipt": "NT-8b07b203-b8ba-449d-a219-7dc9a3cce132",
+    "service": "websites-ecommerce",
+    "offering": "website-design",
+    "tier": "Complete"
+  },
+  "desktop": {
+    "activePanels": 7,
+    "physicalScrollSamples": 14,
+    "CTAHitSamples": 42,
+    "hits": 42,
+    "pinTopRange": [
+      16,
+      16
+    ],
+    "maxActionBottom": 772.1875,
+    "viewport": [
+      1280,
+      800
+    ],
+    "breakpoints": [
+      {
+        "width": 999,
+        "height": 800,
+        "enabled": false,
+        "position": "static"
+      },
+      {
+        "width": 1000,
+        "height": 649,
+        "enabled": false,
+        "position": "static"
+      },
+      {
+        "width": 1000,
+        "height": 650,
+        "enabled": true,
+        "position": "sticky"
+      }
+    ],
+    "directRail": {
+      "active": "apps-products",
+      "actualY": 3845,
+      "targetY": 3845.049107142857,
+      "focused": true
+    },
+    "failures": []
+  },
+  "safety": {
+    "guardrails": {
+      "noExternalBrowser": true,
+      "noWorkerEgress": true,
+      "nothingDenied": true,
+      "upstreamReadOnly": true,
+      "sourceUnchanged": true,
+      "noBrowserErrors": true,
+      "lockReleased": true
+    },
+    "approvedCapabilities": {
+      "leadCapture": true,
+      "emailConnected": false,
+      "calendarConnected": false,
+      "aiAvailable": false,
+      "schedulingSpecialists": []
+    },
+    "backendExternalAttempts": [],
+    "browserExternalAttempts": [],
+    "frontendForwardedMethods": {
+      "GET": 613
+    },
+    "frontendApiForwarded": [],
+    "pageErrors": 0,
+    "expectedConsole503": 3,
+    "unexpectedConsole": [],
+    "metadataCacheFilesInAcceptedRun": 0,
+    "lock": {
+      "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+      "offset": 0,
+      "length": 1,
+      "waitStarted": "2026-11-28T03:59:43.223+00:00",
+      "maxWaitSeconds": 700,
+      "acquired": "2026-11-28T04:00:28.252+00:00",
+      "waitSeconds": 45.032,
+      "released": "2026-11-28T04:01:02.799+00:00"
+    },
+    "closedListener": 10061
+  },
+  "isolatedBooking": {
+    "caseCount": 7,
+    "allPass": true,
+    "calls": {
+      "busy": 2,
+      "insert": 1,
+      "reconcile": 1,
+      "network": 0
+    },
+    "backendUiProbes": [
+      {
+        "route": "slots",
+        "status": 503,
+        "error": "calendar_unavailable"
+      },
+      {
+        "route": "book",
+        "status": 503,
+        "error": "calendar_unavailable"
+      },
+      {
+        "route": "booking-status",
+        "status": 503,
+        "error": "calendar_unavailable"
+      }
+    ],
+    "layer": "actual server/booking.ts + node:sqlite :memory: + injected fake calendar; no HTTP, no persisted contact fixtures"
+  },
+  "candidate": {
+    "status": "NOT TESTED — packaged Worker missing and no listener",
+    "source": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\site",
+    "expectedWorker": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\site\\dist\\server\\index.js",
+    "workerExists": false,
+    "port4871ConnectEx": 10061
+  },
+  "notCounted": [
+    {
+      "run": "f1a739dd-ddaf-4192-9417-1065108dcd71",
+      "reason": "D1 initial migration failed before browser. A default Miniflare GET populated Cloudflare cf.json edge metadata; that file was deleted. No application traffic or customer data. Subsequent runs force cf:false and block Node non-loopback sockets."
+    },
+    {
+      "run": "78bf925e-a134-498e-a12c-6a46ad75c9a3",
+      "reason": "Fixture phone was masked; server HTTP 400 invalid_phone; scoped rows 0→0. Fresh fixture on separate D1 passed."
+    }
+  ],
+  "sha256": {
+    "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/result.json": "8d51b335bf5e36f4447e83ded4d56399bc94a529d8a72426f75c2e49045f5f2c",
+    "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/sticky-geometry.json": "551cf12c1eff4381163433d2dc0b286b14af6e2a50e52f86ce6b80cf8100ceff",
+    "contracts/1a81e236-0d31-4eec-9f87-1b121229500a/result.json": "89839c90301ad2bf313bfd26b63b2e7e720c05652ca091c17f3dc2fa91839e82",
+    "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/booking-offline-ui.png": "c8473d8cd2bea3075ab98170e29d6cbb368319f2f75ca4f10f70d3cd79e6eeae",
+    "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/conversion-receipt.png": "4e3166c4cd04c362566b5dc86fe635148f940541264868374e27500682041fb1",
+    "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/mobile-seven-panels.png": "c70ed85e030a0689c62924c2d166c06fd56e9b3ae43c0d5679b039b718aa0917",
+    "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/selected-pricing-form.png": "ace76c1ce8617c5c86462af118e5255e93914bff7307060dde7af4c71bd976b7",
+    "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/sticky-1-branding-design.png": "b8bc5d9a3b8609ea8da59db56af9e014dab7804b029ef225a26ae51cc6133931",
+    "runs/80248f6c-0bcb-44c2-b946-93b5f6558e95/sticky-7-ai-automation.png": "d8d4ff733375d65cf6bfd81e1b16d2c7afafec715bb90e115b16f83b89b9919c",
+    "booking_contract.py": "7069d68c8faa73875af48f42b53407659713855054d9b56077498b8cfe935124",
+    "journeys.py": "97695821b145851d7572e42f9f48a42801e40ef9cefe88512debf83d527cbb14",
+    "r2_cases.py": "660049d6b1dd127924b16a1d3802ff72749ee8bbd3579f5d7051ec4fef23d2fe",
+    "r2_support.py": "9fc31e6dfa124cea79b7bc1979f255cb376b712641cdfc699221ef458ca6b81b",
+    "run.py": "ccbb2155663469ffd36ac21fc56e293033c9c9261a449745704ea54e3fc4a5c7",
+    "verify_run.py": "f60868618a6803183c988f76663301216965f5d06830b2072c8cd842ad04d0fd",
+    "isolated-gateway.cjs": "c5b62f7dd4c125f7c189d0edc9aa51d4823037a2cfd83386e4b2ed910bc05feb",
+    "booking-contracts.mjs": "4f6e4918b1de427f2dd8f680f7bbf372e6873323700a8e4a6b410799a6ed49ee"
+  }
+}

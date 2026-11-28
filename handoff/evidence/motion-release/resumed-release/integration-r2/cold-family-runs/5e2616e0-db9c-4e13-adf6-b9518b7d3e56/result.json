@@ -1,0 +1,1311 @@
+{
+  "qualification": {
+    "selection": "repair-048d129",
+    "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+    "tree": "c4bb170e5b26fe659562d94558415a8369f96b42",
+    "reviewedParent": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+    "reviewId": "10f6be22-7fc7-4d84-ba74-5d46a57af855",
+    "package": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\10f6be22-7fc7-4d84-ba74-5d46a57af855\\package",
+    "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+    "origin": "http://127.0.0.1:52987",
+    "homeSha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+    "reviewReceiptSha256": "ba343236a4feb4e34f972cea1da26a4a2c72525b6cb8702db4f2c8c17409b9b2",
+    "buildReceiptSha256": "c3cbf4d1547f1cdb0a37e9f1a3fec21732ac18fda645dba9daede15a3833cf8f"
+  },
+  "rows": {
+    "reference": [
+      {
+        "index": 0,
+        "family": "branding-design",
+        "offering": "brand-strategy",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+          }
+        ],
+        "immediately": {
+          "selected": "true",
+          "href": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+          "price": "$999",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+          "price": "$999",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "target": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+        "pass": true
+      },
+      {
+        "index": 1,
+        "family": "websites-ecommerce",
+        "offering": "website-design",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+          }
+        ],
+        "immediately": {
+          "selected": "true",
+          "href": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief",
+          "price": "$2,499",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief",
+          "price": "$2,499",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "target": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief",
+        "pass": true
+      },
+      {
+        "index": 2,
+        "family": "apps-products",
+        "offering": "product-discovery",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+          }
+        ],
+        "immediately": {
+          "selected": "true",
+          "href": "/contact/?service=apps-products&offering=product-discovery&package=Complete#project-brief",
+          "price": "$1,499",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=apps-products&offering=product-discovery&package=Complete#project-brief",
+          "price": "$1,499",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "target": "/contact/?service=apps-products&offering=product-discovery&package=Complete#project-brief",
+        "pass": true
+      },
+      {
+        "index": 3,
+        "family": "marketing-growth",
+        "offering": "seo",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+          }
+        ],
+        "immediately": {
+          "selected": "true",
+          "href": "/contact/?service=marketing-growth&offering=seo&package=Complete#project-brief",
+          "price": "$899",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=marketing-growth&offering=seo&package=Complete#project-brief",
+          "price": "$899",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "target": "/contact/?service=marketing-growth&offering=seo&package=Complete#project-brief",
+        "pass": true
+      },
+      {
+        "index": 4,
+        "family": "animation-video",
+        "offering": "2d-animation",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+          }
+        ],
+        "immediately": {
+          "selected": "true",
+          "href": "/contact/?service=animation-video&offering=2d-animation&package=Complete#project-brief",
+          "price": "$999",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=animation-video&offering=2d-animation&package=Complete#project-brief",
+          "price": "$999",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "target": "/contact/?service=animation-video&offering=2d-animation&package=Complete#project-brief",
+        "pass": true
+      },
+      {
+        "index": 5,
+        "family": "games-experiences",
+        "offering": "game-concepts",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+          }
+        ],
+        "immediately": {
+          "selected": "true",
+          "href": "/contact/?service=games-experiences&offering=game-concepts&package=Complete#project-brief",
+          "price": "$999",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=games-experiences&offering=game-concepts&package=Complete#project-brief",
+          "price": "$999",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "target": "/contact/?service=games-experiences&offering=game-concepts&package=Complete#project-brief",
+        "pass": true
+      },
+      {
+        "index": 6,
+        "family": "ai-automation",
+        "offering": "custom-ai-solutions",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+          }
+        ],
+        "immediately": {
+          "selected": "true",
+          "href": "/contact/?service=ai-automation&offering=custom-ai-solutions&package=Complete#project-brief",
+          "price": "$9,999",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=ai-automation&offering=custom-ai-solutions&package=Complete#project-brief",
+          "price": "$9,999",
+          "inert": false,
+          "visible": true,
+          "held": null
+        },
+        "target": "/contact/?service=ai-automation&offering=custom-ai-solutions&package=Complete#project-brief",
+        "pass": true
+      }
+    ],
+    "scratch": [
+      {
+        "index": 0,
+        "family": "branding-design",
+        "offering": "brand-strategy",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf"
+          }
+        ],
+        "immediately": {
+          "selected": "true",
+          "href": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+          "price": "$999",
+          "inert": false,
+          "visible": true,
+          "held": true
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+          "price": "$999",
+          "inert": false,
+          "visible": true,
+          "held": true
+        },
+        "target": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+        "pass": true
+      },
+      {
+        "index": 1,
+        "family": "websites-ecommerce",
+        "offering": "website-design",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf"
+          }
+        ],
+        "immediately": {
+          "selected": "true",
+          "href": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief",
+          "price": "$2,499",
+          "inert": false,
+          "visible": true,
+          "held": true
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief",
+          "price": "$2,499",
+          "inert": false,
+          "visible": true,
+          "held": true
+        },
+        "target": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief",
+        "pass": true
+      },
+      {
+        "index": 2,
+        "family": "apps-products",
+        "offering": "product-discovery",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf"
+          }
+        ],
+        "immediately": {
+          "selected": "false",
+          "href": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+          "price": "$999",
+          "inert": true,
+          "visible": false,
+          "held": true
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=apps-products&offering=product-discovery&package=Complete#project-brief",
+          "price": "$1,499",
+          "inert": false,
+          "visible": true,
+          "held": true
+        },
+        "target": "/contact/?service=apps-products&offering=product-discovery&package=Complete#project-brief",
+        "pass": true
+      },
+      {
+        "index": 3,
+        "family": "marketing-growth",
+        "offering": "seo",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf"
+          }
+        ],
+        "immediately": {
+          "selected": "false",
+          "href": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+          "price": "$999",
+          "inert": true,
+          "visible": false,
+          "held": true
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=marketing-growth&offering=seo&package=Complete#project-brief",
+          "price": "$899",
+          "inert": false,
+          "visible": true,
+          "held": true
+        },
+        "target": "/contact/?service=marketing-growth&offering=seo&package=Complete#project-brief",
+        "pass": true
+      },
+      {
+        "index": 4,
+        "family": "animation-video",
+        "offering": "2d-animation",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf"
+          }
+        ],
+        "immediately": {
+          "selected": "true",
+          "href": "/contact/?service=animation-video&offering=2d-animation&package=Complete#project-brief",
+          "price": "$999",
+          "inert": false,
+          "visible": true,
+          "held": true
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=animation-video&offering=2d-animation&package=Complete#project-brief",
+          "price": "$999",
+          "inert": false,
+          "visible": true,
+          "held": true
+        },
+        "target": "/contact/?service=animation-video&offering=2d-animation&package=Complete#project-brief",
+        "pass": true
+      },
+      {
+        "index": 5,
+        "family": "games-experiences",
+        "offering": "game-concepts",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf"
+          }
+        ],
+        "immediately": {
+          "selected": "false",
+          "href": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+          "price": "$999",
+          "inert": true,
+          "visible": false,
+          "held": true
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=games-experiences&offering=game-concepts&package=Complete#project-brief",
+          "price": "$999",
+          "inert": false,
+          "visible": true,
+          "held": true
+        },
+        "target": "/contact/?service=games-experiences&offering=game-concepts&package=Complete#project-brief",
+        "pass": true
+      },
+      {
+        "index": 6,
+        "family": "ai-automation",
+        "offering": "custom-ai-solutions",
+        "documents": [
+          {
+            "path": "/pricing/",
+            "status": 200,
+            "sha256": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6"
+          },
+          {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf"
+          }
+        ],
+        "immediately": {
+          "selected": "false",
+          "href": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+          "price": "$999",
+          "inert": true,
+          "visible": false,
+          "held": true
+        },
+        "beforeClick": {
+          "selected": "true",
+          "href": "/contact/?service=ai-automation&offering=custom-ai-solutions&package=Complete#project-brief",
+          "price": "$9,999",
+          "inert": false,
+          "visible": true,
+          "held": true
+        },
+        "target": "/contact/?service=ai-automation&offering=custom-ai-solutions&package=Complete#project-brief",
+        "pass": true
+      }
+    ]
+  },
+  "guards": {
+    "reference": {
+      "browserExecutable": {
+        "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+        "requiredVersion": "158.0.8127.88"
+      },
+      "locks": [
+        {
+          "browserLock": {
+            "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+            "offset": 0,
+            "length": 1,
+            "waitStarted": "2026-11-28T13:13:22.184+00:00",
+            "maxWaitSeconds": 75,
+            "acquired": "2026-11-28T13:13:22.184+00:00",
+            "waitSeconds": 0.0,
+            "released": "2026-11-28T13:13:31.880+00:00"
+          }
+        }
+      ],
+      "allowedMethods": {
+        "GET": 210
+      },
+      "blocked": {
+        "POST /api/site-count [fetch]": 7
+      },
+      "netEndpoints": [
+        {
+          "target": 4873,
+          "sink": 52832,
+          "events": [
+            {
+              "type": "UDP_CONNECT",
+              "key": "address",
+              "address": "[2001:4860:4860::8888]:443",
+              "events": 8
+            },
+            {
+              "type": "TCP_CONNECT",
+              "key": "address_list",
+              "address": "['127.0.0.1:52832']",
+              "events": 63
+            },
+            {
+              "type": "TCP_CONNECT_ATTEMPT",
+              "key": "address",
+              "address": "127.0.0.1:52832",
+              "events": 63
+            },
+            {
+              "type": "TCP_CONNECT",
+              "key": "address_list",
+              "address": "['127.0.0.1:4873']",
+              "events": 42
+            },
+            {
+              "type": "TCP_CONNECT_ATTEMPT",
+              "key": "address",
+              "address": "127.0.0.1:4873",
+              "events": 42
+            },
+            {
+              "type": "TCP_CONNECT",
+              "key": "remote_address",
+              "address": "127.0.0.1:4873",
+              "events": 42
+            }
+          ]
+        }
+      ],
+      "chromiumRouteProbes": [
+        {
+          "sources": [
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 14,
+              "params": {
+                "source_dependency": {
+                  "id": 13,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 14,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 14,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 14,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 14,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 238,
+              "params": {
+                "source_dependency": {
+                  "id": 237,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 238,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 238,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 238,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 238,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 360,
+              "params": {
+                "source_dependency": {
+                  "id": 359,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 360,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 360,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 360,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 360,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 545,
+              "params": {
+                "source_dependency": {
+                  "id": 544,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 545,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 545,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 545,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 545,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 736,
+              "params": {
+                "source_dependency": {
+                  "id": 735,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 736,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 736,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 736,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 736,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 922,
+              "params": {
+                "source_dependency": {
+                  "id": 921,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 922,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 922,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 922,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 922,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 1108,
+              "params": {
+                "source_dependency": {
+                  "id": 1107,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 1108,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 1108,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 1108,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 1108,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 1294,
+              "params": {
+                "source_dependency": {
+                  "id": 1293,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 1294,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 1294,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 1294,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 1294,
+              "params": {}
+            }
+          ],
+          "udpTrafficEvents": []
+        }
+      ],
+      "socketAudit": [
+        {
+          "ipSocketAttemptEndpoints": [
+            "127.0.0.1:4873",
+            "127.0.0.1:52832"
+          ],
+          "expectedVisitorPort": 4873,
+          "closedProxyPort": 52832,
+          "browserIPv6LocalRouteLookupsWithoutDatagrams": 8,
+          "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+        }
+      ]
+    },
+    "scratch": {
+      "browserExecutable": {
+        "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+        "requiredVersion": "158.0.8127.88"
+      },
+      "locks": [
+        {
+          "browserLock": {
+            "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+            "offset": 0,
+            "length": 1,
+            "waitStarted": "2026-11-28T13:13:32.341+00:00",
+            "maxWaitSeconds": 75,
+            "acquired": "2026-11-28T13:13:32.341+00:00",
+            "waitSeconds": 0.0,
+            "released": "2026-11-28T13:13:42.145+00:00"
+          }
+        }
+      ],
+      "allowedMethods": {
+        "GET": 586
+      },
+      "blocked": {
+        "GET /assets/analytics-choice.z_NPeNQQ.js [script]": 14
+      },
+      "netEndpoints": [
+        {
+          "target": 52987,
+          "sink": 16413,
+          "events": [
+            {
+              "type": "UDP_CONNECT",
+              "key": "address",
+              "address": "[2001:4860:4860::8888]:443",
+              "events": 7
+            },
+            {
+              "type": "TCP_CONNECT",
+              "key": "address_list",
+              "address": "['127.0.0.1:16413']",
+              "events": 63
+            },
+            {
+              "type": "TCP_CONNECT_ATTEMPT",
+              "key": "address",
+              "address": "127.0.0.1:16413",
+              "events": 63
+            },
+            {
+              "type": "TCP_CONNECT",
+              "key": "address_list",
+              "address": "['127.0.0.1:52987']",
+              "events": 58
+            },
+            {
+              "type": "TCP_CONNECT_ATTEMPT",
+              "key": "address",
+              "address": "127.0.0.1:52987",
+              "events": 58
+            },
+            {
+              "type": "TCP_CONNECT",
+              "key": "remote_address",
+              "address": "127.0.0.1:52987",
+              "events": 51
+            }
+          ]
+        }
+      ],
+      "chromiumRouteProbes": [
+        {
+          "sources": [
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 14,
+              "params": {
+                "source_dependency": {
+                  "id": 13,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 14,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 14,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 14,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 14,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 367,
+              "params": {
+                "source_dependency": {
+                  "id": 366,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 367,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 367,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 367,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 367,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 865,
+              "params": {
+                "source_dependency": {
+                  "id": 864,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 865,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 865,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 865,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 865,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 1274,
+              "params": {
+                "source_dependency": {
+                  "id": 1273,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 1274,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 1274,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 1274,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 1274,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 1696,
+              "params": {
+                "source_dependency": {
+                  "id": 1695,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 1696,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 1696,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 1696,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 1696,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 2088,
+              "params": {
+                "source_dependency": {
+                  "id": 2087,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 2088,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 2088,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 2088,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 2088,
+              "params": {}
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 1,
+              "id": 2643,
+              "params": {
+                "source_dependency": {
+                  "id": 2642,
+                  "type": 49
+                }
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 1,
+              "id": 2643,
+              "params": {
+                "address": "[2001:4860:4860::8888]:443"
+              }
+            },
+            {
+              "type": "UDP_CONNECT",
+              "phase": 2,
+              "id": 2643,
+              "params": {}
+            },
+            {
+              "type": "UDP_LOCAL_ADDRESS",
+              "phase": 0,
+              "id": 2643,
+              "params": {
+                "localAddressAssigned": true
+              }
+            },
+            {
+              "type": "SOCKET_ALIVE",
+              "phase": 2,
+              "id": 2643,
+              "params": {}
+            }
+          ],
+          "udpTrafficEvents": []
+        }
+      ],
+      "socketAudit": [
+        {
+          "ipSocketAttemptEndpoints": [
+            "127.0.0.1:16413",
+            "127.0.0.1:52987"
+          ],
+          "expectedVisitorPort": 52987,
+          "closedProxyPort": 16413,
+          "browserIPv6LocalRouteLookupsWithoutDatagrams": 7,
+          "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+        }
+      ]
+    }
+  },
+  "scope": "Native first featured links; same tab; no form submitted. No performance or consent test.",
+  "comparisons": [
+    {
+      "family": "branding-design",
+      "pass": true
+    },
+    {
+      "family": "websites-ecommerce",
+      "pass": true
+    },
+    {
+      "family": "apps-products",
+      "pass": true
+    },
+    {
+      "family": "marketing-growth",
+      "pass": true
+    },
+    {
+      "family": "animation-video",
+      "pass": true
+    },
+    {
+      "family": "games-experiences",
+      "pass": true
+    },
+    {
+      "family": "ai-automation",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

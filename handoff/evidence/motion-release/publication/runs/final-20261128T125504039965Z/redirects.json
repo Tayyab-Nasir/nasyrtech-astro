@@ -1,0 +1,3191 @@
+{
+ "followed": 0,
+ "historical": 396,
+ "list": {
+  "/about": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/about/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/about/",
+   "observedStatus": 307
+  },
+  "/about/index.html": {
+   "class": "redirect:index",
+   "expectedLocation": "/about/",
+   "expectedStatus": 307,
+   "method": "GET",
+   "observedLocation": "/about/",
+   "observedStatus": 307
+  },
+  "/assistant-inbox": {
+   "class": "redirect:inbox-shell",
+   "expectedLocation": "/assistant-inbox/",
+   "expectedStatus": 308,
+   "method": "HEAD",
+   "observedLocation": "/assistant-inbox/",
+   "observedStatus": 308
+  },
+  "/assistant-inbox/index.html": {
+   "class": "redirect:inbox-index",
+   "expectedLocation": "/assistant-inbox/",
+   "expectedStatus": 308,
+   "method": "HEAD",
+   "observedLocation": "/assistant-inbox/",
+   "observedStatus": 308
+  },
+  "/case-studies": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/",
+   "observedStatus": 307
+  },
+  "/case-studies/animation-cashopera": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/animation-cashopera/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/animation-cashopera/",
+   "observedStatus": 307
+  },
+  "/case-studies/animation-cashopera/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/animation-cashopera/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/animation-cashopera/",
+   "observedStatus": 307
+  },
+  "/case-studies/animation-mediaone": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/animation-mediaone/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/animation-mediaone/",
+   "observedStatus": 307
+  },
+  "/case-studies/animation-mediaone/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/animation-mediaone/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/animation-mediaone/",
+   "observedStatus": 307
+  },
+  "/case-studies/animation-petlea": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/animation-petlea/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/animation-petlea/",
+   "observedStatus": 307
+  },
+  "/case-studies/animation-petlea/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/animation-petlea/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/animation-petlea/",
+   "observedStatus": 307
+  },
+  "/case-studies/animation-philips": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/animation-philips/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/animation-philips/",
+   "observedStatus": 307
+  },
+  "/case-studies/animation-philips/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/animation-philips/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/animation-philips/",
+   "observedStatus": 307
+  },
+  "/case-studies/animation-quality-homes": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/animation-quality-homes/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/animation-quality-homes/",
+   "observedStatus": 307
+  },
+  "/case-studies/animation-quality-homes/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/animation-quality-homes/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/animation-quality-homes/",
+   "observedStatus": 307
+  },
+  "/case-studies/animation-straightsource": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/animation-straightsource/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/animation-straightsource/",
+   "observedStatus": 307
+  },
+  "/case-studies/animation-straightsource/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/animation-straightsource/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/animation-straightsource/",
+   "observedStatus": 307
+  },
+  "/case-studies/boddle": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/boddle/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/boddle/",
+   "observedStatus": 307
+  },
+  "/case-studies/boddle/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/boddle/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/boddle/",
+   "observedStatus": 307
+  },
+  "/case-studies/cdrc": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/cdrc/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/cdrc/",
+   "observedStatus": 307
+  },
+  "/case-studies/cdrc/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/cdrc/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/cdrc/",
+   "observedStatus": 307
+  },
+  "/case-studies/cobra-kai": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/cobra-kai/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/cobra-kai/",
+   "observedStatus": 307
+  },
+  "/case-studies/cobra-kai/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/cobra-kai/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/cobra-kai/",
+   "observedStatus": 307
+  },
+  "/case-studies/email-outreach": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/email-outreach/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/email-outreach/",
+   "observedStatus": 307
+  },
+  "/case-studies/email-outreach/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/email-outreach/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/email-outreach/",
+   "observedStatus": 307
+  },
+  "/case-studies/fastestvpn": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/fastestvpn/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/fastestvpn/",
+   "observedStatus": 307
+  },
+  "/case-studies/fastestvpn/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/fastestvpn/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/fastestvpn/",
+   "observedStatus": 307
+  },
+  "/case-studies/forme": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/forme/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/forme/",
+   "observedStatus": 307
+  },
+  "/case-studies/forme/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/forme/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/forme/",
+   "observedStatus": 307
+  },
+  "/case-studies/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/",
+   "observedStatus": 307
+  },
+  "/case-studies/kinetic": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/kinetic/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/kinetic/",
+   "observedStatus": 307
+  },
+  "/case-studies/kinetic/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/kinetic/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/kinetic/",
+   "observedStatus": 307
+  },
+  "/case-studies/lumen": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/lumen/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/lumen/",
+   "observedStatus": 307
+  },
+  "/case-studies/lumen/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/lumen/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/lumen/",
+   "observedStatus": 307
+  },
+  "/case-studies/nasyrtech": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/nasyrtech/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/nasyrtech/",
+   "observedStatus": 307
+  },
+  "/case-studies/nasyrtech/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/nasyrtech/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/nasyrtech/",
+   "observedStatus": 307
+  },
+  "/case-studies/orbit": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/orbit/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/orbit/",
+   "observedStatus": 307
+  },
+  "/case-studies/orbit/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/orbit/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/orbit/",
+   "observedStatus": 307
+  },
+  "/case-studies/play-shift": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/play-shift/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/play-shift/",
+   "observedStatus": 307
+  },
+  "/case-studies/play-shift/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/play-shift/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/play-shift/",
+   "observedStatus": 307
+  },
+  "/case-studies/pulse": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/pulse/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/pulse/",
+   "observedStatus": 307
+  },
+  "/case-studies/pulse/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/pulse/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/pulse/",
+   "observedStatus": 307
+  },
+  "/case-studies/relay": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/relay/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/relay/",
+   "observedStatus": 307
+  },
+  "/case-studies/relay/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/relay/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/relay/",
+   "observedStatus": 307
+  },
+  "/case-studies/signal": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/signal/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/signal/",
+   "observedStatus": 307
+  },
+  "/case-studies/signal/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/signal/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/signal/",
+   "observedStatus": 307
+  },
+  "/case-studies/tesla-cybertruck": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/tesla-cybertruck/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/tesla-cybertruck/",
+   "observedStatus": 307
+  },
+  "/case-studies/tesla-cybertruck/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/tesla-cybertruck/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/tesla-cybertruck/",
+   "observedStatus": 307
+  },
+  "/case-studies/vora": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/vora/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/vora/",
+   "observedStatus": 307
+  },
+  "/case-studies/vora/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/vora/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/vora/",
+   "observedStatus": 307
+  },
+  "/case-studies/whatsapp-workflow": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/whatsapp-workflow/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/whatsapp-workflow/",
+   "observedStatus": 307
+  },
+  "/case-studies/whatsapp-workflow/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/whatsapp-workflow/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/whatsapp-workflow/",
+   "observedStatus": 307
+  },
+  "/case-studies/zoox": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/case-studies/zoox/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/zoox/",
+   "observedStatus": 307
+  },
+  "/case-studies/zoox/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/case-studies/zoox/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/case-studies/zoox/",
+   "observedStatus": 307
+  },
+  "/contact": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/contact/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/contact/",
+   "observedStatus": 307
+  },
+  "/contact/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/contact/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/contact/",
+   "observedStatus": 307
+  },
+  "/first-workflow": {
+   "class": "redirect:worksheet",
+   "expectedLocation": "/services/workflow-automation/#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/": {
+   "class": "redirect:worksheet",
+   "expectedLocation": "/services/workflow-automation/#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/?keep=a%2Fb&tag=1&tag=2": {
+   "class": "redirect:worksheet",
+   "expectedLocation": "/services/workflow-automation/?keep=a%2Fb&tag=1&tag=2#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?keep=a%2Fb&tag=1&tag=2#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/facebook": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=facebook#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=facebook#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/facebook/": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=facebook#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=facebook#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/facebook/?keep=1": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=facebook#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=facebook#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/ig": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/ig/": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/ig/?keep=1": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/ig?utm_source=old&tag=1&tag=2": {
+   "class": "redirect:existing-campaign-query",
+   "expectedLocation": "/services/workflow-automation/?utm_source=instagram&tag=1&tag=2&utm_campaign=first-workflow&utm_medium=organic_social#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_source=instagram&tag=1&tag=2&utm_campaign=first-workflow&utm_medium=organic_social#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/instagram": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/instagram/": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/instagram/?keep=1": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=instagram#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/linkedin": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/linkedin/": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/linkedin/?keep=1": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/quora": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=quora#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=quora#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/quora/": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=quora#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=quora#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/quora/?keep=1": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=quora#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=quora#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/reddit": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=reddit#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=reddit#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/reddit/": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=reddit#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=reddit#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/reddit/?keep=1": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=reddit#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=reddit#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/stackoverflow": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=stackoverflow#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=stackoverflow#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/stackoverflow/": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=stackoverflow#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=stackoverflow#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/stackoverflow/?keep=1": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=stackoverflow#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=stackoverflow#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/threads": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=threads#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=threads#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/threads/": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=threads#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=threads#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/threads/?keep=1": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=threads#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=threads#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/youtube": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=youtube#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=youtube#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/youtube/": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=youtube#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=youtube#time-savings",
+   "observedStatus": 308
+  },
+  "/first-workflow/youtube/?keep=1": {
+   "class": "redirect:worksheet-campaign",
+   "expectedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=youtube#time-savings",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/workflow-automation/?keep=1&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=youtube#time-savings",
+   "observedStatus": 308
+  },
+  "/game-brief": {
+   "class": "redirect:game-brief",
+   "expectedLocation": "/services/game-ui-ux/#game-interface-brief",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/game-ui-ux/#game-interface-brief",
+   "observedStatus": 308
+  },
+  "/game-brief/": {
+   "class": "redirect:game-brief",
+   "expectedLocation": "/services/game-ui-ux/#game-interface-brief",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/game-ui-ux/#game-interface-brief",
+   "observedStatus": 308
+  },
+  "/game-brief/?utm_source=qa": {
+   "class": "redirect:game-brief",
+   "expectedLocation": "/services/game-ui-ux/?utm_source=qa#game-interface-brief",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/services/game-ui-ux/?utm_source=qa#game-interface-brief",
+   "observedStatus": 308
+  },
+  "/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/",
+   "observedStatus": 307
+  },
+  "/locations": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/locations/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/locations/",
+   "observedStatus": 307
+  },
+  "/locations/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/locations/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/locations/",
+   "observedStatus": 307
+  },
+  "/portfolio": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/portfolio/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/portfolio/",
+   "observedStatus": 307
+  },
+  "/portfolio/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/portfolio/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/portfolio/",
+   "observedStatus": 307
+  },
+  "/pricing": {
+   "class": "redirect:slash",
+   "expectedLocation": "/pricing/",
+   "expectedStatus": 307,
+   "method": "GET",
+   "observedLocation": "/pricing/",
+   "observedStatus": 307
+  },
+  "/pricing/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/pricing/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/pricing/",
+   "observedStatus": 307
+  },
+  "/pricing?package=review": {
+   "class": "redirect:slash-query",
+   "expectedLocation": "/pricing/?package=review",
+   "expectedStatus": 307,
+   "method": "GET",
+   "observedLocation": "/pricing/?package=review",
+   "observedStatus": 307
+  },
+  "/privacy": {
+   "class": "redirect:privacy",
+   "expectedLocation": "{ORIGIN}/privacy-policy/",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "{ORIGIN}/privacy-policy/",
+   "observedStatus": 308
+  },
+  "/privacy-policy": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/privacy-policy/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/privacy-policy/",
+   "observedStatus": 307
+  },
+  "/privacy-policy/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/privacy-policy/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/privacy-policy/",
+   "observedStatus": 307
+  },
+  "/privacy/": {
+   "class": "redirect:privacy",
+   "expectedLocation": "{ORIGIN}/privacy-policy/",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "{ORIGIN}/privacy-policy/",
+   "observedStatus": 308
+  },
+  "/privacy?keep=1": {
+   "class": "redirect:privacy-drops-query",
+   "expectedLocation": "{ORIGIN}/privacy-policy/",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "{ORIGIN}/privacy-policy/",
+   "observedStatus": 308
+  },
+  "/resources": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/resources/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/",
+   "observedStatus": 307
+  },
+  "/resources/animated-explainer-brief": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/resources/animated-explainer-brief/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/animated-explainer-brief/",
+   "observedStatus": 307
+  },
+  "/resources/animated-explainer-brief/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/resources/animated-explainer-brief/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/animated-explainer-brief/",
+   "observedStatus": 307
+  },
+  "/resources/choose-first-workflow-automation": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/resources/choose-first-workflow-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/choose-first-workflow-automation/",
+   "observedStatus": 307
+  },
+  "/resources/choose-first-workflow-automation/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/resources/choose-first-workflow-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/choose-first-workflow-automation/",
+   "observedStatus": 307
+  },
+  "/resources/game-hud-handoff": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/resources/game-hud-handoff/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/game-hud-handoff/",
+   "observedStatus": 307
+  },
+  "/resources/game-hud-handoff/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/resources/game-hud-handoff/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/game-hud-handoff/",
+   "observedStatus": 307
+  },
+  "/resources/gtm-engineering-sales-sequences": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/resources/gtm-engineering-sales-sequences/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/gtm-engineering-sales-sequences/",
+   "observedStatus": 307
+  },
+  "/resources/gtm-engineering-sales-sequences/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/resources/gtm-engineering-sales-sequences/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/gtm-engineering-sales-sequences/",
+   "observedStatus": 307
+  },
+  "/resources/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/resources/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/",
+   "observedStatus": 307
+  },
+  "/resources/regional-launch-checklist": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/resources/regional-launch-checklist/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/regional-launch-checklist/",
+   "observedStatus": 307
+  },
+  "/resources/regional-launch-checklist/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/resources/regional-launch-checklist/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/regional-launch-checklist/",
+   "observedStatus": 307
+  },
+  "/resources/sports-club-website-redesign": {
+   "class": "redirect:current-article",
+   "expectedLocation": "/resources/sports-club-website-redesign/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/sports-club-website-redesign/",
+   "observedStatus": 307
+  },
+  "/resources/sports-club-website-redesign/index.html": {
+   "class": "redirect:current-article",
+   "expectedLocation": "/resources/sports-club-website-redesign/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/sports-club-website-redesign/",
+   "observedStatus": 307
+  },
+  "/resources/tourism-website-redesign": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/resources/tourism-website-redesign/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/tourism-website-redesign/",
+   "observedStatus": 307
+  },
+  "/resources/tourism-website-redesign/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/resources/tourism-website-redesign/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/tourism-website-redesign/",
+   "observedStatus": 307
+  },
+  "/resources/website-enquiry-handoff": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/resources/website-enquiry-handoff/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/website-enquiry-handoff/",
+   "observedStatus": 307
+  },
+  "/resources/website-enquiry-handoff/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/resources/website-enquiry-handoff/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/website-enquiry-handoff/",
+   "observedStatus": 307
+  },
+  "/resources/website-redesign-handover": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/resources/website-redesign-handover/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/website-redesign-handover/",
+   "observedStatus": 307
+  },
+  "/resources/website-redesign-handover/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/resources/website-redesign-handover/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/resources/website-redesign-handover/",
+   "observedStatus": 307
+  },
+  "/service-areas": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/",
+   "observedStatus": 307
+  },
+  "/service-areas/abu-dhabi": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/abu-dhabi/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/abu-dhabi/",
+   "observedStatus": 307
+  },
+  "/service-areas/abu-dhabi/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/abu-dhabi/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/abu-dhabi/",
+   "observedStatus": 307
+  },
+  "/service-areas/austin": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/austin/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/austin/",
+   "observedStatus": 307
+  },
+  "/service-areas/austin/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/austin/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/austin/",
+   "observedStatus": 307
+  },
+  "/service-areas/bangkok": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/bangkok/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/bangkok/",
+   "observedStatus": 307
+  },
+  "/service-areas/bangkok/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/bangkok/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/bangkok/",
+   "observedStatus": 307
+  },
+  "/service-areas/birmingham": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/birmingham/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/birmingham/",
+   "observedStatus": 307
+  },
+  "/service-areas/birmingham/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/birmingham/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/birmingham/",
+   "observedStatus": 307
+  },
+  "/service-areas/boston": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/boston/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/boston/",
+   "observedStatus": 307
+  },
+  "/service-areas/boston/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/boston/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/boston/",
+   "observedStatus": 307
+  },
+  "/service-areas/brisbane": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/brisbane/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/brisbane/",
+   "observedStatus": 307
+  },
+  "/service-areas/brisbane/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/brisbane/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/brisbane/",
+   "observedStatus": 307
+  },
+  "/service-areas/calgary": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/calgary/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/calgary/",
+   "observedStatus": 307
+  },
+  "/service-areas/calgary/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/calgary/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/calgary/",
+   "observedStatus": 307
+  },
+  "/service-areas/chicago": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/chicago/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/chicago/",
+   "observedStatus": 307
+  },
+  "/service-areas/chicago/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/chicago/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/chicago/",
+   "observedStatus": 307
+  },
+  "/service-areas/dallas": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/dallas/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/dallas/",
+   "observedStatus": 307
+  },
+  "/service-areas/dallas/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/dallas/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/dallas/",
+   "observedStatus": 307
+  },
+  "/service-areas/denver": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/denver/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/denver/",
+   "observedStatus": 307
+  },
+  "/service-areas/denver/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/denver/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/denver/",
+   "observedStatus": 307
+  },
+  "/service-areas/doha": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/doha/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/doha/",
+   "observedStatus": 307
+  },
+  "/service-areas/doha/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/doha/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/doha/",
+   "observedStatus": 307
+  },
+  "/service-areas/dubai": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/dubai/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/dubai/",
+   "observedStatus": 307
+  },
+  "/service-areas/dubai/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/dubai/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/dubai/",
+   "observedStatus": 307
+  },
+  "/service-areas/edinburgh": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/edinburgh/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/edinburgh/",
+   "observedStatus": 307
+  },
+  "/service-areas/edinburgh/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/edinburgh/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/edinburgh/",
+   "observedStatus": 307
+  },
+  "/service-areas/george-town": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/george-town/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/george-town/",
+   "observedStatus": 307
+  },
+  "/service-areas/george-town/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/george-town/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/george-town/",
+   "observedStatus": 307
+  },
+  "/service-areas/ho-chi-minh-city": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/ho-chi-minh-city/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/ho-chi-minh-city/",
+   "observedStatus": 307
+  },
+  "/service-areas/ho-chi-minh-city/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/ho-chi-minh-city/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/ho-chi-minh-city/",
+   "observedStatus": 307
+  },
+  "/service-areas/houston": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/houston/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/houston/",
+   "observedStatus": 307
+  },
+  "/service-areas/houston/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/houston/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/houston/",
+   "observedStatus": 307
+  },
+  "/service-areas/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/",
+   "observedStatus": 307
+  },
+  "/service-areas/jakarta": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/jakarta/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/jakarta/",
+   "observedStatus": 307
+  },
+  "/service-areas/jakarta/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/jakarta/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/jakarta/",
+   "observedStatus": 307
+  },
+  "/service-areas/jeddah": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/jeddah/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/jeddah/",
+   "observedStatus": 307
+  },
+  "/service-areas/jeddah/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/jeddah/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/jeddah/",
+   "observedStatus": 307
+  },
+  "/service-areas/kuala-lumpur": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/kuala-lumpur/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/kuala-lumpur/",
+   "observedStatus": 307
+  },
+  "/service-areas/kuala-lumpur/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/kuala-lumpur/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/kuala-lumpur/",
+   "observedStatus": 307
+  },
+  "/service-areas/kuwait-city": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/kuwait-city/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/kuwait-city/",
+   "observedStatus": 307
+  },
+  "/service-areas/kuwait-city/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/kuwait-city/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/kuwait-city/",
+   "observedStatus": 307
+  },
+  "/service-areas/london": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/london/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/london/",
+   "observedStatus": 307
+  },
+  "/service-areas/london/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/london/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/london/",
+   "observedStatus": 307
+  },
+  "/service-areas/los-angeles": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/los-angeles/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/los-angeles/",
+   "observedStatus": 307
+  },
+  "/service-areas/los-angeles/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/los-angeles/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/los-angeles/",
+   "observedStatus": 307
+  },
+  "/service-areas/manama": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/manama/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/manama/",
+   "observedStatus": 307
+  },
+  "/service-areas/manama/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/manama/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/manama/",
+   "observedStatus": 307
+  },
+  "/service-areas/manchester": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/manchester/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/manchester/",
+   "observedStatus": 307
+  },
+  "/service-areas/manchester/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/manchester/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/manchester/",
+   "observedStatus": 307
+  },
+  "/service-areas/manila": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/manila/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/manila/",
+   "observedStatus": 307
+  },
+  "/service-areas/manila/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/manila/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/manila/",
+   "observedStatus": 307
+  },
+  "/service-areas/melbourne": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/melbourne/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/melbourne/",
+   "observedStatus": 307
+  },
+  "/service-areas/melbourne/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/melbourne/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/melbourne/",
+   "observedStatus": 307
+  },
+  "/service-areas/miami": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/miami/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/miami/",
+   "observedStatus": 307
+  },
+  "/service-areas/miami/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/miami/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/miami/",
+   "observedStatus": 307
+  },
+  "/service-areas/montreal": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/montreal/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/montreal/",
+   "observedStatus": 307
+  },
+  "/service-areas/montreal/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/montreal/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/montreal/",
+   "observedStatus": 307
+  },
+  "/service-areas/muscat": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/muscat/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/muscat/",
+   "observedStatus": 307
+  },
+  "/service-areas/muscat/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/muscat/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/muscat/",
+   "observedStatus": 307
+  },
+  "/service-areas/new-york": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/new-york/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/new-york/",
+   "observedStatus": 307
+  },
+  "/service-areas/new-york/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/new-york/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/new-york/",
+   "observedStatus": 307
+  },
+  "/service-areas/ottawa": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/ottawa/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/ottawa/",
+   "observedStatus": 307
+  },
+  "/service-areas/ottawa/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/ottawa/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/ottawa/",
+   "observedStatus": 307
+  },
+  "/service-areas/perth": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/perth/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/perth/",
+   "observedStatus": 307
+  },
+  "/service-areas/perth/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/perth/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/perth/",
+   "observedStatus": 307
+  },
+  "/service-areas/riyadh": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/riyadh/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/riyadh/",
+   "observedStatus": 307
+  },
+  "/service-areas/riyadh/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/riyadh/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/riyadh/",
+   "observedStatus": 307
+  },
+  "/service-areas/san-francisco": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/san-francisco/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/san-francisco/",
+   "observedStatus": 307
+  },
+  "/service-areas/san-francisco/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/san-francisco/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/san-francisco/",
+   "observedStatus": 307
+  },
+  "/service-areas/seattle": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/seattle/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/seattle/",
+   "observedStatus": 307
+  },
+  "/service-areas/seattle/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/seattle/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/seattle/",
+   "observedStatus": 307
+  },
+  "/service-areas/sheridan": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/sheridan/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/sheridan/",
+   "observedStatus": 307
+  },
+  "/service-areas/sheridan/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/sheridan/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/sheridan/",
+   "observedStatus": 307
+  },
+  "/service-areas/singapore": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/singapore/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/singapore/",
+   "observedStatus": 307
+  },
+  "/service-areas/singapore/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/singapore/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/singapore/",
+   "observedStatus": 307
+  },
+  "/service-areas/sydney": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/sydney/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/sydney/",
+   "observedStatus": 307
+  },
+  "/service-areas/sydney/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/sydney/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/sydney/",
+   "observedStatus": 307
+  },
+  "/service-areas/toronto": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/toronto/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/toronto/",
+   "observedStatus": 307
+  },
+  "/service-areas/toronto/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/toronto/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/toronto/",
+   "observedStatus": 307
+  },
+  "/service-areas/vancouver": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/vancouver/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/vancouver/",
+   "observedStatus": 307
+  },
+  "/service-areas/vancouver/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/vancouver/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/vancouver/",
+   "observedStatus": 307
+  },
+  "/service-areas/washington-dc": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/service-areas/washington-dc/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/washington-dc/",
+   "observedStatus": 307
+  },
+  "/service-areas/washington-dc/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/service-areas/washington-dc/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/service-areas/washington-dc/",
+   "observedStatus": 307
+  },
+  "/services": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/",
+   "observedStatus": 307
+  },
+  "/services/2d-animation": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/2d-animation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/2d-animation/",
+   "observedStatus": 307
+  },
+  "/services/2d-animation/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/2d-animation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/2d-animation/",
+   "observedStatus": 307
+  },
+  "/services/3d-explainer-videos": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/3d-explainer-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/3d-explainer-videos/",
+   "observedStatus": 307
+  },
+  "/services/3d-explainer-videos/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/3d-explainer-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/3d-explainer-videos/",
+   "observedStatus": 307
+  },
+  "/services/3d-product-animation": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/3d-product-animation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/3d-product-animation/",
+   "observedStatus": 307
+  },
+  "/services/3d-product-animation/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/3d-product-animation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/3d-product-animation/",
+   "observedStatus": 307
+  },
+  "/services/ad-creative": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ad-creative/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ad-creative/",
+   "observedStatus": 307
+  },
+  "/services/ad-creative/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ad-creative/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ad-creative/",
+   "observedStatus": 307
+  },
+  "/services/ai-assistants": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ai-assistants/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ai-assistants/",
+   "observedStatus": 307
+  },
+  "/services/ai-assistants/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ai-assistants/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ai-assistants/",
+   "observedStatus": 307
+  },
+  "/services/ai-automation": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ai-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ai-automation/",
+   "observedStatus": 307
+  },
+  "/services/ai-automation/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ai-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ai-automation/",
+   "observedStatus": 307
+  },
+  "/services/ai-avatar-videos": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ai-avatar-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ai-avatar-videos/",
+   "observedStatus": 307
+  },
+  "/services/ai-avatar-videos/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ai-avatar-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ai-avatar-videos/",
+   "observedStatus": 307
+  },
+  "/services/ai-chatbots": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ai-chatbots/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ai-chatbots/",
+   "observedStatus": 307
+  },
+  "/services/ai-chatbots-voice-agents": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ai-chatbots-voice-agents/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ai-chatbots-voice-agents/",
+   "observedStatus": 307
+  },
+  "/services/ai-chatbots-voice-agents/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ai-chatbots-voice-agents/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ai-chatbots-voice-agents/",
+   "observedStatus": 307
+  },
+  "/services/ai-chatbots/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ai-chatbots/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ai-chatbots/",
+   "observedStatus": 307
+  },
+  "/services/ai-voice-agents": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ai-voice-agents/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ai-voice-agents/",
+   "observedStatus": 307
+  },
+  "/services/ai-voice-agents/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ai-voice-agents/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ai-voice-agents/",
+   "observedStatus": 307
+  },
+  "/services/animated-commercials": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/animated-commercials/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/animated-commercials/",
+   "observedStatus": 307
+  },
+  "/services/animated-commercials/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/animated-commercials/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/animated-commercials/",
+   "observedStatus": 307
+  },
+  "/services/animated-explainer-videos": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/animated-explainer-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/animated-explainer-videos/",
+   "observedStatus": 307
+  },
+  "/services/animated-explainer-videos/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/animated-explainer-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/animated-explainer-videos/",
+   "observedStatus": 307
+  },
+  "/services/animation-video": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/animation-video/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/animation-video/",
+   "observedStatus": 307
+  },
+  "/services/animation-video/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/animation-video/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/animation-video/",
+   "observedStatus": 307
+  },
+  "/services/api-integrations": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/api-integrations/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/api-integrations/",
+   "observedStatus": 307
+  },
+  "/services/api-integrations/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/api-integrations/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/api-integrations/",
+   "observedStatus": 307
+  },
+  "/services/app-testing": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/app-testing/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/app-testing/",
+   "observedStatus": 307
+  },
+  "/services/app-testing/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/app-testing/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/app-testing/",
+   "observedStatus": 307
+  },
+  "/services/apps-products": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/apps-products/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/apps-products/",
+   "observedStatus": 307
+  },
+  "/services/apps-products/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/apps-products/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/apps-products/",
+   "observedStatus": 307
+  },
+  "/services/art-direction": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/art-direction/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/art-direction/",
+   "observedStatus": 307
+  },
+  "/services/art-direction/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/art-direction/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/art-direction/",
+   "observedStatus": 307
+  },
+  "/services/brand-guidelines": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/brand-guidelines/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/brand-guidelines/",
+   "observedStatus": 307
+  },
+  "/services/brand-guidelines/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/brand-guidelines/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/brand-guidelines/",
+   "observedStatus": 307
+  },
+  "/services/brand-identity": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/brand-identity/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/brand-identity/",
+   "observedStatus": 307
+  },
+  "/services/brand-identity/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/brand-identity/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/brand-identity/",
+   "observedStatus": 307
+  },
+  "/services/brand-strategy": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/brand-strategy/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/brand-strategy/",
+   "observedStatus": 307
+  },
+  "/services/brand-strategy/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/brand-strategy/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/brand-strategy/",
+   "observedStatus": 307
+  },
+  "/services/branding-design": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/branding-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/branding-design/",
+   "observedStatus": 307
+  },
+  "/services/branding-design/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/branding-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/branding-design/",
+   "observedStatus": 307
+  },
+  "/services/brochure-design": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/brochure-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/brochure-design/",
+   "observedStatus": 307
+  },
+  "/services/brochure-design/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/brochure-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/brochure-design/",
+   "observedStatus": 307
+  },
+  "/services/browser-games": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/browser-games/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/browser-games/",
+   "observedStatus": 307
+  },
+  "/services/browser-games/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/browser-games/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/browser-games/",
+   "observedStatus": 307
+  },
+  "/services/business-process-automation": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/business-process-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/business-process-automation/",
+   "observedStatus": 307
+  },
+  "/services/business-process-automation/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/business-process-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/business-process-automation/",
+   "observedStatus": 307
+  },
+  "/services/campaign-optimization": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/campaign-optimization/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/campaign-optimization/",
+   "observedStatus": 307
+  },
+  "/services/campaign-optimization/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/campaign-optimization/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/campaign-optimization/",
+   "observedStatus": 307
+  },
+  "/services/cold-outreach": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/cold-outreach/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/cold-outreach/",
+   "observedStatus": 307
+  },
+  "/services/cold-outreach/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/cold-outreach/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/cold-outreach/",
+   "observedStatus": 307
+  },
+  "/services/content-management": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/content-management/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/content-management/",
+   "observedStatus": 307
+  },
+  "/services/content-management/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/content-management/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/content-management/",
+   "observedStatus": 307
+  },
+  "/services/content-strategy": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/content-strategy/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/content-strategy/",
+   "observedStatus": 307
+  },
+  "/services/content-strategy/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/content-strategy/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/content-strategy/",
+   "observedStatus": 307
+  },
+  "/services/conversion-optimization": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/conversion-optimization/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/conversion-optimization/",
+   "observedStatus": 307
+  },
+  "/services/conversion-optimization/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/conversion-optimization/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/conversion-optimization/",
+   "observedStatus": 307
+  },
+  "/services/custom-ai-solutions": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/custom-ai-solutions/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/custom-ai-solutions/",
+   "observedStatus": 307
+  },
+  "/services/custom-ai-solutions/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/custom-ai-solutions/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/custom-ai-solutions/",
+   "observedStatus": 307
+  },
+  "/services/customer-support-workflows": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/customer-support-workflows/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/customer-support-workflows/",
+   "observedStatus": 307
+  },
+  "/services/customer-support-workflows/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/customer-support-workflows/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/customer-support-workflows/",
+   "observedStatus": 307
+  },
+  "/services/dashboard-development": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/dashboard-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/dashboard-development/",
+   "observedStatus": 307
+  },
+  "/services/dashboard-development/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/dashboard-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/dashboard-development/",
+   "observedStatus": 307
+  },
+  "/services/data-synchronization": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/data-synchronization/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/data-synchronization/",
+   "observedStatus": 307
+  },
+  "/services/data-synchronization/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/data-synchronization/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/data-synchronization/",
+   "observedStatus": 307
+  },
+  "/services/design-systems": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/design-systems/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/design-systems/",
+   "observedStatus": 307
+  },
+  "/services/design-systems/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/design-systems/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/design-systems/",
+   "observedStatus": 307
+  },
+  "/services/ebay-store-design": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ebay-store-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ebay-store-design/",
+   "observedStatus": 307
+  },
+  "/services/ebay-store-design/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ebay-store-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ebay-store-design/",
+   "observedStatus": 307
+  },
+  "/services/ecommerce-automation": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ecommerce-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ecommerce-automation/",
+   "observedStatus": 307
+  },
+  "/services/ecommerce-automation/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ecommerce-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ecommerce-automation/",
+   "observedStatus": 307
+  },
+  "/services/ecommerce-product-pages": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ecommerce-product-pages/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ecommerce-product-pages/",
+   "observedStatus": 307
+  },
+  "/services/ecommerce-product-pages/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ecommerce-product-pages/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ecommerce-product-pages/",
+   "observedStatus": 307
+  },
+  "/services/email-marketing": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/email-marketing/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/email-marketing/",
+   "observedStatus": 307
+  },
+  "/services/email-marketing/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/email-marketing/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/email-marketing/",
+   "observedStatus": 307
+  },
+  "/services/explainer-videos-toronto": {
+   "class": "redirect:toronto",
+   "expectedLocation": "/service-areas/toronto/#animation",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/service-areas/toronto/#animation",
+   "observedStatus": 308
+  },
+  "/services/explainer-videos-toronto/": {
+   "class": "redirect:toronto",
+   "expectedLocation": "/service-areas/toronto/#animation",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/service-areas/toronto/#animation",
+   "observedStatus": 308
+  },
+  "/services/explainer-videos-toronto/?source=qa": {
+   "class": "redirect:toronto",
+   "expectedLocation": "/service-areas/toronto/?source=qa#animation",
+   "expectedStatus": 308,
+   "method": "GET",
+   "observedLocation": "/service-areas/toronto/?source=qa#animation",
+   "observedStatus": 308
+  },
+  "/services/flutter-app-development": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/flutter-app-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/flutter-app-development/",
+   "observedStatus": 307
+  },
+  "/services/flutter-app-development/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/flutter-app-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/flutter-app-development/",
+   "observedStatus": 307
+  },
+  "/services/game-concepts": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/game-concepts/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/game-concepts/",
+   "observedStatus": 307
+  },
+  "/services/game-concepts/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/game-concepts/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/game-concepts/",
+   "observedStatus": 307
+  },
+  "/services/game-development": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/game-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/game-development/",
+   "observedStatus": 307
+  },
+  "/services/game-development/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/game-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/game-development/",
+   "observedStatus": 307
+  },
+  "/services/game-prototypes": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/game-prototypes/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/game-prototypes/",
+   "observedStatus": 307
+  },
+  "/services/game-prototypes/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/game-prototypes/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/game-prototypes/",
+   "observedStatus": 307
+  },
+  "/services/game-testing": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/game-testing/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/game-testing/",
+   "observedStatus": 307
+  },
+  "/services/game-testing/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/game-testing/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/game-testing/",
+   "observedStatus": 307
+  },
+  "/services/game-ui-ux": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/game-ui-ux/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/game-ui-ux/",
+   "observedStatus": 307
+  },
+  "/services/game-ui-ux/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/game-ui-ux/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/game-ui-ux/",
+   "observedStatus": 307
+  },
+  "/services/gameplay-design": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/gameplay-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/gameplay-design/",
+   "observedStatus": 307
+  },
+  "/services/gameplay-design/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/gameplay-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/gameplay-design/",
+   "observedStatus": 307
+  },
+  "/services/games-experiences": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/games-experiences/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/games-experiences/",
+   "observedStatus": 307
+  },
+  "/services/games-experiences/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/games-experiences/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/games-experiences/",
+   "observedStatus": 307
+  },
+  "/services/gamification": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/gamification/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/gamification/",
+   "observedStatus": 307
+  },
+  "/services/gamification/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/gamification/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/gamification/",
+   "observedStatus": 307
+  },
+  "/services/generative-ai-development": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/generative-ai-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/generative-ai-development/",
+   "observedStatus": 307
+  },
+  "/services/generative-ai-development/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/generative-ai-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/generative-ai-development/",
+   "observedStatus": 307
+  },
+  "/services/go-to-market": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/go-to-market/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/go-to-market/",
+   "observedStatus": 307
+  },
+  "/services/go-to-market/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/go-to-market/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/go-to-market/",
+   "observedStatus": 307
+  },
+  "/services/google-ads-ppc": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/google-ads-ppc/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/google-ads-ppc/",
+   "observedStatus": 307
+  },
+  "/services/google-ads-ppc/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/google-ads-ppc/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/google-ads-ppc/",
+   "observedStatus": 307
+  },
+  "/services/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/",
+   "observedStatus": 307
+  },
+  "/services/interactive-prototypes": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/interactive-prototypes/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/interactive-prototypes/",
+   "observedStatus": 307
+  },
+  "/services/interactive-prototypes/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/interactive-prototypes/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/interactive-prototypes/",
+   "observedStatus": 307
+  },
+  "/services/inventory-automation": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/inventory-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/inventory-automation/",
+   "observedStatus": 307
+  },
+  "/services/inventory-automation/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/inventory-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/inventory-automation/",
+   "observedStatus": 307
+  },
+  "/services/ios-android-apps": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ios-android-apps/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ios-android-apps/",
+   "observedStatus": 307
+  },
+  "/services/ios-android-apps/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ios-android-apps/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ios-android-apps/",
+   "observedStatus": 307
+  },
+  "/services/landing-page-design": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/landing-page-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/landing-page-design/",
+   "observedStatus": 307
+  },
+  "/services/landing-page-design/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/landing-page-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/landing-page-design/",
+   "observedStatus": 307
+  },
+  "/services/lead-generation": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/lead-generation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/lead-generation/",
+   "observedStatus": 307
+  },
+  "/services/lead-generation/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/lead-generation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/lead-generation/",
+   "observedStatus": 307
+  },
+  "/services/logo-design": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/logo-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/logo-design/",
+   "observedStatus": 307
+  },
+  "/services/logo-design/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/logo-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/logo-design/",
+   "observedStatus": 307
+  },
+  "/services/marketing-growth": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/marketing-growth/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/marketing-growth/",
+   "observedStatus": 307
+  },
+  "/services/marketing-growth/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/marketing-growth/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/marketing-growth/",
+   "observedStatus": 307
+  },
+  "/services/merchandise-design": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/merchandise-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/merchandise-design/",
+   "observedStatus": 307
+  },
+  "/services/merchandise-design/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/merchandise-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/merchandise-design/",
+   "observedStatus": 307
+  },
+  "/services/mobile-app-development": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/mobile-app-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/mobile-app-development/",
+   "observedStatus": 307
+  },
+  "/services/mobile-app-development/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/mobile-app-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/mobile-app-development/",
+   "observedStatus": 307
+  },
+  "/services/mobile-games": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/mobile-games/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/mobile-games/",
+   "observedStatus": 307
+  },
+  "/services/mobile-games/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/mobile-games/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/mobile-games/",
+   "observedStatus": 307
+  },
+  "/services/motion-graphics": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/motion-graphics/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/motion-graphics/",
+   "observedStatus": 307
+  },
+  "/services/motion-graphics/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/motion-graphics/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/motion-graphics/",
+   "observedStatus": 307
+  },
+  "/services/packaging-design": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/packaging-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/packaging-design/",
+   "observedStatus": 307
+  },
+  "/services/packaging-design/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/packaging-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/packaging-design/",
+   "observedStatus": 307
+  },
+  "/services/paid-social": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/paid-social/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/paid-social/",
+   "observedStatus": 307
+  },
+  "/services/paid-social/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/paid-social/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/paid-social/",
+   "observedStatus": 307
+  },
+  "/services/playable-brand-experiences": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/playable-brand-experiences/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/playable-brand-experiences/",
+   "observedStatus": 307
+  },
+  "/services/playable-brand-experiences/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/playable-brand-experiences/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/playable-brand-experiences/",
+   "observedStatus": 307
+  },
+  "/services/print-stationery": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/print-stationery/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/print-stationery/",
+   "observedStatus": 307
+  },
+  "/services/print-stationery/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/print-stationery/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/print-stationery/",
+   "observedStatus": 307
+  },
+  "/services/product-demo-videos": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/product-demo-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/product-demo-videos/",
+   "observedStatus": 307
+  },
+  "/services/product-demo-videos/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/product-demo-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/product-demo-videos/",
+   "observedStatus": 307
+  },
+  "/services/product-discovery": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/product-discovery/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/product-discovery/",
+   "observedStatus": 307
+  },
+  "/services/product-discovery/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/product-discovery/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/product-discovery/",
+   "observedStatus": 307
+  },
+  "/services/promotional-videos": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/promotional-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/promotional-videos/",
+   "observedStatus": 307
+  },
+  "/services/promotional-videos/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/promotional-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/promotional-videos/",
+   "observedStatus": 307
+  },
+  "/services/saas-development": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/saas-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/saas-development/",
+   "observedStatus": 307
+  },
+  "/services/saas-development/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/saas-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/saas-development/",
+   "observedStatus": 307
+  },
+  "/services/saas-product-videos": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/saas-product-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/saas-product-videos/",
+   "observedStatus": 307
+  },
+  "/services/saas-product-videos/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/saas-product-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/saas-product-videos/",
+   "observedStatus": 307
+  },
+  "/services/seo": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/seo/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/seo/",
+   "observedStatus": 307
+  },
+  "/services/seo/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/seo/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/seo/",
+   "observedStatus": 307
+  },
+  "/services/shopify-development": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/shopify-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/shopify-development/",
+   "observedStatus": 307
+  },
+  "/services/shopify-development/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/shopify-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/shopify-development/",
+   "observedStatus": 307
+  },
+  "/services/social-media-brand-assets": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/social-media-brand-assets/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/social-media-brand-assets/",
+   "observedStatus": 307
+  },
+  "/services/social-media-brand-assets/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/social-media-brand-assets/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/social-media-brand-assets/",
+   "observedStatus": 307
+  },
+  "/services/social-media-management": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/social-media-management/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/social-media-management/",
+   "observedStatus": 307
+  },
+  "/services/social-media-management/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/social-media-management/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/social-media-management/",
+   "observedStatus": 307
+  },
+  "/services/social-media-marketing": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/social-media-marketing/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/social-media-marketing/",
+   "observedStatus": 307
+  },
+  "/services/social-media-marketing/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/social-media-marketing/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/social-media-marketing/",
+   "observedStatus": 307
+  },
+  "/services/social-video-ads": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/social-video-ads/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/social-video-ads/",
+   "observedStatus": 307
+  },
+  "/services/social-video-ads/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/social-video-ads/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/social-video-ads/",
+   "observedStatus": 307
+  },
+  "/services/store-integrations": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/store-integrations/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/store-integrations/",
+   "observedStatus": 307
+  },
+  "/services/store-integrations/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/store-integrations/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/store-integrations/",
+   "observedStatus": 307
+  },
+  "/services/technical-seo": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/technical-seo/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/technical-seo/",
+   "observedStatus": 307
+  },
+  "/services/technical-seo/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/technical-seo/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/technical-seo/",
+   "observedStatus": 307
+  },
+  "/services/ugc-ad-creative": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ugc-ad-creative/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ugc-ad-creative/",
+   "observedStatus": 307
+  },
+  "/services/ugc-ad-creative/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ugc-ad-creative/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ugc-ad-creative/",
+   "observedStatus": 307
+  },
+  "/services/ui-ux-design": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/ui-ux-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ui-ux-design/",
+   "observedStatus": 307
+  },
+  "/services/ui-ux-design/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/ui-ux-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/ui-ux-design/",
+   "observedStatus": 307
+  },
+  "/services/walmart-store-design": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/walmart-store-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/walmart-store-design/",
+   "observedStatus": 307
+  },
+  "/services/walmart-store-design/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/walmart-store-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/walmart-store-design/",
+   "observedStatus": 307
+  },
+  "/services/web-app-development": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/web-app-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/web-app-development/",
+   "observedStatus": 307
+  },
+  "/services/web-app-development/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/web-app-development/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/web-app-development/",
+   "observedStatus": 307
+  },
+  "/services/webgl-threejs": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/webgl-threejs/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/webgl-threejs/",
+   "observedStatus": 307
+  },
+  "/services/webgl-threejs/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/webgl-threejs/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/webgl-threejs/",
+   "observedStatus": 307
+  },
+  "/services/website-design": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/website-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/website-design/",
+   "observedStatus": 307
+  },
+  "/services/website-design/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/website-design/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/website-design/",
+   "observedStatus": 307
+  },
+  "/services/website-performance": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/website-performance/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/website-performance/",
+   "observedStatus": 307
+  },
+  "/services/website-performance/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/website-performance/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/website-performance/",
+   "observedStatus": 307
+  },
+  "/services/websites-ecommerce": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/websites-ecommerce/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/websites-ecommerce/",
+   "observedStatus": 307
+  },
+  "/services/websites-ecommerce/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/websites-ecommerce/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/websites-ecommerce/",
+   "observedStatus": 307
+  },
+  "/services/whatsapp-automation": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/whatsapp-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/whatsapp-automation/",
+   "observedStatus": 307
+  },
+  "/services/whatsapp-automation/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/whatsapp-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/whatsapp-automation/",
+   "observedStatus": 307
+  },
+  "/services/whatsapp-bots": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/whatsapp-bots/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/whatsapp-bots/",
+   "observedStatus": 307
+  },
+  "/services/whatsapp-bots/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/whatsapp-bots/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/whatsapp-bots/",
+   "observedStatus": 307
+  },
+  "/services/whiteboard-animation": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/whiteboard-animation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/whiteboard-animation/",
+   "observedStatus": 307
+  },
+  "/services/whiteboard-animation/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/whiteboard-animation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/whiteboard-animation/",
+   "observedStatus": 307
+  },
+  "/services/whiteboard-explainer-videos": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/whiteboard-explainer-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/whiteboard-explainer-videos/",
+   "observedStatus": 307
+  },
+  "/services/whiteboard-explainer-videos/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/whiteboard-explainer-videos/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/whiteboard-explainer-videos/",
+   "observedStatus": 307
+  },
+  "/services/wordpress-webflow": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/wordpress-webflow/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/wordpress-webflow/",
+   "observedStatus": 307
+  },
+  "/services/wordpress-webflow/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/wordpress-webflow/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/wordpress-webflow/",
+   "observedStatus": 307
+  },
+  "/services/workflow-automation": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/services/workflow-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/workflow-automation/",
+   "observedStatus": 307
+  },
+  "/services/workflow-automation/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/services/workflow-automation/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/services/workflow-automation/",
+   "observedStatus": 307
+  },
+  "/terms-and-conditions": {
+   "class": "redirect:all-canonicals-slash",
+   "expectedLocation": "/terms-and-conditions/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/terms-and-conditions/",
+   "observedStatus": 307
+  },
+  "/terms-and-conditions/index.html": {
+   "class": "redirect:all-canonicals-index",
+   "expectedLocation": "/terms-and-conditions/",
+   "expectedStatus": 307,
+   "method": "HEAD",
+   "observedLocation": "/terms-and-conditions/",
+   "observedStatus": 307
+  }
+ },
+ "newArticle": 2
+}

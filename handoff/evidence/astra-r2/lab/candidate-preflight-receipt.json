@@ -1,0 +1,11 @@
+{
+  "checkedUTC": "2026-11-28T04:13:35.291447+00:00",
+  "candidateSamples": 0,
+  "launcher": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\lab\\replay-candidate.cmd",
+  "args": [
+    "--check-only"
+  ],
+  "exitCode": 2,
+  "stderr": "usage: replay.py [-h] [--dist DIST] [--check-only | --finish-only]\n                 [--budget-seconds BUDGET_SECONDS]\n                 {original,candidate}\nreplay.py: error: packaged client not ready: C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\site\\dist\\client (no browser or network attempt)",
+  "result": "Refused missing independent package before connecting or opening Chrome; launcher verified, candidate not benchmarked."
+}

@@ -1,0 +1,31 @@
+✔ first cold activation stores actual 50-case work; destination adopts it as editable input before React (316.1151ms)
+✔ hydrate the original controls, keep edits and player/track/disclosure nodes, then use the original second selection (103.9664ms)
+✔ openerless new tab receives only its own actual stored worksheet without localStorage or worksheet text in URL (92.1112ms)
+✔ no-JS copy, worksheet contact link, captions and native film are still present (21.4797ms)
+✔ reject unpublished campaign and invalid market, and never include editor text in the address (31.5739ms)
+✔ wrong, missing, or expired stored notes never populate an unrelated or fresh contact form (79.6586ms)
+✔ clearing a transferred note before the contact island commits stays cleared (81.4509ms)
+✔ choosing the second existing workflow before React keeps both edited rows and the active selection (54.4606ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2821.7639
+(node:5532) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the worked example accounts for routine review, exceptions and initial setup (1.4565ms)
+✔ invalid, break-even and slower workflows produce distinct outcomes (0.2899ms)
+✔ worksheet campaigns use only recognized organic social tags (0.3138ms)
+✔ the printed campaign URL carries its source to the existing worksheet for GET and HEAD (25.1642ms)
+✔ the printed game brief address opens the worked example and preserves the selected market (0.5675ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 377.1531

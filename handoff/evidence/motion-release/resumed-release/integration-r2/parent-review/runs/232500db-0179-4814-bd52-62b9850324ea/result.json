@@ -1,0 +1,102 @@
+{
+  "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "parent": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "scope": "Offline independent checks; confirms defects on the actual committed files; no release decision.",
+  "reviewFilesMatchCommittedLfSha256": {
+    "src/astro/PricingConfigurator.tsx": "fd6eae74abbdf840cff02a09aaaa10ccb81fbbe130709256525f0c9fba07f0ff",
+    "src/astro/pricing-native.ts": "83e0a167dfb9f8f5adb43acc827b716592500bf37383843532e89d62c262854b",
+    "src/pages/[...path].astro": "5f21e52b5ca83e7827baa556e9457cdf133da357f27e136bbfbc0d66ad1df960",
+    "tests/astro/native_popup_witness_test.py": "ccd06904e82450d64b72f2ae9fc4ef41565e983df7ae90b137194f1d5134c9e5",
+    "tests/astro/pricing_cold.test.mjs": "a977e22d761984eee3370752665f5e33bb7c79d6dfbdbedf017c32cf0ff42ff4",
+    "tests/astro/worksheet_first_browser.py": "8b78700878175547e3fa28da44312e34cb3d87ad973385377912bc71d997af5b"
+  },
+  "pricingExit": 1,
+  "pricingTests": {
+    "tests": 49,
+    "pass": 44,
+    "fail": 5
+  },
+  "pricingFailures": [
+    "independent a later deliberate retry can recover after a transient rejected view",
+    "independent second Website service is reachable before first asset resolves",
+    "independent immediate parser Enter delayed",
+    "independent immediate held pointer delayed",
+    "independent immediate held Enter rejected"
+  ],
+  "pricingLogSha256": "078dffd765b667a26df3f1d3f894003e5879333fd37b17f5347659c3571a9ba5",
+  "earliestCapturedActionableOffers": {
+    "reference": {
+      "branding-design": true,
+      "websites-ecommerce": true,
+      "apps-products": true,
+      "marketing-growth": true,
+      "animation-video": true,
+      "games-experiences": true,
+      "ai-automation": true
+    },
+    "scratch": {
+      "branding-design": true,
+      "websites-ecommerce": true,
+      "apps-products": false,
+      "marketing-growth": false,
+      "animation-video": true,
+      "games-experiences": false,
+      "ai-automation": false
+    }
+  },
+  "allSevenEventuallyMatchedOnEachSite": true,
+  "worksheet": {
+    "valid/with-response": {
+      "acceptedByVerifier": true,
+      "identifiesFirst": "first",
+      "bodyObservedFrom": [
+        "first"
+      ],
+      "actualFirstBytesMatchedExpected": true
+    },
+    "valid/no-response": {
+      "acceptedByVerifier": true,
+      "identifiesFirst": "first",
+      "bodyObservedFrom": [],
+      "actualFirstBytesMatchedExpected": true
+    },
+    "replace/with-response": {
+      "acceptedByVerifier": false,
+      "identifiesFirst": null,
+      "bodyObservedFrom": [
+        "second"
+      ],
+      "actualFirstBytesMatchedExpected": true
+    },
+    "replace/no-response": {
+      "acceptedByVerifier": false,
+      "identifiesFirst": null,
+      "bodyObservedFrom": [],
+      "actualFirstBytesMatchedExpected": true
+    },
+    "unbound_pair/with-response": {
+      "acceptedByVerifier": true,
+      "identifiesFirst": "first",
+      "bodyObservedFrom": [
+        "second"
+      ],
+      "actualFirstBytesMatchedExpected": false
+    },
+    "driver_fallback/with-response": {
+      "acceptedByVerifier": true,
+      "identifiesFirst": "first",
+      "bodyObservedFrom": [
+        "first"
+      ],
+      "actualFirstBytesMatchedExpected": false
+    }
+  },
+  "driverEmptyBodyPath": [
+    "Network.getResponseBody",
+    "Network.loadNetworkResource",
+    "IO.read",
+    "IO.close"
+  ],
+  "physicalReportUnchanged": true,
+  "externalCalls": false
+}

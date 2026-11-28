@@ -1,0 +1,174 @@
+new 3: import json | Import the JSON envelope and real source-route constants.
+old 8: from worksheet_first_browser import NavigationBodies | Import the JSON envelope and real source-route constants.
+new 9: from worksheet_first_browser import NavigationBodies, PATH, Q | Import the JSON envelope and real source-route constants.
+old 14: self.main_frame=object(); self.context=self; self.url=URL; self.content=content; self.offline=False; self.closed=False | Delete URL/offline resource transport; target sampling remains, payload lookup moves to the separate ID-keyed session.
+new 15: self.main_frame=object(); self.context=self; self.url=URL; self.content=content; self.closed=False | Delete URL/offline resource transport; target sampling remains, payload lookup moves to the separate ID-keyed session.
+old 32: if command=='Network.emulateNetworkConditions': | Delete URL/offline resource transport; target sampling remains, payload lookup moves to the separate ID-keyed session.
+old 33: assert opts is not None | Delete URL/offline resource transport; target sampling remains, payload lookup moves to the separate ID-keyed session.
+old 34: self.offline=opts['offline'];return {} | Delete URL/offline resource transport; target sampling remains, payload lookup moves to the separate ID-keyed session.
+old 35: if command=='Page.getResourceContent': | Delete URL/offline resource transport; target sampling remains, payload lookup moves to the separate ID-keyed session.
+old 36: assert self.offline and opts=={'frameId':'main','url':TARGET},'must read only the disconnected loaded first main document' | Delete URL/offline resource transport; target sampling remains, payload lookup moves to the separate ID-keyed session.
+old 37: return {'base64Encoded':True,'content':base64.b64encode(self.content).decode()} | Delete URL/offline resource transport; target sampling remains, payload lookup moves to the separate ID-keyed session.
+new 35:  | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 36: class MemoryNetwork: | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 37: """Only the two permitted child commands exist; no URL-to-body lookup.""" | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 38: def __init__(self): | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 39: self.listeners={}; self.rows=[]; self.bodies={}; self.reads=[]; self.on_read=None | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 40: self.ready=False; self.target=None; self.created=False; self.session='network-session' | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 41: def on(self, name, fn): self.listeners[name]=fn | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 42: async def detach(self): pass | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 43: def emit(self, m, sid=None): | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 44: self.listeners['Target.receivedMessageFromTarget']({'sessionId':sid or self.session,'targetId':self.target,'message':json.dumps(m)}) | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 45: def notice(self, target, context='isolated'): | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 46: self.listeners['Target.targetCreated']({'targetInfo':{'type':'page','targetId':target,'browserContextId':context}}) | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 47: def document(self, frame, loader, url, body, status=200): | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 48: if not self.created: | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 49: self.target=frame; self.created=True; self.notice(frame) | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 50: q={'type':'Document','frameId':frame,'loaderId':loader,'requestId':loader} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 51: rows=[('Network.requestWillBeSent',{**q,'request':{'url':url,'method':'GET'}}),('Network.responseReceivedExtraInfo',{'requestId':loader,'statusCode':status}),('Network.responseReceived',{**q,'response':{'url':url,'status':status,'mimeType':'text/html'}})] | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 52: self.bodies[loader]=body | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 53: for method,params in rows: | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 54: m={'method':method,'params':params} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 55: if self.ready: self.emit(m) | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 56: else: self.rows.append(m) | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 57: async def send(self, method, opt=None): | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 58: if method=='Target.setDiscoverTargets': | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 59: assert opt=={'discover':True,'filter':[{'type':'page'},{'exclude':True}]}; return {} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 60: if method=='Target.attachToTarget': | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 61: assert opt=={'targetId':self.target,'flatten':False}; return {'sessionId':self.session} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 62: assert method=='Target.sendMessageToTarget' and opt['sessionId']==self.session, method | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 63: m=json.loads(opt['message']); params=m['params']; reply={'id':m['id']} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 64: if m['method']=='Network.enable': | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 65: assert params=={}; self.ready=True | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 66: for row in self.rows: self.emit(row) | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 67: self.rows.clear(); reply['result']={} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 68: else: | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 69: assert m['method']=='Network.getResponseBody' and set(params)=={'requestId'}, m | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 70: self.reads.append(params.copy()); rid=params['requestId']; body=self.bodies.get(rid) | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 71: if self.on_read: self.on_read() | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 72: if isinstance(body,str): reply['result']={'base64Encoded':False,'body':body} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 73: elif isinstance(body,Exception): reply['error']={'message':str(body)} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 74: elif body is None: reply['error']={'message':'no resource for request ID'} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 75: else: reply['result']={'base64Encoded':True,'body':base64.b64encode(body).decode()} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 76: self.emit(reply); return {} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+old 46: async def new_browser_cdp_session(self): return self | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 83: async def new_browser_cdp_session(self): | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 84: if hasattr(self,'network'): return self.network | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 85: self.network=MemoryNetwork(); return self | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+old 50: if method=='Target.getTargets':return {'targetInfos':[{'targetId':x} for x in getattr(self,'existing',[])]} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 89: if method=='Target.getTargets':return {'targetInfos':[{'targetId':'source','type':'page','url':BASE+PATH+Q,'browserContextId':'isolated'}]+[{'targetId':x} for x in getattr(self,'existing',[])]} | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+new 103: if hasattr(self,'network'): self.network.document(frame,loader,url.partition('#')[0],tab.content,status) | Model the prearmed target discovery/session, raw document events and ID-only byte store separately from the late Page session.
+old 87: async def test_bracketed_browser_cached_bytes_only(self): | Success now requires the request ID. Stale raw bytes cannot be rescued by a good generic response.
+new 127: async def test_bracketed_request_bound_bytes_only(self): | Success now requires the request ID. Stale raw bytes cannot be rescued by a good generic response.
+old 89: self.assertTrue(tab.offline and tab.closed) | Success now requires the request ID. Stale raw bytes cannot be rescued by a good generic response.
+new 129: self.assertTrue(tab.closed); self.assertEqual(observed['firstDocument']['bodyRequestId'],'first') | Success now requires the request ID. Stale raw bytes cannot be rescued by a good generic response.
+old 94: async def test_bad_observed_response_wins_over_valid_cached_bytes(self): | Success now requires the request ID. Stale raw bytes cannot be rescued by a good generic response.
+old 95: tab=Tab() | Success now requires the request ID. Stale raw bytes cannot be rescued by a good generic response.
+old 96: with self.assertRaises(AssertionError): await self.exercise(tab, lambda ctx,p:ctx.send(p,body=b'wrong!')) | Success now requires the request ID. Stale raw bytes cannot be rescued by a good generic response.
+old 97: self.assertFalse(tab.offline) | Success now requires the request ID. Stale raw bytes cannot be rescued by a good generic response.
+new 134: async def test_unbound_generic_body_cannot_supply_the_first_bytes(self): | Success now requires the request ID. Stale raw bytes cannot be rescued by a good generic response.
+new 135: tab=Tab(content=b'X'+BODY[1:]) | Success now requires the request ID. Stale raw bytes cannot be rescued by a good generic response.
+new 136: with self.assertRaisesRegex(AssertionError,'bytes differ'): await self.exercise(tab,lambda ctx,p:ctx.send(p)) | Success now requires the request ID. Stale raw bytes cannot be rescued by a good generic response.
+old 134: async def test_first_response_is_authoritative_at_every_fallback_await(self): | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 135: phases = [(name, 1) for name in ('opener', 'navigation', 'attach', 'Page.enable', | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 136: 'Page.getFrameTree', 'Page.getNavigationHistory', 'Network.enable', | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 137: 'Network.emulateNetworkConditions', 'Page.getResourceContent', 'count', 'detach')] | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 138: phases += [('Page.getNavigationHistory', 2), ('Page.getFrameTree', 2)] | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 173: async def test_generic_body_never_runs_at_any_native_await(self): | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 174: early=('opener','navigation','attach','Page.enable','Network.enable','Page.getFrameTree','Target.getTargetInfo','Page.getNavigationHistory') | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 175: phases=[(n,1) for n in early+('count','detach')]+[('Page.getNavigationHistory',2),('Page.getFrameTree',2)] | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 140: for opts, error in (({}, None), ({'body': b'X' + BODY[1:]}, 'bytes differ'), | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 141: ({'failure': True}, 'UNVERIFIED: first native response body unavailable')): | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 142: with self.subTest(phase=phase, opts=opts): | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 143: ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = await anchored(witness) | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 144: tab = TimedTab(phase, lambda p: ctx.send(p, **opts)) | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 145: check = witness.require(tab, URL, BODY, mark, native_popup=True) | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 146: if error: | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 147: with self.assertRaisesRegex(AssertionError, error): await check | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 148: else: | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 149: self.assertEqual((await check)['witness'], 'browser-context response.body') | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 150: self.assertTrue(tab.fired) | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 177: with self.subTest(phase=phase): | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 178: ctx=Context(); w=NavigationBodies(ctx,BASE); browser=RecordingBrowser(); reads=[] | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 179: record=ctx.handlers['response'] | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 180: def trap(resp): | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 181: async def body(): reads.append('generic'); return BODY | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 182: resp.body=body; record(resp) | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 183: ctx.handlers['response']=trap | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 184: tab=TimedTab(phase,lambda p:ctx.send(p)); mark=await anchored(w,tab,browser) | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 185: check=w.require(tab,URL,BODY,mark,native_popup=True) | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 186: if phase[0] in early and phase[1]==1: self.assertEqual((await check)['firstDocument']['bodyRequestId'],'first') | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 187: else: | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 188: with self.assertRaisesRegex(AssertionError,'UNVERIFIED'): await check | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+new 189: await asyncio.sleep(0); self.assertTrue(tab.fired); self.assertEqual(reads,[]) | Move timing hooks off deleted offline/URL calls; reject post-seal generic evidence, trap every generic native body read.
+old 155: tab = TimedTab(('Page.getResourceContent', 1), lambda p: p.frame.update({key: value})) | Mutate at the retained post-read count suspension; frame/loader/history assertions and duplicate/unpaired negatives remain.
+new 194: tab = TimedTab(('count', 1), lambda p: p.frame.update({key: value})) | Mutate at the retained post-read count suspension; frame/loader/history assertions and duplicate/unpaired negatives remain.
+old 163: tab = TimedTab(('Page.getResourceContent', 1), lambda p: p.history[0].update(id=3)) | Mutate at the retained post-read count suspension; frame/loader/history assertions and duplicate/unpaired negatives remain.
+new 202: tab = TimedTab(('count', 1), lambda p: p.history[0].update(id=3)) | Mutate at the retained post-read count suspension; frame/loader/history assertions and duplicate/unpaired negatives remain.
+old 192: ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = await anchored(witness); tab = Tab() | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+new 231: ctx = Context(); witness = NavigationBodies(ctx, BASE); tab = Tab(); browser=RecordingBrowser(); mark = await anchored(witness,tab,browser) | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+new 243: if native: | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+new 244: def extra(): | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+new 245: ctx.handlers['response'] = on_response if part != 'request' else lambda r: None | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+new 246: if part=='response': ctx.handlers['request']=lambda r:None | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+new 247: ctx.send(tab) | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+new 248: browser.network.on_read=extra | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+old 222: ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = await anchored(witness); tab = Tab() | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+old 223: record = ctx.handlers['response'] | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+old 224: def install(response): | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+old 225: async def body(): | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+old 226: await asyncio.sleep(0) | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+old 227: tab.main_frame = object() | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+old 228: return BODY | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+old 229: response.body = body | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+old 230: record(response) | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+old 231: ctx.handlers['response'] = install; ctx.send(tab) | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+new 267: ctx = Context(); witness = NavigationBodies(ctx, BASE); tab = Tab(); browser=RecordingBrowser() | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+new 268: mark=await anchored(witness,tab,browser); browser.network.on_read=lambda:setattr(tab,'main_frame',object()) | Deliver the original adverse callback on the raw request-ID read for native tabs; preserve ordinary-body callbacks separately.
+old 237: tab = TimedTab(('Page.getResourceContent', 1), lambda p: ctx.send(Tab(), body=b'other')) | Unrelated frame cannot supply bytes; assert request-bound witness and hash instead of offline status.
+new 274: tab = TimedTab(('count', 1), lambda p: ctx.send(Tab(), body=b'other')) | Unrelated frame cannot supply bytes; assert request-bound witness and hash instead of offline status.
+old 239: self.assertTrue(tab.fired and tab.offline and tab.closed) | Unrelated frame cannot supply bytes; assert request-bound witness and hash instead of offline status.
+old 240: self.assertEqual(result['witness'], 'Chrome first navigation + offline loaded document bytes') | Unrelated frame cannot supply bytes; assert request-bound witness and hash instead of offline status.
+new 276: self.assertTrue(tab.fired and tab.closed) | Unrelated frame cannot supply bytes; assert request-bound witness and hash instead of offline status.
+new 277: self.assertEqual(result['witness'], 'Chrome Network.getResponseBody(requestId)') | Unrelated frame cannot supply bytes; assert request-bound witness and hash instead of offline status.
+old 258: for phase in (('opener',1), ('Page.enable',1), ('Page.getFrameTree',1), ('Page.getFrameTree',2), ('detach',1)): | Keep early and late replacement hooks; after trace closure deliver raw events without mutating frozen trace, and fail on late generic evidence.
+new 295: for phase in (('opener',1), ('Page.enable',1), ('Page.getFrameTree',1), ('Target.getTargetInfo',1), ('Page.getNavigationHistory',1), ('Page.getFrameTree',2), ('detach',1)): | Keep early and late replacement hooks; after trace closure deliver raw events without mutating frozen trace, and fail on late generic evidence.
+old 265: p.frame['loaderId'] = 'second'; p.content = BODY; browser.document(p) | Keep early and late replacement hooks; after trace closure deliver raw events without mutating frozen trace, and fail on late generic evidence.
+new 302: p.frame['loaderId'] = 'second'; p.content = BODY | Keep early and late replacement hooks; after trace closure deliver raw events without mutating frozen trace, and fail on late generic evidence.
+new 303: if browser.recording: browser.document(p) | Keep early and late replacement hooks; after trace closure deliver raw events without mutating frozen trace, and fail on late generic evidence.
+new 304: else: browser.network.document('main','second',TARGET,BODY) | Keep early and late replacement hooks; after trace closure deliver raw events without mutating frozen trace, and fail on late generic evidence.
+old 272: if replacement: | Keep early and late replacement hooks; after trace closure deliver raw events without mutating frozen trace, and fail on late generic evidence.
+new 311: if replacement or (pair and phase in (('Page.getFrameTree',2),('detach',1))): | Keep early and late replacement hooks; after trace closure deliver raw events without mutating frozen trace, and fail on late generic evidence.
+old 278: self.assertIn('response.body' if pair else 'offline', result['witness']) | Keep early and late replacement hooks; after trace closure deliver raw events without mutating frozen trace, and fail on late generic evidence.
+new 317: self.assertEqual(result['witness'],'Chrome Network.getResponseBody(requestId)') | Keep early and late replacement hooks; after trace closure deliver raw events without mutating frozen trace, and fail on late generic evidence.
+old 324: self.assertTrue(tab.fired) | Missing pre-gesture recording may reject before a late hook fires. The actual-mark replacement matrix still requires each hook to fire.
+new 363: # No pre-gesture mark: rejection may precede this late hook. | Missing pre-gesture recording may reject before a late hook fires. The actual-mark replacement matrix still requires each hook to fire.
+new 373: class RequestBoundControls(unittest.IsolatedAsyncioTestCase): | Additional raw-channel negative/positive transport controls.
+new 374: async def test_request_channel_cannot_substitute(self): | Additional raw-channel negative/positive transport controls.
+new 375: for problem in ('valid','empty','evicted','missing','later response','later body','redirect','wire 304','missing wire','decoded text','wrong session','wrong target','duplicate target','missing trace','other context','bad equal length'): | Additional raw-channel negative/positive transport controls.
+new 376: with self.subTest(problem=problem): | Additional raw-channel negative/positive transport controls.
+new 377: ctx=Context(); w=NavigationBodies(ctx,BASE); b=RecordingBrowser(); tab=Tab(); mark=await anchored(w,tab,b) | Additional raw-channel negative/positive transport controls.
+new 378: net=b.network | Additional raw-channel negative/positive transport controls.
+new 379: if problem in ('empty','evicted','bad equal length'): net.bodies['first']={'empty':b'','evicted':RuntimeError('evicted'),'bad equal length':b'X'+BODY[1:]}[problem] | Additional raw-channel negative/positive transport controls.
+new 380: if problem in ('missing','later body'): net.bodies.pop('first'); net.bodies['second']=BODY | Additional raw-channel negative/positive transport controls.
+new 381: if problem=='later response': net.rows[-1]['params']['requestId']='second' | Additional raw-channel negative/positive transport controls.
+new 382: if problem=='redirect': net.rows[0]['params']['redirectResponse']={'status':302} | Additional raw-channel negative/positive transport controls.
+new 383: if problem=='wire 304': net.rows[1]['params']['statusCode']=304 | Additional raw-channel negative/positive transport controls.
+new 384: if problem=='missing wire': del net.rows[1] | Additional raw-channel negative/positive transport controls.
+new 385: if problem=='decoded text': net.bodies['first']=BODY.decode() | Additional raw-channel negative/positive transport controls.
+new 386: if problem=='wrong session': | Additional raw-channel negative/positive transport controls.
+new 387: events,net.rows=net.rows,[]; await w.channel.task | Additional raw-channel negative/positive transport controls.
+new 388: for m in events: net.emit(m,sid='unrelated-session') | Additional raw-channel negative/positive transport controls.
+new 389: if problem=='wrong target': w.channel.target='other' | Additional raw-channel negative/positive transport controls.
+new 390: if problem=='duplicate target': net.notice('another') | Additional raw-channel negative/positive transport controls.
+new 391: if problem=='missing trace': b.events.clear() | Additional raw-channel negative/positive transport controls.
+new 392: if problem=='other context': net.notice('sibling','separate') | Additional raw-channel negative/positive transport controls.
+new 393: if problem in ('valid','other context'): | Additional raw-channel negative/positive transport controls.
+new 394: proof=await w.require(tab,URL,BODY,mark,native_popup=True) | Additional raw-channel negative/positive transport controls.
+new 395: self.assertEqual(proof['firstDocument']['bodyRequestId'],'first') | Additional raw-channel negative/positive transport controls.
+new 396: self.assertEqual(net.reads,[{'requestId':'first'}]) | Additional raw-channel negative/positive transport controls.
+new 397: else: | Additional raw-channel negative/positive transport controls.
+new 398: with self.assertRaisesRegex(AssertionError,'UNVERIFIED|bytes differ'): await w.require(tab,URL,BODY,mark,native_popup=True) | Additional raw-channel negative/positive transport controls.
+new 399: self.assertNotIn({'requestId':'second'},net.reads) | Additional raw-channel negative/positive transport controls.
+new 400: await w.channel.close() | Additional raw-channel negative/positive transport controls.
+new 401:  | Additional raw-channel negative/positive transport controls.

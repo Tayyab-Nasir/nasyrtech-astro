@@ -1,0 +1,21 @@
+Command: node --test tests/astro/pricing_cold.test.mjs
+Exit: 0
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+✔ cold website category Enter before even the directive starts survives React commit (337.4482ms)
+✔ cold primary pointer on service tab while the directive loader is held (131.3216ms)
+✔ cold comparison Space expands exactly once and next live activation collapses (116.7654ms)
+✔ cold roving tab key selects the next category and keeps keyboard focus (117.3942ms)
+✔ cold Tab, modified keys, nonprimary clicks and native package links are not consumed (99.3618ms)
+✔ verbatim left pricing section boundary (23.9116ms)
+✔ verbatim right pricing section boundary (21.9282ms)
+✔ query keeps wrong fallback inert; the native website quote and modified link work before React (114.0123ms)
+✔ failed native view cannot expose the wrong offer while React is held (124.2652ms)
+✔ no JavaScript leaves the original brand offer and native tier links without a gate (24.6294ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4456.7483

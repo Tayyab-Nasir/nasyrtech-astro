@@ -1,0 +1,1112 @@
+{
+  "mode": "static GET only, motion states sampled; no benchmark",
+  "start": {
+    "at": "2026-11-28T07:40:47.869923+00:00",
+    "origin": "http://127.0.0.1:4871",
+    "identity": {
+      "sourceRevision": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+      "buildId": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+      "reviewId": "656fd9cc-ab91-42aa-98fb-dfa07f65c707",
+      "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+    },
+    "listener": {
+      "address": "http://127.0.0.1:4871",
+      "pid": 43516,
+      "createdEpoch": 1795847051.263172,
+      "image": "workerd.exe",
+      "provenLauncherPids": [
+        16836,
+        46632
+      ],
+      "mountedRoot": "site/.astro-local/656fd9cc-ab91-42aa-98fb-dfa07f65c707/package"
+    },
+    "matchedBytesSHA256": {
+      "/": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410",
+      "/resources/sports-club-website-redesign/": "b14bb2598ad73fe62abc91e4425eb629a7fc7e79f3f047d981fea84fc3dfae7f",
+      "/assets/ContactIsland.D7T0yBMu.js": "7575e0b2a86b232ff59e73c16d51e757430570f59a7391ea0a06d515b03b0f85",
+      "/assets/client.DnHyQILH.js": "9929a635d32df8fb05cee24b055058e7d099e7a1a3b5284502be7d5be6982acc",
+      "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "cases": [
+    {
+      "case": "visual-390",
+      "checks": {
+        "diagnostic-images-captured-not-visual-parity": {
+          "pass": true,
+          "observed": {
+            "viewport": [
+              390,
+              844
+            ],
+            "dpr": 2,
+            "actualStates": {
+              "firstVisit": {
+                "motion": "off",
+                "inert": false,
+                "focus": "",
+                "dialog": false,
+                "launcher": false
+              },
+              "afterEnterOrNoDialog": {
+                "motion": "off",
+                "inert": false,
+                "focus": "",
+                "dialog": false,
+                "launcher": false
+              },
+              "settledHero": {
+                "box": [
+                  22,
+                  262.578125,
+                  346,
+                  93.84375
+                ],
+                "font": "\"Archivo Variable\", sans-serif",
+                "size": "41.535px",
+                "weight": "500",
+                "word": "matter",
+                "videoTime": 0,
+                "fonts": "loaded",
+                "width": 390,
+                "logicalHeight": 844,
+                "dpr": 2
+              },
+              "touch": true,
+              "filmNotFrozen": true,
+              "innerAssistant": {
+                "launcher": 0,
+                "opened": false,
+                "apiBlocked": true
+              }
+            }
+          }
+        }
+      },
+      "started": "2026-11-28T07:40:59.601394+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+        },
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+        }
+      ],
+      "images": [
+        "cue-390-first.jpg",
+        "cue-390-settled.jpg",
+        "cue-390-assistant.jpg"
+      ],
+      "cues": {
+        "firstVisit": {
+          "motion": "off",
+          "inert": false,
+          "focus": "",
+          "dialog": false,
+          "launcher": false
+        },
+        "afterEnterOrNoDialog": {
+          "motion": "off",
+          "inert": false,
+          "focus": "",
+          "dialog": false,
+          "launcher": false
+        },
+        "settledHero": {
+          "box": [
+            22,
+            262.578125,
+            346,
+            93.84375
+          ],
+          "font": "\"Archivo Variable\", sans-serif",
+          "size": "41.535px",
+          "weight": "500",
+          "word": "matter",
+          "videoTime": 0,
+          "fonts": "loaded",
+          "width": 390,
+          "logicalHeight": 844,
+          "dpr": 2
+        },
+        "touch": true,
+        "filmNotFrozen": true,
+        "innerAssistant": {
+          "launcher": 0,
+          "opened": false,
+          "apiBlocked": true
+        }
+      },
+      "status": "pass",
+      "ended": "2026-11-28T07:41:09.345026+00:00"
+    },
+    {
+      "case": "visual-768",
+      "checks": {
+        "diagnostic-images-captured-not-visual-parity": {
+          "pass": true,
+          "observed": {
+            "viewport": [
+              768,
+              1024
+            ],
+            "dpr": 2,
+            "actualStates": {
+              "firstVisit": {
+                "motion": "off",
+                "inert": false,
+                "focus": "",
+                "dialog": false,
+                "launcher": false
+              },
+              "afterEnterOrNoDialog": {
+                "motion": "off",
+                "inert": false,
+                "focus": "",
+                "dialog": false,
+                "launcher": false
+              },
+              "settledHero": {
+                "box": [
+                  24,
+                  307.9375,
+                  720,
+                  156.1875
+                ],
+                "font": "\"Archivo Variable\", sans-serif",
+                "size": "69.12px",
+                "weight": "500",
+                "word": "matter",
+                "videoTime": 0,
+                "fonts": "loaded",
+                "width": 768,
+                "logicalHeight": 1024,
+                "dpr": 2
+              },
+              "touch": true,
+              "filmNotFrozen": true,
+              "innerAssistant": {
+                "launcher": 0,
+                "opened": false,
+                "apiBlocked": true
+              }
+            }
+          }
+        }
+      },
+      "started": "2026-11-28T07:41:09.350258+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+        },
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+        }
+      ],
+      "images": [
+        "cue-768-first.jpg",
+        "cue-768-settled.jpg",
+        "cue-768-assistant.jpg"
+      ],
+      "cues": {
+        "firstVisit": {
+          "motion": "off",
+          "inert": false,
+          "focus": "",
+          "dialog": false,
+          "launcher": false
+        },
+        "afterEnterOrNoDialog": {
+          "motion": "off",
+          "inert": false,
+          "focus": "",
+          "dialog": false,
+          "launcher": false
+        },
+        "settledHero": {
+          "box": [
+            24,
+            307.9375,
+            720,
+            156.1875
+          ],
+          "font": "\"Archivo Variable\", sans-serif",
+          "size": "69.12px",
+          "weight": "500",
+          "word": "matter",
+          "videoTime": 0,
+          "fonts": "loaded",
+          "width": 768,
+          "logicalHeight": 1024,
+          "dpr": 2
+        },
+        "touch": true,
+        "filmNotFrozen": true,
+        "innerAssistant": {
+          "launcher": 0,
+          "opened": false,
+          "apiBlocked": true
+        }
+      },
+      "status": "pass",
+      "ended": "2026-11-28T07:41:18.398320+00:00"
+    },
+    {
+      "case": "visual-1440",
+      "checks": {
+        "diagnostic-images-captured-not-visual-parity": {
+          "pass": true,
+          "observed": {
+            "viewport": [
+              1440,
+              900
+            ],
+            "dpr": 1,
+            "actualStates": {
+              "firstVisit": {
+                "motion": "off",
+                "inert": false,
+                "focus": "",
+                "dialog": false,
+                "launcher": false
+              },
+              "afterEnterOrNoDialog": {
+                "motion": "off",
+                "inert": false,
+                "focus": "",
+                "dialog": false,
+                "launcher": false
+              },
+              "settledHero": {
+                "box": [
+                  57.59375,
+                  204.125,
+                  1324.8125,
+                  273.34375
+                ],
+                "font": "\"Archivo Variable\", sans-serif",
+                "size": "120.96px",
+                "weight": "500",
+                "word": "matter",
+                "videoTime": 0,
+                "fonts": "loaded",
+                "width": 1440,
+                "logicalHeight": 900,
+                "dpr": 1
+              },
+              "touch": false,
+              "filmNotFrozen": true,
+              "innerAssistant": {
+                "launcher": 0,
+                "opened": false,
+                "apiBlocked": true
+              }
+            }
+          }
+        }
+      },
+      "started": "2026-11-28T07:41:18.403320+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+        },
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+        }
+      ],
+      "images": [
+        "cue-1440-first.jpg",
+        "cue-1440-settled.jpg",
+        "cue-1440-assistant.jpg"
+      ],
+      "cues": {
+        "firstVisit": {
+          "motion": "off",
+          "inert": false,
+          "focus": "",
+          "dialog": false,
+          "launcher": false
+        },
+        "afterEnterOrNoDialog": {
+          "motion": "off",
+          "inert": false,
+          "focus": "",
+          "dialog": false,
+          "launcher": false
+        },
+        "settledHero": {
+          "box": [
+            57.59375,
+            204.125,
+            1324.8125,
+            273.34375
+          ],
+          "font": "\"Archivo Variable\", sans-serif",
+          "size": "120.96px",
+          "weight": "500",
+          "word": "matter",
+          "videoTime": 0,
+          "fonts": "loaded",
+          "width": 1440,
+          "logicalHeight": 900,
+          "dpr": 1
+        },
+        "touch": false,
+        "filmNotFrozen": true,
+        "innerAssistant": {
+          "launcher": 0,
+          "opened": false,
+          "apiBlocked": true
+        }
+      },
+      "status": "pass",
+      "ended": "2026-11-28T07:41:26.629169+00:00"
+    }
+  ],
+  "requested": [
+    "visual-390",
+    "visual-768",
+    "visual-1440"
+  ],
+  "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+  },
+  "locks": [
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:40:48.244+00:00",
+        "maxWaitSeconds": 80,
+        "acquired": "2026-11-28T07:40:59.053+00:00",
+        "waitSeconds": 10.797,
+        "released": "2026-11-28T07:41:26.845+00:00"
+      }
+    }
+  ],
+  "allowedMethods": {
+    "GET": 60
+  },
+  "netEndpoints": [
+    {
+      "target": 4871,
+      "sink": 65494,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 15
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:65494']",
+          "events": 42
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:65494",
+          "events": 42
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4871']",
+          "events": 13
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4871",
+          "events": 13
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4871",
+          "events": 13
+        }
+      ]
+    }
+  ],
+  "chromiumRouteProbes": [
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 130,
+          "params": {
+            "source_dependency": {
+              "id": 129,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 130,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 130,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 130,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 130,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 144,
+          "params": {
+            "source_dependency": {
+              "id": 143,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 144,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 144,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 144,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 144,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 151,
+          "params": {
+            "source_dependency": {
+              "id": 150,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 151,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 151,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 151,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 151,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 173,
+          "params": {
+            "source_dependency": {
+              "id": 172,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 173,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 173,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 173,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 173,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 211,
+          "params": {
+            "source_dependency": {
+              "id": 210,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 211,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 211,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 211,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 211,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 312,
+          "params": {
+            "source_dependency": {
+              "id": 311,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 312,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 312,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 312,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 312,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 325,
+          "params": {
+            "source_dependency": {
+              "id": 324,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 325,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 325,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 325,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 325,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 333,
+          "params": {
+            "source_dependency": {
+              "id": 332,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 333,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 333,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 333,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 333,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 387,
+          "params": {
+            "source_dependency": {
+              "id": 386,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 387,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 387,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 387,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 387,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 393,
+          "params": {
+            "source_dependency": {
+              "id": 392,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 393,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 393,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 393,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 393,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 481,
+          "params": {
+            "source_dependency": {
+              "id": 480,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 481,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 481,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 481,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 481,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 495,
+          "params": {
+            "source_dependency": {
+              "id": 494,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 495,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 495,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 495,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 495,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 544,
+          "params": {
+            "source_dependency": {
+              "id": 543,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 544,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 544,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 544,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 544,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 550,
+          "params": {
+            "source_dependency": {
+              "id": 549,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 550,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 550,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 550,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 550,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    }
+  ],
+  "socketAudit": [
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:4871",
+        "127.0.0.1:65494"
+      ],
+      "expectedVisitorPort": 4871,
+      "closedProxyPort": 65494,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 15,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+  ],
+  "end": {
+    "at": "2026-11-28T07:41:27.203379+00:00",
+    "origin": "http://127.0.0.1:4871",
+    "identity": {
+      "sourceRevision": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+      "buildId": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+      "reviewId": "656fd9cc-ab91-42aa-98fb-dfa07f65c707",
+      "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+    },
+    "listener": {
+      "address": "http://127.0.0.1:4871",
+      "pid": 43516,
+      "createdEpoch": 1795847051.263172,
+      "image": "workerd.exe",
+      "provenLauncherPids": [
+        16836,
+        46632
+      ],
+      "mountedRoot": "site/.astro-local/656fd9cc-ab91-42aa-98fb-dfa07f65c707/package"
+    },
+    "matchedBytesSHA256": {
+      "/": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410",
+      "/resources/sports-club-website-redesign/": "b14bb2598ad73fe62abc91e4425eb629a7fc7e79f3f047d981fea84fc3dfae7f",
+      "/assets/ContactIsland.D7T0yBMu.js": "7575e0b2a86b232ff59e73c16d51e757430570f59a7391ea0a06d515b03b0f85",
+      "/assets/client.DnHyQILH.js": "9929a635d32df8fb05cee24b055058e7d099e7a1a3b5284502be7d5be6982acc",
+      "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "guardPassed": true,
+  "completed": true,
+  "allChecksPass": true
+}

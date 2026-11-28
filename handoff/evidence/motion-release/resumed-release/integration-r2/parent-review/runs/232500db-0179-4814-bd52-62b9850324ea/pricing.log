@@ -1,0 +1,188 @@
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+✔ cold website category Enter before even the directive starts survives React commit (233.4839ms)
+✔ cold primary pointer on service tab while the directive loader is held (157.4055ms)
+✔ a cold activation follows its control if the SSR nodes are replaced at handoff (153.4473ms)
+✔ cold comparison Space expands exactly once and next live activation collapses (162.5482ms)
+✔ cold roving tab key selects the next category and keeps keyboard focus (141.1848ms)
+✔ cold Tab, modified keys, nonprimary clicks and native package links are not consumed (86.7938ms)
+✔ verbatim left pricing section boundary (29.7119ms)
+✔ verbatim right pricing section boundary (25.0965ms)
+✔ query keeps wrong fallback inert; the native website quote and modified link work before React (153.792ms)
+✔ failed native view cannot expose the wrong offer while React is held (124.8212ms)
+✔ no JavaScript leaves the original brand offer and native tier links without a gate (26.9587ms)
+✔ selected cold #pricing-category-0 "Enter" publishes the URL in the parser phase (92.6161ms)
+✔ selected cold #pricing-category-0 "Enter" publishes the URL in the held phase (109.6869ms)
+✔ selected cold #pricing-service-brand-strategy " " publishes the URL in the held phase (69.8805ms)
+✔ selected cold #pricing-category-0 "Home" publishes the URL in the parser phase (81.2228ms)
+✔ selected cold #pricing-service-brand-strategy "pointer" publishes the URL in the held phase (85.5874ms)
+✔ cold reselect supersedes pending selections and compare, but not a later compare (125.621ms)
+✔ hydration never overwrites a later native fragment after a cold reselect (96.7149ms)
+✔ selected tab remains passive on focus, Tab, modified or nonprimary activation, and mount (75.9742ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (parser) (530.183ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (held) (535.4331ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (live) (512.4519ms)
+✔ native query with market and campaign: available dynamic offer (179.0946ms)
+✔ native query with market and campaign: missing dynamic offer (160.0971ms)
+✔ first parser category branding-design: no actionable previous quote (132.2435ms)
+✔ first held category branding-design: no actionable previous quote (110.2284ms)
+✔ first parser category websites-ecommerce: no actionable previous quote (155.047ms)
+✔ first held category websites-ecommerce: no actionable previous quote (152.1545ms)
+✔ first parser category apps-products: no actionable previous quote (173.1541ms)
+✔ first held category apps-products: no actionable previous quote (126.5651ms)
+✔ first parser category marketing-growth: no actionable previous quote (160.1837ms)
+✔ first held category marketing-growth: no actionable previous quote (156.7413ms)
+✔ first parser category animation-video: no actionable previous quote (97.9654ms)
+✔ first held category animation-video: no actionable previous quote (132.8912ms)
+✔ first parser category games-experiences: no actionable previous quote (140.6589ms)
+✔ first held category games-experiences: no actionable previous quote (136.3344ms)
+✔ first parser category ai-automation: no actionable previous quote (124.9091ms)
+✔ first held category ai-automation: no actionable previous quote (133.6514ms)
+✔ cold service first, repeated activation and out-of-order family views retain last intent (272.846ms)
+✔ outgoing cold selection from a campaign arrival keeps only applicable context (136.5239ms)
+✔ pending optional selection stays gated on failure and cannot overwrite a live choice (201.7564ms)
+RETRY {"attempts":1,"path":"/pricing/?category=websites-ecommerce&service=website-design#packages","selected":"false","panel":"pricing-service-brand-strategy","price":"$999","href":"/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","actionable":false}
+SECOND {"next":"ui-ux-design","found":false,"serviceList":"Branding & design services","explore":"/services/branding-design/"}
+COLD parser Enter delayed {"path":"/pricing/?category=websites-ecommerce&service=website-design#packages","selected":"false","panel":"pricing-service-brand-strategy","price":"$999","href":"/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","actionable":false}
+COLD held pointer delayed {"path":"/pricing/?category=websites-ecommerce&service=website-design#packages","selected":"false","panel":"pricing-service-brand-strategy","price":"$999","href":"/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","actionable":false}
+✖ independent a later deliberate retry can recover after a transient rejected view (57.0326ms)
+✖ independent second Website service is reachable before first asset resolves (31.3657ms)
+✖ independent immediate parser Enter delayed (31.9369ms)
+✖ independent immediate held pointer delayed (36.9419ms)
+COLD held Enter rejected {"path":"/pricing/?category=websites-ecommerce&service=website-design#packages","selected":"false","panel":"pricing-service-brand-strategy","price":"$999","href":"/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","actionable":false}
+✖ independent immediate held Enter rejected (41.1368ms)
+NATIVE [["click",0,false,false,"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief"],["click",0,true,false,"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief"],["auxclick",1,false,false,"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief"]] WRITES ["/pricing/?category=websites-ecommerce&service=website-design#packages","/pricing/?category=apps-products&service=product-discovery#packages","/pricing/?category=branding-design&service=brand-strategy#packages"]
+✔ independent accepted selected view native click, Ctrl/middle defaults; second choice and hydration (205.7667ms)
+✔ independent unrecognized query not carried into selected contacts or history (135.0679ms)
+FIXTURE {"names":84,"bytes":1740771,"matched":84,"sri":84,"fixtureSHA":"5d1f506f98b60616bbd09f7e376ed38ea745ecc5b3ef8faabb00a6e5e8845f09"}
+✔ independent real pricing response: exactly all 84 published names bytes and SRI (1776.0161ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 44
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11801.1789
+
+✖ failing tests:
+
+test at tests\astro\pricing_cold.test.mjs:326:1
+✖ independent a later deliberate retry can recover after a transient rejected view (57.0326ms)
+  AssertionError [ERR_ASSERTION]: Explicit retry after recovery still has no accessible selected offer
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:326:552)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:327:1
+✖ independent second Website service is reachable before first asset resolves (31.3657ms)
+  AssertionError [ERR_ASSERTION]: A second choice in the selected Website family must be present and reachable
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:327:490)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:329:115
+✖ independent immediate parser Enter delayed (31.9369ms)
+  AssertionError [ERR_ASSERTION]: Original immediate accessible Website Complete; React is never released
+  + actual - expected
+  
+    {
+  +   actionable: false,
+  +   href: '/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief',
+  +   panel: 'pricing-service-brand-strategy',
+  -   actionable: true,
+  -   href: '/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief',
+  -   panel: 'pricing-service-website-design',
+      path: '/pricing/?category=websites-ecommerce&service=website-design#packages',
+  +   price: '$999',
+  +   selected: 'false'
+  -   price: '$2,499',
+  -   selected: 'true'
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:330:505)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { path: '/pricing/?category=websites-ecommerce&service=website-design#packages', selected: 'false', panel: 'pricing-service-brand-strategy', price: '$999', href: '/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief', actionable: false },
+    expected: { path: '/pricing/?category=websites-ecommerce&service=website-design#packages', selected: 'true', panel: 'pricing-service-website-design', price: '$2,499', href: '/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief', actionable: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:329:115
+✖ independent immediate held pointer delayed (36.9419ms)
+  AssertionError [ERR_ASSERTION]: Original immediate accessible Website Complete; React is never released
+  + actual - expected
+  
+    {
+  +   actionable: false,
+  +   href: '/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief',
+  +   panel: 'pricing-service-brand-strategy',
+  -   actionable: true,
+  -   href: '/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief',
+  -   panel: 'pricing-service-website-design',
+      path: '/pricing/?category=websites-ecommerce&service=website-design#packages',
+  +   price: '$999',
+  +   selected: 'false'
+  -   price: '$2,499',
+  -   selected: 'true'
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:330:505)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { path: '/pricing/?category=websites-ecommerce&service=website-design#packages', selected: 'false', panel: 'pricing-service-brand-strategy', price: '$999', href: '/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief', actionable: false },
+    expected: { path: '/pricing/?category=websites-ecommerce&service=website-design#packages', selected: 'true', panel: 'pricing-service-website-design', price: '$2,499', href: '/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief', actionable: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:329:115
+✖ independent immediate held Enter rejected (41.1368ms)
+  AssertionError [ERR_ASSERTION]: Original immediate accessible Website Complete; React is never released
+  + actual - expected
+  
+    {
+  +   actionable: false,
+  +   href: '/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief',
+  +   panel: 'pricing-service-brand-strategy',
+  -   actionable: true,
+  -   href: '/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief',
+  -   panel: 'pricing-service-website-design',
+      path: '/pricing/?category=websites-ecommerce&service=website-design#packages',
+  +   price: '$999',
+  +   selected: 'false'
+  -   price: '$2,499',
+  -   selected: 'true'
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:330:505)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { path: '/pricing/?category=websites-ecommerce&service=website-design#packages', selected: 'false', panel: 'pricing-service-brand-strategy', price: '$999', href: '/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief', actionable: false },
+    expected: { path: '/pricing/?category=websites-ecommerce&service=website-design#packages', selected: 'true', panel: 'pricing-service-website-design', price: '$2,499', href: '/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief', actionable: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

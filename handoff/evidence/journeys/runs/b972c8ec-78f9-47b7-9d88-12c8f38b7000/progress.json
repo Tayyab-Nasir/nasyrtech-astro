@@ -1,0 +1,187 @@
+{
+  "started": "2026-11-28T03:44:58.012155+00:00",
+  "base": "http://127.0.0.1:4870",
+  "source": "C:\\Users\\Asus\\.codex\\worktrees\\nasyrtech-city-services\\Brand Website",
+  "worker": "C:\\Users\\Asus\\.codex\\worktrees\\nasyrtech-city-services\\Brand Website\\dist\\server\\index.js",
+  "uuid": "b972c8ec-78f9-47b7-9d88-12c8f38b7000",
+  "cases": [
+    {
+      "case": "conversion",
+      "status": "pass",
+      "detail": {
+        "family": "Websites & e-commerce",
+        "offering": "website-design",
+        "price": "$2,499",
+        "query": {
+          "service": "websites-ecommerce",
+          "offering": "website-design",
+          "package": "Complete",
+          "market": "toronto"
+        },
+        "receipt": "NT-cefb0671-d8b1-4fdc-a357-594a0d09addd",
+        "status": 201,
+        "d1": "verified independently after browser close"
+      },
+      "seconds": 3.28
+    },
+    {
+      "case": "intro-motion",
+      "status": "pass",
+      "detail": "Fresh, reload, replay, focus loop, escape, remembered pause.",
+      "seconds": 5.25
+    },
+    {
+      "case": "mobile-seven-panels",
+      "status": "pass",
+      "detail": {
+        "branding-design": [
+          "/services/branding-design/",
+          "/pricing/?category=branding-design#packages",
+          "/contact/?service=branding-design#project-brief"
+        ],
+        "websites-ecommerce": [
+          "/services/websites-ecommerce/",
+          "/pricing/?category=websites-ecommerce#packages",
+          "/contact/?service=websites-ecommerce#project-brief"
+        ],
+        "apps-products": [
+          "/services/apps-products/",
+          "/pricing/?category=apps-products#packages",
+          "/contact/?service=apps-products#project-brief"
+        ],
+        "marketing-growth": [
+          "/services/marketing-growth/",
+          "/pricing/?category=marketing-growth#packages",
+          "/contact/?service=marketing-growth#project-brief"
+        ],
+        "animation-video": [
+          "/services/animation-video/",
+          "/pricing/?category=animation-video#packages",
+          "/contact/?service=animation-video#project-brief"
+        ],
+        "games-experiences": [
+          "/services/games-experiences/",
+          "/pricing/?category=games-experiences#packages",
+          "/contact/?service=games-experiences#project-brief"
+        ],
+        "ai-automation": [
+          "/services/ai-automation/",
+          "/pricing/?category=ai-automation#packages",
+          "/contact/?service=ai-automation#project-brief"
+        ]
+      },
+      "seconds": 1.48
+    },
+    {
+      "case": "desktop-sticky",
+      "status": "fail",
+      "error": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 5000ms\n  - waiting for locator(\".nt-launcher\")\n\nAria snapshot:\n- dialog \"Welcome to NasyrTech\":\n  - text: NasyrTech Creative intelligence. Connected.\n  - button \"Rotate the NasyrTech logo\"\n  - img\n  - text: Drag to turn \u00b7 click to spin . Use arrow keys to rotate, Home to reset, or Enter to spin.\n  - paragraph: Ideas. Identity. Impact.\n  - text: Built to move you.\n  - button \"Enter the studio\":\n    - text: Enter the studio\n    - img",
+      "exception": "AssertionError",
+      "url": "/",
+      "screenshot": "desktop-sticky.png",
+      "seconds": 5.47
+    },
+    {
+      "case": "menu-focus-disclosures",
+      "status": "pass",
+      "detail": "Native modal, close focus, navigation, URL fragments, keyboard disclosures.",
+      "seconds": 1.52
+    },
+    {
+      "case": "pricing-keyboard",
+      "status": "pass",
+      "detail": [
+        "brand-strategy",
+        "website-design",
+        "product-discovery",
+        "seo",
+        "2d-animation",
+        "game-concepts",
+        "custom-ai-solutions"
+      ],
+      "seconds": 0.81
+    },
+    {
+      "case": "catalog-portfolio-filters",
+      "status": "pass",
+      "detail": {
+        "offerings": 85,
+        "whatsapp": 2,
+        "animation": 14,
+        "portfolioAll": 24,
+        "motionCards": 10
+      },
+      "seconds": 1.48
+    },
+    {
+      "case": "case-media",
+      "status": "pass",
+      "detail": "Local walkthrough decoded; closed. HD advanced, paused and 4K selected. No live-site/Vimeo load.",
+      "seconds": 1.11
+    },
+    {
+      "case": "maps",
+      "status": "pass",
+      "detail": {
+        "globeArrowChangedGeometry": true,
+        "flatMapPin": true,
+        "address": "brooklyn",
+        "market": "dubai"
+      },
+      "seconds": 1.72
+    },
+    {
+      "case": "worksheet",
+      "status": "pass",
+      "detail": {
+        "download": "nasyrtech-workflow-worksheet.txt",
+        "source": "linkedin",
+        "worksheet": "3311de92-02d1-4405-9529-9788ed3f98cd",
+        "noSubmit": true
+      },
+      "seconds": 1.59
+    },
+    {
+      "case": "assistant",
+      "status": "pass",
+      "detail": "Real offline guide chat \u2192 form \u2192 back \u2192 Escape, focus returned; never submitted or booked.",
+      "seconds": 1.28
+    },
+    {
+      "case": "consent",
+      "status": "pass",
+      "detail": {
+        "offPersists": true,
+        "optInStatus": 204,
+        "globalPrivacyControl": "no counts",
+        "doNotTrack": "no counts"
+      },
+      "seconds": 3.55
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "blockedExternalBrowser": [],
+  "tracing": false,
+  "gateway": {
+    "ready": true,
+    "origin": "http://127.0.0.1:1988",
+    "uuid": "b972c8ec-78f9-47b7-9d88-12c8f38b7000",
+    "email": "nt-qa-b972c8ec-78f9-47b7-9d88-12c8f38b7000@example.invalid",
+    "workerHash": "1f2c05f693d2e23f5c5ffdc972c147e3189160b0c84a055d62a858012234501e",
+    "migrations": [
+      "0000_heavy_agent_zero.sql",
+      "0001_melodic_zarda.sql",
+      "0002_useful_moon_knight.sql",
+      "0003_fresh_madame_masque.sql",
+      "0004_nappy_spencer_smythe.sql",
+      "0005_slimy_smasher.sql",
+      "0006_strange_yellow_claw.sql",
+      "0007_lead_qualification.sql",
+      "0008_lead_service_attribution.sql",
+      "0009_lead_campaign_source.sql",
+      "0010_site_daily_counts.sql"
+    ]
+  },
+  "browser": "151.0.7922.34"
+}

@@ -1,0 +1,4 @@
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+before {"pricingWrapper":[32519,9640,8065],"inlineScripts":[3565,1379,1110]}
+after {"pricingWrapper":[111567,62947,59181],"inlineScripts":[82596,54664,52229]}
+order: UTF-8, gzip-9, Brotli default; component fixture, not a full document or transfer

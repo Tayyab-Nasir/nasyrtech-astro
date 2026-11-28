@@ -1,0 +1,123 @@
+Command: export CI=1 ASTRO_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 npm_config_offline=true npm_config_audit=false npm_config_fund=false npm_config_update_notifier=false NODE_OPTIONS="--require=C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/scripts/astro/loopback-only.cjs"; node --test --test-concurrency=1 tests/astro/motion_assistant_optional_counts.test.mjs
+Exit: 1
+✖ real boot, launcher and worksheet survive rejected analytics-choice.ts (134.8008ms)
+✖ real boot, launcher and worksheet survive rejected SiteAnalytics.tsx (1615.6066ms)
+✖ saved Off does not evaluate the measurement sender (250.1371ms)
+✖ GPC does not evaluate the measurement sender (183.2576ms)
+✖ DNT does not evaluate the measurement sender (220.1223ms)
+✔ original: failed local opt-out on privacy followed by a fresh document (230.8937ms)
+✖ candidate: failed local opt-out on privacy followed by a fresh document (265.027ms)
+✔ original: visible worksheet counts original events once; rejected POST never replays (94.1461ms)
+✔ candidate: visible worksheet counts original events once; rejected POST never replays (232.635ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 3
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5694.7806
+
+✖ failing tests:
+
+test at tests\astro\motion_assistant_optional_counts.test.mjs:52:66
+✖ real boot, launcher and worksheet survive rejected analytics-choice.ts (134.8008ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted rejection: optional refusal prevented site entry
+  Actual message: "visitor blocked analytics-choice.ts"
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:54:3)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: visitor blocked analytics-choice.ts
+        at w.checkOptional (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:44:91)
+        at src/analytics-choice.ts (eval at realm (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:49:5), <anonymous>:90385:18)
+        at __init (eval at realm (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:49:5), <anonymous>:11:63)
+        at src/astro/native/privacy-controls.ts (eval at realm (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:49:5), <anonymous>:90425:7)
+        at __init (eval at realm (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:49:5), <anonymous>:11:63)
+        at src/astro/runtime/assistant.ts (eval at realm (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:49:5), <anonymous>:91845:7)
+        at __init (eval at realm (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:49:5), <anonymous>:11:63)
+        at src/astro/runtime/boot.ts (eval at realm (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:49:5), <anonymous>:104265:7)
+        at __init (eval at realm (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:49:5), <anonymous>:11:63)
+        at eval (eval at realm (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:49:5), <anonymous>:104294:50),
+    expected: undefined,
+    operator: 'doesNotReject',
+    diff: 'simple'
+  }
+
+test at tests\astro\motion_assistant_optional_counts.test.mjs:52:66
+✖ real boot, launcher and worksheet survive rejected SiteAnalytics.tsx (1615.6066ms)
+  AssertionError [ERR_ASSERTION]: optional refusal prevented the real launcher
+      at until (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:33:99)
+      at async TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:55:3)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\motion_assistant_optional_counts.test.mjs:64:149
+✖ saved Off does not evaluate the measurement sender (250.1371ms)
+  AssertionError [ERR_ASSERTION]: sender evaluated for saved Off
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:66:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\motion_assistant_optional_counts.test.mjs:64:149
+✖ GPC does not evaluate the measurement sender (183.2576ms)
+  AssertionError [ERR_ASSERTION]: sender evaluated for GPC
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:66:10)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processTimers (node:internal/timers:538:9)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\motion_assistant_optional_counts.test.mjs:64:149
+✖ DNT does not evaluate the measurement sender (220.1223ms)
+  AssertionError [ERR_ASSERTION]: sender evaluated for DNT
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:66:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\motion_assistant_optional_counts.test.mjs:68:76
+✖ candidate: failed local opt-out on privacy followed by a fresh document (265.027ms)
+  AssertionError [ERR_ASSERTION]: stale local On won over the failed opt-out in the next document
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:76:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

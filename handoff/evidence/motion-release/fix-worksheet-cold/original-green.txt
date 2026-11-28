@@ -1,0 +1,24 @@
+$ node tests/astro/worksheet_first_action.test.mjs --reference=../reference/92e3337
+✔ first cold activation stores actual 50-case work; destination adopts it as editable input before React (265.4151ms)
+✔ hydrate the original controls, keep edits and player/track/disclosure nodes, then use the original second selection (91.365ms)
+✔ openerless new tab receives only its own actual stored worksheet without localStorage or worksheet text in URL (78.2063ms)
+✔ no-JS copy, worksheet contact link, captions and native film are still present (15.6897ms)
+✔ reject unpublished campaign and invalid market, and never include editor text in the address (29.5866ms)
+✔ wrong, missing, or expired stored notes never populate an unrelated or fresh contact form (70.4694ms)
+✔ clearing a transferred note before the contact island commits stays cleared (59.22ms)
+✔ choosing the second existing workflow before React keeps both edited rows and the active selection (58.2116ms)
+✔ one cold Add on the selected second row survives the real Astro leaf exactly once (78.0788ms)
+✔ one cold Remove on the selected second row survives the real Astro leaf exactly once (64.7491ms)
+✔ one cold Download starts in the original click, uses the edited values, and does not repeat on hydrate (60.58ms)
+✔ two identically named cold rows keep their IDs, active edit, focus and text selection through release (65.9601ms)
+ORIGINAL {"revision":"92e33375410cece68bb5a7cb776e7bf1292bd0d8","downloads":[{"runs":[50,1],"bytes":993,"sha256":"c48dd8117e8688cd1e9690bec724f4968c90ec4ad5078f874b575cdd92540ed3"},{"runs":[50,9],"bytes":999,"sha256":"6ac058d6caa404485fddf19f38f55fc9f98f3e12d8e0ede576d2789774ef80b7"}]}
+✔ actual immutable original: active rows, two edited Blob byte oracles and native filename (857.8487ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1803.1484
+EXIT 0

@@ -1,0 +1,143 @@
+{
+  "unchangedIndependentExtra": [
+    [
+      "replace",
+      false,
+      false,
+      "UNVERIFIED: expected one navigation start for the popup, saw 2",
+      []
+    ],
+    [
+      "replace",
+      true,
+      false,
+      "UNVERIFIED: expected one navigation start for the popup, saw 2",
+      []
+    ],
+    [
+      "bad",
+      false,
+      false,
+      "first native document bytes differ from the named package",
+      [
+        {
+          "requestId": "first"
+        }
+      ]
+    ],
+    [
+      "bad",
+      true,
+      false,
+      "first native document bytes differ from the named package",
+      [
+        {
+          "requestId": "first"
+        }
+      ]
+    ],
+    [
+      "304",
+      true,
+      false,
+      "not an unmodified HTTP 200 HTML document",
+      []
+    ],
+    [
+      "redirect",
+      true,
+      false,
+      "redirected native document",
+      []
+    ],
+    [
+      "unreadable",
+      true,
+      false,
+      "UNVERIFIED: first native response body unavailable: evicted",
+      [
+        {
+          "requestId": "first"
+        }
+      ]
+    ],
+    [
+      "valid",
+      false,
+      true,
+      null,
+      [
+        {
+          "requestId": "first"
+        }
+      ]
+    ],
+    [
+      "valid",
+      true,
+      true,
+      null,
+      [
+        {
+          "requestId": "first"
+        }
+      ]
+    ]
+  ],
+  "unarmedHookFired": [
+    [
+      [
+        "Page.getFrameTree",
+        1
+      ],
+      false,
+      true,
+      "UNVERIFIED: no pre-gesture chronology for a new page target"
+    ],
+    [
+      [
+        "Page.getFrameTree",
+        1
+      ],
+      true,
+      true,
+      "UNVERIFIED: no pre-gesture chronology for a new page target"
+    ],
+    [
+      [
+        "Page.getFrameTree",
+        2
+      ],
+      false,
+      false,
+      "UNVERIFIED: no pre-gesture chronology for a new page target"
+    ],
+    [
+      [
+        "Page.getFrameTree",
+        2
+      ],
+      true,
+      false,
+      "UNVERIFIED: no pre-gesture chronology for a new page target"
+    ],
+    [
+      [
+        "attach",
+        1
+      ],
+      false,
+      true,
+      "UNVERIFIED: no pre-gesture chronology for a new page target"
+    ],
+    [
+      [
+        "attach",
+        1
+      ],
+      true,
+      true,
+      "UNVERIFIED: no pre-gesture chronology for a new page target"
+    ]
+  ]
+}

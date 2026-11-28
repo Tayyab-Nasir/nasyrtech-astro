@@ -1,0 +1,57 @@
+{
+  "startedUTC": "2026-11-28T16:31:31.630267+00:00",
+  "scope": "Tracked Git-object provenance only; no checkout, build, transfer to clone, or package.",
+  "verified": true,
+  "independentSourceReceiptSha256": "c46acaf283f7a026f9d2b5534976e4153dcc50b2b525129f7a35dd7759f04ebf",
+  "baseRevision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "baseTree": "c66dba337d22f400206a6f6e806382918d185345",
+  "candidateRevision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "reconstructedTree": "c4bb170e5b26fe659562d94558415a8369f96b42",
+  "trackedPaths": 1696,
+  "unchangedPaths": 1690,
+  "changed": [
+    {
+      "path": "src/astro/PricingConfigurator.tsx",
+      "gitBlob": "d2c894ff1f9b3302b1f38768ffc6949307891aee",
+      "sha256": "fd6eae74abbdf840cff02a09aaaa10ccb81fbbe130709256525f0c9fba07f0ff",
+      "bytes": 8114
+    },
+    {
+      "path": "src/astro/pricing-native.ts",
+      "gitBlob": "a6cd2580522440c827f3203bdb666dd75342ec7f",
+      "sha256": "83e0a167dfb9f8f5adb43acc827b716592500bf37383843532e89d62c262854b",
+      "bytes": 4645
+    },
+    {
+      "path": "src/pages/[...path].astro",
+      "gitBlob": "8c29413de5f0e7c8231c3d733722f44321b8c1ae",
+      "sha256": "5f21e52b5ca83e7827baa556e9457cdf133da357f27e136bbfbc0d66ad1df960",
+      "bytes": 4806
+    },
+    {
+      "path": "tests/astro/native_popup_witness_test.py",
+      "gitBlob": "f1d954de4d5dfc876632d9e72f9ecffc640b775d",
+      "sha256": "ccd06904e82450d64b72f2ae9fc4ef41565e983df7ae90b137194f1d5134c9e5",
+      "bytes": 20406
+    },
+    {
+      "path": "tests/astro/pricing_cold.test.mjs",
+      "gitBlob": "c57b1d814d8c11a0f1a27d26cf5696bd843e97f6",
+      "sha256": "a977e22d761984eee3370752665f5e33bb7c79d6dfbdbedf017c32cf0ff42ff4",
+      "bytes": 26755
+    },
+    {
+      "path": "tests/astro/worksheet_first_browser.py",
+      "gitBlob": "f9ca08065599b5eec5a3d5c6feaf639ad22d96c8",
+      "sha256": "8b78700878175547e3fa28da44312e34cb3d87ad973385377912bc71d997af5b",
+      "bytes": 26787
+    }
+  ],
+  "lockBlob": "7b6b6b9ea0f935abf4d17b7b2e8ea675a39917e5",
+  "extraPathControlRejected": true,
+  "substitutedBlobSameCountRejected": true,
+  "oldCheckoutAndDirtyIntegrationUnchanged": true,
+  "eitherCheckoutAtNewRevisionAndClean": false,
+  "sourceWorktreeBytesUsed": false,
+  "endedUTC": "2026-11-28T16:31:33.086993+00:00"
+}

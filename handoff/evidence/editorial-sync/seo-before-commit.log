@@ -1,0 +1,22 @@
+
+> nasyrtech@1.0.0 verify:seo
+> node scripts/verify-seo.mjs
+
+SEO output verified: one H1/canonical, 7 readable service sections, 81 offerings, 9 FAQs, valid JSON-LD, all responsive images.
+Routes verified: 178 unique documents, 10760 internal links, sitemap and 404.
+Pricing verified: 255 numeric USD packages across 85 services; correct billing periods and matching service-page offers.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: whatsapp-workflow: media layout must be styled before hydration
+    at file:///C:/Users/Asus/NasyrTech/Astro-Migration/site/scripts/verify-seo.mjs:260:2 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.18.0

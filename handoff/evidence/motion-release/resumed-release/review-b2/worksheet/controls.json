@@ -1,0 +1,583 @@
+{
+  "base": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "patchSha256": "135683eab94f1f4ecadfbfea468c5d476cf1b7027bad35c26056db0784b53331",
+  "driver": {
+    "driverMethodSha256": "0cb04fc055f59a864718f7621fda5c25ca268308eccece50fdad31df65b30f20",
+    "results": {
+      "original": {
+        "calls": [
+          {
+            "name": "Network.getResponseBody",
+            "args": {
+              "requestId": "first"
+            }
+          }
+        ],
+        "body": "PGh0bWw+c3RhbGU8L2h0bWw+"
+      },
+      "fulfilled": {
+        "calls": [
+          {
+            "name": "Network.getResponseBody",
+            "args": {
+              "requestId": "first"
+            }
+          }
+        ],
+        "body": ""
+      },
+      "unreadable": {
+        "calls": [
+          {
+            "name": "Network.getResponseBody",
+            "args": {
+              "requestId": "first"
+            }
+          }
+        ],
+        "error": "Error: body evicted"
+      },
+      "empty-unfulfilled": {
+        "calls": [
+          {
+            "name": "Network.getResponseBody",
+            "args": {
+              "requestId": "first"
+            }
+          },
+          {
+            "name": "Network.loadNetworkResource",
+            "args": {
+              "url": "http://127.0.0.1:50020/contact/?worksheet=qa",
+              "frameId": "popup",
+              "options": {
+                "disableCache": false,
+                "includeCredentials": true
+              }
+            }
+          },
+          {
+            "name": "IO.read",
+            "args": {
+              "handle": "reader"
+            }
+          },
+          {
+            "name": "IO.close",
+            "args": {
+              "handle": "reader"
+            }
+          }
+        ],
+        "body": "PGh0bWw+ZXhhY3Q8L2h0bWw+"
+      }
+    },
+    "playwrightVersion": "1.62.0"
+  },
+  "historicalSchema": {
+    "source": "evidence/astra-r2/lab/original/performance/contact/run-01/{trace,devtoolslog}.json.gz",
+    "notPopup": true,
+    "bytes": 99345,
+    "traceReceipt": {
+      "frameId": "DC26298C867589BE04866F805F7A25C6",
+      "loaderId": "59F05D2980134B34DA46C6F34BC15EC2",
+      "requestId": "59F05D2980134B34DA46C6F34BC15EC2",
+      "anchor": "pre-gesture Chrome navigationStart + CommitLoad"
+    }
+  },
+  "expectedBodySHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+  "rows": {
+    "base/valid/pair=False": {
+      "accepted": true,
+      "receipt": {
+        "verified": true,
+        "witness": "Chrome first navigation + offline loaded document bytes",
+        "url": "http://127.0.0.1:50020/contact/?worksheet=qa",
+        "status": 200,
+        "bytes": 18,
+        "sha256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1"
+      },
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Page.getNavigationHistory",
+        "Network.enable",
+        "Network.emulateNetworkConditions",
+        "Page.getResourceContent",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": []
+    },
+    "base/valid/pair=True": {
+      "accepted": true,
+      "receipt": {
+        "verified": true,
+        "witness": "browser-context response.body",
+        "url": "http://127.0.0.1:50020/contact/?worksheet=qa",
+        "status": 200,
+        "bytes": 18,
+        "sha256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1"
+      },
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "first"
+      ],
+      "pageCommands": [],
+      "browserCommands": []
+    },
+    "base/replace/pair=False": {
+      "accepted": true,
+      "receipt": {
+        "verified": true,
+        "witness": "Chrome first navigation + offline loaded document bytes",
+        "url": "http://127.0.0.1:50020/contact/?worksheet=qa",
+        "status": 200,
+        "bytes": 18,
+        "sha256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1"
+      },
+      "sampledLoader": "second",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Page.getNavigationHistory",
+        "Network.enable",
+        "Network.emulateNetworkConditions",
+        "Page.getResourceContent",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": []
+    },
+    "base/replace/pair=True": {
+      "accepted": true,
+      "receipt": {
+        "verified": true,
+        "witness": "browser-context response.body",
+        "url": "http://127.0.0.1:50020/contact/?worksheet=qa",
+        "status": 200,
+        "bytes": 18,
+        "sha256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1"
+      },
+      "sampledLoader": "second",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "second"
+      ],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Page.getNavigationHistory",
+        "Network.enable",
+        "Network.emulateNetworkConditions",
+        "Page.getResourceContent",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": []
+    },
+    "base/bad/pair=False": {
+      "accepted": false,
+      "reason": "first native document did not match the package offline",
+      "sampledLoader": "first",
+      "pageContentSHA256": "6fb8e94f207b733e85617557f84729408fb87c3a5106afcecb60a6d2f15d4106",
+      "bodyReadFromRequest": [],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Page.getNavigationHistory",
+        "Network.enable",
+        "Network.emulateNetworkConditions",
+        "Page.getResourceContent",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": []
+    },
+    "base/bad/pair=True": {
+      "accepted": false,
+      "reason": "first native document bytes differ from the named package",
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "first"
+      ],
+      "pageCommands": [],
+      "browserCommands": []
+    },
+    "base/304/pair=True": {
+      "accepted": false,
+      "reason": "not an unmodified HTTP 200 HTML document",
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "first"
+      ],
+      "pageCommands": [],
+      "browserCommands": []
+    },
+    "base/redirect/pair=True": {
+      "accepted": false,
+      "reason": "redirected native document",
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "first"
+      ],
+      "pageCommands": [],
+      "browserCommands": []
+    },
+    "base/unreadable/pair=True": {
+      "accepted": false,
+      "reason": "UNVERIFIED: first native response body unavailable: body evicted",
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "first"
+      ],
+      "pageCommands": [],
+      "browserCommands": []
+    },
+    "base/unbound_pair/pair=True": {
+      "accepted": true,
+      "receipt": {
+        "verified": true,
+        "witness": "browser-context response.body",
+        "url": "http://127.0.0.1:50020/contact/?worksheet=qa",
+        "status": 200,
+        "bytes": 18,
+        "sha256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1"
+      },
+      "sampledLoader": "first",
+      "pageContentSHA256": "6fb8e94f207b733e85617557f84729408fb87c3a5106afcecb60a6d2f15d4106",
+      "bodyReadFromRequest": [
+        "second"
+      ],
+      "pageCommands": [],
+      "browserCommands": []
+    },
+    "candidate/valid/pair=False": {
+      "accepted": true,
+      "receipt": {
+        "verified": true,
+        "witness": "Chrome first navigation + offline loaded document bytes",
+        "url": "http://127.0.0.1:50020/contact/?worksheet=qa",
+        "status": 200,
+        "bytes": 18,
+        "sha256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+        "firstDocument": {
+          "frameId": "popup",
+          "loaderId": "first",
+          "requestId": "first",
+          "anchor": "pre-gesture Chrome navigationStart + CommitLoad",
+          "targetId": "popup"
+        }
+      },
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Target.getTargetInfo",
+        "Page.getNavigationHistory",
+        "Network.enable",
+        "Network.emulateNetworkConditions",
+        "Page.getResourceContent",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": [
+        "Target.getTargets",
+        "Tracing.start",
+        "Tracing.end"
+      ]
+    },
+    "candidate/valid/pair=True": {
+      "accepted": true,
+      "receipt": {
+        "verified": true,
+        "witness": "browser-context response.body",
+        "url": "http://127.0.0.1:50020/contact/?worksheet=qa",
+        "status": 200,
+        "bytes": 18,
+        "sha256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+        "firstDocument": {
+          "frameId": "popup",
+          "loaderId": "first",
+          "requestId": "first",
+          "anchor": "pre-gesture Chrome navigationStart + CommitLoad",
+          "targetId": "popup"
+        }
+      },
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "first"
+      ],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Target.getTargetInfo",
+        "Page.getNavigationHistory",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": [
+        "Target.getTargets",
+        "Tracing.start",
+        "Tracing.end"
+      ]
+    },
+    "candidate/replace/pair=False": {
+      "accepted": false,
+      "reason": "UNVERIFIED: expected one navigation start for the popup, saw 2",
+      "sampledLoader": "second",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Target.getTargetInfo",
+        "Page.getNavigationHistory",
+        "Network.enable",
+        "Network.emulateNetworkConditions",
+        "Page.getResourceContent",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": [
+        "Target.getTargets",
+        "Tracing.start",
+        "Tracing.end"
+      ]
+    },
+    "candidate/replace/pair=True": {
+      "accepted": false,
+      "reason": "UNVERIFIED: expected one navigation start for the popup, saw 2",
+      "sampledLoader": "second",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "second"
+      ],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Target.getTargetInfo",
+        "Page.getNavigationHistory",
+        "Network.enable",
+        "Network.emulateNetworkConditions",
+        "Page.getResourceContent",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": [
+        "Target.getTargets",
+        "Tracing.start",
+        "Tracing.end"
+      ]
+    },
+    "candidate/bad/pair=False": {
+      "accepted": false,
+      "reason": "first native document did not match the package offline",
+      "sampledLoader": "first",
+      "pageContentSHA256": "6fb8e94f207b733e85617557f84729408fb87c3a5106afcecb60a6d2f15d4106",
+      "bodyReadFromRequest": [],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Target.getTargetInfo",
+        "Page.getNavigationHistory",
+        "Network.enable",
+        "Network.emulateNetworkConditions",
+        "Page.getResourceContent",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": [
+        "Target.getTargets",
+        "Tracing.start"
+      ]
+    },
+    "candidate/bad/pair=True": {
+      "accepted": false,
+      "reason": "first native document bytes differ from the named package",
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "first"
+      ],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Target.getTargetInfo",
+        "Page.getNavigationHistory",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": [
+        "Target.getTargets",
+        "Tracing.start"
+      ]
+    },
+    "candidate/304/pair=True": {
+      "accepted": false,
+      "reason": "not an unmodified HTTP 200 HTML document",
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "first"
+      ],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Target.getTargetInfo",
+        "Page.getNavigationHistory",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": [
+        "Target.getTargets",
+        "Tracing.start"
+      ]
+    },
+    "candidate/redirect/pair=True": {
+      "accepted": false,
+      "reason": "redirected native document",
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "first"
+      ],
+      "pageCommands": [],
+      "browserCommands": [
+        "Target.getTargets",
+        "Tracing.start"
+      ]
+    },
+    "candidate/unreadable/pair=True": {
+      "accepted": false,
+      "reason": "UNVERIFIED: first native response body unavailable: body evicted",
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "first"
+      ],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Target.getTargetInfo",
+        "Page.getNavigationHistory",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": [
+        "Target.getTargets",
+        "Tracing.start"
+      ]
+    },
+    "candidate/unbound_pair/pair=True": {
+      "accepted": true,
+      "receipt": {
+        "verified": true,
+        "witness": "browser-context response.body",
+        "url": "http://127.0.0.1:50020/contact/?worksheet=qa",
+        "status": 200,
+        "bytes": 18,
+        "sha256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+        "firstDocument": {
+          "frameId": "popup",
+          "loaderId": "first",
+          "requestId": "first",
+          "anchor": "pre-gesture Chrome navigationStart + CommitLoad",
+          "targetId": "popup"
+        }
+      },
+      "sampledLoader": "first",
+      "pageContentSHA256": "6fb8e94f207b733e85617557f84729408fb87c3a5106afcecb60a6d2f15d4106",
+      "bodyReadFromRequest": [
+        "second"
+      ],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Target.getTargetInfo",
+        "Page.getNavigationHistory",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": [
+        "Target.getTargets",
+        "Tracing.start",
+        "Tracing.end"
+      ]
+    },
+    "candidate/stop_pair/pair=False": {
+      "accepted": false,
+      "reason": "UNVERIFIED: new main-document evidence while closing trace",
+      "sampledLoader": "first",
+      "pageContentSHA256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+      "bodyReadFromRequest": [
+        "late"
+      ],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Target.getTargetInfo",
+        "Page.getNavigationHistory",
+        "Network.enable",
+        "Network.emulateNetworkConditions",
+        "Page.getResourceContent",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": [
+        "Target.getTargets",
+        "Tracing.start",
+        "Tracing.end"
+      ]
+    },
+    "candidate/driver_fallback/pair=True": {
+      "accepted": true,
+      "receipt": {
+        "verified": true,
+        "witness": "browser-context response.body",
+        "url": "http://127.0.0.1:50020/contact/?worksheet=qa",
+        "status": 200,
+        "bytes": 18,
+        "sha256": "f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1",
+        "firstDocument": {
+          "frameId": "popup",
+          "loaderId": "first",
+          "requestId": "first",
+          "anchor": "pre-gesture Chrome navigationStart + CommitLoad",
+          "targetId": "popup"
+        }
+      },
+      "sampledLoader": "first",
+      "pageContentSHA256": "6fb8e94f207b733e85617557f84729408fb87c3a5106afcecb60a6d2f15d4106",
+      "bodyReadFromRequest": [
+        "first"
+      ],
+      "pageCommands": [
+        "Page.enable",
+        "Page.getFrameTree",
+        "Target.getTargetInfo",
+        "Page.getNavigationHistory",
+        "Page.getNavigationHistory",
+        "Page.getFrameTree"
+      ],
+      "browserCommands": [
+        "Target.getTargets",
+        "Tracing.start",
+        "Tracing.end"
+      ]
+    }
+  }
+}

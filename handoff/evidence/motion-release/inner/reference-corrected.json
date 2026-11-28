@@ -1,0 +1,38 @@
+{
+  "base": "http://127.0.0.1:4873",
+  "fixture": false,
+  "lock": {
+    "path": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+    "offset": 0,
+    "length": 1
+  },
+  "cases": [
+    {
+      "case": "worksheet",
+      "path": "/services/workflow-automation/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "estimate": "3 h 30 min released / week",
+      "video": {
+        "src": "/videos/first-workflow.mp4",
+        "time": 0.320583,
+        "ready": 4,
+        "controls": true,
+        "width": 1080
+      },
+      "fixtureJS": []
+    },
+    {
+      "case": "contact-faq",
+      "path": "/contact/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "deniedConfigReads": [
+        "/api/assistant/config"
+      ],
+      "fixtureJS": []
+    }
+  ]
+}

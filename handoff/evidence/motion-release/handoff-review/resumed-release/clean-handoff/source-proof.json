@@ -1,0 +1,30 @@
+{
+  "verdict": "independent tracked source checkout PASS; install/build/rollback not implied",
+  "source": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration",
+  "checkout": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\handoff-review\\resumed-release\\clean-handoff\\checkout-6725852",
+  "sha": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "tree": "c66dba337d22f400206a6f6e806382918d185345",
+  "trackedFiles": 1696,
+  "trackedBlobBytes": 287431092,
+  "packedGitObjectHardlinkCounts": [
+    1
+  ],
+  "independentCommonDir": "C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/handoff-review/resumed-release/clean-handoff/checkout-6725852/.git",
+  "sourceCommonDir": "C:/Users/Asus/NasyrTech/Astro-Migration/site/.git",
+  "sourceAndDestinationRemoteCounts": [
+    0,
+    0
+  ],
+  "detached": true,
+  "cleanIncludingUntracked": true,
+  "gitFsck": "full strict PASS",
+  "forbiddenTrackedPaths": [],
+  "symlinksOrGitlinks": [],
+  "firstParent": "5aabe04b8847ee32ad968f18c78eb1d0e5940217",
+  "olderAstroAncestor": "89bd1e255c9c5facbb2c38ce4e4913ccc60421e6",
+  "originalComparisonSHAAbsent": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "ownedLogicalBytesAtCheckpoint": 547732245,
+  "freeBytesAtCheckpoint": 1898491904,
+  "remainingLogicalBudgetAtCheckpoint": 343557355,
+  "sourceBeforeAfterUnchanged": true
+}

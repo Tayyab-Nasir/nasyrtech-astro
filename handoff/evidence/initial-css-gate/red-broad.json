@@ -1,0 +1,16 @@
+{
+  "mode": "legacy",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.EXE",
+    "scripts/verify-seo.mjs"
+  ],
+  "exit": 1,
+  "source": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+  "originalPackage": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "candidatePackage": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+  "baseVerifierBlob": "9d94fa615ea58a74666136be24941bbb27552bcf",
+  "elapsedSeconds": 1.375,
+  "scratchBytesExcludingReadOnlyJunctions": 131652,
+  "stdout": "SEO output verified: one H1/canonical, 7 readable service sections, 81 offerings, 9 FAQs, valid JSON-LD, all responsive images.\nRoutes verified: 178 unique documents, 10760 internal links, sitemap and 404.\nPricing verified: 255 numeric USD packages across 85 services; correct billing periods and matching service-page offers.\n",
+  "stderr": "node:internal/modules/run_main:107\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: whatsapp-workflow: media layout must be styled before hydration\r\n    at file:///C:/Users/Asus/AppData/Local/hermes/cache/scratch/nt-initial-css-zk_rnmef/scripts/verify-seo.mjs:260:2 {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: false,\r\n  expected: true,\r\n  operator: '==',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.18.0\r\n"
+}

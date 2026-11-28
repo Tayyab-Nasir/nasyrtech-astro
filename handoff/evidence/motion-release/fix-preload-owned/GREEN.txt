@@ -1,0 +1,36 @@
+✔ real boot, launcher and worksheet survive rejected analytics-choice.ts (785.1406ms)
+✔ real boot, launcher and worksheet survive rejected SiteAnalytics.tsx (626.8244ms)
+✔ saved Off does not evaluate the measurement sender (217.6343ms)
+✔ GPC does not evaluate the measurement sender (218.3051ms)
+✔ DNT does not evaluate the measurement sender (215.9438ms)
+✔ original: failed local opt-out on privacy followed by a fresh document (230.8135ms)
+✔ candidate: failed local opt-out on privacy followed by a fresh document (326.0855ms)
+✔ original: visible worksheet counts original events once; rejected POST never replays (105.3997ms)
+✔ candidate: visible worksheet counts original events once; rejected POST never replays (246.4333ms)
+✔ original: allowed worksheet preserves all four event bodies, once per event (91.172ms)
+✔ candidate: allowed worksheet preserves all four event bodies, once per event (229.7115ms)
+✔ after an endpoint refusal, later worksheet actions do not probe that transport again (232.1249ms)
+✔ privacy: rejected optional code cannot change the native shell or parser controls (174.2642ms)
+✔ terms: rejected optional code cannot change the native shell or parser controls (164.7599ms)
+✔ 404: rejected optional code cannot change the native shell or parser controls (162.1017ms)
+✔ storage changes can start measurement once; an Off already in storage wins before its event is delivered (229.0398ms)
+✔ if both storage writes fail, the veto is document-only and stale On is not claimed to be erased (115.6957ms)
+✔ the actual boot, launcher and island static import closures exclude both optional modules (26.3497ms)
+✔ entry: rejecting ./surface-react restores all original native service destinations (375.4621ms)
+✔ entry: rejecting ../../ServicesGallery restores all original native service destinations (272.824ms)
+✔ entry: missing assistant (./surface-react) offers a retry without wiping an edited form (106.6161ms)
+✔ entry: missing assistant (../../AssistantLauncher) offers a retry without wiping an edited form (59.0941ms)
+✔ entry: unmatched Vite preload error stays visible without an automatic reload (draft=false) (41.0955ms)
+✔ entry: unmatched Vite preload error stays visible without an automatic reload (draft=true) (39.2822ms)
+✔ an unrelated preload still reports during a refused counts import (optional first=true) (38.8845ms)
+✔ an unrelated preload still reports during a refused counts import (optional first=false) (36.2245ms)
+✔ entry: an ordinary Flat map button leaves ArrowDown, Home and End to the browser while its atlas leaf is held (201.0359ms)
+✔ an enabled rotation control replays only its real arrow and Home shortcuts exactly once (74.4265ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10387.1834

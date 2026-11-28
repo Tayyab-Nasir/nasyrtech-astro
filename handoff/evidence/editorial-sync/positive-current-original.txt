@@ -1,0 +1,8 @@
+Sealed source: C:\Users\Asus\NasyrTech\Astro-Migration\reference\92e3337\.sites-runtime\reference-qa\stash\9bd6a26948368a040b8d2a20da1c8357c0c187ae6cc58348b473cff88cb26c2b\dist\client
+test_publication (built_site.BuiltSite.test_publication) ... ok
+test_sports_club_editorial (built_site.BuiltSite.test_sports_club_editorial) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.089s
+
+OK

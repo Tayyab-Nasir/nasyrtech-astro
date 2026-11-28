@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-28T15:07:29.314934+00:00",
+  "target": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "receiptBuildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+  "volumes": [
+    {
+      "driveRoots": [
+        "C:\\"
+      ],
+      "directoryMounts": 0,
+      "readOnly": false,
+      "availableToCaller": 1510522880,
+      "clusterBytes": 4096
+    }
+  ],
+  "currentCap": 891289600,
+  "suggestedTotalGrant": 2080374784,
+  "targetFreeWithExistingCheckout": 2874812349,
+  "extraFreeNeededNow": 1364289469,
+  "increaseOver850": 1189085184,
+  "decision": "HOLD",
+  "cacheIndexMatched": 669,
+  "cacheIndexEligible": 671,
+  "scope": "Selected fields from the unchanged NT-ASTRO-1128 read-only handoff-space/preflight.py for the previous built app; no new write grant.",
+  "exitCode": 2
+}

@@ -1,0 +1,361 @@
+{
+  "scope": "Read-only IO, no browser or API. Captured endpoint refusals below are pure checks; no hostile URLs navigated. Scratch positives require a separately mounted, clean, non-interim build.",
+  "ok": true,
+  "verifiedAt": "2026-11-28T07:57:10.935906+00:00",
+  "pair": [
+    {
+      "role": "reference",
+      "identity": {
+        "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+        "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+        "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004"
+      },
+      "actualBodyHashes": {
+        "/": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+        "/resources/sports-club-website-redesign/": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+        "/assets/HomePage-isRiqidh.js": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+        "/assets/InnerPages-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+        "/assets/InnerPages-CBtpeilP.js": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+        "/assets/index-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+        "/assets/index-MktSy_r5.js": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+        "/assets/motion-D8oSs74E.js": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+        "/assets/timeline-a3sj5zmn.js": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8"
+      },
+      "matchedFullAdmission": true,
+      "httpGETsInFullAdmission": 13,
+      "listener": {
+        "address": "http://127.0.0.1:4873",
+        "pid": 42272,
+        "createdEpoch": 1795845329.4400868,
+        "image": "workerd.exe",
+        "provenLauncherPids": [
+          3812
+        ],
+        "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+      },
+      "migrations": 11
+    },
+    {
+      "role": "interim",
+      "identity": {
+        "sourceRevision": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+        "buildId": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+        "reviewId": "656fd9cc-ab91-42aa-98fb-dfa07f65c707",
+        "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+      },
+      "actualBodyHashes": {
+        "/": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410",
+        "/resources/sports-club-website-redesign/": "b14bb2598ad73fe62abc91e4425eb629a7fc7e79f3f047d981fea84fc3dfae7f",
+        "/assets/ContactIsland.D7T0yBMu.js": "7575e0b2a86b232ff59e73c16d51e757430570f59a7391ea0a06d515b03b0f85",
+        "/assets/client.DnHyQILH.js": "9929a635d32df8fb05cee24b055058e7d099e7a1a3b5284502be7d5be6982acc",
+        "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+        "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+      },
+      "matchedFullAdmission": true,
+      "httpGETsInFullAdmission": 12,
+      "listener": {
+        "address": "http://127.0.0.1:4871",
+        "pid": 43516,
+        "createdEpoch": 1795847051.263172,
+        "image": "workerd.exe",
+        "provenLauncherPids": [
+          16836,
+          46632
+        ],
+        "mountedRoot": "site/.astro-local/656fd9cc-ab91-42aa-98fb-dfa07f65c707/package"
+      },
+      "migrations": 11
+    }
+  ],
+  "controls": [
+    {
+      "role": "reference",
+      "guard": "home",
+      "allowed": true,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "attributed",
+      "allowed": true,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "unlisted-query",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "foreign",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "other-loopback",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "old-port",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "config",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "api-encoded",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "static-POST",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "analytics",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "chat",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "traversal",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "untested-local-path",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "reference",
+      "guard": "wrong visitor bytes",
+      "rejected": "actual browser document != mounted package: /"
+    },
+    {
+      "role": "interim",
+      "guard": "home",
+      "allowed": true,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "attributed",
+      "allowed": true,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "unlisted-query",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "foreign",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "other-loopback",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "old-port",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "config",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "api-encoded",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "static-POST",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "analytics",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "chat",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "traversal",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "untested-local-path",
+      "allowed": false,
+      "inputOnlyNotDispatched": true
+    },
+    {
+      "role": "interim",
+      "guard": "wrong visitor bytes",
+      "rejected": "actual browser document != mounted package: /"
+    },
+    {
+      "guard": "scratch-cannot-borrow-shared-port",
+      "rejected": "scratch needs a distinct named port, source, package, revision and build ID",
+      "browserLaunches": 0
+    },
+    {
+      "guard": "scratch-rejects-legacy-port",
+      "rejected": "scratch needs a distinct named port, source, package, revision and build ID",
+      "browserLaunches": 0
+    },
+    {
+      "guard": "scratch-rejects-reference-source",
+      "rejected": "scratch must be a distinct build under migration scope",
+      "browserLaunches": 0
+    },
+    {
+      "guard": "scratch-rejects-malformed-id",
+      "rejected": "malformed pin",
+      "browserLaunches": 0
+    },
+    {
+      "guard": "shared-target-rejects-port-override",
+      "rejected": "shared targets take no overrides",
+      "browserLaunches": 0
+    }
+  ],
+  "privateGatewayShutdowns": [
+    {
+      "run": "48550e9a-849a-43c0-963d-5377f5b0bbdc",
+      "gatewayPort": 31391,
+      "stillListening": false,
+      "exit": 0
+    },
+    {
+      "run": "a5c92786-77be-436d-a527-910f1f445f56",
+      "gatewayPort": 10052,
+      "stillListening": false,
+      "exit": 0
+    },
+    {
+      "run": "b90aa6fb-a6d9-483c-9a5e-29619d60c36c",
+      "gatewayPort": 1458,
+      "stillListening": false,
+      "exit": 0
+    },
+    {
+      "run": "c95989b5-3ff9-4d77-8b4c-b38e2bf9b847",
+      "gatewayPort": 50912,
+      "stillListening": false,
+      "exit": 0
+    },
+    {
+      "run": "f55fc7ea-2bf2-41fa-ae2a-725070cef4cf",
+      "gatewayPort": 30520,
+      "stillListening": false,
+      "exit": 0
+    }
+  ],
+  "chromeSHA256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "version": "158.0.8127.88",
+  "lock": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+  "frozenHashes": {
+    "booking-contracts.mjs": "4f6e4918b1de427f2dd8f680f7bbf372e6873323700a8e4a6b410799a6ed49ee",
+    "isolated-gateway.cjs": "c5b62f7dd4c125f7c189d0edc9aa51d4823037a2cfd83386e4b2ed910bc05feb",
+    "journeys.py": "97695821b145851d7572e42f9f48a42801e40ef9cefe88512debf83d527cbb14",
+    "r2_cases.py": "660049d6b1dd127924b16a1d3802ff72749ee8bbd3579f5d7051ec4fef23d2fe",
+    "r2_support.py": "9fc31e6dfa124cea79b7bc1979f255cb376b712641cdfc699221ef458ca6b81b",
+    "run.py": "ccbb2155663469ffd36ac21fc56e293033c9c9261a449745704ea54e3fc4a5c7"
+  },
+  "namedCases": [
+    "no-webgl-brand",
+    "hero",
+    "hover",
+    "triggers",
+    "letters",
+    "sticky",
+    "brand",
+    "studio-atlas",
+    "world-atlas",
+    "no-webgl-atlas",
+    "reduced-mobile",
+    "launcher",
+    "ticker-signature-replay",
+    "about-menu-process",
+    "services-index",
+    "service-family",
+    "specialty-worksheet",
+    "offering-family",
+    "game-brief",
+    "pricing",
+    "contact",
+    "portfolio",
+    "case-index",
+    "case-media",
+    "case-film-gate",
+    "case-workflows",
+    "case-concept",
+    "markets",
+    "legal",
+    "resources-article",
+    "location-ticker",
+    "not-found",
+    "case-cover-gallery",
+    "specialty-cover-films",
+    "market-offering-first-link"
+  ],
+  "frozen14": [
+    "conversion",
+    "intro-motion",
+    "mobile-seven-panels",
+    "desktop-sticky",
+    "keyboard-reduced",
+    "menu-focus-disclosures",
+    "pricing-keyboard",
+    "catalog-portfolio-filters",
+    "case-media",
+    "maps",
+    "worksheet",
+    "assistant",
+    "consent",
+    "offline-booking"
+  ],
+  "bookingContractsExpected": 7
+}

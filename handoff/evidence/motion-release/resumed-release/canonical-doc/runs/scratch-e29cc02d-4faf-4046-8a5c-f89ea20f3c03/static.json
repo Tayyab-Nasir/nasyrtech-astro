@@ -1,0 +1,38 @@
+{
+  "origin": "http://127.0.0.1:52986",
+  "revision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "identity": "9db46498b1cf20c1b8fb6ff7db4ccc45c1f44a932dd0aa8eb61f39f6781c7b5f",
+  "method": "GET",
+  "path": "/services/api-integrations/",
+  "at": "2026-11-28T12:42:59.681024+00:00",
+  "listenerBefore": {
+    "origin": "http://127.0.0.1:52986",
+    "pid": 32556,
+    "createdEpoch": 1795867929.3025863,
+    "image": "workerd.exe",
+    "verifiedLauncherPids": [
+      7312,
+      35308
+    ],
+    "mountedPackage": "motion-integration/.astro-local/799f330c-8764-44cc-bcf3-32e3fe89ae25/package"
+  },
+  "listenerAfter": {
+    "origin": "http://127.0.0.1:52986",
+    "pid": 32556,
+    "createdEpoch": 1795867929.3025863,
+    "image": "workerd.exe",
+    "verifiedLauncherPids": [
+      7312,
+      35308
+    ],
+    "mountedPackage": "motion-integration/.astro-local/799f330c-8764-44cc-bcf3-32e3fe89ae25/package"
+  },
+  "wire": {
+    "status": 200,
+    "location": null,
+    "mime": "text/html",
+    "relevantHeaders": {},
+    "bytes": 144797,
+    "bodySha256": "1c4af17e06495ec449c4106baa92fa50b01cbd3e2ee7adf04888f032be94897c"
+  }
+}

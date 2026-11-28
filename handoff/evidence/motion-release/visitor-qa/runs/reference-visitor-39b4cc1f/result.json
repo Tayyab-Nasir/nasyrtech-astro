@@ -1,0 +1,5322 @@
+{
+  "mode": "static GET only, motion states sampled; no benchmark",
+  "start": {
+    "at": "2026-11-28T07:25:15.565063+00:00",
+    "origin": "http://127.0.0.1:4873",
+    "identity": {
+      "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+      "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+      "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004"
+    },
+    "listener": {
+      "address": "http://127.0.0.1:4873",
+      "pid": 42272,
+      "createdEpoch": 1795845329.4400868,
+      "image": "workerd.exe",
+      "provenLauncherPids": [
+        3812
+      ],
+      "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+    },
+    "matchedBytesSHA256": {
+      "/": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+      "/resources/sports-club-website-redesign/": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+      "/assets/HomePage-isRiqidh.js": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+      "/assets/InnerPages-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+      "/assets/InnerPages-CBtpeilP.js": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+      "/assets/index-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/index-MktSy_r5.js": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+      "/assets/motion-D8oSs74E.js": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+      "/assets/timeline-a3sj5zmn.js": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "cases": [
+    {
+      "case": "hero",
+      "checks": {
+        "first-visit-dialog-inert-focused": {
+          "pass": true,
+          "observed": {
+            "motion": "on",
+            "inert": true,
+            "focus": "intro-skip",
+            "dialog": true,
+            "launcher": false
+          }
+        },
+        "entry-releases-page": {
+          "pass": true,
+          "observed": {
+            "motion": "on",
+            "inert": false,
+            "focus": "wordmark",
+            "dialog": false,
+            "launcher": true
+          }
+        },
+        "hero-lineY": {
+          "pass": true,
+          "observed": {
+            "min": 0,
+            "max": 32.77,
+            "end": 0
+          }
+        },
+        "hero-rot": {
+          "pass": true,
+          "observed": {
+            "min": 0,
+            "max": 0.0301,
+            "end": 0
+          }
+        },
+        "hero-captionY": {
+          "pass": true,
+          "observed": {
+            "min": 0,
+            "max": 20.96,
+            "end": 0
+          }
+        },
+        "hero-underline": {
+          "pass": true,
+          "observed": {
+            "min": 0,
+            "max": 1,
+            "end": 1
+          }
+        },
+        "typewriter-new-complete-word": {
+          "pass": true,
+          "observed": [
+            "matter",
+            "matte",
+            "matt",
+            "mat",
+            "ma",
+            "m",
+            "",
+            "i",
+            "in",
+            "ins",
+            "insp",
+            "inspi",
+            "inspir",
+            "inspire"
+          ]
+        },
+        "ambient-video-clock-advances": {
+          "pass": true,
+          "observed": {
+            "src": "/videos/ambient/hero-desktop.mp4",
+            "last": 4.4
+          }
+        }
+      },
+      "started": "2026-11-28T07:25:17.809029+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "images": [
+        "home-entry.jpg",
+        "home-settled.jpg"
+      ],
+      "frames": [
+        {
+          "ms": -4,
+          "inert": true,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 37,
+          "inert": true,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 79,
+          "inert": true,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 121,
+          "inert": true,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 163,
+          "inert": true,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 204,
+          "inert": true,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 246,
+          "inert": true,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 288,
+          "inert": true,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 329,
+          "inert": true,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 371,
+          "inert": true,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 412,
+          "inert": false,
+          "lineY": 32.77,
+          "rot": 0.0301,
+          "captionY": 20.96,
+          "underline": 0,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 454,
+          "inert": false,
+          "lineY": 29.67,
+          "rot": 0.0272,
+          "captionY": 19.14,
+          "underline": 0,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 496,
+          "inert": false,
+          "lineY": 25.24,
+          "rot": 0.0232,
+          "captionY": 16.52,
+          "underline": 0,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.01,
+          "gsapLine": 0
+        },
+        {
+          "ms": 546,
+          "inert": false,
+          "lineY": 20.09,
+          "rot": 0.0185,
+          "captionY": 13.44,
+          "underline": 0,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.07,
+          "gsapLine": 0
+        },
+        {
+          "ms": 596,
+          "inert": false,
+          "lineY": 16.51,
+          "rot": 0.0152,
+          "captionY": 11.25,
+          "underline": 0,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.11,
+          "gsapLine": 0
+        },
+        {
+          "ms": 638,
+          "inert": false,
+          "lineY": 13.61,
+          "rot": 0.0125,
+          "captionY": 9.47,
+          "underline": 0,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.16,
+          "gsapLine": 0
+        },
+        {
+          "ms": 679,
+          "inert": false,
+          "lineY": 11.17,
+          "rot": 0.0103,
+          "captionY": 7.94,
+          "underline": 0,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.2,
+          "gsapLine": 0
+        },
+        {
+          "ms": 721,
+          "inert": false,
+          "lineY": 9.03,
+          "rot": 0.0083,
+          "captionY": 6.57,
+          "underline": 0,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.24,
+          "gsapLine": 0
+        },
+        {
+          "ms": 763,
+          "inert": false,
+          "lineY": 7.21,
+          "rot": 0.0066,
+          "captionY": 5.39,
+          "underline": 0,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.28,
+          "gsapLine": 0
+        },
+        {
+          "ms": 804,
+          "inert": false,
+          "lineY": 5.71,
+          "rot": 0.0052,
+          "captionY": 4.4,
+          "underline": 0.0829,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.32,
+          "gsapLine": 0
+        },
+        {
+          "ms": 846,
+          "inert": false,
+          "lineY": 4.44,
+          "rot": 0.0041,
+          "captionY": 3.53,
+          "underline": 0.2792,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.36,
+          "gsapLine": 0
+        },
+        {
+          "ms": 888,
+          "inert": false,
+          "lineY": 3.39,
+          "rot": 0.0031,
+          "captionY": 2.79,
+          "underline": 0.4329,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.4,
+          "gsapLine": 0
+        },
+        {
+          "ms": 929,
+          "inert": false,
+          "lineY": 2.55,
+          "rot": 0.0023,
+          "captionY": 2.2,
+          "underline": 0.5511,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.45,
+          "gsapLine": 0
+        },
+        {
+          "ms": 971,
+          "inert": false,
+          "lineY": 1.87,
+          "rot": 0.0017,
+          "captionY": 1.69,
+          "underline": 0.647,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.49,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1012,
+          "inert": false,
+          "lineY": 1.33,
+          "rot": 0.0012,
+          "captionY": 1.27,
+          "underline": 0.7229,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.53,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1054,
+          "inert": false,
+          "lineY": 0.93,
+          "rot": 0.0009,
+          "captionY": 0.95,
+          "underline": 0.782,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.57,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1096,
+          "inert": false,
+          "lineY": 0.62,
+          "rot": 0.0006,
+          "captionY": 0.68,
+          "underline": 0.8302,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.61,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1137,
+          "inert": false,
+          "lineY": 0.39,
+          "rot": 0.0004,
+          "captionY": 0.48,
+          "underline": 0.8685,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.65,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1179,
+          "inert": false,
+          "lineY": 0.24,
+          "rot": 0.0002,
+          "captionY": 0.33,
+          "underline": 0.8983,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.7,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1221,
+          "inert": false,
+          "lineY": 0.13,
+          "rot": 0.0001,
+          "captionY": 0.21,
+          "underline": 0.9225,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.74,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1262,
+          "inert": false,
+          "lineY": 0.07,
+          "rot": 0.0001,
+          "captionY": 0.13,
+          "underline": 0.9415,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.78,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1304,
+          "inert": false,
+          "lineY": 0.03,
+          "rot": 0,
+          "captionY": 0.08,
+          "underline": 0.956,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.82,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1346,
+          "inert": false,
+          "lineY": 0.01,
+          "rot": 0,
+          "captionY": 0.04,
+          "underline": 0.9675,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.86,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1387,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0.02,
+          "underline": 0.9764,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.9,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1429,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0.01,
+          "underline": 0.9829,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.95,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1471,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 0.9879,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 0.99,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1513,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 0.9916,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.03,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1554,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 0.9942,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.07,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1596,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 0.9961,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.11,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1637,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 0.9974,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.15,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1679,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 0.9983,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.2,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1721,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 0.9989,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.24,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1762,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 0.9993,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.28,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1804,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 0.9996,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.32,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1846,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 0.9997,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.36,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1888,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 0.9999,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.41,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1929,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 0.9999,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.45,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1971,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.49,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2012,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.53,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2054,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.57,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2097,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.61,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2137,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.65,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2179,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.7,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2221,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.74,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2262,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.78,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2304,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matter",
+          "video": 1.82,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2346,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matte",
+          "video": 1.86,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2387,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matte",
+          "video": 1.9,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2429,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "matt",
+          "video": 1.95,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2471,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "mat",
+          "video": 1.99,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2512,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "mat",
+          "video": 2.03,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2554,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "ma",
+          "video": 2.07,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2596,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "m",
+          "video": 2.11,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2638,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "m",
+          "video": 2.15,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2680,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "",
+          "video": 2.2,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2721,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "",
+          "video": 2.24,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2762,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "",
+          "video": 2.28,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2804,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "",
+          "video": 2.32,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2846,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "",
+          "video": 2.36,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2888,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "",
+          "video": 2.4,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2929,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "",
+          "video": 2.45,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2971,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "i",
+          "video": 2.49,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3012,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "i",
+          "video": 2.53,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3054,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "i",
+          "video": 2.57,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3096,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "in",
+          "video": 2.61,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3138,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "in",
+          "video": 2.65,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3180,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "ins",
+          "video": 2.7,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3221,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "ins",
+          "video": 2.74,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3262,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "ins",
+          "video": 2.78,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3304,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "insp",
+          "video": 2.82,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3346,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "insp",
+          "video": 2.86,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3387,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "insp",
+          "video": 2.9,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3429,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspi",
+          "video": 2.95,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3471,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspi",
+          "video": 2.99,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3512,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspi",
+          "video": 3.03,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3554,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspir",
+          "video": 3.07,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3596,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspir",
+          "video": 3.11,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3638,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspir",
+          "video": 3.15,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3680,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.2,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3721,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.24,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3762,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.28,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3805,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.32,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3846,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.36,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3887,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.4,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3929,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.45,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3971,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.49,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4012,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.53,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4054,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.57,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4096,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.61,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4137,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.65,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4179,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.7,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4221,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.74,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4262,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.78,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4304,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.82,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4346,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.86,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4387,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.9,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4429,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.95,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4471,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 3.99,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4512,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 4.03,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4554,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 4.07,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4596,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 4.11,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4637,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 4.15,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4679,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 4.2,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4721,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 4.24,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4763,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 4.28,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4805,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 4.32,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4846,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 4.36,
+          "gsapLine": 0
+        },
+        {
+          "ms": 4887,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": -121.48,
+          "text": "inspire",
+          "video": 4.4,
+          "gsapLine": 0
+        }
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:25:24.832955+00:00"
+    },
+    {
+      "case": "hover",
+      "checks": {
+        "physics-cta-pointer-position": {
+          "pass": true,
+          "observed": [
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              8.996,
+              -1.769
+            ]
+          ]
+        },
+        "rolling-nav-glyph-translates": {
+          "pass": true,
+          "observed": [
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              -15.8
+            ]
+          ]
+        },
+        "study-hover-magnetic-pixels": {
+          "pass": true,
+          "observed": {
+            "magnet": [
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                6.923,
+                -5.138
+              ]
+            ],
+            "pixel": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "cursor": "VIEW",
+            "href": "/case-studies/cdrc/"
+          }
+        },
+        "card-keyboard-focus-reveals": {
+          "pass": true,
+          "observed": "study-card is-active"
+        }
+      },
+      "started": "2026-11-28T07:25:24.840951+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "images": [
+        "home-hover.jpg"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:25:28.513715+00:00"
+    },
+    {
+      "case": "triggers",
+      "checks": {
+        "manifesto-scroll-scrub-and-reverse": {
+          "pass": true,
+          "observed": [
+            {
+              "y": 2528,
+              "top": 919.78125,
+              "colors": [
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)"
+              ],
+              "progress": "matrix(0.409924, 0, 0, 1, 0, 0)",
+              "triggerCount": null
+            },
+            {
+              "y": 2952,
+              "top": 495.78125,
+              "colors": [
+                "rgb(47, 51, 58)",
+                "rgb(69, 75, 88)",
+                "rgb(90, 100, 119)",
+                "rgb(112, 125, 149)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)"
+              ],
+              "progress": "matrix(0.478677, 0, 0, 1, 0, 0)",
+              "triggerCount": null
+            },
+            {
+              "y": 3352,
+              "top": 95.78125,
+              "colors": [
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(29, 30, 33)"
+              ],
+              "progress": "matrix(0.543538, 0, 0, 1, 0, 0)",
+              "triggerCount": null
+            },
+            {
+              "y": 2528,
+              "top": 919.78125,
+              "colors": [
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)",
+                "rgb(129, 144, 173)"
+              ],
+              "progress": "matrix(0.409924, 0, 0, 1, 0, 0)",
+              "triggerCount": null
+            }
+          ]
+        },
+        "reading-progress-tracks-scroll": {
+          "pass": true,
+          "observed": [
+            "matrix(0.409924, 0, 0, 1, 0, 0)",
+            "matrix(0.478677, 0, 0, 1, 0, 0)",
+            "matrix(0.543538, 0, 0, 1, 0, 0)",
+            "matrix(0.409924, 0, 0, 1, 0, 0)"
+          ]
+        },
+        "intersection-reveal-translates-and-settles": {
+          "pass": true,
+          "observed": {
+            "range": [
+              0,
+              26.3
+            ],
+            "last": 0
+          }
+        }
+      },
+      "started": "2026-11-28T07:25:28.521725+00:00",
+      "documents": [
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+        },
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:25:34.957115+00:00"
+    },
+    {
+      "case": "sticky",
+      "checks": {
+        "sticky-enabled": {
+          "pass": true,
+          "observed": {
+            "class": "service-scroll-sequence is-scroll-sequence",
+            "motion": "on"
+          }
+        },
+        "sticky-branding-design": {
+          "pass": true,
+          "observed": {
+            "physicalY": [
+              3204,
+              3324
+            ],
+            "selected": [
+              "branding-design",
+              "branding-design"
+            ],
+            "widths": [
+              818,
+              60,
+              60,
+              60,
+              60,
+              60,
+              60
+            ],
+            "hits": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "sticky-websites-ecommerce": {
+          "pass": true,
+          "observed": {
+            "physicalY": [
+              3547,
+              3667
+            ],
+            "selected": [
+              "websites-ecommerce",
+              "websites-ecommerce"
+            ],
+            "widths": [
+              65,
+              813,
+              60,
+              60,
+              60,
+              60,
+              60
+            ],
+            "hits": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "sticky-apps-products": {
+          "pass": true,
+          "observed": {
+            "physicalY": [
+              3890,
+              4010
+            ],
+            "selected": [
+              "apps-products",
+              "apps-products"
+            ],
+            "widths": [
+              60,
+              67,
+              811,
+              60,
+              60,
+              60,
+              60
+            ],
+            "hits": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "sticky-marketing-growth": {
+          "pass": true,
+          "observed": {
+            "physicalY": [
+              4232,
+              4352
+            ],
+            "selected": [
+              "marketing-growth",
+              "marketing-growth"
+            ],
+            "widths": [
+              60,
+              60,
+              67,
+              811,
+              60,
+              60,
+              60
+            ],
+            "hits": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "sticky-animation-video": {
+          "pass": true,
+          "observed": {
+            "physicalY": [
+              4575,
+              4695
+            ],
+            "selected": [
+              "animation-video",
+              "animation-video"
+            ],
+            "widths": [
+              60,
+              60,
+              60,
+              69,
+              809,
+              60,
+              60
+            ],
+            "hits": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "sticky-games-experiences": {
+          "pass": true,
+          "observed": {
+            "physicalY": [
+              4918,
+              5038
+            ],
+            "selected": [
+              "games-experiences",
+              "games-experiences"
+            ],
+            "widths": [
+              60,
+              60,
+              60,
+              60,
+              70,
+              808,
+              60
+            ],
+            "hits": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "sticky-ai-automation": {
+          "pass": true,
+          "observed": {
+            "physicalY": [
+              5261,
+              5381
+            ],
+            "selected": [
+              "ai-automation",
+              "ai-automation"
+            ],
+            "widths": [
+              60,
+              60,
+              60,
+              60,
+              60,
+              71,
+              807
+            ],
+            "hits": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "rail-keyboard-jump": {
+          "pass": true,
+          "observed": {
+            "y": 3845,
+            "target": 3845.049107142857,
+            "active": "apps-products"
+          }
+        },
+        "physical-cta-click-opens-correct-service": {
+          "pass": true,
+          "observed": {
+            "path": "/services/apps-products/",
+            "status": 200,
+            "sha256": "2259363a54ac5357fa7f0e4006d2913e1fb48411eb5ddcb1db9e1f016a636102"
+          }
+        }
+      },
+      "started": "2026-11-28T07:25:36.408891+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+        },
+        {
+          "path": "/services/apps-products/",
+          "status": 200,
+          "sha256": "2259363a54ac5357fa7f0e4006d2913e1fb48411eb5ddcb1db9e1f016a636102"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "panels": [
+        {
+          "category": "branding-design",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 3204,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 772.1875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 468.0625,
+                  "y": 734.1875,
+                  "right": 587.0625,
+                  "bottom": 772.1875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 611.0625,
+                  "y": 734.1875,
+                  "right": 752.0625,
+                  "bottom": 772.1875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 776.0625,
+                  "y": 734.1875,
+                  "right": 884.0625,
+                  "bottom": 772.1875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 3203.91,
+              "widths": [
+                818,
+                60,
+                60,
+                60,
+                60,
+                60,
+                60
+              ],
+              "allAssertions": true
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 3324,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 772.1875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 468.0625,
+                  "y": 734.1875,
+                  "right": 587.0625,
+                  "bottom": 772.1875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 611.0625,
+                  "y": 734.1875,
+                  "right": 752.0625,
+                  "bottom": 772.1875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 776.0625,
+                  "y": 734.1875,
+                  "right": 884.0625,
+                  "bottom": 772.1875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 3323.91,
+              "widths": [
+                818,
+                60,
+                60,
+                60,
+                60,
+                60,
+                60
+              ],
+              "allAssertions": true
+            }
+          ]
+        },
+        {
+          "category": "websites-ecommerce",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 3547,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 771.875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "websites-ecommerce",
+              "live": "02 / 07 \u00b7 Websites & e-commerce",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "false",
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/websites-ecommerce/",
+                  "x": 468.0625,
+                  "y": 733.875,
+                  "right": 587.0625,
+                  "bottom": 771.875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=websites-ecommerce#packages",
+                  "x": 611.0625,
+                  "y": 733.875,
+                  "right": 752.0625,
+                  "bottom": 771.875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=websites-ecommerce#project-brief",
+                  "x": 776.0625,
+                  "y": 733.875,
+                  "right": 884.0625,
+                  "bottom": 771.875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 3546.76,
+              "widths": [
+                94,
+                784,
+                60,
+                60,
+                60,
+                60,
+                60
+              ],
+              "allAssertions": true
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 3667,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 771.875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "websites-ecommerce",
+              "live": "02 / 07 \u00b7 Websites & e-commerce",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "false",
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/websites-ecommerce/",
+                  "x": 468.0625,
+                  "y": 733.875,
+                  "right": 587.0625,
+                  "bottom": 771.875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=websites-ecommerce#packages",
+                  "x": 611.0625,
+                  "y": 733.875,
+                  "right": 752.0625,
+                  "bottom": 771.875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=websites-ecommerce#project-brief",
+                  "x": 776.0625,
+                  "y": 733.875,
+                  "right": 884.0625,
+                  "bottom": 771.875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 3666.76,
+              "widths": [
+                65,
+                813,
+                60,
+                60,
+                60,
+                60,
+                60
+              ],
+              "allAssertions": true
+            }
+          ]
+        },
+        {
+          "category": "apps-products",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 3890,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 772.1875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "apps-products",
+              "live": "03 / 07 \u00b7 Web & mobile apps",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "false",
+                "false",
+                "true",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/apps-products/",
+                  "x": 468.0625,
+                  "y": 734.1875,
+                  "right": 587.0625,
+                  "bottom": 772.1875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=apps-products#packages",
+                  "x": 611.0625,
+                  "y": 734.1875,
+                  "right": 752.0625,
+                  "bottom": 772.1875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=apps-products#project-brief",
+                  "x": 776.0625,
+                  "y": 734.1875,
+                  "right": 884.0625,
+                  "bottom": 772.1875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 3889.62,
+              "widths": [
+                60,
+                96,
+                782,
+                60,
+                60,
+                60,
+                60
+              ],
+              "allAssertions": true
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4010,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 772.1875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "apps-products",
+              "live": "03 / 07 \u00b7 Web & mobile apps",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "false",
+                "false",
+                "true",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/apps-products/",
+                  "x": 468.0625,
+                  "y": 734.1875,
+                  "right": 587.0625,
+                  "bottom": 772.1875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=apps-products#packages",
+                  "x": 611.0625,
+                  "y": 734.1875,
+                  "right": 752.0625,
+                  "bottom": 772.1875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=apps-products#project-brief",
+                  "x": 776.0625,
+                  "y": 734.1875,
+                  "right": 884.0625,
+                  "bottom": 772.1875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 4009.62,
+              "widths": [
+                60,
+                67,
+                811,
+                60,
+                60,
+                60,
+                60
+              ],
+              "allAssertions": true
+            }
+          ]
+        },
+        {
+          "category": "marketing-growth",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4232,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 772.1875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "marketing-growth",
+              "live": "04 / 07 \u00b7 Digital marketing",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "false",
+                "false",
+                "false",
+                "true",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/marketing-growth/",
+                  "x": 468.0625,
+                  "y": 734.1875,
+                  "right": 587.0625,
+                  "bottom": 772.1875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=marketing-growth#packages",
+                  "x": 611.0625,
+                  "y": 734.1875,
+                  "right": 752.0625,
+                  "bottom": 772.1875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=marketing-growth#project-brief",
+                  "x": 776.0625,
+                  "y": 734.1875,
+                  "right": 884.0625,
+                  "bottom": 772.1875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 4232.48,
+              "widths": [
+                60,
+                60,
+                98,
+                780,
+                60,
+                60,
+                60
+              ],
+              "allAssertions": true
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4352,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 772.1875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "marketing-growth",
+              "live": "04 / 07 \u00b7 Digital marketing",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "false",
+                "false",
+                "false",
+                "true",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/marketing-growth/",
+                  "x": 468.0625,
+                  "y": 734.1875,
+                  "right": 587.0625,
+                  "bottom": 772.1875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=marketing-growth#packages",
+                  "x": 611.0625,
+                  "y": 734.1875,
+                  "right": 752.0625,
+                  "bottom": 772.1875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=marketing-growth#project-brief",
+                  "x": 776.0625,
+                  "y": 734.1875,
+                  "right": 884.0625,
+                  "bottom": 772.1875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 4352.48,
+              "widths": [
+                60,
+                60,
+                67,
+                811,
+                60,
+                60,
+                60
+              ],
+              "allAssertions": true
+            }
+          ]
+        },
+        {
+          "category": "animation-video",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4575,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 772.1875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "animation-video",
+              "live": "05 / 07 \u00b7 Animation & video",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "false",
+                "false",
+                "false",
+                "false",
+                "true",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/animation-video/",
+                  "x": 468.0625,
+                  "y": 734.1875,
+                  "right": 587.0625,
+                  "bottom": 772.1875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=animation-video#packages",
+                  "x": 611.0625,
+                  "y": 734.1875,
+                  "right": 752.0625,
+                  "bottom": 772.1875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=animation-video#project-brief",
+                  "x": 776.0625,
+                  "y": 734.1875,
+                  "right": 884.0625,
+                  "bottom": 772.1875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 4575.33,
+              "widths": [
+                60,
+                60,
+                60,
+                97,
+                781,
+                60,
+                60
+              ],
+              "allAssertions": true
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4695,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 772.1875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "animation-video",
+              "live": "05 / 07 \u00b7 Animation & video",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "false",
+                "false",
+                "false",
+                "false",
+                "true",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/animation-video/",
+                  "x": 468.0625,
+                  "y": 734.1875,
+                  "right": 587.0625,
+                  "bottom": 772.1875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=animation-video#packages",
+                  "x": 611.0625,
+                  "y": 734.1875,
+                  "right": 752.0625,
+                  "bottom": 772.1875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=animation-video#project-brief",
+                  "x": 776.0625,
+                  "y": 734.1875,
+                  "right": 884.0625,
+                  "bottom": 772.1875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 4695.33,
+              "widths": [
+                60,
+                60,
+                60,
+                69,
+                809,
+                60,
+                60
+              ],
+              "allAssertions": true
+            }
+          ]
+        },
+        {
+          "category": "games-experiences",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4918,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 772.1875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "games-experiences",
+              "live": "06 / 07 \u00b7 Games & experiences",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "true",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/games-experiences/",
+                  "x": 468.0625,
+                  "y": 734.1875,
+                  "right": 587.0625,
+                  "bottom": 772.1875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=games-experiences#packages",
+                  "x": 611.0625,
+                  "y": 734.1875,
+                  "right": 752.0625,
+                  "bottom": 772.1875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=games-experiences#project-brief",
+                  "x": 776.0625,
+                  "y": 734.1875,
+                  "right": 884.0625,
+                  "bottom": 772.1875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 4918.19,
+              "widths": [
+                60,
+                60,
+                60,
+                60,
+                98,
+                779,
+                60
+              ],
+              "allAssertions": true
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 5038,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 772.1875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "games-experiences",
+              "live": "06 / 07 \u00b7 Games & experiences",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "true",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/games-experiences/",
+                  "x": 468.0625,
+                  "y": 734.1875,
+                  "right": 587.0625,
+                  "bottom": 772.1875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=games-experiences#packages",
+                  "x": 611.0625,
+                  "y": 734.1875,
+                  "right": 752.0625,
+                  "bottom": 772.1875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=games-experiences#project-brief",
+                  "x": 776.0625,
+                  "y": 734.1875,
+                  "right": 884.0625,
+                  "bottom": 772.1875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 5038.19,
+              "widths": [
+                60,
+                60,
+                60,
+                60,
+                70,
+                808,
+                60
+              ],
+              "allAssertions": true
+            }
+          ]
+        },
+        {
+          "category": "ai-automation",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 5261,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 772.1875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "ai-automation",
+              "live": "07 / 07 \u00b7 AI & automation",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "true"
+              ],
+              "actions": [
+                {
+                  "href": "/services/ai-automation/",
+                  "x": 468.0625,
+                  "y": 734.1875,
+                  "right": 587.0625,
+                  "bottom": 772.1875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=ai-automation#packages",
+                  "x": 611.0625,
+                  "y": 734.1875,
+                  "right": 752.0625,
+                  "bottom": 772.1875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=ai-automation#project-brief",
+                  "x": 776.0625,
+                  "y": 734.1875,
+                  "right": 884.0625,
+                  "bottom": 772.1875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 5261.05,
+              "widths": [
+                60,
+                60,
+                60,
+                60,
+                60,
+                100,
+                777
+              ],
+              "allAssertions": true
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 5381,
+              "height": 3200,
+              "stickyTop": 16,
+              "stickyBottom": 772.1875,
+              "cssTop": 16,
+              "position": "sticky",
+              "active": "ai-automation",
+              "live": "07 / 07 \u00b7 AI & automation",
+              "oneCopy": 1,
+              "oneBody": 1,
+              "expanded": [
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "true"
+              ],
+              "actions": [
+                {
+                  "href": "/services/ai-automation/",
+                  "x": 468.0625,
+                  "y": 734.1875,
+                  "right": 587.0625,
+                  "bottom": 772.1875,
+                  "w": 119,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=ai-automation#packages",
+                  "x": 611.0625,
+                  "y": 734.1875,
+                  "right": 752.0625,
+                  "bottom": 772.1875,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=ai-automation#project-brief",
+                  "x": 776.0625,
+                  "y": 734.1875,
+                  "right": 884.0625,
+                  "bottom": 772.1875,
+                  "w": 108,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 5381.05,
+              "widths": [
+                60,
+                60,
+                60,
+                60,
+                60,
+                71,
+                807
+              ],
+              "allAssertions": true
+            }
+          ]
+        }
+      ],
+      "images": [
+        "home-sticky-1.jpg",
+        "home-sticky-7.jpg"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:25:46.614022+00:00"
+    },
+    {
+      "case": "brand",
+      "checks": {
+        "three-logo-render-and-control": {
+          "pass": true,
+          "observed": {
+            "pixels": [
+              {
+                "hash": "1195b9d1deaeb512c18db9a28ff6b413fec040f6b3e0e22e781a374244462ee8",
+                "colorRange": 49.55716107959422,
+                "size": [
+                  421,
+                  211
+                ]
+              },
+              {
+                "hash": "c0e5244be33d94d7068982d765696e9136b8dfbbd26a21fff3003dfafe94b33a",
+                "colorRange": 50.332198680039255,
+                "size": [
+                  421,
+                  211
+                ]
+              }
+            ],
+            "contexts": [
+              {
+                "kind": "webgl2",
+                "draws": 1323,
+                "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+              },
+              {
+                "kind": "webgl2",
+                "draws": 3507,
+                "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+              }
+            ]
+          }
+        }
+      },
+      "started": "2026-11-28T07:25:46.623262+00:00",
+      "documents": [
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "webgl2Capability": {
+        "kind": "webgl2",
+        "draws": 0,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "images": [
+        "about-brand.jpg"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:25:54.035222+00:00"
+    },
+    {
+      "case": "studio-atlas",
+      "checks": {
+        "viewport-engine-ready": {
+          "pass": true,
+          "observed": {
+            "mode": "globe",
+            "canvasCount": 1,
+            "ready": "true"
+          }
+        },
+        "three-globe-draw-keyboard-and-drag": {
+          "pass": true,
+          "observed": {
+            "contexts": [
+              {
+                "kind": "webgl2",
+                "draws": 472,
+                "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+              },
+              {
+                "kind": "webgl2",
+                "draws": 740,
+                "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+              }
+            ],
+            "pixels": [
+              {
+                "hash": "fd62f94c04401f7f441eca5a82621d9ba074e86a0bc3dcc573fc54f0cb1185b5",
+                "colorRange": 61.611255345858915,
+                "size": [
+                  650,
+                  366
+                ]
+              },
+              {
+                "hash": "068a534be3cee97cbb28177d7d967de0441d9e7035e9cafbaa2d8a7553116689",
+                "colorRange": 62.28841874050188,
+                "size": [
+                  650,
+                  366
+                ]
+              },
+              {
+                "hash": "2b20318d636263666687eebcd88ed5d302ee7f95191af4b3ec85e8deeb82a1a0",
+                "colorRange": 60.21428369753827,
+                "size": [
+                  650,
+                  366
+                ]
+              }
+            ],
+            "firstPin": [
+              [
+                273.803016857067,
+                145.15837496773415
+              ],
+              [
+                246.58207135598997,
+                135.9362884698536
+              ],
+              [
+                339.77040871495063,
+                121.76301788551936
+              ]
+            ]
+          }
+        },
+        "fabric-painted-pixels-change-with-city": {
+          "pass": true,
+          "observed": {
+            "before": {
+              "kind": "2d",
+              "rgbaDigest": 2802652755,
+              "nonTransparent": 24943,
+              "colors": 1678,
+              "w": 649,
+              "h": 365,
+              "fabric": "main"
+            },
+            "after": {
+              "kind": "2d",
+              "rgbaDigest": 4013668093,
+              "nonTransparent": 25056,
+              "colors": 1761,
+              "w": 649,
+              "h": 365,
+              "fabric": "main"
+            },
+            "selection": "#dubai"
+          }
+        },
+        "map-physical-address-link": {
+          "pass": true,
+          "observed": {
+            "hash": "#dubai"
+          }
+        }
+      },
+      "started": "2026-11-28T07:25:54.047215+00:00",
+      "documents": [
+        {
+          "path": "/locations/",
+          "status": 200,
+          "sha256": "9ac863ee14d1926f03bcb8908011e69fb806e278b9e6112684ff827a25358ee6"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "webgl2Capability": {
+        "kind": "webgl2",
+        "draws": 0,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "images": [
+        "studio-globe.jpg",
+        "studio-flat-map.jpg"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:26:00.816013+00:00"
+    },
+    {
+      "case": "world-atlas",
+      "checks": {
+        "viewport-engine-ready": {
+          "pass": true,
+          "observed": {
+            "mode": "globe",
+            "canvasCount": 1,
+            "ready": "true"
+          }
+        },
+        "three-globe-draw-keyboard-and-drag": {
+          "pass": true,
+          "observed": {
+            "contexts": [
+              {
+                "kind": "webgl2",
+                "draws": 744,
+                "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+              },
+              {
+                "kind": "webgl2",
+                "draws": 1146,
+                "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+              }
+            ],
+            "pixels": [
+              {
+                "hash": "fc224f106cba8c575e4b42471890d5f148077ed205755dd34fde644035b0430c",
+                "colorRange": 63.13269134244953,
+                "size": [
+                  650,
+                  366
+                ]
+              },
+              {
+                "hash": "828ee5f7baa6f390e1d5e3d68af400adcd4fa378dcc99e42084da999916fdf79",
+                "colorRange": 63.7095805839951,
+                "size": [
+                  650,
+                  366
+                ]
+              },
+              {
+                "hash": "b4009fe37c8f9396e1aac34c28fc21d0d07676720adac5536730762698777f10",
+                "colorRange": 61.38153215911695,
+                "size": [
+                  650,
+                  366
+                ]
+              }
+            ],
+            "firstPin": [
+              [
+                273.80177964668536,
+                145.15767690175267
+              ],
+              [
+                246.5810969860923,
+                135.93543182673397
+              ],
+              [
+                348.42787260337775,
+                119.62587046160519
+              ]
+            ]
+          }
+        },
+        "city-directory-reset-restores-focus": {
+          "pass": true,
+          "observed": {
+            "selected": "Dubai / United Arab Emirates\nExhibition samples & follow-up"
+          }
+        },
+        "fabric-painted-pixels-change-with-city": {
+          "pass": true,
+          "observed": {
+            "before": {
+              "kind": "2d",
+              "rgbaDigest": 3734596166,
+              "nonTransparent": 21824,
+              "colors": 2304,
+              "w": 649,
+              "h": 365,
+              "fabric": "main"
+            },
+            "after": {
+              "kind": "2d",
+              "rgbaDigest": 2484331025,
+              "nonTransparent": 21809,
+              "colors": 2284,
+              "w": 649,
+              "h": 365,
+              "fabric": "main"
+            },
+            "selection": "Dubai / United Arab Emirates\nExhibition samples & follow-up"
+          }
+        }
+      },
+      "started": "2026-11-28T07:26:02.204648+00:00",
+      "documents": [
+        {
+          "path": "/service-areas/",
+          "status": 200,
+          "sha256": "a2f1672bcc981de317ddc4a6d9ee4e3117b13274088518f33d2e6dec6419f3a4"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "webgl2Capability": {
+        "kind": "webgl2",
+        "draws": 0,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "images": [
+        "world-globe.jpg",
+        "world-flat-map.jpg"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:26:10.057985+00:00"
+    },
+    {
+      "case": "no-webgl-atlas",
+      "checks": {
+        "viewport-engine-ready": {
+          "pass": true,
+          "observed": {
+            "mode": "map",
+            "canvasCount": 1,
+            "ready": "true"
+          }
+        },
+        "explicit-globe-fallback": {
+          "pass": true,
+          "observed": {
+            "mode": "map",
+            "globeDisabled": true,
+            "forcedUnavailable": true
+          }
+        },
+        "fabric-painted-pixels-change-with-city": {
+          "pass": true,
+          "observed": {
+            "before": {
+              "kind": "2d",
+              "rgbaDigest": 2802652755,
+              "nonTransparent": 24943,
+              "colors": 1678,
+              "w": 649,
+              "h": 365,
+              "fabric": "main"
+            },
+            "after": {
+              "kind": "2d",
+              "rgbaDigest": 4013668093,
+              "nonTransparent": 25056,
+              "colors": 1761,
+              "w": 649,
+              "h": 365,
+              "fabric": "main"
+            },
+            "selection": "#dubai"
+          }
+        },
+        "map-physical-address-link": {
+          "pass": true,
+          "observed": {
+            "hash": "#dubai"
+          }
+        }
+      },
+      "started": "2026-11-28T07:26:10.067983+00:00",
+      "documents": [
+        {
+          "path": "/locations/",
+          "status": 200,
+          "sha256": "9ac863ee14d1926f03bcb8908011e69fb806e278b9e6112684ff827a25358ee6"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "webgl2Capability": null,
+      "images": [
+        "studio-forced-fallback.jpg"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:26:11.514441+00:00"
+    },
+    {
+      "case": "reduced-mobile",
+      "checks": {
+        "reduced-motion-no-intro-no-sticky": {
+          "pass": true,
+          "observed": {
+            "motion": "off",
+            "inert": false,
+            "focus": "wordmark",
+            "dialog": false,
+            "launcher": true
+          }
+        },
+        "seven-mobile-key-choices": {
+          "pass": true,
+          "observed": [
+            {
+              "active": "branding-design",
+              "pressed": "true",
+              "visibleCopies": 1
+            },
+            {
+              "active": "websites-ecommerce",
+              "pressed": "true",
+              "visibleCopies": 1
+            },
+            {
+              "active": "apps-products",
+              "pressed": "true",
+              "visibleCopies": 1
+            },
+            {
+              "active": "marketing-growth",
+              "pressed": "true",
+              "visibleCopies": 1
+            },
+            {
+              "active": "animation-video",
+              "pressed": "true",
+              "visibleCopies": 1
+            },
+            {
+              "active": "games-experiences",
+              "pressed": "true",
+              "visibleCopies": 1
+            },
+            {
+              "active": "ai-automation",
+              "pressed": "true",
+              "visibleCopies": 1
+            }
+          ]
+        },
+        "user-enables-motion-under-os-reduce": {
+          "pass": true,
+          "observed": {
+            "motion": "on",
+            "inert": false,
+            "focus": "hero-motion",
+            "dialog": false,
+            "launcher": true
+          }
+        },
+        "footer-toggle-persists-and-syncs": {
+          "pass": true,
+          "observed": {
+            "motion": "off",
+            "inert": false,
+            "focus": "",
+            "dialog": false,
+            "launcher": true
+          }
+        }
+      },
+      "started": "2026-11-28T07:26:11.528461+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "images": [
+        "mobile-panels.jpg"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:26:15.990195+00:00"
+    },
+    {
+      "case": "launcher",
+      "checks": {},
+      "started": "2026-11-28T07:26:32.487709+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "error": "Locator.get_attribute: Timeout 3200ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Open NasyrTech assistant\")\n",
+      "where": "\n  File \"C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\visitor-qa\\oracle.py\", line 25, in run\n    try:fn(self)\n        ^^^^^^^^\n  File \"C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\visitor-qa\\probes_motion.py\", line 97, in assistant_direct\n    op.focus();p.keyboard.press('Enter');panel=p.get_by_role('dialog',name='NasyrTech studio assistant');expect(panel).to_be_visible();v.check(name+'-launcher-first-action',op.get_attribute('aria-expanded')=='true',{'visible':True,'presses':1});v.shot(name+'-assistant-static-only');panel.get_by_role('button',name='Minimize assistant',exact=True).press('Enter');expect(op).to_be_focused();op.press('Enter');expect(panel).to_be_visible();panel.get_by_role('button',name='Minimize assistant',exact=True).focus();p.keyboard.press('Escape');expect(panel).to_be_hidden();v.check(name+'-minimize-escape-return-focus',op.evaluate('e=>document.activeElement===e'),{'expanded':op.get_attribute('aria-expanded'),'focus':p.evaluate('document.activeElement.className')})\n                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File",
+      "images": [
+        "launcher-failure.jpg"
+      ],
+      "status": "fail",
+      "ended": "2026-11-28T07:26:38.035319+00:00"
+    },
+    {
+      "case": "letters",
+      "checks": {
+        "scroll-activates-letter-roll": {
+          "pass": true,
+          "observed": {
+            "before": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              -66.531
+            ],
+            "rolled": "true"
+          }
+        }
+      },
+      "started": "2026-11-28T07:26:38.046839+00:00",
+      "documents": [
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "wasOffscreen": true,
+      "status": "pass",
+      "ended": "2026-11-28T07:26:40.235879+00:00"
+    }
+  ],
+  "requested": [
+    "hero",
+    "hover",
+    "triggers",
+    "sticky",
+    "brand",
+    "studio-atlas",
+    "world-atlas",
+    "no-webgl-atlas",
+    "reduced-mobile",
+    "launcher",
+    "letters"
+  ],
+  "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+  },
+  "locks": [
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:25:15.848+00:00",
+        "maxWaitSeconds": 25,
+        "acquired": "2026-11-28T07:25:17.049+00:00",
+        "waitSeconds": 1.203,
+        "released": "2026-11-28T07:25:35.228+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:25:35.609+00:00",
+        "maxWaitSeconds": 25,
+        "acquired": "2026-11-28T07:25:35.609+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T07:26:01.109+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:26:01.452+00:00",
+        "maxWaitSeconds": 25,
+        "acquired": "2026-11-28T07:26:01.452+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T07:26:16.426+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:26:16.766+00:00",
+        "maxWaitSeconds": 25,
+        "acquired": "2026-11-28T07:26:31.779+00:00",
+        "waitSeconds": 15.015,
+        "released": "2026-11-28T07:26:40.483+00:00"
+      }
+    }
+  ],
+  "allowedMethods": {
+    "GET": 294
+  },
+  "blocked": {
+    "GET /api/assistant/config [fetch]": 7,
+    "POST /api/site-count [fetch]": 13
+  },
+  "netEndpoints": [
+    {
+      "target": 4873,
+      "sink": 22733,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 10
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:22733']",
+          "events": 35
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:22733",
+          "events": 35
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4873']",
+          "events": 24
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4873",
+          "events": 24
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4873",
+          "events": 24
+        }
+      ]
+    },
+    {
+      "target": 4873,
+      "sink": 4096,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 9
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4096']",
+          "events": 30
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4096",
+          "events": 30
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4873']",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4873",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4873",
+          "events": 18
+        }
+      ]
+    },
+    {
+      "target": 4873,
+      "sink": 12312,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 10
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:12312']",
+          "events": 35
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:12312",
+          "events": 35
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4873']",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4873",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4873",
+          "events": 18
+        }
+      ]
+    },
+    {
+      "target": 4873,
+      "sink": 17589,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 5
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:17589']",
+          "events": 20
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:17589",
+          "events": 20
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4873']",
+          "events": 12
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4873",
+          "events": 12
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4873",
+          "events": 12
+        }
+      ]
+    }
+  ],
+  "chromiumRouteProbes": [
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 164,
+          "params": {
+            "source_dependency": {
+              "id": 163,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 164,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 164,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 164,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 164,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 186,
+          "params": {
+            "source_dependency": {
+              "id": 185,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 186,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 186,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 186,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 186,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 197,
+          "params": {
+            "source_dependency": {
+              "id": 196,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 197,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 197,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 197,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 197,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 213,
+          "params": {
+            "source_dependency": {
+              "id": 212,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 213,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 213,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 213,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 213,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 348,
+          "params": {
+            "source_dependency": {
+              "id": 347,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 348,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 348,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 348,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 348,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 389,
+          "params": {
+            "source_dependency": {
+              "id": 388,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 389,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 389,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 389,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 389,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 513,
+          "params": {
+            "source_dependency": {
+              "id": 512,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 513,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 513,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 513,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 513,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 523,
+          "params": {
+            "source_dependency": {
+              "id": 522,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 523,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 523,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 523,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 523,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 631,
+          "params": {
+            "source_dependency": {
+              "id": 630,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 631,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 631,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 631,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 631,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 163,
+          "params": {
+            "source_dependency": {
+              "id": 162,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 163,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 163,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 163,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 163,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 203,
+          "params": {
+            "source_dependency": {
+              "id": 202,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 203,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 203,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 203,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 203,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 225,
+          "params": {
+            "source_dependency": {
+              "id": 224,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 225,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 225,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 225,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 225,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 239,
+          "params": {
+            "source_dependency": {
+              "id": 238,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 239,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 239,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 239,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 239,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 436,
+          "params": {
+            "source_dependency": {
+              "id": 435,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 436,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 436,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 436,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 436,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 446,
+          "params": {
+            "source_dependency": {
+              "id": 445,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 446,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 446,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 446,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 446,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 570,
+          "params": {
+            "source_dependency": {
+              "id": 569,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 570,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 570,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 570,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 570,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 584,
+          "params": {
+            "source_dependency": {
+              "id": 583,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 584,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 584,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 584,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 584,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 163,
+          "params": {
+            "source_dependency": {
+              "id": 162,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 163,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 163,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 163,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 163,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 181,
+          "params": {
+            "source_dependency": {
+              "id": 180,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 181,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 181,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 181,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 181,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 188,
+          "params": {
+            "source_dependency": {
+              "id": 187,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 188,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 188,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 188,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 188,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 196,
+          "params": {
+            "source_dependency": {
+              "id": 195,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 196,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 196,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 196,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 196,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 218,
+          "params": {
+            "source_dependency": {
+              "id": 217,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 218,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 218,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 218,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 218,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 354,
+          "params": {
+            "source_dependency": {
+              "id": 353,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 354,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 354,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 354,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 354,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 485,
+          "params": {
+            "source_dependency": {
+              "id": 484,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 485,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 485,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 485,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 485,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 530,
+          "params": {
+            "source_dependency": {
+              "id": 529,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 530,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 530,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 530,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 530,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 558,
+          "params": {
+            "source_dependency": {
+              "id": 557,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 558,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 558,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 558,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 558,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 168,
+          "params": {
+            "source_dependency": {
+              "id": 167,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 168,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 168,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 168,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 168,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 200,
+          "params": {
+            "source_dependency": {
+              "id": 199,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 200,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 200,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 200,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 200,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 208,
+          "params": {
+            "source_dependency": {
+              "id": 207,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 208,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 208,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 208,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 208,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 223,
+          "params": {
+            "source_dependency": {
+              "id": 222,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 223,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 223,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 223,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 223,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    }
+  ],
+  "socketAudit": [
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:22733",
+        "127.0.0.1:4873"
+      ],
+      "expectedVisitorPort": 4873,
+      "closedProxyPort": 22733,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 10,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:4096",
+        "127.0.0.1:4873"
+      ],
+      "expectedVisitorPort": 4873,
+      "closedProxyPort": 4096,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 9,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:12312",
+        "127.0.0.1:4873"
+      ],
+      "expectedVisitorPort": 4873,
+      "closedProxyPort": 12312,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 10,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:17589",
+        "127.0.0.1:4873"
+      ],
+      "expectedVisitorPort": 4873,
+      "closedProxyPort": 17589,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 5,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+  ],
+  "end": {
+    "at": "2026-11-28T07:26:40.784830+00:00",
+    "origin": "http://127.0.0.1:4873",
+    "identity": {
+      "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+      "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+      "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004"
+    },
+    "listener": {
+      "address": "http://127.0.0.1:4873",
+      "pid": 42272,
+      "createdEpoch": 1795845329.4400868,
+      "image": "workerd.exe",
+      "provenLauncherPids": [
+        3812
+      ],
+      "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+    },
+    "matchedBytesSHA256": {
+      "/": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+      "/resources/sports-club-website-redesign/": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+      "/assets/HomePage-isRiqidh.js": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+      "/assets/InnerPages-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+      "/assets/InnerPages-CBtpeilP.js": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+      "/assets/index-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/index-MktSy_r5.js": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+      "/assets/motion-D8oSs74E.js": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+      "/assets/timeline-a3sj5zmn.js": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "guardPassed": true,
+  "completed": true,
+  "allChecksPass": false
+}

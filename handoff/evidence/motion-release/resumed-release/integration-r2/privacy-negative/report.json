@@ -1,0 +1,402 @@
+{
+  "task": "NT-ASTRO-1128",
+  "session": "6a1efc7a-79d3-43c9-8a9f-9902c59b4a1a",
+  "startedUTC": "2026-11-28T13:10:43.167Z",
+  "endedUTC": "2026-11-28T13:10:43.494Z",
+  "runnerSha256": "99debd7b40abe7feffd7aadb9ae6c50ad26e482b3d70e6451f3251a885701f09",
+  "exit": 0,
+  "method": "Pinned scratch receipt + actual local-preview build receipt, home, Worker and executable import closure. Static old-fixture comparison is not a full-tree rehash. Fresh Node VM per archived negative input, all fixtures and tripwires realm-local, no host transport, no UI; install, invoke each registered callback once, stop.",
+  "limits": "No affirmative choice, sign-off, exception, reenrollment, HTTP observation, database measurement, live mount check or release approval. Saved on is a masked seed only. Unset preference on a visible eligible page was not exercised: this is not default-off evidence. No worker executed; no socket, provider, database, real browser or external site.",
+  "replay": "node --no-warnings --experimental-vm-modules replay.mjs verify",
+  "runs": {
+    "changed-file": {
+      "exit": 21,
+      "error": "SHA_MISMATCH",
+      "detail": {
+        "name": "client/assets/analytics-choice.z_NPeNQQ.js",
+        "expected": "20cef887a46a9a0425be7282564a7e4ea58349ba82c9b1994d1d0a329badba1d",
+        "observed": "acd3b44f56943f6b694f795ef6b6af54977438e9be3e871b7f12597de9b43bc2"
+      },
+      "realmsStarted": 0
+    },
+    "stale-mount": {
+      "exit": 22,
+      "error": "STALE_MOUNT",
+      "detail": {
+        "revision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+        "buildId": "9db46498b1cf20c1b8fb6ff7db4ccc45c1f44a932dd0aa8eb61f39f6781c7b5f",
+        "reviewId": "799f330c-8764-44cc-bcf3-32e3fe89ae25",
+        "nominalOrigin": "http://127.0.0.1:52986"
+      },
+      "realmsStarted": 0
+    },
+    "negative": {
+      "exit": 0,
+      "status": "PASS_NEGATIVE_ONLY",
+      "node": "v24.18.0",
+      "package": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\10f6be22-7fc7-4d84-ba74-5d46a57af855\\package",
+      "reviewId": "10f6be22-7fc7-4d84-ba74-5d46a57af855",
+      "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+      "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+      "scratchMountSha256": "7c428d7cec065489ed669fd45146cca57bdb8dc148ad9049b2bc03e136582bb4",
+      "buildReceipt": {
+        "path": "server/local-preview.json",
+        "sha256": "c3cbf4d1547f1cdb0a37e9f1a3fec21732ac18fda645dba9daede15a3833cf8f"
+      },
+      "home": {
+        "path": "client/index.html",
+        "sha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b"
+      },
+      "unexecutedWorker": {
+        "path": "server/index.js",
+        "sha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+      },
+      "clientTreeReceipt": {
+        "count": 949,
+        "sha256": "8997ddc040c2e2154744b3bff7001813c542e96046fe1fa8f854b3cb8cf7e6ff"
+      },
+      "oldClientTreeAttestation": {
+        "count": 949,
+        "sha256": "b51e0d8e8f6195aca9b84806e4b4884c418e58806972569d1d17734671874bde"
+      },
+      "reviewReceiptDigestFromMountOnly": "ba343236a4feb4e34f972cea1da26a4a2c72525b6cb8702db4f2c8c17409b9b2",
+      "oldInputHashes": {
+        "readme": "80aad26d6bfd4ffc8111e45118a377a5a57db49868ed5a98baf133c59734ba6f",
+        "manifest": "bd4ddba451be273f4521af62eec1813a97dc98dce59a0e1ca02103b2baf7f4b3",
+        "negativeMjs": "b7ba1ce8520e6d5c158b9f07d971267c6ae8ff957be3afdb9ae36787a3f4c894"
+      },
+      "oldFixtures": {
+        "selected": 88,
+        "equal": 88,
+        "equalBytes": 7847930,
+        "missing": [],
+        "different": []
+      },
+      "modules": {
+        "client/assets/SiteAnalytics.CbMQUqRK.js": {
+          "bytes": 2646,
+          "sha256": "6cdf0d1cd3b76668dcdaa4b1b3f86c472bd2474fa38adcc91e84bb9f31e21cc8",
+          "imports": [
+            "./jsx-runtime.u17CrQMm.js",
+            "./index.Dxc6DlyU.js",
+            "./workflow-campaign.nLVQhSUJ.js",
+            "./analytics-choice.z_NPeNQQ.js",
+            "./worksheet-events.D0mA_XD7.js"
+          ]
+        },
+        "client/assets/analytics-choice.z_NPeNQQ.js": {
+          "bytes": 1106,
+          "sha256": "20cef887a46a9a0425be7282564a7e4ea58349ba82c9b1994d1d0a329badba1d",
+          "imports": []
+        },
+        "client/assets/index.Dxc6DlyU.js": {
+          "bytes": 8487,
+          "sha256": "2cf8cc0de97e1d4ebc53e80baa93b7fc944c8a32a17ddc2fcb72d129aa57e63c",
+          "imports": []
+        },
+        "client/assets/jsx-runtime.u17CrQMm.js": {
+          "bytes": 479,
+          "sha256": "158671ca747dc8bd9874f7dc436ba4576af1f90ea02dba567022f0b3b81e231f",
+          "imports": []
+        },
+        "client/assets/workflow-campaign.nLVQhSUJ.js": {
+          "bytes": 1042,
+          "sha256": "a5786b70aa32ae095c5d5b394aca46953ed420ebf86291606fbb68eee13d2420",
+          "imports": []
+        },
+        "client/assets/worksheet-events.D0mA_XD7.js": {
+          "bytes": 271,
+          "sha256": "33be430c09e21474cc56fa1ec44d1f237618d3a908abc9399e60aa6bf3422873",
+          "imports": [
+            "./index.Dxc6DlyU.js"
+          ]
+        }
+      },
+      "results": [
+        {
+          "realm": 1,
+          "label": "saved Off",
+          "seed": {
+            "saved": "off"
+          },
+          "page": "/about/",
+          "observed": {
+            "registered": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "removed": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "reads": {
+              "local:nasyrtech-optional-counts": 5
+            },
+            "counters": {
+              "fetch": 0,
+              "writes": 0,
+              "query": 0
+            },
+            "callbacks": 4
+          }
+        },
+        {
+          "realm": 2,
+          "label": "GPC vetoes saved On",
+          "seed": {
+            "saved": "on",
+            "gpc": true
+          },
+          "page": "/about/",
+          "observed": {
+            "registered": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "removed": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "reads": {},
+            "counters": {
+              "fetch": 0,
+              "writes": 0,
+              "query": 0
+            },
+            "callbacks": 4
+          }
+        },
+        {
+          "realm": 3,
+          "label": "DNT vetoes saved On",
+          "seed": {
+            "saved": "on",
+            "dnt": "1"
+          },
+          "page": "/about/",
+          "observed": {
+            "registered": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "removed": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "reads": {},
+            "counters": {
+              "fetch": 0,
+              "writes": 0,
+              "query": 0
+            },
+            "callbacks": 4
+          }
+        },
+        {
+          "realm": 4,
+          "label": "session veto beats saved On",
+          "seed": {
+            "saved": "on",
+            "veto": true
+          },
+          "page": "/about/",
+          "observed": {
+            "registered": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "removed": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "reads": {
+              "local:nasyrtech-optional-counts": 5,
+              "session:nasyrtech-optional-counts-write-veto": 5
+            },
+            "counters": {
+              "fetch": 0,
+              "writes": 0,
+              "query": 0
+            },
+            "callbacks": 4
+          }
+        },
+        {
+          "realm": 5,
+          "label": "unreadable storage",
+          "seed": {
+            "broken": true
+          },
+          "page": "/about/",
+          "observed": {
+            "registered": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "removed": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "reads": {
+              "local:nasyrtech-optional-counts": 5
+            },
+            "counters": {
+              "fetch": 0,
+              "writes": 0,
+              "query": 0
+            },
+            "callbacks": 4
+          }
+        },
+        {
+          "realm": 6,
+          "label": "document write failure",
+          "seed": {
+            "failed": true
+          },
+          "page": "/about/",
+          "observed": {
+            "registered": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "removed": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "reads": {},
+            "counters": {
+              "fetch": 0,
+              "writes": 0,
+              "query": 0
+            },
+            "callbacks": 4
+          }
+        },
+        {
+          "realm": 7,
+          "label": "hidden About",
+          "seed": {
+            "saved": "on",
+            "hidden": true
+          },
+          "page": "/about/",
+          "observed": {
+            "registered": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "removed": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "reads": {
+              "local:nasyrtech-optional-counts": 9,
+              "session:nasyrtech-optional-counts-write-veto": 9
+            },
+            "counters": {
+              "fetch": 0,
+              "writes": 0,
+              "query": 0
+            },
+            "callbacks": 4
+          }
+        },
+        {
+          "realm": 8,
+          "label": "privacy page",
+          "seed": {
+            "saved": "on",
+            "page": "/privacy-policy/"
+          },
+          "page": "/privacy-policy/",
+          "observed": {
+            "registered": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "removed": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "reads": {
+              "local:nasyrtech-optional-counts": 9,
+              "session:nasyrtech-optional-counts-write-veto": 9
+            },
+            "counters": {
+              "fetch": 0,
+              "writes": 0,
+              "query": 0
+            },
+            "callbacks": 4
+          }
+        },
+        {
+          "realm": 9,
+          "label": "terms page",
+          "seed": {
+            "saved": "on",
+            "page": "/terms-and-conditions/"
+          },
+          "page": "/terms-and-conditions/",
+          "observed": {
+            "registered": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "removed": [
+              "window:pageshow",
+              "window:storage",
+              "window:nt:optional-counts-change",
+              "document:visibilitychange"
+            ],
+            "reads": {
+              "local:nasyrtech-optional-counts": 9,
+              "session:nasyrtech-optional-counts-write-veto": 9
+            },
+            "counters": {
+              "fetch": 0,
+              "writes": 0,
+              "query": 0
+            },
+            "callbacks": 4
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1682 @@
+{
+ "manifestCandidateSha256": "b17b8670c68f39f393635b4a675e5285caf9c6fd1c6d75468061652d4589ac16",
+ "manifestOriginalSha256": "b17b8670c68f39f393635b4a675e5285caf9c6fd1c6d75468061652d4589ac16",
+ "orderedCanonicals": [
+  {
+   "candidateBodySha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+   "candidateSemanticsSha256": "f8a74f2618ac57104f9cba7da90fcb08ba91e353b8333e8d952780c9f7f37af6",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+   "originalSemanticsSha256": "f8a74f2618ac57104f9cba7da90fcb08ba91e353b8333e8d952780c9f7f37af6",
+   "path": "/"
+  },
+  {
+   "candidateBodySha256": "6008e4fe410fdfeb6d3f11f57abdeb102b3c5d071a1badce433027e1856fafa6",
+   "candidateSemanticsSha256": "8c16039f18ad0d4a0847adf4dfa7fbd96ef51f3512f5e6446a3d1cb6af6dc057",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815",
+   "originalSemanticsSha256": "8c16039f18ad0d4a0847adf4dfa7fbd96ef51f3512f5e6446a3d1cb6af6dc057",
+   "path": "/about/"
+  },
+  {
+   "candidateBodySha256": "490aff21d2783a0d28471c0e4d9771a7322d0237a8a78ed6685378de8970ade5",
+   "candidateSemanticsSha256": "e758810d3cc595aad78738f8a39c06234f5af10decff1b3b928e89ca280910ff",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "89beb49084cd30adff715202aa849109f30f791dc879614ff07676c084e24a26",
+   "originalSemanticsSha256": "e758810d3cc595aad78738f8a39c06234f5af10decff1b3b928e89ca280910ff",
+   "path": "/services/"
+  },
+  {
+   "candidateBodySha256": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6",
+   "candidateSemanticsSha256": "88c0d5c9a1bdabff04da59fbf6fd7d35847327ae0b973a8e7b27fb31d412e77c",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2",
+   "originalSemanticsSha256": "88c0d5c9a1bdabff04da59fbf6fd7d35847327ae0b973a8e7b27fb31d412e77c",
+   "path": "/pricing/"
+  },
+  {
+   "candidateBodySha256": "a700c9d161c0a11a2711a326036370e2273aacf06fcb5700ea24f3e7b412c896",
+   "candidateSemanticsSha256": "d3408cb686099e6fba2e0a5c1d8275cf30b9088ea6e8f17b0fc28394a5a0c867",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "71e9248a6a075c175666e96fa1034afbde46194798a50ab71172025645f427fb",
+   "originalSemanticsSha256": "d3408cb686099e6fba2e0a5c1d8275cf30b9088ea6e8f17b0fc28394a5a0c867",
+   "path": "/portfolio/"
+  },
+  {
+   "candidateBodySha256": "e6f67afc3c2aa3a5dd9d550e30bc2a9df01bc3327c7d587e2dd0413fa147973e",
+   "candidateSemanticsSha256": "f67e09b4c0804598bbf3b5d233f9d222b4da53408aab628079ba5cd727bc8e3d",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "cba2e989bb768247240bb4e3407a609312e14dbc1580097cdd94fe6344e6813b",
+   "originalSemanticsSha256": "f67e09b4c0804598bbf3b5d233f9d222b4da53408aab628079ba5cd727bc8e3d",
+   "path": "/case-studies/"
+  },
+  {
+   "candidateBodySha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf",
+   "candidateSemanticsSha256": "78f83a7952e2045e53c2f980403f26a49ec5ac06ed176da7a4995249b6756305",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241",
+   "originalSemanticsSha256": "78f83a7952e2045e53c2f980403f26a49ec5ac06ed176da7a4995249b6756305",
+   "path": "/contact/"
+  },
+  {
+   "candidateBodySha256": "0e4fba4945e8c58ed72317c4ea605bc9c202eed8fa99a7c3a28261964c53efa9",
+   "candidateSemanticsSha256": "872a2aae1072f62751ba30fe29437765cb2f8b906657b0c21544aab813585991",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "e8c6e229ef50ee76ca45afefd8f74e183147fefab7746838f286282952a1508a",
+   "originalSemanticsSha256": "872a2aae1072f62751ba30fe29437765cb2f8b906657b0c21544aab813585991",
+   "path": "/privacy-policy/"
+  },
+  {
+   "candidateBodySha256": "fc01c26576a9a90f078909407b3bfced97929fac5ae43462d04d533a05a9d993",
+   "candidateSemanticsSha256": "2230e9ce7d71d557b43410153c543c5ff05eb575b52e9b89d7199321e47515c4",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "ce18860290674d076d5ce230686481aab8bc8a5e28bb0ed682df433997d89047",
+   "originalSemanticsSha256": "2230e9ce7d71d557b43410153c543c5ff05eb575b52e9b89d7199321e47515c4",
+   "path": "/terms-and-conditions/"
+  },
+  {
+   "candidateBodySha256": "f5d5b1c411159494f863c145f26baa6dce06f50a7f94677b9191f1349b3ea8ac",
+   "candidateSemanticsSha256": "0bbac95f0eeadc932dffc7e05a567a62cfc0a697840e769f40d11c37f961122f",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "9ac863ee14d1926f03bcb8908011e69fb806e278b9e6112684ff827a25358ee6",
+   "originalSemanticsSha256": "0bbac95f0eeadc932dffc7e05a567a62cfc0a697840e769f40d11c37f961122f",
+   "path": "/locations/"
+  },
+  {
+   "candidateBodySha256": "ac0c98ceb9777afae6b5dd62dfb3a666029cdf0a953c193c31e8b869d60d854b",
+   "candidateSemanticsSha256": "785af4898b08dba68e335a46fde330250138b0abe8eccec8ee72a1b64802b74e",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "a2f1672bcc981de317ddc4a6d9ee4e3117b13274088518f33d2e6dec6419f3a4",
+   "originalSemanticsSha256": "785af4898b08dba68e335a46fde330250138b0abe8eccec8ee72a1b64802b74e",
+   "path": "/service-areas/"
+  },
+  {
+   "candidateBodySha256": "f751d50f8089853f15821e9f9739ebd15676cd3c627d9e3942bbe24a767673d6",
+   "candidateSemanticsSha256": "a3cb17d68a23fb390fb85235f7c90e45e59570531094519fb78eb1039b8bb3b5",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495",
+   "originalSemanticsSha256": "a3cb17d68a23fb390fb85235f7c90e45e59570531094519fb78eb1039b8bb3b5",
+   "path": "/resources/"
+  },
+  {
+   "candidateBodySha256": "e940697324af9112e8ea2f2a0de1c8c65745c061eed2c9f1f03c5cdd85bc788e",
+   "candidateSemanticsSha256": "92400151c153a308b97151c3f26bfcf7068a165687b578345fcfa9fb178d6851",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "4f7a088d6fbb54a4f843158f07c78e8008071a29eea64aabf75a39b36e9e3886",
+   "originalSemanticsSha256": "92400151c153a308b97151c3f26bfcf7068a165687b578345fcfa9fb178d6851",
+   "path": "/resources/regional-launch-checklist/"
+  },
+  {
+   "candidateBodySha256": "4642acf21dd922618bfbcbce0318486cf82d89072bf03cd9bd26c9004d752b31",
+   "candidateSemanticsSha256": "1875a4459bc9fde183edf1431401b2b35219b5102e6f8b19dfea7991463dc217",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "40c7148dbe827fa500b0a299d742fad4a7af1948203e2d037f120afe8aae8807",
+   "originalSemanticsSha256": "1875a4459bc9fde183edf1431401b2b35219b5102e6f8b19dfea7991463dc217",
+   "path": "/resources/game-hud-handoff/"
+  },
+  {
+   "candidateBodySha256": "01184f01ed111d6b497faffa60eb0e666f1e1d9517c561ea433e894b16f5be2a",
+   "candidateSemanticsSha256": "01629b2eb76b0f3e522231dd867a99143a5e8826b7f0cf5223013081fdbf14fe",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "ad5bcb7c4f48baea4be1c153065af50c0814736fb3ebef07b56232b1e0a971b7",
+   "originalSemanticsSha256": "01629b2eb76b0f3e522231dd867a99143a5e8826b7f0cf5223013081fdbf14fe",
+   "path": "/resources/gtm-engineering-sales-sequences/"
+  },
+  {
+   "candidateBodySha256": "a31bd224c5fe19e8c71a0c0346ce2afce35244ac066156d5ef38944be8e89e5f",
+   "candidateSemanticsSha256": "20d77a49568c71dbe8a73533e8ec82fb2dedfca5b0dad30a87f40153e24e1410",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "b2a5fb26b867b07d003d4d8564a9f9384a03e1e31f1e15c8e81c95a3f14b7616",
+   "originalSemanticsSha256": "20d77a49568c71dbe8a73533e8ec82fb2dedfca5b0dad30a87f40153e24e1410",
+   "path": "/resources/website-redesign-handover/"
+  },
+  {
+   "candidateBodySha256": "0310e72d3a517e4c519f1af1c2e7801b59c236ae8ced8013499351139bd0fe58",
+   "candidateSemanticsSha256": "4627c62eb1fdaf66bcc0a0672e687fd83d76c42918e7d395a41a4be23eb0e06c",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "38937caa583b2d5c3217752e1172529ca70765cab747d3c662287f4ae4556b95",
+   "originalSemanticsSha256": "4627c62eb1fdaf66bcc0a0672e687fd83d76c42918e7d395a41a4be23eb0e06c",
+   "path": "/resources/tourism-website-redesign/"
+  },
+  {
+   "candidateBodySha256": "8cdd1d32dd2a0dc170c53de9cf30791c6b7f4e09516f48e1990930d6a67b5ef1",
+   "candidateSemanticsSha256": "59c68f10136f4f70c5b0d116642f529981d2bf8db8327797153d4d66ab08105a",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+   "originalSemanticsSha256": "59c68f10136f4f70c5b0d116642f529981d2bf8db8327797153d4d66ab08105a",
+   "path": "/resources/sports-club-website-redesign/"
+  },
+  {
+   "candidateBodySha256": "8f1e63c37db38ba8a8445ae7e2517e962e8b0dc6e0cb2445d9662a575dd17995",
+   "candidateSemanticsSha256": "613928916b41046fe9544c6428403ee37252c57fad21f97b993186fbfd681bad",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "0a501466382a6a953fa9219d61d2919f06edbbcbd67cdfd5cc8b55b50757007b",
+   "originalSemanticsSha256": "613928916b41046fe9544c6428403ee37252c57fad21f97b993186fbfd681bad",
+   "path": "/resources/website-enquiry-handoff/"
+  },
+  {
+   "candidateBodySha256": "16b1f162429cd7052e17bee492cd476b1ad1df75db43993bc97ea84341789ace",
+   "candidateSemanticsSha256": "11c4b654cb3e9ce46cfea6e5a7dd81a3508888449bb8f1437542a51c99ef2441",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "826d3eb94fd788f6003c6efd69c1adb8f756298cbef7eacfb59195520aa0e63d",
+   "originalSemanticsSha256": "11c4b654cb3e9ce46cfea6e5a7dd81a3508888449bb8f1437542a51c99ef2441",
+   "path": "/resources/choose-first-workflow-automation/"
+  },
+  {
+   "candidateBodySha256": "5ae6768c5404f2dc48d2057037c306ec0a12375675b4b8bc6c4ae5b3066e161d",
+   "candidateSemanticsSha256": "6f8db4cf375c040b37a75a38e9c64a871f80209889163585f3a4177a7ad2be73",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "6802affb6409e6a6249cc0aeb52869ab50118e7f2a7fd07718c3b864590a4939",
+   "originalSemanticsSha256": "6f8db4cf375c040b37a75a38e9c64a871f80209889163585f3a4177a7ad2be73",
+   "path": "/resources/animated-explainer-brief/"
+  },
+  {
+   "candidateBodySha256": "600d18ee10517927ea34f0f266f0953d0eb28082ae8e5526247fcce98afd43e4",
+   "candidateSemanticsSha256": "7f1911741140a1df938b65b78063701379ec00f384944eccb9600d4e29eafb85",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "07fe5e493c3ffe746677edd0df38bed9fa7d0936f53fea7b0d65d818c2f4ef5e",
+   "originalSemanticsSha256": "7f1911741140a1df938b65b78063701379ec00f384944eccb9600d4e29eafb85",
+   "path": "/service-areas/toronto/"
+  },
+  {
+   "candidateBodySha256": "56144c066bf2906c436d525d5eb43010654d4f17e5d81d2d70fbbee6f39522f0",
+   "candidateSemanticsSha256": "15ef2dcc6adf56f8771aeae9213be42a07b6ef4784e7770e32ab6e01963168dd",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "d88033e1908bac64cfe300b52e7d440093b720998b36bee5ce709c5ec811b4c7",
+   "originalSemanticsSha256": "15ef2dcc6adf56f8771aeae9213be42a07b6ef4784e7770e32ab6e01963168dd",
+   "path": "/service-areas/vancouver/"
+  },
+  {
+   "candidateBodySha256": "84926b7bce66a67fde6f1eb991f9f5ab483a6383dfb65dcbc7f73bde996509d7",
+   "candidateSemanticsSha256": "120a0b9003736b5aeb7c1ce226593ccf39c30a695f69af6fba9023f5f50cd0dd",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "f4d303f63fdeb18a9336769417d33a1f02a66edd8eed78043d82a25520047940",
+   "originalSemanticsSha256": "120a0b9003736b5aeb7c1ce226593ccf39c30a695f69af6fba9023f5f50cd0dd",
+   "path": "/service-areas/austin/"
+  },
+  {
+   "candidateBodySha256": "bae10881c30b9cbba0390ba0e68f751c544b955bab5194f4662804c2212886d4",
+   "candidateSemanticsSha256": "619ac21e1aaf105ab38d6ce8d30f5d361f588fb289bb3958419bce8201a84123",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "b3a0a975ec42b41b8afa6c1653e7f371c13030d65681b1b3ec9bc2334d8e3fa5",
+   "originalSemanticsSha256": "619ac21e1aaf105ab38d6ce8d30f5d361f588fb289bb3958419bce8201a84123",
+   "path": "/service-areas/boston/"
+  },
+  {
+   "candidateBodySha256": "fc84f121399f6a3d46bf361a07e8b27e7d315dadcf0bbeb6affb13b12dae22e4",
+   "candidateSemanticsSha256": "72e7244ace6546775dd97009fd2918d357dd63a238d34bd64e2b0cfa36b5b173",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "827adb42456e2f35394ad4b87554c832ceab6755dfdd9e93536189679bb30638",
+   "originalSemanticsSha256": "72e7244ace6546775dd97009fd2918d357dd63a238d34bd64e2b0cfa36b5b173",
+   "path": "/service-areas/chicago/"
+  },
+  {
+   "candidateBodySha256": "af4b87400acb01a7810f650b8dd182b8da30ae72909bb26d15ad6b705c256391",
+   "candidateSemanticsSha256": "911ee4ee3e30999cde2dda381e2a1ee00a87324ccd5a0b5b2ea37fc676f7cd1f",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "59041e57bccfc007352c92f477867045020b418e7aa771416011be6bd1478194",
+   "originalSemanticsSha256": "911ee4ee3e30999cde2dda381e2a1ee00a87324ccd5a0b5b2ea37fc676f7cd1f",
+   "path": "/service-areas/dallas/"
+  },
+  {
+   "candidateBodySha256": "d2f1f8576d40f1ef971cb49bd8f654b98ab904ca16fb62c16104c643a9726739",
+   "candidateSemanticsSha256": "dc091e68d7e4e66886a1580e9d1b6d8395b1e1c2b54f9a9fe91d5785f0ad4b78",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "53bc44689139fe829e1bc8eccb5055d3ee9109218d9b8dcbed1573f9e44ea83f",
+   "originalSemanticsSha256": "dc091e68d7e4e66886a1580e9d1b6d8395b1e1c2b54f9a9fe91d5785f0ad4b78",
+   "path": "/service-areas/denver/"
+  },
+  {
+   "candidateBodySha256": "5c98022c1ae44fe09da503d14b6ff36d6b654170add8e995a7d0c551ed4a7251",
+   "candidateSemanticsSha256": "360747d8ccaf3a1befd9b633d3a67059cf6216cef502725a9eea0f337d966d1e",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "459620d676fdcaeadfa4f35a990711f864bdaee99a3245b98c51e239d2e5b4e9",
+   "originalSemanticsSha256": "360747d8ccaf3a1befd9b633d3a67059cf6216cef502725a9eea0f337d966d1e",
+   "path": "/service-areas/houston/"
+  },
+  {
+   "candidateBodySha256": "97645eee6b4d459a09315358b1e4fcac0f5c98ba63b6f26cf0d9d488d6fdfa7c",
+   "candidateSemanticsSha256": "ac926a099a4ade4b1c0c7f725cf4c6f02431cefd702d61817cdb3060f3218618",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "c46aa94948c551ea102cb869b4c0b6e80463546f0417dcac0b518cd09c6734f3",
+   "originalSemanticsSha256": "ac926a099a4ade4b1c0c7f725cf4c6f02431cefd702d61817cdb3060f3218618",
+   "path": "/service-areas/los-angeles/"
+  },
+  {
+   "candidateBodySha256": "3717c0c6a03d582d9bb8d33d9c11ef0d4be6538abf457e2c186fcba8099a93b3",
+   "candidateSemanticsSha256": "d748f3e3194b934c03e4aa29fe866611f4f09c06f0314668623fda4a51843461",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "ee3a9244658c4c0f4a5329c7c8c73fb6ced8571df267051e8ded46e5b0d9b85e",
+   "originalSemanticsSha256": "d748f3e3194b934c03e4aa29fe866611f4f09c06f0314668623fda4a51843461",
+   "path": "/service-areas/miami/"
+  },
+  {
+   "candidateBodySha256": "7bd45a03075751a7fe63b705c197f9132b05d65dc573935cc82d6d5988b24aec",
+   "candidateSemanticsSha256": "35c09ddc814320c392a82d05cef92bbe661aed8ed0c2cf736110884c499a8ef9",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "e222a3f49a5f98593a091f0232d93b8731f9f37554336e696b21cffe85148405",
+   "originalSemanticsSha256": "35c09ddc814320c392a82d05cef92bbe661aed8ed0c2cf736110884c499a8ef9",
+   "path": "/service-areas/new-york/"
+  },
+  {
+   "candidateBodySha256": "377da6685407a2f190cda2d16251f27f177fefe7c083f89dd43b27c85ef7ddc6",
+   "candidateSemanticsSha256": "adec8cc440f5fb159d83b4293155a18e6574fad87f5baeff4eccb663dda4f616",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "a4baeb4ed7e1c3938aac1a213e6428afa32fd082819775cfda110f97ac1a7fbe",
+   "originalSemanticsSha256": "adec8cc440f5fb159d83b4293155a18e6574fad87f5baeff4eccb663dda4f616",
+   "path": "/service-areas/san-francisco/"
+  },
+  {
+   "candidateBodySha256": "5b8c086f3f179abebacaaa33bac741ca610c4b4ef9b06725bb38e2b643973839",
+   "candidateSemanticsSha256": "e8958e296624b1b6529be078c1c3d6a2e119931382db3c9ae5574fd34a1d6d72",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "d2a0e8a804aa701fe36de517105a6753b4851e54146b1d9373135f224f44deb4",
+   "originalSemanticsSha256": "e8958e296624b1b6529be078c1c3d6a2e119931382db3c9ae5574fd34a1d6d72",
+   "path": "/service-areas/seattle/"
+  },
+  {
+   "candidateBodySha256": "a4879ec66092595ce2de298e8470c6f448ac892019c1ae3c87c51f2d18e956fd",
+   "candidateSemanticsSha256": "e40bda30ad8a921a692eb7c54933c45d7466144aaca76bd0ddb8a831d9a623fa",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "69f5875fcc32c58ae8431321880eae63553c464c767160fbb00d8d18c967b758",
+   "originalSemanticsSha256": "e40bda30ad8a921a692eb7c54933c45d7466144aaca76bd0ddb8a831d9a623fa",
+   "path": "/service-areas/sheridan/"
+  },
+  {
+   "candidateBodySha256": "05ac29f21db46d9b377879134521c5957b519074382b3ec30dc03677c69b1c8f",
+   "candidateSemanticsSha256": "8d3b89f0c61d4a097c0e6fc5fee229a1dcae648a510e7d91b8d5231290791952",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "3ecf5cbe67c611950de10722a0196436de7b688aa46fe2294572dfc573cdabab",
+   "originalSemanticsSha256": "8d3b89f0c61d4a097c0e6fc5fee229a1dcae648a510e7d91b8d5231290791952",
+   "path": "/service-areas/washington-dc/"
+  },
+  {
+   "candidateBodySha256": "ae54cf80cabdf9077d013156535b336c261992da61b88007468f9ba8e66e4057",
+   "candidateSemanticsSha256": "0b10d6efca561a896d783f36b3895affaba2a561a951121aa2e09242cb4e88ae",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "9fce4896813192667df7696362c643decf74156bd4d9ca6d02a825e89251d1dd",
+   "originalSemanticsSha256": "0b10d6efca561a896d783f36b3895affaba2a561a951121aa2e09242cb4e88ae",
+   "path": "/service-areas/london/"
+  },
+  {
+   "candidateBodySha256": "195ba37f84ba8a3f08444a0ccd4ecf5b5c3afef5e350ca5b7d5f0a969d75737b",
+   "candidateSemanticsSha256": "19ada8cc0905c7c65ae316b41176c6dffb03a43e98079cdc21875433e5ca7350",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "40fa1704ffc5c9c177f97d27cb38d6a0962ab790caad7f8c0d41c83201de7483",
+   "originalSemanticsSha256": "19ada8cc0905c7c65ae316b41176c6dffb03a43e98079cdc21875433e5ca7350",
+   "path": "/service-areas/dubai/"
+  },
+  {
+   "candidateBodySha256": "641bca2b186809f8a7734986ec57f74ca0e52c6cc87d2846c9c1301a894d400c",
+   "candidateSemanticsSha256": "05ffc970c151952f1e1acc125ed78a9f2017812c141d809c81b4d1692fdb0de0",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "eb4a13c6712c6e73137b3ff24f1ee4ebe6e4feafb498f9b1be80ace32a78b27e",
+   "originalSemanticsSha256": "05ffc970c151952f1e1acc125ed78a9f2017812c141d809c81b4d1692fdb0de0",
+   "path": "/service-areas/sydney/"
+  },
+  {
+   "candidateBodySha256": "a2dc02f6b22422c6ef2a1ccd022d7e1b3b8421ba3f33490724543c56e1a052b1",
+   "candidateSemanticsSha256": "b40ce36742361e6f3079e7cfa3023ddb12a7fa11caef5e184df8615223feaaa8",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "707b8db2704d0603bcf16f7d31f21b21ad92a5839c8654533b5f7c06a192efc5",
+   "originalSemanticsSha256": "b40ce36742361e6f3079e7cfa3023ddb12a7fa11caef5e184df8615223feaaa8",
+   "path": "/service-areas/montreal/"
+  },
+  {
+   "candidateBodySha256": "1b97f8c5a971f592a88b8ab314476fb434faaf749dcbe47ccf8f43da892af6c2",
+   "candidateSemanticsSha256": "1946e0e891a9290bf9fe0cc140a436849dbd407944b2e34ea44630b6a266fe44",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "1b26aa8fc1b14b5d0737bebda9f7c903ca0788b93cf169fba8ef98a660a8f608",
+   "originalSemanticsSha256": "1946e0e891a9290bf9fe0cc140a436849dbd407944b2e34ea44630b6a266fe44",
+   "path": "/service-areas/calgary/"
+  },
+  {
+   "candidateBodySha256": "4aa7eeca82b06b237bd6925b8f3b12b02db262ec08d341abd49e17e12874be59",
+   "candidateSemanticsSha256": "f6e3f24f9c632fdb0b1b245ebc852022ca2e995dc9eaf2e26c74c155e4d94544",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "e8cad02ee629107d2044c93ef90232173957957a49b45cc8f8763756864d6394",
+   "originalSemanticsSha256": "f6e3f24f9c632fdb0b1b245ebc852022ca2e995dc9eaf2e26c74c155e4d94544",
+   "path": "/service-areas/ottawa/"
+  },
+  {
+   "candidateBodySha256": "b20e154bda80d750f6dd71aab1f0815c9cb2ef406ad1e333386d722b69c1229a",
+   "candidateSemanticsSha256": "219e4315a2bac872bf01297e58de3c32d4c3f7fdf3f3dfbe94f8dee0b1397053",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "e70f79822ca7dddb0b9e6cc193dd015b979876903417e5a7230a8f426199c580",
+   "originalSemanticsSha256": "219e4315a2bac872bf01297e58de3c32d4c3f7fdf3f3dfbe94f8dee0b1397053",
+   "path": "/service-areas/manchester/"
+  },
+  {
+   "candidateBodySha256": "2a80209d2e67a4fa67f8c3fc789c055ef7282ae10c28d473230b741a87cb0f99",
+   "candidateSemanticsSha256": "b1c504e92e1fc2025c844b69edf8d2eb787185c83d099ffca0e3ad0103e56425",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "2f398da1090dfa7e621de1419c7bfa2e6a5a8a6f4412dccf3e18879e0bc73eb3",
+   "originalSemanticsSha256": "b1c504e92e1fc2025c844b69edf8d2eb787185c83d099ffca0e3ad0103e56425",
+   "path": "/service-areas/birmingham/"
+  },
+  {
+   "candidateBodySha256": "b1f219043c9c243afda9021cdb9d824fc22a3f9bb94a6b17ce5170a4d9f06d35",
+   "candidateSemanticsSha256": "f70d3b5aaa43515a8ab31a6947c2694438d956e55a287f560e85fe236a9c4d0f",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "7e2bfe6e481017faaa1547501459d4a92bd070450016bce168c29dae36862da4",
+   "originalSemanticsSha256": "f70d3b5aaa43515a8ab31a6947c2694438d956e55a287f560e85fe236a9c4d0f",
+   "path": "/service-areas/edinburgh/"
+  },
+  {
+   "candidateBodySha256": "b9537886b282f97a384675f4af1b37eddcf128f3d5b7976846c955a493f7a579",
+   "candidateSemanticsSha256": "59ed54dc488d73d8e8387d9305ddc4bbb35b45762efca195ef7a1fd81cb0c4e8",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "870e1c30362cc698f7875c0873997093dd84f98242e921b645ac067239fe7881",
+   "originalSemanticsSha256": "59ed54dc488d73d8e8387d9305ddc4bbb35b45762efca195ef7a1fd81cb0c4e8",
+   "path": "/service-areas/melbourne/"
+  },
+  {
+   "candidateBodySha256": "d0abd67a25e2b72744af3ac698589502ccf47a6e674f08f28fc48a7c70e5280a",
+   "candidateSemanticsSha256": "8d08b3f8eaab82f8d0066a7d0b5232453598c8cea34fd30092943bdf9eda73f6",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "73f68553b7520812b29a189f551831425d7354fb8d67e064863b24a906517236",
+   "originalSemanticsSha256": "8d08b3f8eaab82f8d0066a7d0b5232453598c8cea34fd30092943bdf9eda73f6",
+   "path": "/service-areas/brisbane/"
+  },
+  {
+   "candidateBodySha256": "2368a90078b43d6a1f9178697d303d78a916e5edcd9d3e5515ec25d4fc886db9",
+   "candidateSemanticsSha256": "7ae49addcf89acfff165250de63bf43c6b7b44aa41f2e89594b48cdfd06b67cb",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "7c68d19e613f687531855d45b2f2e19b0f4c38c48d53f0174e4ca2437aaa4a7c",
+   "originalSemanticsSha256": "7ae49addcf89acfff165250de63bf43c6b7b44aa41f2e89594b48cdfd06b67cb",
+   "path": "/service-areas/perth/"
+  },
+  {
+   "candidateBodySha256": "9cf59b51e186d0929bfb7a11c495245b33b1cbd37f58bfed4c633205e5b3ce0e",
+   "candidateSemanticsSha256": "a54b9e93c9b72d79e1d61cdf0744554594b9aeb107da5378894c59ffb74112c1",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "7cdaa63f6f1f8de0636455d6d342f39ee684ccd332a52f74735bee804c4d16a9",
+   "originalSemanticsSha256": "a54b9e93c9b72d79e1d61cdf0744554594b9aeb107da5378894c59ffb74112c1",
+   "path": "/service-areas/riyadh/"
+  },
+  {
+   "candidateBodySha256": "32bfb0a8c8f9110d6c8f95b2354f4e659cdd37254526fc30f3f1973ebf9072e7",
+   "candidateSemanticsSha256": "12b41313e29a4240478e46ac9826c6fc3ad2d83356ee7a270ebc0945284d8e0c",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "de246aed177b7b5075d768dcb8dd6c1337385bccc207a73ddaee94587e7129cc",
+   "originalSemanticsSha256": "12b41313e29a4240478e46ac9826c6fc3ad2d83356ee7a270ebc0945284d8e0c",
+   "path": "/service-areas/jeddah/"
+  },
+  {
+   "candidateBodySha256": "1b9527d5c0956736b67a505c10276c7c3e194a718e8a4e955540eaf2d767b70a",
+   "candidateSemanticsSha256": "20e6ece94452b9f5ae9233d15bff2c42d997e7bb6f1ca833ef2a3583782a549e",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "f175465cc56f35b88b9ea27e93e2c8b1d4319281eb5644422129b0640e306514",
+   "originalSemanticsSha256": "20e6ece94452b9f5ae9233d15bff2c42d997e7bb6f1ca833ef2a3583782a549e",
+   "path": "/service-areas/doha/"
+  },
+  {
+   "candidateBodySha256": "3affd8345b858ab1937a77f2feab16262dd513954cbf98e1c7ffc9828dcc34e0",
+   "candidateSemanticsSha256": "40b6111ab2a924a5badda28daf96381f40bd2a4fa68b8def116b8c6023039336",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "f921d346538424ba5284f2e9841d5bed68d2f8a97fbb16d1563bf6dc6e6004be",
+   "originalSemanticsSha256": "40b6111ab2a924a5badda28daf96381f40bd2a4fa68b8def116b8c6023039336",
+   "path": "/service-areas/kuwait-city/"
+  },
+  {
+   "candidateBodySha256": "b216bd8b6ce2de6b4905a88c717c245e4325998969fd03196cf5fbf63e53ba80",
+   "candidateSemanticsSha256": "2499064a89e4114512e52e929a0ad8bd836aabc6810f9e505f26f8241ce27248",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "561a50e1555c5565d9dad7886c31ef5a2827cc1c150ab06602ce82caf6a13679",
+   "originalSemanticsSha256": "2499064a89e4114512e52e929a0ad8bd836aabc6810f9e505f26f8241ce27248",
+   "path": "/service-areas/manama/"
+  },
+  {
+   "candidateBodySha256": "8e52ccee61ab808523aa4a42c41ebd7588c2cedd4c4c0f360a58493c4d19e4e7",
+   "candidateSemanticsSha256": "9ef4e228e6eacb0523f38398201c2fc0208414d12a27b0565e36e3572609632a",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "44a14bba8a826eb5cfc7436edce08eafd9f342500b2de47396848de21f9b9236",
+   "originalSemanticsSha256": "9ef4e228e6eacb0523f38398201c2fc0208414d12a27b0565e36e3572609632a",
+   "path": "/service-areas/muscat/"
+  },
+  {
+   "candidateBodySha256": "14aeafb0d6d3dcfa198a681a36877f79e217bd447ec9f46788ea4c2a94c364d4",
+   "candidateSemanticsSha256": "2bae181eb5e7d8d575be8fb5b2546454cdabe7081fd5e425156c5c464e3c823d",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "a0fdf5b8b70339985379b0f344907fdd95ed8d376dccae0499d5d979e2aa149c",
+   "originalSemanticsSha256": "2bae181eb5e7d8d575be8fb5b2546454cdabe7081fd5e425156c5c464e3c823d",
+   "path": "/service-areas/abu-dhabi/"
+  },
+  {
+   "candidateBodySha256": "31f3f4072312426f8f38b9c35245a8740409d0e2ee53ead27574f59f5b39342b",
+   "candidateSemanticsSha256": "f46ecd0c37e37f67e68c7b30584960c174bd9ca3326c092054fbdca879cb8bdb",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "3c94e801d1ee9f0e89c34de8b4a8821daeed67f7bd57d99c8c06fcb489f5181e",
+   "originalSemanticsSha256": "f46ecd0c37e37f67e68c7b30584960c174bd9ca3326c092054fbdca879cb8bdb",
+   "path": "/service-areas/singapore/"
+  },
+  {
+   "candidateBodySha256": "bdca93e4f773b2ab8b68b1ce470d37dbff69fdf69ff87280c26a3c265ba3c16c",
+   "candidateSemanticsSha256": "8e4b861ed1190cf90613fa032a6c05900d86bcca3daa8b2413ee39390e6cd9b2",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "69f8ea7da4dfd4e5080bbc516869f50ddd65a5d6171a59699ca64be9f7266874",
+   "originalSemanticsSha256": "8e4b861ed1190cf90613fa032a6c05900d86bcca3daa8b2413ee39390e6cd9b2",
+   "path": "/service-areas/kuala-lumpur/"
+  },
+  {
+   "candidateBodySha256": "cfba41c49ac2f7188afee94cc864c3adac970be0605d8ae1921fa8d8d6b6641a",
+   "candidateSemanticsSha256": "d6e450b6c682ecdfc985fa7aceb674d568d160f10631ed5ecca58b93a33f33f8",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "e8befe419bad9574af46fc28b65fae1a187dec2ff0238a8e4a87493d246e9749",
+   "originalSemanticsSha256": "d6e450b6c682ecdfc985fa7aceb674d568d160f10631ed5ecca58b93a33f33f8",
+   "path": "/service-areas/george-town/"
+  },
+  {
+   "candidateBodySha256": "98ba994fc9330d0e5f3e5fcad4df0eb28030f08b48f6df86a9354374be0b6145",
+   "candidateSemanticsSha256": "bd8c249e1e479236c6949ddcfd7e6e319c6072e90641c900f3cf8ffd35d4e51b",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "6e1cfe80cd5d15768d6c400434ba422d0e5075d663aebf24a989e3f6e08b3b0a",
+   "originalSemanticsSha256": "bd8c249e1e479236c6949ddcfd7e6e319c6072e90641c900f3cf8ffd35d4e51b",
+   "path": "/service-areas/jakarta/"
+  },
+  {
+   "candidateBodySha256": "9dc36cbaff39fe5e1948f00ee8f7001f41bdb69a3a4d202115524c03d2d51610",
+   "candidateSemanticsSha256": "0991747ecb0ba1eaa73e8e9d1618c6145f7fd84b97980f0a86262851c87ed0c7",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "88f111c0b925cb6e578196500886683ecd6dd7592de0cbfa43e4f0102de4b333",
+   "originalSemanticsSha256": "0991747ecb0ba1eaa73e8e9d1618c6145f7fd84b97980f0a86262851c87ed0c7",
+   "path": "/service-areas/manila/"
+  },
+  {
+   "candidateBodySha256": "e78218c4d63fb79af517b8b7a50346ed22384850e90fb394c86de716fbb91147",
+   "candidateSemanticsSha256": "a015a8bbfe105b05fbacb454ace6938d0bd5c3c43c7f5eb564e8bcd8c8963e24",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "70c6a9c339fea15fc9d925c94f8c6e6156d789132a3e07e0b7a4df97adc99ba2",
+   "originalSemanticsSha256": "a015a8bbfe105b05fbacb454ace6938d0bd5c3c43c7f5eb564e8bcd8c8963e24",
+   "path": "/service-areas/bangkok/"
+  },
+  {
+   "candidateBodySha256": "244dd5015117e6e216ceacb32a9111baecc22a421e9d047e055047ae724b1f60",
+   "candidateSemanticsSha256": "19233afd8598275e509e63ab80b3c2a8dbee88fbf1d5b6578c3c757fd1b8872f",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "0be89e588980aa077ef4792575f751eef9401710edb95deacbc83d7b38f4d7c4",
+   "originalSemanticsSha256": "19233afd8598275e509e63ab80b3c2a8dbee88fbf1d5b6578c3c757fd1b8872f",
+   "path": "/service-areas/ho-chi-minh-city/"
+  },
+  {
+   "candidateBodySha256": "2b0074c64c1f3232725c237b0bbbcc88b5e53d2b59fafd237552e7ca4e249f51",
+   "candidateSemanticsSha256": "fc50ed72706e4f05cc8996e49c111e110688305562691e53f437a76f5807609b",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "9b1469550590f9507d2c37f8b4af94464339f73f9278a6cc1a37f84fa4597ef9",
+   "originalSemanticsSha256": "fc50ed72706e4f05cc8996e49c111e110688305562691e53f437a76f5807609b",
+   "path": "/services/branding-design/"
+  },
+  {
+   "candidateBodySha256": "e06b257e0692da566e214ec10b91cd5a8cdb28826cd6201a44dded72803b06a3",
+   "candidateSemanticsSha256": "10c92b47fba3189edfea3aa2c6c5010a2b1776e3927fb03d786a58f2edb4b6bd",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "ad3dac873fd567a9153fc54463d17d684449715507222123e862f52992faefd1",
+   "originalSemanticsSha256": "10c92b47fba3189edfea3aa2c6c5010a2b1776e3927fb03d786a58f2edb4b6bd",
+   "path": "/services/websites-ecommerce/"
+  },
+  {
+   "candidateBodySha256": "b1a8ca8f87ab3805f49ef43d5d9d55c1cba853d27d87b862c72d8449adcb7038",
+   "candidateSemanticsSha256": "ed8760d1cb51ae3b7f7c70fa000265cb77b63dad1ad602b3ce0e301b384c91de",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "2259363a54ac5357fa7f0e4006d2913e1fb48411eb5ddcb1db9e1f016a636102",
+   "originalSemanticsSha256": "ed8760d1cb51ae3b7f7c70fa000265cb77b63dad1ad602b3ce0e301b384c91de",
+   "path": "/services/apps-products/"
+  },
+  {
+   "candidateBodySha256": "45b1502def378ee8266c58bdc1b6af06b9136b12b49dbf00d53a35d95a6643b2",
+   "candidateSemanticsSha256": "8788bfca911952cf0a98f293d6828a75b660770792015b77b95d38a74e334da1",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "10753ed777caf7e4b19c2d80e8c0049c9fcb2712ababa70e2ce000f5f705a712",
+   "originalSemanticsSha256": "8788bfca911952cf0a98f293d6828a75b660770792015b77b95d38a74e334da1",
+   "path": "/services/marketing-growth/"
+  },
+  {
+   "candidateBodySha256": "c7a13d1c1452b7f5a96118d91fedb1411517659eb23bfaddff171ba0b34f60cd",
+   "candidateSemanticsSha256": "50a9bbc0dbd3fa51f5f610eb3aad391783ca6bff7f24b7780e9524f320993500",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "4e3922ebaf192372e5ce1ae35ddde2d67b64fef4d87ede43c81e9295cc58e94f",
+   "originalSemanticsSha256": "50a9bbc0dbd3fa51f5f610eb3aad391783ca6bff7f24b7780e9524f320993500",
+   "path": "/services/animation-video/"
+  },
+  {
+   "candidateBodySha256": "25a6b4d445ec39491907fd792e21165fb8f2e7a9be000be305196ca19be75215",
+   "candidateSemanticsSha256": "d5e2dd37aa2254fb7636d411687127b6bbb82cf0a56dbb42d106118662005fb2",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "d89b2999e5aa000d82dcb032dacc055c2d00c6588c9c1ea3559c5cb57eddf4f4",
+   "originalSemanticsSha256": "d5e2dd37aa2254fb7636d411687127b6bbb82cf0a56dbb42d106118662005fb2",
+   "path": "/services/games-experiences/"
+  },
+  {
+   "candidateBodySha256": "2074d0af9c5365714f32905a56be68771a3c8f23d8b487ae9740846c04a63d8d",
+   "candidateSemanticsSha256": "1500e7b8f3528644e36affe3905655634ea66922421ae5d0711ec8047f17d8c8",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "461e9538c77f3dbb6eb1f9b768b841ef113a4dd3f79ae8fea2bac6327dfba463",
+   "originalSemanticsSha256": "1500e7b8f3528644e36affe3905655634ea66922421ae5d0711ec8047f17d8c8",
+   "path": "/services/ai-automation/"
+  },
+  {
+   "candidateBodySha256": "133b11723341603450d200668894564e19c5b729a486a0da45726af20a1c9e2c",
+   "candidateSemanticsSha256": "f4c5214931085f2ea372debc49d844ca96a44250ba3e8e2f5ed39440948ed287",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "65535779f9fc3d32a2ecc487fb6e7e5551b6f84a27646c10b957166f29624a74",
+   "originalSemanticsSha256": "f4c5214931085f2ea372debc49d844ca96a44250ba3e8e2f5ed39440948ed287",
+   "path": "/services/ui-ux-design/"
+  },
+  {
+   "candidateBodySha256": "3dd4bc1e0d323557210803701a22eeac9f0962c95ff9c6f867d9bfe431fa9f81",
+   "candidateSemanticsSha256": "4d378723254fd129ce919a19a1b3ef75a770fec8e1625b8b35e676834a6b04b8",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "17bb5104e004bc69ffc9b155bad9132ef89d83aecd57fdb2e651b9c257b6b073",
+   "originalSemanticsSha256": "4d378723254fd129ce919a19a1b3ef75a770fec8e1625b8b35e676834a6b04b8",
+   "path": "/services/mobile-app-development/"
+  },
+  {
+   "candidateBodySha256": "52cb5848c873ee1e245a68d4b3bcdd046bd309238989c8b4c1a9f07ab39f0892",
+   "candidateSemanticsSha256": "8a91fcc8fc496eefe6256023aa277b9aed06a11f83f41bca34841624c4182982",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "a5176cca222e4695fc97d58463c8c8289a8140196a17edba527d61e81f0ab542",
+   "originalSemanticsSha256": "8a91fcc8fc496eefe6256023aa277b9aed06a11f83f41bca34841624c4182982",
+   "path": "/services/social-media-marketing/"
+  },
+  {
+   "candidateBodySha256": "0843c63a48844f464be560404b7a05600fdcf345656e99fa63e6a3046fed3df7",
+   "candidateSemanticsSha256": "667bbe29da51fa0b12c09b12289b0d51b6c33d18cb56a15956b48475108ccef7",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "ba2a0973f878bdac5f832d2b0b18e8ee0d4802b556d6830681bf815afb78a613",
+   "originalSemanticsSha256": "667bbe29da51fa0b12c09b12289b0d51b6c33d18cb56a15956b48475108ccef7",
+   "path": "/services/custom-ai-solutions/"
+  },
+  {
+   "candidateBodySha256": "3c06c145a4eb6b9a828df44db6081db07c9720bc381ebc6352514f76aaade80a",
+   "candidateSemanticsSha256": "c035fd07cfdd6d89424c0b62f743365dfc54305c337c661e396cc5767008ed67",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "6aea8178423c4284ddef4ccadbe1e3266d83c1a0e4ecf11615c6a40371d897ee",
+   "originalSemanticsSha256": "c035fd07cfdd6d89424c0b62f743365dfc54305c337c661e396cc5767008ed67",
+   "path": "/services/generative-ai-development/"
+  },
+  {
+   "candidateBodySha256": "9eff6162097317bf8c9c3b7283f72e29ff25f939a90423883fddfdf17289b3ce",
+   "candidateSemanticsSha256": "b9dee1d3ab50c595bdf7f5ba67d9011142bdd5579becaa0d9ebddb8117933362",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "b217ed2e2f9600b1ff7ec53fdc4bf0493a77e68db2b493b0fcca5e1c9644e87c",
+   "originalSemanticsSha256": "b9dee1d3ab50c595bdf7f5ba67d9011142bdd5579becaa0d9ebddb8117933362",
+   "path": "/services/ai-chatbots-voice-agents/"
+  },
+  {
+   "candidateBodySha256": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023",
+   "candidateSemanticsSha256": "93797b66add812fff614cb2abe7b4628a55f83d6a23755410092f402959d5142",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "a2337d8704545af741ee8a25795ee34ba3ebda1a10f88b1bb69bc25c5cf0e941",
+   "originalSemanticsSha256": "93797b66add812fff614cb2abe7b4628a55f83d6a23755410092f402959d5142",
+   "path": "/services/workflow-automation/"
+  },
+  {
+   "candidateBodySha256": "685541f5296ad1b756229b7521724ea4849111e847b81b80d638462d0badbf17",
+   "candidateSemanticsSha256": "04f603fdc954c49783441547c7c74a37a0f4f7e0eddb5ccea7288348cc40982a",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "fd8cf66111ad338744747d46c41d72b76dd26fd5290c7105a03fa582fda6a1c5",
+   "originalSemanticsSha256": "04f603fdc954c49783441547c7c74a37a0f4f7e0eddb5ccea7288348cc40982a",
+   "path": "/services/animated-explainer-videos/"
+  },
+  {
+   "candidateBodySha256": "f79da8ba6fe648c7af1335cb639af9548c2f06c8464a0defcbbed308374f1f56",
+   "candidateSemanticsSha256": "92eb4852c4c158ecd337bd3dcbb2572104d973e135581420cfa60cd9f3af8e74",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "b2344693277905d4a6217390659c68915a8f8e567d22bcd09057ba5c7ff814b1",
+   "originalSemanticsSha256": "92eb4852c4c158ecd337bd3dcbb2572104d973e135581420cfa60cd9f3af8e74",
+   "path": "/services/whiteboard-animation/"
+  },
+  {
+   "candidateBodySha256": "adebaa7ec2c9addc0ab61fdbdb4de8cd12df3291e3a48b18fa2178b3d97c8bf2",
+   "candidateSemanticsSha256": "e6fe6c2471d72fa59bc5936c7d8189734e0ccc47d57b455c5f5200f70a9de36d",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "c147962616f86b4c2db297f0868489776490c9662886177dcb3f9780b2a3618b",
+   "originalSemanticsSha256": "e6fe6c2471d72fa59bc5936c7d8189734e0ccc47d57b455c5f5200f70a9de36d",
+   "path": "/services/3d-product-animation/"
+  },
+  {
+   "candidateBodySha256": "95a83f736cb6c3ca4f5054b489b29e22a29891fc798b2c17066c162dce1a783f",
+   "candidateSemanticsSha256": "1b75bc29b0b346b033643cc806da3d8db01acce42fea4e774ae424d74a511647",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "a4962d651e3aa223bf4489ba3d7e6470a46474c236991b10dcdeada15014bc14",
+   "originalSemanticsSha256": "1b75bc29b0b346b033643cc806da3d8db01acce42fea4e774ae424d74a511647",
+   "path": "/services/animated-commercials/"
+  },
+  {
+   "candidateBodySha256": "15d5df6f5a4da7abd195fa05cfa7d8b73cfd12ff76fc1fd59d87c498800542ab",
+   "candidateSemanticsSha256": "2a15e85da2ee26b5ff7f92405a098eb86b291ef26c485d3be00c1db323abc16c",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "cf3bb54b0edc87b78456a6b8e7b3d16a21ca307b1d90fcc1472ed7452e2d050a",
+   "originalSemanticsSha256": "2a15e85da2ee26b5ff7f92405a098eb86b291ef26c485d3be00c1db323abc16c",
+   "path": "/services/motion-graphics/"
+  },
+  {
+   "candidateBodySha256": "a26c9a30c6239bdaedf1bc5a2d38dab134bd38ee4be0d21395553aa267b8201b",
+   "candidateSemanticsSha256": "71c6154876a629c055506a3467373c3b6421c24db0ad0f462f54bff15f4cbdf7",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "e8ef8deeee01be0375c4fa92f2025b3bea209595dda4c5071485479fd02ca1e9",
+   "originalSemanticsSha256": "71c6154876a629c055506a3467373c3b6421c24db0ad0f462f54bff15f4cbdf7",
+   "path": "/services/brand-strategy/"
+  },
+  {
+   "candidateBodySha256": "631c8e4635051478af5d6073bc85167a63249d8c3dc126d7f649b94f610c8b18",
+   "candidateSemanticsSha256": "959bdf8fd6851f5d74ec310784e16aa6fe3fcb15fb17b181a0db8bd955ea1034",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "858544ac5c5c1e06c6fe89f8af44c2ed5e79468b317cbbd76e029e91cb552bd5",
+   "originalSemanticsSha256": "959bdf8fd6851f5d74ec310784e16aa6fe3fcb15fb17b181a0db8bd955ea1034",
+   "path": "/services/brand-identity/"
+  },
+  {
+   "candidateBodySha256": "e41a02b70208ef45b936641d9c831e80afbbe5b7ac1c0cc011bbd45f81cdf12d",
+   "candidateSemanticsSha256": "47782a73471b760d8f07681a90aae7006b4ce85223c54db8942afc83fa9848b6",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "9c84c3e54fd3ad45ed1c482f891f821a2c54607b6cfcd6c92788a7726c8bb885",
+   "originalSemanticsSha256": "47782a73471b760d8f07681a90aae7006b4ce85223c54db8942afc83fa9848b6",
+   "path": "/services/logo-design/"
+  },
+  {
+   "candidateBodySha256": "9f916497baeed41cade0b4f025897f1f634ce8ec230c75a6022417971228562f",
+   "candidateSemanticsSha256": "28ee654b784b6f2f716dd4680b4556f33bc8ac49f202cd0f6050b15e267a3c6f",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "d79310afca34044533fd327ee722e7445b3999ee5f5e50ab07026863a1a5eda7",
+   "originalSemanticsSha256": "28ee654b784b6f2f716dd4680b4556f33bc8ac49f202cd0f6050b15e267a3c6f",
+   "path": "/services/brand-guidelines/"
+  },
+  {
+   "candidateBodySha256": "4725a184cdb737c94d912c4329b7a0b4d10e3e215ae6bf189a0130610aead9f0",
+   "candidateSemanticsSha256": "3fdadd636aac2c2e795aa75942c91af12d137cb109fde98f7e0a39deef683625",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "b295da5ab2563d6c59a077fb6624351d85e9387abb07703c18827d491cd07989",
+   "originalSemanticsSha256": "3fdadd636aac2c2e795aa75942c91af12d137cb109fde98f7e0a39deef683625",
+   "path": "/services/packaging-design/"
+  },
+  {
+   "candidateBodySha256": "6ef2feeb8af85c23403423d185683bad9465b8eda1e59646699b7c916c2b7c6d",
+   "candidateSemanticsSha256": "4535a997d9faf561c2aa8bc184ad79f682210e271c51784ff97038a0a61c530d",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "1e3f962bb1e50f9a73ccc088a64bd60a7c1587baff06d9690f1f760c3bc74b4f",
+   "originalSemanticsSha256": "4535a997d9faf561c2aa8bc184ad79f682210e271c51784ff97038a0a61c530d",
+   "path": "/services/print-stationery/"
+  },
+  {
+   "candidateBodySha256": "185e1b43676146518a5957a768bd98dc9db42d0957cfbd4636038761d7144a53",
+   "candidateSemanticsSha256": "bbc0a2629c0ed62c985d3d98d7d9c78edb35ec54b15cf4fd04365188c3818a5d",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "40973a5296bd6358bc4811955f2ccb04530cb3cb5705150c98f93dbd601b04cc",
+   "originalSemanticsSha256": "bbc0a2629c0ed62c985d3d98d7d9c78edb35ec54b15cf4fd04365188c3818a5d",
+   "path": "/services/brochure-design/"
+  },
+  {
+   "candidateBodySha256": "3258a4e468abd426e26b3002057297bad24693d39881e360fa9ffba324397dec",
+   "candidateSemanticsSha256": "de52a2491ddddf3680fa2fd322dd5883e719f7836bfc461bc63cb10e964a0739",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "9d0e2ab976f15a5f629a9a27091caad8d2315927d978b392a9f2012684d552c3",
+   "originalSemanticsSha256": "de52a2491ddddf3680fa2fd322dd5883e719f7836bfc461bc63cb10e964a0739",
+   "path": "/services/merchandise-design/"
+  },
+  {
+   "candidateBodySha256": "82036f4251b154ae8df4d82376a0484dfaf9e49a66d2b141884717cf00f8ff2c",
+   "candidateSemanticsSha256": "a7d5e46b0308e895a2392d7de53ce5a0b55ad7ac0624488f2e74297e680d87fb",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "2030c3865fd137c8d3fdb2b4c2cb3c63393dd6a8ce1306ca73ad4382e307b8ed",
+   "originalSemanticsSha256": "a7d5e46b0308e895a2392d7de53ce5a0b55ad7ac0624488f2e74297e680d87fb",
+   "path": "/services/social-media-brand-assets/"
+  },
+  {
+   "candidateBodySha256": "a46c16a426ad43acaf80ab7f32807f5dc12fa6c0ebcc9ac5e53f214e8f692e67",
+   "candidateSemanticsSha256": "5ae6d6feee6422f3e4fb3760d926bb40b56188a10a0c0a02497d0955ba8fe8b0",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "929c5f699053cc7fb06702be63edd3c4639ea31264a190f19809c1cbfe2bf683",
+   "originalSemanticsSha256": "5ae6d6feee6422f3e4fb3760d926bb40b56188a10a0c0a02497d0955ba8fe8b0",
+   "path": "/services/art-direction/"
+  },
+  {
+   "candidateBodySha256": "6b2a71fda0a9f0b4df4471074c2c5387c3dcd20870273ff6c5e7c884e1f2af41",
+   "candidateSemanticsSha256": "c763626e16b89b37c30d76e71e3e1497d59e6f6241ed8ddd1c4eac581407eb8a",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "a83e56583e69dde942226c562ad7b393f1744dc0c2765411449f9a9ef7513180",
+   "originalSemanticsSha256": "c763626e16b89b37c30d76e71e3e1497d59e6f6241ed8ddd1c4eac581407eb8a",
+   "path": "/services/website-design/"
+  },
+  {
+   "candidateBodySha256": "3531b94a201add457ba9bee5951813d37bee12a84fdaca584669aa135533491c",
+   "candidateSemanticsSha256": "5aed94fd0c9403333345f0cd1c6d32598978a17d42c8b5abc01598f19187c6c2",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "f4757060bdf89780fab8c0ea92012a0eb4eb5bc553f42e50b84b7f801e853f36",
+   "originalSemanticsSha256": "5aed94fd0c9403333345f0cd1c6d32598978a17d42c8b5abc01598f19187c6c2",
+   "path": "/services/landing-page-design/"
+  },
+  {
+   "candidateBodySha256": "752c4f0a417ef64b3c3623950455f0f5758f28bc5c7962f0f283f6974b8c29ce",
+   "candidateSemanticsSha256": "cf92c547476c920e6e3ff52f3fee831315ace6895d21967446a0ff7a910b6d1b",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "293883dceebc91280064daf9e1a58ec5c7b35268486e7efcf64a975b10a5555c",
+   "originalSemanticsSha256": "cf92c547476c920e6e3ff52f3fee831315ace6895d21967446a0ff7a910b6d1b",
+   "path": "/services/wordpress-webflow/"
+  },
+  {
+   "candidateBodySha256": "c215727cfebfb8efb95a072914c8839fe5af528543d0f9ee81e6abd35e5525fe",
+   "candidateSemanticsSha256": "5bcd36771eb33aab9152d2f12c2b788d0f9f6f48fb2ec5e05d5d8cb02c0b704f",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "03eee31334f4505c6c46c64bfa0aa517a8b3bc475d2fe209cfd172bef09f103c",
+   "originalSemanticsSha256": "5bcd36771eb33aab9152d2f12c2b788d0f9f6f48fb2ec5e05d5d8cb02c0b704f",
+   "path": "/services/shopify-development/"
+  },
+  {
+   "candidateBodySha256": "7ed53dcd704fe2668906b31fa94a25d8974fef11228ee153072030ce8721028a",
+   "candidateSemanticsSha256": "0835655be1ac4f377529a3ea0b0eb7ab2820cd383cf7569b3148c8cd9cf59123",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "d36a954516e44be4fe7fab264fdbb38b02069494e86d9f56ea2d7c40867f8001",
+   "originalSemanticsSha256": "0835655be1ac4f377529a3ea0b0eb7ab2820cd383cf7569b3148c8cd9cf59123",
+   "path": "/services/walmart-store-design/"
+  },
+  {
+   "candidateBodySha256": "0260aa679a000c8e598b1fe8e39d6acb4c4e0d1333cdaeeadcc4806708322ca1",
+   "candidateSemanticsSha256": "abfe37047da447d53beb24ec4120d13978257b191fb72783b493db83f0baef04",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "ee581b63613187da98ecf2a89246ab9a958f1fa902dca791a3fabe176ab8d9cf",
+   "originalSemanticsSha256": "abfe37047da447d53beb24ec4120d13978257b191fb72783b493db83f0baef04",
+   "path": "/services/ebay-store-design/"
+  },
+  {
+   "candidateBodySha256": "f328151beaaa99bea9e511c9200a5394675df812f5eb19235105e6fc862a21b6",
+   "candidateSemanticsSha256": "a9c3cde60dfffa2c6e364ae04201f3947f4e86af95f6b637bd72d5f388cf3622",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "c4048b2f2f239959feda2a0e56ac5012d34f64ace861c2bb49a0adc5f10c78d0",
+   "originalSemanticsSha256": "a9c3cde60dfffa2c6e364ae04201f3947f4e86af95f6b637bd72d5f388cf3622",
+   "path": "/services/ecommerce-product-pages/"
+  },
+  {
+   "candidateBodySha256": "4ba65e98db0cbf828fe2f109758ae5c81e820e8a6d0ef85dedbeac65ef2d7059",
+   "candidateSemanticsSha256": "4f60f399f8dc8abceae9be602b417ab010f45a7ad6d2149082cc73aa78932f40",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "e5f45d709505610bf74cf8a5341dcd8cacdaa82e71b6b1a29e64b31151ee6daa",
+   "originalSemanticsSha256": "4f60f399f8dc8abceae9be602b417ab010f45a7ad6d2149082cc73aa78932f40",
+   "path": "/services/content-management/"
+  },
+  {
+   "candidateBodySha256": "29b7a9bc3dee76d4de10c885c858988d53e06dce49c5ac0d68942d924169b168",
+   "candidateSemanticsSha256": "ac9eb615b94713e1e5d5babd225aaa3faf768a7eb07e84be97ece26c371d102a",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "47424449a0fe80abc9032ab4d50efc8fd75f02d83bea5821f6f4cb69f5c78f89",
+   "originalSemanticsSha256": "ac9eb615b94713e1e5d5babd225aaa3faf768a7eb07e84be97ece26c371d102a",
+   "path": "/services/website-performance/"
+  },
+  {
+   "candidateBodySha256": "442976bebb317c4d4da7dd62421c1b25e0e2d116f13d5a15d5a99642de59140a",
+   "candidateSemanticsSha256": "85ee919dd876c9715983a610bfd407a8fc90f078d0e833a46aadfb2aecd6f2ee",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "c36e66109bb42c07b8e8623f03516f8e0d45a5598fd851bac076f73a32948631",
+   "originalSemanticsSha256": "85ee919dd876c9715983a610bfd407a8fc90f078d0e833a46aadfb2aecd6f2ee",
+   "path": "/services/technical-seo/"
+  },
+  {
+   "candidateBodySha256": "e7927d4104e013f3cd8d996eab0e39b60b127959a4620242d86bffa48308f047",
+   "candidateSemanticsSha256": "99bf3e0e3e838579bd6f750d1de0b45736d2fbd587fa7fbb9b2d6e7084bf7372",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "e4a1300f40a1cf6e0e2dcc8ee8a42d1c1d755eec94b6dc5cc3d1c98b98658d01",
+   "originalSemanticsSha256": "99bf3e0e3e838579bd6f750d1de0b45736d2fbd587fa7fbb9b2d6e7084bf7372",
+   "path": "/services/store-integrations/"
+  },
+  {
+   "candidateBodySha256": "4db64194bd27c2e24bd5c604cf4bc0a19cf90d7c89273e502c82f52f4d551a5f",
+   "candidateSemanticsSha256": "e61f32c32a7889dc7556c471a860384162ee033919966cae9eb7fc38c990227a",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "f01009a62d0bc77971fa0b2b8c9d99a81b2ceaa906cc684f8e81e7e35c06bd78",
+   "originalSemanticsSha256": "e61f32c32a7889dc7556c471a860384162ee033919966cae9eb7fc38c990227a",
+   "path": "/services/product-discovery/"
+  },
+  {
+   "candidateBodySha256": "e61198d6ba446d6f6c06ea6614538a983d130f341ec6ba90a5901ad45e722b6f",
+   "candidateSemanticsSha256": "a95917cccff55e940ae3c774acda13da80cc53f8d71e27fd7264b61109cf7781",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "7d6fd87826880fc791379689b9fa855398631c1246614721c14c02c142da2337",
+   "originalSemanticsSha256": "a95917cccff55e940ae3c774acda13da80cc53f8d71e27fd7264b61109cf7781",
+   "path": "/services/interactive-prototypes/"
+  },
+  {
+   "candidateBodySha256": "0299533fbd532341e5954c60a9e0f111d4ad0e84c2a1bf70325848b6dfed694a",
+   "candidateSemanticsSha256": "232adc90867305c7502bfacece75a63735af2c2421ec8c2fc582b8adcffd2f05",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "8d7defcf945079fc06666c491719637ae39378f247985d749d88f2986b307663",
+   "originalSemanticsSha256": "232adc90867305c7502bfacece75a63735af2c2421ec8c2fc582b8adcffd2f05",
+   "path": "/services/design-systems/"
+  },
+  {
+   "candidateBodySha256": "410559a7beb0ef4232dd403b257881ac557b2672da3cbf221fd00d41b0410890",
+   "candidateSemanticsSha256": "e2fe88df4c3e7cc2bbfc9a50632326b415f33ac29babe1ff52e62535781309b5",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "802f1ff4092990601efe39dfd3ad9ce4d4592e939541523867c1afdb530e0172",
+   "originalSemanticsSha256": "e2fe88df4c3e7cc2bbfc9a50632326b415f33ac29babe1ff52e62535781309b5",
+   "path": "/services/web-app-development/"
+  },
+  {
+   "candidateBodySha256": "66479a2b38c55679551ec3431a029795b1b34e49964a444d2447c47c4f4471c3",
+   "candidateSemanticsSha256": "db46d9eb9b16dc48f432cab7a27ba815cc913b3989c202e856ffff933a784db3",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "a45da770d1fef3cd67489354f2092b2f55ab1e55db03eba78301500606c93db1",
+   "originalSemanticsSha256": "db46d9eb9b16dc48f432cab7a27ba815cc913b3989c202e856ffff933a784db3",
+   "path": "/services/ios-android-apps/"
+  },
+  {
+   "candidateBodySha256": "4777c4a72c173f6b1d4a458ca2030029201b7d18c9a4d98006d90b3fed5cd29c",
+   "candidateSemanticsSha256": "6b9b4bee981f8ed886d744848dc514d8d9ebc93b43ea6a94ddc3ce986e491cdd",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "688e58d955606a8eb312f8f86221229e9328913199de06d0aecdbe6907c04029",
+   "originalSemanticsSha256": "6b9b4bee981f8ed886d744848dc514d8d9ebc93b43ea6a94ddc3ce986e491cdd",
+   "path": "/services/saas-development/"
+  },
+  {
+   "candidateBodySha256": "1c4af17e06495ec449c4106baa92fa50b01cbd3e2ee7adf04888f032be94897c",
+   "candidateSemanticsSha256": "7a0dd6e387cb9ca941a84e18df2a90b5d28566199cbfbef4a74056ebeec8eb54",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "719ca148cc3aa5026f98ba5d10a66ee7941ac79f6ae33aefa22615929287ea94",
+   "originalSemanticsSha256": "7a0dd6e387cb9ca941a84e18df2a90b5d28566199cbfbef4a74056ebeec8eb54",
+   "path": "/services/api-integrations/"
+  },
+  {
+   "candidateBodySha256": "ffdfd4bde943c1017afee4775d1a4180e3bcda14f4f68b771600307183fda319",
+   "candidateSemanticsSha256": "974a5500cc5c861856db3afbab0db9f375e6d3b29ad71f8f4113873a35ebc9e6",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "41cc49352155ded1e151233471368dde67114e4bf0fb43a9c79004aa8dba78ba",
+   "originalSemanticsSha256": "974a5500cc5c861856db3afbab0db9f375e6d3b29ad71f8f4113873a35ebc9e6",
+   "path": "/services/dashboard-development/"
+  },
+  {
+   "candidateBodySha256": "740a34777903f6a78ce56a145d454e621d9fbc40ee5c43ad9885af6e97cbd9ee",
+   "candidateSemanticsSha256": "82bd43ba4a8a7c37fc00b921aec44a02e3764aa3ffab4a0db0be6a9c3a9c1469",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "875678d161daed99fee143e52055b2109fac287a6f0f6e38b4ffcfb9009e9cd7",
+   "originalSemanticsSha256": "82bd43ba4a8a7c37fc00b921aec44a02e3764aa3ffab4a0db0be6a9c3a9c1469",
+   "path": "/services/app-testing/"
+  },
+  {
+   "candidateBodySha256": "8ddc51f1d81d1505d5bc1f3b0f8298bd75a3e3a0d7bb4ce523d643212a0b67fd",
+   "candidateSemanticsSha256": "4333a17a64378d6031b37b0c171df96a7685895a30a8bcaacd6eab0709d9bc92",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "37689da5c9277ceb0e162c7f90b4eac303b13bdebf6823970ad791c29aa3f10e",
+   "originalSemanticsSha256": "4333a17a64378d6031b37b0c171df96a7685895a30a8bcaacd6eab0709d9bc92",
+   "path": "/services/flutter-app-development/"
+  },
+  {
+   "candidateBodySha256": "21a05521b03658284f1f96abbfef0f7b3eea13451897b6b00d91791e5a52ad31",
+   "candidateSemanticsSha256": "1b0e3b4af580e1ff61c0a36eb0279ed13e2a943947f6971b1481c4c9916b7799",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "34ff391ba636e3cdb14266ef7ee970e3b88d2d5c7d7f3e1a309193868a7d4b87",
+   "originalSemanticsSha256": "1b0e3b4af580e1ff61c0a36eb0279ed13e2a943947f6971b1481c4c9916b7799",
+   "path": "/services/seo/"
+  },
+  {
+   "candidateBodySha256": "088d7e87936af0e38cacad8907f811a3c10d5517f3821f6ecd531a37784fbf9e",
+   "candidateSemanticsSha256": "d0fb79941f188c817c33a37826943784b9dfe75fb4c352eaf473f3c844167231",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "2396fcb2d4650f6bbab594072920a470045a92961789a0b667c2af586268448c",
+   "originalSemanticsSha256": "d0fb79941f188c817c33a37826943784b9dfe75fb4c352eaf473f3c844167231",
+   "path": "/services/social-media-management/"
+  },
+  {
+   "candidateBodySha256": "f67d94fb77260e6c6f5d5a6262162b388243f1609efe197e34efb6942bf35f45",
+   "candidateSemanticsSha256": "f012c6db3c062d4738c2d1f610c3887840f59dd02cfceaf350f3e19eac8379b2",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "5763756498fcbdffbf8ecc4236547e4f66b60b3d4d01e45d3ad04f0fb358b2ea",
+   "originalSemanticsSha256": "f012c6db3c062d4738c2d1f610c3887840f59dd02cfceaf350f3e19eac8379b2",
+   "path": "/services/content-strategy/"
+  },
+  {
+   "candidateBodySha256": "5ba0825425645c783d75109f31e810f44488f69dc51a84e425097c1a3c7fb310",
+   "candidateSemanticsSha256": "62de6dd5a9404784382dbad26727e417fffb2ef8d4efd8ecaafa86352e337ff0",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "87b0eb17042ccf74e1d0806e495b98007cd68fe12ac9cc48a38ea777ce0ffb5f",
+   "originalSemanticsSha256": "62de6dd5a9404784382dbad26727e417fffb2ef8d4efd8ecaafa86352e337ff0",
+   "path": "/services/google-ads-ppc/"
+  },
+  {
+   "candidateBodySha256": "0dc523fc8209d118f74fda953029705097267b3c561311e8f93f529c40688eee",
+   "candidateSemanticsSha256": "cb0dfbcc8b34e95375b11c713ad2f983fe7103cf720e7d7ee9e33dbd0a04bec4",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "404b5e61fce84e8d876d7b258aaf934df44a70873f7d89bb026d6bdea51b08ec",
+   "originalSemanticsSha256": "cb0dfbcc8b34e95375b11c713ad2f983fe7103cf720e7d7ee9e33dbd0a04bec4",
+   "path": "/services/paid-social/"
+  },
+  {
+   "candidateBodySha256": "9e668d89d875531af101643147d6b5b4cfb591eee2d13c8e6f1804e42de3f2dd",
+   "candidateSemanticsSha256": "d068b7c6a3035c9188c776d2b88faaadf2daf24891fcd39f6a5bde4c050305a9",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "104716055a83a8075c2808774877e7b59a56e8d8f49ff89d937ff0bacca8735b",
+   "originalSemanticsSha256": "d068b7c6a3035c9188c776d2b88faaadf2daf24891fcd39f6a5bde4c050305a9",
+   "path": "/services/ad-creative/"
+  },
+  {
+   "candidateBodySha256": "687937fbf6d77a9129cf7f73ca36f1237689f84fffb2253285c8482e65d5dcbd",
+   "candidateSemanticsSha256": "2537a71b0d22ed3dfd433ad4ca39aaf5d5c5bc791261da9b2ae1c35f46553005",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "a0525a2d5ab80a7e5f4093f9630ad2aeb89d866a0972d793723ddaa18d97d4de",
+   "originalSemanticsSha256": "2537a71b0d22ed3dfd433ad4ca39aaf5d5c5bc791261da9b2ae1c35f46553005",
+   "path": "/services/campaign-optimization/"
+  },
+  {
+   "candidateBodySha256": "e0c0b1313b832985cd7182699b7afe24af358cc28d33c1c74423ef599edf4290",
+   "candidateSemanticsSha256": "ea2bf6897abc14a7e3e94a52396446426f2c6abee3d19f9a61e6caecdb6a185d",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "30921034d0530f7b933b27cf0478dff63832fa1dffb50b03282951379f1e6d3a",
+   "originalSemanticsSha256": "ea2bf6897abc14a7e3e94a52396446426f2c6abee3d19f9a61e6caecdb6a185d",
+   "path": "/services/email-marketing/"
+  },
+  {
+   "candidateBodySha256": "18c76d8cd705129fe300e83b0d5185e4e6419ac3f0f176c9c75a5478ac19efaf",
+   "candidateSemanticsSha256": "18514b41fdb8fee9c4e7652531d753d740ae5ed6f08c1f1e6b7e92e48be83a19",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "0fbfaa8e939dfa0c006c68293a89c98138ae0114f687d5d173032af92b83f7c3",
+   "originalSemanticsSha256": "18514b41fdb8fee9c4e7652531d753d740ae5ed6f08c1f1e6b7e92e48be83a19",
+   "path": "/services/cold-outreach/"
+  },
+  {
+   "candidateBodySha256": "513c7604dfc916e331557495203f9d7deff5d6094cd1bdef6001eda019841393",
+   "candidateSemanticsSha256": "4d62e417abbea76652eb2ddf6b124aae8643fb9a5ae927e02b8eb8545e0c4ed6",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "6b3eca6d5c61880e94ade88c7292fdceda8f37976c0936a9821934b205647de4",
+   "originalSemanticsSha256": "4d62e417abbea76652eb2ddf6b124aae8643fb9a5ae927e02b8eb8545e0c4ed6",
+   "path": "/services/go-to-market/"
+  },
+  {
+   "candidateBodySha256": "7fb2308b1d68d0f920e3a9dca81877ff34188ce83716ac790f9729ba9a7cf14d",
+   "candidateSemanticsSha256": "bbbbde7a37c664aece6bfb5a194dd4789e11a1195f342e9e75e64f51d7142b26",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "3b015ec82108b031f2100f2e77d1dfb8645991568245beae131a530203e768fa",
+   "originalSemanticsSha256": "bbbbde7a37c664aece6bfb5a194dd4789e11a1195f342e9e75e64f51d7142b26",
+   "path": "/services/lead-generation/"
+  },
+  {
+   "candidateBodySha256": "fa495fcb4706baee2e74fa5e52e2d023b7aaaa80f053a0eebe64af78e6d33f78",
+   "candidateSemanticsSha256": "2e18144ff5f0ebaebf32e480a0dc0a85ea058cbbb0d939243c5a2f2f5432e174",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "92ecbcc16ad0acec487e2f074920d2f11ab180da3b65258826c87fc90cf66f49",
+   "originalSemanticsSha256": "2e18144ff5f0ebaebf32e480a0dc0a85ea058cbbb0d939243c5a2f2f5432e174",
+   "path": "/services/conversion-optimization/"
+  },
+  {
+   "candidateBodySha256": "32b2b377a5ca309ad9ebaffbacffb7bb103e6ee6976377e54677342b2a0dd001",
+   "candidateSemanticsSha256": "f82746c18eed8ee521e315b4a81bad3fb92cb09edcaf0c033ecac4c1fe9c0b86",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "77d9eb728a4e476406bd76a2e442feac29b6af18fadb524709b1c172c2644a61",
+   "originalSemanticsSha256": "f82746c18eed8ee521e315b4a81bad3fb92cb09edcaf0c033ecac4c1fe9c0b86",
+   "path": "/services/2d-animation/"
+  },
+  {
+   "candidateBodySha256": "6b9ddcfd6a34d5cb3328e7b18fb9fee274e1eb000dd6259897370118f4bbef5b",
+   "candidateSemanticsSha256": "b66b692d5797971552c0cee8eb85de71a7abde39174e6859be6d233eeee971cd",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "ec73c726fb920f5b8b655bb0d2a796f70c0c85899681a7a41db691733b5c6ef3",
+   "originalSemanticsSha256": "b66b692d5797971552c0cee8eb85de71a7abde39174e6859be6d233eeee971cd",
+   "path": "/services/whiteboard-explainer-videos/"
+  },
+  {
+   "candidateBodySha256": "816414244cf6eaffad07d308ebcf92155275b012ca1cf5e90adf78bd10fe885d",
+   "candidateSemanticsSha256": "4a330cfb9e8a6233874d6a1630e1d786181b4720dbd43a774ffe76e08e73b6d2",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "695dca9ef571cfcdb014fe749ba62d1ae3d5ad655c756a758f7e4b61269ac298",
+   "originalSemanticsSha256": "4a330cfb9e8a6233874d6a1630e1d786181b4720dbd43a774ffe76e08e73b6d2",
+   "path": "/services/3d-explainer-videos/"
+  },
+  {
+   "candidateBodySha256": "eb8fd580abcb83a0d5d76b5e5f434934b71066d3e419233d618f648bd5716776",
+   "candidateSemanticsSha256": "3b8c7a1afd7e9d80ac77bd8c67cb183ff5b02816e36c0a9ad23e83098dbdd19e",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "acee66fd1669fb8a9df3404ea62491a578df6c4a56f7c587acca4ca5380c4fd1",
+   "originalSemanticsSha256": "3b8c7a1afd7e9d80ac77bd8c67cb183ff5b02816e36c0a9ad23e83098dbdd19e",
+   "path": "/services/saas-product-videos/"
+  },
+  {
+   "candidateBodySha256": "b77b18d0b57655279cda6ddb79d937a84347d815e887e5b129fc99d8422699b1",
+   "candidateSemanticsSha256": "debc123788b6b2510486e28feb1ee6ee5ba0bf812453c8094ca00fbde4932e9d",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "73ca2b6ac9ce4aec42fe0441da1ae809e4919e408213bd04eb849707412fe13b",
+   "originalSemanticsSha256": "debc123788b6b2510486e28feb1ee6ee5ba0bf812453c8094ca00fbde4932e9d",
+   "path": "/services/product-demo-videos/"
+  },
+  {
+   "candidateBodySha256": "0049017bc739ed4563ecbea3ab8c2aa995333d5fabd3de80c331b8c6ca4a3f70",
+   "candidateSemanticsSha256": "c2d003a910ceb9f2d68e0994391a03c851d79155e629e93d19cb6ae61e117e1e",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "6efb4e4ff06cc4f8e10037e71aca2c4528f9a6750bfd49f4296c9f82b23387f1",
+   "originalSemanticsSha256": "c2d003a910ceb9f2d68e0994391a03c851d79155e629e93d19cb6ae61e117e1e",
+   "path": "/services/promotional-videos/"
+  },
+  {
+   "candidateBodySha256": "8f38be942f07f2a08be4a3117e970686602dd45895adcbcd1a1962f5f5d6efd8",
+   "candidateSemanticsSha256": "503aecad7755b50191fad57423db836791477ed9e019303959ea3f6df4847b12",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "19f1e3f29b9aedfeb1a9e736b06599d4cf88f975bf706cdf5d06f5412e1cf0e6",
+   "originalSemanticsSha256": "503aecad7755b50191fad57423db836791477ed9e019303959ea3f6df4847b12",
+   "path": "/services/ugc-ad-creative/"
+  },
+  {
+   "candidateBodySha256": "aec09207f67ae4e003fdd879937894fbc830022f451566979c7235c91171cfff",
+   "candidateSemanticsSha256": "853efdc09642d049b03d68ad1fa5e15db204dc5387847a9e590c85e2a0ed2572",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "6f40d0da6aa714e499f092d2f182475abcde23698c6ef566ea458f2dc38d3371",
+   "originalSemanticsSha256": "853efdc09642d049b03d68ad1fa5e15db204dc5387847a9e590c85e2a0ed2572",
+   "path": "/services/ai-avatar-videos/"
+  },
+  {
+   "candidateBodySha256": "7111b427c1472eb08a5d92e1d67a5ec9728d853552a8b6b1750a36fe68d670fa",
+   "candidateSemanticsSha256": "1b44916ebe88fb9651872b6508d16f0ce40e4b8563c7c17ce21cb129d6b0458c",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "f06b03039ddb43db457c7455d44ae4fe12e561c3aab979e1b4f12c64dafb0963",
+   "originalSemanticsSha256": "1b44916ebe88fb9651872b6508d16f0ce40e4b8563c7c17ce21cb129d6b0458c",
+   "path": "/services/social-video-ads/"
+  },
+  {
+   "candidateBodySha256": "7bd2c652dd1676421c83d51c87b2239436122a16edeb671dc58c186fed4735bc",
+   "candidateSemanticsSha256": "81c0535986f147424b5747a5f6bc242dddc3acbf863200772aacc7f80b9b05e4",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "96a69859947cd5379768236b0a65aa0ff38f917f3232069133d4f2f65ed67ece",
+   "originalSemanticsSha256": "81c0535986f147424b5747a5f6bc242dddc3acbf863200772aacc7f80b9b05e4",
+   "path": "/services/game-concepts/"
+  },
+  {
+   "candidateBodySha256": "b44a162f765159c6ce9fb6558847f07fd58b4865f5c554ac3e19de2628a09256",
+   "candidateSemanticsSha256": "36d2f5135bf1683c22cd7fc890b08fcba5eb724cca6b0963825e81e2389ec797",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "f96e5e61a8485316e5afaee2c42d194e43696a5cbbdfc48893ddf0d9b5f3f873",
+   "originalSemanticsSha256": "36d2f5135bf1683c22cd7fc890b08fcba5eb724cca6b0963825e81e2389ec797",
+   "path": "/services/gameplay-design/"
+  },
+  {
+   "candidateBodySha256": "18755b9983acc34884c0fe3f6b10c25504fd2cb940a6e09f88b0f33af4bcf883",
+   "candidateSemanticsSha256": "99edea7a48bac6eadf9e3180f3213e5c99c88e59fd199cef5179e6fb2d1ee033",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "b536e9daa520de1d5c7fc30603dfed5a378ae16d720c1126f7175a92b26ded2c",
+   "originalSemanticsSha256": "99edea7a48bac6eadf9e3180f3213e5c99c88e59fd199cef5179e6fb2d1ee033",
+   "path": "/services/game-ui-ux/"
+  },
+  {
+   "candidateBodySha256": "44a5e54d505a2bc477e712b2da420f323cc3bde35e475348155a9109084060fd",
+   "candidateSemanticsSha256": "4ec6e32576e016bb667dad5c1e27d28529bb90de70d5a9610c5d5f4623b333b0",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "413bd0b749bfe571356ce26278a630684fb166dbdd707c2ba7b906fb60168ed8",
+   "originalSemanticsSha256": "4ec6e32576e016bb667dad5c1e27d28529bb90de70d5a9610c5d5f4623b333b0",
+   "path": "/services/game-prototypes/"
+  },
+  {
+   "candidateBodySha256": "df26b8a43f5c2e3fef38c3e2f61ea497ee11b9c763a231fcf5bc95dcd6c7c160",
+   "candidateSemanticsSha256": "d847e0faa0359df177c27e86482606fa02d1ba251ae1aeb7046d5daa5c3fe90c",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "4f61c5e498ffb5c5145e35d4c959caf23ebdfc42df7875c7fa81c1549daab5b3",
+   "originalSemanticsSha256": "d847e0faa0359df177c27e86482606fa02d1ba251ae1aeb7046d5daa5c3fe90c",
+   "path": "/services/game-development/"
+  },
+  {
+   "candidateBodySha256": "46562a05c4fb18143c86c97eb588cbe2004cf4faa54409e72fec01b29fdc589e",
+   "candidateSemanticsSha256": "a3456435379401148f4fb21e22ffad8b06c9ace24c7732330db79f595e6852eb",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "878b2fde4313d5faf428fc2b843255490d6e020380ae0c284a17373f607545a5",
+   "originalSemanticsSha256": "a3456435379401148f4fb21e22ffad8b06c9ace24c7732330db79f595e6852eb",
+   "path": "/services/browser-games/"
+  },
+  {
+   "candidateBodySha256": "896b4afdc2bac499ba840996c3867ffd3252bc4dc4173b987285577c93455e0f",
+   "candidateSemanticsSha256": "a62d78a7eb509ec01fc42cad062291b249e8d7d4b9256c2facebb0b1e3ae142a",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "d6cd5ab84304d4399e72f4daa64b3137f7c1a7ab049ab205078054b606133ddc",
+   "originalSemanticsSha256": "a62d78a7eb509ec01fc42cad062291b249e8d7d4b9256c2facebb0b1e3ae142a",
+   "path": "/services/mobile-games/"
+  },
+  {
+   "candidateBodySha256": "3b284344e574c105e9122a5ccd926459fcb7f0319125fab769c0745fb0297897",
+   "candidateSemanticsSha256": "de3aab7b06fa51f243441151bf80c1ab8c78839835998506285262d92b685774",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "537f4d4d2bedb98504f17569f67068f2645cb79ce6697ae59884c6899a80ac7e",
+   "originalSemanticsSha256": "de3aab7b06fa51f243441151bf80c1ab8c78839835998506285262d92b685774",
+   "path": "/services/game-testing/"
+  },
+  {
+   "candidateBodySha256": "988f5f6371d45f31d3cc9335d80931d1b13141156932b480139980e9f5c1d064",
+   "candidateSemanticsSha256": "3cf43b864bfdc07ecb20a582a9ed6049de1e94649f7350a4de15702ea3868cd3",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "64836d02104511b69a0e67a38eb6ba9bcc4766724317941e9b56f3c0c9c7dac9",
+   "originalSemanticsSha256": "3cf43b864bfdc07ecb20a582a9ed6049de1e94649f7350a4de15702ea3868cd3",
+   "path": "/services/playable-brand-experiences/"
+  },
+  {
+   "candidateBodySha256": "f2a8801e98616d4d0850ce857f97d628d449e839e2f5c74f600dab957b617025",
+   "candidateSemanticsSha256": "1b5f043f95243cf0fd30c66cfba9976b09309a5485cd53d63decec6c9eb1b1f3",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "3523b78fdac385746bffcac0831d38d44c6e6284cff353d8d6d51d58b0a7a43a",
+   "originalSemanticsSha256": "1b5f043f95243cf0fd30c66cfba9976b09309a5485cd53d63decec6c9eb1b1f3",
+   "path": "/services/webgl-threejs/"
+  },
+  {
+   "candidateBodySha256": "13199d9527dfade04f7195682a8b6d8c07c84749160b78d79c5f0227c7155744",
+   "candidateSemanticsSha256": "945315c41bbb957ca515baacaa0548dc7bf9a8d49ec2138d38817d016a1e4224",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "66658f96497967a19e158225c3c6985ca745dadf6eea5eb173925cf0a4150de5",
+   "originalSemanticsSha256": "945315c41bbb957ca515baacaa0548dc7bf9a8d49ec2138d38817d016a1e4224",
+   "path": "/services/gamification/"
+  },
+  {
+   "candidateBodySha256": "ca93d9151e47273695593d76aafc94bfda78c69ccd0effdccaa5884d7256cd8c",
+   "candidateSemanticsSha256": "bd9ac52f947ee78ec5f1d457c3b04f7b93a9641112d74610d4d83756849fe25a",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "d5ea0597d040a385b9d8733da8e5282295c239775b429d2d9d6a7a8b3c2c3901",
+   "originalSemanticsSha256": "bd9ac52f947ee78ec5f1d457c3b04f7b93a9641112d74610d4d83756849fe25a",
+   "path": "/services/ai-chatbots/"
+  },
+  {
+   "candidateBodySha256": "6da699436bcc3cbece2a1e9b3ad64b0385a6a3ba28660a34ea0e1df64594bc07",
+   "candidateSemanticsSha256": "cbcae9f06b07d641b82dc5538a8d51837da9c535b28dd1b595c78cd7fd8b5614",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "25b5f39e8a2ab6c35112f4800fafdc06d68877059fb6294c4c53effe8a4fcb0f",
+   "originalSemanticsSha256": "cbcae9f06b07d641b82dc5538a8d51837da9c535b28dd1b595c78cd7fd8b5614",
+   "path": "/services/ai-voice-agents/"
+  },
+  {
+   "candidateBodySha256": "abf8000c83eb26904e806e230fbf0d5aec8778eeb6e392a43e3d5a3c032b0ce6",
+   "candidateSemanticsSha256": "4809b2f70c3f7f4b042a6fed4c0378890957e103a40b58f2335fe6cf42e7a7bc",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "1741a694b9b4c8eea712e58aad3db15ec3e49d8d0493dbfcdab98fa7f8b35ce5",
+   "originalSemanticsSha256": "4809b2f70c3f7f4b042a6fed4c0378890957e103a40b58f2335fe6cf42e7a7bc",
+   "path": "/services/ai-assistants/"
+  },
+  {
+   "candidateBodySha256": "6373923d9310759ca5fe3991e6fac2b0577235d834529d9ac11979825aac4530",
+   "candidateSemanticsSha256": "a04352f9477d83189629522862aedafccf24d9a839d6d080c52ee2a8d3658db0",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "e1893a1d40af494bde7166e2bc9c01477f5741511fd8aa3c343f5d452c2b4cc0",
+   "originalSemanticsSha256": "a04352f9477d83189629522862aedafccf24d9a839d6d080c52ee2a8d3658db0",
+   "path": "/services/business-process-automation/"
+  },
+  {
+   "candidateBodySha256": "1ed6bd4fc98ee679d96a7dbb76ac7483d5678676df57243ec858383cd05668e3",
+   "candidateSemanticsSha256": "c383cd891a9c410e9716dfb560837e08b3e46a2ecd6c989516360ff2212721ff",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "ffeb620dfa4cff63d0e170b2bf7a09a3859ad5796541bd68917def0770a00982",
+   "originalSemanticsSha256": "c383cd891a9c410e9716dfb560837e08b3e46a2ecd6c989516360ff2212721ff",
+   "path": "/services/whatsapp-automation/"
+  },
+  {
+   "candidateBodySha256": "c294f2e5d379423e955916bc5748e77ec8ff2b75f6e6b7fd592d58b6ef8c84ac",
+   "candidateSemanticsSha256": "f00fd84e9334956f6630181a1db41e32accc5f0cd8273c36c1d718d5d3427ebb",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "cf40170ef564bd7394dd132ffaf3ea6944c5230c40729bd1aa9173daa1ef2366",
+   "originalSemanticsSha256": "f00fd84e9334956f6630181a1db41e32accc5f0cd8273c36c1d718d5d3427ebb",
+   "path": "/services/whatsapp-bots/"
+  },
+  {
+   "candidateBodySha256": "2565fd0d207ea627e91036462435985e7b2f8052b235d006132adb593c914a08",
+   "candidateSemanticsSha256": "4778b4e137ac33efcbb652b348d2813fbdb18bea109c066ecd10eaf112759c3c",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "ad211b1ecc716459c086a4aab63472c4b2f6b3116f4914c21c8a68ae137f388c",
+   "originalSemanticsSha256": "4778b4e137ac33efcbb652b348d2813fbdb18bea109c066ecd10eaf112759c3c",
+   "path": "/services/inventory-automation/"
+  },
+  {
+   "candidateBodySha256": "ec10af507cef6320bce1caf0cebd8850962b4fa56e46789659e18efae62b24f0",
+   "candidateSemanticsSha256": "bb1f520c63d20bad3c6806e7a88d1efea253150847e769c16701d0d7bdbeb6d8",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "74fbd93a32c7a28439140db952d0dc229c25cd1b7c11ccceac7d0e818908d71b",
+   "originalSemanticsSha256": "bb1f520c63d20bad3c6806e7a88d1efea253150847e769c16701d0d7bdbeb6d8",
+   "path": "/services/ecommerce-automation/"
+  },
+  {
+   "candidateBodySha256": "b5f4f9b5d0bf7d4cc88d7f4607875c21937a26bc957738f82855661a3483e25b",
+   "candidateSemanticsSha256": "23816abf3b2b484db6d67e629271cb9e7ced1ce1e7b056702159bd910bfeaba6",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "2a739e4577b4b0beb67116242f871dc821e82bd7c8ba15931914b0056492edf1",
+   "originalSemanticsSha256": "23816abf3b2b484db6d67e629271cb9e7ced1ce1e7b056702159bd910bfeaba6",
+   "path": "/services/customer-support-workflows/"
+  },
+  {
+   "candidateBodySha256": "b021269a577a5b01d735b9e7ce6b239cc9aaf8be0f5331d80c2c330535dd1456",
+   "candidateSemanticsSha256": "a21bd7048c8ee3a87186a464115d67785ab9fe75b2ff5ed21a5ffe543f7a9639",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "b482da53dfa6076a5ba8c9c61af88c78aad7a500591738187cd2875173fea547",
+   "originalSemanticsSha256": "a21bd7048c8ee3a87186a464115d67785ab9fe75b2ff5ed21a5ffe543f7a9639",
+   "path": "/services/data-synchronization/"
+  },
+  {
+   "candidateBodySha256": "9efdebf285a4223a54bada36535d300b23574e64c1846447c4cdb1ae0e9c759d",
+   "candidateSemanticsSha256": "b09c221802780dce2cbfe5e69cab8d5b5d8f132a427c6a76dceab21922fa1fa7",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "3453025305f751547c9ec5b53ac0a8a4b2f135f36bb625f1e669dbfd26774e4f",
+   "originalSemanticsSha256": "b09c221802780dce2cbfe5e69cab8d5b5d8f132a427c6a76dceab21922fa1fa7",
+   "path": "/case-studies/vora/"
+  },
+  {
+   "candidateBodySha256": "1482601d03f9eb8b63b40bcba28e2c2a410cbfa2bd1cc44f7a982643e8864434",
+   "candidateSemanticsSha256": "7fdeb0b5c7937c3500a21a810d6cd22b48aac145cb4353e2028bdae081762570",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "ad12143315dc9addb84239dda21e3c1208eb669f96bda17ffb71706e9a1b33a3",
+   "originalSemanticsSha256": "7fdeb0b5c7937c3500a21a810d6cd22b48aac145cb4353e2028bdae081762570",
+   "path": "/case-studies/forme/"
+  },
+  {
+   "candidateBodySha256": "f3ca9013a0852206b8988cf8597ef8be017b3a1f9164a74c1bc756aa7b7d5f32",
+   "candidateSemanticsSha256": "8f3b49de9cf761d903e746e09344468a8b90c84366c7bc0a4741365705e4089c",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "257d602d85a4c2bbc7941c169973a6a1e4083de69c9ce53f34a7a92ad201ee8d",
+   "originalSemanticsSha256": "8f3b49de9cf761d903e746e09344468a8b90c84366c7bc0a4741365705e4089c",
+   "path": "/case-studies/play-shift/"
+  },
+  {
+   "candidateBodySha256": "9c7a52e3a27eb53b3370aba4da7b0551cce558ab11fc5bf89fc696139b898dc4",
+   "candidateSemanticsSha256": "4906a208e987ec048d02a41f641248e941334cf3b1090aeab9205b49252634b5",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "0e5226aa2e07a6a4f975f09c7fa15c9ea1ee52943a09008a2029ec0aefbc6b2c",
+   "originalSemanticsSha256": "4906a208e987ec048d02a41f641248e941334cf3b1090aeab9205b49252634b5",
+   "path": "/case-studies/nasyrtech/"
+  },
+  {
+   "candidateBodySha256": "b690fbc53c105b15d5b5282f1e3b82bbb2ed5b2d645defeba65f8d52b5808311",
+   "candidateSemanticsSha256": "183862871983ef13a40a9165e01bc242b9442c80984c4c46f7389489f77f9736",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "ac111ce246427da6c671821f5f3dc98892c873068ba16f0f56b3e3ae63b58987",
+   "originalSemanticsSha256": "183862871983ef13a40a9165e01bc242b9442c80984c4c46f7389489f77f9736",
+   "path": "/case-studies/orbit/"
+  },
+  {
+   "candidateBodySha256": "576561e58268e1c5bf8efa9a331a3aecb39c26bfdff99daa6158a8068140b9d8",
+   "candidateSemanticsSha256": "b59705646177a6f429e2dd75341ced6b9245e0df3a99a74a5899c6fa16cbd7c7",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "44a8eb6c153b46b15ddc1d4cc8630337a6c8852f408083c8df208c318ae91eca",
+   "originalSemanticsSha256": "b59705646177a6f429e2dd75341ced6b9245e0df3a99a74a5899c6fa16cbd7c7",
+   "path": "/case-studies/pulse/"
+  },
+  {
+   "candidateBodySha256": "9361f3e0e84664b222389809cbe0f6e92a394d2c20288e6377ce754a708ae01d",
+   "candidateSemanticsSha256": "6608a084076cf7507caa785fc4082abc2d95b412e428e1926958eaed56ab369f",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "bb24ba7aae44092386b73939cdf3cbf62e14e9b2798c80b62d84e69195f52ee8",
+   "originalSemanticsSha256": "6608a084076cf7507caa785fc4082abc2d95b412e428e1926958eaed56ab369f",
+   "path": "/case-studies/relay/"
+  },
+  {
+   "candidateBodySha256": "d91ba97b77becf83ec3341676b1a23f259ae3f70cfe9b2892453c744461e32cb",
+   "candidateSemanticsSha256": "4ea08120727367843c7beb79806a274ff15948907b8e58ac94d3c06cd4415c9a",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "f8ae32a71bf85c3ea7711c6e2a8be078423af0f16dacda4937bf968fbb092f2d",
+   "originalSemanticsSha256": "4ea08120727367843c7beb79806a274ff15948907b8e58ac94d3c06cd4415c9a",
+   "path": "/case-studies/signal/"
+  },
+  {
+   "candidateBodySha256": "6711ab5886fbd90d2d5f067a298e60b18bfe85b63b0c2eebea4c85c2070c5ce2",
+   "candidateSemanticsSha256": "a7a0e90034dd40552be948b9dbf5a65885f6b8506c6f6710627ed2973fdd3092",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "7d51815420cbc26acb702c6c87983a2ecaaaa36706115edc4373d1299d7c7856",
+   "originalSemanticsSha256": "a7a0e90034dd40552be948b9dbf5a65885f6b8506c6f6710627ed2973fdd3092",
+   "path": "/case-studies/lumen/"
+  },
+  {
+   "candidateBodySha256": "0683ccbaa6fd23a2897e634901b22a17cde23801db182e1c6b9441d6e92422b1",
+   "candidateSemanticsSha256": "0816ebd23f5d43c272131c4e52d40e6b083b5c02fea826b81cdf6cf5959c81e4",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "11c8acf360f3be972e089556e6ee6fc32f8c3e6dac9e55c330e569c3e16750cb",
+   "originalSemanticsSha256": "0816ebd23f5d43c272131c4e52d40e6b083b5c02fea826b81cdf6cf5959c81e4",
+   "path": "/case-studies/kinetic/"
+  },
+  {
+   "candidateBodySha256": "f50315890cde50401ccae0b656d58e1f37298a9d337ac4e3944c267215d5c40e",
+   "candidateSemanticsSha256": "0646c764e50f8109d0d5bfc1e844fca4248dfeb99aa179def5803e1a2c5be92d",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "d49428b95c6be91608f5dc97314ba0ad3a86043e198c9bcb07399b94eb81b2fb",
+   "originalSemanticsSha256": "0646c764e50f8109d0d5bfc1e844fca4248dfeb99aa179def5803e1a2c5be92d",
+   "path": "/case-studies/tesla-cybertruck/"
+  },
+  {
+   "candidateBodySha256": "2d7e1877de9c3992a4fca4909dfebc04ca9804bab5f1814833c5e8db8a3a748b",
+   "candidateSemanticsSha256": "fdaebe731ee99d640cf39edc51c80025ac1911d7b0f2ab8c94f23c7ddcd436c3",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "5cfdafc5b59cebf94ee3a54646df6606b7091366b434483b879855a46fb53b10",
+   "originalSemanticsSha256": "fdaebe731ee99d640cf39edc51c80025ac1911d7b0f2ab8c94f23c7ddcd436c3",
+   "path": "/case-studies/cdrc/"
+  },
+  {
+   "candidateBodySha256": "5113711c3b40d916bfa6042fd4cc0d08b400b7fa26211a01bdb30be83b04902e",
+   "candidateSemanticsSha256": "b91174af5ae5b2a71d247d13fb916974e60579392001f87c8fd8feee1c18edb3",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "d4d8367cb2856c1abc5ea1770aa1b831b2f24b024df18ca936eec1a1ca55689e",
+   "originalSemanticsSha256": "b91174af5ae5b2a71d247d13fb916974e60579392001f87c8fd8feee1c18edb3",
+   "path": "/case-studies/fastestvpn/"
+  },
+  {
+   "candidateBodySha256": "7bf9a207af9e6a86fb1d0a0d4350393dabbbcd0e53e6e877e734918cf997026f",
+   "candidateSemanticsSha256": "76a74f4d883359695b9a77dd10ebabee0902452056310d473c4c67405f0d8eb3",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "7962148917fd73673a01f0b46aab1ac2563f757bc8ae4f6cd56a292aa423be3c",
+   "originalSemanticsSha256": "76a74f4d883359695b9a77dd10ebabee0902452056310d473c4c67405f0d8eb3",
+   "path": "/case-studies/zoox/"
+  },
+  {
+   "candidateBodySha256": "81cfe419f6ae590d25cfb81cd3b30c6306a1419e34ee6bc35d757b668153e80c",
+   "candidateSemanticsSha256": "6a4cc936016b1b599d4f87babd682b55cfead4181b4ca25ae1a0735d6113cb48",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "d1a3a8453a98223b00bfcd1075ca851fa91c15b1d4e1c316a80eb9198f8814c8",
+   "originalSemanticsSha256": "6a4cc936016b1b599d4f87babd682b55cfead4181b4ca25ae1a0735d6113cb48",
+   "path": "/case-studies/boddle/"
+  },
+  {
+   "candidateBodySha256": "1aa74bdde511226ffd55874c4e6e4feac13a225941a0f982ecb8627b332b94d5",
+   "candidateSemanticsSha256": "9346e0d19824a8bb2e6bd6be3fee73db16fdb1adb98bb217d7fc99071ab37f88",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "c63371ddb10a1c4344287ed50cc5adec4441dd1b6a19ca0b407a7a7c6e739d78",
+   "originalSemanticsSha256": "9346e0d19824a8bb2e6bd6be3fee73db16fdb1adb98bb217d7fc99071ab37f88",
+   "path": "/case-studies/cobra-kai/"
+  },
+  {
+   "candidateBodySha256": "2d6dd020dcd421bbd1ebeb00db16643b34f4e697d22d23f2a8141311dfcfe114",
+   "candidateSemanticsSha256": "f6de8e958735c4b8849a568faf5ddec2b0983ca5ccf977bf9a5fe9721736f7de",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "0238e120bcd5f8268d212b6620ac755be9d38c6984ba9fe6c701aafa00a4856d",
+   "originalSemanticsSha256": "f6de8e958735c4b8849a568faf5ddec2b0983ca5ccf977bf9a5fe9721736f7de",
+   "path": "/case-studies/whatsapp-workflow/"
+  },
+  {
+   "candidateBodySha256": "33cbbfb5574625bef71c1a20f1dd677a4d37553c2147d09df2a18ac884b9494d",
+   "candidateSemanticsSha256": "d3dc405e1253d8b3f6ed964baf08f51fb321c2da952d3f62f092c4eb1976d9bb",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "b5130dc19f4aac1a6a7903b97425ab02c7a94c2cbec93afa925b67be5c7c64cb",
+   "originalSemanticsSha256": "d3dc405e1253d8b3f6ed964baf08f51fb321c2da952d3f62f092c4eb1976d9bb",
+   "path": "/case-studies/email-outreach/"
+  },
+  {
+   "candidateBodySha256": "2c50f40e2f08ad01015b63e7a5c2304b5c9d406f5dbab060c3aaa2f559296887",
+   "candidateSemanticsSha256": "25f5952644e51252ce789fdb540ae9c291de793f59d25e9b0e3f44848637ed89",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "b406e3250bdc2509a214f06ad136e917380b7d5e7fb21ad8fb13adf16c09d7e5",
+   "originalSemanticsSha256": "25f5952644e51252ce789fdb540ae9c291de793f59d25e9b0e3f44848637ed89",
+   "path": "/case-studies/animation-cashopera/"
+  },
+  {
+   "candidateBodySha256": "8f1eeb2224721317c725fc351bc0bb30ef631bec50ae1f37770d062a14d60cd2",
+   "candidateSemanticsSha256": "a4d8913a8ceb8f5920bba5f41bab48b2e4a0fdf6b9c623c9546fd5be8ab12596",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "676abeb22d037a6b5e9143657ef7bd78384a63f94bc6086fbd1ef02df4c7f0b2",
+   "originalSemanticsSha256": "a4d8913a8ceb8f5920bba5f41bab48b2e4a0fdf6b9c623c9546fd5be8ab12596",
+   "path": "/case-studies/animation-petlea/"
+  },
+  {
+   "candidateBodySha256": "074127d09cfc4c2da290fccac1c6747bf62f9777a22839189690861cc2853a4e",
+   "candidateSemanticsSha256": "8520c5f77c84bb66069c9d2b24080acfc9ea92dd8517a38850df8712becfcb10",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "fea262e890c0900818c590181ec8da03d717256776bfe04318f411cbebd2896c",
+   "originalSemanticsSha256": "8520c5f77c84bb66069c9d2b24080acfc9ea92dd8517a38850df8712becfcb10",
+   "path": "/case-studies/animation-philips/"
+  },
+  {
+   "candidateBodySha256": "6baaa60e5f8424c7eeeaef7ad42f9921249c13db76536d541b0ce4df6b513622",
+   "candidateSemanticsSha256": "7dd576d74d67b558e40f47582959c2c1ce6a3d8d51102f250392dd29c427591d",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "4725cc808ce60541044b6f2c0a7cfb063f4671f4f66bfa1291f966784987bfee",
+   "originalSemanticsSha256": "7dd576d74d67b558e40f47582959c2c1ce6a3d8d51102f250392dd29c427591d",
+   "path": "/case-studies/animation-quality-homes/"
+  },
+  {
+   "candidateBodySha256": "0885a4f2fc01afe0a0b152da0c17e8bc66123df0820724d2a3f69768bf029a7c",
+   "candidateSemanticsSha256": "c5fb3a87428a80bacfe0a0e3f3782c872e704d81703961dfb1c4d1badd74980d",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "8a86319e771d2a4bb0ce898c4bd89ac47500a4869117673f593ff046b7412506",
+   "originalSemanticsSha256": "c5fb3a87428a80bacfe0a0e3f3782c872e704d81703961dfb1c4d1badd74980d",
+   "path": "/case-studies/animation-mediaone/"
+  },
+  {
+   "candidateBodySha256": "9c5ef7fb1989e1c4f6e0fe89d2bb323d7091b75955fb2a760a9abb06d26e8844",
+   "candidateSemanticsSha256": "68dae9027ae4fa7d4acc7ebef2983c96c803a78ed8437c331530e742f51f5dda",
+   "expectedStatus": 200,
+   "observedStatus": 200,
+   "originalBodySha256": "b764fa92ffa50343df8d9a4e81386ec4ed8b89586ba8a5a515868f98a5728065",
+   "originalSemanticsSha256": "68dae9027ae4fa7d4acc7ebef2983c96c803a78ed8437c331530e742f51f5dda",
+   "path": "/case-studies/animation-straightsource/"
+  }
+ ],
+ "standalone404": [
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/__astro-build-probe-not-found__/",
+   "purpose": "true-404",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/__nasyrtech-migration-nonexistent-page__/",
+   "purpose": "historical-true-404",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/assets/__publication-missing__.js",
+   "purpose": "missing-script",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/images/__publication-missing__.webp",
+   "purpose": "missing-image",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/downloads/__publication-missing__.xlsx",
+   "purpose": "missing-download",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/first-workflow/not-a-real-channel/",
+   "purpose": "worker-alias-error",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/game-brief/unmapped-control/",
+   "purpose": "unknown-alias-subpath",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/.assetsignore",
+   "purpose": "nonpublic-serving-config",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/_headers",
+   "purpose": "nonpublic-serving-config",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  }
+ ]
+}

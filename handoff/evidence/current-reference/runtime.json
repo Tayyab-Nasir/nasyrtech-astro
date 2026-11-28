@@ -1,0 +1,58 @@
+{
+  "at_utc": "2026-11-28T05:55:30.296Z",
+  "launcher_node_pid": 3812,
+  "package_sha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "url": "http://127.0.0.1:4873",
+  "server_engine": "pinned Wrangler config conversion -> native Miniflare/workerd Worker + Assets; direct visitor port",
+  "server_file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\reference\\92e3337\\.sites-runtime\\reference-qa\\stash\\71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5\\dist\\server\\index.js",
+  "assets_directory": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\reference\\92e3337\\.sites-runtime\\reference-qa\\stash\\71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5\\dist\\client",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "worker_first_paths": [
+    "/api/assistant/*",
+    "/api/site-count",
+    "/privacy",
+    "/privacy/",
+    "/assistant-inbox",
+    "/assistant-inbox/*",
+    "/services/explainer-videos-toronto",
+    "/services/explainer-videos-toronto/",
+    "/first-workflow",
+    "/first-workflow/*",
+    "/game-brief",
+    "/game-brief/"
+  ],
+  "not_found_handling": "404-page",
+  "resource_persistence": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\reference\\92e3337\\.sites-runtime\\reference-qa\\d1-state",
+  "binding_names": [
+    "ASSETS",
+    "DB"
+  ],
+  "provider_var_count": 0,
+  "worker_outbound": "denied without forwarding",
+  "node_network": "loopback-only",
+  "control_plane": false,
+  "remote_binding_count": 0,
+  "sqlite_migrations": [
+    "0000_heavy_agent_zero.sql",
+    "0001_melodic_zarda.sql",
+    "0002_useful_moon_knight.sql",
+    "0003_fresh_madame_masque.sql",
+    "0004_nappy_spencer_smythe.sql",
+    "0005_slimy_smasher.sql",
+    "0006_strange_yellow_claw.sql",
+    "0007_lead_qualification.sql",
+    "0008_lead_service_attribution.sql",
+    "0009_lead_campaign_source.sql",
+    "0010_site_daily_counts.sql"
+  ],
+  "table_counts_at_ready": {
+    "assistant_leads": 0,
+    "assistant_sessions": 0,
+    "assistant_bookings": 0,
+    "assistant_notifications": 0,
+    "site_daily_counts": 0
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "observedUTC": "2026-11-28T15:29:44.931971+00:00",
+  "scope": "Read-only planning. No physical run or space change. Logical size of the last sealed package is a planning reference, not a measured R4 output or grant.",
+  "capacityDecisionForCleanRebuild": "HOLD",
+  "physicalFree": 1502928896,
+  "reserve": 1342177280,
+  "physicalHeadroomAboveReserve": 160751616,
+  "previousPackageLogical": {
+    "client": {
+      "fileCount": 949,
+      "logicalBytes": 193902787
+    },
+    "server": {
+      "fileCount": 14,
+      "logicalBytes": 344836
+    }
+  },
+  "previousMediaAndFontsBytes": 166936914,
+  "oldPackageExcessOverHeadroomBytes": 33496007,
+  "reviewReceiptSha256": "84083e1ec5206f0ee16bb7319f4677b88b612fba7908c818b433746576da0e5c",
+  "oldBrowserComparisonRechecked": {
+    "1-reference": [
+      {
+        "mark": "pre",
+        "detailY": 0,
+        "motion": true,
+        "clock0": 2595.93,
+        "dt": -0.2
+      },
+      {
+        "mark": "0",
+        "detailY": 0,
+        "motion": true,
+        "clock0": 2605.83,
+        "dt": 12
+      },
+      {
+        "mark": "250",
+        "detailY": 0,
+        "motion": true,
+        "clock0": 2853.93,
+        "dt": 257.7
+      },
+      {
+        "mark": "500",
+        "detailY": 0,
+        "motion": true,
+        "clock0": 3101.73,
+        "dt": 506.4
+      }
+    ],
+    "1-scratch": [
+      {
+        "mark": "pre",
+        "detailY": 0,
+        "motion": true,
+        "clock0": 2830.81,
+        "dt": -0.1
+      },
+      {
+        "mark": "0",
+        "detailY": 0,
+        "motion": true,
+        "clock0": 2840.81,
+        "dt": 12
+      },
+      {
+        "mark": "250",
+        "detailY": 3.4909,
+        "motion": true,
+        "clock0": 138.31,
+        "dt": 256.8
+      },
+      {
+        "mark": "500",
+        "detailY": 0.0080719,
+        "motion": true,
+        "clock0": 386.51,
+        "dt": 504.7
+      }
+    ],
+    "2-scratch": [
+      {
+        "mark": "pre",
+        "detailY": 0,
+        "motion": true,
+        "clock0": 2826.27,
+        "dt": -0.1
+      },
+      {
+        "mark": "0",
+        "detailY": 0,
+        "motion": true,
+        "clock0": 2836.17,
+        "dt": 19.4
+      },
+      {
+        "mark": "250",
+        "detailY": 2.98523,
+        "motion": true,
+        "clock0": 149.06,
+        "dt": 258.4
+      },
+      {
+        "mark": "500",
+        "detailY": 0.0035155,
+        "motion": true,
+        "clock0": 396.76,
+        "dt": 507.2
+      }
+    ],
+    "2-reference": [
+      {
+        "mark": "pre",
+        "detailY": 0,
+        "motion": true,
+        "clock0": 2620.99,
+        "dt": -0.2
+      },
+      {
+        "mark": "0",
+        "detailY": 0,
+        "motion": true,
+        "clock0": 2630.99,
+        "dt": 13.1
+      },
+      {
+        "mark": "250",
+        "detailY": 0,
+        "motion": true,
+        "clock0": 2874.99,
+        "dt": 254.5
+      },
+      {
+        "mark": "500",
+        "detailY": 0,
+        "motion": true,
+        "clock0": 3128.49,
+        "dt": 507.1
+      }
+    ]
+  },
+  "separateCleanBuildTargetFree": 2874812349,
+  "separateCleanBuildShortfall": 1371883453,
+  "separateAllowanceIncrease": 1189085184
+}

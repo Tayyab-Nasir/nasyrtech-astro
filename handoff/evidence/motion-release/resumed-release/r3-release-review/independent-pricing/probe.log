@@ -1,0 +1,10 @@
+TS 5.9.3 []
+DOM {"label":"complete: single click, no React or fetch","errors":[],"service":"pricing-service-website-design","category":"true","price":"$2,499","href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","path":"/pricing/?category=websites-ecommerce&service=website-design#packages","expanded":"false"}
+DOM {"label":"prefix: click before service-panel start tag","errors":["Uncaught [TypeError: Cannot read properties of null (reading 'querySelector')]"],"service":"pricing-service-brand-strategy","category":"false","price":"$999","href":"/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","path":"/pricing/","expanded":"false"}
+DOM {"label":"query: compare held","errors":[],"service":"pricing-service-website-design","category":"true","price":"$2,499","href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete&market=toronto#project-brief","path":"/pricing/?service=website-design&market=toronto","expanded":"false"}
+DOM {"label":"query: remove market then reselect same offer","errors":[],"service":"pricing-service-website-design","category":"true","price":"$2,499","href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete&market=toronto#project-brief","path":"/pricing/?category=websites-ecommerce&service=website-design#packages","expanded":"false"}
+DELTA raw/gzip9/br {
+  pricingWrapper: [ 79048, 53307, 51116 ],
+  inlineScripts: [ 79031, 53285, 51119 ]
+}
+ORACLE 84 filename/body/SRI matches; 1740771 bytes

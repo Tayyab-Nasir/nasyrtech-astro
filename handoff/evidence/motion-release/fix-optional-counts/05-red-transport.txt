@@ -1,0 +1,46 @@
+Command: export CI=1 ASTRO_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 npm_config_offline=true npm_config_audit=false npm_config_fund=false npm_config_update_notifier=false NODE_OPTIONS="--require=C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/scripts/astro/loopback-only.cjs"; node --test --test-concurrency=1 tests/astro/motion_assistant_optional_counts.test.mjs
+Exit: 1
+✔ real boot, launcher and worksheet survive rejected analytics-choice.ts (615.3012ms)
+✔ real boot, launcher and worksheet survive rejected SiteAnalytics.tsx (535.0962ms)
+✔ saved Off does not evaluate the measurement sender (172.8377ms)
+✔ GPC does not evaluate the measurement sender (183.9764ms)
+✔ DNT does not evaluate the measurement sender (169.7973ms)
+✔ original: failed local opt-out on privacy followed by a fresh document (228.3091ms)
+✔ candidate: failed local opt-out on privacy followed by a fresh document (329.2797ms)
+✔ original: visible worksheet counts original events once; rejected POST never replays (107.1384ms)
+✔ candidate: visible worksheet counts original events once; rejected POST never replays (231.0751ms)
+✔ original: allowed worksheet preserves all four event bodies, once per event (94.8356ms)
+✔ candidate: allowed worksheet preserves all four event bodies, once per event (185.4541ms)
+✖ after an endpoint refusal, later worksheet actions do not probe that transport again (206.9212ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5773.2415
+
+✖ failing tests:
+
+test at tests\astro\motion_assistant_optional_counts.test.mjs:101:1
+✖ after an endpoint refusal, later worksheet actions do not probe that transport again (206.9212ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'page_open',
+  +   'worksheet_open',
+  +   'worksheet_download'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:105:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'page_open', 'worksheet_open', 'worksheet_download' ],
+    expected: [ 'page_open' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

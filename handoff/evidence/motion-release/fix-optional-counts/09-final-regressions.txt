@@ -1,0 +1,37 @@
+Command: export CI=1 ASTRO_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 npm_config_offline=true npm_config_audit=false npm_config_fund=false npm_config_update_notifier=false NODE_OPTIONS="--require=C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/scripts/astro/loopback-only.cjs"; node --test --test-concurrency=1 tests/astro/motion_assistant_ssr.test.mjs tests/astro/privacy_first_choice.test.mjs tests/astro/worksheet_first_action.test.mjs tests/astro/surface_recovery.test.mjs
+Exit: 0
+✔ candidate: SSR emits no launcher or panel for either ready value; privacy remains a genuine disabled fallback (616.3451ms)
+✔ original: SSR emits no launcher or panel for either ready value; privacy remains a genuine disabled fallback (557.0238ms)
+✔ saved preference replaces all SSR status text before any chat code; changes once and leaves focus (79.3502ms)
+✔ legacy privacy state is exact without chat/React (13.1232ms)
+✔ signal privacy state is exact without chat/React (12.2962ms)
+✔ unavailable privacy state is exact without chat/React (10.0505ms)
+✔ new privacy state is exact without chat/React (9.8673ms)
+✔ failed opt-out does not start allowing counts on a pageshow in the same document (10.8162ms)
+✔ entry: rejecting ./surface-react restores all original native service destinations (316.4208ms)
+✔ entry: rejecting ../../ServicesGallery restores all original native service destinations (165.2432ms)
+✔ entry: missing assistant (./surface-react) offers a retry without wiping an edited form (113.6808ms)
+✔ entry: missing assistant (../../AssistantLauncher) offers a retry without wiping an edited form (61.1055ms)
+✔ entry: unmatched Vite preload error stays visible without an automatic reload (draft=false) (52.8687ms)
+✔ entry: unmatched Vite preload error stays visible without an automatic reload (draft=true) (45.4644ms)
+✔ entry: an ordinary Flat map button leaves ArrowDown, Home and End to the browser while its atlas leaf is held (339.2359ms)
+✔ an enabled rotation control replays only its real arrow and Home shortcuts exactly once (121.6431ms)
+✔ first cold activation stores actual 50-case work; destination adopts it as editable input before React (287.6402ms)
+✔ hydrate the original controls, keep edits and player/track/disclosure nodes, then use the original second selection (93.063ms)
+✔ openerless new tab receives only its own actual stored worksheet without localStorage or worksheet text in URL (93.484ms)
+✔ no-JS copy, worksheet contact link, captions and native film are still present (23.5783ms)
+✔ reject unpublished campaign and invalid market, and never include editor text in the address (32.6146ms)
+✔ wrong, missing, or expired stored notes never populate an unrelated or fresh contact form (73.7434ms)
+✔ clearing a transferred note before the contact island commits stays cleared (65.5799ms)
+✔ choosing the second existing workflow before React keeps both edited rows and the active selection (62.3093ms)
+✔ one cold Add on the selected second row survives the real Astro leaf exactly once (88.0892ms)
+✔ one cold Remove on the selected second row survives the real Astro leaf exactly once (69.2927ms)
+✔ one cold Download starts in the original click, uses the edited values, and does not repeat on hydrate (57.3982ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8824.2621

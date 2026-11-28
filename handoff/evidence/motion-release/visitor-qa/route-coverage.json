@@ -1,0 +1,4030 @@
+{
+  "scope": "All exact canonical paths from the sealed original sitemap+manifest; direct browser-document labels mean witnessed responses in guarded runs, NOT every action on that URL passed. Other rows inherit only their tested family, not an individual pass. 404 separate. No new public run.",
+  "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "manifestSHA256": "b17b8670c68f39f393635b4a675e5285caf9c6fd1c6d75468061652d4589ac16",
+  "interimManifestSHA256": "b17b8670c68f39f393635b4a675e5285caf9c6fd1c6d75468061652d4589ac16",
+  "sitemapSHA256": "f80aa8b9ff613b3f55118c7ebf2297beb38ae8e8416f88702262282ccc86fe35",
+  "canonicalCount": 178,
+  "kindCountsAndDirectBrowserDocuments": {
+    "home": {
+      "canonical": 1,
+      "reference": 1,
+      "interim": 1
+    },
+    "about": {
+      "canonical": 1,
+      "reference": 1,
+      "interim": 1
+    },
+    "services": {
+      "canonical": 1,
+      "reference": 1,
+      "interim": 1
+    },
+    "pricing": {
+      "canonical": 1,
+      "reference": 1,
+      "interim": 1
+    },
+    "portfolio": {
+      "canonical": 1,
+      "reference": 1,
+      "interim": 0
+    },
+    "cases": {
+      "canonical": 1,
+      "reference": 1,
+      "interim": 0
+    },
+    "contact": {
+      "canonical": 1,
+      "reference": 1,
+      "interim": 1
+    },
+    "privacy": {
+      "canonical": 1,
+      "reference": 1,
+      "interim": 0
+    },
+    "terms": {
+      "canonical": 1,
+      "reference": 1,
+      "interim": 0
+    },
+    "locations": {
+      "canonical": 1,
+      "reference": 1,
+      "interim": 1
+    },
+    "service-areas": {
+      "canonical": 1,
+      "reference": 1,
+      "interim": 0
+    },
+    "resources": {
+      "canonical": 1,
+      "reference": 1,
+      "interim": 1
+    },
+    "service": {
+      "canonical": 7,
+      "reference": 3,
+      "interim": 0
+    },
+    "specialty": {
+      "canonical": 12,
+      "reference": 3,
+      "interim": 0
+    },
+    "offering": {
+      "canonical": 73,
+      "reference": 3,
+      "interim": 0
+    },
+    "market": {
+      "canonical": 41,
+      "reference": 3,
+      "interim": 0
+    },
+    "case": {
+      "canonical": 24,
+      "reference": 11,
+      "interim": 0
+    },
+    "resource-article": {
+      "canonical": 9,
+      "reference": 9,
+      "interim": 0
+    }
+  },
+  "globalSurfaces": {
+    "all canonical documents": [
+      "Native header/footer links; mobile navigation dialog/first action, Escape and focus recovery",
+      "Motion preference, optional first-visit home intro and sitewide footer replay (not an intro on every first inner page)",
+      "Viewport reading bar; motion-enabled letter-roll, pointer/magnetic or pixel effects only on eligible elements",
+      "Footer ambient film, motion switch, keyboard/focus, assistant launcher/conversation; optional counts only on eligible pages subject to preference/GPC/DNT"
+    ],
+    "not universal": [
+      "Sticky gallery only on motion-eligible desktop home; mobile/paused uses manual controls",
+      "Real 3D when context exists; explicit unavailable/fallback classification otherwise. No poster counts as a canvas",
+      "No request to Maps, Vimeo, live site, AI, calendar or email provider is needed to prove these UI controls"
+    ]
+  },
+  "rows": [
+    {
+      "path": "/",
+      "kind": "home",
+      "familyBehavior": "First visit/replay and inert shell; hero line/caption/underline, typed words and ambient film; opposed tickers, art and card hover, seven pinned services, section reveals/signature, process/FAQ, enquiry.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "hero",
+        "hover",
+        "sticky",
+        "ticker-signature-replay",
+        "reduced-mobile",
+        "launcher"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/"
+      ],
+      "directBrowserDocuments": {
+        "interim": [
+          {
+            "case": "hero",
+            "caseStatus": "fail",
+            "receipt": "runs/interim-visitor-f555905b/result.json",
+            "responseSHA256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+          },
+          {
+            "case": "hover",
+            "caseStatus": "fail",
+            "receipt": "runs/interim-visitor-f555905b/result.json",
+            "responseSHA256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+          },
+          {
+            "case": "sticky",
+            "caseStatus": "fail",
+            "receipt": "runs/interim-visitor-f555905b/result.json",
+            "responseSHA256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+          },
+          {
+            "case": "launcher",
+            "caseStatus": "fail",
+            "receipt": "runs/interim-visitor-f555905b/result.json",
+            "responseSHA256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+          },
+          {
+            "case": "visual-390",
+            "caseStatus": "pass",
+            "receipt": "runs/interim-visitor-eaf48971/result.json",
+            "responseSHA256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+          },
+          {
+            "case": "visual-768",
+            "caseStatus": "pass",
+            "receipt": "runs/interim-visitor-eaf48971/result.json",
+            "responseSHA256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+          },
+          {
+            "case": "visual-1440",
+            "caseStatus": "pass",
+            "receipt": "runs/interim-visitor-eaf48971/result.json",
+            "responseSHA256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+          }
+        ],
+        "reference": [
+          {
+            "case": "hero",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+            "responseSHA256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+          },
+          {
+            "case": "hover",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+            "responseSHA256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+          },
+          {
+            "case": "sticky",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+            "responseSHA256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+          },
+          {
+            "case": "reduced-mobile",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+            "responseSHA256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+          },
+          {
+            "case": "launcher",
+            "caseStatus": "fail",
+            "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+            "responseSHA256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+          },
+          {
+            "case": "launcher",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ca45ceb2/result.json",
+            "responseSHA256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+          },
+          {
+            "case": "ticker-signature-replay",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+          },
+          {
+            "case": "visual-390",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+          },
+          {
+            "case": "visual-768",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+          },
+          {
+            "case": "visual-1440",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+          },
+          {
+            "case": "launcher",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-61f9f25e/result.json",
+            "responseSHA256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/about/",
+      "kind": "about",
+      "familyBehavior": "Manifesto scrub and reverse, paragraph reveal, letter roll, dimensional brand controls or fallback, mobile menu, expandable process.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "triggers",
+        "letters",
+        "brand",
+        "about-menu-process"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/about/"
+      ],
+      "directBrowserDocuments": {
+        "interim": [
+          {
+            "case": "triggers",
+            "caseStatus": "fail",
+            "receipt": "runs/interim-visitor-f555905b/result.json",
+            "responseSHA256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+          },
+          {
+            "case": "launcher",
+            "caseStatus": "fail",
+            "receipt": "runs/interim-visitor-f555905b/result.json",
+            "responseSHA256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+          },
+          {
+            "case": "letters",
+            "caseStatus": "fail",
+            "receipt": "runs/interim-visitor-f555905b/result.json",
+            "responseSHA256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+          },
+          {
+            "case": "visual-390",
+            "caseStatus": "pass",
+            "receipt": "runs/interim-visitor-eaf48971/result.json",
+            "responseSHA256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+          },
+          {
+            "case": "visual-768",
+            "caseStatus": "pass",
+            "receipt": "runs/interim-visitor-eaf48971/result.json",
+            "responseSHA256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+          },
+          {
+            "case": "visual-1440",
+            "caseStatus": "pass",
+            "receipt": "runs/interim-visitor-eaf48971/result.json",
+            "responseSHA256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+          }
+        ],
+        "reference": [
+          {
+            "case": "triggers",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+            "responseSHA256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+          },
+          {
+            "case": "brand",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+            "responseSHA256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+          },
+          {
+            "case": "letters",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+            "responseSHA256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+          },
+          {
+            "case": "launcher",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ca45ceb2/result.json",
+            "responseSHA256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+          },
+          {
+            "case": "about-menu-process",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+          },
+          {
+            "case": "visual-390",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+          },
+          {
+            "case": "visual-768",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+          },
+          {
+            "case": "visual-1440",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+          },
+          {
+            "case": "no-webgl-brand",
+            "caseStatus": "fail",
+            "receipt": "runs/reference-visitor-61f9f25e/result.json",
+            "responseSHA256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+          },
+          {
+            "case": "launcher",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-61f9f25e/result.json",
+            "responseSHA256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/services/",
+      "kind": "services",
+      "familyBehavior": "Manual service gallery, scoped family/search results, empty/reset, bento cards.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "services-index"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/"
+      ],
+      "directBrowserDocuments": {
+        "interim": [
+          {
+            "case": "services-index",
+            "caseStatus": "fail",
+            "receipt": "runs/interim-visitor-f555905b/result.json",
+            "responseSHA256": "11c2541b58865081a705ddc1664ddf7eea88bbde5ee3c0ce997ccae21462f98d"
+          }
+        ],
+        "reference": [
+          {
+            "case": "services-index",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "89beb49084cd30adff715202aa849109f30f791dc879614ff07676c084e24a26"
+          },
+          {
+            "case": "not-found",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "89beb49084cd30adff715202aa849109f30f791dc879614ff07676c084e24a26"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/pricing/",
+      "kind": "pricing",
+      "familyBehavior": "Category/offering tabs, keyboard selection, comparison expands features, tier\u2192contact link and prefill.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "pricing"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/pricing/"
+      ],
+      "directBrowserDocuments": {
+        "interim": [
+          {
+            "case": "pricing",
+            "caseStatus": "pass",
+            "receipt": "runs/interim-visitor-f555905b/result.json",
+            "responseSHA256": "3dccac3a92e13278379832b335e08fd8a9911dd5407bf1f97dcd87bb65c9dbfb"
+          }
+        ],
+        "reference": [
+          {
+            "case": "pricing",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2"
+          },
+          {
+            "case": "market-offering-first-link",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/portfolio/",
+      "kind": "portfolio",
+      "familyBehavior": "Category counts, keyboard filter, pointer 3-D card tilt and lazy pixel effect.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "portfolio"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/portfolio/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "portfolio",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "71e9248a6a075c175666e96fa1034afbde46194798a50ab71172025645f427fb"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/case-studies/",
+      "kind": "cases",
+      "familyBehavior": "Focusable project list; pixel preview and native case navigation.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-index"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "case-index",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "cba2e989bb768247240bb4e3407a609312e14dbc1580097cdd94fe6344e6813b"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/contact/",
+      "kind": "contact",
+      "familyBehavior": "Context-sensitive service/tier/city and disclosure; privacy checkbox. Actual submit, field validation and receipt only in private D1.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "contact"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/contact/"
+      ],
+      "directBrowserDocuments": {
+        "interim": [
+          {
+            "case": "pricing",
+            "caseStatus": "pass",
+            "receipt": "runs/interim-visitor-f555905b/result.json",
+            "responseSHA256": "dfef5222122dd4010e3ac6650138a9550fdc1755978c080867de93bca1d1736a"
+          }
+        ],
+        "reference": [
+          {
+            "case": "pricing",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+          },
+          {
+            "case": "contact",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/privacy-policy/",
+      "kind": "privacy",
+      "familyBehavior": "Usage-count switch/storage, GPC/DNT suppress controls and dispatch; anchor reading.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "legal"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/privacy-policy/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "legal",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "e8c6e229ef50ee76ca45afefd8f74e183147fefab7746838f286282952a1508a"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/terms-and-conditions/",
+      "kind": "terms",
+      "familyBehavior": "Table-of-contents native hash jump, headings and reading progress. No usage toggle on terms.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "legal"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/terms-and-conditions/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "legal",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "ce18860290674d076d5ce230686481aab8bc8a5e28bb0ed682df433997d89047"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/locations/",
+      "kind": "locations",
+      "familyBehavior": "Studio globe drag/keys; genuine 2D flat map/pins; disabled globe fallback, physical address jump, scroll-driven marquee.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "studio-atlas",
+        "no-webgl-atlas",
+        "location-ticker"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/locations/"
+      ],
+      "directBrowserDocuments": {
+        "interim": [
+          {
+            "case": "studio-atlas",
+            "caseStatus": "fail",
+            "receipt": "runs/interim-visitor-f555905b/result.json",
+            "responseSHA256": "331f4cc1ae2ec1f6e7df8e1210da58a256b68caa9af6a7f715f1b1deda4f2440"
+          }
+        ],
+        "reference": [
+          {
+            "case": "studio-atlas",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+            "responseSHA256": "9ac863ee14d1926f03bcb8908011e69fb806e278b9e6112684ff827a25358ee6"
+          },
+          {
+            "case": "no-webgl-atlas",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+            "responseSHA256": "9ac863ee14d1926f03bcb8908011e69fb806e278b9e6112684ff827a25358ee6"
+          },
+          {
+            "case": "about-menu-process",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "9ac863ee14d1926f03bcb8908011e69fb806e278b9e6112684ff827a25358ee6"
+          },
+          {
+            "case": "location-ticker",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "9ac863ee14d1926f03bcb8908011e69fb806e278b9e6112684ff827a25358ee6"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/service-areas/",
+      "kind": "service-areas",
+      "familyBehavior": "World atlas projection/drag, flat map, selected city\u2192guide; directory filter, empty state and reset focus.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "world-atlas"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "world-atlas",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+            "responseSHA256": "a2f1672bcc981de317ddc4a6d9ee4e3117b13274088518f33d2e6dec6419f3a4"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/resources/",
+      "kind": "resources",
+      "familyBehavior": "Animated resource-directory heading; native links into the articles.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "resources-article"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/resources/"
+      ],
+      "directBrowserDocuments": {
+        "interim": [
+          {
+            "case": "resources-article",
+            "caseStatus": "fail",
+            "receipt": "runs/interim-visitor-f555905b/result.json",
+            "responseSHA256": "56ddf32574993705925fede6d467992c35c4cc0abb8aa63fb166bf7916644600"
+          }
+        ],
+        "reference": [
+          {
+            "case": "resources-article",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495"
+          },
+          {
+            "case": "path:/resources/regional-launch-checklist/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495"
+          },
+          {
+            "case": "path:/resources/game-hud-handoff/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495"
+          },
+          {
+            "case": "path:/resources/gtm-engineering-sales-sequences/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495"
+          },
+          {
+            "case": "path:/resources/website-redesign-handover/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495"
+          },
+          {
+            "case": "path:/resources/tourism-website-redesign/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495"
+          },
+          {
+            "case": "path:/resources/sports-club-website-redesign/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495"
+          },
+          {
+            "case": "path:/resources/website-enquiry-handoff/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495"
+          },
+          {
+            "case": "path:/resources/choose-first-workflow-automation/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495"
+          },
+          {
+            "case": "path:/resources/animated-explainer-brief/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/resources/regional-launch-checklist/",
+      "kind": "resource-article",
+      "familyBehavior": "Editorial reading, global progress and assistant; native breadcrumb and real local handoff/downloads where present. Not an interactive article-specific calculator.",
+      "variant": [
+        "Published file(s) read through actual browser download"
+      ],
+      "localDownloadHrefs": [
+        "/downloads/regional-launch-brief.txt"
+      ],
+      "representativeOracleCases": [
+        "resources-article"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/resources/regional-launch-checklist/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/resources/regional-launch-checklist/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "4f7a088d6fbb54a4f843158f07c78e8008071a29eea64aabf75a39b36e9e3886"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/resources/game-hud-handoff/",
+      "kind": "resource-article",
+      "familyBehavior": "Editorial reading, global progress and assistant; native breadcrumb and real local handoff/downloads where present. Not an interactive article-specific calculator.",
+      "variant": [
+        "Published file(s) read through actual browser download"
+      ],
+      "localDownloadHrefs": [
+        "/downloads/game-hud-state-matrix.csv",
+        "/downloads/game-ui-ux-screen-brief.txt"
+      ],
+      "representativeOracleCases": [
+        "resources-article"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/resources/game-hud-handoff/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/resources/game-hud-handoff/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "40c7148dbe827fa500b0a299d742fad4a7af1948203e2d037f120afe8aae8807"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/resources/gtm-engineering-sales-sequences/",
+      "kind": "resource-article",
+      "familyBehavior": "Editorial reading, global progress and assistant; native breadcrumb and real local handoff/downloads where present. Not an interactive article-specific calculator.",
+      "variant": [
+        "Native reading links only"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "resources-article"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/resources/gtm-engineering-sales-sequences/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/resources/gtm-engineering-sales-sequences/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "ad5bcb7c4f48baea4be1c153065af50c0814736fb3ebef07b56232b1e0a971b7"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/resources/website-redesign-handover/",
+      "kind": "resource-article",
+      "familyBehavior": "Editorial reading, global progress and assistant; native breadcrumb and real local handoff/downloads where present. Not an interactive article-specific calculator.",
+      "variant": [
+        "Published file(s) read through actual browser download"
+      ],
+      "localDownloadHrefs": [
+        "/downloads/website-redesign-brief.txt",
+        "/downloads/website-redesign-url-map.csv"
+      ],
+      "representativeOracleCases": [
+        "resources-article"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/resources/website-redesign-handover/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/resources/website-redesign-handover/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "b2a5fb26b867b07d003d4d8564a9f9384a03e1e31f1e15c8e81c95a3f14b7616"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/resources/tourism-website-redesign/",
+      "kind": "resource-article",
+      "familyBehavior": "Editorial reading, global progress and assistant; native breadcrumb and real local handoff/downloads where present. Not an interactive article-specific calculator.",
+      "variant": [
+        "Native reading links only"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "resources-article"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/resources/tourism-website-redesign/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/resources/tourism-website-redesign/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "38937caa583b2d5c3217752e1172529ca70765cab747d3c662287f4ae4556b95"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/resources/sports-club-website-redesign/",
+      "kind": "resource-article",
+      "familyBehavior": "Editorial reading, global progress and assistant; native breadcrumb and real local handoff/downloads where present. Not an interactive article-specific calculator.",
+      "variant": [
+        "Published file(s) read through actual browser download"
+      ],
+      "localDownloadHrefs": [
+        "/downloads/sports-club-website-one-program-test.xlsx"
+      ],
+      "representativeOracleCases": [
+        "resources-article"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/resources/sports-club-website-redesign/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "resources-article",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b"
+          },
+          {
+            "case": "path:/resources/sports-club-website-redesign/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/resources/website-enquiry-handoff/",
+      "kind": "resource-article",
+      "familyBehavior": "Editorial reading, global progress and assistant; native breadcrumb and real local handoff/downloads where present. Not an interactive article-specific calculator.",
+      "variant": [
+        "Native reading links only"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "resources-article"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/resources/website-enquiry-handoff/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/resources/website-enquiry-handoff/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "0a501466382a6a953fa9219d61d2919f06edbbcbd67cdfd5cc8b55b50757007b"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/resources/choose-first-workflow-automation/",
+      "kind": "resource-article",
+      "familyBehavior": "Editorial reading, global progress and assistant; native breadcrumb and real local handoff/downloads where present. Not an interactive article-specific calculator.",
+      "variant": [
+        "Published file(s) read through actual browser download"
+      ],
+      "localDownloadHrefs": [
+        "/downloads/workflow-pilot-scorecard.csv"
+      ],
+      "representativeOracleCases": [
+        "resources-article"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/resources/choose-first-workflow-automation/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/resources/choose-first-workflow-automation/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "826d3eb94fd788f6003c6efd69c1adb8f756298cbef7eacfb59195520aa0e63d"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/resources/animated-explainer-brief/",
+      "kind": "resource-article",
+      "familyBehavior": "Editorial reading, global progress and assistant; native breadcrumb and real local handoff/downloads where present. Not an interactive article-specific calculator.",
+      "variant": [
+        "Native reading links only"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "resources-article"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/resources/animated-explainer-brief/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/resources/animated-explainer-brief/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "6802affb6409e6a6249cc0aeb52869ab50118e7f2a7fd07718c3b864590a4939"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/service-areas/toronto/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Toronto reconciliation: first activation replaces link with focused local video + captions"
+      ],
+      "localDownloadHrefs": [
+        "/downloads/toronto-reconciliation-production-brief.txt"
+      ],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/toronto/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "markets",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "07fe5e493c3ffe746677edd0df38bed9fa7d0936f53fea7b0d65d818c2f4ef5e"
+          },
+          {
+            "case": "market-offering-first-link",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "07fe5e493c3ffe746677edd0df38bed9fa7d0936f53fea7b0d65d818c2f4ef5e"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/service-areas/vancouver/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/vancouver/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "markets",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "d88033e1908bac64cfe300b52e7d440093b720998b36bee5ce709c5ec811b4c7"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/service-areas/austin/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/austin/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/service-areas/austin/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "f4d303f63fdeb18a9336769417d33a1f02a66edd8eed78043d82a25520047940"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/service-areas/boston/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/boston/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/chicago/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/chicago/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/dallas/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/dallas/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/denver/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/denver/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/houston/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/houston/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/los-angeles/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/los-angeles/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/miami/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/miami/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/new-york/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/new-york/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/san-francisco/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/san-francisco/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/seattle/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/seattle/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/sheridan/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/sheridan/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/washington-dc/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/washington-dc/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/london/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/london/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/dubai/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/dubai/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/sydney/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/sydney/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/montreal/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/montreal/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/calgary/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/calgary/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/ottawa/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/ottawa/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/manchester/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/manchester/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/birmingham/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/birmingham/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/edinburgh/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/edinburgh/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/melbourne/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/melbourne/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/brisbane/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/brisbane/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/perth/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/perth/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/riyadh/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/riyadh/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/jeddah/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/jeddah/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/doha/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/doha/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/kuwait-city/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/kuwait-city/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/manama/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/manama/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/muscat/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/muscat/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/abu-dhabi/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/abu-dhabi/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/singapore/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/singapore/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/kuala-lumpur/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/kuala-lumpur/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/george-town/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/george-town/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/jakarta/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/jakarta/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/manila/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/manila/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/bangkok/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/bangkok/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/service-areas/ho-chi-minh-city/",
+      "kind": "market",
+      "familyBehavior": "Market example card parallax/focus and native scope disclosures; links carry the selected city. Toronto alone has an opt-in reconciliation clip.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "markets"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/service-areas/ho-chi-minh-city/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/branding-design/",
+      "kind": "service",
+      "familyBehavior": "Category: application selection, active method and one answer at a time; hoverable feature/project cards and scope links.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "service-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/branding-design/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/websites-ecommerce/",
+      "kind": "service",
+      "familyBehavior": "Category: application selection, active method and one answer at a time; hoverable feature/project cards and scope links.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "service-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/websites-ecommerce/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "service-family",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "ad3dac873fd567a9153fc54463d17d684449715507222123e862f52992faefd1"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/services/apps-products/",
+      "kind": "service",
+      "familyBehavior": "Category: application selection, active method and one answer at a time; hoverable feature/project cards and scope links.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "service-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/apps-products/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "sticky",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+            "responseSHA256": "2259363a54ac5357fa7f0e4006d2913e1fb48411eb5ddcb1db9e1f016a636102"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/services/marketing-growth/",
+      "kind": "service",
+      "familyBehavior": "Category: application selection, active method and one answer at a time; hoverable feature/project cards and scope links.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "service-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/marketing-growth/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/animation-video/",
+      "kind": "service",
+      "familyBehavior": "Category: application selection, active method and one answer at a time; hoverable feature/project cards and scope links.",
+      "variant": [
+        "Animation collection: additional project cards/keyboard previews"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "service-family",
+        "specialty-cover-films"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/animation-video/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/services/animation-video/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "4e3922ebaf192372e5ce1ae35ddde2d67b64fef4d87ede43c81e9295cc58e94f"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/services/games-experiences/",
+      "kind": "service",
+      "familyBehavior": "Category: application selection, active method and one answer at a time; hoverable feature/project cards and scope links.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "service-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/games-experiences/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ai-automation/",
+      "kind": "service",
+      "familyBehavior": "Category: application selection, active method and one answer at a time; hoverable feature/project cards and scope links.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "service-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ai-automation/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ui-ux-design/",
+      "kind": "specialty",
+      "familyBehavior": "Specialist: use-case/method/FAQ panels shared with categories; explicit per-path worksheet/cover-film exceptions below.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "specialty-worksheet"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ui-ux-design/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/mobile-app-development/",
+      "kind": "specialty",
+      "familyBehavior": "Specialist: use-case/method/FAQ panels shared with categories; explicit per-path worksheet/cover-film exceptions below.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "specialty-worksheet"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/mobile-app-development/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/social-media-marketing/",
+      "kind": "specialty",
+      "familyBehavior": "Specialist: use-case/method/FAQ panels shared with categories; explicit per-path worksheet/cover-film exceptions below.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "specialty-worksheet"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/social-media-marketing/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/custom-ai-solutions/",
+      "kind": "specialty",
+      "familyBehavior": "Specialist: use-case/method/FAQ panels shared with categories; explicit per-path worksheet/cover-film exceptions below.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "specialty-worksheet"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/custom-ai-solutions/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/generative-ai-development/",
+      "kind": "specialty",
+      "familyBehavior": "Specialist: use-case/method/FAQ panels shared with categories; explicit per-path worksheet/cover-film exceptions below.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "specialty-worksheet"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/generative-ai-development/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ai-chatbots-voice-agents/",
+      "kind": "specialty",
+      "familyBehavior": "Specialist: use-case/method/FAQ panels shared with categories; explicit per-path worksheet/cover-film exceptions below.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "specialty-worksheet"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ai-chatbots-voice-agents/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/workflow-automation/",
+      "kind": "specialty",
+      "familyBehavior": "Specialist: use-case/method/FAQ panels shared with categories; explicit per-path worksheet/cover-film exceptions below.",
+      "variant": [
+        "Editable time/cost worksheet, validation, add/remove, export, tracked contact handoff"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "specialty-worksheet"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/workflow-automation/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "specialty-worksheet",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "a2337d8704545af741ee8a25795ee34ba3ebda1a10f88b1bb69bc25c5cf0e941"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/services/animated-explainer-videos/",
+      "kind": "specialty",
+      "familyBehavior": "Specialist: use-case/method/FAQ panels shared with categories; explicit per-path worksheet/cover-film exceptions below.",
+      "variant": [
+        "Animation collection: additional project cards/keyboard previews"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "specialty-worksheet",
+        "specialty-cover-films"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/animated-explainer-videos/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/whiteboard-animation/",
+      "kind": "specialty",
+      "familyBehavior": "Specialist: use-case/method/FAQ panels shared with categories; explicit per-path worksheet/cover-film exceptions below.",
+      "variant": [
+        "Animation collection: additional project cards/keyboard previews"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "specialty-worksheet",
+        "specialty-cover-films"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/whiteboard-animation/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/3d-product-animation/",
+      "kind": "specialty",
+      "familyBehavior": "Specialist: use-case/method/FAQ panels shared with categories; explicit per-path worksheet/cover-film exceptions below.",
+      "variant": [
+        "Compact HD/4K film replaces specialty still; actual play/pause",
+        "Animation collection: additional project cards/keyboard previews"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "specialty-worksheet",
+        "specialty-cover-films"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/3d-product-animation/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "specialty-cover-films",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "c147962616f86b4c2db297f0868489776490c9662886177dcb3f9780b2a3618b"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/services/animated-commercials/",
+      "kind": "specialty",
+      "familyBehavior": "Specialist: use-case/method/FAQ panels shared with categories; explicit per-path worksheet/cover-film exceptions below.",
+      "variant": [
+        "Animation collection: additional project cards/keyboard previews"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "specialty-worksheet",
+        "specialty-cover-films"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/animated-commercials/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/motion-graphics/",
+      "kind": "specialty",
+      "familyBehavior": "Specialist: use-case/method/FAQ panels shared with categories; explicit per-path worksheet/cover-film exceptions below.",
+      "variant": [
+        "Compact HD/4K film replaces specialty still; actual play/pause",
+        "Animation collection: additional project cards/keyboard previews"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "specialty-worksheet",
+        "specialty-cover-films"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/motion-graphics/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "specialty-cover-films",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "cf3bb54b0edc87b78456a6b8e7b3d16a21ca307b1d90fcc1472ed7452e2d050a"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/services/brand-strategy/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/brand-strategy/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/brand-identity/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/brand-identity/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/services/brand-identity/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "858544ac5c5c1e06c6fe89f8af44c2ed5e79468b317cbbd76e029e91cb552bd5"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/services/logo-design/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/logo-design/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/brand-guidelines/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/brand-guidelines/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/packaging-design/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/packaging-design/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/print-stationery/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/print-stationery/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/brochure-design/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/brochure-design/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/merchandise-design/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/merchandise-design/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/social-media-brand-assets/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/social-media-brand-assets/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/art-direction/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/art-direction/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/website-design/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Website redesign brief and two native files"
+      ],
+      "localDownloadHrefs": [
+        "/downloads/website-redesign-brief.txt",
+        "/downloads/website-redesign-url-map.csv"
+      ],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/website-design/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "offering-family",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "a83e56583e69dde942226c562ad7b393f1744dc0c2765411449f9a9ef7513180"
+          },
+          {
+            "case": "market-offering-first-link",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "a83e56583e69dde942226c562ad7b393f1744dc0c2765411449f9a9ef7513180"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/services/landing-page-design/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/landing-page-design/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/wordpress-webflow/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/wordpress-webflow/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/shopify-development/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/shopify-development/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/walmart-store-design/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/walmart-store-design/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ebay-store-design/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ebay-store-design/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ecommerce-product-pages/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ecommerce-product-pages/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/content-management/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/content-management/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/website-performance/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/website-performance/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/technical-seo/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/technical-seo/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/store-integrations/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/store-integrations/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/product-discovery/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/product-discovery/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/interactive-prototypes/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/interactive-prototypes/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/design-systems/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/design-systems/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/web-app-development/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/web-app-development/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ios-android-apps/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ios-android-apps/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/saas-development/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/saas-development/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/api-integrations/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/api-integrations/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/dashboard-development/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/dashboard-development/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/app-testing/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/app-testing/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/flutter-app-development/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/flutter-app-development/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/seo/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/seo/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/social-media-management/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/social-media-management/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/content-strategy/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/content-strategy/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/google-ads-ppc/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/google-ads-ppc/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/paid-social/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/paid-social/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ad-creative/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ad-creative/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/campaign-optimization/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/campaign-optimization/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/email-marketing/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/email-marketing/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/cold-outreach/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/cold-outreach/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/go-to-market/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/go-to-market/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/lead-generation/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/lead-generation/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/conversion-optimization/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/conversion-optimization/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/2d-animation/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/2d-animation/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/whiteboard-explainer-videos/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/whiteboard-explainer-videos/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/3d-explainer-videos/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/3d-explainer-videos/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/saas-product-videos/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/saas-product-videos/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/product-demo-videos/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/product-demo-videos/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/promotional-videos/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/promotional-videos/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ugc-ad-creative/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ugc-ad-creative/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ai-avatar-videos/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ai-avatar-videos/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/social-video-ads/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/social-video-ads/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/game-concepts/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/game-concepts/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/gameplay-design/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/gameplay-design/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/game-ui-ux/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Game interface / Footbridge: disclosure creates/disposes a captioned local native player"
+      ],
+      "localDownloadHrefs": [
+        "/downloads/game-ui-ux-screen-brief.txt"
+      ],
+      "representativeOracleCases": [
+        "offering-family",
+        "game-brief"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/game-ui-ux/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "game-brief",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "b536e9daa520de1d5c7fc30603dfed5a378ae16d720c1126f7175a92b26ded2c"
+          },
+          {
+            "case": "case-cover-gallery",
+            "caseStatus": "fail",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "b536e9daa520de1d5c7fc30603dfed5a378ae16d720c1126f7175a92b26ded2c"
+          },
+          {
+            "case": "case-cover-gallery",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-decf7b99/result.json",
+            "responseSHA256": "b536e9daa520de1d5c7fc30603dfed5a378ae16d720c1126f7175a92b26ded2c"
+          },
+          {
+            "case": "case-cover-gallery",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-61f9f25e/result.json",
+            "responseSHA256": "b536e9daa520de1d5c7fc30603dfed5a378ae16d720c1126f7175a92b26ded2c"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/services/game-prototypes/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/game-prototypes/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/game-development/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/game-development/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/browser-games/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/browser-games/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/mobile-games/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/mobile-games/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/game-testing/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/game-testing/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/playable-brand-experiences/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/playable-brand-experiences/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/webgl-threejs/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/webgl-threejs/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/gamification/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/gamification/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ai-chatbots/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ai-chatbots/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ai-voice-agents/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ai-voice-agents/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ai-assistants/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ai-assistants/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/business-process-automation/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/business-process-automation/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/whatsapp-automation/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/whatsapp-automation/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/whatsapp-bots/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/whatsapp-bots/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/inventory-automation/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/inventory-automation/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/ecommerce-automation/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/ecommerce-automation/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/customer-support-workflows/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/customer-support-workflows/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/services/data-synchronization/",
+      "kind": "offering",
+      "familyBehavior": "Scoped card hover, method buttons, family-only directory search/empty/reset, native FAQ and deep links to pricing/contact. Brief downloads only on designated offerings.",
+      "variant": [
+        "Base family behavior"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "offering-family"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/services/data-synchronization/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/vora/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Illustrated case cover moves relative to its container",
+        "Visible wordmark opacity transition; do not assume positional displacement",
+        "Local motion study plays on view"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-concept"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/vora/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "case-concept",
+            "caseStatus": "fail",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "3453025305f751547c9ec5b53ac0a8a4b2f135f36bb625f1e669dbfd26774e4f"
+          },
+          {
+            "case": "case-concept",
+            "caseStatus": "fail",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "3453025305f751547c9ec5b53ac0a8a4b2f135f36bb625f1e669dbfd26774e4f"
+          },
+          {
+            "case": "case-concept",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-decf7b99/result.json",
+            "responseSHA256": "3453025305f751547c9ec5b53ac0a8a4b2f135f36bb625f1e669dbfd26774e4f"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/case-studies/forme/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Illustrated case cover moves relative to its container",
+        "Visible wordmark opacity transition; do not assume positional displacement"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-concept"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/forme/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/case-studies/forme/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "ad12143315dc9addb84239dda21e3c1208eb669f96bda17ffb71706e9a1b33a3"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/case-studies/play-shift/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Illustrated case cover moves relative to its container",
+        "Local motion study plays on view"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-concept"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/play-shift/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "path:/case-studies/forme/",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "257d602d85a4c2bbc7941c169973a6a1e4083de69c9ce53f34a7a92ad201ee8d"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/case-studies/nasyrtech/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Illustrated case cover moves relative to its container"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/nasyrtech/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/orbit/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Illustrated case cover moves relative to its container",
+        "Visible wordmark opacity transition; do not assume positional displacement"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-concept"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/orbit/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/pulse/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Illustrated case cover moves relative to its container"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/pulse/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "case-cover-gallery",
+            "caseStatus": "fail",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "44a8eb6c153b46b15ddc1d4cc8630337a6c8852f408083c8df208c318ae91eca"
+          },
+          {
+            "case": "case-cover-gallery",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-decf7b99/result.json",
+            "responseSHA256": "44a8eb6c153b46b15ddc1d4cc8630337a6c8852f408083c8df208c318ae91eca"
+          },
+          {
+            "case": "case-cover-gallery",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-61f9f25e/result.json",
+            "responseSHA256": "44a8eb6c153b46b15ddc1d4cc8630337a6c8852f408083c8df208c318ae91eca"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/case-studies/relay/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Illustrated case cover moves relative to its container"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/relay/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "case-cover-gallery",
+            "caseStatus": "fail",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "bb24ba7aae44092386b73939cdf3cbf62e14e9b2798c80b62d84e69195f52ee8"
+          },
+          {
+            "case": "case-cover-gallery",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-decf7b99/result.json",
+            "responseSHA256": "bb24ba7aae44092386b73939cdf3cbf62e14e9b2798c80b62d84e69195f52ee8"
+          },
+          {
+            "case": "case-cover-gallery",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-61f9f25e/result.json",
+            "responseSHA256": "bb24ba7aae44092386b73939cdf3cbf62e14e9b2798c80b62d84e69195f52ee8"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/case-studies/signal/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Illustrated case cover moves relative to its container"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/signal/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/lumen/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Illustrated case cover moves relative to its container"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/lumen/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/kinetic/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Illustrated case cover moves relative to its container",
+        "Local motion study plays on view"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-concept"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/kinetic/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/tesla-cybertruck/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Website presentation: local walkthrough, full-image and gated live-site tabs",
+        "Separate local project film; optional 4K only where offered",
+        "Completed-source gallery: preserve frames, links and optional Game UI brief"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-media"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/tesla-cybertruck/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "case-index",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "d49428b95c6be91608f5dc97314ba0ad3a86043e198c9bcb07399b94eb81b2fb"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/case-studies/cdrc/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Website presentation: local walkthrough, full-image and gated live-site tabs",
+        "Separate local project film; optional 4K only where offered",
+        "Completed-source gallery: preserve frames, links and optional Game UI brief"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-media"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/cdrc/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "case-media",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "5cfdafc5b59cebf94ee3a54646df6606b7091366b434483b879855a46fb53b10"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/case-studies/fastestvpn/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Website presentation: local walkthrough, full-image and gated live-site tabs",
+        "Completed-source gallery: preserve frames, links and optional Game UI brief"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-media"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/fastestvpn/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/zoox/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Website presentation: local walkthrough, full-image and gated live-site tabs",
+        "Completed-source gallery: preserve frames, links and optional Game UI brief"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-media"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/zoox/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/boddle/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Completed-source gallery: preserve frames, links and optional Game UI brief",
+        "Static source capture must not parallax"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/boddle/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "case-cover-gallery",
+            "caseStatus": "fail",
+            "receipt": "runs/reference-visitor-ab89ba58/result.json",
+            "responseSHA256": "d1a3a8453a98223b00bfcd1075ca851fa91c15b1d4e1c316a80eb9198f8814c8"
+          },
+          {
+            "case": "case-cover-gallery",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-decf7b99/result.json",
+            "responseSHA256": "d1a3a8453a98223b00bfcd1075ca851fa91c15b1d4e1c316a80eb9198f8814c8"
+          },
+          {
+            "case": "case-cover-gallery",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-61f9f25e/result.json",
+            "responseSHA256": "d1a3a8453a98223b00bfcd1075ca851fa91c15b1d4e1c316a80eb9198f8814c8"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/case-studies/cobra-kai/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Completed-source gallery: preserve frames, links and optional Game UI brief",
+        "Static source capture must not parallax"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/cobra-kai/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/whatsapp-workflow/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Static source capture must not parallax",
+        "Five synthetic stages / next / replay; no external send"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-workflows"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/whatsapp-workflow/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "case-workflows",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "0238e120bcd5f8268d212b6620ac755be9d38c6984ba9fe6c701aafa00a4856d"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/case-studies/email-outreach/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Static source capture must not parallax",
+        "Five synthetic stages / next / replay; no external send"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-workflows"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/email-outreach/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "case-workflows",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "b5130dc19f4aac1a6a7903b97425ab02c7a94c2cbec93afa925b67be5c7c64cb"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/case-studies/animation-cashopera/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Provider film: off until explicit play; iframe creation/close only (provider traffic is blocked)"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-film-gate"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/animation-cashopera/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/animation-petlea/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Provider film: off until explicit play; iframe creation/close only (provider traffic is blocked)"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-film-gate"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/animation-petlea/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/animation-philips/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Provider film: off until explicit play; iframe creation/close only (provider traffic is blocked)"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-film-gate"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/animation-philips/"
+      ],
+      "directBrowserDocuments": {
+        "reference": [
+          {
+            "case": "case-film-gate",
+            "caseStatus": "pass",
+            "receipt": "runs/reference-visitor-38e15c42/result.json",
+            "responseSHA256": "fea262e890c0900818c590181ec8da03d717256776bfe04318f411cbebd2896c"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/case-studies/animation-quality-homes/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Provider film: off until explicit play; iframe creation/close only (provider traffic is blocked)"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-film-gate"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/animation-quality-homes/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/animation-mediaone/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Provider film: off until explicit play; iframe creation/close only (provider traffic is blocked)"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-film-gate"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/animation-mediaone/"
+      ],
+      "directBrowserDocuments": {}
+    },
+    {
+      "path": "/case-studies/animation-straightsource/",
+      "kind": "case",
+      "familyBehavior": "Case narrative/rolling text, focusable links to related disciplines and next case. Inspect variant below before expecting a gallery, media, identity, or simulator.",
+      "variant": [
+        "Provider film: off until explicit play; iframe creation/close only (provider traffic is blocked)"
+      ],
+      "localDownloadHrefs": [],
+      "representativeOracleCases": [
+        "case-cover-gallery",
+        "case-film-gate"
+      ],
+      "perPathReplay": [
+        "--paths",
+        "/case-studies/animation-straightsource/"
+      ],
+      "directBrowserDocuments": {}
+    }
+  ],
+  "unknown404": {
+    "reference": [
+      {
+        "case": "not-found",
+        "caseStatus": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "responseSHA256": "472fcf46036737e02e9cc101cfcb1884b16a12bc08730a550daa2e5cbffa2299"
+      }
+    ],
+    "interim": []
+  },
+  "uncheckedKinds": []
+}

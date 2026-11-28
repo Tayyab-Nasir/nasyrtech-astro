@@ -1,0 +1,1240 @@
+{
+  "mode": "unit",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.EXE",
+    "mutation-tests.mjs",
+    "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\reference\\92e3337\\.sites-runtime\\reference-qa\\stash\\71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5\\dist\\client",
+    "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\site\\.astro-local\\656fd9cc-ab91-42aa-98fb-dfa07f65c707\\package\\client",
+    "patched"
+  ],
+  "exit": 1,
+  "source": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+  "originalPackage": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "candidatePackage": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+  "baseVerifierBlob": "9d94fa615ea58a74666136be24941bbb27552bcf",
+  "elapsedSeconds": 8.297,
+  "scratchBytesExcludingReadOnlyJunctions": 142757,
+  "stderr": "",
+  "matrix": {
+    "mode": "patched",
+    "expectationMismatches": 8,
+    "results": [
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "unmodified package",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "renamed head sheets / different directory",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "unconditional screen stylesheet",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "order-preserving split of ordinary sheets",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "split base after mobile rule clobbers stacking",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { grid-template-columns } at 760px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "wrongFile",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "missingFile",
+        "expected": false,
+        "observed": false,
+        "reason": "missing local sheet: /missing.css"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "preload",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "print",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "printSwappedByJS",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "disabled",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "alternate",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "external",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "noscriptOnly",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "template",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "comment",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "script",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "jsPlusNoscript",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "body-only link",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "irrelevant local CSS at correct href",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "completed-projects-only CSS at correct href",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "print-only CSS contents",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "wrong selector, right property",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { display } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "missing desktop grid display",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { display } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "wrong desktop columns",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { grid-template-columns } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "missing mobile stacking",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { grid-template-columns } at 760px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "mobile step controls lose their two columns",
+        "expected": false,
+        "observed": true
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "preview art selector no longer matches the shipped image",
+        "expected": false,
+        "observed": true
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "responsive breakpoint changed to 700px",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { grid-template-columns } at 760px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "responsive breakpoint changed to 800px",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { grid-template-columns } at 761px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "wrong cover object fit",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "lost shared cover ratio",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture { aspect-ratio } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "later same-selector clobber",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { display } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "critical capture important flag removed",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { transform } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "missing workflow element from prerender",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: missing initial .workflow-stage element"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "lost media rules on a specific route",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "whatsapp-workflow",
+        "name": "oracle",
+        "htmlSHA256": "0238e120bcd5f8268d212b6620ac755be9d38c6984ba9fe6c701aafa00a4856d",
+        "initialHead": [
+          "<link rel=\"stylesheet\" crossorigin href=\"/assets/index-DCHmJTcb.css\">",
+          "<link rel=\"stylesheet\" href=\"/assets/InnerPages-B0a_8M0r.css\" />"
+        ],
+        "styles": [
+          {
+            "href": "/assets/index-DCHmJTcb.css",
+            "sha256": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+            "bytes": 145549
+          },
+          {
+            "href": "/assets/InnerPages-B0a_8M0r.css",
+            "sha256": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+            "bytes": 49785
+          }
+        ]
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "unmodified package",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "renamed head sheets / different directory",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "unconditional screen stylesheet",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "order-preserving split of ordinary sheets",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "split base after mobile rule clobbers stacking",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { grid-template-columns } at 760px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "wrongFile",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "missingFile",
+        "expected": false,
+        "observed": false,
+        "reason": "missing local sheet: /missing.css"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "preload",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "print",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "printSwappedByJS",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "disabled",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "alternate",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "external",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "noscriptOnly",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "template",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "comment",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "script",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "jsPlusNoscript",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "body-only link",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "irrelevant local CSS at correct href",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "completed-projects-only CSS at correct href",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "print-only CSS contents",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "wrong selector, right property",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { display } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "missing desktop grid display",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { display } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "wrong desktop columns",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { grid-template-columns } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "missing mobile stacking",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { grid-template-columns } at 760px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "mobile step controls lose their two columns",
+        "expected": false,
+        "observed": true
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "preview art selector no longer matches the shipped image",
+        "expected": false,
+        "observed": true
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "responsive breakpoint changed to 700px",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { grid-template-columns } at 760px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "responsive breakpoint changed to 800px",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { grid-template-columns } at 761px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "wrong cover object fit",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "lost shared cover ratio",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture { aspect-ratio } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "later same-selector clobber",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { display } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "critical capture important flag removed",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { transform } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "missing workflow element from prerender",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: missing initial .workflow-stage element"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "lost media rules on a specific route",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "original",
+        "slug": "email-outreach",
+        "name": "oracle",
+        "htmlSHA256": "b5130dc19f4aac1a6a7903b97425ab02c7a94c2cbec93afa925b67be5c7c64cb",
+        "initialHead": [
+          "<link rel=\"stylesheet\" crossorigin href=\"/assets/index-DCHmJTcb.css\">",
+          "<link rel=\"stylesheet\" href=\"/assets/InnerPages-B0a_8M0r.css\" />"
+        ],
+        "styles": [
+          {
+            "href": "/assets/index-DCHmJTcb.css",
+            "sha256": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+            "bytes": 145549
+          },
+          {
+            "href": "/assets/InnerPages-B0a_8M0r.css",
+            "sha256": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+            "bytes": 49785
+          }
+        ]
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "unmodified package",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "renamed head sheets / different directory",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "unconditional screen stylesheet",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "order-preserving split of ordinary sheets",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "split base after mobile rule clobbers stacking",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { grid-template-columns } at 760px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "wrongFile",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "missingFile",
+        "expected": false,
+        "observed": false,
+        "reason": "missing local sheet: /missing.css"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "preload",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "print",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "printSwappedByJS",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "disabled",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "alternate",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "external",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "noscriptOnly",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "template",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "comment",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "script",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "jsPlusNoscript",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "body-only link",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "irrelevant local CSS at correct href",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "completed-projects-only CSS at correct href",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "print-only CSS contents",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "wrong selector, right property",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { display } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "missing desktop grid display",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { display } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "wrong desktop columns",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { grid-template-columns } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "missing mobile stacking",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { grid-template-columns } at 760px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "mobile step controls lose their two columns",
+        "expected": false,
+        "observed": true
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "preview art selector no longer matches the shipped image",
+        "expected": false,
+        "observed": true
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "responsive breakpoint changed to 700px",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { grid-template-columns } at 760px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "responsive breakpoint changed to 800px",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { grid-template-columns } at 761px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "wrong cover object fit",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "lost shared cover ratio",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture { aspect-ratio } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "later same-selector clobber",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .workflow-layout { display } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "critical capture important flag removed",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { transform } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "missing workflow element from prerender",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: missing initial .workflow-stage element"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "lost media rules on a specific route",
+        "expected": false,
+        "observed": false,
+        "reason": "whatsapp-workflow: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "whatsapp-workflow",
+        "name": "oracle",
+        "htmlSHA256": "867aa6be2529256f06eee9a1d8a5e7113955b0aaa1bdd8a03e697c4aface44f8",
+        "initialHead": [
+          "<link rel=\"stylesheet\" href=\"/assets/common-DCHmJTcb.css\">",
+          "<link rel=\"stylesheet\" href=\"/assets/inner-B0a_8M0r.css\">"
+        ],
+        "styles": [
+          {
+            "href": "/assets/common-DCHmJTcb.css",
+            "sha256": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+            "bytes": 145549
+          },
+          {
+            "href": "/assets/inner-B0a_8M0r.css",
+            "sha256": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+            "bytes": 49785
+          }
+        ]
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "unmodified package",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "renamed head sheets / different directory",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "unconditional screen stylesheet",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "order-preserving split of ordinary sheets",
+        "expected": true,
+        "observed": true
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "split base after mobile rule clobbers stacking",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { grid-template-columns } at 760px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "wrongFile",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "missingFile",
+        "expected": false,
+        "observed": false,
+        "reason": "missing local sheet: /missing.css"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "preload",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "print",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "printSwappedByJS",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "disabled",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "alternate",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "external",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "noscriptOnly",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "template",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "comment",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "script",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "jsPlusNoscript",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "body-only link",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "irrelevant local CSS at correct href",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "completed-projects-only CSS at correct href",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "print-only CSS contents",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "wrong selector, right property",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { display } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "missing desktop grid display",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { display } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "wrong desktop columns",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { grid-template-columns } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "missing mobile stacking",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { grid-template-columns } at 760px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "mobile step controls lose their two columns",
+        "expected": false,
+        "observed": true
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "preview art selector no longer matches the shipped image",
+        "expected": false,
+        "observed": true
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "responsive breakpoint changed to 700px",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { grid-template-columns } at 760px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "responsive breakpoint changed to 800px",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { grid-template-columns } at 761px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "wrong cover object fit",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "lost shared cover ratio",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture { aspect-ratio } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "later same-selector clobber",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .workflow-layout { display } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "critical capture important flag removed",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { transform } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "missing workflow element from prerender",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: missing initial .workflow-stage element"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "lost media rules on a specific route",
+        "expected": false,
+        "observed": false,
+        "reason": "email-outreach: .inner-image-stage.is-site-capture img { object-fit } at 1440px (default head)"
+      },
+      {
+        "package": "astro",
+        "slug": "email-outreach",
+        "name": "oracle",
+        "htmlSHA256": "81c80e49bc5a87938fb0a679cb18373c7b72312058d3477ac0360a22136d6692",
+        "initialHead": [
+          "<link rel=\"stylesheet\" href=\"/assets/common-DCHmJTcb.css\">",
+          "<link rel=\"stylesheet\" href=\"/assets/inner-B0a_8M0r.css\">"
+        ],
+        "styles": [
+          {
+            "href": "/assets/common-DCHmJTcb.css",
+            "sha256": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+            "bytes": 145549
+          },
+          {
+            "href": "/assets/inner-B0a_8M0r.css",
+            "sha256": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+            "bytes": 49785
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "utc": "2026-11-28T13:10:45.389096+00:00",
+  "target": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "receiptBuildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+  "volumes": [
+    {
+      "driveRoots": [
+        "C:\\"
+      ],
+      "directoryMounts": 0,
+      "readOnly": false,
+      "availableToCaller": 1589121024,
+      "clusterBytes": 4096
+    }
+  ],
+  "otherLocalVolumesWithoutMountPath": 3,
+  "correctedLockCanonicalSha256": "25e9bfdea1ee8afec205988c5fc83c87080cdc2809a7792f6881800b75b0531b",
+  "cacheIndexMatched": 669,
+  "cacheIndexEligible": 671,
+  "priorOwnedCharge": 547739715,
+  "currentCap": 891289600,
+  "reserve": 1342177280,
+  "capRemainingAtPriorGate": 343549885,
+  "usableAboveReserveNow": 246943744,
+  "effectiveAtMost": 246943744,
+  "minimumNonoptionalTar": 416253010,
+  "defaultTar": 829770201,
+  "outputParts": {
+    "client": {
+      "files": 949,
+      "logicalBytes": 193902787,
+      "clusterRoundedBytes": 196182016
+    },
+    "migrations": {
+      "files": 11,
+      "logicalBytes": 4385,
+      "clusterRoundedBytes": 45056
+    },
+    "worker": {
+      "files": 1,
+      "logicalBytes": 337922,
+      "clusterRoundedBytes": 339968
+    },
+    "config": {
+      "files": 1,
+      "logicalBytes": 1218,
+      "clusterRoundedBytes": 4096
+    },
+    "receipt": {
+      "files": 1,
+      "logicalBytes": 1311,
+      "clusterRoundedBytes": 4096
+    }
+  },
+  "outputLogical": 194247623,
+  "outputClusterRounded": 196575232,
+  "defaultPlusIsolatedOutputLogical": 1024017824,
+  "twoLargestTar": 203280614,
+  "allocationAndLifecycleAllowance": 207618048,
+  "temporaryAllowance": 203423744,
+  "revisionAndEvidenceAllowance": 33554432,
+  "newWritesPlanningPeak": 1470941657,
+  "totalIncludingPriorCharge": 2018681372,
+  "suggestedTotalGrant": 2080374784,
+  "increaseOver850": 1189085184,
+  "newWritesAtRoundedGrant": 1532635069,
+  "targetFreeWithExistingCheckout": 2874812349,
+  "extraFreeNeededNow": 1285691325,
+  "decision": "HOLD"
+}

@@ -1,0 +1,30 @@
+{
+  "at_utc": "2026-11-28T05:59:17+00:00",
+  "executed_original_build_stages": [
+    "tsc -b",
+    "tsc -p tsconfig.server.json",
+    "vite build",
+    "node scripts/prerender.mjs",
+    "node scripts/verify-release-secrets.mjs"
+  ],
+  "original_build_log_process": "proc_7d3ee915f32d",
+  "original_build_exit_code": 0,
+  "prerender_stdout": "Pre-rendered 178 pages and a 404 document; 7 service categories, 81 offerings.",
+  "final_sealed_tree_original_release_secret_gate_exit_code": 0,
+  "package_sha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "source_tracked_input_blobs": {
+    "package.json": "5b37c7956928a40daf34982c15c7883aa23c255c",
+    "package-lock.json": "8f3aa69ec80aa3ff256ae8a355cb03c70aed497e",
+    "vite.config.ts": "abbbdffa262d7cf3e2ee5868130fc140e0b6c5d0",
+    "scripts/vite/sites-vite-plugin.ts": "2ece1b96530b40a7ea4981e6341b52771a07813e",
+    ".openai/hosting.json": "fd9d4b33b2b411de2455fcf90955ba1295c53fd5",
+    "worker/index.ts": "9bc20bef63ea8acff5d418129b8f4545fa62fe8b",
+    "scripts/prerender.mjs": "f4e8d02933b5f9e589654d92a2f4078f8f9ea273",
+    "scripts/verify-release-secrets.mjs": "9ec16b7895c4563a8b66f7b1168a3b5edd392d62"
+  },
+  "upstream_git_blob_ids_identical": true,
+  "missing_worker_or_vite_inputs": [],
+  "stub_inputs": [],
+  "release_line_endings_receipt": "packaging-inputs.json",
+  "historical_evidence_or_migration_app_written": false
+}

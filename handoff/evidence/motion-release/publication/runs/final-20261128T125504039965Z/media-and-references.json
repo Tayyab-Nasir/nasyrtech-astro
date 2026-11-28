@@ -1,0 +1,1786 @@
+{
+ "assetCoverage": {
+  "assets/AboutSection.Bqzqjg2L.js": [
+   "literal-js-import"
+  ],
+  "assets/ArrowDown.es.BfzRsFBv.js": [
+   "literal-js-import"
+  ],
+  "assets/ArrowRight.es.6sra8Vib.js": [
+   "literal-js-import"
+  ],
+  "assets/ArrowUpRight.es.DGbHz0XD.js": [
+   "literal-js-import"
+  ],
+  "assets/AssistantLauncher.C3xz1Rfh.js": [
+   "literal-js-import"
+  ],
+  "assets/AssistantPanel.z9d_rofZ.js": [
+   "literal-js-import"
+  ],
+  "assets/Asterisk.es.x4-N5xj_.js": [
+   "literal-js-import"
+  ],
+  "assets/AtlasViewport.DxtFjFVZ.js": [
+   "literal-js-import"
+  ],
+  "assets/BrandDepthScene.BHAI0RQZ.js": [
+   "literal-js-import"
+  ],
+  "assets/BrandLogo.Dn-8dkqn.js": [
+   "literal-js-import"
+  ],
+  "assets/CaseStudies.D3w6lMtY.js": [
+   "literal-js-import"
+  ],
+  "assets/Check.es.B2U9_RON.js": [
+   "literal-js-import"
+  ],
+  "assets/ContactIsland.BmYVwMZN.js": [
+   "component-url"
+  ],
+  "assets/DownloadSimple.es.HLTdT31A.js": [
+   "literal-js-import"
+  ],
+  "assets/FAQSection.BeaWkR02.js": [
+   "literal-js-import"
+  ],
+  "assets/FilmStrip.es.D-kTJfg8.js": [
+   "literal-js-import"
+  ],
+  "assets/IconBase.es.dHuRJMxx.js": [
+   "literal-js-import"
+  ],
+  "assets/InteractiveBrand.BrsDwMMV.js": [
+   "literal-js-import"
+  ],
+  "assets/MotionConfigContext.KopeCb-k.js": [
+   "literal-js-import"
+  ],
+  "assets/MotionPreference.BMyqIMJs.js": [
+   "literal-js-import"
+  ],
+  "assets/Pause.es.CfzOm7sn.js": [
+   "literal-js-import"
+  ],
+  "assets/PenNib.es.BQM9D_qy.js": [
+   "literal-js-import"
+  ],
+  "assets/PhysicsControl.pA3hK65P.js": [
+   "literal-js-import"
+  ],
+  "assets/PixelReveal.CP--pyHq.js": [
+   "literal-js-import"
+  ],
+  "assets/Play.es.KjGWWKBW.js": [
+   "literal-js-import"
+  ],
+  "assets/Plus.es.DCSlAlCN.js": [
+   "literal-js-import"
+  ],
+  "assets/PricingIsland.DRWTOVKW.js": [
+   "component-url"
+  ],
+  "assets/ProcessSection.BMU_Joui.js": [
+   "literal-js-import"
+  ],
+  "assets/ScrollSignature.DWSamNW9.js": [
+   "literal-js-import"
+  ],
+  "assets/ScrollTrigger.ak1EnQU5.js": [
+   "literal-js-import"
+  ],
+  "assets/ServicesGallery.D6AKwxXf.js": [
+   "literal-js-import"
+  ],
+  "assets/Site.astro_astro_type_script_index_0_lang.C-wn5GIz.js": [
+   "head-asset",
+   "literal-js-import"
+  ],
+  "assets/SiteAnalytics.CbMQUqRK.js": [
+   "literal-js-import"
+  ],
+  "assets/StudioAtlas.CwdnzKVQ.js": [
+   "literal-js-import"
+  ],
+  "assets/WordMotion.CGbpFdly.js": [
+   "literal-js-import"
+  ],
+  "assets/WorkflowWorksheet.miIEWGpr.js": [
+   "literal-js-import"
+  ],
+  "assets/WorksheetIsland.CxkHs8aB.js": [
+   "component-url"
+  ],
+  "assets/X.es.D2K6gymP.js": [
+   "literal-js-import"
+  ],
+  "assets/analytics-choice.z_NPeNQQ.js": [
+   "literal-js-import"
+  ],
+  "assets/archivo-latin-ext-wght-normal-C4zznr8T.woff2": [
+   "css:url"
+  ],
+  "assets/archivo-latin-wght-normal-E0tuGl4L.woff2": [
+   "css:url",
+   "head-asset"
+  ],
+  "assets/archivo-vietnamese-wght-normal-XAtsl5Q_.woff2": [
+   "css:url"
+  ],
+  "assets/caveat-cyrillic-ext-wght-normal-DiMfzA-V.woff2": [
+   "css:url"
+  ],
+  "assets/caveat-cyrillic-wght-normal-D5lnP6kL.woff2": [
+   "css:url"
+  ],
+  "assets/caveat-latin-ext-wght-normal-Byk3UhVp.woff2": [
+   "css:url"
+  ],
+  "assets/caveat-latin-wght-normal-C1hSzPvX.woff2": [
+   "css:url"
+  ],
+  "assets/client.DbS_d84l.js": [
+   "renderer-url"
+  ],
+  "assets/client.K5cchFx9.js": [
+   "literal-js-import"
+  ],
+  "assets/common-DCHmJTcb.css": [
+   "head-asset"
+  ],
+  "assets/contexts.Dar-H8AN.js": [
+   "literal-js-import"
+  ],
+  "assets/follow-value.D64KqU_s.js": [
+   "literal-js-import"
+  ],
+  "assets/home-hero.C6xNnkpS.js": [
+   "literal-js-import"
+  ],
+  "assets/home-ticker.CyyCS1oG.js": [
+   "literal-js-import"
+  ],
+  "assets/home.DqoTEus6.js": [
+   "literal-js-import"
+  ],
+  "assets/index.-4hfosYv.js": [
+   "literal-js-import"
+  ],
+  "assets/index.4EdP6w_Y.js": [
+   "literal-js-import"
+  ],
+  "assets/index.7OC5HNn7.js": [
+   "literal-js-import"
+  ],
+  "assets/index.BsoU9Evy.js": [
+   "literal-js-import"
+  ],
+  "assets/index.C6tpatm1.js": [
+   "literal-js-import"
+  ],
+  "assets/index.DsUcIO36.js": [
+   "literal-js-import"
+  ],
+  "assets/index.Dxc6DlyU.js": [
+   "literal-js-import"
+  ],
+  "assets/index.xgxdCp6f.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-B0a_8M0r.css": [
+   "head-asset"
+  ],
+  "assets/inner-area-atlas.CiWAuiIu.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-art.BJ4C6L2q.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-capability.DW-ZuYLJ.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-city-directory.Dawx4JfC.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-concept.CM5ct1n_.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-directory.BJNAvWDb.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-exhibition.BZufY1qM.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-film.D-Tp8R3i.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-gallery.BVbZa9Au.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-game-watch.Cp4NHjSe.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-location-motion.DS5mAnGb.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-markets.DJXtiX-k.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-method.Bj4jXEDs.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-photo.DEETSnWr.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-portfolio-piece.CnXPD4iW.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-project-media-client.CbYKKBIN.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-scope.CyVW9eFm.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-standard-faq.BcrNyWRt.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-toronto.CblLWkuB.js": [
+   "literal-js-import"
+  ],
+  "assets/inner-use-case.q32YlIQ7.js": [
+   "literal-js-import"
+  ],
+  "assets/inner.UORTprmf.js": [
+   "literal-js-import"
+  ],
+  "assets/is-motion-value.zBIrZSiw.js": [
+   "literal-js-import"
+  ],
+  "assets/is-svg-element.B0PkITnD.js": [
+   "literal-js-import"
+  ],
+  "assets/jsx-runtime.u17CrQMm.js": [
+   "literal-js-import"
+  ],
+  "assets/location-flat-map.Ckq8FY3f.js": [
+   "literal-js-import"
+  ],
+  "assets/location-globe.DsJrCiQm.js": [
+   "literal-js-import"
+  ],
+  "assets/market-index.QeiyfnIJ.js": [
+   "literal-js-import"
+  ],
+  "assets/pricing-data.DQi84Pu4.js": [
+   "literal-js-import"
+  ],
+  "assets/privacy-controls.C2ZL-BfX.js": [
+   "literal-js-import"
+  ],
+  "assets/project-context-2031ec88463bdd21.js": [
+   "head-asset"
+  ],
+  "assets/project-market-links.DI6NiIq3.js": [
+   "literal-js-import"
+  ],
+  "assets/project-navigation.BxSUfDZd.js": [
+   "literal-js-import"
+  ],
+  "assets/proxy.CS1BWkbl.js": [
+   "literal-js-import"
+  ],
+  "assets/resolve-elements.BlN7eZ-A.js": [
+   "literal-js-import"
+  ],
+  "assets/resolve-transition.BRWD_pRL.js": [
+   "literal-js-import"
+  ],
+  "assets/routes.Fd8T40Et.js": [
+   "literal-js-import"
+  ],
+  "assets/service-offerings.D6YgItPP.js": [
+   "literal-js-import"
+  ],
+  "assets/shell-engine.DY5AzsDx.js": [
+   "literal-js-import"
+  ],
+  "assets/shell-intro.D4TvpbPy.js": [
+   "literal-js-import"
+  ],
+  "assets/shell-pointer.7F3hISV8.js": [
+   "literal-js-import"
+  ],
+  "assets/shell-still.DdYj6ZwF.js": [
+   "literal-js-import"
+  ],
+  "assets/shell-timeline.ByjD0ii0.js": [
+   "literal-js-import"
+  ],
+  "assets/single-value.W6Q679lc.js": [
+   "literal-js-import"
+  ],
+  "assets/state.Gp_nrPdS.js": [
+   "literal-js-import"
+  ],
+  "assets/studio-locations.NflKTSHb.js": [
+   "literal-js-import"
+  ],
+  "assets/surface-react.OWKVYGbA.js": [
+   "literal-js-import"
+  ],
+  "assets/three.module.OVSDvS2o.js": [
+   "literal-js-import"
+  ],
+  "assets/use-in-view.BNG0ITRi.js": [
+   "literal-js-import"
+  ],
+  "assets/use-motion-value.DFM_5y6d.js": [
+   "literal-js-import"
+  ],
+  "assets/use-scroll.XBjlR3rQ.js": [
+   "literal-js-import"
+  ],
+  "assets/use-spring.AOpzfFbs.js": [
+   "literal-js-import"
+  ],
+  "assets/workflow-campaign.nLVQhSUJ.js": [
+   "literal-js-import"
+  ],
+  "assets/workflow-worksheet.CWIKUXFW.js": [
+   "literal-js-import"
+  ],
+  "assets/worksheet-events.D0mA_XD7.js": [
+   "literal-js-import"
+  ],
+  "downloads/game-hud-state-matrix.csv": [
+   "anchor/download"
+  ],
+  "downloads/game-ui-ux-screen-brief.txt": [
+   "anchor/download"
+  ],
+  "downloads/regional-launch-brief.txt": [
+   "anchor/download"
+  ],
+  "downloads/sports-club-website-one-program-test.xlsx": [
+   "anchor/download"
+  ],
+  "downloads/toronto-reconciliation-production-brief.txt": [
+   "anchor/download"
+  ],
+  "downloads/website-redesign-brief.txt": [
+   "anchor/download"
+  ],
+  "downloads/website-redesign-url-map.csv": [
+   "anchor/download"
+  ],
+  "downloads/workflow-pilot-scorecard.csv": [
+   "anchor/download"
+  ],
+  "favicon.svg": [
+   "head-asset"
+  ],
+  "fonts/archivo-latin-wght-normal.woff2": [
+   "css:url"
+  ],
+  "images/ambient/footer-poster.webp": [
+   "img:src"
+  ],
+  "images/ambient/hero-poster.webp": [
+   "head-asset",
+   "img:src"
+  ],
+  "images/generated/animation-1440.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/generated/animation-2560.webp": [
+   "img:srcset"
+  ],
+  "images/generated/animation-3840.webp": [
+   "img:srcset"
+  ],
+  "images/generated/animation-720.webp": [
+   "img:srcset"
+  ],
+  "images/generated/brandkit-1440.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/generated/brandkit-2560.webp": [
+   "img:srcset"
+  ],
+  "images/generated/brandkit-3840.webp": [
+   "img:srcset"
+  ],
+  "images/generated/brandkit-720.webp": [
+   "img:srcset"
+  ],
+  "images/generated/forme-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/generated/forme-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/forme-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/forme-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/kinetic-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "video:poster"
+  ],
+  "images/generated/kinetic-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/kinetic-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/kinetic-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/lumen-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/generated/lumen-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/lumen-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/lumen-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-merch-1440.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-merch-2560.webp": [
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-merch-3840.webp": [
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-merch-720.webp": [
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-packaging-1440.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-packaging-2560.webp": [
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-packaging-3840.webp": [
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-packaging-720.webp": [
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-stationery-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/generated/nasyrtech-stationery-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-stationery-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-stationery-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-studio-1440.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-studio-2560.webp": [
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-studio-3840.webp": [
+   "img:srcset"
+  ],
+  "images/generated/nasyrtech-studio-720.webp": [
+   "img:srcset"
+  ],
+  "images/generated/orbit-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/generated/orbit-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/orbit-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/orbit-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/play-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/generated/play-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/play-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/play-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/pulse-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/generated/pulse-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/pulse-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/pulse-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/relay-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/generated/relay-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/relay-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/relay-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/signal-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/generated/signal-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/signal-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/signal-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/studio-1440.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/generated/studio-2560.webp": [
+   "img:srcset"
+  ],
+  "images/generated/studio-3840.webp": [
+   "img:srcset"
+  ],
+  "images/generated/studio-720.webp": [
+   "img:srcset"
+  ],
+  "images/generated/vora-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "video:poster"
+  ],
+  "images/generated/vora-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/vora-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/generated/vora-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/identities/forme-white.svg": [
+   "head-asset",
+   "img:src"
+  ],
+  "images/identities/orbit-white.svg": [
+   "head-asset",
+   "img:src"
+  ],
+  "images/identities/vora-white.svg": [
+   "head-asset",
+   "img:src"
+  ],
+  "images/locations/brooklyn-1200.webp": [
+   "img:srcset"
+  ],
+  "images/locations/brooklyn-640.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/locations/dubai-1200.webp": [
+   "img:srcset"
+  ],
+  "images/locations/dubai-640.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/locations/globe-poster-320.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/locations/globe-poster-480.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/locations/globe-poster-512.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/locations/globe-poster-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/locations/globe-poster.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset"
+  ],
+  "images/locations/sheridan-1200.webp": [
+   "img:srcset"
+  ],
+  "images/locations/sheridan-640.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/locations/toronto-1200.webp": [
+   "img:srcset"
+  ],
+  "images/locations/toronto-640.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/locations/world-land.svg": [
+   "css:url"
+  ],
+  "images/markets/abu-dhabi-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/abu-dhabi-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/austin-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/austin-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/austin-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/bangkok-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/bangkok-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/birmingham-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/birmingham-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/boston-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/boston-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/boston-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/brisbane-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/brisbane-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/calgary-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/calgary-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/chicago-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/chicago-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/chicago-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/dallas-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/dallas-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/dallas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/denver-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/denver-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/denver-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/doha-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/doha-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/dubai-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/dubai-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/dubai-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/edinburgh-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/edinburgh-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/george-town-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/george-town-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/ho-chi-minh-city-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/ho-chi-minh-city-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/houston-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/houston-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/houston-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/jakarta-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/jakarta-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/jeddah-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/jeddah-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/kuala-lumpur-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/kuala-lumpur-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/kuwait-city-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/kuwait-city-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/london-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/london-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/london-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/los-angeles-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/los-angeles-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/los-angeles-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/manama-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/manama-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/manchester-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/manchester-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/manila-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/manila-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/melbourne-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/melbourne-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/miami-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/miami-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/miami-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/montreal-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/montreal-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/muscat-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/muscat-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/new-york-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/new-york-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/new-york-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/ottawa-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/ottawa-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/perth-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/perth-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/riyadh-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/riyadh-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/san-francisco-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/san-francisco-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/san-francisco-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/seattle-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/seattle-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/seattle-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/service-areas-globe.webp": [
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/sheridan-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/sheridan-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/sheridan-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/singapore-atlas-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/singapore-atlas.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/sydney-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/sydney-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/sydney-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/toronto-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/toronto-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/toronto-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/toronto-reconciliation-poster.webp": [
+   "img:src"
+  ],
+  "images/markets/vancouver-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/vancouver-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/vancouver-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/washington-dc-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/markets/washington-dc-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/markets/washington-dc-800.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/nasyrtech-locations.png": [
+   "og:image",
+   "twitter:image"
+  ],
+  "images/nasyrtech-logo-mask.webp": [
+   "image:href"
+  ],
+  "images/projects/boddle-game-1029.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/boddle-game-640.webp": [
+   "img:srcset"
+  ],
+  "images/projects/boddle-game-960.webp": [
+   "img:srcset"
+  ],
+  "images/projects/boddle-hero-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/boddle-hero-800.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/boddle-world-1200.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/boddle-world-640.webp": [
+   "img:srcset"
+  ],
+  "images/projects/boddle-world-960.webp": [
+   "img:srcset"
+  ],
+  "images/projects/cdrc-film-1440.webp": [
+   "video:poster"
+  ],
+  "images/projects/cdrc-identity-400.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/cdrc-interior-1440.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/cdrc-interior-1500.webp": [
+   "img:srcset"
+  ],
+  "images/projects/cdrc-interior-640.webp": [
+   "img:srcset"
+  ],
+  "images/projects/cdrc-web-1265.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/cdrc-web-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/cdrc-web-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/cdrc-work-1265.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/cdrc-work-640.webp": [
+   "img:srcset"
+  ],
+  "images/projects/cobra-kai-game-1440.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/cobra-kai-game-2500.webp": [
+   "img:srcset"
+  ],
+  "images/projects/cobra-kai-game-640.webp": [
+   "img:srcset"
+  ],
+  "images/projects/cobra-kai-game-960.webp": [
+   "img:srcset"
+  ],
+  "images/projects/cobra-kai-hero-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/cobra-kai-hero-1920.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/cobra-kai-hero-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/cobra-kai-hero-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/cybertruck-detail-1440.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/cybertruck-detail-2560.webp": [
+   "img:srcset"
+  ],
+  "images/projects/cybertruck-detail-2752.webp": [
+   "img:srcset"
+  ],
+  "images/projects/cybertruck-detail-640.webp": [
+   "img:srcset"
+  ],
+  "images/projects/cybertruck-film-1440.webp": [
+   "video:poster"
+  ],
+  "images/projects/cybertruck-scroll-1265.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/cybertruck-scroll-640.webp": [
+   "img:srcset"
+  ],
+  "images/projects/cybertruck-web-1265.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/cybertruck-web-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/cybertruck-web-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/email-outreach-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/email-outreach-1672.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/email-outreach-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/email-outreach-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/fastestvpn-app-389.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/fastestvpn-devices-626.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/fastestvpn-web-1265.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/fastestvpn-web-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/fastestvpn-web-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/film-cashopera-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/film-cashopera-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/film-cashopera-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/film-mediaone-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/film-mediaone-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/film-mediaone-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/film-petlea-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/film-petlea-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/film-petlea-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/film-philips-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/film-philips-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/film-philips-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/film-quality-homes-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/film-quality-homes-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/film-quality-homes-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/film-straightsource-1280.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/film-straightsource-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/film-straightsource-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/whatsapp-workflow-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/whatsapp-workflow-1672.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/whatsapp-workflow-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/whatsapp-workflow-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/zoox-app-1-333.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/zoox-app-2-333.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/zoox-app-3-333.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/zoox-ride-1440.webp": [
+   "img:src",
+   "img:srcset"
+  ],
+  "images/projects/zoox-ride-3840.webp": [
+   "img:srcset"
+  ],
+  "images/projects/zoox-ride-640.webp": [
+   "img:srcset"
+  ],
+  "images/projects/zoox-ride-960.webp": [
+   "img:srcset"
+  ],
+  "images/projects/zoox-web-1265.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/projects/zoox-web-640.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/projects/zoox-web-960.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/resources/choose-first-workflow.webp": [
+   "head-asset",
+   "img:src",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/resources/enquiry-handoff.webp": [
+   "head-asset",
+   "img:src",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/resources/explainer-brief.webp": [
+   "head-asset",
+   "img:src",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/resources/game-hud-handoff.webp": [
+   "head-asset",
+   "img:src",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/resources/regional-launch-checklist.webp": [
+   "head-asset",
+   "img:src",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/resources/sales-meeting.webp": [
+   "head-asset",
+   "img:src",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/resources/sports-club-cover.webp": [
+   "head-asset",
+   "img:src",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/resources/tourism-website.webp": [
+   "head-asset",
+   "img:src",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/resources/website-redesign-handover.webp": [
+   "head-asset",
+   "img:src",
+   "og:image",
+   "twitter:image"
+  ],
+  "images/services/ai-automation-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/services/ai-automation-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/ai-automation-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/ai-automation-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/animation-video-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/services/animation-video-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/animation-video-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/animation-video-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/apps-products-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/services/apps-products-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/apps-products-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/apps-products-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/branding-design-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/services/branding-design-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/branding-design-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/branding-design-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/first-workflow-poster.webp": [
+   "video:poster"
+  ],
+  "images/services/games-experiences-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/services/games-experiences-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/games-experiences-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/games-experiences-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/marketing-growth-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/services/marketing-growth-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/marketing-growth-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/marketing-growth-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/websites-ecommerce-1440.webp": [
+   "image-preload:srcset",
+   "img:src",
+   "img:srcset",
+   "og:image"
+  ],
+  "images/services/websites-ecommerce-2560.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/websites-ecommerce-3840.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/websites-ecommerce-720.webp": [
+   "image-preload:srcset",
+   "img:srcset"
+  ],
+  "images/services/workflow-worksheet-social.webp": [
+   "og:image"
+  ],
+  "images/vora-audio.webp": [
+   "og:image"
+  ],
+  "videos/first-workflow.mp4": [
+   "source:src"
+  ],
+  "videos/first-workflow.vtt": [
+   "anchor/download",
+   "track:src"
+  ],
+  "videos/game-ui-ux-footbridge.mp4": [
+   "anchor/download"
+  ],
+  "videos/toronto-reconciliation.mp4": [
+   "anchor/download"
+  ]
+ },
+ "externalResourceHostsNotFetched": [],
+ "mediaTagCounts": {
+  "image": 1624,
+  "img": 738,
+  "source": 1,
+  "track": 1,
+  "video": 188
+ },
+ "missingReferencedLocalAssets": {},
+ "uniqueReferencedLocalAssets": 435,
+ "unresolvedInternalPages": [],
+ "unresolvedLocalFragments": []
+}

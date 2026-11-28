@@ -1,0 +1,11 @@
+r4-pricing 27b8151e63a4dd46035d98a4b2e58ad36534da96c80e955c49bbabe2a4ba08f1 strict check/apply exit 0
+r5-pricing 19b1c0b76bd070ed666a41e3262c7bbd505825f3b409b22b7ca006292c5a7944 strict check/apply exit 0
+35 R4 files matched; R5 changed only ['src/astro/pricing-first.ts'] redirected probe SHA-256 88aea03ab614b89d4a6207ebe116b530a5a28e84c46d316bdd957b2e04fc8f65 allocated/free (483328, 1508589568)
+red exit 1 expected 1
+red all phase and second-activation assertions matched
+green exit 0 expected 0
+green all phase and second-activation assertions matched
+elsewhere exit 0 expected 0
+suite exit 0 expected 0
+types exit 0 expected 0
+size exit 0 expected 0

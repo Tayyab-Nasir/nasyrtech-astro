@@ -1,0 +1,14 @@
+{
+  "integratedCommit": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "integratedTree": "c4bb170e5b26fe659562d94558415a8369f96b42",
+  "historyRoot": "77bfa4b49404b3d1c844889c451f171397ecb0ae",
+  "sourceTrackedPaths": 1696,
+  "historyCommits": 17,
+  "archiveInputFiles": 1256,
+  "sourceAndEvidenceScan": "known credential signatures and sensitive-path policy; not a proof of absence",
+  "excludedFlaggedEvidence": 0,
+  "lastVisualCohort": "4518c71d-f19b-46b4-bb31-5b9e4a12e320",
+  "lastVisualCohortPngFiles": 142,
+  "basePackagedBuild": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+  "phases": "retained results only; no new application work or tests"
+}

@@ -1,0 +1,212 @@
+{
+  "verifiedUTC": "2026-11-28T04:33:16.870352+00:00",
+  "status": "passed verification of rejection and offline metric replay; no completed long-window original benchmark",
+  "checks": [
+    "Five archived Chrome traces/CDP logs/raw snapshots/metrics matched their existing R2 SHA-256 manifest; all FCP, TTI and TBT values matched exactly, including genuine nulls.",
+    "On the real first R2 trace, the 14s negative-control cutoff removed its 18s TTI/TBT instead of using the trace tail.",
+    "All five proposed 45s rows are not-run, not right-censored and not zeros; every original long-window descriptive statistic is null.",
+    "Diagnostic trace/log are valid gzip JSON; actual document SHA failed, CDP replies were read-only loopback, and the shared byte-0 lock covered the rejection. This is not a 45s trace.",
+    "replay-original.cmd --check-only \u2192 3: BLOCKED AssertionError FROZEN_HOME_MISMATCH expected 5a77cc110189a448941d921b448a95a11e48851207cfbbb05a178be4833f87e6, received a5fab9645762e33b93f2fccfe7eb86efd5d27bd115082d1276beea67d4abd8a4",
+    "replay-candidate.cmd --check-only \u2192 3: BLOCKED AssertionError expected loopback-only Worker listener"
+  ],
+  "archived18sOnly": {
+    "rows": [
+      {
+        "slot": 1,
+        "fcpMs": 2446.401,
+        "ttiMs": 11347.496,
+        "tbtMs": 2661.3339999999985,
+        "failure": null,
+        "raw": {
+          "raw.json": {
+            "path": "../astra-r2/lab/original/performance/home/run-01/raw.json",
+            "bytes": 92214,
+            "sha256": "35a3b4cc7e4b3428b7766157964e739781b01f408572e5873a4897da68876323"
+          },
+          "trace.json.gz": {
+            "path": "../astra-r2/lab/original/performance/home/run-01/trace.json.gz",
+            "bytes": 2740701,
+            "sha256": "64105c0a8cb60893e4e39b73c0e0089d8a420f132a4cfc26dcaea9778d30a817"
+          },
+          "devtoolslog.json.gz": {
+            "path": "../astra-r2/lab/original/performance/home/run-01/devtoolslog.json.gz",
+            "bytes": 20057,
+            "sha256": "4bc49abdb3b0413bf1c8f12489ccb5249fc72fb5bfb7181d0a8b8808ea50e2d4"
+          },
+          "metrics.json": {
+            "path": "../astra-r2/lab/original/performance/home/run-01/metrics.json",
+            "bytes": 27420,
+            "sha256": "ac20922a4aa12752bedf00492545ba35962fd3c9d4b8068a4f1940a18ea6fd4e"
+          }
+        }
+      },
+      {
+        "slot": 2,
+        "fcpMs": 2059.505,
+        "ttiMs": 10700.782,
+        "tbtMs": 2747.6739999999986,
+        "failure": null,
+        "raw": {
+          "raw.json": {
+            "path": "../astra-r2/lab/original/performance/home/run-02/raw.json",
+            "bytes": 91187,
+            "sha256": "b410f62a014c16d7bb74664cc28bb3e6442d05d7bcd9748a7b1ca1fe3e5cf129"
+          },
+          "trace.json.gz": {
+            "path": "../astra-r2/lab/original/performance/home/run-02/trace.json.gz",
+            "bytes": 2801883,
+            "sha256": "d86fed406dbbfdcca4ea3fbcea36c3308f28e8aee8e3dc1a3b5dd98313d8db17"
+          },
+          "devtoolslog.json.gz": {
+            "path": "../astra-r2/lab/original/performance/home/run-02/devtoolslog.json.gz",
+            "bytes": 21321,
+            "sha256": "d97155eab172a10654c2f41e429a06b236e8f33af594006ff05e9ee13818e80b"
+          },
+          "metrics.json": {
+            "path": "../astra-r2/lab/original/performance/home/run-02/metrics.json",
+            "bytes": 27444,
+            "sha256": "04c1c8819f8fab996d9c252bf59d396a4a7a1d1cb0fdce11e912401ae10624af"
+          }
+        }
+      },
+      {
+        "slot": 3,
+        "fcpMs": 2382.492,
+        "ttiMs": 12115.36,
+        "tbtMs": 4203.339000000004,
+        "failure": null,
+        "raw": {
+          "raw.json": {
+            "path": "../astra-r2/lab/original/performance/home/run-03/raw.json",
+            "bytes": 93621,
+            "sha256": "9d5e0973b80240f4b904379e1838c441cc2996707c6bebf4aa271e164a86683b"
+          },
+          "trace.json.gz": {
+            "path": "../astra-r2/lab/original/performance/home/run-03/trace.json.gz",
+            "bytes": 2616077,
+            "sha256": "eabcd10d3c1fde53d22aca1fbb1ec18287aa44cacebd2b462be0887628eebf4d"
+          },
+          "devtoolslog.json.gz": {
+            "path": "../astra-r2/lab/original/performance/home/run-03/devtoolslog.json.gz",
+            "bytes": 21463,
+            "sha256": "364ad1cdcf00f72fd9b4d2963871830a27d4d25c825935b09e5d663f1fa9ae32"
+          },
+          "metrics.json": {
+            "path": "../astra-r2/lab/original/performance/home/run-03/metrics.json",
+            "bytes": 27433,
+            "sha256": "a438147caf724807246cd829a2fd039922368baf179e5b0d1bdf93e522416a5d"
+          }
+        }
+      },
+      {
+        "slot": 4,
+        "fcpMs": 2464.304,
+        "ttiMs": null,
+        "tbtMs": null,
+        "failure": {
+          "code": "NO_TTI_CPU_IDLE_PERIOD",
+          "message": "NO_TTI_CPU_IDLE_PERIOD"
+        },
+        "raw": {
+          "raw.json": {
+            "path": "../astra-r2/lab/original/performance/home/run-04/raw.json",
+            "bytes": 103203,
+            "sha256": "55b2b05fb049fcbbf7556b903daa76384f9a2dd233d7ae5eceb76bafcd303b75"
+          },
+          "trace.json.gz": {
+            "path": "../astra-r2/lab/original/performance/home/run-04/trace.json.gz",
+            "bytes": 2543716,
+            "sha256": "d91edb5e096d5e83f3412dd987a41d722ac1fc154ae7657183067765100e948d"
+          },
+          "devtoolslog.json.gz": {
+            "path": "../astra-r2/lab/original/performance/home/run-04/devtoolslog.json.gz",
+            "bytes": 21052,
+            "sha256": "7c7b2f8daa0847e8e089c6b925d6dda0e5e361a544125ed89210df7717c7308a"
+          },
+          "metrics.json": {
+            "path": "../astra-r2/lab/original/performance/home/run-04/metrics.json",
+            "bytes": 27634,
+            "sha256": "8221cb497fd9278cde0c1063501f97f899e2152f186a0083db04ba40e6808621"
+          }
+        }
+      },
+      {
+        "slot": 5,
+        "fcpMs": 5244.766,
+        "ttiMs": null,
+        "tbtMs": null,
+        "failure": {
+          "code": "NO_TTI_CPU_IDLE_PERIOD",
+          "message": "NO_TTI_CPU_IDLE_PERIOD"
+        },
+        "raw": {
+          "raw.json": {
+            "path": "../astra-r2/lab/original/performance/home/run-05/raw.json",
+            "bytes": 70227,
+            "sha256": "b4f9c5b007f06815738b9b8cff76c9eb2f1d042d42fe7ba5e7b029dc44815993"
+          },
+          "trace.json.gz": {
+            "path": "../astra-r2/lab/original/performance/home/run-05/trace.json.gz",
+            "bytes": 2196464,
+            "sha256": "ab0c5c0d886770bb996f55270a12c2584fe5732521b2d17ba5d00774cda854db"
+          },
+          "devtoolslog.json.gz": {
+            "path": "../astra-r2/lab/original/performance/home/run-05/devtoolslog.json.gz",
+            "bytes": 19972,
+            "sha256": "8ce0df29f2d15de3902f5aa9f9c184ca5f0fe3bee5a01e2d0fef63d4c309c560"
+          },
+          "metrics.json": {
+            "path": "../astra-r2/lab/original/performance/home/run-05/metrics.json",
+            "bytes": 27610,
+            "sha256": "6dd54a34bd44ce6ed2bb435ddee58779555557a6e26f7b04664da38d6c0bb91c"
+          }
+        }
+      }
+    ],
+    "n": 3,
+    "conditionalTBTStatistics": {
+      "n": 3,
+      "minMs": 2661.3339999999985,
+      "q1Ms": 2704.5039999999985,
+      "medianMs": 2747.6739999999986,
+      "q3Ms": 3475.5065000000013,
+      "iqrMs": 771.0025000000028,
+      "maxMs": 4203.339000000004
+    }
+  },
+  "new45sOriginal": {
+    "n": 0,
+    "minMs": null,
+    "q1Ms": null,
+    "medianMs": null,
+    "q3Ms": null,
+    "iqrMs": null,
+    "maxMs": null
+  },
+  "identityRawManifest": {
+    "identity/initial.json": {
+      "bytes": 6185,
+      "sha256": "261c2c108be24cecb93a5f16dc245a0d0ea9583a9cef6758888daec31460f750"
+    },
+    "identity/recheck.json": {
+      "bytes": 6283,
+      "sha256": "0f4d3f4fec9e61c36403c9d8b5fd64102e1b0839b25ffb9e7fa011af7fa2897e"
+    },
+    "identity/browser-rejection/receipt.json": {
+      "bytes": 2217,
+      "sha256": "5a34d0f08b7b0ff0108ba31e5a176ad9eafb9b951399e4f1789eeea5a590314c"
+    },
+    "identity/browser-rejection/trace.json.gz": {
+      "bytes": 211642,
+      "sha256": "220f8bc1a6b70770431960d8257df3f755bd37cbd924bd50e59aa51b7d626a86"
+    },
+    "identity/browser-rejection/devtoolslog.json.gz": {
+      "bytes": 2920,
+      "sha256": "8aa9c186a4b92ce0e1357d015beee6eb0857a1fe91f70ec5d58f0321320877fd"
+    },
+    "identity/browser-rejection/admission/lock-1.json": {
+      "bytes": 341,
+      "sha256": "347d2dc17ea6ed230df287e5e9dbb8a8cbb0989c484074df4e7e210d50f825c9"
+    }
+  }
+}

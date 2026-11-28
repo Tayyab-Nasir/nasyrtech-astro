@@ -1,0 +1,85 @@
+import { newConcepts, specialties } from "./showcase-content";
+import { completedProjects } from './completed-projects';
+import { expansionProjects } from './project-expansion';
+import { projects, services } from "./content";
+import { cityNames } from '../shared/studio-locations';
+import { offerings } from './service-offerings';
+import { marketPath, markets } from './market-index';
+import { marketPhotos } from './market-photos';
+
+export const origin = "https://www.nasyrtech.com";
+export const navigation = [
+  { label: "The studio", href: "/about/" },
+  { label: "Services", href: "/services/" },
+  { label: "Pricing", href: "/pricing/" },
+  { label: "Portfolio", href: "/portfolio/" },
+  { label: "Case studies", href: "/case-studies/" },
+];
+export const projectSlugs = ["vora", "forme", "play-shift", "nasyrtech", ...newConcepts.map(p=>p.slug), ...completedProjects.map(p=>p.slug), ...expansionProjects.map(p=>p.slug)];
+export const projectPath = (index: number) => `/case-studies/${projectSlugs[index]}/`;
+export const servicePath = (id: string) => `/services/${id}/`;
+export const contactPath = (id?: string) => id ? `/contact/?service=${encodeURIComponent(id)}#project-brief` : "/contact/";
+
+const marketSearchTitles = new Map([
+  ['toronto', 'Toronto Fintech Explainer Videos & Web Design | NasyrTech'],
+  ['dallas', 'Dallas Showroom Web Design & Product Animation | NasyrTech'],
+]);
+const offeringSearchTitles = new Map([
+  ['website-design', 'Custom Website Design & Development | NasyrTech'],
+  ['go-to-market', 'Go-to-Market Strategy & Launch Planning | NasyrTech'],
+  ['lead-generation', 'Lead Generation Services | NasyrTech'],
+  ['game-prototypes', 'Game Prototypes & Interactive Testing | NasyrTech'],
+  ['game-ui-ux', 'Game UI/UX Design Services | NasyrTech'],
+]);
+const offeringSearchDescriptions = new Map([
+  ['website-design', 'Plan a custom website or redesign. Download the editable project brief and URL map, and compare NasyrTech’s design and development packages.'],
+  ['go-to-market', 'Plan your product launch with NasyrTech. Define target audiences, positioning, channels, campaign briefs and how your team will measure results.'],
+]);
+
+export type Page = { path: string; kind: "home" | "about" | "services" | "service" | "specialty" | "offering" | "pricing" | "portfolio" | "cases" | "case" | "contact" | "locations" | "service-areas" | "market" | "privacy" | "terms" | "resources" | "resource-article" | "not-found"; title: string; description: string; index?: number; image?: string; imageAlt?: string; projectStatus?: string; liveUrl?: string; articleHeadline?: string; articleDate?: string };
+export const pages: Page[] = [
+  { path: "/", kind: "home", title: "NasyrTech | Branding, Web Development & AI Automation", description: "NasyrTech connects branding, website and app development, animation, digital marketing and AI automation. Explore our services and plan your next project." },
+  { path: "/about/", kind: "about", title: "About NasyrTech | A Creative & Technology Studio", description: "Meet NasyrTech: a creative digital agency connecting brand design, development, motion, marketing and AI. Discover our approach to thoughtful digital work." },
+  { path: "/services/", kind: "services", title: "Design, Development & AI Services | NasyrTech", description: "Explore NasyrTech services: branding, websites, e-commerce, apps, digital marketing, animation, games and AI automation. Find the right direction for your project." },
+  { path: "/pricing/", kind: "pricing", title: "Service Pricing & Packages | NasyrTech", description: "Compare USD prices and package inclusions for branding, websites, apps, SEO, social media, animation, games and AI automation. One-time projects and monthly plans." },
+  { path: "/portfolio/", kind: "portfolio", title: "Web, Apps, Games & Animation Portfolio | NasyrTech", description: "Explore NasyrTech work: Cybertruck 3D, CDRC, FastestVPN, Zoox, Boddle, Cobra Kai and published animation films, alongside original AI workflow concepts." },
+  { path: "/case-studies/", kind: "cases", title: "Digital, AI & Animation Case Studies | NasyrTech", description: "See website walkthroughs, mobile app visuals, game projects and animation work. Explore NasyrTech project contributions and original AI automation concepts." },
+  { path: "/contact/", kind: "contact", title: "Contact NasyrTech | Phone, Addresses & Project Enquiries", description: `Contact NasyrTech for project enquiries. Find our U.S., Canadian and GCC headquarters and all listed addresses in ${cityNames}.`, image: "/images/nasyrtech-locations.png", imageAlt: "Map of NasyrTech locations in Canada, the United States and the United Arab Emirates" },
+  { path: "/privacy-policy/", kind: "privacy", title: "Privacy Policy | NasyrTech", description: "Learn how NasyrTech handles enquiries, assistant conversations, cookies and personal information, and how to contact us with privacy requests." },
+  { path: "/terms-and-conditions/", kind: "terms", title: "Terms and Conditions | NasyrTech", description: "Read NasyrTech's website and project terms, including packages, revisions, payments, deliverables, cancellations and refund requests." },
+  { path: "/locations/", kind: "locations", title: "Toronto, Sheridan, Brooklyn & Dubai Locations | NasyrTech", description: "NasyrTech’s regional headquarters are in Brooklyn (U.S.), Toronto (Canada) and Dubai (GCC). Find those addresses and our additional U.S. address in Sheridan, Wyoming.", image: "/images/nasyrtech-locations.png", imageAlt: "NasyrTech locations in Toronto, Sheridan, Brooklyn and Dubai" },
+  { path: "/service-areas/", kind: "service-areas", title: "Digital Agency Service Areas & City Guides | NasyrTech", description: "Explore NasyrTech’s web design, workflow automation, marketing and animation services by city, with local project briefs and clear pricing.", image: "/images/markets/service-areas-globe.webp", imageAlt: "NasyrTech service areas on a world globe" },
+  { path: "/resources/", kind: "resources", title: "Business Guides & Resources | NasyrTech", description: "Explore practical guides, project briefs and tools for websites, automation and digital work from NasyrTech.", image: "/images/resources/enquiry-handoff.webp", imageAlt: "A blue glass envelope passed between two hands" },
+  { path: "/resources/regional-launch-checklist/", kind: "resource-article", title: "Product Launch Checklist for Regional Markets | NasyrTech", description: "Use this product launch checklist and editable brief to plan localized pages, product demos and lead routing. Test each market before sending traffic.", image: "/images/resources/regional-launch-checklist.webp", imageAlt: "A hand rearranges a blue paper shape across three printed campaign layouts", articleHeadline: "Product launch checklist for regional markets", articleDate: "2026-11-22" },
+  { path: "/resources/game-hud-handoff/", kind: "resource-article", title: "Game HUD Design Handoff Checklist | NasyrTech", description: "Plan a game HUD for touch and controller. Use the editable state matrix to document prompts, feedback, input switching and acceptance checks.", image: "/images/resources/game-hud-handoff.webp", imageAlt: "Two printed game HUD layouts and three interface symbol cards on a studio desk", articleHeadline: "Game HUD design handoff checklist", articleDate: "2026-11-22" },
+  { path: "/resources/gtm-engineering-sales-sequences/", kind: "resource-article", title: "GTM Engineering for CRM and Sales Sequences | NasyrTech", description: "Test how CRM deal stages affect queued sales emails. Learn where GTM engineering can prevent duplicate outreach and help reps handle exceptions.", image: "/images/resources/sales-meeting.webp", imageAlt: "A buyer checks her phone while holding a proposal during a sales meeting.", articleHeadline: "What does a GTM engineer do after a buyer says yes?", articleDate: "2026-11-22" },
+  { path: "/resources/website-redesign-handover/", kind: "resource-article", title: "Website Redesign Handover Checklist | NasyrTech", description: "Plan your website redesign launch with a checklist for redirects, enquiry delivery, account ownership and handover. Download an editable brief and URL map.", image: "/images/resources/website-redesign-handover.webp", imageAlt: "Two people pass a notebook over a desk with a website sitemap and laptop", articleHeadline: "Website redesign handover checklist", articleDate: "2026-11-22" },
+  { path: "/resources/tourism-website-redesign/", kind: "resource-article", title: "Tourism Website Redesign: Event to Itinerary | NasyrTech", description: "Plan a tourism website around event discovery, visitor itineraries, accessible pages and measurable partner referrals.", image: "/images/resources/tourism-website.webp", imageAlt: "Illustration of an imaginary riverside town at sunset, with a light trail along the waterfront", articleHeadline: "Tourism website redesign: from event discovery to a useful trip plan", articleDate: "2026-11-24" },
+  { path: "/resources/sports-club-website-redesign/", kind: "resource-article", title: "Sports Club Website Redesign Checklist | NasyrTech", description: "Plan a sports club website redesign around registration, schedules, sponsor pages, accessible forms and a CMS your volunteers can manage.", image: "/images/resources/sports-club-cover.webp", imageAlt: "A volunteer checks a phone beside a folded jersey and a fixture sheet at an indoor sports club", articleHeadline: "Sports club website redesign checklist", articleDate: "2026-11-28" },
+  { path: "/resources/website-enquiry-handoff/", kind: "resource-article", title: "How to Prevent Missed Website Enquiries | NasyrTech", description: "Test your website enquiry process, assign follow-up ownership and identify missed handoffs with this practical guide.", image: "/images/resources/enquiry-handoff.webp", imageAlt: "A blue glass envelope passed between two hands" },
+  { path: "/resources/choose-first-workflow-automation/", kind: "resource-article", title: "Which Workflow Should You Automate First? | NasyrTech", description: "Compare repetitive tasks using frequency, exceptions, ownership and review risk, then choose a small workflow automation pilot.", image: "/images/resources/choose-first-workflow.webp", imageAlt: "A hand selects a task card for a miniature workflow on a tabletop" },
+  { path: "/resources/animated-explainer-brief/", kind: "resource-article", title: "Animated Explainer Video Brief Template | NasyrTech", description: "Plan your animated explainer with a practical brief covering audience, message, deliverables, reviews, usage rights and timing.", image: "/images/resources/explainer-brief.webp", imageAlt: "Blank storyboard panels and blue motion shapes on a creative desk" },
+  ...markets.map((market, index): Page => ({
+    kind: 'market', index, path: marketPath(market.slug),
+    title: marketSearchTitles.get(market.slug) ?? `${market.city} Web Design, Automation, Marketing & Animation | NasyrTech`,
+    description: market.description,
+    image: marketPhotos[market.slug] ? `/images/markets/${market.slug}-1280.webp` : `/images/markets/${market.slug}-atlas.webp`,
+    imageAlt: marketPhotos[market.slug]?.alt ?? `Atlas centered on ${market.city}, ${market.country}`,
+  })),
+  ...services.map((service, index): Page => ({ path: servicePath(service.id), kind: "service", index, title: `${service.title} Services | NasyrTech`, description: service.description, image: `/images/services/${service.image}-1440.webp`, imageAlt: service.alt })),
+  ...specialties.map((item,index):Page=>{
+    const worksheet = item.slug === 'workflow-automation';
+    return {path:`/services/${item.slug}/`, kind:"specialty", index,
+      title: worksheet ? 'Workflow Automation Services & Time Savings Calculator | NasyrTech' : `${item.title} | NasyrTech`,
+      description: worksheet ? 'Compare up to three workflows, estimate weekly time saved and see when setup pays back. Plan a workflow automation pilot with NasyrTech.' : item.intro,
+      image: worksheet ? '/images/services/workflow-worksheet-social.webp' : projects[item.project].image,
+      imageAlt: worksheet ? 'Workflow worksheet example showing 1 hour 45 minutes of estimated weekly capacity from routing 25 enquiries' : projects[item.project].alt};
+  }),
+  ...offerings.map((item,index):Page=>({path:`/services/${item.slug}/`,kind:'offering',index,title:offeringSearchTitles.get(item.slug) ?? `${item.title} Services | NasyrTech`,description:offeringSearchDescriptions.get(item.slug) ?? item.intro,image:`/images/services/${services[item.parent].image}-1440.webp`,imageAlt:services[item.parent].alt})).filter(page=>!specialties.some(item=>page.path===`/services/${item.slug}/`)),
+  ...projects.map((project, index): Page => ({ path: projectPath(index), kind: "case", index, title: `${project.name} — ${project.slug==='boddle'?'Educational Game Case Study':project.type} | NasyrTech`, description: project.status==='completed'?`${project.name}: ${project.type}. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.`:`${project.description} Explore the brief, creative direction and applications behind this original NasyrTech concept study.`, image: project.image, imageAlt: project.alt, projectStatus:project.status==='completed'?'Completed':project.status==='in-house'?'In-house identity':'Concept study',liveUrl:project.liveUrl })),
+];
+export function resolvePage(path: string): Page {
+  const normalized = `/${path.split("?")[0].split("#")[0].split("/").filter(Boolean).join("/")}`;
+  const canonical = normalized === "/" ? "/" : `${normalized}/`;
+  return pages.find(page => page.path === canonical) ?? { path: "/404/", kind: "not-found", title: "Page Not Found | NasyrTech", description: "Find your next direction. Explore NasyrTech services, portfolio and case studies." };
+}

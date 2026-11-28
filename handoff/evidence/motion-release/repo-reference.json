@@ -1,0 +1,45 @@
+{
+  "source": "tracked Git objects; the remote tracking reference is not a new GitHub fetch",
+  "originalRepository": "Tayyab-Nasir/nasyrtech-digital-agency",
+  "trackedMaster": "2b698acc50ea8f1a0acb7c3f18e772f94d18563e",
+  "currentPublishedReference": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "sourceFiles": {
+    "src/App.tsx": {
+      "githubTrackingMaster": "daecb7422a7e5f2dc961b0feba32fde44582e870",
+      "currentOriginal": "daecb7422a7e5f2dc961b0feba32fde44582e870"
+    },
+    "src/MotionExperience.tsx": {
+      "githubTrackingMaster": "da558480babd1c6747ab62c680958c3991a62378",
+      "currentOriginal": "da558480babd1c6747ab62c680958c3991a62378"
+    },
+    "src/AssistantLauncher.tsx": {
+      "githubTrackingMaster": "576e253d1a396683ef96f0a5ee5589303e08fa21",
+      "currentOriginal": "576e253d1a396683ef96f0a5ee5589303e08fa21"
+    },
+    "src/AssistantPanel.tsx": {
+      "githubTrackingMaster": "357a27d02ec86440cf9bc0f3f122c09e79154c5a",
+      "currentOriginal": "357a27d02ec86440cf9bc0f3f122c09e79154c5a"
+    },
+    "src/AtlasViewport.tsx": {
+      "githubTrackingMaster": "cefa3502c023fabfe89c22daba7f54731d54a582",
+      "currentOriginal": "cefa3502c023fabfe89c22daba7f54731d54a582"
+    },
+    "src/BrandDepthScene.tsx": {
+      "githubTrackingMaster": "8e343a6e7b2ffefe1c44d1cde9129e6b090acb09",
+      "currentOriginal": "8e343a6e7b2ffefe1c44d1cde9129e6b090acb09"
+    },
+    "package.json": {
+      "githubTrackingMaster": "5b37c7956928a40daf34982c15c7883aa23c255c",
+      "currentOriginal": "5b37c7956928a40daf34982c15c7883aa23c255c"
+    }
+  },
+  "stack": {
+    "gsap": "^3.13.0",
+    "three": "^0.180.0",
+    "fabric": "7.4.0",
+    "react": "^19.1.0",
+    "vite": "^7.3.7",
+    "next": null
+  },
+  "method": "git show/rev-parse, no original writes"
+}

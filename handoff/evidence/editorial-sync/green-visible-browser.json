@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "commit": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+  "sourceCommit": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "referencePackage": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "utc": "2026-11-28T05:56:47.860647+00:00",
+  "browser": "Chrome 158.0.8127.88",
+  "javascriptEnabled": false,
+  "requests": "Only same-loopback GET of the two pages and local CSS/font/image files; no form, external request or third-party script.",
+  "exactRenderedComparison": true,
+  "sameAcrossReferenceAndCandidateByViewport": {
+    "390": {
+      "h1": "Sports club website redesign checklist",
+      "h1Font": [
+        "\"Archivo Variable\", sans-serif",
+        "44px",
+        "700"
+      ],
+      "date": "November 28, 2026",
+      "downloadLabel": "Download the editable one-program test worksheet (Excel)",
+      "coverAlt": "A volunteer checks a phone beside a folded jersey and a fixture sheet at an indoor sports club",
+      "coverIntrinsicSize": [
+        1440,
+        960
+      ],
+      "articleInnerTextBytes": 3535,
+      "articleInnerTextSHA256": "b5d4537894d961e24227400c8cefe18b774bb4885be9b7beadce25eb8f0505ef",
+      "directoryInnerTextBytes": 505,
+      "directoryInnerTextSHA256": "9c5ffa1fbd6a5737dd061b125b22e7cb1c1a76d43a1da8f9b7f55afcbf418467"
+    },
+    "1440": {
+      "h1": "Sports club website redesign checklist",
+      "h1Font": [
+        "\"Archivo Variable\", sans-serif",
+        "93.6px",
+        "700"
+      ],
+      "date": "November 28, 2026",
+      "downloadLabel": "Download the editable one-program test worksheet (Excel)",
+      "coverAlt": "A volunteer checks a phone beside a folded jersey and a fixture sheet at an indoor sports club",
+      "coverIntrinsicSize": [
+        1440,
+        960
+      ],
+      "articleInnerTextBytes": 3535,
+      "articleInnerTextSHA256": "b5d4537894d961e24227400c8cefe18b774bb4885be9b7beadce25eb8f0505ef",
+      "directoryInnerTextBytes": 505,
+      "directoryInnerTextSHA256": "9c5ffa1fbd6a5737dd061b125b22e7cb1c1a76d43a1da8f9b7f55afcbf418467"
+    }
+  },
+  "closed": true
+}

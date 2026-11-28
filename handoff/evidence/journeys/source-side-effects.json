@@ -1,0 +1,952 @@
+{
+  "basis": "489e9e5a6b215e46681e12291896b157466498cf",
+  "meaning": "Line hits, not coverage or evidence that a definition is mounted. Inspect with architecture.md.",
+  "patterns": {
+    "state": "\\buse(?:State|Reducer|SyncExternalStore|Context)\\b\\s*[(<]",
+    "effects": "\\b(?:use(?:Effect|LayoutEffect|BrowserLayoutEffect|InView|Scroll|MotionValueEvent|Frame)|useBrowserLayoutEffect)\\s*[(<]",
+    "dom_input": "\\bon(?:Click|Toggle|Change|KeyDown|KeyUp|Pointer\\w+|Focus|Blur|Submit|Play|Playing|Error|Drag\\w+)\\s*=",
+    "lifecycle": "\\b(?:addEventListener|removeEventListener|requestAnimationFrame|cancelAnimationFrame|IntersectionObserver|ResizeObserver|MutationObserver|setTimeout|setInterval)\\b",
+    "storage_history": "(?:sessionStorage|localStorage|history\\.|location\\.|crypto.randomUUID|new Blob|createObjectURL|showModal\\()",
+    "media_engine": "\\b(?:gsap\\.|ScrollTrigger\\.|new Lenis|WebGLRenderer|StaticCanvas|useMotionValue\\(|useTransform\\(|useSpring\\(|\\.play\\(\\)|\\.pause\\(\\)|\\.dispose\\(\\))",
+    "io": "\\b(?:fetch\\(|fetcher\\(|dispatchEvent\\(|hydrateRoot\\(|createRoot\\()"
+  },
+  "files": {
+    "src/AmbientFilm.tsx": {
+      "state": [
+        9
+      ],
+      "effects": [
+        7,
+        10
+      ],
+      "dom_input": [
+        27
+      ],
+      "lifecycle": [
+        21,
+        22
+      ],
+      "media_engine": [
+        17,
+        18,
+        22
+      ]
+    },
+    "src/App.tsx": {
+      "state": [
+        28,
+        29
+      ],
+      "effects": [
+        32,
+        41,
+        51,
+        58
+      ],
+      "dom_input": [
+        88,
+        96,
+        97
+      ],
+      "lifecycle": [
+        37,
+        38,
+        55,
+        60,
+        67
+      ],
+      "storage_history": [
+        21,
+        54,
+        88
+      ],
+      "media_engine": [
+        18,
+        61,
+        63,
+        64,
+        65,
+        69,
+        72,
+        73,
+        75
+      ]
+    },
+    "src/assistant-storage.ts": {
+      "lifecycle": [
+        44,
+        47,
+        48,
+        67,
+        73,
+        75
+      ],
+      "storage_history": [
+        17,
+        23,
+        26,
+        30,
+        35,
+        59,
+        64,
+        69
+      ],
+      "io": [
+        11
+      ]
+    },
+    "src/AssistantLauncher.tsx": {
+      "state": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "effects": [
+        33,
+        34,
+        35,
+        36,
+        43
+      ],
+      "dom_input": [
+        16,
+        57,
+        59,
+        65
+      ],
+      "lifecycle": [
+        40,
+        46,
+        47,
+        49,
+        53
+      ],
+      "storage_history": [
+        16,
+        38,
+        51
+      ]
+    },
+    "src/AssistantPanel.tsx": {
+      "state": [
+        91,
+        130,
+        131,
+        132,
+        133,
+        134,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159
+      ],
+      "effects": [
+        173,
+        179,
+        185,
+        186,
+        209,
+        210,
+        224,
+        234,
+        259
+      ],
+      "dom_input": [
+        104,
+        109,
+        118,
+        124,
+        355,
+        356,
+        361,
+        364,
+        365,
+        367,
+        371,
+        377,
+        378,
+        379,
+        381,
+        382,
+        383,
+        385,
+        387,
+        391,
+        392,
+        400,
+        412,
+        413,
+        414,
+        416,
+        418,
+        421
+      ],
+      "lifecycle": [
+        87,
+        98,
+        109,
+        176,
+        182,
+        183,
+        200,
+        212,
+        216,
+        240,
+        243,
+        400
+      ],
+      "storage_history": [
+        70,
+        86,
+        169,
+        192,
+        195,
+        197,
+        202,
+        203,
+        267,
+        270,
+        275,
+        284,
+        312,
+        356,
+        400
+      ],
+      "io": [
+        219,
+        227
+      ]
+    },
+    "src/AtlasViewport.tsx": {
+      "state": [
+        40
+      ],
+      "effects": [
+        81,
+        99,
+        117
+      ],
+      "dom_input": [
+        195,
+        196,
+        197,
+        215
+      ],
+      "lifecycle": [
+        89,
+        90,
+        95,
+        96,
+        124,
+        146
+      ],
+      "media_engine": [
+        37,
+        111,
+        130,
+        138,
+        181
+      ]
+    },
+    "src/BrandDepthScene.tsx": {
+      "effects": [
+        33,
+        45,
+        55,
+        56,
+        61,
+        71
+      ],
+      "media_engine": [
+        37,
+        38,
+        55,
+        65
+      ]
+    },
+    "src/BrandIntro.tsx": {
+      "state": [
+        18
+      ],
+      "effects": [
+        25
+      ],
+      "dom_input": [
+        43,
+        59
+      ],
+      "lifecycle": [
+        29,
+        31,
+        33,
+        34
+      ],
+      "storage_history": [
+        11,
+        12,
+        28
+      ]
+    },
+    "src/BrandLogo.tsx": {
+      "effects": [
+        13
+      ]
+    },
+    "src/CapabilityReel.tsx": {
+      "state": [
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123
+      ],
+      "effects": [
+        84,
+        116,
+        135,
+        136,
+        148
+      ],
+      "dom_input": [
+        183,
+        209,
+        238,
+        303,
+        317,
+        324
+      ],
+      "lifecycle": [
+        135,
+        145,
+        146,
+        164,
+        166,
+        167
+      ],
+      "media_engine": [
+        125
+      ]
+    },
+    "src/CaseStudies.tsx": {
+      "state": [
+        33
+      ],
+      "effects": [
+        51,
+        52
+      ],
+      "dom_input": [
+        37,
+        38,
+        39
+      ],
+      "media_engine": [
+        17,
+        23,
+        24,
+        32
+      ]
+    },
+    "src/CatalogPages.tsx": {
+      "state": [
+        56,
+        110
+      ],
+      "effects": [
+        112,
+        117
+      ],
+      "dom_input": [
+        59,
+        122,
+        123,
+        136
+      ],
+      "storage_history": [
+        100,
+        118
+      ]
+    },
+    "src/contact-request.ts": {
+      "io": [
+        6,
+        26
+      ]
+    },
+    "src/ContactSection.tsx": {
+      "state": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        29,
+        30
+      ],
+      "effects": [
+        34,
+        51
+      ],
+      "dom_input": [
+        130,
+        135,
+        188,
+        242,
+        250,
+        267,
+        268
+      ],
+      "storage_history": [
+        35,
+        86
+      ]
+    },
+    "src/FAQSection.tsx": {
+      "state": [
+        12
+      ],
+      "dom_input": [
+        25
+      ]
+    },
+    "src/GameInterfaceBrief.tsx": {
+      "state": [
+        12
+      ],
+      "dom_input": [
+        38
+      ]
+    },
+    "src/HomePage.tsx": {
+      "dom_input": [
+        56
+      ]
+    },
+    "src/InnerPages.tsx": {
+      "effects": [
+        51
+      ],
+      "media_engine": [
+        52
+      ]
+    },
+    "src/InteractiveBrand.tsx": {
+      "state": [
+        20
+      ],
+      "effects": [
+        17,
+        18,
+        23,
+        24
+      ],
+      "dom_input": [
+        31,
+        32,
+        33,
+        41,
+        42,
+        43,
+        44
+      ],
+      "lifecycle": [
+        26,
+        27
+      ],
+      "media_engine": [
+        19
+      ]
+    },
+    "src/location-flat-map.ts": {
+      "media_engine": [
+        1,
+        18,
+        30,
+        53
+      ]
+    },
+    "src/location-globe.ts": {
+      "media_engine": [
+        3,
+        70,
+        74,
+        92,
+        116
+      ]
+    },
+    "src/LocationsPage.tsx": {
+      "effects": [
+        42,
+        57
+      ],
+      "storage_history": [
+        22,
+        26,
+        32,
+        33,
+        34,
+        73,
+        74,
+        75,
+        76,
+        77,
+        80,
+        81
+      ],
+      "media_engine": [
+        44,
+        45,
+        59,
+        61
+      ]
+    },
+    "src/main.tsx": {
+      "storage_history": [
+        19
+      ],
+      "io": [
+        22,
+        23
+      ]
+    },
+    "src/MarketPage.tsx": {
+      "storage_history": [
+        63
+      ]
+    },
+    "src/MotionExperience.tsx": {
+      "state": [
+        21,
+        23,
+        25,
+        115,
+        135,
+        243,
+        244
+      ],
+      "effects": [
+        56,
+        114,
+        121,
+        124,
+        134,
+        136,
+        184,
+        205,
+        225,
+        245
+      ],
+      "dom_input": [
+        125
+      ],
+      "lifecycle": [
+        68,
+        118,
+        119,
+        124,
+        144,
+        147,
+        162,
+        165,
+        266,
+        267,
+        268,
+        269,
+        270,
+        272,
+        273,
+        274,
+        275,
+        276
+      ],
+      "storage_history": [
+        31,
+        40
+      ],
+      "media_engine": [
+        58,
+        74,
+        75,
+        79,
+        188,
+        189,
+        209,
+        239,
+        240,
+        241,
+        242
+      ]
+    },
+    "src/PhysicsControl.tsx": {
+      "effects": [
+        12
+      ],
+      "media_engine": [
+        9,
+        10
+      ]
+    },
+    "src/PixelReveal.tsx": {
+      "state": [
+        9
+      ],
+      "effects": [
+        10
+      ],
+      "lifecycle": [
+        13,
+        14,
+        15
+      ]
+    },
+    "src/preload-recovery.ts": {
+      "lifecycle": [
+        11,
+        12,
+        36,
+        41
+      ],
+      "storage_history": [
+        36,
+        44,
+        48,
+        50
+      ]
+    },
+    "src/ProcessSection.tsx": {
+      "state": [
+        18
+      ],
+      "effects": [
+        16
+      ],
+      "dom_input": [
+        25,
+        26,
+        27
+      ],
+      "media_engine": [
+        19,
+        20
+      ]
+    },
+    "src/project-market-links.ts": {
+      "state": [
+        8,
+        52,
+        64,
+        65
+      ],
+      "lifecycle": [
+        25,
+        26,
+        28,
+        29
+      ],
+      "storage_history": [
+        12,
+        56,
+        58
+      ],
+      "io": [
+        59
+      ]
+    },
+    "src/ProjectMedia.tsx": {
+      "state": [
+        20,
+        28,
+        60
+      ],
+      "effects": [
+        13,
+        14,
+        15
+      ],
+      "dom_input": [
+        22,
+        23,
+        38,
+        39,
+        40,
+        41,
+        45,
+        47,
+        61
+      ],
+      "lifecycle": [
+        14
+      ]
+    },
+    "src/ScrollSignature.tsx": {
+      "effects": [
+        13
+      ],
+      "media_engine": [
+        14
+      ]
+    },
+    "src/Sculpture.tsx": {
+      "effects": [
+        20
+      ],
+      "lifecycle": [
+        85,
+        94,
+        111,
+        116,
+        122,
+        123
+      ],
+      "media_engine": [
+        14,
+        23,
+        25,
+        44,
+        45,
+        128,
+        129,
+        130,
+        131
+      ]
+    },
+    "src/ServiceAreasPage.tsx": {
+      "state": [
+        51,
+        104,
+        105,
+        106
+      ],
+      "effects": [
+        111
+      ],
+      "dom_input": [
+        76,
+        97,
+        125,
+        126,
+        138
+      ]
+    },
+    "src/ServicesGallery.tsx": {
+      "state": [
+        15,
+        16,
+        24
+      ],
+      "effects": [
+        17,
+        26,
+        27,
+        28,
+        47,
+        54,
+        55,
+        61
+      ],
+      "dom_input": [
+        70,
+        77,
+        78,
+        79
+      ],
+      "lifecycle": [
+        27,
+        33,
+        34,
+        40,
+        43,
+        45,
+        60,
+        77
+      ],
+      "media_engine": [
+        49,
+        50
+      ]
+    },
+    "src/ShowcaseExperience.tsx": {
+      "state": [
+        37,
+        72,
+        94,
+        100,
+        111
+      ],
+      "effects": [
+        35,
+        36,
+        38,
+        101
+      ],
+      "dom_input": [
+        44,
+        46,
+        47,
+        64,
+        76,
+        95,
+        102,
+        112
+      ],
+      "lifecycle": [
+        41
+      ],
+      "media_engine": [
+        40,
+        41,
+        59,
+        60
+      ]
+    },
+    "src/SiteAnalytics.tsx": {
+      "state": [
+        28,
+        81
+      ],
+      "effects": [
+        31,
+        70
+      ],
+      "dom_input": [
+        95,
+        96
+      ],
+      "lifecycle": [
+        37,
+        38,
+        40,
+        41,
+        74,
+        75
+      ],
+      "storage_history": [
+        18,
+        20,
+        22,
+        48,
+        62
+      ],
+      "io": [
+        63
+      ]
+    },
+    "src/StudioAtlas.tsx": {
+      "state": [
+        14,
+        15,
+        16
+      ],
+      "effects": [
+        19
+      ],
+      "dom_input": [
+        36,
+        37,
+        45
+      ],
+      "lifecycle": [
+        22,
+        23
+      ],
+      "storage_history": [
+        21,
+        32,
+        40
+      ]
+    },
+    "src/StudioFooter.tsx": {
+      "dom_input": [
+        32
+      ],
+      "storage_history": [
+        33
+      ]
+    },
+    "src/TorontoReconciliation.tsx": {
+      "state": [
+        13,
+        14
+      ],
+      "dom_input": [
+        34,
+        37
+      ]
+    },
+    "src/VisualMedia.tsx": {
+      "effects": [
+        15
+      ],
+      "media_engine": [
+        16
+      ]
+    },
+    "src/workflow-worksheet.ts": {
+      "storage_history": [
+        66,
+        73,
+        77
+      ]
+    },
+    "src/WorkflowWorksheet.tsx": {
+      "state": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "effects": [
+        26,
+        43
+      ],
+      "dom_input": [
+        90,
+        91,
+        93,
+        100,
+        103,
+        105,
+        120,
+        121
+      ],
+      "lifecycle": [
+        50,
+        55,
+        58,
+        81
+      ],
+      "storage_history": [
+        27,
+        28,
+        37,
+        76
+      ]
+    }
+  }
+}

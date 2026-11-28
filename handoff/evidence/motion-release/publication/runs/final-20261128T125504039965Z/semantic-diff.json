@@ -1,0 +1,49 @@
+{
+ "candidateFieldProjection": {
+  "path": "runs/final-20261128T125504039965Z/document-projection.json",
+  "sha256": "cc7f326f6d5a817a170da641c25979b0071885d4208cc4ddf989b4b669c5663f"
+ },
+ "candidateIndependentSeoErrors": [],
+ "comparedDocuments": 179,
+ "differences": {},
+ "exactFields": [
+  "animated_words",
+  "body_text",
+  "canonical",
+  "controls",
+  "copy",
+  "credit_labels",
+  "crops",
+  "head_links",
+  "headings",
+  "hidden_copy",
+  "jsonld",
+  "labels",
+  "landmarks",
+  "lang",
+  "links",
+  "media",
+  "meta",
+  "noscript",
+  "screen_reader_copy",
+  "targets",
+  "title",
+  "visible_copy",
+  "visible_headings"
+ ],
+ "extraGates": [
+  "self canonical",
+  "valid JSON-LD",
+  "normalized_verbatim_body_text",
+  "font_image_preload",
+  "verification_meta"
+ ],
+ "originalFieldProjection": {
+  "path": "controls/original-projection.json",
+  "sha256": "3692af1e010ad0f6fca19a3bda1c3460e38297e6392be434b2a8d9e4a1b37938"
+ },
+ "originalIndependentSeoErrors": [],
+ "perFieldDifferences": {},
+ "semanticMatches": 179,
+ "wholeHTMLBytesEqual": 0
+}

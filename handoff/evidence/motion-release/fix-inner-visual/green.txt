@@ -1,0 +1,22 @@
+node --import tsx --test tests/astro/inner_visual_concept.test.mjs tests/astro/inner_visual_pixels.test.mjs
+exit_code=0
+concept first entry: {"connected":true,"same":true,"currentConnected":true,"matchingSource":true,"originalAnimations":1}
+✔ VORA first entry: original img stays connected and receives the authored one-shot reveal (174.1047ms)
+✔ below threshold, OS/site still mode and intro never start a wordmark animation (58.3823ms)
+vancouver/hover: [{"same":true,"cells":96,"armed":true},{"same":true,"cells":96,"armed":true},{"same":true,"cells":96,"armed":true}]
+vancouver/focus: [{"same":true,"cells":96,"armed":true},{"same":true,"cells":96,"armed":true},{"same":true,"cells":96,"armed":true}]
+toronto/focus: [{"same":true,"cells":96,"armed":true},{"same":true,"cells":96,"armed":true},{"same":true,"cells":96,"armed":true}]
+✔ vancouver: first hover arms the same 96-cell grid without waiting for paint callbacks (297.7813ms)
+✔ vancouver: first focus arms the same 96-cell grid without waiting for paint callbacks (127.3637ms)
+✔ toronto: first focus arms the same 96-cell grid without waiting for paint callbacks (74.2988ms)
+✔ a focus that precedes the optional art module is adopted without a second gesture (41.1953ms)
+✔ a populated but unarmed market grid is not mistaken for completed animation (51.7489ms)
+✔ non-market case-index pixels keep their two-frame preparation and native focus (78.7014ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10951.477

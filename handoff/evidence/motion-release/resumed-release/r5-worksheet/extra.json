@@ -1,0 +1,533 @@
+{
+ "mode": "extra",
+ "exit": 0,
+ "auditCalibration": [
+  "socket.__new__",
+  "subprocess.Popen"
+ ],
+ "actualDeniedAttempts": [],
+ "results": [
+  {
+   "reads": 1,
+   "sizes": {
+    "navigation": 29,
+    "trace": 29,
+    "stream": 29,
+    "declared": 29,
+    "prefix": 0,
+    "suffix": 29
+   },
+   "closed": true,
+   "case": "wrong late wire",
+   "expected": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "expectedPredicate": false,
+   "actualPredicate": false,
+   "firstResponseVerified": false,
+   "matchesSpec": true,
+   "digestAtHook": false,
+   "rowDigest": null,
+   "diagnosticDigest": null,
+   "wire": 2,
+   "finish": 1,
+   "trace": {
+    "navigation": 1,
+    "commit": 1,
+    "request": 1,
+    "response": 1,
+    "finish": 1
+   },
+   "reasons": [
+    "wire_conflict"
+   ],
+   "parentError": "see structured diagnostic",
+   "parentRowFingerprint": "e992b880eb443a905aa780bfd5462ffb3128cca5e1a5d462ee821c196906a317",
+   "syntheticEditRetained": true,
+   "commands": [
+    "Network.enable",
+    "Network.streamResourceContent"
+   ]
+  },
+  {
+   "reads": 1,
+   "sizes": {
+    "navigation": 29,
+    "trace": 29,
+    "stream": 29,
+    "declared": 29,
+    "prefix": 0,
+    "suffix": 29
+   },
+   "closed": true,
+   "case": "wrong late finish",
+   "expected": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "expectedPredicate": false,
+   "actualPredicate": false,
+   "firstResponseVerified": false,
+   "matchesSpec": true,
+   "digestAtHook": false,
+   "rowDigest": null,
+   "diagnosticDigest": null,
+   "wire": 1,
+   "finish": 2,
+   "trace": {
+    "navigation": 1,
+    "commit": 1,
+    "request": 1,
+    "response": 1,
+    "finish": 1
+   },
+   "reasons": [
+    "finish_conflict"
+   ],
+   "parentError": "see structured diagnostic",
+   "parentRowFingerprint": "5594792b2c4c914c6651536f0499886f315ad6027322a893648be7fc11e7c997",
+   "syntheticEditRetained": true,
+   "commands": [
+    "Network.enable",
+    "Network.streamResourceContent"
+   ]
+  },
+  {
+   "reads": 1,
+   "sizes": {
+    "navigation": 30,
+    "trace": 30,
+    "stream": 30,
+    "declared": 30,
+    "prefix": 0,
+    "suffix": 30
+   },
+   "closed": true,
+   "case": "complete long",
+   "expected": "MISMATCH",
+   "state": "MISMATCH",
+   "expectedPredicate": false,
+   "actualPredicate": false,
+   "firstResponseVerified": false,
+   "matchesSpec": true,
+   "digestAtHook": false,
+   "rowDigest": "bc7b3aef186f81e63d2e247820f959556394ed46274b57972be7d21d785bb3e2",
+   "diagnosticDigest": "bc7b3aef186f81e63d2e247820f959556394ed46274b57972be7d21d785bb3e2",
+   "wire": 1,
+   "finish": 1,
+   "trace": {
+    "navigation": 1,
+    "commit": 1,
+    "request": 1,
+    "response": 1,
+    "finish": 1
+   },
+   "reasons": [
+    "package_bytes_differ"
+   ],
+   "parentError": "see structured diagnostic",
+   "parentRowFingerprint": "5e02695c5a0fd7f1610b39925f7989083025042a74e163843c035e2bc6387628",
+   "syntheticEditRetained": true,
+   "commands": [
+    "Network.enable",
+    "Network.streamResourceContent"
+   ]
+  },
+  {
+   "reads": 1,
+   "sizes": {
+    "navigation": 0,
+    "trace": 0,
+    "stream": 0,
+    "declared": 0,
+    "prefix": 0,
+    "suffix": 0
+   },
+   "closed": true,
+   "case": "complete empty",
+   "expected": "MISMATCH",
+   "state": "MISMATCH",
+   "expectedPredicate": false,
+   "actualPredicate": false,
+   "firstResponseVerified": false,
+   "matchesSpec": true,
+   "digestAtHook": false,
+   "rowDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "diagnosticDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "wire": 1,
+   "finish": 1,
+   "trace": {
+    "navigation": 1,
+    "commit": 1,
+    "request": 1,
+    "response": 1,
+    "finish": 1
+   },
+   "reasons": [
+    "package_bytes_differ"
+   ],
+   "parentError": "see structured diagnostic",
+   "parentRowFingerprint": "d591071c664698906a29efba798022cb82ccc796a3cde650db4599f663ec4d75",
+   "syntheticEditRetained": true,
+   "commands": [
+    "Network.enable",
+    "Network.streamResourceContent"
+   ]
+  },
+  {
+   "reads": 1,
+   "sizes": {
+    "navigation": 29,
+    "trace": 29,
+    "stream": 28,
+    "declared": 28,
+    "prefix": 0,
+    "suffix": 28
+   },
+   "closed": true,
+   "case": "incomplete short",
+   "expected": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "expectedPredicate": false,
+   "actualPredicate": false,
+   "firstResponseVerified": false,
+   "matchesSpec": true,
+   "digestAtHook": false,
+   "rowDigest": null,
+   "diagnosticDigest": null,
+   "wire": 1,
+   "finish": 1,
+   "trace": {
+    "navigation": 1,
+    "commit": 1,
+    "request": 1,
+    "response": 1,
+    "finish": 1
+   },
+   "reasons": [
+    "observed_lengths_inconsistent"
+   ],
+   "parentError": "see structured diagnostic",
+   "parentRowFingerprint": "13a1a6fbecdc63b0404eb49293d10ae587319e3f0043393450366850c1a1e9c3",
+   "syntheticEditRetained": true,
+   "commands": [
+    "Network.enable",
+    "Network.streamResourceContent"
+   ]
+  },
+  {
+   "reads": 1,
+   "sizes": {
+    "navigation": 29,
+    "trace": 29,
+    "stream": 30,
+    "declared": 30,
+    "prefix": 0,
+    "suffix": 30
+   },
+   "closed": true,
+   "case": "inconsistent long",
+   "expected": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "expectedPredicate": false,
+   "actualPredicate": false,
+   "firstResponseVerified": false,
+   "matchesSpec": true,
+   "digestAtHook": false,
+   "rowDigest": null,
+   "diagnosticDigest": null,
+   "wire": 1,
+   "finish": 1,
+   "trace": {
+    "navigation": 1,
+    "commit": 1,
+    "request": 1,
+    "response": 1,
+    "finish": 1
+   },
+   "reasons": [
+    "observed_lengths_inconsistent"
+   ],
+   "parentError": "see structured diagnostic",
+   "parentRowFingerprint": "b66d6240fc9a6e75274172b0ca5a5f18f46bbe1e3f51d81ab03bc8c93ae557b0",
+   "syntheticEditRetained": true,
+   "commands": [
+    "Network.enable",
+    "Network.streamResourceContent"
+   ]
+  },
+  {
+   "reads": 1,
+   "sizes": {
+    "navigation": 30,
+    "trace": 29,
+    "stream": 29,
+    "declared": 29,
+    "prefix": 0,
+    "suffix": 29
+   },
+   "closed": true,
+   "case": "navigation size conflict",
+   "expected": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "expectedPredicate": false,
+   "actualPredicate": false,
+   "firstResponseVerified": false,
+   "matchesSpec": true,
+   "digestAtHook": false,
+   "rowDigest": null,
+   "diagnosticDigest": null,
+   "wire": 1,
+   "finish": 1,
+   "trace": {
+    "navigation": 1,
+    "commit": 1,
+    "request": 1,
+    "response": 1,
+    "finish": 1
+   },
+   "reasons": [
+    "observed_lengths_inconsistent"
+   ],
+   "parentError": "see structured diagnostic",
+   "parentRowFingerprint": "bd57ae72407d06a2bbf741979e9a07a9b235311d6bf05d71e983c95d35f279b7",
+   "syntheticEditRetained": true,
+   "commands": [
+    "Network.enable",
+    "Network.streamResourceContent"
+   ]
+  },
+  {
+   "reads": 0,
+   "sizes": {
+    "navigation": 29,
+    "trace": null,
+    "stream": 29,
+    "declared": 29,
+    "prefix": 0,
+    "suffix": 29
+   },
+   "closed": true,
+   "case": "recording loss",
+   "expected": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "expectedPredicate": false,
+   "actualPredicate": false,
+   "firstResponseVerified": false,
+   "matchesSpec": true,
+   "digestAtHook": false,
+   "rowDigest": null,
+   "diagnosticDigest": null,
+   "wire": 1,
+   "finish": 1,
+   "trace": {
+    "navigation": null,
+    "commit": null,
+    "request": null,
+    "response": null,
+    "finish": null
+   },
+   "reasons": [
+    "observation_incomplete",
+    "observed_lengths_inconsistent",
+    "read_not_established",
+    "trace_collection_failed",
+    "trace_identity_unbound",
+    "trace_incomplete",
+    "worksheet_observation_failed"
+   ],
+   "parentError": "see structured diagnostic",
+   "parentRowFingerprint": "e31cb08fe87e2e3e57ce5395513e32a77b499b5ff07ddeb3d77540b8753f595a",
+   "syntheticEditRetained": true,
+   "commands": [
+    "Network.enable",
+    "Network.streamResourceContent"
+   ]
+  },
+  {
+   "reads": 1,
+   "sizes": {
+    "navigation": 29,
+    "trace": 29,
+    "stream": 29,
+    "declared": 29,
+    "prefix": 0,
+    "suffix": 29
+   },
+   "closed": true,
+   "case": "ledger only",
+   "expected": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "expectedPredicate": false,
+   "actualPredicate": false,
+   "firstResponseVerified": false,
+   "matchesSpec": true,
+   "digestAtHook": false,
+   "rowDigest": null,
+   "diagnosticDigest": null,
+   "wire": 2,
+   "finish": 1,
+   "trace": {
+    "navigation": 1,
+    "commit": 1,
+    "request": 1,
+    "response": 1,
+    "finish": 1
+   },
+   "reasons": [
+    "wire_conflict"
+   ],
+   "parentError": "see structured diagnostic",
+   "parentRowFingerprint": "e992b880eb443a905aa780bfd5462ffb3128cca5e1a5d462ee821c196906a317",
+   "syntheticEditRetained": true,
+   "commands": [
+    "Network.enable",
+    "Network.streamResourceContent"
+   ]
+  },
+  {
+   "reads": 0,
+   "sizes": {
+    "navigation": 29,
+    "trace": null,
+    "stream": 0,
+    "declared": 0,
+    "prefix": null,
+    "suffix": 0
+   },
+   "closed": true,
+   "case": "trace missing",
+   "expected": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "expectedPredicate": false,
+   "actualPredicate": false,
+   "firstResponseVerified": false,
+   "matchesSpec": true,
+   "digestAtHook": false,
+   "rowDigest": null,
+   "diagnosticDigest": null,
+   "wire": 0,
+   "finish": 0,
+   "trace": {
+    "navigation": 1,
+    "commit": 1,
+    "request": 0,
+    "response": null,
+    "finish": null
+   },
+   "reasons": [
+    "binary_prefix_absent",
+    "finish_absent",
+    "observation_incomplete",
+    "observed_lengths_inconsistent",
+    "read_not_established",
+    "request_absent",
+    "response_absent",
+    "streamReply_absent",
+    "streamSent_absent",
+    "trace_identity_unbound",
+    "trace_incomplete",
+    "trace_request_absent",
+    "wire_absent",
+    "worksheet_observation_failed"
+   ],
+   "parentError": "see structured diagnostic",
+   "parentRowFingerprint": "1b79dd5b72b8c25065a28a14e5cc9bfd3e9911b8bba589655da68f759276bb65",
+   "syntheticEditRetained": true,
+   "commands": [
+    "Network.enable"
+   ]
+  },
+  {
+   "reads": 0,
+   "sizes": {
+    "navigation": 29,
+    "trace": null,
+    "stream": 0,
+    "declared": 0,
+    "prefix": null,
+    "suffix": 0
+   },
+   "closed": true,
+   "case": "trace duplicate",
+   "expected": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "expectedPredicate": false,
+   "actualPredicate": false,
+   "firstResponseVerified": false,
+   "matchesSpec": true,
+   "digestAtHook": false,
+   "rowDigest": null,
+   "diagnosticDigest": null,
+   "wire": 0,
+   "finish": 0,
+   "trace": {
+    "navigation": 1,
+    "commit": 1,
+    "request": 2,
+    "response": null,
+    "finish": null
+   },
+   "reasons": [
+    "binary_prefix_absent",
+    "finish_absent",
+    "observation_incomplete",
+    "observed_lengths_inconsistent",
+    "read_not_established",
+    "request_absent",
+    "response_absent",
+    "streamReply_absent",
+    "streamSent_absent",
+    "trace_identity_unbound",
+    "trace_incomplete",
+    "trace_request_conflict",
+    "wire_absent",
+    "worksheet_observation_failed"
+   ],
+   "parentError": "see structured diagnostic",
+   "parentRowFingerprint": "c29c815cd43442f0e226e781acf4b640630d49ff7cc8689d2444a20fd52c10e0",
+   "syntheticEditRetained": true,
+   "commands": [
+    "Network.enable"
+   ]
+  },
+  {
+   "reads": 1,
+   "sizes": {
+    "navigation": 28,
+    "trace": 28,
+    "stream": 28,
+    "declared": 28,
+    "prefix": 0,
+    "suffix": 28
+   },
+   "closed": true,
+   "case": "identified short",
+   "expected": "MISMATCH",
+   "state": "MISMATCH",
+   "expectedPredicate": false,
+   "actualPredicate": false,
+   "firstResponseVerified": false,
+   "matchesSpec": true,
+   "digestAtHook": false,
+   "rowDigest": "0957c54d3981da14440b0c26b02207c8baf6cd0a467ce9ac9fa522a8ca6fb397",
+   "diagnosticDigest": "0957c54d3981da14440b0c26b02207c8baf6cd0a467ce9ac9fa522a8ca6fb397",
+   "wire": 1,
+   "finish": 1,
+   "trace": {
+    "navigation": 1,
+    "commit": 1,
+    "request": 1,
+    "response": 1,
+    "finish": 1
+   },
+   "reasons": [
+    "package_bytes_differ"
+   ],
+   "parentError": "see structured diagnostic",
+   "parentRowFingerprint": "162f36423338ff11ade18afda35d86ecf7adee5fba74b70be24be1b0bd6d82e8",
+   "syntheticEditRetained": true,
+   "commands": [
+    "Network.enable",
+    "Network.streamResourceContent"
+   ]
+  }
+ ]
+}

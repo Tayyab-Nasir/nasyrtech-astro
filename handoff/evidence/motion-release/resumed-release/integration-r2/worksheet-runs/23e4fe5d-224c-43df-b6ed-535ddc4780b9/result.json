@@ -1,0 +1,303 @@
+{
+  "qualification": {
+    "selection": "repair-048d129",
+    "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+    "tree": "c4bb170e5b26fe659562d94558415a8369f96b42",
+    "reviewedParent": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+    "reviewId": "10f6be22-7fc7-4d84-ba74-5d46a57af855",
+    "package": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\10f6be22-7fc7-4d84-ba74-5d46a57af855\\package",
+    "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+    "origin": "http://127.0.0.1:52987",
+    "homeSha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+    "reviewReceiptSha256": "ba343236a4feb4e34f972cea1da26a4a2c72525b6cb8702db4f2c8c17409b9b2",
+    "buildReceiptSha256": "c3cbf4d1547f1cdb0a37e9f1a3fec21732ac18fda645dba9daede15a3833cf8f"
+  },
+  "runnerExit": 0,
+  "staticAdmissionDenials": [
+    {
+      "method": "GET",
+      "path": "/api/assistant/config",
+      "count": 4
+    }
+  ],
+  "sourceOnlyNotConsentTest": true,
+  "actual": {
+    "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+    "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+    "rows": [
+      {
+        "case": "add",
+        "documents": {
+          "source": {
+            "verified": true,
+            "witness": "browser-context response.body",
+            "url": "http://127.0.0.1:52987/services/workflow-automation/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=first-workflow&market=toronto",
+            "status": 200,
+            "bytes": 173086,
+            "sha256": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023"
+          }
+        },
+        "trustedButtonClicks": 1,
+        "rowsAfterRelease": 3,
+        "selected": "Workflow 3",
+        "ok": true,
+        "held": [
+          "/assets/WorksheetIsland.CxkHs8aB.js"
+        ],
+        "errors": [],
+        "blockedBeforeNetwork": [],
+        "interceptedExactDocuments": [
+          "/services/workflow-automation/"
+        ]
+      },
+      {
+        "case": "remove",
+        "documents": {
+          "source": {
+            "verified": true,
+            "witness": "browser-context response.body",
+            "url": "http://127.0.0.1:52987/services/workflow-automation/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=first-workflow&market=toronto",
+            "status": 200,
+            "bytes": 173086,
+            "sha256": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023"
+          }
+        },
+        "trustedButtonClicks": 1,
+        "rowsAfterRelease": 1,
+        "selected": "Workflow 1",
+        "ok": true,
+        "held": [
+          "/assets/WorksheetIsland.CxkHs8aB.js"
+        ],
+        "errors": [],
+        "blockedBeforeNetwork": [],
+        "interceptedExactDocuments": [
+          "/services/workflow-automation/"
+        ]
+      },
+      {
+        "case": "download",
+        "documents": {
+          "source": {
+            "verified": true,
+            "witness": "browser-context response.body",
+            "url": "http://127.0.0.1:52987/services/workflow-automation/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=first-workflow&market=toronto",
+            "status": 200,
+            "bytes": 173086,
+            "sha256": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023"
+          }
+        },
+        "download": {
+          "filename": "nasyrtech-workflow-worksheet.txt",
+          "bytes": 993,
+          "sha256": "c48dd8117e8688cd1e9690bec724f4968c90ec4ad5078f874b575cdd92540ed3"
+        },
+        "trustedButtonClicks": 1,
+        "rowsAfterRelease": 2,
+        "selected": "Workflow 1",
+        "ok": true,
+        "held": [
+          "/assets/WorksheetIsland.CxkHs8aB.js"
+        ],
+        "errors": [],
+        "blockedBeforeNetwork": [],
+        "interceptedExactDocuments": [
+          "/services/workflow-automation/"
+        ]
+      },
+      {
+        "case": "cold",
+        "documents": {
+          "source": {
+            "verified": true,
+            "witness": "browser-context response.body",
+            "url": "http://127.0.0.1:52987/services/workflow-automation/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=first-workflow&market=toronto",
+            "status": 200,
+            "bytes": 173086,
+            "sha256": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023"
+          },
+          "contact": {
+            "verified": true,
+            "witness": "browser-context response.body",
+            "url": "http://127.0.0.1:52987/contact/?service=ai-automation&offering=workflow-automation&market=toronto&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin&worksheet=186e2d9e-1be9-4ea5-9577-f060ab95d510",
+            "status": 200,
+            "bytes": 115278,
+            "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf"
+          }
+        },
+        "worksheet": "186e2d9e-1be9-4ea5-9577-f060ab95d510",
+        "noteSha256": "52ee003683d5c72af7f5de01a59b7977d46e721d6a96031ca0b3f5544c30ff42",
+        "handoff": {
+          "tab": "same",
+          "editedNoteRetained": true,
+          "relativeLink": true
+        },
+        "ok": true,
+        "held": [
+          "/assets/WorksheetIsland.CxkHs8aB.js",
+          "/assets/ContactIsland.BmYVwMZN.js"
+        ],
+        "errors": [],
+        "blockedBeforeNetwork": [],
+        "interceptedExactDocuments": [
+          "/contact/",
+          "/services/workflow-automation/"
+        ]
+      },
+      {
+        "case": "warm",
+        "documents": {
+          "source": {
+            "verified": true,
+            "witness": "browser-context response.body",
+            "url": "http://127.0.0.1:52987/services/workflow-automation/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=first-workflow&market=toronto",
+            "status": 200,
+            "bytes": 173086,
+            "sha256": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023"
+          },
+          "contact": {
+            "verified": true,
+            "witness": "browser-context response.body",
+            "url": "http://127.0.0.1:52987/contact/?service=ai-automation&offering=workflow-automation&market=toronto&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin&worksheet=ff874671-6c52-49e5-8adb-ecc06e5164dc",
+            "status": 200,
+            "bytes": 115278,
+            "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf"
+          }
+        },
+        "worksheet": "ff874671-6c52-49e5-8adb-ecc06e5164dc",
+        "noteSha256": "52ee003683d5c72af7f5de01a59b7977d46e721d6a96031ca0b3f5544c30ff42",
+        "handoff": {
+          "tab": "same",
+          "editedNoteRetained": true,
+          "relativeLink": true
+        },
+        "ok": true,
+        "held": [],
+        "errors": [],
+        "blockedBeforeNetwork": [],
+        "interceptedExactDocuments": [
+          "/contact/",
+          "/services/workflow-automation/"
+        ]
+      },
+      {
+        "case": "new-tab",
+        "documents": {
+          "source": {
+            "verified": true,
+            "witness": "browser-context response.body",
+            "url": "http://127.0.0.1:52987/services/workflow-automation/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=first-workflow&market=toronto",
+            "status": 200,
+            "bytes": 173086,
+            "sha256": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023"
+          },
+          "contact": {
+            "verified": true,
+            "witness": "Chrome first navigation + offline loaded document bytes",
+            "url": "http://127.0.0.1:52987/contact/?service=ai-automation&offering=workflow-automation&market=toronto&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin&worksheet=10d314aa-a92d-4a83-bff4-0b8f0e26e76c",
+            "status": 200,
+            "bytes": 115278,
+            "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf",
+            "firstDocument": {
+              "frameId": "F75773DAE9A34BE5544940305F854838",
+              "loaderId": "67F10135C5306AB9D426E9D8105D6009",
+              "requestId": "67F10135C5306AB9D426E9D8105D6009",
+              "anchor": "pre-gesture Chrome navigationStart + CommitLoad",
+              "targetId": "F75773DAE9A34BE5544940305F854838"
+            }
+          }
+        },
+        "worksheet": "10d314aa-a92d-4a83-bff4-0b8f0e26e76c",
+        "noteSha256": "52ee003683d5c72af7f5de01a59b7977d46e721d6a96031ca0b3f5544c30ff42",
+        "handoff": {
+          "tab": "new",
+          "editedNoteRetained": true,
+          "relativeLink": true
+        },
+        "ok": true,
+        "held": [
+          "/assets/WorksheetIsland.CxkHs8aB.js",
+          "/assets/ContactIsland.BmYVwMZN.js"
+        ],
+        "errors": [],
+        "blockedBeforeNetwork": [],
+        "interceptedExactDocuments": [
+          "/services/workflow-automation/"
+        ]
+      },
+      {
+        "case": "middle",
+        "documents": {
+          "source": {
+            "verified": true,
+            "witness": "browser-context response.body",
+            "url": "http://127.0.0.1:52987/services/workflow-automation/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=first-workflow&market=toronto",
+            "status": 200,
+            "bytes": 173086,
+            "sha256": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023"
+          },
+          "contact": {
+            "verified": true,
+            "witness": "Chrome first navigation + offline loaded document bytes",
+            "url": "http://127.0.0.1:52987/contact/?service=ai-automation&offering=workflow-automation&market=toronto&utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin&worksheet=bbbcd954-eeaf-43f9-9c98-f89981b6e6f8",
+            "status": 200,
+            "bytes": 115278,
+            "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf",
+            "firstDocument": {
+              "frameId": "C906F6E9B0107CF0B5BB32AF6092FDCC",
+              "loaderId": "2B6F105DDF72B4FDA800494A794C72E7",
+              "requestId": "2B6F105DDF72B4FDA800494A794C72E7",
+              "anchor": "pre-gesture Chrome navigationStart + CommitLoad",
+              "targetId": "C906F6E9B0107CF0B5BB32AF6092FDCC"
+            }
+          }
+        },
+        "worksheet": "bbbcd954-eeaf-43f9-9c98-f89981b6e6f8",
+        "noteSha256": "52ee003683d5c72af7f5de01a59b7977d46e721d6a96031ca0b3f5544c30ff42",
+        "handoff": {
+          "tab": "new",
+          "editedNoteRetained": true,
+          "relativeLink": true
+        },
+        "ok": true,
+        "held": [
+          "/assets/WorksheetIsland.CxkHs8aB.js",
+          "/assets/ContactIsland.BmYVwMZN.js"
+        ],
+        "errors": [],
+        "blockedBeforeNetwork": [],
+        "interceptedExactDocuments": [
+          "/services/workflow-automation/"
+        ]
+      },
+      {
+        "case": "video",
+        "documents": {
+          "source": {
+            "verified": true,
+            "witness": "browser-context response.body",
+            "url": "http://127.0.0.1:52987/services/workflow-automation/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=first-workflow&market=toronto",
+            "status": 200,
+            "bytes": 173086,
+            "sha256": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023"
+          }
+        },
+        "timeBefore": 1.514101,
+        "timeAfter": 1.930872,
+        "ok": true,
+        "held": [
+          "/assets/WorksheetIsland.CxkHs8aB.js"
+        ],
+        "errors": [],
+        "blockedBeforeNetwork": [],
+        "interceptedExactDocuments": [
+          "/services/workflow-automation/"
+        ]
+      }
+    ],
+    "ok": true
+  },
+  "bothFirstDocumentsProven": true,
+  "pass": true
+}

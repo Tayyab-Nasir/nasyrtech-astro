@@ -1,0 +1,365 @@
+{
+  "start": {
+    "at": "2026-11-28T10:17:24.183217+00:00",
+    "origin": "http://127.0.0.1:52984",
+    "identity": {
+      "sourceRevision": "be024942aa141f687fb58a009dd363ff05c3a5de",
+      "buildId": "06c99d24dded96b8c0f1c8b4d92790d744851f364b6488f59247dd568e3100bd",
+      "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+    },
+    "listener": {
+      "pid": 12300,
+      "created": 1795860737.2707503,
+      "mountedRoot": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\fb5048d8-74b8-4a38-80c5-c60488a936b1\\package",
+      "address": "http://127.0.0.1:52984"
+    },
+    "matchedBytesSHA256": {
+      "/": "0a140bc7a005fb3d2edc275edf310db36254c550c1f893d6fd0b38dd0f618ee2",
+      "/resources/sports-club-website-redesign/": "72f86918acc09847eaaf5618f5c148f9d8d1a8e6bc0368267fc117861e34dcc4",
+      "/assets/ContactIsland.BmYVwMZN.js": "d4789736102a7640fd780cfbb551883165ae174b2d1e0ad9f3908fc94a4fe05e",
+      "/assets/Site.astro_astro_type_script_index_0_lang.DFSBIpJ_.js": "73615ab152f21e4d8419dc2eba0b0a8ef9940eb3b76dfccd2d402f00efc5c31d",
+      "/assets/client.DbS_d84l.js": "a698c35d5b159b58cac1928fa78e56cfc7dfc7027801dcae9a3e44c6e17aa719",
+      "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "cases": [
+    {
+      "slug": "regional-launch-checklist",
+      "ok": true,
+      "article": {
+        "path": "/resources/regional-launch-checklist/",
+        "status": 200,
+        "sha256": "b33d7bb43605a681aa920ebe62d3c5ffa1e4a6bdcbb8ab4b5375d38c9016bc58"
+      },
+      "nativeHref": "/contact/?service=marketing-growth&offering=go-to-market&utm_source=linkedin&utm_medium=organic_social&utm_campaign=product_launch_checklist#project-brief",
+      "destination": {
+        "path": "/contact/",
+        "status": 200,
+        "sha256": "7c922f6514214a41538ce08d7dc4e1ad0a3c097e3623149932c814756bfe723e",
+        "witness": "Playwright response.body"
+      },
+      "gesture": "keyboard",
+      "optionalAttributionEditable": true,
+      "requiredConsentInitiallyUnchecked": true,
+      "pageErrors": []
+    },
+    {
+      "slug": "website-redesign-handover",
+      "ok": true,
+      "article": {
+        "path": "/resources/website-redesign-handover/",
+        "status": 200,
+        "sha256": "2bde29a8877d4ce16cf9218715587310ff53a6bb48a994fadc2ba9bcba711f72"
+      },
+      "nativeHref": "/contact/?service=websites-ecommerce&offering=website-design&utm_source=linkedin&utm_medium=organic_social&utm_campaign=website_redesign_brief#project-brief",
+      "destination": {
+        "path": "/contact/",
+        "status": 200,
+        "sha256": "7c922f6514214a41538ce08d7dc4e1ad0a3c097e3623149932c814756bfe723e",
+        "bytes": 115228,
+        "witness": "Chrome first navigation + loaded resource"
+      },
+      "gesture": "new-tab",
+      "optionalAttributionEditable": true,
+      "requiredConsentInitiallyUnchecked": true,
+      "pageErrors": []
+    }
+  ],
+  "scope": "Native handoff only; static GET, no submission",
+  "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+  },
+  "locks": [
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T10:17:24.227+00:00",
+        "maxWaitSeconds": 60,
+        "acquired": "2026-11-28T10:17:24.227+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T10:17:29.392+00:00"
+      }
+    }
+  ],
+  "allowedMethods": {
+    "GET": 186
+  },
+  "blocked": {
+    "GET /api/assistant/config [fetch]": 2
+  },
+  "netEndpoints": [
+    {
+      "target": 52984,
+      "sink": 60038,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 4
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:60038']",
+          "events": 23
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:60038",
+          "events": 23
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:52984']",
+          "events": 12
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:52984",
+          "events": 12
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:52984",
+          "events": 12
+        }
+      ]
+    }
+  ],
+  "chromiumRouteProbes": [
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 473,
+          "params": {
+            "source_dependency": {
+              "id": 472,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 473,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 473,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 473,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 473,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 920,
+          "params": {
+            "source_dependency": {
+              "id": 919,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 920,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 920,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 920,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 920,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 937,
+          "params": {
+            "source_dependency": {
+              "id": 936,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 937,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 937,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 937,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 937,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    }
+  ],
+  "socketAudit": [
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:52984",
+        "127.0.0.1:60038"
+      ],
+      "expectedVisitorPort": 52984,
+      "closedProxyPort": 60038,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 4,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+  ],
+  "end": {
+    "at": "2026-11-28T10:17:29.706240+00:00",
+    "origin": "http://127.0.0.1:52984",
+    "identity": {
+      "sourceRevision": "be024942aa141f687fb58a009dd363ff05c3a5de",
+      "buildId": "06c99d24dded96b8c0f1c8b4d92790d744851f364b6488f59247dd568e3100bd",
+      "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+    },
+    "listener": {
+      "pid": 12300,
+      "created": 1795860737.2707503,
+      "mountedRoot": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\fb5048d8-74b8-4a38-80c5-c60488a936b1\\package",
+      "address": "http://127.0.0.1:52984"
+    },
+    "matchedBytesSHA256": {
+      "/": "0a140bc7a005fb3d2edc275edf310db36254c550c1f893d6fd0b38dd0f618ee2",
+      "/resources/sports-club-website-redesign/": "72f86918acc09847eaaf5618f5c148f9d8d1a8e6bc0368267fc117861e34dcc4",
+      "/assets/ContactIsland.BmYVwMZN.js": "d4789736102a7640fd780cfbb551883165ae174b2d1e0ad9f3908fc94a4fe05e",
+      "/assets/Site.astro_astro_type_script_index_0_lang.DFSBIpJ_.js": "73615ab152f21e4d8419dc2eba0b0a8ef9940eb3b76dfccd2d402f00efc5c31d",
+      "/assets/client.DbS_d84l.js": "a698c35d5b159b58cac1928fa78e56cfc7dfc7027801dcae9a3e44c6e17aa719",
+      "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "guardPassed": true
+}

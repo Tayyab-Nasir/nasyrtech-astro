@@ -1,0 +1,6 @@
+// Load the independently reviewed controls against the actual, unchanged project test in memory.
+import assert from 'node:assert/strict';import {registerHooks} from 'node:module';import {readFileSync as read} from 'node:fs';import {pathToFileURL} from 'node:url';import {resolve} from 'node:path';import {createHash} from 'node:crypto';
+const e='C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release',w=resolve(e,'../../motion-integration');const target=pathToFileURL(resolve(w,'tests/astro/pricing_cold.test.mjs')).href;
+const h=b=>createHash('sha256').update(b).digest('hex');const raw=read(resolve(e,'resumed-release/review-b2/pricing/independent.inc'));assert.equal(h(raw),'63e498be424f90a581e3deb493a2c38e11deaaba22b3cf9787f3c950b8e6d72e');let extra=raw.toString('utf8');
+for(const resource of ['visitor-qa/runs/first-native-quote-88abdf57/result.json','publication/pricing-fixture.json']){const old='../../../../../../'+resource;assert.equal(extra.split(old).length,2);extra=extra.replace(old,pathToFileURL(resolve(e,resource)).href);}
+registerHooks({load(url,context,next){const result=next(url,context);if(url!==target)return result;const source=Buffer.from(result.source).toString('utf8');assert.equal(h(source.replace(/\r\n/g,'\n')),'a977e22d761984eee3370752665f5e33bb7c79d6dfbdbedf017c32cf0ff42ff4');return {...result,source:source+'\n'+extra};}});

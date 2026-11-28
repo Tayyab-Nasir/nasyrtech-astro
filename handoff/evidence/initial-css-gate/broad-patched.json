@@ -1,0 +1,16 @@
+{
+  "mode": "broad",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.EXE",
+    "scripts/verify-seo.mjs"
+  ],
+  "exit": 0,
+  "source": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+  "originalPackage": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "candidatePackage": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+  "baseVerifierBlob": "9d94fa615ea58a74666136be24941bbb27552bcf",
+  "elapsedSeconds": 2.109,
+  "scratchBytesExcludingReadOnlyJunctions": 136823,
+  "stdout": "SEO output verified: one H1/canonical, 7 readable service sections, 81 offerings, 9 FAQs, valid JSON-LD, all responsive images.\nRoutes verified: 178 unique documents, 10760 internal links, sitemap and 404.\nPricing verified: 255 numeric USD packages across 85 services; correct billing periods and matching service-page offers.\nCatalog verified: 81 linked offerings, 85 specific service pages, 24 case studies, priced packages, four captured walkthroughs, six embedded client films and seven service slides. Removed attribution, external watch links and portfolio closing reel do not ship.\nPrivate inbox excluded from the sitemap and marked noindex.\nLocations verified across the directory, Contact, all public footers, service markets, sitemap and structured addresses.\nService areas verified: 41 city guides, reciprocal service links, city-preserving enquiries and packages, social previews and breadcrumbs.\nSEO identity, website entity, breadcrumb hierarchy and crawl directives verified.\n9 high-intent buyer pages verified: visible answers, matching FAQ schema and offering-preserving enquiry links.\n",
+  "stderr": ""
+}

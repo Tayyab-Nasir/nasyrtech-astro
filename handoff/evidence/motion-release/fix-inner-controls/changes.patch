@@ -1,0 +1,258 @@
+--- a/src/astro/runtime/inner.ts
++++ b/src/astro/runtime/inner.ts
+@@ -1,5 +1,6 @@
+ import type { ComponentType } from 'react';
+ import { enhance } from './surface';
++import { own, method, specificFaq, exhibition, workflow } from './inner-first-input';
+ import type { PortfolioEntry } from './inner-portfolio-piece';
+ import type { FilmDetail } from './inner-film';
+ import type { OriginalArt } from './inner-photo';
+@@ -32,7 +33,6 @@
+   void install().then(()=>{main.removeEventListener('click',early,true);for(const b of pending)if(b.isConnected)b.click();},()=>main.removeEventListener('click',early,true));
+ }
+ const none = () => ({});
+-const text = (el: Element, selector: string) => el.querySelector(selector)?.textContent ?? '';
+ function art(el: HTMLElement): OriginalArt {
+   const img=el.querySelector('img')!;
+   return {className:img.className||undefined,src:img.getAttribute('src')!,srcSet:img.getAttribute('srcset')!,sizes:img.sizes,
+@@ -56,10 +56,11 @@
+     bind(main,'.city-directory',() => import('./inner-city-directory').then(m=>m.default),none,'now');
+   }
+   if (kind === 'portfolio') {
+-    bind(main,'.portfolio-exhibition',() => import('./inner-exhibition').then(m=>m.default),el=>({
+-      cards:[...el.querySelectorAll<HTMLElement>('[data-inner-card]')].map(entry),
+-      categories:[...el.querySelectorAll('.portfolio-filters button')].map(b=>b.textContent!),
+-    }),'now');
++    own(main,'.portfolio-exhibition',root=>exhibition(root,(grid,els,filter)=>{
++      const cards=els.map(entry);
++      enhance(grid,async()=>{const [{default:React},{PortfolioGrid}]=await Promise.all([import('react'),import('./inner-exhibition')]);
++        return ()=>React.createElement(PortfolioGrid,{cards,filter});},'now');
++    }));
+   }
+   if (kind === 'services' || kind === 'contact') {
+     native(main,'#faq .faq-item button',() => import('./inner-standard-faq').then(m=>m.installStandardFaq(main)));
+@@ -71,9 +72,10 @@
+     native(main,'.catalog-family-filters button',() => import('./inner-directory').then(m=>m.installDirectory(main)));
+   }
+   if (kind === 'service' || kind === 'specialty' || kind === 'offering') {
+-    bind(main,'.service-method',() => import('./inner-method').then(m=>m.default),el=>({story:{
+-      steps:[...el.querySelectorAll('.method-steps button')].map(b=>({title:text(b,'h3 .sr-only'),copy:text(b,'.method-copy')})),
+-    }}));
++    own(main,'.service-method',section=>{
++      method(section);
++      bind(section,'.method-rail',()=>import('./inner-method').then(m=>m.LiveMethodRail),()=>({section}));
++    });
+     bind(main,'[data-inner-card]',() => import('./inner-portfolio-piece').then(m=>m.default),el=>({card:entry(el),eager:el.querySelector('img')?.loading==='eager'}));
+     if (main.querySelector('[data-inner-market-order]') && new URLSearchParams(location.search).has('market')) {
+       void import('./inner-markets').then(m=>m.installMarketExamples(main));
+@@ -82,10 +84,10 @@
+   if (kind === 'service' || kind === 'specialty') {
+     bind(main,'[data-inner-capability]',() => import('./inner-capability').then(m=>m.default),el=>JSON.parse(el.dataset.innerCapability!));
+     bind(main,'.use-case-stage',() => import('./inner-use-case').then(m=>m.default),el=>({story:{uses:JSON.parse(el.dataset.innerUses!)}}));
+-    bind(main,'.specific-faq',() => import('./inner-specific-faq').then(m=>m.default),el=>({subject:el.dataset.innerSubject!,
+-      items:[...el.querySelectorAll('article')].map(n=>({title:text(n,'h3 button'),copy:text(n,'.specific-answer p')})),
+-    }));
++    own(main,'.specific-faq',specificFaq);
+     bind(main,'#time-savings.workflow-worksheet',() => import('../../WorkflowWorksheet').then(m=>m.WorkflowWorksheet),el=>({contact:el.dataset.innerContact!}),location.hash==='#time-savings'?'now':'near');
++    // Production: the worksheet is a real, in-place hydrated Astro island. A
++    // build-only/standalone component fixture may still supply bare source HTML.
+   }
+   if (kind === 'offering') {
+     bind(main,'.game-brief-watch',() => import('./inner-game-watch').then(m=>m.default),el=>({initialOpen:(el as HTMLDetailsElement).open}));
+@@ -96,7 +98,7 @@
+   }
+   if (kind === 'case') {
+     bind(main,'[data-inner-media]',() => import('./inner-project-media').then(m=>m.ProjectMedia),el=>({project:JSON.parse(el.dataset.innerMedia!) as ProjectPresentation,art:art(el)}));
+-    bind(main,'[data-inner-workflow]',() => import('./inner-workflow-concept').then(m=>m.WorkflowConcept),el=>({kind:el.dataset.innerWorkflow as 'whatsapp'|'email'}));
++    own(main,'[data-inner-workflow]',workflow);
+     bind(main,'.concept-identity',() => import('../../ConceptIdentity').then(m=>m.ConceptIdentity),()=>({index:Number(document.body.dataset.pageIndex)}));
+   }
+   if (kind === 'about') {
+--- a/src/astro/runtime/inner-method.tsx
++++ b/src/astro/runtime/inner-method.tsx
+@@ -5,6 +5,13 @@
+ import { AnimatedWords } from '../WordMotion';
+ import { useSiteMotion } from '../MotionPreference';
+ 
++// Only this decorative rail mounts on the client; the native method buttons never move.
++export function LiveMethodRail({section}:{section:HTMLElement}) {
++  const ref=useRef(section),enabled=useSiteMotion();
++  const {scrollYProgress}=useScroll({target:ref,offset:['start 80%','end 50%']});
++  return <div className="method-rail"><m.i style={{scaleX:enabled?scrollYProgress:1}}/></div>;
++}
++
+ const processIcons=[Lightbulb,PencilRuler,RocketLaunch,TrendUp];
+ export default function ServiceProcess({story}:{story:Pick<ServiceStory,'steps'>}) {
+   const [active,setActive]=useState(0),ref=useRef<HTMLElement>(null),enabled=useSiteMotion();
+--- a/src/astro/runtime/inner-exhibition.tsx
++++ b/src/astro/runtime/inner-exhibition.tsx
+@@ -1,6 +1,20 @@
+-import { useState } from 'react';
++import { useLayoutEffect, useState } from 'react';
++import { flushSync } from 'react-dom';
++import type { GridFilter } from './inner-first-input';
+ import { PhysicsButton } from '../../PhysicsControl';
+ import PortfolioPiece, { type PortfolioEntry } from './inner-portfolio-piece';
++
++// The SSR filter bar stays interactive throughout grid adoption. React owns only
++// the grid, keeps PortfolioPiece's actual springs/reveal, and adopts the current filter.
++export function PortfolioGrid({cards,filter}:{cards:PortfolioEntry[];filter:GridFilter}) {
++  const [label,setLabel]=useState(filter.current);
++  useLayoutEffect(()=>{
++    filter.paint=next=>flushSync(()=>setLabel(next));
++    return ()=>{delete filter.paint;};
++  },[filter]);
++  const visible=cards.filter(card=>label==='All work'||card.categories.includes(label));
++  return <div className="portfolio-exhibition-grid">{visible.map((card,i)=><PortfolioPiece key={card.href} card={card} eager={i<2}/>)}</div>;
++}
+ 
+ export default function PortfolioExhibition({cards,categories}:{cards:PortfolioEntry[];categories:string[]}) {
+   const [filter,setFilter]=useState('All work');
+--- a/src/astro/runtime/inner-workflow-concept.tsx
++++ b/src/astro/runtime/inner-workflow-concept.tsx
+@@ -11,5 +11,5 @@
+ };
+ export function WorkflowConcept({kind}:{kind:'whatsapp'|'email'}){
+  const [step,setStep]=useState(0),enabled=useSiteMotion(),stages=workflowStages[kind],Icon=kind==='whatsapp'?ChatCircle:EnvelopeSimple;
+- return <section className="section workflow-concept" data-inner-workflow={kind} aria-labelledby="workflow-title"><div className="section-intro"><h2 id="workflow-title"><AnimatedWords text="See the flow."/><br/><span className="soft-word"><AnimatedWords text="Choose the next step."/></span></h2><p>Interactive concept / synthetic examples.<br/>No real messages, campaigns or connections.</p></div><div className="workflow-workspace"><div className="workflow-brand"><BrandLogo tone="blue"/><span>{kind==='whatsapp'?'Conversation workflow':'Outreach workflow'} / original concept</span></div><div className="workflow-layout"><div className="workflow-steps" aria-label="Explore workflow stages">{stages.map((s,i)=><button key={s.title} aria-pressed={step===i} className={step===i?'is-active':''} onClick={()=>setStep(i)}><span>{i<step?<Check size={18}/>:String(i+1).padStart(2,'0')}</span>{s.title}<ArrowRight size={18}/></button>)}</div><m.div className="workflow-stage" key={step} initial={enabled?{opacity:0,y:18}:false} animate={{opacity:1,y:0}} transition={{duration:.4}} aria-live="polite"><Icon size={40} weight="light"/><span className="workflow-stage-number">STAGE {step+1} / {stages.length}</span><h3>{stages[step].title}</h3><blockquote>{stages[step].copy}</blockquote><p>{stages[step].detail}</p><button className="text-link" onClick={()=>setStep((step+1)%stages.length)}>{step===stages.length-1?'Replay the example':'Next stage'}<ArrowRight size={20}/></button></m.div></div></div></section>;
++ return <section className="section workflow-concept" data-inner-workflow={kind} data-inner-stages={JSON.stringify(stages)} aria-labelledby="workflow-title"><div className="section-intro"><h2 id="workflow-title"><AnimatedWords text="See the flow."/><br/><span className="soft-word"><AnimatedWords text="Choose the next step."/></span></h2><p>Interactive concept / synthetic examples.<br/>No real messages, campaigns or connections.</p></div><div className="workflow-workspace"><div className="workflow-brand"><BrandLogo tone="blue"/><span>{kind==='whatsapp'?'Conversation workflow':'Outreach workflow'} / original concept</span></div><div className="workflow-layout"><div className="workflow-steps" aria-label="Explore workflow stages">{stages.map((s,i)=><button key={s.title} aria-pressed={step===i} className={step===i?'is-active':''} onClick={()=>setStep(i)}><span>{i<step?<Check size={18}/>:String(i+1).padStart(2,'0')}</span>{s.title}<ArrowRight size={18}/></button>)}</div><m.div className="workflow-stage" key={step} initial={enabled?{opacity:0,y:18}:false} animate={{opacity:1,y:0}} transition={{duration:.4}} aria-live="polite"><Icon size={40} weight="light"/><span className="workflow-stage-number">STAGE {step+1} / {stages.length}</span><h3>{stages[step].title}</h3><blockquote>{stages[step].copy}</blockquote><p>{stages[step].detail}</p><button className="text-link" onClick={()=>setStep((step+1)%stages.length)}>{step===stages.length-1?'Replay the example':'Next stage'}<ArrowRight size={20}/></button></m.div></div></div></section>;
+ }
+--- /dev/null
++++ b/src/astro/runtime/inner-first-input.ts
+@@ -0,0 +1,70 @@
++import { getState, subscribe } from './state';
++
++// These semantic controls own their original buttons for their entire lifetime.
++// Enter and Space already synthesize a click: do not also listen to keydown.
++const wired = new WeakSet<Element>();
++export function own(main: Element, selector: string, install: (root: HTMLElement) => void) {
++  for (const root of main.querySelectorAll<HTMLElement>(selector)) {
++    if (wired.has(root) || root.closest('astro-island') || root.querySelector('astro-island')) continue;
++    wired.add(root); install(root);
++  }
++}
++const buttons = (root: Element, selector: string) => [...root.querySelectorAll<HTMLButtonElement>(selector)];
++function select(list: HTMLButtonElement[], index: number, name = 'is-active') {
++  list.forEach((b,i) => { b.setAttribute('aria-pressed',String(i===index)); b.classList.toggle(name,i===index); });
++}
++export function method(root: HTMLElement) {
++  const list=buttons(root,'.method-steps button');
++  list.forEach((b,i)=>b.addEventListener('click',()=>select(list,i)));
++}
++export function specificFaq(root: HTMLElement) {
++  const list=buttons(root,'article h3 button');
++  const glyph=(state: boolean)=>root.querySelector(`button[aria-expanded="${state}"] svg path`)?.getAttribute('d');
++  const minus=glyph(true),plus=glyph(false);
++  list.forEach(b=>b.addEventListener('click',()=>{
++    const opening=b.getAttribute('aria-expanded')!=='true';
++    for(const item of list){
++      const selected=opening&&item===b, answer=document.getElementById(item.getAttribute('aria-controls')!);
++      item.setAttribute('aria-expanded',String(selected)); if(answer)answer.hidden=!selected;
++      const d=selected?minus:plus; if(d)item.querySelector('svg path')?.setAttribute('d',d);
++    }
++  }));
++}
++export type GridFilter = {current: string; paint?: (filter: string)=>void};
++export function exhibition(root: HTMLElement, mount: (grid:HTMLElement, cards:HTMLElement[], filter:GridFilter)=>void) {
++  const grid=root.querySelector<HTMLElement>('.portfolio-exhibition-grid')!, list=buttons(root,'.portfolio-filters button');
++  const cards=[...grid.querySelectorAll<HTMLElement>('[data-inner-card]')];
++  const entries=cards.map(el=>({el,categories:JSON.parse(el.dataset.innerCard!).categories as string[]}));
++  const status=root.querySelector<HTMLElement>('[role=status]')!, filter:GridFilter={current:list[0].textContent!};
++  list.forEach((b,i)=>b.addEventListener('click',()=>{
++    const label=b.textContent!; if(label===filter.current)return;
++    filter.current=label;select(list,i,'is-selected');
++    const visible=entries.filter(e=>i===0||e.categories.includes(label));
++    if(filter.paint) filter.paint(label);
++    else grid.replaceChildren(...visible.map(e=>e.el));
++    status.textContent=`${visible.length} ${visible.length===1?'project':'projects'}`;
++  }));
++  mount(grid,cards,filter);
++}
++export type Stage = {title:string;copy:string;detail:string};
++export function workflow(root: HTMLElement) {
++  const stages:Stage[]=JSON.parse(root.dataset.innerStages!);
++  const list=buttons(root,'.workflow-steps button'),panel=root.querySelector<HTMLElement>('.workflow-stage')!;
++  const next=panel.querySelector<HTMLButtonElement>('button')!, label=[...next.childNodes].find(n=>n.nodeType===Node.TEXT_NODE)!;
++  // Same regular Phosphor Check as the original, in the original size-18 SVG.
++  const check=list[0].querySelector('svg')!.cloneNode(true) as SVGSVGElement;
++  check.querySelector('path')!.setAttribute('d','M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z');
++  let step=0,animation:Animation|undefined;
++  const play=()=>{animation?.cancel(); if(getState().motion&&!getState().intro)animation=panel.animate?.([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'});};
++  function show(i:number){
++    if(i===step)return; step=i;select(list,i);
++    list.forEach((b,n)=>b.querySelector('span')!.replaceChildren(n<i?check.cloneNode(true):String(n+1).padStart(2,'0')));
++    panel.querySelector('.workflow-stage-number')!.textContent=`STAGE ${i+1} / ${stages.length}`;
++    panel.querySelector('h3')!.textContent=stages[i].title; panel.querySelector('blockquote')!.textContent=stages[i].copy;
++    panel.querySelector('p')!.textContent=stages[i].detail; label.textContent=i===stages.length-1?'Replay the example':'Next stage'; play();
++  }
++  list.forEach((b,i)=>b.addEventListener('click',()=>show(i)));next.addEventListener('click',()=>show((step+1)%stages.length));
++  // The original played the first panel on near-view mount, not on page load.
++  if('IntersectionObserver' in window){const observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){observer.disconnect();if(step===0)play();}},{rootMargin:'320px 0px'});observer.observe(root);}
++  subscribe(()=>{if(!getState().motion||getState().intro)animation?.cancel();});
++}
+--- /dev/null
++++ b/tests/astro/inner_cold_controls.test.mjs
+@@ -0,0 +1,51 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { build } from 'esbuild';
++import { JSDOM } from 'jsdom';
++import Module from 'node:module';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { setImmediate as tick } from 'node:timers/promises';
++
++// No server, network, browser profile or dist. Use real route SSR and real installer.
++const repo=fileURLToPath(new URL('../..',import.meta.url));
++const source=`import React from 'react'; import {renderToString} from 'react-dom/server';
++import InnerPages from './src/InnerPages'; import {resolvePage} from './src/routes';
++import { MotionEnabled } from './src/astro/MotionPreference';
++export function route(path){const page=resolvePage(path); return {kind:page.kind,html:renderToString(<MotionEnabled.Provider value={false}><InnerPages page={page} ready/></MotionEnabled.Provider>)};}
++export {installInner} from './src/astro/runtime/inner';`;
++const result=await build({stdin:{contents:source,resolveDir:repo,loader:'tsx'},bundle:true,write:false,format:'cjs',platform:'node',external:['react','react-dom','three','@react-three/fiber','fabric'],mainFields:['module','main'],jsx:'automatic',loader:{'.css':'empty'},logLevel:'silent'});
++const filename=path.join(repo,'inner-cold.in-memory.cjs'),mod=new Module(filename);mod.filename=filename;mod.paths=Module._nodeModulePaths(repo);mod._compile(result.outputFiles[0].text,filename);
++const {route,installInner}=mod.exports;
++const pages=new Map();
++function setup(p,section){
++  if(!pages.has(p))pages.set(p,route(p));const {kind,html}=pages.get(p);
++  const node=new JSDOM(html).window.document.querySelector(section);assert.ok(node,section);
++  const dom=new JSDOM(`<body data-page-kind="${kind}"><main id="main">${node.outerHTML}</main></body>`,{url:'http://127.0.0.1'+p,pretendToBeVisual:true});const w=dom.window;
++  class Observer{constructor(cb){this.cb=cb}observe(){} unobserve(){} disconnect(){}}
++  w.IntersectionObserver=w.ResizeObserver=Observer;w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});
++  for(const k of ['window','document','location','Element','HTMLElement','SVGElement','Node','HTMLInputElement','HTMLSelectElement','HTMLTextAreaElement','KeyboardEvent','MouseEvent','Event','IntersectionObserver','ResizeObserver','matchMedia','requestAnimationFrame','cancelAnimationFrame','getComputedStyle','addEventListener','removeEventListener'])Object.defineProperty(globalThis,k,{configurable:true,writable:true,value:typeof w[k]==='function'&&/^(getComputed|addEvent|removeEvent|requestAnimation|cancelAnimation)/.test(k)?w[k].bind(w):w[k]});
++  return {w,q:s=>w.document.querySelector(s),all:s=>[...w.document.querySelectorAll(s)],close:()=>w.close()};
++}
++// jsdom has no UA activation from keyboard: model the native button-generated
++// click once, on Enter down / Space up. Never issue a replacement click by locator.
++function press(w,b,key='Enter'){b.focus();const keyEvent=type=>b.dispatchEvent(new w.KeyboardEvent(type,{bubbles:true,cancelable:true,key}));const down=keyEvent('keydown'); if(key==='Enter'&&down&&b.isConnected)b.click();const up=keyEvent('keyup');if(key===' '&&down&&up&&b.isConnected)b.click();}
++async function settle(){for(let i=0;i<5;i++)await tick();}
++test('parser-time native click before install is replayed exactly once on the original FAQ button',async()=>{
++ const {uiPrelude}=await import('../../scripts/astro/ui-prelude.mjs');const script=await uiPrelude('cold-buttons');
++ const {w,q,all,close}=setup('/services/workflow-automation/','.specific-faq');try{
++  Function('document','window','Element','HTMLButtonElement',script)(w.document,w,w.Element,w.HTMLButtonElement);
++  const b=all('article button')[1];press(w,b);assert.ok(q('#specific-answer-1').hidden);installInner();w.dispatchEvent(new w.Event('nt:page-controls-installed'));
++  assert.equal(q('[aria-expanded=true]'),b);await settle();assert.ok(!q('#specific-answer-1').hidden&&q('#specific-answer-0').hidden);assert.equal(w.document.activeElement,b);
++  b.click();assert.ok(q('#specific-answer-1').hidden);
++ }finally{close()}});
++for(const [routePath,at] of [['/services/websites-ecommerce/',2],['/services/workflow-automation/',2],['/services/website-design/',3]])test(routePath+' first service method is synchronous and survives optional work',async()=>{
++ const {w,all,close}=setup(routePath,'.service-method');try{const buttons=all('.method-steps button'),b=buttons[at];assert.ok(buttons[0].matches('[aria-pressed=true].is-active'));installInner();press(w,b);const immediate=b.matches('[aria-pressed=true].is-active');await settle();assert.ok(immediate,'selected state was not present at completion of the first Enter');assert.deepEqual(all('.method-steps [aria-pressed=true]'),[b]);assert.equal(w.document.activeElement,b);assert.ok(b.querySelector('.method-copy').textContent.trim());}finally{close()}});
++for(const routePath of ['/services/websites-ecommerce/','/services/workflow-automation/'])test(routePath+' first FAQ switch and second click close exactly once',async()=>{
++ const {w,q,all,close}=setup(routePath,'.specific-faq');try{const [first,b]=all('.specific-faq button'),json=q('script').textContent,minus=first.querySelector('path').getAttribute('d'),plus=b.querySelector('path').getAttribute('d');installInner();press(w,b,' ');const immediate=!q('#specific-answer-1').hidden&&q('#specific-answer-0').hidden;await settle();assert.ok(immediate,'FAQ did not switch on first native click');assert.equal(q('.specific-faq [aria-expanded=true]'),b);assert.equal(b.querySelector('path').getAttribute('d'),minus);assert.equal(first.querySelector('path').getAttribute('d'),plus);assert.equal(q('script').textContent,json);b.querySelector('svg').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));assert.ok(q('#specific-answer-1').hidden);assert.equal(q('[aria-expanded=true]'),null);assert.equal(w.document.activeElement,b);}finally{close()}});
++test('portfolio first Motion & video matches exact membership/order/status before and after grid adoption',async()=>{
++ const {w,q,all,close}=setup('/portfolio/','.portfolio-exhibition');try{const links=()=>all('.portfolio-piece').map(a=>a.getAttribute('href'));const before=links(),expected=all('[data-inner-card]').filter(a=>JSON.parse(a.dataset.innerCard).categories.includes('Motion & video')).map(a=>a.getAttribute('href'));assert.ok(expected.length>0&&expected.length<before.length);const buttons=all('.portfolio-filters button'),b=buttons.find(x=>x.textContent==='Motion & video');installInner();press(w,b);const immediate=links();await settle();assert.deepEqual(immediate,expected,'still showed All work after first Enter');assert.deepEqual(links(),expected);assert.ok(q('[data-astro-surface="ready"] .portfolio-exhibition-grid .portfolio-media'),'actual card grid must mount, not remain on its static fallback');assert.equal(q('[role=status]').textContent,`${expected.length} projects`);assert.equal(q('.portfolio-filters .is-selected'),b);assert.equal(w.document.activeElement,b);buttons[0].click();assert.deepEqual(links(),before);}finally{close()}});
++for(const [slug,title] of [['whatsapp-workflow','CRM handoff'],['email-outreach','Reply and handoff']])test(slug+' first action on last step; Replay and Next each advance once',async()=>{
++ const {w,q,all,close}=setup(`/case-studies/${slug}/`,'.workflow-concept');try{const steps=all('.workflow-steps button'),last=steps.at(-1);installInner();press(w,last);const immediate=q('.workflow-stage-number').textContent;await settle();assert.match(immediate,/5 \/ 5/);assert.equal(q('.workflow-steps [aria-pressed=true]'),last);assert.equal(q('.workflow-stage h3').textContent,title);assert.equal(w.document.activeElement,last);const next=q('.workflow-stage button');assert.match(next.textContent,/Replay the example/);next.focus();next.click();assert.match(q('.workflow-stage-number').textContent,/1 \/ 5/);assert.equal(w.document.activeElement,next);press(w,next,' ');assert.match(q('.workflow-stage-number').textContent,/2 \/ 5/);assert.ok(q('.workflow-stage blockquote').textContent.trim());assert.ok(q('.workflow-stage p').textContent.trim());}finally{close()}});
++test('a Space press spanning optional loading keeps the native FAQ target and default click',async()=>{
++ const {w,q,all,close}=setup('/services/workflow-automation/','.specific-faq');try{installInner();const b=all('article button')[1];b.focus();b.dispatchEvent(new w.KeyboardEvent('keydown',{bubbles:true,cancelable:true,key:' '}));await settle();assert.ok(w.document.activeElement===b,'focus moved to a different node before Space keyup');b.dispatchEvent(new w.KeyboardEvent('keyup',{bubbles:true,cancelable:true,key:' '}));b.click();assert.equal(q('[aria-expanded=true]'),b);}finally{close()}});
+--- /dev/null
++++ b/tests/astro/inner_cold_original.mjs
+@@ -0,0 +1,9 @@
++// Optional independent reference: node tests/astro/inner_cold_original.mjs ../reference/92e3337
++import {build} from 'esbuild';import {JSDOM} from 'jsdom';import Module from 'node:module';import path from 'node:path';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
++const ref=path.resolve(process.argv[2]),rev=execFileSync('git',['-C',ref,'rev-parse','HEAD'],{encoding:'utf8'}).trim();assert.equal(rev,'92e33375410cece68bb5a7cb776e7bf1292bd0d8');
++const src=`import React from 'react';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';import {ServiceProcess,ServiceFaq,ExpandedPortfolio} from './src/ShowcaseExperience';import {WorkflowConcept} from './src/ProjectMedia';import {serviceStories} from './src/showcase-content';export function mount(host){const r=createRoot(host);flushSync(()=>r.render(<><ServiceProcess story={serviceStories[1]}/><ServiceFaq index={1}/><ExpandedPortfolio ready/><WorkflowConcept kind="whatsapp"/><WorkflowConcept kind="email"/></>));return ()=>r.unmount();}export {flushSync};`;
++const code=await build({stdin:{contents:src,resolveDir:ref,loader:'tsx'},write:false,bundle:true,platform:'node',format:'cjs',external:['react','react-dom','three','@react-three/fiber','fabric'],mainFields:['module','main'],jsx:'automatic',loader:{'.css':'empty'},logLevel:'silent'});
++const f=path.join(ref,'original-in-memory.cjs'),m=new Module(f);m.filename=f;m.paths=Module._nodeModulePaths(ref);m._compile(code.outputFiles[0].text,f);
++const d=new JSDOM('<main></main>',{url:'http://127.0.0.1/',pretendToBeVisual:true}),w=d.window;w.IntersectionObserver=w.ResizeObserver=class{observe(){}unobserve(){}disconnect(){}};w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});for(const k of ['window','document','location','Element','HTMLElement','HTMLInputElement','Node','IntersectionObserver','ResizeObserver','matchMedia','requestAnimationFrame','cancelAnimationFrame','getComputedStyle'])Object.defineProperty(globalThis,k,{configurable:true,value:/^(requestAnimation|cancelAnimation|getComputed)/.test(k)?w[k].bind(w):w[k]});
++const q=(s)=>w.document.querySelector(s),all=(s)=>[...w.document.querySelectorAll(s)],click=b=>m.exports.flushSync(()=>b.click());const done=m.exports.mount(q('main'));
++try{const method=all('.method-steps button')[2];click(method);assert.equal(method.getAttribute('aria-pressed'),'true');const faq=all('.specific-faq button')[1];click(faq);assert.ok(q('#specific-answer-0').hidden&&!q('#specific-answer-1').hidden);click(faq);assert.ok(q('#specific-answer-1').hidden);const initial=all('.portfolio-piece').length;click(all('.portfolio-filters button').find(b=>b.textContent==='Motion & video'));const cards=all('.portfolio-piece');assert.equal(initial,24);assert.equal(cards.length,10);const workflows=[];for(const box of all('.workflow-concept')){click(box.querySelector('.workflow-steps button:last-child'));const heading=box.querySelector('.workflow-stage h3').textContent;assert.match(box.querySelector('.workflow-stage-number').textContent,/5 \/ 5/);click(box.querySelector('.workflow-stage button'));assert.match(box.querySelector('.workflow-stage-number').textContent,/1 \/ 5/);workflows.push(heading);}console.log(JSON.stringify({original:rev,method:method.querySelector('.method-copy').textContent,faqSwitchAndClose:true,portfolio:[initial,cards.length,q('.portfolio-filter-bar [role=status]').textContent],workflows},null,2));}finally{done();w.close();}

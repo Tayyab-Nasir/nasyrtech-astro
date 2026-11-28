@@ -1,0 +1,4 @@
+FOCUS {"method":"programmatic","selector":"[data-outside]","phases":[["first","BUTTON"],["postTail","BUTTON"],["ready-event","BUTTON"],["afterReady","BUTTON"]],"compareFocusEvents":[]}
+FOCUS {"method":"pointer","selector":"#pricing-category-0","phases":[["first","pricing-category-0"],["postTail","pricing-category-0"],["ready-event","pricing-category-0"],["afterReady","pricing-category-0"]],"compareFocusEvents":[]}
+FOCUS {"method":"programmatic","selector":"body","phases":[["first","BODY"],["postTail","BODY"],["ready-event","BODY"],["afterReady","BODY"]],"compareFocusEvents":[]}
+FOCUS {"method":"Space","selector":".pricing-compare-toggle","phases":[["first","Compare"],["postTail","Compare"],["ready-event","Compare"],["afterReady","Compare"]],"compareFocusEvents":["true"]}

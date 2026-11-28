@@ -1,0 +1,39 @@
+{
+ "robots": {
+  "byteExact": true,
+  "candidateSha256": "32e5dd6d2770e1fb565f667f8dd5422e01e1ea613129452f326e82e480d6fe68",
+  "directives": [
+   "User-agent: *",
+   "Allow: /",
+   "Disallow: /api/",
+   "Disallow: /assistant-inbox",
+   "Sitemap: https://www.nasyrtech.com/sitemap.xml",
+   "Sitemap: https://www.nasyrtech.com/service-areas-sitemap.xml",
+   "Sitemap: https://www.nasyrtech.com/services-sitemap.xml"
+  ],
+  "originalSha256": "32e5dd6d2770e1fb565f667f8dd5422e01e1ea613129452f326e82e480d6fe68"
+ },
+ "sitemaps": {
+  "service-areas-sitemap.xml": {
+   "byteExact": true,
+   "candidateSha256": "7222ff7126f3137311c67ff14814061666e8e4c6b98548aaa33bcc72cba33416",
+   "entries": 42,
+   "orderedURLSha256": "8f243dd0bdf9d6b5eebf88d923171eafd9f9e20112f5e256f0b3217fedd00482",
+   "originalSha256": "7222ff7126f3137311c67ff14814061666e8e4c6b98548aaa33bcc72cba33416"
+  },
+  "services-sitemap.xml": {
+   "byteExact": true,
+   "candidateSha256": "04780c6b3b0c5710460e6bef3802f7227885da61f8b6648b796e4b1f60f60eea",
+   "entries": 93,
+   "orderedURLSha256": "986179ef396341bbc5b43bfdaaae64c9ca7b0ef5bd6dfe09d88bd9e1cc7f7be8",
+   "originalSha256": "04780c6b3b0c5710460e6bef3802f7227885da61f8b6648b796e4b1f60f60eea"
+  },
+  "sitemap.xml": {
+   "byteExact": true,
+   "candidateSha256": "f80aa8b9ff613b3f55118c7ebf2297beb38ae8e8416f88702262282ccc86fe35",
+   "entries": 178,
+   "orderedURLSha256": "a95ad16f8383bec5dc7bc2c5b434703c97c9e24f5d6d6a68fe1ea6f5c9222441",
+   "originalSha256": "f80aa8b9ff613b3f55118c7ebf2297beb38ae8e8416f88702262282ccc86fe35"
+  }
+ }
+}

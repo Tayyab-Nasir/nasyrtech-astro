@@ -1,0 +1,68 @@
+{
+  "mode": "static GET only, motion states sampled; no benchmark",
+  "start": {
+    "at": "2026-11-28T07:49:55.424828+00:00",
+    "origin": "http://127.0.0.1:4871",
+    "identity": {
+      "sourceRevision": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+      "buildId": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+      "reviewId": "656fd9cc-ab91-42aa-98fb-dfa07f65c707",
+      "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+    },
+    "listener": {
+      "address": "http://127.0.0.1:4871",
+      "pid": 43516,
+      "createdEpoch": 1795847051.263172,
+      "image": "workerd.exe",
+      "provenLauncherPids": [
+        16836,
+        46632
+      ],
+      "mountedRoot": "site/.astro-local/656fd9cc-ab91-42aa-98fb-dfa07f65c707/package"
+    },
+    "matchedBytesSHA256": {
+      "/": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410",
+      "/resources/sports-club-website-redesign/": "b14bb2598ad73fe62abc91e4425eb629a7fc7e79f3f047d981fea84fc3dfae7f",
+      "/assets/ContactIsland.D7T0yBMu.js": "7575e0b2a86b232ff59e73c16d51e757430570f59a7391ea0a06d515b03b0f85",
+      "/assets/client.DnHyQILH.js": "9929a635d32df8fb05cee24b055058e7d099e7a1a3b5284502be7d5be6982acc",
+      "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "cases": [],
+  "requested": [
+    "launcher"
+  ],
+  "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+  },
+  "locks": [
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:49:55.695+00:00",
+        "maxWaitSeconds": 45
+      }
+    }
+  ],
+  "fatal": "Browser lab lock still held; no browser launched",
+  "completed": false,
+  "allChecksPass": false
+}

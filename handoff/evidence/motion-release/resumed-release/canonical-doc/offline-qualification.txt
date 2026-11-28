@@ -1,0 +1,17 @@
+python -B evidence/motion-release/resumed-release/canonical-doc/test_offline.py
+test_adversarial_dispatch_with_real_default_guard (__main__.Case.test_adversarial_dispatch_with_real_default_guard) ... ok
+test_bad_static_or_edited_bytes_never_arm (__main__.Case.test_bad_static_or_edited_bytes_never_arm) ... ok
+test_controller_can_only_attempt_the_pinned_literal (__main__.Case.test_controller_can_only_attempt_the_pinned_literal) ... ok
+test_historical_run_cannot_be_relabelled (__main__.Case.test_historical_run_cannot_be_relabelled) ... ok
+test_original_reproduction_and_positive (__main__.Case.test_original_reproduction_and_positive) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.967s
+
+OK
+Independent disk validation:
+reference http://127.0.0.1:4873 92e33375410cece68bb5a7cb776e7bf1292bd0d8 71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5 178 canonical; 141140 bytes 719ca148cc3aa5026f98ba5d10a66ee7941ac79f6ae33aefa22615929287ea94
+historical guard denied: ['/services/api-integrations/']
+scratch http://127.0.0.1:52986 6725852be1d5f5a761d16ecd5f57b5129a60dfad 9db46498b1cf20c1b8fb6ff7db4ccc45c1f44a932dd0aa8eb61f39f6781c7b5f 178 canonical; 144797 bytes 1c4af17e06495ec449c4106baa92fa50b01cbd3e2ee7adf04888f032be94897c
+historical guard denied: ['/services/api-integrations/']
+This is disk qualification only; no HTTP, browser or new visitor-case result.

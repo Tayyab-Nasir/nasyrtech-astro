@@ -1,0 +1,180 @@
+TAP version 13
+# Subtest: workflow: near preserves the original three rings
+not ok 1 - workflow: near preserves the original three rings
+  ---
+  duration_ms: 749.422
+  type: 'test'
+  location: 'C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\resumed-release\\r4-motion\\stage\\tests\\astro\\use_case_ownership.test.cjs:59:64'
+  failureType: 'testCodeFailure'
+  error: |-
+    exports is not defined in ES module scope
+    This file is being treated as an ES module because it has a '.js' file extension and '\\?\C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\@phosphor-icons\react\package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/node_modules/@phosphor-icons/react/dist/index.cjs.js:1:36
+    ModuleJobSync.runSync (node:internal/modules/esm/module_job:673:37)
+    ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:350:47)
+    loadESMFromCJS (node:internal/modules/cjs/loader:1786:24)
+    Module._compile (node:internal/modules/cjs/loader:1950:5)
+    Object..js (node:internal/modules/cjs/loader:2108:10)
+    Module.load (node:internal/modules/cjs/loader:1690:32)
+    Module._load (node:internal/modules/cjs/loader:1480:12)
+    wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    Module.require (node:internal/modules/cjs/loader:1713:12)
+  ...
+# Subtest: workflow: focus preserves the original three rings
+not ok 2 - workflow: focus preserves the original three rings
+  ---
+  duration_ms: 5.5983
+  type: 'test'
+  location: 'C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\resumed-release\\r4-motion\\stage\\tests\\astro\\use_case_ownership.test.cjs:59:64'
+  failureType: 'testCodeFailure'
+  error: |-
+    exports is not defined in ES module scope
+    This file is being treated as an ES module because it has a '.js' file extension and '\\?\C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\@phosphor-icons\react\package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/node_modules/@phosphor-icons/react/dist/index.cjs.js:1:36
+    ModuleJobSync.runSync (node:internal/modules/esm/module_job:673:37)
+    ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:350:47)
+    loadESMFromCJS (node:internal/modules/cjs/loader:1786:24)
+    Module._compile (node:internal/modules/cjs/loader:1950:5)
+    Object..js (node:internal/modules/cjs/loader:2108:10)
+    Module.load (node:internal/modules/cjs/loader:1690:32)
+    Module._load (node:internal/modules/cjs/loader:1480:12)
+    wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    Module.require (node:internal/modules/cjs/loader:1713:12)
+  ...
+# Subtest: workflow: hover preserves the original three rings
+not ok 3 - workflow: hover preserves the original three rings
+  ---
+  duration_ms: 4.4599
+  type: 'test'
+  location: 'C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\resumed-release\\r4-motion\\stage\\tests\\astro\\use_case_ownership.test.cjs:59:64'
+  failureType: 'testCodeFailure'
+  error: |-
+    exports is not defined in ES module scope
+    This file is being treated as an ES module because it has a '.js' file extension and '\\?\C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\@phosphor-icons\react\package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/node_modules/@phosphor-icons/react/dist/index.cjs.js:1:36
+    ModuleJobSync.runSync (node:internal/modules/esm/module_job:673:37)
+    ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:350:47)
+    loadESMFromCJS (node:internal/modules/cjs/loader:1786:24)
+    Module._compile (node:internal/modules/cjs/loader:1950:5)
+    Object..js (node:internal/modules/cjs/loader:2108:10)
+    Module.load (node:internal/modules/cjs/loader:1690:32)
+    Module._load (node:internal/modules/cjs/loader:1480:12)
+    wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    Module.require (node:internal/modules/cjs/loader:1713:12)
+  ...
+# Subtest: workflow: current option preserves the original three rings
+not ok 4 - workflow: current option preserves the original three rings
+  ---
+  duration_ms: 4.3647
+  type: 'test'
+  location: 'C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\resumed-release\\r4-motion\\stage\\tests\\astro\\use_case_ownership.test.cjs:59:64'
+  failureType: 'testCodeFailure'
+  error: |-
+    exports is not defined in ES module scope
+    This file is being treated as an ES module because it has a '.js' file extension and '\\?\C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\@phosphor-icons\react\package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/node_modules/@phosphor-icons/react/dist/index.cjs.js:1:36
+    ModuleJobSync.runSync (node:internal/modules/esm/module_job:673:37)
+    ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:350:47)
+    loadESMFromCJS (node:internal/modules/cjs/loader:1786:24)
+    Module._compile (node:internal/modules/cjs/loader:1950:5)
+    Object..js (node:internal/modules/cjs/loader:2108:10)
+    Module.load (node:internal/modules/cjs/loader:1690:32)
+    Module._load (node:internal/modules/cjs/loader:1480:12)
+    wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    Module.require (node:internal/modules/cjs/loader:1713:12)
+  ...
+# Subtest: workflow: first changed choice exactly once, repeat is inert (normal)
+not ok 5 - workflow: first changed choice exactly once, repeat is inert (normal)
+  ---
+  duration_ms: 4.5598
+  type: 'test'
+  location: 'C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\resumed-release\\r4-motion\\stage\\tests\\astro\\use_case_ownership.test.cjs:77:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    exports is not defined in ES module scope
+    This file is being treated as an ES module because it has a '.js' file extension and '\\?\C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\@phosphor-icons\react\package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/node_modules/@phosphor-icons/react/dist/index.cjs.js:1:36
+    ModuleJobSync.runSync (node:internal/modules/esm/module_job:673:37)
+    ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:350:47)
+    loadESMFromCJS (node:internal/modules/cjs/loader:1786:24)
+    Module._compile (node:internal/modules/cjs/loader:1950:5)
+    Object..js (node:internal/modules/cjs/loader:2108:10)
+    Module.load (node:internal/modules/cjs/loader:1690:32)
+    Module._load (node:internal/modules/cjs/loader:1480:12)
+    wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    Module.require (node:internal/modules/cjs/loader:1713:12)
+  ...
+# Subtest: workflow: first changed choice exactly once, repeat is inert (OS reduced)
+not ok 6 - workflow: first changed choice exactly once, repeat is inert (OS reduced)
+  ---
+  duration_ms: 4.4568
+  type: 'test'
+  location: 'C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\resumed-release\\r4-motion\\stage\\tests\\astro\\use_case_ownership.test.cjs:77:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    exports is not defined in ES module scope
+    This file is being treated as an ES module because it has a '.js' file extension and '\\?\C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\@phosphor-icons\react\package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/node_modules/@phosphor-icons/react/dist/index.cjs.js:1:36
+    ModuleJobSync.runSync (node:internal/modules/esm/module_job:673:37)
+    ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:350:47)
+    loadESMFromCJS (node:internal/modules/cjs/loader:1786:24)
+    Module._compile (node:internal/modules/cjs/loader:1950:5)
+    Object..js (node:internal/modules/cjs/loader:2108:10)
+    Module.load (node:internal/modules/cjs/loader:1690:32)
+    Module._load (node:internal/modules/cjs/loader:1480:12)
+    wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    Module.require (node:internal/modules/cjs/loader:1713:12)
+  ...
+# Subtest: workflow: first changed choice exactly once, repeat is inert (user paused)
+not ok 7 - workflow: first changed choice exactly once, repeat is inert (user paused)
+  ---
+  duration_ms: 4.2525
+  type: 'test'
+  location: 'C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\resumed-release\\r4-motion\\stage\\tests\\astro\\use_case_ownership.test.cjs:77:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    exports is not defined in ES module scope
+    This file is being treated as an ES module because it has a '.js' file extension and '\\?\C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\@phosphor-icons\react\package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/node_modules/@phosphor-icons/react/dist/index.cjs.js:1:36
+    ModuleJobSync.runSync (node:internal/modules/esm/module_job:673:37)
+    ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:350:47)
+    loadESMFromCJS (node:internal/modules/cjs/loader:1786:24)
+    Module._compile (node:internal/modules/cjs/loader:1950:5)
+    Object..js (node:internal/modules/cjs/loader:2108:10)
+    Module.load (node:internal/modules/cjs/loader:1690:32)
+    Module._load (node:internal/modules/cjs/loader:1480:12)
+    wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    Module.require (node:internal/modules/cjs/loader:1713:12)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1359.8758
+
+exit=1

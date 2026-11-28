@@ -1,0 +1,18 @@
+{
+  "renderer": "real shared state + surface, local SSR fixture, no listener",
+  "canonical": 178,
+  "notFound": 1,
+  "sampled": 17,
+  "clientChunks": 58,
+  "entryImports": [
+    {
+      "path": "chunk-N7YUBKBY.js",
+      "kind": "import-statement"
+    },
+    {
+      "path": "chunk-OOJM4CTU.js",
+      "kind": "import-statement"
+    }
+  ],
+  "forbiddenClientModules": []
+}

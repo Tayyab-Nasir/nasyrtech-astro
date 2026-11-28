@@ -1,0 +1,55 @@
+diff --git a/src/astro/pricing-first.ts b/src/astro/pricing-first.ts
+index 0b2d94600a731763dd7ef30df9884709d501b3b8..7d0c42a07a3b72c6112cc895dcfc562a254b689e 100644
+--- a/src/astro/pricing-first.ts
++++ b/src/astro/pricing-first.ts
+@@ -40,7 +40,19 @@ function panelFor(shell:HTMLElement,slug:string){
+ }
+ function decorate(root:Element){for(const a of root.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')){const base=bases.get(a)??a.getAttribute('href')!;bases.set(a,base);a.setAttribute('href',projectLinkFromLocation(base));}}
+ function selectTabs(section:Element,group:number){section.querySelectorAll<HTMLButtonElement>('.pricing-category-tabs button').forEach((b,i)=>{b.tabIndex=i===group?0:-1;b.setAttribute('aria-selected',String(i===group));});}
+-function offer(slug:string){
++// First Compare can replace its whole section. Match the captured owner, never the action alone.
++function replacementFocus(section:Element,owner:Element|null){
++ if(!owner || !section.contains(owner))return;
++ const link=owner.matches('a[href]'),key=link?'href':'id',value=owner.getAttribute(key);
++ const selector=link&&value?'a[href]':owner.id?'[id]':owner.matches('.pricing-compare-toggle')?'.pricing-compare-toggle':'';
++ if(!selector)return;
++ const locate=(scope:Element)=>{
++   const matches=[...scope.querySelectorAll<HTMLElement>(selector)].filter(el=>el.tagName===owner.tagName && el.getAttribute(key)===value);
++   return matches.length===1?matches[0]:undefined;
++ };
++ if(locate(section)===owner)return locate;
++}
++function offer(slug:string,restoreId=true){
+  const section=entry.querySelector('#packages')!,group=PRICING_ROWS[slug][0];
+  const early=!complete&&!adopted, current=section.querySelector('#pricing-service-panel');
+  const focused=document.activeElement,focus=section.contains(focused)?focused?.id:'';
+@@ -48,7 +60,7 @@ function offer(slug:string){
+    const shell=html(PRICING_SHELL),old=shell.querySelector('#pricing-service-panel')!,panel=panelFor(shell,slug);decorate(panel);
+    if(early){old.replaceWith(panel);selectTabs(shell,group);section.replaceWith(shell);adopted=true;} // The parser finishes in the detached old section, never in the new live one.
+    else {current!.replaceWith(panel);selectTabs(section,group);}
+-   if(focus && !focused?.isConnected)document.getElementById(focus)?.focus({preventScroll:true});
++   if(restoreId && focus && !focused?.isConnected)document.getElementById(focus)?.focus({preventScroll:true});
+  }else{if(entry.dataset.pricingExpanded==='true')rows(current,slug,false);decorate(current);selectTabs(section,group);}
+  entry.dataset.pricingSeed=slug;entry.dataset.pricingExpanded='false';
+ }
+@@ -64,12 +76,16 @@ function capture(event:MouseEvent|KeyboardEvent){
+  }else if(event.button!==0)return;
+  event.preventDefault();event.stopPropagation();
+  if(!tab){
+-   const slug=entry.dataset.pricingSeed||groups()[0].offers[0],wasFocused=document.activeElement===button;
+-   if(!complete&&!adopted)offer(slug);
++   const slug=entry.dataset.pricingSeed||groups()[0].offers[0],owner=document.activeElement;
++   let locate:ReturnType<typeof replacementFocus>;
++   if(!complete&&!adopted){
++     if(button.closest('#pricing-plan-panel')?.getAttribute('aria-labelledby')==='pricing-service-'+slug)locate=replacementFocus(button.closest('#packages')!,owner);
++     offer(slug,false);
++   }
+    const expanded=entry.dataset.pricingExpanded!=='true';
+    rows(entry,slug,expanded);entry.dataset.pricingExpanded=String(expanded);
+-   // A first input can replace the still-parsing section, including this button.
+-   if(wasFocused && !button.isConnected)entry.querySelector<HTMLButtonElement>('.pricing-compare-toggle')?.focus({preventScroll:true});
++   // Restore only after the rows/ARIA are current, and only if removal left no other owner.
++   if(locate && owner && !owner.isConnected && document.activeElement===document.body)locate(entry.querySelector('#packages')!)?.focus({preventScroll:true});
+    return;
+  }
+  const slug=cat?groups()[Number(id.slice('pricing-category-'.length))].offers[0]:id.slice('pricing-service-'.length),group=groups()[PRICING_ROWS[slug][0]];

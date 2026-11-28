@@ -1,0 +1,345 @@
+{
+ "count": 84,
+ "fileNameAndContentMapSha256": "a9da585d1487237cc9d175852f8c123aa6f16b2b3cbb29d1c27a4c2e114211c0",
+ "files": {
+  "assets/pricing-views/2d-animation.json": {
+   "sha256": "421215a312cf398b0a1c8f7f363f13717b6c3141a600e088d26d0c30b6a7806b",
+   "sri": "sha256-QhIVoxLPOYsKHI9/Nj8TcXtsMUGmAOCI0m0MMLangGs="
+  },
+  "assets/pricing-views/3d-explainer-videos.json": {
+   "sha256": "459fdfe48e9c18748a2b54dbd7e980f59af8da8b2ee0868f4a90d206dd5782a8",
+   "sri": "sha256-RZ/f5I6cGHSKK1Tb1+mA9Zr42osu4IaPSpDSBt1Xgqg="
+  },
+  "assets/pricing-views/3d-product-animation.json": {
+   "sha256": "342a1bd47bc62eec5e3dd85602bc3ee5a728bfdac344394457455933c98ed599",
+   "sri": "sha256-NCob1HvGLuxePdhWArw+5acov9rDRDlEV0VZM8mO1Zk="
+  },
+  "assets/pricing-views/ad-creative.json": {
+   "sha256": "29e5e162a7fca8250d1d0d4a78dc1b7bd6bbf7af337daf731944b6f77ca3fa02",
+   "sri": "sha256-KeXhYqf8qCUNHQ1KeNwbe9a7968zfa9zGUS293yj+gI="
+  },
+  "assets/pricing-views/ai-assistants.json": {
+   "sha256": "66212f0d443587af1239917998ab6fec42032078088db1f6afb016a40af496f9",
+   "sri": "sha256-ZiEvDUQ1h68SOZF5mKtv7EIDIHgIjbH2r7AWpAr0lvk="
+  },
+  "assets/pricing-views/ai-avatar-videos.json": {
+   "sha256": "84a27c7ec74c5a1bad6fb41acaedd2beec91337fd335952663541689528e0825",
+   "sri": "sha256-hKJ8fsdMWhutb7Qayu3SvuyRM3/TNZUmY1QWiVKOCCU="
+  },
+  "assets/pricing-views/ai-chatbots-voice-agents.json": {
+   "sha256": "a54c710d34e52d2167aa9b7daaa10f6869e405c8282d4fc281cff22742c121c6",
+   "sri": "sha256-pUxxDTTlLSFnqpt9qqEPaGnkBcgoLU/Cgc/yJ0LBIcY="
+  },
+  "assets/pricing-views/ai-chatbots.json": {
+   "sha256": "2299d10b6ea32d2829fe57cacad3482781bb2c0eeb75ed35c9787fe2c0c1df2a",
+   "sri": "sha256-IpnRC26jLSgp/lfKytNIJ4G7LA7rde01yXh/4sDB3yo="
+  },
+  "assets/pricing-views/ai-voice-agents.json": {
+   "sha256": "624a974fab6711c9b10f8dd9c91441f3297e03f82a1629acf53195e30d2ae121",
+   "sri": "sha256-YkqXT6tnEcmxD43ZyRRB8yl+A/gqFims9TGV4w0q4SE="
+  },
+  "assets/pricing-views/animated-commercials.json": {
+   "sha256": "24e4a52737f585f7424b4f24c1ec26b4eb2df13656f15bc9c35694d2e836954c",
+   "sri": "sha256-JOSlJzf1hfdCS08kwewmtOst8TZW8VvJw1aU0ug2lUw="
+  },
+  "assets/pricing-views/animated-explainer-videos.json": {
+   "sha256": "6fe339115e38a39226b6aeab2143ca56adde438d0ca6ec14be6662b491bd2d51",
+   "sri": "sha256-b+M5EV44o5Imtq6rIUPKVq3eQ40MpuwUvmZitJG9LVE="
+  },
+  "assets/pricing-views/api-integrations.json": {
+   "sha256": "ffc026074f7ac1f4845085df0f9b1b6eb0f79107b457c89855c2fc7403c02ab7",
+   "sri": "sha256-/8AmB096wfSEUIXfD5sbbrD3kQe0V8iYVcL8dAPAKrc="
+  },
+  "assets/pricing-views/app-testing.json": {
+   "sha256": "bd37ca2a2cacbcc3c5f666e0b5a8e012d01cca14bff7f21bddb02670c7c87a20",
+   "sri": "sha256-vTfKKiysvMPF9mbgtajgEtAcyhS/9/Ib3bAmcMfIeiA="
+  },
+  "assets/pricing-views/art-direction.json": {
+   "sha256": "441fed408c19528ea6d81882271283d20933626dd2bb46fbe841761945bc144f",
+   "sri": "sha256-RB/tQIwZUo6m2BiCJxKD0gkzYm3Su0b76EF2GUW8FE8="
+  },
+  "assets/pricing-views/brand-guidelines.json": {
+   "sha256": "fea4b7f1213dcd4d7c8bf32015c0f79ef93074629ae147211d4f5d418421eac4",
+   "sri": "sha256-/qS38SE9zU18i/MgFcD3nvkwdGKa4UchHU9dQYQh6sQ="
+  },
+  "assets/pricing-views/brand-identity.json": {
+   "sha256": "38b2168ef9cde8f2f34b738eb29b7acd7226acc4dffbc4bf3b6ad84c14a28d88",
+   "sri": "sha256-OLIWjvnN6PLzS3OOspt6zXImrMTf+8S/O2rYTBSijYg="
+  },
+  "assets/pricing-views/brochure-design.json": {
+   "sha256": "a8316b2eb16ed3a5d59b3a8450c40f75a4c6890a7bb80f33b9a46092e73b01ac",
+   "sri": "sha256-qDFrLrFu06XVmzqEUMQPdaTGiQp7uA8zuaRgkuc7Aaw="
+  },
+  "assets/pricing-views/browser-games.json": {
+   "sha256": "89a547517001feeb5132d780bc2990691ec27f6098a5ecee1a83a8825b3b75fc",
+   "sri": "sha256-iaVHUXAB/utRMteAvCmQaR7Cf2CYpezuGoOogls7dfw="
+  },
+  "assets/pricing-views/business-process-automation.json": {
+   "sha256": "e7a0930ce644aebcaa4b3b3e7341f51cde8f40277fd5336385dcc720eaf3f016",
+   "sri": "sha256-56CTDOZErryqSzs+c0H1HN6PQCd/1TNjhdzHIOrz8BY="
+  },
+  "assets/pricing-views/campaign-optimization.json": {
+   "sha256": "eaa1611139e61d9601cb14d07eb4f5afdcede29ec052465100ecaa26e3ffebf8",
+   "sri": "sha256-6qFhETnmHZYByxTQfrT1r9zt4p7AUkZRAOyqJuP/6/g="
+  },
+  "assets/pricing-views/cold-outreach.json": {
+   "sha256": "ec1d68d04616f8e6bf863283805ada68552587fe64ee04c82d20dcb6d47fa78d",
+   "sri": "sha256-7B1o0EYW+Oa/hjKDgFraaFUlh/5k7gTILSDcttR/p40="
+  },
+  "assets/pricing-views/content-management.json": {
+   "sha256": "2e019432830b25241462bd439fc0f2e908069e603d2d7b38ae3beccd87aa8ea9",
+   "sri": "sha256-LgGUMoMLJSQUYr1Dn8Dy6QgGnmA9LXs4rjvszYeqjqk="
+  },
+  "assets/pricing-views/content-strategy.json": {
+   "sha256": "a0d5eb729419c81fe1b7d36a3368f38238ef213c4fc16889ddcc4e79fd5d5c5e",
+   "sri": "sha256-oNXrcpQZyB/ht9NqM2jzgjjvITxPwWiJ3cxOef1dXF4="
+  },
+  "assets/pricing-views/conversion-optimization.json": {
+   "sha256": "72f618254f7e5b52c42915892c2c6354e2e017c9641a3a472a31bfbe46769928",
+   "sri": "sha256-cvYYJU9+W1LEKRWJLCxjVOLgF8lkGjpHKjG/vkZ2mSg="
+  },
+  "assets/pricing-views/custom-ai-solutions.json": {
+   "sha256": "ef91808046d052f5ab5c1509da55b9a6df18e274c6919525ba977a6e6e91ac76",
+   "sri": "sha256-75GAgEbQUvWrXBUJ2lW5pt8Y4nTGkZUlupd6bm6RrHY="
+  },
+  "assets/pricing-views/customer-support-workflows.json": {
+   "sha256": "9dd0a689e19205fdec150c0115e7b427fee59af2b960d950869ee55e453f6e3f",
+   "sri": "sha256-ndCmieGSBf3sFQwBFee0J/7lmvK5YNlQhp7lXkU/bj8="
+  },
+  "assets/pricing-views/dashboard-development.json": {
+   "sha256": "2eb9163f809de386f462b7a4d2d37270cf3e1731aa1d7965520c1b62901ef773",
+   "sri": "sha256-LrkWP4Cd44b0Yrek0tNycM8+FzGqHXllUgwbYpAe93M="
+  },
+  "assets/pricing-views/data-synchronization.json": {
+   "sha256": "fb0d4f6630fd0e75f4fc6037cc767a6e6f7f7ba296c5e421bcbc92c2e2475688",
+   "sri": "sha256-+w1PZjD9DnX0/GA3zHZ6bm9/e6KWxeQhvLySwuJHVog="
+  },
+  "assets/pricing-views/design-systems.json": {
+   "sha256": "aa0c9755b780d8d62f7e2baf585bd3dffc152519adf4bb52e0f7a5d86d4ed50d",
+   "sri": "sha256-qgyXVbeA2NYvfiuvWFvT3/wVJRmt9LtS4Pel2G1O1Q0="
+  },
+  "assets/pricing-views/ebay-store-design.json": {
+   "sha256": "951a9126c51ddcfb9106ff478116026e70b659497c6cd69a1ccd127c76af694e",
+   "sri": "sha256-lRqRJsUd3PuRBv9HgRYCbnC2WUl8bNaaHM0SfHavaU4="
+  },
+  "assets/pricing-views/ecommerce-automation.json": {
+   "sha256": "bd6c78f064894e7624d5e7b370f6459d705ba105210560d596bfbd469273e3d3",
+   "sri": "sha256-vWx48GSJTnYk1eezcPZFnXBboQUhBWDVlr+9RpJz49M="
+  },
+  "assets/pricing-views/ecommerce-product-pages.json": {
+   "sha256": "003c5263b0e86469a8289cae99145ec4533797b44012b39ee59a1c7df9adf00e",
+   "sri": "sha256-ADxSY7DoZGmoKJyumRRexFM3l7RAErOe5Zocffmt8A4="
+  },
+  "assets/pricing-views/email-marketing.json": {
+   "sha256": "8d4bf2d2cee87ae12d31c4edc7cd0b21d9e54cfdceea94ae2d5375e0ebdee3bd",
+   "sri": "sha256-jUvy0s7oeuEtMcTtx80LIdnlTP3O6pSuLVN14Ove470="
+  },
+  "assets/pricing-views/flutter-app-development.json": {
+   "sha256": "9d7c55dffd235f8ee3b05e8547ae4e33db1a719534d94b49b5d268a1762b684f",
+   "sri": "sha256-nXxV3/0jX47jsF6FR65OM9sacZU02UtJtdJooXYraE8="
+  },
+  "assets/pricing-views/game-concepts.json": {
+   "sha256": "5c837c9dc5c5415e89f98017aed30ed683084808fc259586715fcaeaef367bc5",
+   "sri": "sha256-XIN8ncXFQV6J+YAXrtMO1oMISAj8JZWGcV/K6u82e8U="
+  },
+  "assets/pricing-views/game-development.json": {
+   "sha256": "46f5ca6e8f8ebc9d8a18c18e96cf149da95483c6b08abc11ff9e5a66efd9d4fa",
+   "sri": "sha256-RvXKbo+OvJ2KGMGOls8UnalUg8awirwR/55aZu/Z1Po="
+  },
+  "assets/pricing-views/game-prototypes.json": {
+   "sha256": "69a9e9711c2a04c5dd8da72241bad182a9d8b63efa923ce7ae2515fb1f5c124a",
+   "sri": "sha256-aanpcRwqBMXdjaciQbrRgqnYtj76kjznriUV+x9cEko="
+  },
+  "assets/pricing-views/game-testing.json": {
+   "sha256": "b730cdace0e54dd6af18363c72f0b26f979e04a2974bfc997eeb97f3576525f4",
+   "sri": "sha256-tzDNrODlTdavGDY8cvCyb5eeBKKXS/yZfuuX81dlJfQ="
+  },
+  "assets/pricing-views/game-ui-ux.json": {
+   "sha256": "c17c8ea8ddfe83461da44274de9fcb9dfa26cec0b2daae99c39b83298daa75d0",
+   "sri": "sha256-wXyOqN3+g0YdpEJ03p/LnfomzsCy2q6Zw5uDKY2qddA="
+  },
+  "assets/pricing-views/gameplay-design.json": {
+   "sha256": "b161ce3a127831ab8fb20bfdfc947fe4cbbed7f5bcbab82a5ccc507683c6b1f1",
+   "sri": "sha256-sWHOOhJ4MauPsgv9/JR/5Mu+1/W8urgqXMxQdoPGsfE="
+  },
+  "assets/pricing-views/gamification.json": {
+   "sha256": "18b2d3ab6b112f39a778b4df64d464ee3bbb68aa2077b45318173f75ef612afb",
+   "sri": "sha256-GLLTq2sRLzmneLTfZNRk7ju7aKogd7RTGBc/de9hKvs="
+  },
+  "assets/pricing-views/generative-ai-development.json": {
+   "sha256": "62a30e24789f2f188669515615986ac565e1f8dfa46f7c802f1415aab463231d",
+   "sri": "sha256-YqMOJHifLxiGaVFWFZhqxWXh+N+kb3yALxQVqrRjIx0="
+  },
+  "assets/pricing-views/go-to-market.json": {
+   "sha256": "458fec689308152a0f496b69381ca68e19e1f77b5be4aeb059cf9e8be0e26f01",
+   "sri": "sha256-RY/saJMIFSoPSWtpOBymjhnh93tb5K6wWc+ei+DibwE="
+  },
+  "assets/pricing-views/google-ads-ppc.json": {
+   "sha256": "e2d04dbdbd468a19ce4e469e61235cd69ddcd4864a24e50d97e2f5ba441d9b99",
+   "sri": "sha256-4tBNvb1GihnOTkaeYSNc1p3c1IZKJOUNl+L1ukQdm5k="
+  },
+  "assets/pricing-views/interactive-prototypes.json": {
+   "sha256": "1b1f97f23bada14ba91c6a2dc2a2b4f5cdc884adff8bdc5faa030fc5612250d4",
+   "sri": "sha256-Gx+X8jutoUupHGotwqK09c3IhK3/i9xfqgMPxWEiUNQ="
+  },
+  "assets/pricing-views/inventory-automation.json": {
+   "sha256": "d3d49d60a59ad24f7ce4f3c1f107eef2ce70145ecdf2ecee5d3b728fa3006039",
+   "sri": "sha256-09SdYKWa0k985PPB8Qfu8s5wFF7N8uzuXTtyj6MAYDk="
+  },
+  "assets/pricing-views/ios-android-apps.json": {
+   "sha256": "fadd8bc89f5352cd46fc63e0b4af1aa94c30d76ccddc3507b6184c296af848e9",
+   "sri": "sha256-+t2LyJ9TUs1G/GPgtK8aqUww12zN3DUHthhMKWr4SOk="
+  },
+  "assets/pricing-views/landing-page-design.json": {
+   "sha256": "aa018e22d16f8ccebad4194b77b6a6df622375390cc5c1ab2f236c40578d3810",
+   "sri": "sha256-qgGOItFvjM661BlLd7am32IjdTkMxcGrLyNsQFeNOBA="
+  },
+  "assets/pricing-views/lead-generation.json": {
+   "sha256": "204c185a024a802dfbb35cda3bf450205d92666244090d6f3af9ba2698384fd0",
+   "sri": "sha256-IEwYWgJKgC37s1zaO/RQIF2SZmJECQ1vOvm6Jpg4T9A="
+  },
+  "assets/pricing-views/logo-design.json": {
+   "sha256": "380595d69995b81f706f55c0fd7fb7a0178d9a7b9fbb09235fad23264d1c386a",
+   "sri": "sha256-OAWV1pmVuB9wb1XA/X+3oBeNmnufuwkjX60jJk0cOGo="
+  },
+  "assets/pricing-views/merchandise-design.json": {
+   "sha256": "20c974e191a09da8f2b438e29777b7f4facc406ef45eb7c0e0e53eb0fa22c339",
+   "sri": "sha256-IMl04ZGgnajytDjil3e39PrMQG70XrfA4OU+sPoiwzk="
+  },
+  "assets/pricing-views/mobile-app-development.json": {
+   "sha256": "1c0b1fde448067c98d08f841ba3fd2221406519982d7b020f49028787ef930b6",
+   "sri": "sha256-HAsf3kSAZ8mNCPhBuj/SIhQGUZmC17Ag9JAoeH75MLY="
+  },
+  "assets/pricing-views/mobile-games.json": {
+   "sha256": "a0137b958102ee29d017ffef45bce3ca7c118d2886ed04a0c3629da85eb57f30",
+   "sri": "sha256-oBN7lYEC7inQF//vRbzjynwRjSiG7QSgw2KdqF61fzA="
+  },
+  "assets/pricing-views/motion-graphics.json": {
+   "sha256": "1be36ff083c31dd313e66f35de9c0845f715809b416cd7f6716336cc24a103e3",
+   "sri": "sha256-G+Nv8IPDHdMT5m813pwIRfcVgJtBbNf2cWM2zCShA+M="
+  },
+  "assets/pricing-views/packaging-design.json": {
+   "sha256": "8e0375fbf59b6090962aa9d1f7b78e5ffebbd57877596195f963b1b1881d0a9c",
+   "sri": "sha256-jgN1+/WbYJCWKqnR97eOX/671Xh3WWGV+WOxsYgdCpw="
+  },
+  "assets/pricing-views/paid-social.json": {
+   "sha256": "53a46e5256946fda84b0d591e377190236144a7511c89b505dde548e19a7c99d",
+   "sri": "sha256-U6RuUlaUb9qEsNWR43cZAjYUSnURyJtQXd5UjhmnyZ0="
+  },
+  "assets/pricing-views/playable-brand-experiences.json": {
+   "sha256": "d52fab9d484744a13547b88db360a521bf5eb7e211d0258fd2eca298c1af5751",
+   "sri": "sha256-1S+rnUhHRKE1R7iNs2ClIb9et+IR0CWP0uyimMGvV1E="
+  },
+  "assets/pricing-views/print-stationery.json": {
+   "sha256": "39c5095c465853e46cd37e7f47dec06cc78208e49144403e86d5f9a3f7c0a84b",
+   "sri": "sha256-OcUJXEZYU+Rs035/R97AbMeCCOSRREA+htX5o/fAqEs="
+  },
+  "assets/pricing-views/product-demo-videos.json": {
+   "sha256": "e7d0f815b5d170c301185feb6821de19b20d2f847556c45c6447ec985a2a0b2d",
+   "sri": "sha256-59D4FbXRcMMBGF/raCHeGbINL4R1VsRcZEfsmFoqCy0="
+  },
+  "assets/pricing-views/product-discovery.json": {
+   "sha256": "0d281ab26ca125b68641cf01f26ff4be7bce94d7e53c91c11c5d4e6ab4c649bc",
+   "sri": "sha256-DSgasmyhJbaGQc8B8m/0vnvOlNflPJHBHF1OarTGSbw="
+  },
+  "assets/pricing-views/promotional-videos.json": {
+   "sha256": "8d37d8253418c32866d71459f78af494d32fee2edc27f6339d8f700a6e7dcac2",
+   "sri": "sha256-jTfYJTQYwyhm1xRZ94r0lNMv7i7cJ/YznY9wCm59ysI="
+  },
+  "assets/pricing-views/saas-development.json": {
+   "sha256": "4413558c6b69424387690e441c2c140131fea4f5342e18127485f1fca5ea8486",
+   "sri": "sha256-RBNVjGtpQkOHaQ5EHCwUATH+pPU0LhgSdIXx/KXqhIY="
+  },
+  "assets/pricing-views/saas-product-videos.json": {
+   "sha256": "f8478ccc9706ec10b0ce59e4b460573eb936cb12e021c6f3be83c5694e0774bd",
+   "sri": "sha256-+EeMzJcG7BCwzlnktGBXPrk2yxLgIcbzvoPFaU4HdL0="
+  },
+  "assets/pricing-views/seo.json": {
+   "sha256": "046f3684cc8580efe49631dffbddcf155960805fd81ad35eca3fadbd2f858267",
+   "sri": "sha256-BG82hMyFgO/kljHf+93PFVlggF/YGtNeyj+tvS+Fgmc="
+  },
+  "assets/pricing-views/shopify-development.json": {
+   "sha256": "2c1f59124fb68d6afe772028500a74c8cc05b887f6650b4e61f01bf9c84e188f",
+   "sri": "sha256-LB9ZEk+2jWr+dyAoUAp0yMwFuIf2ZQtOYfAb+chOGI8="
+  },
+  "assets/pricing-views/social-media-brand-assets.json": {
+   "sha256": "b87df95d742bebee51b637338dd7c2ae1f525e1e3abefef2b6c05fa51d64228b",
+   "sri": "sha256-uH35XXQr6+5RtjczjdfCrh9SXh46vv7ytsBfpR1kIos="
+  },
+  "assets/pricing-views/social-media-management.json": {
+   "sha256": "3f284d498313827cc64c0ce2f520cf070f1ab72adb7b84d927c9a0a6c11f9819",
+   "sri": "sha256-PyhNSYMTgnzGTAzi9SDPBw8atyrbe4TZJ8mgpsEfmBk="
+  },
+  "assets/pricing-views/social-media-marketing.json": {
+   "sha256": "6bab7a92f3eb7871bff95fce51829a4bf61a67d9fd8bd688761ae1e973689193",
+   "sri": "sha256-a6t6kvPreHG/+V/OUYKaS/YaZ9n9i9aIdhrh6XNokZM="
+  },
+  "assets/pricing-views/social-video-ads.json": {
+   "sha256": "7397ea12db473225dc0fb04e04689b4e71a1f120a6279236df75ab7d3b452b69",
+   "sri": "sha256-c5fqEttHMiXcD7BOBGibTnGh8SCmJ5I233WrfTtFK2k="
+  },
+  "assets/pricing-views/store-integrations.json": {
+   "sha256": "b514f7d1abafc3013ff422818371dc7d026bd8023663f9e9e1bafefdd2d2a8d9",
+   "sri": "sha256-tRT30auvwwE/9CKBg3HcfQJr2AI2Y/np4br+/dLSqNk="
+  },
+  "assets/pricing-views/technical-seo.json": {
+   "sha256": "94a15d86175e99471fa9ce5f2c0cb853bd62641f2fa4766ed0a80cc7f6ec024b",
+   "sri": "sha256-lKFdhhdemUcfqc5fLAy4U71iZB8vpHZu0KgMx/bsAks="
+  },
+  "assets/pricing-views/ugc-ad-creative.json": {
+   "sha256": "0be4ba0354c2cbc92313e1fe363de6177637bf14e60530f4702f27e54ae72aaf",
+   "sri": "sha256-C+S6A1TCy8kjE+H+Nj3mF3Y3vxTmBTD0cC8n5UrnKq8="
+  },
+  "assets/pricing-views/ui-ux-design.json": {
+   "sha256": "8dc1de8e6287efc7744ae689d68a3ca607f5ba71aaa390f8ead0ffd005b8b3e6",
+   "sri": "sha256-jcHejmKH78d0SuaJ1oo8pgf1unGqo5D46tD/0AW4s+Y="
+  },
+  "assets/pricing-views/walmart-store-design.json": {
+   "sha256": "c36a7c3fe4ec0d41cbef54b4e768daf41b9e87e817c260dfe5a22ce98fd09447",
+   "sri": "sha256-w2p8P+TsDUHL71S052ja9Bueh+gXwmDf5aIs6Y/QlEc="
+  },
+  "assets/pricing-views/web-app-development.json": {
+   "sha256": "90c1ade1b5cadcd31bb09871b0dcf93a814f9ca9034511ec1b76317274df2320",
+   "sri": "sha256-kMGt4bXK3NMbsJhxsNz5OoFPnKkDRRHsG3YxcnTfIyA="
+  },
+  "assets/pricing-views/webgl-threejs.json": {
+   "sha256": "61d1bbd1fcf2090080b17ed55db1acb6acd80acb716c5290cdc0191d64d3726b",
+   "sri": "sha256-YdG70fzyCQCAsX7VXbGstqzYCstxbFKQzcAZHWTTcms="
+  },
+  "assets/pricing-views/website-design.json": {
+   "sha256": "ad7271bff2e63391c32afec61f1ee73fcaf52c492659df54f790c27e521cfd13",
+   "sri": "sha256-rXJxv/LmM5HDKv7GHx7nP8r1LEkmWd9U95DCflIc/RM="
+  },
+  "assets/pricing-views/website-performance.json": {
+   "sha256": "0a2865d91e1bc6cd2076ae93944d3c5cfc671a36861985fa71cf0e26bb9482eb",
+   "sri": "sha256-Cihl2R4bxs0gdq6TlE08XPxnGjaGGYX6cc8OJruUgus="
+  },
+  "assets/pricing-views/whatsapp-automation.json": {
+   "sha256": "b4d7f935db334815661da71da9ad61ca7cdb4cf612a45746db0bb2fa2b979a94",
+   "sri": "sha256-tNf5NdszSBVmHacdqa1hynzbTPYSpFdG2wuy+iuXmpQ="
+  },
+  "assets/pricing-views/whatsapp-bots.json": {
+   "sha256": "ddd240d24fe5ba7e999bf98938c8af9e61610204779f30fc64b8f192d7a31ada",
+   "sri": "sha256-3dJA0k/lun6Zm/mJOMivnmFhAgR3nzD8ZLjxktejGto="
+  },
+  "assets/pricing-views/whiteboard-animation.json": {
+   "sha256": "7c9b44f1db5e8fc9ae2e34485feb9d71165782f86cf8e48429f5cc5e85be7d99",
+   "sri": "sha256-fJtE8dtej8muLjRIX+udcRZXgvhs+OSEKfXMXoW+fZk="
+  },
+  "assets/pricing-views/whiteboard-explainer-videos.json": {
+   "sha256": "452a39ab7b2e561c9a99077df91d305da4b3cbf5d77d52ba39896ce21936fe35",
+   "sri": "sha256-RSo5q3suVhyamQd9+R0wXaSzy/XXfVK6OYls4hk2/jU="
+  },
+  "assets/pricing-views/wordpress-webflow.json": {
+   "sha256": "7d7e8b9286a124b0c5f8a715ee3fff0dae64f75090c06c42981dbd67df6e6efc",
+   "sri": "sha256-fX6LkoahJLDF+KcV7j//Da5k91CQwGxCmB29Z99ubvw="
+  },
+  "assets/pricing-views/workflow-automation.json": {
+   "sha256": "f7fa4efe2fc192bcdcebad749bb78f2425b2c01b46e0e75575600f3f080ef039",
+   "sri": "sha256-9/pO/i/Bkrzc6610m7ePJCWywBtG4OdVdWAPPwgO8Dk="
+  }
+ },
+ "required": true,
+ "sriAndThreeNativeEnquiryLinksEach": true,
+ "totalBytes": 1740771
+}

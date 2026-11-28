@@ -1,0 +1,41 @@
+{
+  "scope": "Offline only. Package bytes and receipt fields read; source-check and browser-protocol branches use labeled test doubles, not Git or a browser. Mount, socket audit, live source status/ancestry and visual/interaction outcomes are not attested. No dist, duplicate package or release approval.",
+  "utc": "2026-11-28T10:22:56.606918+00:00",
+  "checks": [
+    {
+      "cwd": "C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/side-by-side",
+      "command": "python -B -m unittest -v test_integrated test_pair test_offline.Controls.test_image_substitution_and_geometry test_offline.Controls.test_refusals_before_target_or_browser test_offline.Controls.test_incomplete_guard_never_accepted",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "test_frozen_bytes_and_mount (test_integrated.Integrated.test_frozen_bytes_and_mount) ... ok\r\ntest_historical_inputs_still_separately_pinned (test_integrated.Integrated.test_historical_inputs_still_separately_pinned) ... ok\r\ntest_package_only_and_closed_selectors (test_integrated.Integrated.test_package_only_and_closed_selectors) ... ok\r\ntest_source_guard_contract_without_invoking_git (test_integrated.Integrated.test_source_guard_contract_without_invoking_git) ... ok\r\ntest_wrong_word_cannot_enter_paired_pixel_comparison (test_pair.ComparatorControls.test_wrong_word_cannot_enter_paired_pixel_comparison) ... ok\r\ntest_image_substitution_and_geometry (test_offline.Controls.test_image_substitution_and_geometry) ... ok\r\ntest_refusals_before_target_or_browser (test_offline.Controls.test_refusals_before_target_or_browser) ... ok\r\ntest_incomplete_guard_never_accepted (test_offline.Controls.test_incomplete_guard_never_accepted) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.715s\r\n\r\nOK"
+    },
+    {
+      "cwd": "C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/acceptance-extra",
+      "command": "python -B -m unittest -v test_first_tab",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "test_missing_response_observes_loaded_resource_only (test_first_tab.FirstTab.test_missing_response_observes_loaded_resource_only) ... ok\r\ntest_refuse_navigation_and_byte_substitutions (test_first_tab.FirstTab.test_refuse_navigation_and_byte_substitutions) ... ok\r\ntest_response_is_first_choice_and_bad_response_never_downgrades (test_first_tab.FirstTab.test_response_is_first_choice_and_bad_response_never_downgrades) ... ok\r\ntest_separate_real_assets (test_first_tab.FirstTab.test_separate_real_assets) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 4 tests in 0.010s\r\n\r\nOK"
+    },
+    {
+      "cwd": "C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/side-by-side",
+      "command": "python -B replay.py --qualification integrated-be02494 --source C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration --package C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/.astro-local/fb5048d8-74b8-4a38-80c5-c60488a936b1/package --revision be024942aa141f687fb58a009dd363ff05c3a5de --build-id 06c99d24dded96b8c0f1c8b4d92790d744851f364b6488f59247dd568e3100bd --port 52983",
+      "expectedExit": 3,
+      "actualExit": 3,
+      "output": "REFUSED: not the attested loopback port or lock bound"
+    },
+    {
+      "cwd": "C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/acceptance-extra",
+      "command": "python -B mounted.py --qualification integrated-be02494 --source C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration --package C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/.astro-local/fb5048d8-74b8-4a38-80c5-c60488a936b1/package --revision be024942aa141f687fb58a009dd363ff05c3a5de --build-id 06c99d24dded96b8c0f1c8b4d92790d744851f364b6488f59247dd568e3100bd --port 52983 --suite atlas",
+      "expectedExit": 3,
+      "actualExit": 3,
+      "output": "REFUSED: not the attested loopback port or lock bound"
+    },
+    {
+      "cwd": "C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/side-by-side",
+      "command": "python -B -c \"import json;from test_integrated import args,PKG,P,R;x=P.check_files(args());a=P.disk_artifact(PKG);print(json.dumps(dict(profile=x,recomputedArtifact=a,recomputedBuildId=R.A.build_id(a),actualHome=R.G.dh(PKG/'client/index.html'),actualBuildReceipt=R.G.dh(PKG/'server/local-preview.json'),actualReviewReceipt=R.G.dh(PKG.parent/'review.json'))))\"",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "{\"profile\": {\"selection\": \"integrated-be02494\", \"revision\": \"be024942aa141f687fb58a009dd363ff05c3a5de\", \"tree\": \"4a6f684f43d41f6ea1d4212de55513bd736c3dc1\", \"reviewedParent\": \"826acdd0baefc580e609e4efe16ee81e2fe95537\", \"reviewId\": \"fb5048d8-74b8-4a38-80c5-c60488a936b1\", \"package\": \"C:\\\\Users\\\\Asus\\\\NasyrTech\\\\Astro-Migration\\\\motion-integration\\\\.astro-local\\\\fb5048d8-74b8-4a38-80c5-c60488a936b1\\\\package\", \"buildId\": \"06c99d24dded96b8c0f1c8b4d92790d744851f364b6488f59247dd568e3100bd\", \"workerSha256\": \"49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce\", \"origin\": \"http://127.0.0.1:52984\", \"homeSha256\": \"0a140bc7a005fb3d2edc275edf310db36254c550c1f893d6fd0b38dd0f618ee2\", \"reviewReceiptSha256\": \"794528613b07e3d7bb0eff2d8253fc4d7d32e23cbff2ca9ef74465d2be60b794\", \"buildReceiptSha256\": \"1645d51cb42cd58fe16f27665c850f1ccfd2a0a7a2d075e1e2e51de2e750c210\"}, \"recomputedArtifact\": {\"clientTree\": {\"count\": 949, \"sha256\": \"51c03d97a89d2b249ec87f8accb3af0b8443e99a5391a515fbbd04f3d0395c29\"}, \"workerSha256\": \"49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce\", \"migrations\": {\"count\": 11, \"sha256\": \"40cc82016b743f2d8c6a633b24dea1619162f2df95eeb976cea3c52c2406ba4b\"}, \"wranglerSha256\": \"cfb3ba180964af57dddd4791d60b08d7526d6b7232167a28f1dfc73e69469461\"}, \"recomputedBuildId\": \"06c99d24dded96b8c0f1c8b4d92790d744851f364b6488f59247dd568e3100bd\", \"actualHome\": \"0a140bc7a005fb3d2edc275edf310db36254c550c1f893d6fd0b38dd0f618ee2\", \"actualBuildReceipt\": \"1645d51cb42cd58fe16f27665c850f1ccfd2a0a7a2d075e1e2e51de2e750c210\", \"actualReviewReceipt\": \"794528613b07e3d7bb0eff2d8253fc4d7d32e23cbff2ca9ef74465d2be60b794\"}"
+    }
+  ]
+}

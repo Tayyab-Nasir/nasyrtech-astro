@@ -1,0 +1,7 @@
+# Evidence archive
+
+Use `../CODEX-HANDOFF.md` first. The app and its history are unchanged below the handoff-only commit. `evidence/` and `editorial/` keep their original relative paths. The full chronology is `CONTEXT.md`; older wish lists in it are historical, not current authorization. The reviewed HTML is an offline comparison, not a website preview. The technical scripts are original research artifacts: some require their prior Windows paths, sealed fixture packages, and independent review gates.
+
+`FILES.sha256` uses paths relative to this `handoff` directory; verify from here with `sha256sum -c FILES.sha256` on a byte-preserving checkout. Contains the R3 alternatives; the R4→R5→R6 incremental pricing chain; motion source and tests; worksheet observer implementations, controls and decisions; older combined fixes; package/SEO, UI and red/green evidence; and optional copy changes. Read the latest decision before using proposals.
+
+Full lab material remains on the founder’s workstation under `NasyrTech/Astro-Migration/evidence`. Working databases, unknown untracked content, credentials, local dependencies, raw external traffic, temporary browser profiles, redundant historical screenshots/build copies and machine state are deliberately not transferred. Past console and visual failures are preserved, not suppressed. Do not publish these private artifacts or push to the production repository.

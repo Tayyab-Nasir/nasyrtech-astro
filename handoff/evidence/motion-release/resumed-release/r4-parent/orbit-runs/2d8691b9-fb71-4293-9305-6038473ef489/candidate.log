@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: workflow: near preserves the original three rings
+ok 1 - workflow: near preserves the original three rings
+  ---
+  duration_ms: 1233.5541
+  type: 'test'
+  ...
+# Subtest: workflow: focus preserves the original three rings
+ok 2 - workflow: focus preserves the original three rings
+  ---
+  duration_ms: 37.7496
+  type: 'test'
+  ...
+# Subtest: workflow: hover preserves the original three rings
+ok 3 - workflow: hover preserves the original three rings
+  ---
+  duration_ms: 33.837
+  type: 'test'
+  ...
+# Subtest: workflow: current option preserves the original three rings
+ok 4 - workflow: current option preserves the original three rings
+  ---
+  duration_ms: 25.8097
+  type: 'test'
+  ...
+# Subtest: workflow: first changed choice exactly once, repeat is inert (normal)
+ok 5 - workflow: first changed choice exactly once, repeat is inert (normal)
+  ---
+  duration_ms: 38.7062
+  type: 'test'
+  ...
+# Subtest: workflow: first changed choice exactly once, repeat is inert (OS reduced)
+ok 6 - workflow: first changed choice exactly once, repeat is inert (OS reduced)
+  ---
+  duration_ms: 34.2125
+  type: 'test'
+  ...
+# Subtest: workflow: first changed choice exactly once, repeat is inert (user paused)
+ok 7 - workflow: first changed choice exactly once, repeat is inert (user paused)
+  ---
+  duration_ms: 30.1505
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2081.9036

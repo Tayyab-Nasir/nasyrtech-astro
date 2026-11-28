@@ -1,0 +1,86 @@
+Command: node --test tests/astro/pricing_cold.test.mjs
+Exit: 1
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+✖ cold website category Enter before even the directive starts survives React commit (249.398ms)
+✖ cold primary pointer on service tab while the directive loader is held (94.7762ms)
+✖ cold comparison Space expands exactly once and next live activation collapses (73.1555ms)
+✖ cold roving tab key selects the next category and keeps keyboard focus (63.9852ms)
+✔ cold Tab, modified keys, nonprimary clicks and native package links are not consumed (67.5936ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3671.922
+
+✖ failing tests:
+
+test at tests\astro\pricing_cold.test.mjs:59:1
+✖ cold website category Enter before even the directive starts survives React commit (249.398ms)
+  AssertionError [ERR_ASSERTION]: first Enter must select website family
+  
+  'false' !== 'true'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:63:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'false',
+    expected: 'true',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:70:1
+✖ cold primary pointer on service tab while the directive loader is held (94.7762ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'false' !== 'true'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:72:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'false',
+    expected: 'true',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:75:1
+✖ cold comparison Space expands exactly once and next live activation collapses (73.1555ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'false' !== 'true'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:77:42)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'false',
+    expected: 'true',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:81:1
+✖ cold roving tab key selects the next category and keeps keyboard focus (63.9852ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'false' !== 'true'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:83:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'false',
+    expected: 'true',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

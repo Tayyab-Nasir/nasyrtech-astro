@@ -1,0 +1,39 @@
+{
+  "startUTC": "2026-11-28T15:28:56.257365+00:00",
+  "finishedUTC": "2026-11-28T15:28:57.796803+00:00",
+  "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "scope": "Exact independent in-process control; retained staged HTML read from disk, modeled clicks/effects, no browser, no package creation or startup. Not timing/visual acceptance.",
+  "inputs": {
+    "evidence\\motion-release\\resumed-release\\r4-independent\\motion\\handoff.cjs": "741e6df893ada851788bc4a81da95341ec6d778fb62e8f5e1f2fd76a9c67d8ce",
+    "evidence\\motion-release\\resumed-release\\r4-independent\\motion\\REVIEW.md": "708565d9a32bd76540e3c957944af8809d5990486a8cc8a7925376aae79a0ea1",
+    "evidence\\motion-release\\resumed-release\\r4-motion\\workflow-orbit.patch": "7c40e25a11967284d54beb9d5c01fa6843a40bba305ac0413c4a35d11a140a64",
+    "evidence\\motion-release\\resumed-release\\r4-parent\\no-sockets.cjs": "2cb8a5bbb7cd2ea2aba298d87c20f9e56eb5be35d71cf77cbd314badc81b57f0",
+    "motion-integration\\.astro-local\\10f6be22-7fc7-4d84-ba74-5d46a57af855\\package\\client\\services\\workflow-automation\\index.html": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023"
+  },
+  "preloadGitSha256": "a59ab97881623f825864cb1716884b37393f23b21d4d6cd8b1922e887b9bd5fb",
+  "preloadCheckoutSha256": "119c1944237e0a3bae3e314986f7c2c65361831088e7c35a64e8af45217dc9d1",
+  "command": [
+    "node",
+    "-r",
+    "<raw 048d12980ee8e27a6464d7ff27761f911294d46f:scripts/astro/loopback-only.cjs>",
+    "-r",
+    "../evidence/motion-release/resumed-release/r4-parent/no-sockets.cjs",
+    "../evidence/motion-release/resumed-release/r4-independent/motion/handoff.cjs"
+  ],
+  "cwd": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration",
+  "exit": 0,
+  "stdout": [
+    "pointer: pre-ready switches 0, first choice 1, duplicate/reselect 0, rapid switch 1; three rings retained until choice; headings roll/reset; OS and explicit pause cancel in-flight; copy/focus OK",
+    "space: pre-ready switches 0, first choice 1, duplicate/reselect 0, rapid switch 1; three rings retained until choice; headings roll/reset; OS and explicit pause cancel in-flight; copy/focus OK",
+    "split-space: pre-ready switches 0, first choice 1, duplicate/reselect 0, rapid switch 1; three rings retained until choice; headings roll/reset; OS and explicit pause cancel in-flight; copy/focus OK"
+  ],
+  "stdoutRawSha256": "c6028269ed5e6e9f37eea06e3f9fa3c2491cd1cc48bbecd2897b9027ce22100f",
+  "stderr": "",
+  "casesPassed": [
+    "pointer",
+    "space",
+    "split-space"
+  ],
+  "reviewerFindingsReproduced": true,
+  "cleanUnchangedTree": true
+}

@@ -1,0 +1,20 @@
+diff --git a/src/astro/pricing-first.ts b/src/astro/pricing-first.ts
+--- a/src/astro/pricing-first.ts
++++ b/src/astro/pricing-first.ts
+@@ -63,7 +63,15 @@ function capture(event:MouseEvent|KeyboardEvent){
+    const at=ids.indexOf(id),n=ids.length,next=event.key==='ArrowRight'?(at+1)%n:event.key==='ArrowLeft'?(at+n-1)%n:event.key==='Home'?0:event.key==='End'?n-1:-1;if(next<0)return;id=ids[next];
+  }else if(event.button!==0)return;
+  event.preventDefault();event.stopPropagation();
+- if(!tab){const slug=entry.dataset.pricingSeed||groups()[0].offers[0];if(!complete&&!adopted)offer(slug);const expanded=entry.dataset.pricingExpanded!=='true';rows(entry,slug,expanded);entry.dataset.pricingExpanded=String(expanded);return;}
++ if(!tab){
++   const slug=entry.dataset.pricingSeed||groups()[0].offers[0],wasFocused=document.activeElement===button;
++   if(!complete&&!adopted)offer(slug);
++   const expanded=entry.dataset.pricingExpanded!=='true';
++   rows(entry,slug,expanded);entry.dataset.pricingExpanded=String(expanded);
++   // A first input can replace the still-parsing section, including this button.
++   if(wasFocused && !button.isConnected)entry.querySelector<HTMLButtonElement>('.pricing-compare-toggle')?.focus({preventScroll:true});
++   return;
++ }
+  const slug=cat?groups()[Number(id.slice('pricing-category-'.length))].offers[0]:id.slice('pricing-service-'.length),group=groups()[PRICING_ROWS[slug][0]];
+  offer(slug);if('key' in event){const b=document.getElementById(id);b?.focus();b?.scrollIntoView?.({block:'nearest',inline:'nearest',behavior:'smooth'});}
+  history.replaceState(null,'',projectLinkFromLocation('/pricing/?'+new URLSearchParams({category:group.category,service:slug})+'#packages'));entry.dataset.pricingChoice=slug;entry.dispatchEvent(new Event('pricing:choice'));

@@ -1,0 +1,65 @@
+{
+  "job": "NT-ASTRO-1128",
+  "asOf": "2026-11-28T15:57:46.065076+00:00",
+  "scope": "Read-only release and dependency recheck; no browser, build, or change to either source tree.",
+  "git": {
+    "utc": "2026-11-28T15:57:46.065076+00:00",
+    "head": "048d12980ee8e27a6464d7ff27761f911294d46f",
+    "status": [
+      "## build/motion-parity",
+      "?? %SystemDrive%/"
+    ],
+    "remoteNames": [],
+    "stagedExit": 0,
+    "workingTrackedExit": 0,
+    "metadataOnly": true,
+    "root": "%SystemDrive%",
+    "rootExists": true,
+    "created": "2026-11-28T15:50:48.802044+00:00",
+    "modified": "2026-11-28T15:50:48.803303+00:00",
+    "reparse": false,
+    "scanned": 8,
+    "dirs": 4,
+    "files": 4,
+    "logicalFileBytes": 989184,
+    "others": 0,
+    "bounded": false,
+    "maxDepth": 4,
+    "suffixAndSize": [
+      [
+        ".db",
+        16384
+      ],
+      [
+        ".db",
+        309072
+      ],
+      [
+        ".db",
+        1240
+      ],
+      [
+        ".db",
+        662488
+      ]
+    ]
+  },
+  "capacityUtc": "2026-11-28T15:57:03.910200+00:00",
+  "capacity": {
+    "decision": "HOLD",
+    "reserve": 1342177280,
+    "usableAboveReserveNow": 145690624,
+    "outputLogical": 194247623,
+    "currentCap": 891289600,
+    "suggestedTotalGrant": 2080374784,
+    "targetFreeWithExistingCheckout": 2874812349,
+    "extraFreeNeededNow": 1386944445
+  },
+  "availableBytes": 1487867904,
+  "readyRecordPresent": false,
+  "privacyDecisionPresent": false,
+  "r5OfflineReceipt": "evidence/motion-release/resumed-release/r5-parent/runs/86dd4a52-6d54-4b52-a4aa-7fdbc085024f/receipt.json",
+  "priorReceiptNotInvalidated": true,
+  "untrackedOwner": "Unknown; metadata only. Not inspected for contents, deleted, moved, ignored, or admitted as input.",
+  "next": "Hermes owns reconciliation: re-establish clean provenance, without modifying unfamiliar files, before any integration/packaging. An independent tracked-only checkout and build require separately admitted capacity. Still awaiting the already dispatched independent reviewers; do not re-dispatch them."
+}

@@ -1,0 +1,17 @@
+
+> nasyrtech@1.0.0 test:astro
+> python -B tests/astro/built_site.py
+
+test_artwork_stylesheets (__main__.BuiltSite.test_artwork_stylesheets) ... ok
+test_genuine_local_worker_package (__main__.BuiltSite.test_genuine_local_worker_package) ... ok
+test_market_context_ready_before_links_are_actionable (__main__.BuiltSite.test_market_context_ready_before_links_are_actionable) ... ok
+test_not_found (__main__.BuiltSite.test_not_found) ... ok
+test_publication (__main__.BuiltSite.test_publication) ... ok
+test_source_image_preloads_and_social_head (__main__.BuiltSite.test_source_image_preloads_and_social_head) ... ok
+test_sports_club_editorial (__main__.BuiltSite.test_sports_club_editorial) ... ok
+test_static_readability_and_island_ownership (__main__.BuiltSite.test_static_readability_and_island_ownership) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.801s
+
+OK
