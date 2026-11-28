@@ -1,4 +1,5 @@
 import { enhance } from './surface';
+import { installPrivacyChoices } from '../native/privacy-controls';
 
 const installed = new WeakSet<Element>();
 
@@ -22,10 +23,5 @@ export function installAssistant() {
     return ({intro}) => React.createElement(SiteAnalytics, {page: path, children: React.createElement(AssistantLauncher, {ready: !intro})});
   }, 'now');
 
-  if (kind === 'privacy') {
-    enhance('#analytics .counts-settings', async () => {
-      const [{default: React}, {AnalyticsChoices}] = await Promise.all([import('react'), import('../../SiteAnalytics')]);
-      return () => React.createElement(AnalyticsChoices);
-    }, 'now');
-  }
+  if (kind === 'privacy') installPrivacyChoices();
 }

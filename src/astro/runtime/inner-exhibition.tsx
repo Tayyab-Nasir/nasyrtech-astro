@@ -1,6 +1,20 @@
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import type { GridFilter } from './inner-first-input';
 import { PhysicsButton } from '../../PhysicsControl';
 import PortfolioPiece, { type PortfolioEntry } from './inner-portfolio-piece';
+
+// The SSR filter bar stays interactive throughout grid adoption. React owns only
+// the grid, keeps PortfolioPiece's actual springs/reveal, and adopts the current filter.
+export function PortfolioGrid({cards,filter}:{cards:PortfolioEntry[];filter:GridFilter}) {
+  const [label,setLabel]=useState(filter.current);
+  useLayoutEffect(()=>{
+    filter.paint=next=>flushSync(()=>setLabel(next));
+    return ()=>{delete filter.paint;};
+  },[filter]);
+  const visible=cards.filter(card=>label==='All work'||card.categories.includes(label));
+  return <div className="portfolio-exhibition-grid">{visible.map((card,i)=><PortfolioPiece key={card.href} card={card} eager={i<2}/>)}</div>;
+}
 
 export default function PortfolioExhibition({cards,categories}:{cards:PortfolioEntry[];categories:string[]}) {
   const [filter,setFilter]=useState('All work');

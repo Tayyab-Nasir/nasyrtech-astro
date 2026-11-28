@@ -40,16 +40,27 @@ export function installArt(main: HTMLElement) {
   for (const target of main.querySelectorAll(pixelTargets)) {
     const effect=target.querySelector('.pixel-effect'), pixels=effect?.querySelector('.pixel-reveal');
     if (!effect || !pixels) continue;
+    let prepared = false;
     function prepare() {
-      if (pixels!.childElementCount) return;
-      const cells = document.createDocumentFragment();
-      for(let i=0;i<96;i++) {
-        const row=Math.floor(i/12),col=i%12,cell=document.createElement('i');
-        cell.style.left=`${col*100/12}%`;cell.style.top=`${row*100/8}%`;
-        cell.style.setProperty('--pixel-in',`${(row+col)*.018}s`);cell.style.setProperty('--pixel-out',`${((8-row)+(12-col))*.012}s`);
-        cells.append(cell);
+      if (prepared) return;
+      prepared = true;
+      if (!pixels!.childElementCount) {
+        const cells = document.createDocumentFragment();
+        for(let i=0;i<96;i++) {
+          const row=Math.floor(i/12),col=i%12,cell=document.createElement('i');
+          cell.style.left=`${col*100/12}%`;cell.style.top=`${row*100/8}%`;
+          cell.style.setProperty('--pixel-in',`${(row+col)*.018}s`);cell.style.setProperty('--pixel-out',`${((8-row)+(12-col))*.012}s`);
+          cells.append(cell);
+        }
+        pixels!.append(cells);
       }
-      pixels!.append(cells);requestAnimationFrame(()=>requestAnimationFrame(()=>effect!.classList.add('is-armed')));
+      const arm = () => effect!.classList.add('is-armed');
+      if (target.matches('.market-work .pixel-target')) {
+        // Resolve the unarmed style once so the original diagonal CSS transition
+        // runs on this gesture, even if animation frames are delayed on arrival.
+        void getComputedStyle(pixels!.firstElementChild!).opacity;
+        arm();
+      } else requestAnimationFrame(()=>requestAnimationFrame(arm));
     }
     target.addEventListener('pointerenter', prepare, {once:true});target.addEventListener('focusin', prepare, {once:true});
     if (target.matches(':hover,:focus-within')) prepare();

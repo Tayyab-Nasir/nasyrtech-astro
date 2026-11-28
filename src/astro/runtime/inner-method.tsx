@@ -5,6 +5,13 @@ import type { ServiceStory } from '../../showcase-content';
 import { AnimatedWords } from '../WordMotion';
 import { useSiteMotion } from '../MotionPreference';
 
+// Only this decorative rail mounts on the client; the native method buttons never move.
+export function LiveMethodRail({section}:{section:HTMLElement}) {
+  const ref=useRef(section),enabled=useSiteMotion();
+  const {scrollYProgress}=useScroll({target:ref,offset:['start 80%','end 50%']});
+  return <div className="method-rail"><m.i style={{scaleX:enabled?scrollYProgress:1}}/></div>;
+}
+
 const processIcons=[Lightbulb,PencilRuler,RocketLaunch,TrendUp];
 export default function ServiceProcess({story}:{story:Pick<ServiceStory,'steps'>}) {
   const [active,setActive]=useState(0),ref=useRef<HTMLElement>(null),enabled=useSiteMotion();

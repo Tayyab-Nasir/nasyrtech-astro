@@ -4,6 +4,7 @@ import { headFor, jsonLD, noscriptCSS } from '../../scripts/prerender.mjs';
 import { renderSourceRoute } from '../astro/StaticRoute';
 import { projectRoute } from '../astro/project-navigation';
 import { contextAsset } from '../../scripts/astro/context-asset.mjs';
+import { uiPrelude } from '../../scripts/astro/ui-prelude.mjs';
 import baseCSS from '../astro/common.css?url';
 import innerCSS from '../astro/inner.css?url';
 import assistantStyle from '../assistant-panel.css?url';
@@ -11,6 +12,10 @@ import archivo from '@fontsource-variable/archivo/files/archivo-latin-wght-norma
 interface Props { page: Page }
 const {page} = Astro.props;
 const head = headFor(page);
+const earlyControls = ['home','about','services','service','offering','specialty','portfolio','case','contact'].includes(page.kind) ? await uiPrelude('cold-buttons') : '';
+const earlyPrivacy = page.kind === 'privacy' ? await uiPrelude('privacy-start') : '';
+const earlyWorksheet = page.path === '/services/workflow-automation/' || page.kind === 'contact' ? await uiPrelude('worksheet-start') : '';
+const earlyAtlas = page.kind === 'service-areas' ? await uiPrelude('atlas-start') : '';
 const nativeLinks = projectRoute.test(page.path) ? `/assets/${(await contextAsset()).name}` : undefined;
 const { body, early } = renderSourceRoute(page, (await Astro.slots.render('default')) ?? '');
 ---
@@ -37,9 +42,13 @@ const { body, early } = renderSourceRoute(page, (await Astro.slots.render('defau
     {page.kind !== 'home' && <link rel="stylesheet" href={innerCSS} />}
     <link rel="preload" as="font" href={archivo} type="font/woff2" crossorigin />
     {nativeLinks && <script is:inline data-project-link-context src={nativeLinks}></script>}
+    {earlyControls && <script is:inline set:html={earlyControls} />}
+    {earlyWorksheet && <script is:inline set:html={earlyWorksheet} />}
   </head>
   <body data-page-kind={page.kind} data-page-index={page.index} data-assistant-style={assistantStyle}>
     <div id="root" set:html={body} />
+    {earlyPrivacy && <script is:inline set:html={earlyPrivacy} />}
+    {earlyAtlas && <script is:inline set:html={earlyAtlas} />}
     <noscript><style is:inline set:html={noscriptCSS} /></noscript>
     <script>
       import '../astro/runtime/boot';

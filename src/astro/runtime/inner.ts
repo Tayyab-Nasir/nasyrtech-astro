@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { enhance } from './surface';
+import { own, method, specificFaq, exhibition, workflow } from './inner-first-input';
 import type { PortfolioEntry } from './inner-portfolio-piece';
 import type { FilmDetail } from './inner-film';
 import type { OriginalArt } from './inner-photo';
@@ -32,7 +33,6 @@ function native(main: HTMLElement, selector: string, install: () => Promise<void
   void install().then(()=>{main.removeEventListener('click',early,true);for(const b of pending)if(b.isConnected)b.click();},()=>main.removeEventListener('click',early,true));
 }
 const none = () => ({});
-const text = (el: Element, selector: string) => el.querySelector(selector)?.textContent ?? '';
 function art(el: HTMLElement): OriginalArt {
   const img=el.querySelector('img')!;
   return {className:img.className||undefined,src:img.getAttribute('src')!,srcSet:img.getAttribute('srcset')!,sizes:img.sizes,
@@ -56,10 +56,11 @@ export function installInner(): void {
     bind(main,'.city-directory',() => import('./inner-city-directory').then(m=>m.default),none,'now');
   }
   if (kind === 'portfolio') {
-    bind(main,'.portfolio-exhibition',() => import('./inner-exhibition').then(m=>m.default),el=>({
-      cards:[...el.querySelectorAll<HTMLElement>('[data-inner-card]')].map(entry),
-      categories:[...el.querySelectorAll('.portfolio-filters button')].map(b=>b.textContent!),
-    }),'now');
+    own(main,'.portfolio-exhibition',root=>exhibition(root,(grid,els,filter)=>{
+      const cards=els.map(entry);
+      enhance(grid,async()=>{const [{default:React},{PortfolioGrid}]=await Promise.all([import('react'),import('./inner-exhibition')]);
+        return ()=>React.createElement(PortfolioGrid,{cards,filter});},'now');
+    }));
   }
   if (kind === 'services' || kind === 'contact') {
     native(main,'#faq .faq-item button',() => import('./inner-standard-faq').then(m=>m.installStandardFaq(main)));
@@ -71,9 +72,10 @@ export function installInner(): void {
     native(main,'.catalog-family-filters button',() => import('./inner-directory').then(m=>m.installDirectory(main)));
   }
   if (kind === 'service' || kind === 'specialty' || kind === 'offering') {
-    bind(main,'.service-method',() => import('./inner-method').then(m=>m.default),el=>({story:{
-      steps:[...el.querySelectorAll('.method-steps button')].map(b=>({title:text(b,'h3 .sr-only'),copy:text(b,'.method-copy')})),
-    }}));
+    own(main,'.service-method',section=>{
+      method(section);
+      bind(section,'.method-rail',()=>import('./inner-method').then(m=>m.LiveMethodRail),()=>({section}));
+    });
     bind(main,'[data-inner-card]',() => import('./inner-portfolio-piece').then(m=>m.default),el=>({card:entry(el),eager:el.querySelector('img')?.loading==='eager'}));
     if (main.querySelector('[data-inner-market-order]') && new URLSearchParams(location.search).has('market')) {
       void import('./inner-markets').then(m=>m.installMarketExamples(main));
@@ -82,10 +84,10 @@ export function installInner(): void {
   if (kind === 'service' || kind === 'specialty') {
     bind(main,'[data-inner-capability]',() => import('./inner-capability').then(m=>m.default),el=>JSON.parse(el.dataset.innerCapability!));
     bind(main,'.use-case-stage',() => import('./inner-use-case').then(m=>m.default),el=>({story:{uses:JSON.parse(el.dataset.innerUses!)}}));
-    bind(main,'.specific-faq',() => import('./inner-specific-faq').then(m=>m.default),el=>({subject:el.dataset.innerSubject!,
-      items:[...el.querySelectorAll('article')].map(n=>({title:text(n,'h3 button'),copy:text(n,'.specific-answer p')})),
-    }));
-    bind(main,'#time-savings.workflow-worksheet',() => import('../../WorkflowWorksheet').then(m=>m.WorkflowWorksheet),el=>({contact:el.dataset.innerContact!}),location.hash==='#time-savings'?'now':'near');
+    own(main,'.specific-faq',specificFaq);
+    // Production: the worksheet is a real, in-place hydrated Astro island. A
+    // build-only/standalone component fixture may still supply bare source HTML.
+    if (!main.querySelector('astro-island #time-savings')) bind(main,'#time-savings.workflow-worksheet',() => import('../../WorkflowWorksheet').then(m=>m.WorkflowWorksheet),el=>({contact:el.dataset.innerContact!}),location.hash==='#time-savings'?'now':'near');
   }
   if (kind === 'offering') {
     bind(main,'.game-brief-watch',() => import('./inner-game-watch').then(m=>m.default),el=>({initialOpen:(el as HTMLDetailsElement).open}));
@@ -96,8 +98,8 @@ export function installInner(): void {
   }
   if (kind === 'case') {
     bind(main,'[data-inner-media]',() => import('./inner-project-media').then(m=>m.ProjectMedia),el=>({project:JSON.parse(el.dataset.innerMedia!) as ProjectPresentation,art:art(el)}));
-    bind(main,'[data-inner-workflow]',() => import('./inner-workflow-concept').then(m=>m.WorkflowConcept),el=>({kind:el.dataset.innerWorkflow as 'whatsapp'|'email'}));
-    bind(main,'.concept-identity',() => import('../../ConceptIdentity').then(m=>m.ConceptIdentity),()=>({index:Number(document.body.dataset.pageIndex)}));
+    own(main,'[data-inner-workflow]',workflow);
+    if (main.querySelector('.concept-identity')) void import('./inner-concept').then(m=>m.installConceptIdentity(main));
   }
   if (kind === 'about') {
     bind(main,'.brand-signature .brand-object',() => import('../../InteractiveBrand').then(m=>m.default),none);

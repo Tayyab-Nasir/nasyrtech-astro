@@ -38,17 +38,11 @@ export function installHome(): void {
   if (gallery) {
     const handoff = prepareGallery(gallery);
     enhance(gallery, async () => {
-      try {
-        const [createElement, { default: Gallery }] = await Promise.all([
-          elementFactory(), import('../../ServicesGallery'),
-        ]);
-        handoff();
-        return () => createElement(Gallery);
-      } catch (error) {
-        handoff(true); // Failed enhancement must not hide the static service directory.
-        throw error;
-      }
-    }, 'near');
+      const [createElement, { default: Gallery }] = await Promise.all([
+        elementFactory(), import('../../ServicesGallery'),
+      ]);
+      return () => createElement(Gallery);
+    }, 'near', handoff);
   }
   section('#about.about', () => import('../../AboutSection').then(m => m.default));
   section('.signature-section', () => import('../../ScrollSignature').then(m => m.default));

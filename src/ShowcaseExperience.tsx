@@ -12,6 +12,7 @@ import { buyerQuestions } from './buyer-questions';
 import { ServiceMarketExamples } from './ServiceMarketExamples';
 import { useProjectLink } from './project-market-links';
 import { WorkflowWorksheet } from './WorkflowWorksheet';
+import { WidgetSlot } from './astro/WidgetSlot';
 import { websiteRedesignBriefPath } from './WebsiteRedesignBrief';
 import { ArrowUpRight, Check } from '@phosphor-icons/react';
 import { AnimatedWords } from './MotionExperience';
@@ -90,7 +91,7 @@ export function SpecialtyPage({index,ready}:{index:number;ready:boolean}) {
   const offering=offerings.find(entry=>entry.slug===item.slug);
   const enquiry=offering?offeringContact(offering):contactPath(parent.id);
   return <><section className="section specialty-hero"><nav className="breadcrumbs" aria-label="Breadcrumb"><a href={projectLink("/services/")}>Services</a><span>/</span><a href={projectLink(`/services/${parent.id}/`)}>{parent.title}</a><span>/</span><span aria-current="page">{item.title}</span></nav><h1><AnimatedWords text={item.title} play={ready}/><span className="blue-word">.</span></h1><div className="service-hero-grid"><p className="inner-lede">{item.intro}</p><PhysicsLink href={projectLink(enquiry)} className="pill-button dark">Plan a project <ArrowUpRight size={20}/></PhysicsLink></div><div className="specialty-cover">{item.slug==='motion-graphics'?<MotionFilm compact/>:item.slug==='3d-product-animation'?<MotionFilm compact film="product"/>:<ProjectImage index={item.project} eager wide/>}</div></section>
-    {item.slug === 'workflow-automation' && <WorkflowWorksheet contact={enquiry}/>}
+    {item.slug === 'workflow-automation' && <WidgetSlot fallback={<WorkflowWorksheet contact={enquiry}/>}/>}
     <section className="section specialty-focus"><div><h2><AnimatedWords text={item.first}/><br/><span className="soft-word"><AnimatedWords text={item.second}/></span></h2><p>{item.detail}</p>{item.slug === 'workflow-automation' && <a className="text-link" href="/resources/choose-first-workflow-automation/">Choose your first workflow automation <ArrowUpRight size={18} aria-hidden="true"/></a>}</div><ul>{item.focus.map(t=><li key={t}><Check size={20}/><span>{t}</span></li>)}</ul></section>
     <ServiceExperience index={item.parent} slug={item.slug}/><section className="section page-invitation"><h2><AnimatedWords text="Ready to begin?"/><br/><span className="soft-word"><AnimatedWords text="Let’s shape the idea."/></span></h2><PhysicsLink className="pill-button dark" href={projectLink(enquiry)}>Create your project brief <ArrowUpRight size={20}/></PhysicsLink></section></>;
 }

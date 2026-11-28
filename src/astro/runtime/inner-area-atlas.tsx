@@ -10,7 +10,12 @@ import { marketCountries, marketPath, markets } from '../../market-index';
 export default function ServiceAreaAtlas() {
   const [mode, setMode] = useState<AtlasMode>('globe');
   const [globeAvailable, setGlobeAvailable] = useState(true);
-  const [selected, setSelected] = useState<AtlasSelection<string>>({id: 'toronto', visits: 0});
+  const [selected, setSelected] = useState<AtlasSelection<string>>(() => {
+    // The source atlas is detached before the live tree is rendered. Its page
+    // survives the swap and carries only the visitor's most recent native choice.
+    const city = typeof document !== 'undefined' && document.querySelector<HTMLElement>('.service-area-page')?.dataset.atlasCity;
+    return city && markets.some(item => item.slug === city) ? {id: city, visits: 1} : {id: 'toronto', visits: 0};
+  });
   const select = useCallback((id: string) => setSelected(previous => ({id, visits: previous.visits + 1})), []);
   const showFlatMap = useCallback(() => { setGlobeAvailable(false); setMode('map'); }, []);
   const market = markets.find(item => item.slug === selected.id)!;
@@ -44,7 +49,8 @@ export default function ServiceAreaAtlas() {
           <label htmlFor="atlas-city">City guide</label>
           <select id="atlas-city" value={selected.id} onChange={event => select(event.target.value)}>
             {marketCountries.map(country => <optgroup key={country} label={country}>
-              {markets.filter(item => item.country === country).map(item => <option key={item.slug} value={item.slug}>{item.city}</option>)}
+              {markets.filter(item => item.country === country).map(item => <option key={item.slug} value={item.slug}
+                data-guide={marketPath(item.slug)} data-focus={item.focus}>{item.city}</option>)}
             </optgroup>)}
           </select>
         </div>

@@ -9,4 +9,7 @@ try { installShell(); } catch (error) {setIntro(false); console.error('Site cont
 try { installAssistant(); } catch(error){console.error('Assistant launcher could not start',error);}
 const route=document.body.dataset.pageKind;
 const installPage=route==='home'?import('./home').then(m=>m.installHome()):import('./inner').then(m=>m.installInner());
-void installPage.catch(error=>console.error('Optional page interaction could not start',error));
+void installPage.then(()=>{
+  // Registered on home and inner pages; the component itself may still be deferred.
+  window.dispatchEvent(new Event('nt:page-controls-installed'));
+}).catch(error=>console.error('Optional page interaction could not start',error));

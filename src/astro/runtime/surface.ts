@@ -1,4 +1,5 @@
 import type { RenderSurface } from './surface-react';
+import { installSurfaceRecovery, surfaceFailed, surfaceRecovered } from './surface-recovery';
 
 type When='now'|'near'|'intent';
 type Loader=()=>Promise<RenderSurface>;
@@ -17,7 +18,16 @@ function locate(root:Element,target:Element){
     const hits=choices.filter(match);return hits.length===1?hits[0] as HTMLElement:null;
   };
 }
-function registration(el:Element,load:Loader,when:When){
+type Handoff=(fallback:boolean)=>void;
+function ownsKey(button:Element,e:KeyboardEvent){
+  // Mirrors InteractiveBrand and AtlasViewport. Neither a tabindex nor a
+  // button role gives an element ownership of the browser's scrolling keys.
+  if(e.target!==button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)return false;
+  const arrow=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key);
+  if(button.matches('button.brand-object-control:enabled'))return arrow || e.key==='Home';
+  return arrow && button.matches('.atlas-viewport[data-mode="globe"][data-ready="true"]');
+}
+function registration(el:Element,load:Loader,when:When,handoff?:Handoff){
   // An independently owned widget must never disappear with an enhanced ancestor.
   if(registered.has(el)||el.matches('html,body,main,#root,astro-island')||el.closest('astro-island')||el.querySelector('astro-island'))return;
   registered.add(el);
@@ -37,9 +47,8 @@ function registration(el:Element,load:Loader,when:When){
     // details, scrolling, selection, typing, or a submit action.
     const native=button.matches('a[href],summary,select,textarea,input:not([type="button"]),button[type="submit"]');
     const key=e.type==='keydown'?(e as KeyboardEvent).key:undefined;
-    // Enter/Space on a real button produce a native click. Queuing both would
-    // activate it twice. Non-native tabs and arrow/Home/End need the key itself.
-    const wantsKey=key!==undefined && (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(key) || (['Enter',' '].includes(key)&&!button.matches('button,input,a')));
+    // Enter/Space on a real button produce a native click. Never queue both.
+    const wantsKey=key!==undefined && ownsKey(button,e as KeyboardEvent);
     if(!native && (e.type==='click'||wantsKey) && !e.defaultPrevented){
       const m=e as MouseEvent|KeyboardEvent;
       e.preventDefault();e.stopImmediatePropagation();
@@ -55,6 +64,8 @@ function registration(el:Element,load:Loader,when:When){
       if(failed)return;failed=true;
       if(wrapper?.isConnected)wrapper.replaceWith(el);
       queued.length=0;clear(); if(unmount)queueMicrotask(unmount);
+      handoff?.(true); busy=false;
+      if(el.isConnected)surfaceFailed(el,()=>{if(!busy){listen();warm();}});
     };
     try {
       const [render,{mountSurface}]=await Promise.all([load(),import('./surface-react')]);
@@ -85,16 +96,20 @@ function registration(el:Element,load:Loader,when:When){
         if(a.key)element.dispatchEvent(new KeyboardEvent('keydown',{...init,key:a.key,code:a.code}));
         else element.dispatchEvent(new MouseEvent('click',{...init,button:0}));
       }
+      if(!failed){handoff?.(false);surfaceRecovered(el);}
     } catch { fail(); }
   }
-  for(const n of ['pointerover','pointerdown','focusin'])on(n,warm);on('click',act);on('keydown',act);
+  function listen(){for(const n of ['pointerover','pointerdown','focusin'])on(n,warm);on('click',act);on('keydown',act);}
+  listen();
   if(when==='now')warm();
   else if(when==='near'){
     if('IntersectionObserver' in window){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))warm();},{rootMargin:'320px 0px'});observer.observe(el);}
     else warm();
   }
 }
-export function enhance(target:Element|string,load:Loader,when:When='near'){
-  if(typeof target==='string')document.querySelectorAll(target).forEach(el=>registration(el,load,when));
-  else registration(target,load,when);
+export function enhance(target:Element|string,load:Loader,when:When='near',handoff?:Handoff){
+  // The assistant is registered synchronously by boot, before route imports.
+  installSurfaceRecovery();
+  if(typeof target==='string')document.querySelectorAll(target).forEach(el=>registration(el,load,when,handoff));
+  else registration(target,load,when,handoff);
 }

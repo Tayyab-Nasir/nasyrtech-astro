@@ -32,6 +32,9 @@ export default function PricingConfigurator({initialSlug}: {initialSlug?:string}
   useEffect(() => {
     const desired=requestedPricingSlug(pricingIndex,new URLSearchParams(location.search));
     setSelection(current=>current.slug===desired ? current : selectionFor(desired));
+    // The directive finishing does not mean React has committed event handlers.
+    // Release canonical activations only after reconciling the initial URL.
+    pricingEntry()?.dispatchEvent(new Event('pricing:ready'));
   }, []);
   useLayoutEffect(()=>{
     // When the optional native asset fails, keep the generic SSR links inert

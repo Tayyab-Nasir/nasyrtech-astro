@@ -6,26 +6,64 @@ import PricingIsland from '../astro/PricingIsland';
 import { pricingIndex } from '../astro/pricing-index';
 import { nativePricingIntegrity } from '../astro/pricing-views.server';
 import ContactIsland from '../astro/ContactIsland';
+import WorksheetIsland from '../astro/WorksheetIsland';
+import { offerings, offeringContact } from '../service-offerings';
 
 export function getStaticPaths() {
   return pages.map(page => ({ params: { path: page.path.slice(1, -1) || undefined }, props: { page } }));
 }
 interface Props { page: Page }
 const {page} = Astro.props;
+const worksheet = page.path === '/services/workflow-automation/' ? offeringContact(offerings.find(o => o.slug === 'workflow-automation')!) : undefined;
 ---
 <Site page={page}>
-  {page.kind === 'pricing' && <div data-pricing-entry style="display:contents">
-    <script is:inline>
+  {page.kind === 'pricing' && <div data-pricing-entry style="display:contents"><script is:inline>
+      // Keep the script, island and wrapper tags adjacent: whitespace between
+      // them would add text at the two original section boundaries.
       // Synchronous, before the first fallback anchor is parsed. No JavaScript
       // means no gate: the approved canonical pricing remains a native document.
-      if (location.search) {
-        const entry=document.currentScript.parentElement;
-        entry.inert=true;
-        entry.style.visibility='hidden';
+      {
+        const entry = document.currentScript.parentElement;
+        if (location.search) {
+          entry.inert = true;
+          entry.style.visibility = 'hidden';
+        } else {
+          // Canonical buttons are already visible. Keep only their normal
+          // activations until React owns them; anchors and Tab remain native.
+          const pending = [];
+          function capture(event) {
+            let button = event.target.closest?.('#packages button[role="tab"], #packages button.pricing-compare-toggle');
+            if (!button || button.disabled || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (event.type === 'keydown') {
+              if (button.getAttribute('role') !== 'tab') return;
+              const list = button.parentElement;
+              switch (event.key) {
+                case 'ArrowLeft': button = button.previousElementSibling || list.lastElementChild; break;
+                case 'ArrowRight': button = button.nextElementSibling || list.firstElementChild; break;
+                case 'Home': button = list.firstElementChild; break;
+                case 'End': button = list.lastElementChild; break;
+                default: return; // Enter/Space generate exactly one native click.
+              }
+              button.focus(); // Don't steal focus later if the visitor Tabs away.
+            } else if (event.button !== 0) return;
+            event.preventDefault();
+            event.stopPropagation();
+            pending.push(button.id || null); // The comparison button has no id.
+          }
+          entry.addEventListener('click', capture, true);
+          entry.addEventListener('keydown', capture, true);
+          entry.addEventListener('pricing:ready', () => {
+            entry.removeEventListener('click', capture, true);
+            entry.removeEventListener('keydown', capture, true);
+            for (const id of pending) {
+              const button = id ? document.getElementById(id) : entry.querySelector('button.pricing-compare-toggle');
+              if (button instanceof HTMLButtonElement && entry.contains(button)) button.click();
+            }
+          }, {once:true});
+        }
       }
-    </script>
-    <PricingIsland client:pricing={JSON.stringify({index:pricingIndex,integrity:nativePricingIntegrity()})} />
-  </div>}
+    </script><PricingIsland client:pricing={JSON.stringify({index:pricingIndex,integrity:nativePricingIntegrity()})} /></div>}
   {page.kind === 'contact' && <ContactIsland client:load />}
+  {worksheet && <WorksheetIsland contact={worksheet} client:load />}
   {page.kind === 'home' && <ContactIsland client:visible={{rootMargin:'200px'}} />}
 </Site>

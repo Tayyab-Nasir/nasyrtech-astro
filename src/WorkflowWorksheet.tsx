@@ -1,41 +1,39 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSiteCounts } from './SiteAnalytics';
 import { ArrowUpRight, DownloadSimple, Plus } from '@phosphor-icons/react';
-import { campaignName, workflowCampaignSource } from '../shared/workflow-campaign';
-import { AnimatedWords } from './MotionExperience';
-import { requestedMarket } from './market-index';
-import { assessWorkflow, duration, examples, fields, keepWorksheetForContact, setupRecovery, validField, workflowDecision, worksheetNote, type Workflow } from './workflow-worksheet';
+import { AnimatedWords } from './astro/WordMotion';
+import { markets } from './market-index';
+import { prepareWorksheet, readEditor, saveWorksheet } from './astro/native/worksheet-handoff';
+import { assessWorkflow, duration, examples, fields, setupRecovery, validField, workflowDecision, worksheetNote, type Workflow } from './workflow-worksheet';
 import './workflow-worksheet.css';
+
+// Ship only canonical slugs to the early link, not the entire market copy/catalog.
+const marketSlugs = markets.map(m => m.slug).join(' ');
 
 export function WorkflowWorksheet({ contact }: { contact:string }) {
   const worksheet = useRef<HTMLElement>(null);
   const {choice, count} = useSiteCounts();
   const [tasks, setTasks] = useState<Workflow[]>(examples);
   const [active, setActive] = useState(1);
-  const [draftId, setDraftId] = useState('');
-  const [contactHref, setContactHref] = useState(contact);
+
   const task = tasks.find(item => item.id === active)!;
   const results = tasks.map(item => ({ task: item, result: assessWorkflow(item) }));
   const pilot = results.filter(entry => entry.task.ready && entry.result && entry.result.saved > 0)
     .sort((a, b) => b.result!.saved - a.result!.saved || a.result!.weeks! - b.result!.weeks!)[0];
   const label = (item: Workflow) => item.name.trim() || 'Workflow ' + item.id;
 
-  useEffect(() => {
-    const query = new URLSearchParams(window.location.search);
-    const target = new URL(contact, window.location.origin);
-    const market = requestedMarket(query);
-    if (market) target.searchParams.set('market', market.slug);
-    const source = workflowCampaignSource(query);
-    if (source) {
-      target.searchParams.set('utm_campaign', campaignName);
-      target.searchParams.set('utm_medium', 'organic_social');
-      target.searchParams.set('utm_source', source);
-    }
-    const id = crypto.randomUUID();
-    target.searchParams.set('worksheet', id);
-    setDraftId(id);
-    setContactHref(target.pathname + target.search + target.hash);
+  useLayoutEffect(() => {
+    const section = worksheet.current!;
+    // Adopt native edits in the first commit, before an unrelated render can
+    // reset the controlled inputs. Do not mount a second tree or touch the film.
+    const state = prepareWorksheet(section);
+    setTasks(readEditor(section, state));
+    setActive(state.active);
   }, []);
+  useLayoutEffect(() => {
+    const state = prepareWorksheet(worksheet.current!);
+    state.tasks = tasks; state.active = active; state.live = true;
+  }, [tasks, active]);
 
   useEffect(() => {
     const section = worksheet.current;
@@ -78,13 +76,13 @@ export function WorkflowWorksheet({ contact }: { contact:string }) {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  return <section ref={worksheet} className="section workflow-worksheet" data-inner-contact={contact} id="time-savings" aria-labelledby="worksheet-title">
+  return <section ref={worksheet} className="section workflow-worksheet" data-inner-contact={contact} data-worksheet-markets={marketSlugs} id="time-savings" aria-labelledby="worksheet-title">
     <div className="worksheet-heading"><h2 id="worksheet-title"><AnimatedWords text="What should you automate first?"/></h2>
       <p>Compare the time your team spends on up to three workflows. Allow for the people who review routine cases and fix exceptions.</p></div>
     <div className="worksheet-board">
       <div className="worksheet-editor">
         <div className="worksheet-picker" role="group" aria-label="Choose a workflow to edit">
-          {tasks.map((item, i) => <button key={item.id} type="button" aria-pressed={item.id === active} onClick={() => setActive(item.id)}>Workflow {i + 1}</button>)}
+          {tasks.map((item, i) => <button key={item.id} type="button" suppressHydrationWarning aria-pressed={item.id === active} onClick={() => setActive(item.id)}>Workflow {i + 1}</button>)}
           {tasks.length < 3 && <button type="button" onClick={addTask} aria-label="Add a workflow"><Plus size={16} aria-hidden="true"/> Add</button>}
         </div>
         <label className="worksheet-name">Workflow name<input maxLength={72} value={task.name} onChange={event => update({ name: event.target.value })} placeholder="Name the task"/></label>
@@ -115,15 +113,15 @@ export function WorkflowWorksheet({ contact }: { contact:string }) {
         <p className="worksheet-recommendation">{pilot ? <>Pilot <strong>{label(pilot.task)}</strong> first. It has the largest estimated time saving among workflows with a rule and an owner.</>
           : 'Choose a pilot once a workflow saves time, has a repeatable rule and has an owner for exceptions.'}</p>
         <div className="worksheet-actions"><button type="button" onClick={download}><DownloadSimple size={18} aria-hidden="true"/>Download worksheet</button>
-          <a href={contactHref} onClick={() => { if (draftId) keepWorksheetForContact(draftId, 'First workflow worksheet\n' + worksheetNote(tasks)); count('worksheet_brief_start'); }}>Use in my project brief <ArrowUpRight size={18} aria-hidden="true"/></a></div>
+          <a href={contact} suppressHydrationWarning onClick={e => { saveWorksheet(worksheet.current!, e.nativeEvent); count('worksheet_brief_start'); }}>Use in my project brief <ArrowUpRight size={18} aria-hidden="true"/></a></div>
       </div>
     </div>
-    <details className="worksheet-method"><summary>How the estimate works</summary>
+    <details className="worksheet-method" suppressHydrationWarning><summary>How the estimate works</summary>
       <p>For each case, subtract routine review time and the expected extra time for exceptions from today’s manual time. Multiply that difference by cases per week. Divide one-time setup minutes by weekly minutes released to estimate when the setup effort is recovered.</p>
       <p>For example, 25 enquiries at 6 minutes each take 150 minutes a week. A 1-minute review on each enquiry plus 4 extra minutes on 5 exceptions takes 45 minutes. That releases an estimated 1 hour 45 minutes a week. A four-hour setup would recover its time in about 2.3 weeks.</p>
       <p>This estimates staff time. Software fees, ongoing maintenance and cash savings require a separate budget. In a pilot, record manual touches, misrouted cases and who resolved them.</p>
     </details>
-    <details className="worksheet-method worksheet-film"><summary>Watch a lead-routing example (28 seconds)</summary>
+    <details className="worksheet-method worksheet-film" suppressHydrationWarning><summary>Watch a lead-routing example (28 seconds)</summary>
       <div className="worksheet-film-body">
         <video controls playsInline preload="none" width="360" height="640" poster="/images/services/first-workflow-poster.webp" aria-label="From a website enquiry to a named owner">
           <source src="/videos/first-workflow.mp4" type="video/mp4"/>

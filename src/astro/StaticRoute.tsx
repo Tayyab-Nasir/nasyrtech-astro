@@ -9,7 +9,7 @@ import { WidgetContext } from './WidgetSlot';
 // directive. Render the static shell here to retain React's image preloads and
 // aria IDs, which @astrojs/react otherwise strips/prefixes per component root.
 export function renderSourceRoute(page: Page, widget: string) {
-  const needsWidget = ['home', 'contact', 'pricing'].includes(page.kind);
+  const needsWidget = ['home', 'contact', 'pricing'].includes(page.kind) || page.path === '/services/workflow-automation/';
   if (needsWidget !== Boolean(widget.trim())) throw new Error(`Unexpected island slot on ${page.path}`);
   const marker = '<template data-project-widget=""></template>';
   const html = renderToString(
