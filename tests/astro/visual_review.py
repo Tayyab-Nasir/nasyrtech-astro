@@ -3,6 +3,7 @@ import argparse
 import html
 import io
 import json
+import os
 import sys
 from pathlib import Path
 from PIL import Image, ImageChops
@@ -25,7 +26,8 @@ DETAILS = {'workflow':('.use-case-stage','orbit'), 'pricing':('#packages','packa
            'contact':('#project-brief','enquiry'), 'home':('.service-scroll-sequence','panels')}
 STILL = {'home','workflow','pricing','contact','case','regional'}
 SIZES = {390:844,768:1024,1440:900}
-ENGINES = {'original':4873,'astro':4871}
+ENGINES = {'original':int(os.environ.get('REFERENCE_PORT','4873')),'astro':int(os.environ.get('ASTRO_PORT','4871'))}
+assert all(1024 < port < 65536 for port in ENGINES.values())
 
 
 def capture(page, prefix, state, rows):
@@ -98,10 +100,11 @@ def main(chrome, out):
                                             original=ag,astro=bg,**delta))
                     print(width,motion,slug,round(100*summary[-1]['fractionOver16'],2),flush=True)
                 for context in contexts.values(): context.close()
-                (out/'comparisons.json').write_text(json.dumps({'pairs':summary,'console':errors},indent=2)+'\n')
+                (out/'comparisons.json').write_text(json.dumps({'ports':ENGINES,'pairs':summary,'console':errors},indent=2)+'\n')
                 gallery(out,summary)
         browser.close()
     print(len(summary),'pairs;',len(errors),'browser diagnostics',flush=True)
+    assert not errors, errors[:4]
 
 
 if __name__=='__main__':

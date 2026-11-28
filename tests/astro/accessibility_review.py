@@ -1,6 +1,7 @@
 """Compare axe WCAG findings on the two locally rendered builds."""
 import argparse
 import json
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from review_browser_support import ROOT, CHROME_ARGS
@@ -16,7 +17,9 @@ def review(chrome, axe, output):
         for width,paths in [(390,ROUTES),(1440,ROUTES[:4])]:
             for path in paths:
                 results={}
-                for role,port in [('original',4873),('astro',4871)]:
+                for role,port in [('original',int(os.environ.get('REFERENCE_PORT','4873'))),
+                                  ('astro',int(os.environ.get('ASTRO_PORT','4871')))]:
+                    assert 1024 < port < 65536
                     ctx=browser.new_context(viewport={'width':width,'height':844 if width==390 else 900},
                                             reduced_motion='reduce',service_workers='block')
                     page=ctx.new_page()
@@ -42,6 +45,7 @@ def review(chrome, axe, output):
                 output.parent.mkdir(parents=True,exist_ok=True)
                 output.write_text(json.dumps(rows,indent=2)+'\n',encoding='utf-8')
         browser.close()
+    assert all(not row['increased'] for row in rows), 'Additional axe findings in the migration'
 
 
 if __name__=='__main__':

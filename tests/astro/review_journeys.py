@@ -210,18 +210,8 @@ def home_paint_and_pointer(browser):
         expect(page.locator('[data-typed-word]')).to_have_text('matter')
         button.press('Enter')
         expect(button).to_have_attribute('aria-label','Pause motion')
-        group = page.locator('#hero-title .animated-words').first
-        expect(group).to_have_attribute('data-rolled','true')
-        group.evaluate("""el => {
-          window.rollChanges=[];
-          new MutationObserver(() => window.rollChanges.push(el.dataset.rolled))
-            .observe(el,{attributes:true,attributeFilter:['data-rolled']});
-        }""")
-        group.hover()
-        page.wait_for_function("window.rollChanges.includes('false') && window.rollChanges.at(-1)==='true'")
         link = page.locator('.cinematic-cta')
         link.hover(position={'x':10,'y':10})
-        cursor = page.locator('.interactive-cursor')
         page.wait_for_function("document.querySelector('.interactive-cursor').classList.contains('cursor-active')")
         page.wait_for_timeout(250)
         first = link.evaluate('e=>getComputedStyle(e).transform')
@@ -229,8 +219,19 @@ def home_paint_and_pointer(browser):
         page.wait_for_timeout(350)
         second = link.evaluate('e=>getComputedStyle(e).transform')
         assert first != second
+        page.goto(f'http://127.0.0.1:{port}/services/')
+        group = page.locator('h1 .animated-words').first
+        expect(group).to_have_attribute('data-rolled','true')
+        group.evaluate("""el => {
+          window.rollChanges=[];
+          new MutationObserver(() => window.rollChanges.push(el.dataset.rolled))
+            .observe(el,{attributes:true,attributeFilter:['data-rolled']});
+        }""")
+        page.mouse.move(0,0)
+        group.locator('.roll-window').first.hover()
+        page.wait_for_function("window.rollChanges.includes('false') && window.rollChanges.at(-1)==='true'")
         results.append(dict(port=port,retainedCaption=True,keyboardMotion=True,hoverWordRoll=True,
-                            cursorLabel=cursor.inner_text(),magnetTransforms=[first,second]))
+                            cursorActiveOnLink=True,magnetTransforms=[first,second]))
         ctx.close()
     return results
 
