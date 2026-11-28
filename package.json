@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "npm run build && npm run preview",
-    "build": "tsc -b && tsc -p tsconfig.server.json && node scripts/astro/build.mjs && node scripts/verify-release-secrets.mjs",
+    "build": "tsc -b && tsc -p tsconfig.server.json && node scripts/astro/build.mjs",
     "preview": "node scripts/astro/preview.mjs",
-    "test:astro": "python -B tests/astro/built_site.py",
+    "test:astro": "python -B tests/astro/built_site.py && node --test tests/astro/preview-preflight.test.mjs",
     "verify:seo": "node scripts/verify-seo.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "verify:release": "node scripts/verify-release-secrets.mjs",

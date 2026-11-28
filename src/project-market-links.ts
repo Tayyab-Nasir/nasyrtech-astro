@@ -18,8 +18,8 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function useRequestedMarket() {
-  return useSyncExternalStore(subscribe, marketFromQuery, emptySelection);
+export function useRequestedMarket(contextualSnapshot = false) {
+  return useSyncExternalStore(subscribe, marketFromQuery, contextualSnapshot ? marketFromQuery : emptySelection);
 }
 
 export function removeRequestedMarket() {
@@ -29,10 +29,13 @@ export function removeRequestedMarket() {
   window.dispatchEvent(new Event(marketChange));
 }
 
-export function usePageProjectLink(page: Pick<Page, 'path'|'kind'|'index'>) {
-  const selected = useRequestedMarket();
-  const redesignSource = useSyncExternalStore(subscribe, redesignFromLocation, emptySelection);
-  const launchSource = useSyncExternalStore(subscribe, launchFromLocation, emptySelection);
+export function usePageProjectLink(page: Pick<Page, 'path'|'kind'|'index'>, nativePricingSeed = false) {
+  // Only pricing's pre-hydration native view has already bound the URL. Other
+  // pages keep the canonical server snapshot they actually rendered.
+  const contextualSnapshot = nativePricingSeed && typeof window !== 'undefined';
+  const selected = useRequestedMarket(contextualSnapshot);
+  const redesignSource = useSyncExternalStore(subscribe, redesignFromLocation, contextualSnapshot ? redesignFromLocation : emptySelection);
+  const launchSource = useSyncExternalStore(subscribe, launchFromLocation, contextualSnapshot ? launchFromLocation : emptySelection);
   // A guide starts in its own city. Other project pages continue the city in
   // their own URL so changing guides, Back and removing the city stay local.
   const guideMarket = page.kind === 'market' ? markets[page.index!] : undefined;

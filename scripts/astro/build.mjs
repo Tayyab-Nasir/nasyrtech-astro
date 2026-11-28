@@ -3,8 +3,11 @@ import { mkdir, rm, cp, readdir, writeFile, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { build as bundle } from 'esbuild';
 import { root, client, server, sha, hashFile, fileTree, reviewBindings, wranglerConfig } from './package-utils.mjs';
+import { verifyReleaseSecrets } from '../verify-release-secrets.mjs';
 
 process.chdir(root);
+// Invalidate any older receipt before Astro starts rewriting package bytes.
+await rm(join(server,'local-preview.json'),{force:true});
 process.env.ASTRO_TELEMETRY_DISABLED = '1';
 const { build } = await import('astro');
 await build({ root }); // The actual Astro static renderer, not a replacement Vite entry.
@@ -30,5 +33,7 @@ const versions=Object.fromEntries(['astro','@astrojs/react','react','react-dom',
 const receipt={scope:'loopback-only-production-build',host:'127.0.0.1',port:4871,assets:'../client',
   source,sourceSha256:await hashFile(resolve(root,source)),...artifact, buildId:sha(JSON.stringify(artifact)),
   sourceRevision:revision,sourceDirtyAtBuild:dirty,node:process.version,versions,bindings:reviewBindings};
+verifyReleaseSecrets(join(root,'dist'));
 await write('local-preview.json',receipt);
+console.log('Release preflight passed before the package was marked ready.');
 console.log(`Astro production build ${receipt.buildId}; ${artifact.clientTree.count} client files; unchanged ${source} → dist/server/index.js; ${artifact.migrations.count} SQL migrations.`);

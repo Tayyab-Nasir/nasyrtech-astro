@@ -6,11 +6,17 @@ import { mkdir, readFile, cp, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { join } from 'node:path';
 import { root, server, client, sha, hashFile, fileTree, wranglerConfig } from './package-utils.mjs';
+import { verifyReleaseSecrets } from '../verify-release-secrets.mjs';
 
-if (process.argv.length !== 2) throw new Error('Local review has a fixed loopback port and accepts no remote or configuration flags.');
+const args=process.argv.slice(2);
+const port=args.length===0 ? 4871 : Number(args[1]);
+if(args.length && !(args.length===2 && args[0]==='--port' && /^\d{5}$/.test(args[1]) && port>=49152 && port<=65535)) throw new Error('Local review accepts only an optional high loopback --port (49152–65535).');
+// Reject even a perfectly rehashed package (including unmounted sidecars) if
+// release inspection fails. Do not probe a port, apply SQL or start Wrangler.
+verifyReleaseSecrets(join(root,'dist'));
 const receipt=JSON.parse(await readFile(join(server,'local-preview.json'),'utf8'));
 assert.deepEqual([receipt.scope,receipt.host,receipt.port],['loopback-only-production-build','127.0.0.1',4871]);
-const probe=createServer(); probe.listen(4871,'127.0.0.1'); await once(probe,'listening'); await new Promise(resolve=>probe.close(resolve));
+
 // Freeze an exact package for this review. A later rebuild cannot silently switch
 // the pages underneath a benchmark, or change the Worker used with this database.
 const run=join(root,'.astro-local',randomUUID()), buildDir=join(run,'package'), cwd=join(buildDir,'server');
@@ -23,6 +29,8 @@ assert.deepEqual(config,wranglerConfig(),'Refusing an altered or non-local Worke
 const artifact={clientTree:await fileTree(join(buildDir,'client')),workerSha256:await hashFile(join(cwd,'index.js')),
   migrations:await fileTree(join(cwd,'drizzle')),wranglerSha256:await hashFile(join(cwd,'wrangler.json'))};
 assert.equal(sha(JSON.stringify(artifact)),receipt.buildId,'Packaged bytes changed since build');
+verifyReleaseSecrets(buildDir); // The exact private copy Wrangler will mount.
+const probe=createServer(); probe.listen(port,'127.0.0.1'); await once(probe,'listening'); await new Promise(resolve=>probe.close(resolve));
 const keep=/^(Path|PATHEXT|SystemRoot|SystemDrive|WINDIR|COMSPEC|ProgramFiles(?:\(x86\))?|PROCESSOR_ARCHITECTURE|NUMBER_OF_PROCESSORS)$/i;
 const env=Object.fromEntries(Object.entries(process.env).filter(([key])=>keep.test(key)));
 Object.assign(env,{HOME:home,USERPROFILE:home,LOCALAPPDATA:home,APPDATA:home,XDG_CONFIG_HOME:home,XDG_CACHE_HOME:home,
@@ -40,7 +48,7 @@ async function runLocal(args) {
   if(code!==0) throw new Error(`Local Wrangler exited: ${signal || code}`);
 }
 await runLocal(['d1','migrations','apply','DB',...scope]);
-const url='http://127.0.0.1:4871';
+const url=`http://127.0.0.1:${port}`;
 console.log(`Serving immutable Astro build ${receipt.buildId} at ${url}\nSource revision: ${receipt.sourceRevision}; dirty at build: ${receipt.sourceDirtyAtBuild}\nDisposable review: ${run}\nNo HMR, tunnel, remote bindings, or provider credentials.`);
 await writeFile(join(run,'review.json'),JSON.stringify({url,buildId:receipt.buildId,workerSha256:receipt.workerSha256,sourceRevision:receipt.sourceRevision,disposableD1:state},null,2)+'\n');
-await runLocal(['dev',...scope,'--ip','127.0.0.1','--port','4871','--inspector-ip','127.0.0.1','--inspector-port','0','--no-live-reload','--no-bundle','--no-show-interactive-dev-session','--no-tunnel']);
+await runLocal(['dev',...scope,'--ip','127.0.0.1','--port',String(port),'--inspector-ip','127.0.0.1','--inspector-port','0','--no-live-reload','--no-bundle','--no-show-interactive-dev-session','--no-tunnel']);

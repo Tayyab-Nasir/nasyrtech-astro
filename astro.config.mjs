@@ -7,6 +7,9 @@ import { contextAsset } from './scripts/astro/context-asset.mjs';
 import { publishAssets } from './scripts/astro/public-assets.mjs';
 
 const publicSource = fileURLToPath(new URL('./public/', import.meta.url));
+const nativePricing = {name:'native-pricing-before-hydration', hooks:{
+  'astro:config:setup':({addClientDirective})=>addClientDirective({name:'pricing',entrypoint:fileURLToPath(new URL('./src/astro/pricing-native.ts',import.meta.url))}),
+}};
 const sourceAssets = {
   name: 'published-source-assets',
   hooks: { 'astro:build:done': async ({ dir }) => {
@@ -33,7 +36,7 @@ export default defineConfig({
   output: 'static', outDir: './dist/client', trailingSlash: 'always',
   server: { host: '127.0.0.1', port: 4871 }, devToolbar: { enabled: false },
   build: { format: 'directory', assets: 'assets', inlineStylesheets: 'never' },
-  integrations: [react(), sourceAssets],
+  integrations: [react(), nativePricing, sourceAssets],
   vite: {
     plugins: [explicitCascade], ssr: { noExternal: ['gsap'] },
     // Astro targets esnext for scripts; the approved Vite 7 CSS used its baseline

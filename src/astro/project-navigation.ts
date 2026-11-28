@@ -15,6 +15,12 @@ export const launchFromLocation = () => {
 };
 export const marketChange = 'project-market-change';
 
+export function projectLinkFromLocation(path: string) {
+  const launch=launchFromLocation();
+  return projectLinkFor(path,marketFromQuery(),location.pathname,
+    launch ? {name:launchCampaign.name,source:launch} : redesignFromLocation());
+}
+
 export function projectLinkFor(path: string, market?: Market, currentPath?: string, campaign?: CampaignSource | CampaignTag) {
   // Both sections share the live form. A fragment jump keeps its draft,
   // selected package and city in the same document.

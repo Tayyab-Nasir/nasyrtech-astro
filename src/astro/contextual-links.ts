@@ -1,5 +1,4 @@
-import { launchCampaign } from '../../shared/workflow-campaign';
-import { launchFromLocation, redesignFromLocation, marketChange, marketFromQuery, projectLinkFor, projectRoute } from './project-navigation';
+import { marketChange, projectLinkFromLocation, projectRoute } from './project-navigation';
 
 // Work on native hrefs, not click routing. Keyboard, copy link, open-in-new-tab,
 // history and fragments keep their normal browser semantics. The pricing island
@@ -10,10 +9,7 @@ function enhanceContextualLinks() {
     const href = originals.get(anchor) ?? anchor.getAttribute('href');
     if (!href || !projectRoute.test(href) || anchor.closest('astro-island') || new URL(href,location.origin).searchParams.has('market')) return;
     originals.set(anchor,href);
-    const market = marketFromQuery();
-    const launch = launchFromLocation();
-    const campaign = launch ? { name: launchCampaign.name, source: launch } as const : redesignFromLocation();
-    anchor.setAttribute('href',projectLinkFor(href, market, location.pathname,campaign));
+    anchor.setAttribute('href',projectLinkFromLocation(href));
   }
   const sync = () => document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach(apply);
   // Even an activation while HTML is still parsing, or copying a link before

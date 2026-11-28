@@ -3,6 +3,8 @@ import { pages, type Page } from '../routes';
 import Site from '../layouts/Site.astro';
 
 import PricingIsland from '../astro/PricingIsland';
+import { pricingIndex } from '../astro/pricing-index';
+import { nativePricingIntegrity } from '../astro/pricing-views.server';
 import ContactIsland from '../astro/ContactIsland';
 
 export function getStaticPaths() {
@@ -12,7 +14,18 @@ interface Props { page: Page }
 const {page} = Astro.props;
 ---
 <Site page={page}>
-  {page.kind === 'pricing' && <PricingIsland client:load />}
+  {page.kind === 'pricing' && <div data-pricing-entry style="display:contents">
+    <script is:inline>
+      // Synchronous, before the first fallback anchor is parsed. No JavaScript
+      // means no gate: the approved canonical pricing remains a native document.
+      if (location.search) {
+        const entry=document.currentScript.parentElement;
+        entry.inert=true;
+        entry.style.visibility='hidden';
+      }
+    </script>
+    <PricingIsland client:pricing={JSON.stringify({index:pricingIndex,integrity:nativePricingIntegrity()})} />
+  </div>}
   {page.kind === 'contact' && <ContactIsland client:load />}
   {page.kind === 'home' && <ContactIsland client:visible={{rootMargin:'200px'}} />}
 </Site>

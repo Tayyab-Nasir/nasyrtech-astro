@@ -1,6 +1,7 @@
 """Black-box acceptance on the package produced by npm run build; Python stdlib only."""
 from html.parser import HTMLParser
 from pathlib import Path
+import base64
 import hashlib
 import json
 import re
@@ -170,6 +171,27 @@ class BuiltSite(unittest.TestCase):
                     self.assertNotEqual(a.get('type'),'module')
                     self.assertTrue((CLIENT/a['src'].lstrip('/')).is_file())
 
+    def test_native_pricing_assets_match_their_build_integrity(self):
+        import html
+        from urllib.parse import urlsplit, parse_qs
+        config=json.loads(json.loads(doc('/pricing/').attrs('astro-island')[0]['opts'])['value'])
+        families={slug:family['category'] for family in config['index'] for slug in family['offers']}
+        canonical=config['index'][0]['offers'][0]
+        fragments=CLIENT/'assets/pricing-views'
+        self.assertEqual(set(config['integrity']),set(families)-{canonical})
+        self.assertEqual({p.stem for p in fragments.glob('*.json')},set(config['integrity']))
+        for slug,digest in config['integrity'].items():
+            with self.subTest(slug=slug):
+                raw=(fragments/(slug+'.json')).read_bytes()
+                self.assertEqual('sha256-'+base64.b64encode(hashlib.sha256(raw).digest()).decode(),digest)
+                view=json.loads(raw);self.assertEqual(view['slug'],slug)
+                self.assertIn(f'aria-labelledby="pricing-service-{slug}"',view['html'])
+                links=[urlsplit(html.unescape(u)) for u in re.findall(r'href="([^"]*package=[^"]*)"',view['html'])]
+                self.assertEqual([p.path for p in links],['/contact/']*3)
+                self.assertEqual([p.fragment for p in links],['project-brief']*3)
+                self.assertEqual([parse_qs(p.query) for p in links],
+                    [{'service':[families[slug]],'offering':[slug],'package':[plan]} for plan in ('Focused','Complete','Connected')])
+
     def test_artwork_stylesheets(self):
         # Digests of the two approved, served stylesheets. This check reads only
         # newly compiled candidate bytes, never uses reference CSS as an input.
@@ -197,7 +219,19 @@ class BuiltSite(unittest.TestCase):
         self.assertEqual(config['workerSha256'],hashlib.sha256((SERVER/'index.js').read_bytes()).hexdigest())
         self.assertEqual(config['bindings']['ASSISTANT_LEAD_CAPTURE_ENABLED'],'true')
         self.assertTrue(all(v=='false' for k,v in config['bindings'].items() if k!='ASSISTANT_LEAD_CAPTURE_ENABLED'))
-        self.assertNotIn('database_id',config)
+        # Inspect the actual Wrangler input, independently of its receipt/writer.
+        w = json.loads((SERVER/'wrangler.json').read_bytes())
+        self.assertEqual(w['main'], 'index.js')
+        self.assertEqual(w['dev'], {'ip':'127.0.0.1','port':4871,'local_protocol':'http'})
+        self.assertIs(w['workers_dev'],False); self.assertIs(w['preview_urls'],False)
+        self.assertEqual(w['assets']['directory'],'../client'); self.assertEqual(w['assets']['binding'],'ASSETS')
+        self.assertEqual((SERVER/w['assets']['directory']).resolve(),CLIENT.resolve())
+        self.assertEqual(w['assets']['not_found_handling'],'404-page')
+        self.assertEqual(w['d1_databases'],[{'binding':'DB','database_name':'astro-review-disposable',
+            'database_id':'11111111-1111-4111-8111-111111111111','remote':False,'migrations_dir':'drizzle'}])
+        self.assertEqual(w['vars'],{'ASSISTANT_LEAD_CAPTURE_ENABLED':'true','ASSISTANT_CALENDAR_ENABLED':'false',
+            'ASSISTANT_GMAIL_ENABLED':'false','ASSISTANT_ZOHO_ENABLED':'false','ASSISTANT_ZOHO_RELAY_ENABLED':'false'})
+        self.assertEqual(set(w),{'name','main','compatibility_date','compatibility_flags','workers_dev','preview_urls','assets','d1_databases','vars','dev'})
         original = sorted((ROOT/'drizzle').glob('*.sql'))
         packaged = sorted((SERVER/'drizzle').glob('*.sql'))
         self.assertGreater(len(original),0)
