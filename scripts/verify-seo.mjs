@@ -29,7 +29,7 @@ console.log("SEO output verified: one H1/canonical, 7 readable service sections,
 
 const routes = JSON.parse(await readFile("dist/client/route-manifest.json", "utf8"));
 const marketRoutes = routes.filter(route => route.kind === 'market');
-assert.equal(routes.length - marketRoutes.length, 136, "Keep the existing site, legal pages, resources hub, and articles.");
+assert.equal(routes.length - marketRoutes.length, 137, "Keep the existing site, legal pages, resources hub, and articles.");
 assert.equal(marketRoutes.length, 41);
 for (const slug of ['toronto', 'vancouver', 'new-york', 'sheridan', 'san-francisco', 'los-angeles', 'austin', 'washington-dc', 'chicago', 'boston', 'seattle', 'dallas', 'houston', 'denver', 'miami', 'dubai', 'london', 'sydney']) {
   assert(marketRoutes.some(route => route.path === `/service-areas/${slug}/`), `Missing city guide: ${slug}`);
@@ -39,6 +39,10 @@ const pageHtml = new Map(await Promise.all(routes.map(async route => [route.path
 const tourismGuide = pageHtml.get('/resources/tourism-website-redesign/');
 assert(pageHtml.get('/resources/')?.includes('href="/resources/tourism-website-redesign/"') && tourismGuide?.includes('/images/resources/tourism-website.webp') && tourismGuide.includes('"@type":"Article"') && tourismGuide.includes('imaginary destination'), 'Tourism guide must be linked, illustrated and expose article metadata.');
 await access('dist/client/images/resources/tourism-website.webp');
+const sportsPath = '/resources/sports-club-website-redesign/';
+const sportsGuide = pageHtml.get(sportsPath);
+assert(pageHtml.get('/resources/')?.includes(`href="${sportsPath}"`) && sportsGuide?.includes('<h1>Sports club website redesign checklist</h1>') && sportsGuide.includes('/images/resources/sports-club-cover.webp') && sportsGuide.includes('"@type":"Article"'), 'Sports club guide must be linked, illustrated and expose article metadata.');
+await access('dist/client/images/resources/sports-club-cover.webp');
 assert(pageHtml.get('/resources/')?.includes('href="/resources/website-enquiry-handoff/"'), 'Resources hub must link to the guide.');
 const guide = pageHtml.get('/resources/website-enquiry-handoff/');
 assert(guide?.includes('/images/resources/enquiry-handoff.webp') && guide.includes('application/ld+json') && guide.includes('"@type":"Article"'), 'Guide must expose its image and article metadata.');
@@ -123,7 +127,7 @@ for (const route of routes) {
   for (const match of document.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
     const url = new URL(match[1].replaceAll("&amp;", "&"), base + route.path);
     if (url.origin !== base) continue;
-    if (/\.(mp4|vtt|webp|png|pdf|txt|csv)$/.test(url.pathname)) {
+    if (/\.(mp4|vtt|webp|png|pdf|txt|csv|xlsx)$/.test(url.pathname)) {
       await access(`dist/client${url.pathname}`);
       checkedLinks++;
       continue;

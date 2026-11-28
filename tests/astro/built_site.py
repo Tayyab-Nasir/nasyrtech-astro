@@ -10,6 +10,10 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 CLIENT, SERVER = ROOT / 'dist/client', ROOT / 'dist/server'
 ORIGIN = 'https://www.nasyrtech.com'
+# The sealed 177 canonical paths, with the sole addition independently checked
+# against the 92e3337 original build and its byte-matching live sitemap.
+PUBLIC_PATHS = Path(__file__).with_name('publication-2026-11-28.txt').read_text(encoding='ascii').splitlines()
+SPORTS_PATH = '/resources/sports-club-website-redesign/'
 
 
 class Document(HTMLParser):
@@ -57,7 +61,8 @@ class BuiltSite(unittest.TestCase):
         self.assertTrue(manifest.is_file(), 'Missing built source-route manifest in dist/client')
         pages = json.loads(manifest.read_text(encoding='utf8'))
         paths = [p['path'] for p in pages]
-        self.assertEqual(len(set(paths)), 177)
+        self.assertEqual(len(set(PUBLIC_PATHS)), 178)
+        self.assertEqual(paths, PUBLIC_PATHS)
         self.assertEqual(len(paths), len(set(paths)))
         self.assertNotIn('/404/', paths)
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
@@ -69,9 +74,49 @@ class BuiltSite(unittest.TestCase):
             self.assertTrue((CLIENT / p.strip('/') / 'index.html').is_file(), p)
         self.assertIn('<lastmod>2026-11-24</lastmod>', (CLIENT/'sitemap.xml').read_text())
 
+    def test_sports_club_editorial(self):
+        headline = 'Sports club website redesign checklist'
+        image = '/images/resources/sports-club-cover.webp'
+        workbook = '/downloads/sports-club-website-one-program-test.xlsx'
+        route = CLIENT / SPORTS_PATH.strip('/') / 'index.html'
+        with self.subTest('resource directory entry'):
+            hub = (CLIENT/'resources/index.html').read_text(encoding='utf8')
+            self.assertEqual(hub.count(f'href="{SPORTS_PATH}"><h3>{headline}</h3>'), 1)
+        with self.subTest('article body, links, labels and metadata'):
+            self.assertTrue(route.is_file(), SPORTS_PATH)
+            # Fingerprint of the independently rendered original article element,
+            # not the surrounding framework shell. Includes every byte of prose,
+            # heading, link label, credit, visibility attribute and illustration.
+            fragments = re.findall(rb'<article\b[^>]*>.*?</article>', route.read_bytes(), re.S)
+            self.assertEqual([hashlib.sha256(f).hexdigest() for f in fragments],
+                             ['fc1e13d77a3ba5487b1d1eb51edb264ff2d89d57354a170afa630feb1636e91d'])
+            d = Document(route)
+            self.assertEqual(len(d.attrs('h1')), 1)
+            self.assertIn(f'<h1>{headline}</h1>'.encode(), fragments[0])
+            self.assertIn(b'November 28, 2026</time>', fragments[0])
+            self.assertEqual(d.attrs('time'), [{'datetime':'2026-11-28'}])
+            self.assertEqual([a.get('href') for a in d.attrs('link') if a.get('rel')=='canonical'], [ORIGIN+SPORTS_PATH])
+            self.assertEqual([a.get('download') for a in d.attrs('a') if a.get('href')==workbook], [''])
+            entities = [json.loads(s).get('mainEntity') for a,s,head in d.scripts if head and a.get('type')=='application/ld+json']
+            self.assertEqual([e for e in entities if isinstance(e,dict) and e.get('@type')=='Article'], [{
+                '@type':'Article','headline':headline,'description':'Plan a sports club website redesign around registration, schedules, sponsor pages, accessible forms and a CMS your volunteers can manage.',
+                'image':ORIGIN+image,'datePublished':'2026-11-28','dateModified':'2026-11-28',
+                'author':{'@id':ORIGIN+'/#organization'},'publisher':{'@id':ORIGIN+'/#organization'},'mainEntityOfPage':ORIGIN+SPORTS_PATH,
+            }])
+        for asset, size, digest in [(image,83378,'3a8bac074195401977f86c738c8cc64f93a5b22525972b4316883106586295ab'),
+                                   (workbook,5475,'54e7adcbda427c125a1de8d23d6a008d85a9e38738a4f185c8909542ec1438d6')]:
+            with self.subTest(asset=asset):
+                file = CLIENT/asset.lstrip('/')
+                self.assertTrue(file.is_file(), asset)
+                self.assertEqual((file.stat().st_size, hashlib.sha256(file.read_bytes()).hexdigest()), (size,digest))
+        with self.subTest('article sitemap date'):
+            # This XML is our generated local artifact, not an external upload.
+            urls = ET.parse(CLIENT/'sitemap.xml').findall('{*}url')
+            self.assertEqual([u.findtext('{*}lastmod') for u in urls if u.findtext('{*}loc')==ORIGIN+SPORTS_PATH], ['2026-11-28'])
+
     def test_static_readability_and_island_ownership(self):
         self.assertTrue((CLIENT/'index.html').is_file(), 'Missing built home document')
-        for route in ['/', '/service-areas/toronto/', '/services/website-design/', '/pricing/', '/contact/', '/resources/tourism-website-redesign/', '/case-studies/boddle/']:
+        for route in ['/', '/service-areas/toronto/', '/services/website-design/', '/pricing/', '/contact/', '/resources/tourism-website-redesign/', SPORTS_PATH, '/case-studies/boddle/']:
             with self.subTest(route=route):
                 d = doc(route)
                 self.assertEqual(len(d.attrs('h1')), 1)

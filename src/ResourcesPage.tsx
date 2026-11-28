@@ -28,6 +28,7 @@ export default function ResourcesPage() {
       <a className="directory-row" href="/resources/gtm-engineering-sales-sequences/"><h3>What does a GTM engineer do after a buyer says yes?</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
       <a className="directory-row" href="/resources/website-redesign-handover/"><h3>Website redesign handover checklist</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
       <a className="directory-row" href="/resources/tourism-website-redesign/"><h3>Tourism website redesign: from event discovery to a trip plan</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
+      <a className="directory-row" href="/resources/sports-club-website-redesign/"><h3>Sports club website redesign checklist</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
       <a className="directory-row" href="/resources/choose-first-workflow-automation/"><h3>Which workflow should you automate first?</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
       <a className="directory-row" href="/resources/animated-explainer-brief/"><h3>Animated explainer video brief</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
     </section>

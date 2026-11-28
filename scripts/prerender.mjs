@@ -124,6 +124,7 @@ const contentUpdates = new Map([
   ['/resources/gtm-engineering-sales-sequences/', '2026-11-22'],
   ['/resources/website-redesign-handover/', '2026-11-22'],
   ['/resources/tourism-website-redesign/', '2026-11-24'],
+  ['/resources/sports-club-website-redesign/', '2026-11-28'],
   ['/services/website-design/', '2026-11-22'],
   ['/services/go-to-market/', '2026-11-22'],
   ['/resources/website-enquiry-handoff/', '2026-11-21'],

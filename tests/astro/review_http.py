@@ -8,6 +8,7 @@ import json
 import re
 import sys
 import psutil
+from built_site import PUBLIC_PATHS
 
 ROOT=Path(__file__).resolve().parents[2]
 CLIENT=ROOT/'dist/client'
@@ -39,7 +40,9 @@ def main():
     assert sha256((live/'index.js').read_bytes()).hexdigest()==receipt['workerSha256']
     ancestors=[p for p in worker.parents() if p.name().lower()=='node.exe' and 'dev' in p.cmdline() and '--local' in p.cmdline() and '--remote' not in p.cmdline()]
     assert ancestors and any('--no-live-reload' in p.cmdline() and '--no-tunnel' in p.cmdline() for p in ancestors)
-    manifest=json.loads((CLIENT/'route-manifest.json').read_bytes());assert len(manifest)==len({p['path'] for p in manifest})==177
+    manifest=json.loads((CLIENT/'route-manifest.json').read_bytes())
+    paths=[p['path'] for p in manifest]
+    assert len(paths)==len(set(paths))==178 and paths==PUBLIC_PATHS,'Manifest differs from the independently verified publication fixture'
     docs={}; linked=set()
     for entry in manifest+[{'path':'/__astro-build-probe-not-found__/','kind':'not-found'}]:
         path,kind=entry['path'],entry['kind']; special=kind=='not-found'
