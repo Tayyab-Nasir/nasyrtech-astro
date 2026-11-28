@@ -1,0 +1,68 @@
+after websites button pointer {"reads":[{"selected":"false","panels":0,"links":[],"focus":"pricing-category-1","path":"/pricing/"},{"href":"/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","price":"$999","selected":"false","panels":1,"links":["/contact/?service=branding-design&offering=brand-strategy&package=Focused#project-brief","/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","/contact/?service=branding-design&offering=brand-strategy&package=Connected#project-brief"],"focus":"pricing-category-1","path":"/pricing/"}],"errors":["Uncaught [TypeError: Cannot read properties of null (reading 'querySelector')]"]}
+FAIL after websites button pointer Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   "Uncaught [TypeError: Cannot read properties of null (reading 'querySelector')]"
++ ]
+- []
+
+after websites button keyboard {"reads":[{"selected":"false","panels":0,"links":[],"focus":"pricing-category-1","path":"/pricing/"},{"href":"/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","price":"$999","selected":"false","panels":1,"links":["/contact/?service=branding-design&offering=brand-strategy&package=Focused#project-brief","/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","/contact/?service=branding-design&offering=brand-strategy&package=Connected#project-brief"],"focus":"pricing-category-1","path":"/pricing/"}],"errors":["Uncaught [TypeError: Cannot read properties of null (reading 'querySelector')]"]}
+FAIL after websites button keyboard Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   "Uncaught [TypeError: Cannot read properties of null (reading 'querySelector')]"
++ ]
+- []
+
+before service panel pointer {"reads":[{"selected":"false","panels":0,"links":[],"focus":"pricing-category-1","path":"/pricing/"},{"href":"/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","price":"$999","selected":"false","panels":1,"links":["/contact/?service=branding-design&offering=brand-strategy&package=Focused#project-brief","/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","/contact/?service=branding-design&offering=brand-strategy&package=Connected#project-brief"],"focus":"pricing-category-1","path":"/pricing/"}],"errors":["Uncaught [TypeError: Cannot read properties of null (reading 'querySelector')]"]}
+FAIL before service panel pointer Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   "Uncaught [TypeError: Cannot read properties of null (reading 'querySelector')]"
++ ]
+- []
+
+before service panel keyboard {"reads":[{"selected":"false","panels":0,"links":[],"focus":"pricing-category-1","path":"/pricing/"},{"href":"/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","price":"$999","selected":"false","panels":1,"links":["/contact/?service=branding-design&offering=brand-strategy&package=Focused#project-brief","/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","/contact/?service=branding-design&offering=brand-strategy&package=Connected#project-brief"],"focus":"pricing-category-1","path":"/pricing/"}],"errors":["Uncaught [TypeError: Cannot read properties of null (reading 'querySelector')]"]}
+FAIL before service panel keyboard Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   "Uncaught [TypeError: Cannot read properties of null (reading 'querySelector')]"
++ ]
+- []
+
+before plan panel pointer {"reads":[{"selected":"false","panels":1,"links":[],"focus":"pricing-category-1","path":"/pricing/"},{"href":"/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","price":"$999","selected":"false","panels":1,"links":["/contact/?service=branding-design&offering=brand-strategy&package=Focused#project-brief","/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","/contact/?service=branding-design&offering=brand-strategy&package=Connected#project-brief"],"focus":"pricing-category-1","path":"/pricing/"}],"errors":["Uncaught [TypeError: Cannot read properties of null (reading 'getAttribute')]"]}
+FAIL before plan panel pointer Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   "Uncaught [TypeError: Cannot read properties of null (reading 'getAttribute')]"
++ ]
+- []
+
+before plan panel keyboard {"reads":[{"selected":"false","panels":1,"links":[],"focus":"pricing-category-1","path":"/pricing/"},{"href":"/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","price":"$999","selected":"false","panels":1,"links":["/contact/?service=branding-design&offering=brand-strategy&package=Focused#project-brief","/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief","/contact/?service=branding-design&offering=brand-strategy&package=Connected#project-brief"],"focus":"pricing-category-1","path":"/pricing/"}],"errors":["Uncaught [TypeError: Cannot read properties of null (reading 'getAttribute')]"]}
+FAIL before plan panel keyboard Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   "Uncaught [TypeError: Cannot read properties of null (reading 'getAttribute')]"
++ ]
+- []
+
+during first card pointer {"reads":[{"href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","price":"$2,499","selected":"true","panels":1,"links":["/contact/?service=websites-ecommerce&offering=website-design&package=Focused#project-brief","/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","/contact/?service=websites-ecommerce&offering=website-design&package=Connected#project-brief"],"focus":"pricing-category-1","path":"/pricing/?category=websites-ecommerce&service=website-design#packages"},{"href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","price":"$2,499","selected":"true","panels":1,"links":["/contact/?service=websites-ecommerce&offering=website-design&package=Focused#project-brief","/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","/contact/?service=websites-ecommerce&offering=website-design&package=Connected#project-brief"],"focus":"pricing-category-1","path":"/pricing/?category=websites-ecommerce&service=website-design#packages"}],"errors":[]}
+PASS during first card pointer
+during first card keyboard {"reads":[{"href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","price":"$2,499","selected":"true","panels":1,"links":["/contact/?service=websites-ecommerce&offering=website-design&package=Focused#project-brief","/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","/contact/?service=websites-ecommerce&offering=website-design&package=Connected#project-brief"],"focus":"pricing-category-1","path":"/pricing/?category=websites-ecommerce&service=website-design#packages"},{"href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","price":"$2,499","selected":"true","panels":1,"links":["/contact/?service=websites-ecommerce&offering=website-design&package=Focused#project-brief","/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","/contact/?service=websites-ecommerce&offering=website-design&package=Connected#project-brief"],"focus":"pricing-category-1","path":"/pricing/?category=websites-ecommerce&service=website-design#packages"}],"errors":[]}
+PASS during first card keyboard
+FAIL held compare exact rows open then close and no doubled toggle Expected values to be strictly equal:
+
+'false' !== 'true'
+
+FAIL clear market, same offer, preserve new valid market Expected values to be strictly equal:
++ actual - expected
+
++ '/contact/?service=websites-ecommerce&offering=website-design&package=Complete&market=toronto#project-brief'
+- '/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief'
+

@@ -1,0 +1,18 @@
+{
+  "at_utc": "2026-11-28T05:58:20+00:00",
+  "task": "NT-ASTRO-1128 current separate-site original reference",
+  "process_session": "proc_d8b840db68b3",
+  "process_manage_handoff": "transferred to parent",
+  "package_sha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "url": "http://127.0.0.1:4873/",
+  "listener_pid": 42272,
+  "launcher_node_pid": 3812,
+  "actual_visiting_home_http": 200,
+  "actual_visiting_home_sha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+  "runtime_descendant_non_loopback_listeners_at_handoff": 0,
+  "runtime_descendant_non_loopback_established_connections_at_handoff": 0,
+  "checked_disk_free_bytes": 11855130624,
+  "restart_command": "reference.cmd start",
+  "check_command": "reference.cmd check",
+  "no_browser_performance_or_visual_tests": true
+}

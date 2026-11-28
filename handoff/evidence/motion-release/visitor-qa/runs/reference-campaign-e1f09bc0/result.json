@@ -1,0 +1,67 @@
+{
+  "start": {
+    "at": "2026-11-28T09:56:42.085130+00:00",
+    "origin": "http://127.0.0.1:4873",
+    "identity": {
+      "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+      "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+      "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004"
+    },
+    "listener": {
+      "address": "http://127.0.0.1:4873",
+      "pid": 42272,
+      "createdEpoch": 1795845329.4400868,
+      "image": "workerd.exe",
+      "provenLauncherPids": [
+        3812
+      ],
+      "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+    },
+    "matchedBytesSHA256": {
+      "/": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+      "/resources/sports-club-website-redesign/": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+      "/assets/HomePage-isRiqidh.js": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+      "/assets/InnerPages-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+      "/assets/InnerPages-CBtpeilP.js": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+      "/assets/index-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/index-MktSy_r5.js": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+      "/assets/motion-D8oSs74E.js": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+      "/assets/timeline-a3sj5zmn.js": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "cases": [],
+  "scope": "Native handoff only; static GET, no submission",
+  "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+  },
+  "locks": [
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T09:56:42.094+00:00",
+        "maxWaitSeconds": 45,
+        "acquired": "2026-11-28T09:56:42.094+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T09:56:42.161+00:00"
+      }
+    }
+  ],
+  "fatal": "AttributeError(\"'PlaywrightContextManager' object has no attribute '_playwright'\")"
+}

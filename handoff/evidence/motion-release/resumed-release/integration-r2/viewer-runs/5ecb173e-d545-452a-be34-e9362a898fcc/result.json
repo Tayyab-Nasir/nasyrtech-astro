@@ -1,0 +1,259 @@
+{
+  "documentSha256": "bc7f7d6f20271f27e54295eb28a79167efc818b2a422ff36efa81c1cfa138f65",
+  "browserRequests": [],
+  "errors": [],
+  "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+  },
+  "locks": [
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T13:27:53.766+00:00",
+        "maxWaitSeconds": 45,
+        "acquired": "2026-11-28T13:27:53.766+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T13:27:57.467+00:00"
+      }
+    }
+  ],
+  "allImages": [
+    [
+      768,
+      1024
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      864
+    ],
+    [
+      750,
+      864
+    ],
+    [
+      750,
+      864
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ],
+    [
+      750,
+      1152
+    ]
+  ],
+  "viewports": [
+    [
+      390,
+      390,
+      18
+    ],
+    [
+      768,
+      768,
+      18
+    ],
+    [
+      1440,
+      1440,
+      18
+    ]
+  ],
+  "recorderCalibration": {
+    "context": "separate, after closing offline file",
+    "allowed": [
+      "GET /robots.txt"
+    ],
+    "refused": [],
+    "status": 200,
+    "bodySha256": "32e5dd6d2770e1fb565f667f8dd5422e01e1ea613129452f326e82e480d6fe68"
+  },
+  "netEndpoints": [
+    {
+      "target": 52987,
+      "sink": 29177,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 1
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:29177']",
+          "events": 16
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:29177",
+          "events": 16
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:52987']",
+          "events": 1
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:52987",
+          "events": 1
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:52987",
+          "events": 1
+        }
+      ]
+    }
+  ],
+  "chromiumRouteProbes": [
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    }
+  ],
+  "socketAudit": [
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:29177",
+        "127.0.0.1:52987"
+      ],
+      "expectedVisitorPort": 52987,
+      "closedProxyPort": 29177,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 1,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+  ],
+  "pass": true
+}

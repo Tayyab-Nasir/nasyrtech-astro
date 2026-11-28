@@ -1,0 +1,71 @@
+Command: node --test tests/astro/pricing_cold.test.mjs
+Exit: 1
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+✔ cold website category Enter before even the directive starts survives React commit (366.4799ms)
+✔ cold primary pointer on service tab while the directive loader is held (138.216ms)
+✔ cold comparison Space expands exactly once and next live activation collapses (129.5233ms)
+✔ cold roving tab key selects the next category and keeps keyboard focus (145.8601ms)
+✔ cold Tab, modified keys, nonprimary clicks and native package links are not consumed (78.4247ms)
+✖ verbatim left pricing section boundary (30.7927ms)
+✖ verbatim right pricing section boundary (23.7722ms)
+✔ query keeps wrong fallback inert; the native website quote and modified link work before React (125.6987ms)
+✔ failed native view cannot expose the wrong offer while React is held (121.2838ms)
+✔ no JavaScript leaves the original brand offer and native tier links without a gate (25.3491ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 8
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4904.3995
+
+✖ failing tests:
+
+test at tests\astro\pricing_cold.test.mjs:99:3
+✖ verbatim left pricing section boundary (30.7927ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'worldwide. Fin'
+  - 'worldwide.Find'
+               ^
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:104:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'worldwide. Fin',
+    expected: 'worldwide.Find',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:99:3
+✖ verbatim right pricing section boundary (23.7722ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'begins. Hav'
+  - 'begins.Have'
+            ^
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:104:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'begins. Hav',
+    expected: 'begins.Have',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

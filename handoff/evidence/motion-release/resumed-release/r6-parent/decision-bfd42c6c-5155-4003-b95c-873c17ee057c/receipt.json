@@ -1,0 +1,136 @@
+{
+  "job": "NT-ASTRO-1128",
+  "batch": "deleg_17769550",
+  "startedUTC": "2026-11-28T16:46:01.334841+00:00",
+  "sourceRevision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "pins": {
+    "r6-independent/pricing/run.py": "068a0ba08d22ade3b20d491e12aaa719b8da4f0d30f4054bb5f9e2924e8873ca",
+    "r6-independent/pricing/landing.cjs": "f50ea9ebacb6adaec0b62c301e51b0cb88cae3d7995cd3e5a4c05914b9a33c8c",
+    "r6-independent/pricing/REVIEW.md": "14f3ac6eeb4ef58c446f95035bef5271051665998d04076c6206389a04a0881e",
+    "r6-independent/pricing/runs/landing/receipt.json": "c1980ba2ec6f43d81a06070be617ee03ff4bc9b3e2f3397bf8f4ca13bb1bc8a0",
+    "r6-independent/pricing/runs/confirmation/receipt.json": "ab53d41f71c03d0a7f6deac92249710cea9a53f6241fed399032ad9dce7afd21",
+    "r6-independent/pricing/runs/landing/observed.ndjson": "73122d36376f31b1941fd79321e386acf62096f5f27ea38e66c4298000386dfd",
+    "r6-independent/pricing/runs/confirmation/observed.ndjson": "73122d36376f31b1941fd79321e386acf62096f5f27ea38e66c4298000386dfd",
+    "r6-independent/worksheet/score.cjs": "d2ee2e20e8b24354914c767c912998e4f9ff1d454a965cff340343553656bfa4",
+    "r6-independent/worksheet/receipt.json": "014d386674f2748324ce46efafaacdff2998d914d910a93c9b2be9e164a8a392",
+    "r6-independent/worksheet/REVIEW.md": "51d82add6ab5d27fa6ebfc764a997f009580770b81d4240a11b920b00497ca61",
+    "r4-parent/no-sockets.cjs": "2cb8a5bbb7cd2ea2aba298d87c20f9e56eb5be35d71cf77cbd314badc81b57f0",
+    "r6-parent/runs/3dbeb407-3e36-4434-baf1-31a36a708b90/receipt.json": "f0ad4371af770a2a22bc872c867fce591030357c7b625301f3960504395eba12"
+  },
+  "reproduced": true,
+  "runs": {
+    "pricingWrapperExit": 1,
+    "retainedWorksheetScorerExit": 0
+  },
+  "packageTrialAuthorized": false,
+  "physicalAllowance": false,
+  "externalServiceSpendUSD": 0,
+  "integrationBefore": {
+    "head": [
+      "048d12980ee8e27a6464d7ff27761f911294d46f"
+    ],
+    "status": [
+      "## build/motion-parity",
+      "?? %SystemDrive%/"
+    ],
+    "remotes": []
+  },
+  "onlyWrapperChange": {
+    "archivedLocator": "O==D/'r6-independent/pricing'",
+    "parentLocator": "decision-bfd42c6c-5155-4003-b95c-873c17ee057c",
+    "relocatedSha256": "54b1c97e7db7e8ccfd8cd30d72c566a3e6c0847641ab81ffc766224f834b2c29"
+  },
+  "pricing": {
+    "archivedBytesEqual": true,
+    "stdoutSha256": "73122d36376f31b1941fd79321e386acf62096f5f27ea38e66c4298000386dfd",
+    "schedulesMatched": 3,
+    "totalSchedules": 5,
+    "uniqueFailureModes": 1,
+    "cases": [
+      {
+        "case": "Toronto: respect gate, first Compare after tail",
+        "matched": true,
+        "gateAtActivation": "exposed",
+        "ownedHrefBefore": "/contact/?service=branding-design&offering=brand-strategy&package=Complete&market=toronto#project-brief",
+        "literalHrefAfter": "/contact/?service=branding-design&offering=brand-strategy&package=Complete&market=toronto#project-brief",
+        "ownerImmediatelyAfter": "Choose complete",
+        "ownerAtReady": "Choose connected",
+        "ownerAfterAdoption": "Choose connected",
+        "projectedEquivalent": true
+      },
+      {
+        "case": "Toronto: scripted Compare at cut, no later choice",
+        "matched": false,
+        "gateAtActivation": "inert and hidden",
+        "ownedHrefBefore": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+        "literalHrefAfter": "/contact/?service=branding-design&offering=brand-strategy&package=Complete&market=toronto#project-brief",
+        "ownerImmediatelyAfter": "BODY",
+        "ownerAtReady": "BODY",
+        "ownerAfterAdoption": "BODY",
+        "projectedEquivalent": true
+      },
+      {
+        "case": "Toronto: scripted Compare at cut, later Connected",
+        "matched": false,
+        "gateAtActivation": "inert and hidden",
+        "ownedHrefBefore": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+        "literalHrefAfter": "/contact/?service=branding-design&offering=brand-strategy&package=Complete&market=toronto#project-brief",
+        "ownerImmediatelyAfter": "BODY",
+        "ownerAtReady": "Choose connected",
+        "ownerAfterAdoption": "Choose connected",
+        "projectedEquivalent": true
+      },
+      {
+        "case": "ordinary: cut",
+        "matched": true,
+        "gateAtActivation": "exposed",
+        "ownedHrefBefore": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+        "literalHrefAfter": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+        "ownerImmediatelyAfter": "Choose complete",
+        "ownerAtReady": "Choose complete",
+        "ownerAfterAdoption": "Choose complete",
+        "projectedEquivalent": true
+      },
+      {
+        "case": "ordinary: full",
+        "matched": true,
+        "gateAtActivation": "exposed",
+        "ownedHrefBefore": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+        "literalHrefAfter": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+        "ownerImmediatelyAfter": "Choose complete",
+        "ownerAtReady": "Choose complete",
+        "ownerAfterAdoption": "Choose complete",
+        "projectedEquivalent": true
+      }
+    ],
+    "nativeInputOrATTested": false,
+    "quoteNavigationTested": false
+  },
+  "worksheet": {
+    "retainedScorerBytesEqual": true,
+    "stdoutSha256": "014d386674f2748324ce46efafaacdff2998d914d910a93c9b2be9e164a8a392",
+    "inputs": "retained observations only; no new observation",
+    "result": "PASS: negative certificate only",
+    "serializedRefusals": 10,
+    "responseDigests": null,
+    "parentAcceptances": 0,
+    "historicalOracleMatches": {
+      "frozenR5": 6,
+      "conservativeR6": 5,
+      "denominator": 7
+    },
+    "actualFirstDeliveryEstablished": false
+  },
+  "integrationAfter": {
+    "head": [
+      "048d12980ee8e27a6464d7ff27761f911294d46f"
+    ],
+    "status": [
+      "## build/motion-parity",
+      "?? %SystemDrive%/"
+    ],
+    "remotes": []
+  },
+  "privateDirsRemoved": true,
+  "endedUTC": "2026-11-28T16:46:06.788411+00:00"
+}

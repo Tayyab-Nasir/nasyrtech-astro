@@ -1,0 +1,2 @@
+historical trace schema replay only: {'frameId': '36E290A42E016F7F8E2D5AAA644950F5', 'loaderId': '7763F40455F3BDC813FC2139ACE6DE54', 'requestId': '7763F40455F3BDC813FC2139ACE6DE54', 'anchor': 'pre-gesture Chrome navigationStart + CommitLoad'}
+decodedBytes 99345

@@ -1,0 +1,23 @@
+# NT-ASTRO-1128 · R5 pricing keyboard handoff
+
+**Incremental on R4, not standalone. Independent review pending.** Apply `r4-pricing/pricing.patch` (`27b8151e63a4dd46035d98a4b2e58ad36534da96c80e955c49bbabe2a4ba08f1`) to app `048d12980ee8e27a6464d7ff27761f911294d46f`, then this directory’s `pricing.patch` (SHA-256 `19b1c0b76bd070ed666a41e3262c7bbd505825f3b409b22b7ca006292c5a7944`). Both passed `git apply --no-index --whitespace=error-all --check` followed by actual application in isolated scratch. All 35 R4 source/fixture files matched its verified mini before R5. Only `src/astro/pricing-first.ts` differs afterward. No permanent ID, markup, styling, copy, price, animation, attribution, or published asset change.
+
+R4 replaced the section while its first Compare button owned focus; ID-only restoration skipped that button. R5 records whether Compare itself owned focus before replacement and, only if that button disconnected, focuses its live counterpart after updating the feature rows and `aria-expanded`, without scrolling. No synthetic input replay.
+
+| Offline evidence | Result |
+|---|---|
+| Fresh pinned R4 independent probe (`red.log`) | **Exit 1, expected**. Partial: BODY immediately, after parser tail, and after ready; second Space could not close. Postparse control passed. Log matches the parent receipt’s pricing result hash. |
+| Full R5 independent probe (`green.log`) | **Exit 0**. First-ever enabled Compare on canonical `/pricing/`: original node detached; semantic Compare remained focused immediately, after tail and at adoption. Branding fully expanded (3/4/5); second Space on `activeElement`, without refocusing, closed it (3/4/4). Same result in postparse control, with original button still connected. |
+| Supplemental real-island controls (`elsewhere.log`) | **Exit 0**. Compare was focused during the actual `pricing:ready` event in the Space case. Programmatic activation with focus on an outside button or BODY, and primary-click dispatch with focus on the category tab, opened Compare with **zero Compare focus events**; the respective focus remained through ready. |
+| First Website and native links (`green.log`) | Complete was **$2,499** with the Website Design contact href, category focus and selected history in the input task. Toronto → no market → same-offer reselection → Toronto before and after ready. Plain, Ctrl, Meta and middle activations reached the native anchor witness uncancelled. |
+| Unmodified R4 combined suite (`suite.log`) | **Exit 0; 53/53**, including both 85-offer traversals. All **84** frozen JSON filenames, exact bytes and SRI matched; **1,740,771 bytes**. No optional response was needed for the adverse keyboard case. |
+| Type and wrapper diagnostics (`types.log`, `size.log`) | Both **exit 0**. TS 5.9.3: four targeted files and full source-config overlay, zero diagnostics. R4 → R5 wrapper: 228,483 → 228,601 raw (**+118 B**); 40,072 → 40,095 gzip-9 (**+23 B**); 31,297 → 31,307 Brotli (**+10 B**). Component fixture, not wire size. Existing Astro Markdown deprecation and esbuild externalization warnings were nonfatal. |
+
+**Probe integrity:** input SHA-256 `d6d460e6319c21c726ea207e73a7c75776ccfbf50861e203221ce77defd3e00f`. `replay.py` asserts exactly one byte-string substitution: `M=p.join(D,'r4-pricing/final/mini')` → `M=p.join(D,'r5-pricing/final/mini')`, and verifies reversal restores all input bytes. Redirected SHA-256 `88aea03ab614b89d4a6207ebe116b530a5a28e84c46d316bdd957b2e04fc8f65`. No checks or partial-parse checkpoints changed. Both probes used the actual serialized island (`d297a86d31c67bf0b5b7d9e96f53d22c5eb6949f1154429186cfe897133b02fc`) and installed Astro React adapter.
+
+**Exact replay (Git Bash):**
+```sh
+cd 'C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/resumed-release/r5-pricing'
+python -B replay.py > replay.log 2>&1
+```
+Combined exit **0**. For separate runs use `python -B replay.py prepare`, followed by `python -B replay.py red`, `probe`, `elsewhere`, `suite`, `types`, or `size` as the argument. The `red` wrapper requires child exit 1 and returns 0 only for the expected failure. `replay.log` records every child exit. The runner sets isolated HOME/TEMP, offline and telemetry flags, and preloads both `loopback-only.cjs` and `no-sockets.cjs`. The test resolver points only to installed dependencies. No app build, browser, listener, network, install, mount, commit, or release. JSDOM models Space’s default click; physical keyboard/browser behavior was not tested. All outputs are under `r5-pricing`; integration worktree status was clean. **Next owner: independent pricing accessibility reviewer.**

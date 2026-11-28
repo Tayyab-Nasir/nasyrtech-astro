@@ -1,0 +1,21 @@
+{
+  "selection": "repair-048d129",
+  "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "tree": "c4bb170e5b26fe659562d94558415a8369f96b42",
+  "reviewedParent": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "reviewId": "10f6be22-7fc7-4d84-ba74-5d46a57af855",
+  "package": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\10f6be22-7fc7-4d84-ba74-5d46a57af855\\package",
+  "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+  "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+  "origin": "http://127.0.0.1:52987",
+  "homeSha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+  "reviewReceiptSha256": "ba343236a4feb4e34f972cea1da26a4a2c72525b6cb8702db4f2c8c17409b9b2",
+  "buildReceiptSha256": "c3cbf4d1547f1cdb0a37e9f1a3fec21732ac18fda645dba9daede15a3833cf8f",
+  "scope": "scratch identity only; not release, privacy approval or benchmark",
+  "clientTree": {
+    "count": 949,
+    "sha256": "8997ddc040c2e2154744b3bff7001813c542e96046fe1fa8f854b3cb8cf7e6ff"
+  },
+  "workerdPid": 16828,
+  "stalePortRefused": "not the attested loopback port or lock bound"
+}

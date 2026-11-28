@@ -1,0 +1,36 @@
+# Astro local preview — R6 independent review decision
+
+**NT-ASTRO-1128 · November 28, 2026 · Waiting on dependencies. No release or launch authority.** Both independent reviewers in `deleg_17769550` have finished. Hermes reproduced their findings. The R6 pricing trial is on hold. The worksheet observer investigation is closed, but worksheet acceptance is not. No changes were made to the application, deployed site, original repository, or test database in this replay.
+
+## Pricing: what a Toronto visitor can rely on is not yet proved
+
+| First activation in the component test | Observed focus |
+|---|---|
+| Ordinary `/pricing/`, during parsing and after parsing | Both preserved **Choose complete** through React taking over. |
+| Direct `/pricing/?market=toronto`, after the controls were exposed | **Choose complete** remained focused and already pointed to the Toronto quote. A later deliberate move to **Choose connected** survived. |
+| Same Toronto URL, with scripted focus and Compare while the controls were inert and hidden | The old Complete link lacked the literal market parameter; the replacement had `&market=toronto`. Both represented the same offer, tier and page market, but the old focused link was removed. Focus fell to the page body and stayed there unless deliberately moved. A later move to Connected was not stolen. |
+
+**Three of five schedules passed. The other two reproduce one loss.** All five expanded the correct inclusion rows and Compare did not take focus; neither fact establishes that the visitor kept their place. The pricing test exited 1 and produced the same 21,486 bytes and empty error stream as both independent runs. The previous 6/6 and 21/21 checks and 84 unchanged offer files still stand for their own inputs; the partial-market tests in those runs used a market-change helper. No browser, native quote click, actual keyboard or screen reader was used in the new run.
+
+**Parent ruling:** The first control a visitor can actually reach is the acceptance boundary. The preceding interval is *also* in scope: it must not expose the undecorated quote to the pointer, keyboard or accessibility tree, and its first appearance must be compared with the reference. Calling `.focus()` and `.click()` in an inert, hidden component is a useful robustness test, not proof of a user action. Keep the scripted failure on record; do not loosen the test, broaden href matching, or start another patch round just to make it green. The independent review is **not cleared**. No packaged run is authorized by this ruling.
+
+**Next evidence, owned by Hermes/QA:** Only on separately admitted, sealed packages, open the ordinary and Toronto URLs directly with hydration held and a real parser boundary. Record whether native Tab/pointer can enter before exposure and whether the control is present in the accessibility tree; do not force focus, remove `inert`, or count a DOM locator as reachability. Compare the first exposed action with the reference. Check exact quote focus, Space twice from the real focused control, a deliberate focus move across readiness, and ordinary link navigation. On the isolated Websites → Website Design → Complete path, the form and exactly one test lead must carry the intended service, offer, tier and Toronto market. If the incomplete controls are reachable or the first actionable link is wrong, return pricing to engineering; do not accept on the strength of the offline controls.
+
+## Worksheet: stop this method, not the acceptance test
+
+The retained ordinary, change-during-tab-detach, and change-during-native-detach schedules deliver the same 63 observations despite different final history entries. The before-read control exposes the change at zero-based record 50. Neither close acknowledgement contains entry identity. The read-only independent scorer exited 0; the parent reproduced its 808-byte output exactly **without starting the observer again**. All ten serialized rows refuse verification: neither checksum is published, and the actual parent success flag is false. The old expectations remain unchanged (R5: 6/7; conservative R6: 5/7). Ten refusals are not ten successful deliveries.
+
+The prior real Ctrl-click and middle-click tabs retained edited notes. Neither recorded the first document response to the required standard. **Retire this interface for that claim.** No browser retry or new wrapper. Reopen only for a materially different method that independently identifies the first response bytes and covers history identity to the agreed endpoint, with a bounded runtime/storage allowance and separate physical permission. This result does not imply lost notes or a limitation of every browser.
+
+## Other tasks rechecked
+
+| Gate | Disposition |
+|---|---|
+| Existing journeys and publication | Preserve the earlier `048d129` results: 178 canonical pages, 398 redirects, 13 selected journeys, seven disconnected-booking checks and one isolated Toronto lead. The strict console check did not pass. Nine negative privacy checks do not prove affirmative consent. Do not repeat unchanged publication checks or carry the old conversion pass forward to a new package. |
+| Visual parity | Still required. The three workflow rings restarted on both recorded Astro entries, not on either reference entry. The separate motion patch is eligible only for a future controlled trial, not accepted. Preserve the 69 paired states at 390/768/1440; remaining intro, motion and first-visible differences need the actual candidate. |
+| Cold mobile benchmark | Still required, not ready. No approved UI record or eligible paired-collection `ready.json`; no five-run transferred-JS, LCP, CLS or TBT medians for the corrected build. |
+| Independent delivery | Still required. The earlier object-tree reconstruction is not a clean install, restart or rollback. The independent checkout remains at `6725852`; the integration tree remains at `048d129` with the pre-existing `?? %SystemDrive%/` unmodified. No final local review URL or new GitHub repository. |
+
+**Storage decision for the founder:** The November 28, 16:47 UTC read-only Windows check exited 2. The existing-checkout path requires 2,874,812,349 bytes free and was **1,400,813,501 bytes short**. Independently, the proposed total local-write allowance is **1,984 MiB**, up from **850 MiB**. Recommended: authorize the larger allowance only after making space on C:, or designate a separate local volume for a fresh estimate. No file deletion, browser/analytics permission, repository push, or public cutover is implied. External service spend for this verification: **$0**.
+
+**Evidence:** [parent receipt](decision-bfd42c6c-5155-4003-b95c-873c17ee057c/receipt.json), [capacity snapshot](decision-bfd42c6c-5155-4003-b95c-873c17ee057c/storage-preflight.json), [independent pricing review](../r6-independent/pricing/REVIEW.md), [independent worksheet review](../r6-independent/worksheet/REVIEW.md). Parent receipt SHA-256: `6a1c0f212badaac4282bcf1376b2f1fd2ce5ad7fa34d7c99c558841fc5b2a86b`. Reproduce from this directory with installed Windows Python: `python -I -B adjudicate_reviews.py`. The parent exits 0 only when it reproduces the expected pricing **failure** and the retained worksheet refusals, verifies custody and leaves application Git state unchanged. This is not a product-test pass.

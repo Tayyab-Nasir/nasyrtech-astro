@@ -1,0 +1,167 @@
+$ python -B tests/astro/worksheet_witness_test.py
+test_a_response_before_the_click_is_not_evidence (__main__.FirstDocument.test_a_response_before_the_click_is_not_evidence) ... FAIL
+test_body_unavailable_never_falls_back_to_disk (__main__.FirstDocument.test_body_unavailable_never_falls_back_to_disk) ... FAIL
+test_head_redirect_errors_and_wrong_query_are_not_proof (__main__.FirstDocument.test_head_redirect_errors_and_wrong_query_are_not_proof) ... FAIL
+test_later_correct_navigation_does_not_rescue_the_first (__main__.FirstDocument.test_later_correct_navigation_does_not_rescue_the_first) ... FAIL
+test_missing_actual_first_body_is_unverified (__main__.FirstDocument.test_missing_actual_first_body_is_unverified) ... FAIL
+test_native_response_without_a_route_callback (__main__.FirstDocument.test_native_response_without_a_route_callback) ... FAIL
+test_one_changed_byte_fails (__main__.FirstDocument.test_one_changed_byte_fails) ... FAIL
+test_response_from_wrong_native_tab_is_not_evidence (__main__.FirstDocument.test_response_from_wrong_native_tab_is_not_evidence) ... FAIL
+
+======================================================================
+FAIL: test_a_response_before_the_click_is_not_evidence (__main__.FirstDocument.test_a_response_before_the_click_is_not_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\tests\astro\worksheet_witness_test.py", line 26, in asyncSetUp
+    self.assertTrue(hasattr(verifier,'NavigationBodies'),'missing pre-armed actual browser-response witness; route fetch alone misses the native tab')
+AssertionError: False is not true : missing pre-armed actual browser-response witness; route fetch alone misses the native tab
+
+======================================================================
+FAIL: test_body_unavailable_never_falls_back_to_disk (__main__.FirstDocument.test_body_unavailable_never_falls_back_to_disk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\tests\astro\worksheet_witness_test.py", line 26, in asyncSetUp
+    self.assertTrue(hasattr(verifier,'NavigationBodies'),'missing pre-armed actual browser-response witness; route fetch alone misses the native tab')
+AssertionError: False is not true : missing pre-armed actual browser-response witness; route fetch alone misses the native tab
+
+======================================================================
+FAIL: test_head_redirect_errors_and_wrong_query_are_not_proof (__main__.FirstDocument.test_head_redirect_errors_and_wrong_query_are_not_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\tests\astro\worksheet_witness_test.py", line 26, in asyncSetUp
+    self.assertTrue(hasattr(verifier,'NavigationBodies'),'missing pre-armed actual browser-response witness; route fetch alone misses the native tab')
+AssertionError: False is not true : missing pre-armed actual browser-response witness; route fetch alone misses the native tab
+
+======================================================================
+FAIL: test_later_correct_navigation_does_not_rescue_the_first (__main__.FirstDocument.test_later_correct_navigation_does_not_rescue_the_first)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\tests\astro\worksheet_witness_test.py", line 26, in asyncSetUp
+    self.assertTrue(hasattr(verifier,'NavigationBodies'),'missing pre-armed actual browser-response witness; route fetch alone misses the native tab')
+AssertionError: False is not true : missing pre-armed actual browser-response witness; route fetch alone misses the native tab
+
+======================================================================
+FAIL: test_missing_actual_first_body_is_unverified (__main__.FirstDocument.test_missing_actual_first_body_is_unverified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\tests\astro\worksheet_witness_test.py", line 26, in asyncSetUp
+    self.assertTrue(hasattr(verifier,'NavigationBodies'),'missing pre-armed actual browser-response witness; route fetch alone misses the native tab')
+AssertionError: False is not true : missing pre-armed actual browser-response witness; route fetch alone misses the native tab
+
+======================================================================
+FAIL: test_native_response_without_a_route_callback (__main__.FirstDocument.test_native_response_without_a_route_callback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\tests\astro\worksheet_witness_test.py", line 26, in asyncSetUp
+    self.assertTrue(hasattr(verifier,'NavigationBodies'),'missing pre-armed actual browser-response witness; route fetch alone misses the native tab')
+AssertionError: False is not true : missing pre-armed actual browser-response witness; route fetch alone misses the native tab
+
+======================================================================
+FAIL: test_one_changed_byte_fails (__main__.FirstDocument.test_one_changed_byte_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\tests\astro\worksheet_witness_test.py", line 26, in asyncSetUp
+    self.assertTrue(hasattr(verifier,'NavigationBodies'),'missing pre-armed actual browser-response witness; route fetch alone misses the native tab')
+AssertionError: False is not true : missing pre-armed actual browser-response witness; route fetch alone misses the native tab
+
+======================================================================
+FAIL: test_response_from_wrong_native_tab_is_not_evidence (__main__.FirstDocument.test_response_from_wrong_native_tab_is_not_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\unittest\async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\tests\astro\worksheet_witness_test.py", line 26, in asyncSetUp
+    self.assertTrue(hasattr(verifier,'NavigationBodies'),'missing pre-armed actual browser-response witness; route fetch alone misses the native tab')
+AssertionError: False is not true : missing pre-armed actual browser-response witness; route fetch alone misses the native tab
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.154s
+
+FAILED (failures=8)
+EXIT 1

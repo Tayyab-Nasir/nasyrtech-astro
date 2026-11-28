@@ -1,0 +1,14 @@
+{
+  "oldVerifierExit": 1,
+  "oldVerifierGitRevision": "4ca40cc900064cb37c0099019a4a0911023de3d6",
+  "oldAstroBuild": "932a241173b8026f7dac9577f9415b5f979073be67785c1e4bdb10d2e3ff28f8",
+  "oldVerifierBlobSHA256": "3b4c88d138b5ca3057478355604a60c046027a1428f9184e64c59439957c974b",
+  "oldAndNewAssertionIdentical": true,
+  "oldAndNewCaseHTMLIdenticalSHA256": "867aa6be2529256f06eee9a1d8a5e7113955b0aaa1bdd8a03e697c4aface44f8",
+  "oldAndNewHeadStylesheetSHA256": {
+    "assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+    "assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+  },
+  "identicalPreExistingGate": "whatsapp-workflow: media layout must be styled before hydration",
+  "oldVerifierOutput": "SEO output verified: one H1/canonical, 7 readable service sections, 81 offerings, 9 FAQs, valid JSON-LD, all responsive images.\nRoutes verified: 177 unique documents, 10714 internal links, sitemap and 404.\nPricing verified: 255 numeric USD packages across 85 services; correct billing periods and matching service-page offers.\nnode:internal/modules/run_main:107\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: whatsapp-workflow: media layout must be styled before hydration\r\n    at file:///C:/Users/Asus/NasyrTech/Astro-Migration/site/[eval1]:257:2 {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: false,\r\n  expected: true,\r\n  operator: '==',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.18.0\r\n"
+}

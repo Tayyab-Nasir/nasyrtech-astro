@@ -1,6 +1,6 @@
 import { useId, useRef } from "react";
 import { useInView } from "framer-motion";
-import { useSiteMotion } from "./MotionExperience";
+import { useSiteMotion } from './astro/MotionPreference';
 
 // The logo mask keeps the original alpha exactly. These filters supply the
 // ink color, so the SVG placements do not need the source image's RGB data.

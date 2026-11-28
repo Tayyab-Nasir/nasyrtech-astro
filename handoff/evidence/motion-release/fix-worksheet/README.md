@@ -1,0 +1,15 @@
+# Worksheet first handoff — scoped evidence, not release acceptance
+
+High #1: the parser-time native link snapshots the live fields and the original selection, writes the original session draft format, and sets the exact validated market, first-workflow campaign and draft ID. Navigation is never canceled. An openerless tab can obtain the matching nonexpired note over an origin-scoped channel while the originating page remains open; no worksheet content is placed in a URL or localStorage. The contact textarea is filled before React, without overwriting edits or an intentional deletion. Original no-JS link/captions/copy remain native. Add/remove, download and live recalculation remain React features; both original example selections, edits and the enquiry handoff work without React.
+
+Observed before fixing: the first DOM activation lacked market/campaign/id (`red.txt`). The next red run showed the 50-case field reset to 25 at actual hydration and a separate blank-session tab stayed empty; a later red showed the second cold selection remained unpressed. Observed green: eight new and five existing tests (`offline-green.txt`); independent no-emit project TypeScript and scoped git diff whitespace checks passed. Source checks found the parent's route-only head registration in `src/layouts/Site.astro` and `scripts/astro/ui-prelude.mjs`; registered prelude 6,478 bytes / 2,753 gzip.
+
+Evidence scope: the Node run compiled the real worksheet, contact and prelude in memory and hydrated through the installed Astro React renderer. It read actual JSDOM sessionStorage records, tested an initially empty independent storage area using actual BroadcastChannel and checked editable textarea contents. Each case used a DOM event, not a physical keyboard/browser navigation. For the video the *same* disclosure, player and caption-track elements and assigned currentTime survived; JSDOM did not decode the film or prove captions/playback advance. The separate historical browser and old revision review are not new physical evidence.
+
+Parent-owned integrated regression from `motion-integration` on the **matching clean package already mounted** (substitute its package directory and high port):
+
+```sh
+python -B tests/astro/worksheet_first_browser.py --package "$PACKAGE" --port "$PORT" > ../evidence/motion-release/fix-worksheet/integrated.json
+```
+
+Four cases: cold first Enter after physical `25 → 50` keyboard edit; warm control; native Control-click to a new tab; real player advance with captions across island release. Source and destination leaf names are read from the package HTML; the run requires the hold and verifies document bytes, actual stored ID/note, form selection, attribution and retained edits. It acquires the existing shared R2 lock, denies all external requests/WebSockets, all non-GET and business endpoints, disallows redirects and starts no listener. Command help/import checked; **this specialist did not run Chromium, create a build, mount, submit or write to the database.**

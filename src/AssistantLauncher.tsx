@@ -3,8 +3,9 @@ import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ChatCircleDots, ArrowUpRight, X } from '@phosphor-icons/react';
 import { maintainConversationStorage, maintainPendingBookingStorage, readPendingBooking } from './assistant-storage';
 import './assistant-launcher.css';
+import { readyPanelStyle } from './astro/runtime/assistant-panel-style';
 
-const AssistantPanel = lazy(() => import('./AssistantPanel'));
+const AssistantPanel = lazy(() => Promise.all([import('./AssistantPanel'),readyPanelStyle()]).then(([panel])=>panel));
 class AssistantBoundary extends Component<{children: ReactNode; open: boolean}, {failed: boolean}> {
   state = {failed: false};
   static getDerivedStateFromError() { return {failed: true}; }
@@ -30,7 +31,9 @@ export default function AssistantLauncher({ready}: {ready: boolean}) {
   const [teaser,setTeaser]=useState(false);
   const [unread,setUnread]=useState(false);
   const button=useRef<HTMLButtonElement>(null);
-  useEffect(()=>setMounted(true),[]);
+  // No launcher in SSR or under the first intro. After first use do not tear down
+  // a visitor's inner panel, uncontrolled intake fields, or pending request on replay.
+  useEffect(()=>{if(ready)setMounted(true);},[ready]);
   useEffect(()=>maintainConversationStorage(),[]);
   useEffect(()=>maintainPendingBookingStorage(),[]);
   useEffect(()=>{
@@ -51,16 +54,16 @@ export default function AssistantLauncher({ready}: {ready: boolean}) {
   const dismiss=()=>{setTeaser(false);try{sessionStorage.setItem('nt-assistant-greeting','seen');}catch{/* optional preference */}};
   const show=()=>{dismiss();setLoaded(true);setOpen(true);setUnread(false);};
   const minimize=()=>{setOpen(false);window.setTimeout(()=>button.current?.focus(),0);};
-  if (!mounted || !ready) return null;
-  return <div className="nt-assistant" data-native-scroll data-open={open}>
+  if (!mounted) return null;
+  return <div className="nt-assistant" data-native-scroll data-open={open} hidden={!ready} inert={!ready}>
     {teaser&&!open&&<aside className="nt-greeting" aria-label="NasyrTech assistant introduction" role={unread?'status':undefined} aria-live={unread?'polite':undefined}>
       <button className="nt-greeting-close" aria-label="Dismiss assistant greeting" onClick={dismiss}><X size={15}/></button>
       <span className="nt-eyebrow">A GOOD PLACE TO START</span>
       <button className="nt-greeting-action" onClick={show}>{unread?<>You have an update.<br/>Let's pick up your idea.</>:<>Have an idea?<br/>Let's find your next step.</>} <ArrowUpRight size={20}/></button>
       <p>{unread?'Open the assistant to continue your conversation.':'Services, packages, or a chat with the team.'}</p>
     </aside>}
-    {loaded&&<AssistantBoundary open={open}><Suspense fallback={open?<section className="nt-panel nt-panel-loading" role="status">Opening your studio assistant…</section>:null}>
-      <AssistantPanel open={open} onMinimize={minimize} onUnread={()=>{setUnread(true);setTeaser(true);}}/>
+    {loaded&&<AssistantBoundary open={ready&&open}><Suspense fallback={ready&&open?<section className="nt-panel nt-panel-loading" role="status">Opening your studio assistant…</section>:null}>
+      <AssistantPanel open={ready&&open} onMinimize={minimize} onUnread={()=>{setUnread(true);setTeaser(true);}}/>
     </Suspense></AssistantBoundary>}
     <button ref={button} className="nt-launcher" onClick={open?minimize:show} aria-label={open?'Minimize NasyrTech assistant':`Open NasyrTech assistant${unread?', new update':''}`} aria-expanded={open} aria-controls={loaded?'nt-assistant-panel':undefined}>
       <span className="nt-launcher-icon">{open?<X size={24}/>:<ChatCircleDots size={27} weight="regular"/>}</span>

@@ -1,0 +1,5 @@
+
+> nasyrtech@1.0.0 verify:release
+> node scripts/verify-release-secrets.mjs
+
+Build output contains no local environment files or detected API keys.

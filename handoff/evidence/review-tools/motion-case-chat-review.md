@@ -1,0 +1,49 @@
+# NT-ASTRO-1128 — independent release-engineering review
+
+**Request changes to the worksheet evidence collector, not to the chat or CDRC application fixes.** The rebuilt scratch candidate passed the parent's ordinary home chat click and CDRC media journey. Neither proves recovery from an actual failed launcher/renderer fetch. I found a reproducible false positive in the new worksheet popup witness. No UI, release or deployment approval.
+
+## Revision and scope
+
+`build/motion-parity`, clean `motion-integration` worktree. Reviewed the single direct child `5aabe04b8847ee32ad968f18c78eb1d0e5940217` (tree `8ae3a231b1248e45fd5a0bb933cff1152d89c923`) against `be024942aa141f687fb58a009dd363ff05c3a5de`. `git diff --check` clean. The parent's `evidence/motion-release/verified-5aabe04/scratch-mount.json` names build `d6e0cc299eb70cf7e0ff837c2388e09b3bed57aeeb50021d3af31267f09b7aa8`. I read the sealed package on disk: its build receipt digest and revision, homepage digest and all six listed leaf digests matched. I did not operate or independently attest the listener.
+
+Exact scope: **12 files, +409/−22**. Under `src/astro/`, `native/cold-buttons.ts` adds one selector; `runtime/{assistant,surface-recovery}.ts` handle the two optional import rejections; `runtime/inner.ts` changes only case-media registration; new `runtime/inner-case-arrival.ts` and `runtime/inner-project-media-client.tsx` adopt/replay; `runtime/inner-project-media.tsx` splits the SSR container from its content and identifies buttons/actions. Under `tests/astro/`, `inner_cold_controls.test.mjs` and `arrival_interactions.py` add gesture coverage, `motion_assistant_preload_recovery.test.mjs` is new, `worksheet_first_browser.py` incorporates the archived witness patch, and `native_popup_witness_test.py` adds three controls. No change to CSS, general surface retry, launcher component, measurement policy/transport, worksheet application, film component or frozen journey.
+
+## Blocking finding — a late observed popup response loses to the fallback
+
+`tests/astro/worksheet_first_browser.py:54–73` snapshots the actual main-frame responses **before** awaiting opener, navigation, CDP frame/history and offline setup. It samples the counters **after** those awaits. A response delivered in between is absent from `matches` but already counted in `n`. Its body is never checked and the offline resource can be accepted instead. `native_popup_witness_test.py:47–50` covers a bad response delivered before `require()`, not during this window.
+
+**Reproduced offline** with the committed `Tab`, `Context` and `NavigationBodies`; no browser or substituted application response. From `motion-integration`, use `python -B` with `tests/astro` on `sys.path` and run this coroutine. `Context.send` is the existing test helper that fires both prearmed request/response callbacks:
+
+```python
+from native_popup_witness_test import Tab, Context, BASE, URL, BODY, NavigationBodies
+async def repro():
+    c, t = Context(), Tab()
+    w = NavigationBodies(c, BASE); mark = w.mark(); send = t.send
+    async def deliver(command, opts=None):
+        if command == 'Page.enable':
+            c.send(t, body=b'X' + BODY[1:])  # same length, one byte different
+        return await send(command, opts)
+    t.send = deliver
+    print((await w.require(t, URL, BODY, mark, native_popup=True))['verified'])
+    await w.require(t, URL, BODY, mark, native_popup=True)
+```
+
+First call returned **`True`** with witness `Chrome first navigation + offline loaded document bytes`; immediately rechecking the same mark rejected `first native document bytes differ from the named package`. An observed response with an unavailable body also returned `True` on the first call, then `UNVERIFIED` on recheck. Moving the wrong-byte event later, to `Page.getResourceContent`, correctly rejected it. **Action:** re-evaluate the original mark for the target main frame after the last awaited observation, preferring the strict response path whenever one was observed; reject duplicate or ambiguous documents and recheck frame/loader identity. Add the delayed-callback adverse control. No reload, secondary GET or anchor-only substitute. This is a proof defect, not a demonstration that a visitor received the wrong page.
+
+The archived `verified-be02494/worksheet-proof.patch` exactly matches the committed worksheet verifier diff after removing Git's metadata and hunk-heading function labels (6,956 bytes, SHA-256 `536fa02ed86c10a2a213df9dc3f10a4d5922f0f44da16be0dd934c65bef883ee`). The explicit download callback and origin-scoped storage initialization are sound. The fallback otherwise checks openerless contact tab, first link history, HTTP 200, redirects/worker, MIME, decoded length and exact offline bytes. The old `worksheet-recheck-1.json` records 8/8 on **be02494**, including Ctrl/middle fallback at 115,228 contact bytes; do not transfer that result to this commit or treat the race reproduction as a refutation of those bytes.
+
+## Application and mounted evidence
+
+- **Home chat:** `assistant.ts:13–26` marks only the reader and sender import failures. `surface-recovery.ts:36–55` removes one pending event by payload identity and rethrows unchanged. No cancellation, broad suppression, z-index change, eager measurement, or automatic reload. The actual Vite-wrapper tests caught both refusals without even a transient alert; unrelated errors still announced in both tested orders, including shared-payload multiplicity. On the rebuilt package, the parent's completed `visitor-qa/isolated-runs/c2a67331-8a3d-48f5-a0de-63f5477d2123/result.json` records **assistant pass**: `isolated.py:43–46` uses an unforced click on `/` at 390×844; the dialog opened, one private guide reply returned 200, required consent stayed unchecked, the reply survived back, and focus returned. This is mounted evidence for the strict-reader journey, not a separate mounted sender-only fault injection.
+- **Genuine retry:** `surface.ts:59–72,99–104` retries the same imports in the same document. The new Node fixture throws in the **resolver** and removes the fault before `.click()` (`motion_assistant_preload_recovery.test.mjs:59–72,126–143`); it correctly restores the launcher and keeps its independent draft but does not model Chromium's failed-module cache. A separate Node ESM control found same-URL resolve/load failures retryable after removal, while an evaluation failure remained cached (one evaluation load). Neither is a browser verdict. The old mounted `acceptance-extra/runs/722176de-7e2e-4682-a1ab-bf87994676ba/observations.json` actually timed out **waiting for the alert to detach**, in both contact cases, *after* the launcher visibility wait; one `/contact/` document each, with pre-retry node/focus check reached and passed. The post-detach draft assertion was not reached. This is not evidence the launcher could never refetch. Owner: parent. On this exact build, deny the actual renderer and launcher separately after typing, establish missing launcher and a visible retry, release only the fault, physically activate Try again, require mounted launcher, detached alert, identical draft node/value and no reload/submission; observe first failure and subsequent delivery/cache behavior. A normal chat pass cannot close this gate.
+- **CDRC:** the emitted CDRC HTML contains the early-capture selector and `view-video`, `view-image`, `view-live`, `launch-video`; the actual client leaf is `inner-project-media-client.CbYKKBIN.js`. `cold-buttons.ts:6–15`, `inner-case-arrival.ts:12–32` and `inner-project-media-client.tsx:8–11` capture button clicks, hydrate the original nodes and commit each still-valid node/action in order. The keyed launch button prevents a stale local-play gesture from consenting to a remote embed. Native image/source anchors remain anchors. Six CDRC Node tests pass including preboot, held leaf, Space across adoption, repeat and stale intent. The parent's same-build **frozen case-media pass** records one Full homepage click, local walkthrough decoded/closed, HD advanced/paused and 4K selected, no live/Vimeo load. The published frozen case waits for UI readiness; separately run `case-media-preboot`, `case-media-leaf`, `case-media-space` and the no-ready-wait visitor oracle for the specifically delayed windows. The old `scratch-visitor-b3df5b3f` image-link timeout was on the base; it did not identify the window by itself.
+- **Keep the other gates separate:** the same-build frozen result is **12/14**, but unlike the prior 12/14 its two failures are `pricing-keyboard` (assertion; not diagnosed here) and `consent` (5,500 ms response timeout; 27 suite-wide denied reader GETs, zero private site-count POSTs). No positive count, privacy change, or pricing regression attribution follows from this correction.
+
+## Independent execution and limits
+
+With the requested `CI=true`, `ASTRO_TELEMETRY_DISABLED=1`, `NPM_CONFIG_OFFLINE=true`, absolute loopback preload in `NODE_OPTIONS`, and Python `-B`:
+
+- `node --test --test-concurrency=1 --test-reporter=spec tests/astro/inner_cold_controls.test.mjs tests/astro/surface_recovery.test.mjs` — **24/24**.
+- Same Node command for `tests/astro/motion_assistant_preload_recovery.test.mjs tests/astro/motion_assistant_optional_counts.test.mjs` — **24/24**. Fixtures compile to memory only.
+- `python -B -m unittest discover -s tests/astro -p '*witness_test.py' -v` — **11/11**; additional adverse callback probes above expose the uncovered false pass. `arrival_interactions.py --help` exposed all three named arrival cases.
+- `node node_modules/typescript/bin/tsc --noEmit --incremental false -p tsconfig.json --pretty false` — exit 0. Node v24.18.0, Python 3.11.15. The cited mounted receipts are the parent's, not my execution. No browser, HTTP, listener, site build/install, shared dist write, Git mutation, env-file access or deployment. Only this report written.

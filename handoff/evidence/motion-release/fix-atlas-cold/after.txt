@@ -1,0 +1,16 @@
+✔ original: actual enabled Flat map and city controls supply the independent oracle (7.2072ms)
+✔ preboot: one native Flat map activation survives first render and focus without owning scroll keys (405.3141ms)
+✔ leaf-held: one native Flat map activation survives first render and focus without owning scroll keys (323.964ms)
+✔ preboot: all 41 cities match original guide, accessible name, coordinates and untouched citation before adoption (504.398ms)
+✔ leaf-held: all 41 cities match original guide, accessible name, coordinates and untouched citation before adoption (425.8565ms)
+✔ mixed inputs: selected city and final requested mode travel together; focused map pin still addresses the same city (180.6832ms)
+✔ cold guide leaves plain, modified and middle activation native; no external citation is activated (126.9186ms)
+✔ every city survives its own first connected React render and focus handoff (6097.0083ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12061.6231

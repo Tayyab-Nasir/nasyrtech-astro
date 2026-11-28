@@ -1,0 +1,29 @@
+
+> nasyrtech@1.0.0 test:astro
+> python -B tests/astro/built_site.py && node --test tests/astro/preview-preflight.test.mjs
+
+test_artwork_stylesheets (__main__.BuiltSite.test_artwork_stylesheets) ... ok
+test_genuine_local_worker_package (__main__.BuiltSite.test_genuine_local_worker_package) ... ok
+test_home_enquiry_starts_before_scrolling (__main__.BuiltSite.test_home_enquiry_starts_before_scrolling) ... ok
+test_market_context_ready_before_links_are_actionable (__main__.BuiltSite.test_market_context_ready_before_links_are_actionable) ... ok
+test_native_pricing_assets_match_their_build_integrity (__main__.BuiltSite.test_native_pricing_assets_match_their_build_integrity) ... ok
+test_not_found (__main__.BuiltSite.test_not_found) ... ok
+test_publication (__main__.BuiltSite.test_publication) ... ok
+test_source_image_preloads_and_social_head (__main__.BuiltSite.test_source_image_preloads_and_social_head) ... ok
+test_sports_club_editorial (__main__.BuiltSite.test_sports_club_editorial) ... ok
+test_static_readability_and_island_ownership (__main__.BuiltSite.test_static_readability_and_island_ownership) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.588s
+
+OK
+✔ standalone preview rejects client/.env.harmless-test before network or Wrangler (127.6151ms)
+✔ standalone preview rejects server/.dev.vars.harmless-test before network or Wrangler (120.6646ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 346.3264

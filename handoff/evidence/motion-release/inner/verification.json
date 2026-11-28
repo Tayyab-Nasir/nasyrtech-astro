@@ -1,0 +1,48 @@
+{
+  "asOf": "2026-11-28T12:59:23+05:00",
+  "scope": "Inner feature fixture, not integrated package acceptance",
+  "routes": {
+    "nonhomeCanonical": 177,
+    "notFound": 1,
+    "kindsIncludingNotFound": 18
+  },
+  "sameNamedBrowserCases": 23,
+  "runs": {
+    "reference-verified": {
+      "passed": 23,
+      "failed": 0,
+      "total": 23,
+      "nonlocalOrDeniedUnexpected": 0
+    },
+    "interim-verified": {
+      "passed": 4,
+      "failed": 19,
+      "total": 23,
+      "nonlocalOrDeniedUnexpected": 0
+    },
+    "candidate-verified": {
+      "passed": 23,
+      "failed": 0,
+      "total": 23,
+      "nonlocalOrDeniedUnexpected": 0
+    }
+  },
+  "sourceComparisons": {
+    "paths": 17,
+    "fieldsPerPath": 6,
+    "different": 0
+  },
+  "allObservedCandidateModulesInActiveManifest": true,
+  "activeFixtureModules": 58,
+  "receiptSHA256": {
+    "reference-verified.json": "aca519d9701f70a76c6e5a5e07c706645b3833f4b094caf2cf4c97dd6b71f27f",
+    "interim-verified.json": "f8121ba6ba3fb9ff9923104c2ae39cf6dd61312e43d70c19558177825e353dc5",
+    "candidate-verified.json": "ed77ddd822a2393be2c522ae3904acdc54394634d5d3dc245185c2e7d6988919",
+    "sampled-source-semantics.json": "ee75bf1153675b220d576b11569deab706f41e4cc976b1b6a28c50ecb7c66244",
+    "typecheck.json": "63517892cd16e920bda399f84a4883b75f6c6f655a9195189da1b042d3eca6e6",
+    "fixture-build.json": "ff8af09530b57d33cce3d5f4a67a1daefc2ca7f6b8f96cf1cf3196669ae324cd",
+    "routes.json": "58d3aa7f1b97a71ee68f3b083e2cd2556f96aaf04641d39c54ab1b48a337e116",
+    "fixture/pages.json.gz": "722a9a8287a597b93a4cf9909ac903bd063634d2590ec2f564a633b376ea4eac",
+    "fixture/chunks.json.gz": "899b7e0311f1ec7ee336462503c3804053fbe2c3d98e9045d27d5d12eed04769"
+  }
+}

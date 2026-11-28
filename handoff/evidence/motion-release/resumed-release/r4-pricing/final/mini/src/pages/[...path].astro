@@ -1,0 +1,24 @@
+---
+import { pages, type Page } from '../routes';
+import Site from '../layouts/Site.astro';
+
+import PricingIsland from '../astro/PricingIsland';
+import { pricingIndex } from '../astro/pricing-index';
+import { nativePricingIntegrity, nativePricingBoot } from '../astro/pricing-views.server';
+import ContactIsland from '../astro/ContactIsland';
+import WorksheetIsland from '../astro/WorksheetIsland';
+import { offerings, offeringContact } from '../service-offerings';
+
+export function getStaticPaths() {
+  return pages.map(page => ({ params: { path: page.path.slice(1, -1) || undefined }, props: { page } }));
+}
+interface Props { page: Page }
+const {page} = Astro.props;
+const worksheet = page.path === '/services/workflow-automation/' ? offeringContact(offerings.find(o => o.slug === 'workflow-automation')!) : undefined;
+---
+<Site page={page}>
+  {page.kind === 'pricing' && <div data-pricing-entry style="display:contents"><script is:inline set:html={nativePricingBoot()} /><PricingIsland client:pricing={JSON.stringify({index:pricingIndex,integrity:nativePricingIntegrity()})} /><script is:inline>document.currentScript.parentElement.pricingInitialize();</script></div>}
+  {page.kind === 'contact' && <ContactIsland client:load />}
+  {worksheet && <WorksheetIsland contact={worksheet} client:load />}
+  {page.kind === 'home' && <ContactIsland client:load />}
+</Site>

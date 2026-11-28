@@ -1,0 +1,1513 @@
+{
+  "files": {
+    "draft-markup-v1/pages-index.json": {
+      "bytes": 447612,
+      "sha256": "96c4e4bd00dab2006e7f43124c9036cc4db49f8fbf5707dd901704ea7ec25fc3"
+    },
+    "draft-markup-v1/pages/404.json.gz": {
+      "bytes": 3508,
+      "sha256": "054d103e86b6c22ec726ca3bfa22c7271b8f03707342f35620b1f979738ec902"
+    },
+    "draft-markup-v1/pages/about/index.json.gz": {
+      "bytes": 7510,
+      "sha256": "959504d82de5711081b53c2d33efdc7d8add67bcc57f75a6162563bb6e01521d"
+    },
+    "draft-markup-v1/pages/case-studies/animation-cashopera/index.json.gz": {
+      "bytes": 5693,
+      "sha256": "533c06591aa00149478ada99f0c88c0981e5f71c4567f85fc5cd95d575325df4"
+    },
+    "draft-markup-v1/pages/case-studies/animation-mediaone/index.json.gz": {
+      "bytes": 5716,
+      "sha256": "e4376ed26b37af297f4d058f78a13c4ad6c32b7d4f9e485b68941613b6c5ae1c"
+    },
+    "draft-markup-v1/pages/case-studies/animation-petlea/index.json.gz": {
+      "bytes": 5699,
+      "sha256": "88546e7964fcb39fe1627d662af11b09e1dbbd1a159eabb1d7a0bf0bc85f6ed9"
+    },
+    "draft-markup-v1/pages/case-studies/animation-philips/index.json.gz": {
+      "bytes": 5704,
+      "sha256": "7410cce96d14bef103e7bf66bd7a44efd5d7e33753edcde7ac583582d9d24b5d"
+    },
+    "draft-markup-v1/pages/case-studies/animation-quality-homes/index.json.gz": {
+      "bytes": 5723,
+      "sha256": "9839374f45fc792340e46e87fe9686e09f5eaa7193d41d1050377f369757eddb"
+    },
+    "draft-markup-v1/pages/case-studies/animation-straightsource/index.json.gz": {
+      "bytes": 5815,
+      "sha256": "5f1a56ca56db3d282b11317e62efd40928c7919cbb13325b54e26b5345eefecb"
+    },
+    "draft-markup-v1/pages/case-studies/boddle/index.json.gz": {
+      "bytes": 6530,
+      "sha256": "764ca13cc9e3e0a979a60ae7a33a48486d5371f4393d3b656fcfe3a826fbfff3"
+    },
+    "draft-markup-v1/pages/case-studies/cdrc/index.json.gz": {
+      "bytes": 7114,
+      "sha256": "a0330820d7745d5bf66978398fe6d063f4a99b63480160a1515b9a096fc7a972"
+    },
+    "draft-markup-v1/pages/case-studies/cobra-kai/index.json.gz": {
+      "bytes": 6222,
+      "sha256": "43edd380bc51ebe1c54d083360447121cec686283d051378b6d3cf70d46b34b6"
+    },
+    "draft-markup-v1/pages/case-studies/email-outreach/index.json.gz": {
+      "bytes": 6308,
+      "sha256": "c29cd7032dd22b138c189e4f3246240a0a24ca346c55188cabe3f5f0a91ba952"
+    },
+    "draft-markup-v1/pages/case-studies/fastestvpn/index.json.gz": {
+      "bytes": 6450,
+      "sha256": "e7a7eb1c27e3a37d63d6a7d9b6b7e809f28065105486cfb725806cb26e704eb9"
+    },
+    "draft-markup-v1/pages/case-studies/forme/index.json.gz": {
+      "bytes": 6346,
+      "sha256": "aa3007a99df74526b108750633243a2623661c0a7c1910e583c71fd03f5c2d2e"
+    },
+    "draft-markup-v1/pages/case-studies/index.json.gz": {
+      "bytes": 8984,
+      "sha256": "573c9b0657c39b99ffdd057d4a4a526c1d3d7a2439f028696d6384b4f655082e"
+    },
+    "draft-markup-v1/pages/case-studies/kinetic/index.json.gz": {
+      "bytes": 6122,
+      "sha256": "67fa1f4a68b6b54a877d9d29f2d8057711a2da52f97732416335cf961c16ef06"
+    },
+    "draft-markup-v1/pages/case-studies/lumen/index.json.gz": {
+      "bytes": 5889,
+      "sha256": "1b873056ec17304a189945f9a728d5be0d41c67c710aa8fa619fc1b33fac3586"
+    },
+    "draft-markup-v1/pages/case-studies/nasyrtech/index.json.gz": {
+      "bytes": 5944,
+      "sha256": "b3fc3b1156732fc4ea624d821ab8f8382e4ad5cf9d1659d1fb610347bbb2b18b"
+    },
+    "draft-markup-v1/pages/case-studies/orbit/index.json.gz": {
+      "bytes": 6347,
+      "sha256": "5e7157aeaf8700d7702f89f71b52a97258665e42974c6aad4c7c06f06ff2bc16"
+    },
+    "draft-markup-v1/pages/case-studies/play-shift/index.json.gz": {
+      "bytes": 6149,
+      "sha256": "76c5647b0f974fdf8afa9d5c02c9f33c0dc2f5c30df5f63424552957389e4a1d"
+    },
+    "draft-markup-v1/pages/case-studies/pulse/index.json.gz": {
+      "bytes": 5864,
+      "sha256": "fd38e2caed1b2fc96349fd52ca7723e9e8aeda7565427762faa06bd8e7aa96cb"
+    },
+    "draft-markup-v1/pages/case-studies/relay/index.json.gz": {
+      "bytes": 5952,
+      "sha256": "79234b3324a797e84f5f946705332c35eb791e695d859f1dd7b98e7c7500f192"
+    },
+    "draft-markup-v1/pages/case-studies/signal/index.json.gz": {
+      "bytes": 5903,
+      "sha256": "132788da65963b629dc42b9be9bdf4c01b065a458f3914592c14f946a8486e40"
+    },
+    "draft-markup-v1/pages/case-studies/tesla-cybertruck/index.json.gz": {
+      "bytes": 6848,
+      "sha256": "e8b7ef5abf9e327d00f8655680b54d90e7e3dacf301da7553f7210899177f53e"
+    },
+    "draft-markup-v1/pages/case-studies/vora/index.json.gz": {
+      "bytes": 6531,
+      "sha256": "65e9070efd1fb45af7937e395c5f422f1c8d4e8d03b5f963758ef408cb05e1bd"
+    },
+    "draft-markup-v1/pages/case-studies/whatsapp-workflow/index.json.gz": {
+      "bytes": 6382,
+      "sha256": "d894797cbce0cde47e00e1ef8e395e86af5f9fed5257900d8d77f0bfdd9d5a4d"
+    },
+    "draft-markup-v1/pages/case-studies/zoox/index.json.gz": {
+      "bytes": 6799,
+      "sha256": "b352810c6c3d001ff3e447252e688383ef11d5b15e54573151f8b8c98584a28c"
+    },
+    "draft-markup-v1/pages/contact/index.json.gz": {
+      "bytes": 8534,
+      "sha256": "06cef31833c000445d97c04487f15057b8be36c09b7a1a8470b63b49dc2d38bf"
+    },
+    "draft-markup-v1/pages/index.json.gz": {
+      "bytes": 19798,
+      "sha256": "8d13d37e48a3b00b7f49946434634f3e9f70a5e0ddbc4baa46ab4a8db027d974"
+    },
+    "draft-markup-v1/pages/locations/index.json.gz": {
+      "bytes": 6873,
+      "sha256": "22b4abd960c7ffb533b3d770e4fd266dd487fa203a8553160fedf58e922b0c7c"
+    },
+    "draft-markup-v1/pages/portfolio/index.json.gz": {
+      "bytes": 9160,
+      "sha256": "00bc71b4cc74af2cbb257cda470ae23e91c2bbb8f98fe239f428a0479ec10358"
+    },
+    "draft-markup-v1/pages/pricing/index.json.gz": {
+      "bytes": 25152,
+      "sha256": "f6f58c1a81dcf598c52c1a4cc1a3a6ef599ec67c488c94a1c3c7a33e39e19855"
+    },
+    "draft-markup-v1/pages/privacy-policy/index.json.gz": {
+      "bytes": 7920,
+      "sha256": "56d697d32f74379df486cb60ced3f9ffe3676b1f1e354119825914b34cebda17"
+    },
+    "draft-markup-v1/pages/resources/animated-explainer-brief/index.json.gz": {
+      "bytes": 6496,
+      "sha256": "d1fd1fa30da15278d3085f61cf6df514a6738e5f38c25b817615e68dfd4f2373"
+    },
+    "draft-markup-v1/pages/resources/choose-first-workflow-automation/index.json.gz": {
+      "bytes": 7169,
+      "sha256": "22ddaa6e86db690ec08e05c80801b5b570d16ccb284badb04f17bdc25484bb02"
+    },
+    "draft-markup-v1/pages/resources/game-hud-handoff/index.json.gz": {
+      "bytes": 6676,
+      "sha256": "56b69b57603bd808dc11e2afc1927c19c3365d820b8083defdea9bcb7a6cb2c6"
+    },
+    "draft-markup-v1/pages/resources/gtm-engineering-sales-sequences/index.json.gz": {
+      "bytes": 5983,
+      "sha256": "c3637635167ddbcdcfc36b8f77d7c3a40d6a9033cadb263a24364f84e4f1fce1"
+    },
+    "draft-markup-v1/pages/resources/index.json.gz": {
+      "bytes": 5372,
+      "sha256": "bb43c9ff7d84ea4eeec692ce68bac72df87b1f16ac0259713f52bc7c5b45eb36"
+    },
+    "draft-markup-v1/pages/resources/regional-launch-checklist/index.json.gz": {
+      "bytes": 7610,
+      "sha256": "ce3931229f308970a318cd9dbf2959470503f13455caf53ecde60246a6ae89c0"
+    },
+    "draft-markup-v1/pages/resources/tourism-website-redesign/index.json.gz": {
+      "bytes": 6925,
+      "sha256": "4ababd10614e1ae5db92e7276dcfbd7e3b0d14b53b68f24226cc721bdc8108e9"
+    },
+    "draft-markup-v1/pages/resources/website-enquiry-handoff/index.json.gz": {
+      "bytes": 6389,
+      "sha256": "311c22ea5097e66fce24951cc048bc781d429763341dfe318262d66351cf3fda"
+    },
+    "draft-markup-v1/pages/resources/website-redesign-handover/index.json.gz": {
+      "bytes": 6617,
+      "sha256": "51a2bc6793458b7c4e81110db809b8dcbe85c9ebc800134c2af3d41a683aede5"
+    },
+    "draft-markup-v1/pages/service-areas/abu-dhabi/index.json.gz": {
+      "bytes": 7318,
+      "sha256": "b2fbfd757ffe0726f585b61b6ef5ad4371b7f8f7da3181981c8aece07a844144"
+    },
+    "draft-markup-v1/pages/service-areas/austin/index.json.gz": {
+      "bytes": 7343,
+      "sha256": "545e4ffc00f049e35a1f7d9a5941e43bcd87518300453b3cc4a05ac95005211b"
+    },
+    "draft-markup-v1/pages/service-areas/bangkok/index.json.gz": {
+      "bytes": 7290,
+      "sha256": "32022bb5fe22526b11da332347af5d8a14405c55eead495ef2abc66994bf143b"
+    },
+    "draft-markup-v1/pages/service-areas/birmingham/index.json.gz": {
+      "bytes": 7419,
+      "sha256": "5dcabf503c0d643e13e34762a9aa1888630982855b2418fe5a48f84c94da9628"
+    },
+    "draft-markup-v1/pages/service-areas/boston/index.json.gz": {
+      "bytes": 7363,
+      "sha256": "18105266077f13c1c58c9633d3e4646d129554abcf30cdc43a41cfdb1003a8fd"
+    },
+    "draft-markup-v1/pages/service-areas/brisbane/index.json.gz": {
+      "bytes": 7373,
+      "sha256": "a404a22788ddf031ebc676f981bbe0d1477f4d899a67b7f3a838de9b1769c011"
+    },
+    "draft-markup-v1/pages/service-areas/calgary/index.json.gz": {
+      "bytes": 7416,
+      "sha256": "d226ce243f6d512d0661b6777bfb6b5053c71a16f3bf617c6246773721382631"
+    },
+    "draft-markup-v1/pages/service-areas/chicago/index.json.gz": {
+      "bytes": 7368,
+      "sha256": "9a23372e3d321bb5926429f6ce59517dd199e2aee6136fb3be26e5da41a22107"
+    },
+    "draft-markup-v1/pages/service-areas/dallas/index.json.gz": {
+      "bytes": 7283,
+      "sha256": "a64fa5e9f7164df24f1cf7a0fce9b12987b17a1f082c8b9ce7cd12349729a5b8"
+    },
+    "draft-markup-v1/pages/service-areas/denver/index.json.gz": {
+      "bytes": 7407,
+      "sha256": "830dc88f33ab42679be3915cf8260173d1ae338a59f89334f40fb2073c374841"
+    },
+    "draft-markup-v1/pages/service-areas/doha/index.json.gz": {
+      "bytes": 7228,
+      "sha256": "8cf7f5c009609552a2f136e1eecbb3e3120232e78d54c6dd025057d39f49e516"
+    },
+    "draft-markup-v1/pages/service-areas/dubai/index.json.gz": {
+      "bytes": 7336,
+      "sha256": "3ee2a984fff1fcb93afb404623c0fa1040a8c8a76912145ad5370ca7835a1e81"
+    },
+    "draft-markup-v1/pages/service-areas/edinburgh/index.json.gz": {
+      "bytes": 7361,
+      "sha256": "b064d90a3e583db9389e0265310fca0699bfb9d994c483d75f63e616f2310ac5"
+    },
+    "draft-markup-v1/pages/service-areas/george-town/index.json.gz": {
+      "bytes": 7377,
+      "sha256": "6f6c61a79bb8dd90173dba415e341185cc67cb87316ff95afb205644d44a0a02"
+    },
+    "draft-markup-v1/pages/service-areas/ho-chi-minh-city/index.json.gz": {
+      "bytes": 7406,
+      "sha256": "d79b8c58eb1a8ffdb35ea30c97856c7edb9e8990ba5f62df07fed054309be08a"
+    },
+    "draft-markup-v1/pages/service-areas/houston/index.json.gz": {
+      "bytes": 7357,
+      "sha256": "52fea83711a3375e5b1b38fc2fa87054092728151222125357c448cba62592ea"
+    },
+    "draft-markup-v1/pages/service-areas/index.json.gz": {
+      "bytes": 9667,
+      "sha256": "f53d7e58f196737a39ceecc1d70b0f21525dd42877932a84570d6c2419987c1c"
+    },
+    "draft-markup-v1/pages/service-areas/jakarta/index.json.gz": {
+      "bytes": 7337,
+      "sha256": "cab9437d4d775b61c7d1087532ef74a76f1bf4b19adc4bf00599e850e4e5f794"
+    },
+    "draft-markup-v1/pages/service-areas/jeddah/index.json.gz": {
+      "bytes": 7271,
+      "sha256": "780d44a5822d28415abf2cbdf03bb6427226d40cb5b99634dad2cb686f68fe3f"
+    },
+    "draft-markup-v1/pages/service-areas/kuala-lumpur/index.json.gz": {
+      "bytes": 7448,
+      "sha256": "f47adb0708773a899898e0bad89d2395991554b9922105af241f6c31956d7bab"
+    },
+    "draft-markup-v1/pages/service-areas/kuwait-city/index.json.gz": {
+      "bytes": 7305,
+      "sha256": "abeffde2765345cfda8b955ffd8efa7dfda9cb08a27b0e3837220e63e1788ae4"
+    },
+    "draft-markup-v1/pages/service-areas/london/index.json.gz": {
+      "bytes": 7274,
+      "sha256": "839d36c62f1b8b9871fb75d2178373f14b80d79a026d249194ea98bd4e1caff9"
+    },
+    "draft-markup-v1/pages/service-areas/los-angeles/index.json.gz": {
+      "bytes": 7319,
+      "sha256": "d690465487e6801c0d27dab434c7f34323402cb50bd94d90dcc705762ae41c4d"
+    },
+    "draft-markup-v1/pages/service-areas/manama/index.json.gz": {
+      "bytes": 7201,
+      "sha256": "da2ece13ee2140407324dfe894a24d2a009648e3ebd6de40d0872b008e23bea4"
+    },
+    "draft-markup-v1/pages/service-areas/manchester/index.json.gz": {
+      "bytes": 7324,
+      "sha256": "b25d30fa8bf681a28cb3f712972e15bdb03c8d10b915a8dccbe744548cbdacf8"
+    },
+    "draft-markup-v1/pages/service-areas/manila/index.json.gz": {
+      "bytes": 7384,
+      "sha256": "8b3b9f7a59b8949f028241f1434c03a9762e31b064cea56dabfde4f2b9b16a93"
+    },
+    "draft-markup-v1/pages/service-areas/melbourne/index.json.gz": {
+      "bytes": 7348,
+      "sha256": "156853a932338b2a1b26a2107dd38a295db3a5f59f6fd2cf726fa4a295326b27"
+    },
+    "draft-markup-v1/pages/service-areas/miami/index.json.gz": {
+      "bytes": 7331,
+      "sha256": "273b1dc5399fc16e9a113569b09da4b53903d44db401711d5759189dce000895"
+    },
+    "draft-markup-v1/pages/service-areas/montreal/index.json.gz": {
+      "bytes": 7336,
+      "sha256": "bf3e2ca76f1ca47a17f6586eb4104d839005dbacc52c7ea4a44f0d3640a08588"
+    },
+    "draft-markup-v1/pages/service-areas/muscat/index.json.gz": {
+      "bytes": 7255,
+      "sha256": "90fe44fc8334dbc6acd8a428c95dfa8ab3f9ee5085d609671cc2f5e94eae6bf5"
+    },
+    "draft-markup-v1/pages/service-areas/new-york/index.json.gz": {
+      "bytes": 7355,
+      "sha256": "a704269f2b7eae6f01f0322fe5d6c0892bce853f3bcf837c89caa0c5c6b51d95"
+    },
+    "draft-markup-v1/pages/service-areas/ottawa/index.json.gz": {
+      "bytes": 7352,
+      "sha256": "df214432ec0a68fa842bb7ee9ae27aa3116cfc79eb4f1e52c91652228feac923"
+    },
+    "draft-markup-v1/pages/service-areas/perth/index.json.gz": {
+      "bytes": 7314,
+      "sha256": "80fbd6f1f3bb0c015a92ba581048d6fd26d8867093f5c3db047bff8e427a1fa4"
+    },
+    "draft-markup-v1/pages/service-areas/riyadh/index.json.gz": {
+      "bytes": 7279,
+      "sha256": "13822691819d21ad634a1bee00e5d5287df06401be22568000b9df6e422cafac"
+    },
+    "draft-markup-v1/pages/service-areas/san-francisco/index.json.gz": {
+      "bytes": 7437,
+      "sha256": "20a2bd6f52b55f46956f29ab7d6322aa6b2d5354c900c19cf6b752d86e872568"
+    },
+    "draft-markup-v1/pages/service-areas/seattle/index.json.gz": {
+      "bytes": 7325,
+      "sha256": "2091aa0f072bf1dff9fec5e0508b599bee3d1ccebbe25da63d811373f453e3f4"
+    },
+    "draft-markup-v1/pages/service-areas/sheridan/index.json.gz": {
+      "bytes": 7420,
+      "sha256": "2fd14aef712458486c9273bb122c3de25121c88bf9e6e2884e06b92fdcd91551"
+    },
+    "draft-markup-v1/pages/service-areas/singapore/index.json.gz": {
+      "bytes": 7422,
+      "sha256": "386c0ef33cc06515774c1699118afb9abb6f6d29c0b49f36b98da38a9ac14044"
+    },
+    "draft-markup-v1/pages/service-areas/sydney/index.json.gz": {
+      "bytes": 7413,
+      "sha256": "5b148bfec3f7f5ec3d2fd93c16f2642a53f2da675808fa89ed623619e5435d6e"
+    },
+    "draft-markup-v1/pages/service-areas/toronto/index.json.gz": {
+      "bytes": 7893,
+      "sha256": "ab564a61206bb94f369beaaeb79ac70bab6bb2c0019a322d6efc215ea31bfa2b"
+    },
+    "draft-markup-v1/pages/service-areas/vancouver/index.json.gz": {
+      "bytes": 7399,
+      "sha256": "407998656c20fe32e01370d784cedc5111641d28bb375667fa51cccf17e9dd1e"
+    },
+    "draft-markup-v1/pages/service-areas/washington-dc/index.json.gz": {
+      "bytes": 7346,
+      "sha256": "e71e2d760d9d2c11aa4a9c700753feb38fa6dde803d237e1683f1741355a7301"
+    },
+    "draft-markup-v1/pages/services/2d-animation/index.json.gz": {
+      "bytes": 8701,
+      "sha256": "33fac41f46c2ac43d227c091a3163a4da69a0961410b10f760bd72cfbe6ac24e"
+    },
+    "draft-markup-v1/pages/services/3d-explainer-videos/index.json.gz": {
+      "bytes": 8348,
+      "sha256": "d30f221a2ee735d170719d76208e6fba57597a71e3827af6883764babaa053e5"
+    },
+    "draft-markup-v1/pages/services/3d-product-animation/index.json.gz": {
+      "bytes": 11104,
+      "sha256": "09bb61a5afb6ab3aaa854373524033f27cb722179395dfdb6bd3350faf14476d"
+    },
+    "draft-markup-v1/pages/services/ad-creative/index.json.gz": {
+      "bytes": 8301,
+      "sha256": "396a75851acd26b4d569ef990fc1eed025caf112d311a1acebc4da04f5c7bbca"
+    },
+    "draft-markup-v1/pages/services/ai-assistants/index.json.gz": {
+      "bytes": 8529,
+      "sha256": "c2e4193f08764d706d4483b654994835b66c6dfb718cadbfe6828ac6cff2d6e4"
+    },
+    "draft-markup-v1/pages/services/ai-automation/index.json.gz": {
+      "bytes": 11371,
+      "sha256": "7966dc15cf4a29ceff6ea39ee6a306119b730f811e630a10c7c1c1e67e75e730"
+    },
+    "draft-markup-v1/pages/services/ai-avatar-videos/index.json.gz": {
+      "bytes": 8287,
+      "sha256": "60aeb36582487f10fce51950f5550e0fd5415231616162fa47cfaf419ccfc89c"
+    },
+    "draft-markup-v1/pages/services/ai-chatbots-voice-agents/index.json.gz": {
+      "bytes": 9172,
+      "sha256": "4dbcc321969d587ded433c85f3816989ea3cf0048b83d305ae10ae4c3b3ac103"
+    },
+    "draft-markup-v1/pages/services/ai-chatbots/index.json.gz": {
+      "bytes": 9002,
+      "sha256": "7ab01c1dc313fda2123adc7717611d416ee72ded3007e3d9d661fcdeb0d19233"
+    },
+    "draft-markup-v1/pages/services/ai-voice-agents/index.json.gz": {
+      "bytes": 8930,
+      "sha256": "ffcc8d08c8bd8f519524ee874d1ffcf02dd76ba65665b4e0b89848962d43e981"
+    },
+    "draft-markup-v1/pages/services/animated-commercials/index.json.gz": {
+      "bytes": 10426,
+      "sha256": "ee1fdad2631164f36961dd7e5ed88af515b2225f303137c64406a13907896c1b"
+    },
+    "draft-markup-v1/pages/services/animated-explainer-videos/index.json.gz": {
+      "bytes": 10633,
+      "sha256": "e77fa5389ab942ec9440a31285af521e1c1f4130147aa7443278435342c5ac15"
+    },
+    "draft-markup-v1/pages/services/animation-video/index.json.gz": {
+      "bytes": 12567,
+      "sha256": "b4ac6b6d8005b563528cab7992cd8b834d29e7e3b2ecfbb10a415f12d5711dcb"
+    },
+    "draft-markup-v1/pages/services/api-integrations/index.json.gz": {
+      "bytes": 8411,
+      "sha256": "fa5d0c9964bdaaeb491f5335d0d28c1c5880ae86308564c905a99fc956c4b764"
+    },
+    "draft-markup-v1/pages/services/app-testing/index.json.gz": {
+      "bytes": 8446,
+      "sha256": "2e0889cf2bc11b834929790d0f02ef471318525df377e1004734f2025fc80b6d"
+    },
+    "draft-markup-v1/pages/services/apps-products/index.json.gz": {
+      "bytes": 8510,
+      "sha256": "61eee2a387fbe398eb151141831ffcaeae110a02f0754012d4da92d2be2e9777"
+    },
+    "draft-markup-v1/pages/services/art-direction/index.json.gz": {
+      "bytes": 8359,
+      "sha256": "c259beee28a3d02f5169a0fb7daa02509110516178bdb96e62c38491a0eade49"
+    },
+    "draft-markup-v1/pages/services/brand-guidelines/index.json.gz": {
+      "bytes": 8343,
+      "sha256": "3120080ec5eb01c395a4d40bc9c18970c32e707cb6d0456b166367374682bfdc"
+    },
+    "draft-markup-v1/pages/services/brand-identity/index.json.gz": {
+      "bytes": 8355,
+      "sha256": "4b96242135f42e8f70792aaa06c600658d52a8867d09305b61a3131523dc9475"
+    },
+    "draft-markup-v1/pages/services/brand-strategy/index.json.gz": {
+      "bytes": 8327,
+      "sha256": "bad2cca01d5154659fc9ea9ae3437085fb616370bbf0f42e37c963e21bbc87a1"
+    },
+    "draft-markup-v1/pages/services/branding-design/index.json.gz": {
+      "bytes": 8262,
+      "sha256": "8c67a1252d7a4a4215f8d36d8d32b96c751e05dac853d4bf8266e58392701dc4"
+    },
+    "draft-markup-v1/pages/services/brochure-design/index.json.gz": {
+      "bytes": 8366,
+      "sha256": "75698a8e3248a63fffabcdc238086958e3dc708b67f161c3d5b9ba641e4bc9bd"
+    },
+    "draft-markup-v1/pages/services/browser-games/index.json.gz": {
+      "bytes": 8335,
+      "sha256": "06d057be4c1879a701d6b4913e54a6004f7c2bca8510ac0c633567ee828c0e87"
+    },
+    "draft-markup-v1/pages/services/business-process-automation/index.json.gz": {
+      "bytes": 10127,
+      "sha256": "8dfc999b375f53c26980ebdd3e510e093f59feab1fd8ac8114fb561a5c56895e"
+    },
+    "draft-markup-v1/pages/services/campaign-optimization/index.json.gz": {
+      "bytes": 8386,
+      "sha256": "199a5bc8b362a85e24ffd64d8e8a948f81afb005526b606175ac6820794a9703"
+    },
+    "draft-markup-v1/pages/services/cold-outreach/index.json.gz": {
+      "bytes": 8425,
+      "sha256": "cf768c3ff5f84159f39fb46ff746db45af3a2cebb2c868366d6cec6b3282c8dc"
+    },
+    "draft-markup-v1/pages/services/content-management/index.json.gz": {
+      "bytes": 8918,
+      "sha256": "7c479d3ff143ad70e29f2c6358b4ab05154e7ca5392d40dbe0dce1e60b89b344"
+    },
+    "draft-markup-v1/pages/services/content-strategy/index.json.gz": {
+      "bytes": 8924,
+      "sha256": "ef3863580d7e1080ca0ebbb2c938b9f1f035e044b120a84e78966b3556e6cff1"
+    },
+    "draft-markup-v1/pages/services/conversion-optimization/index.json.gz": {
+      "bytes": 8588,
+      "sha256": "bc098b26e348ed464b97a0af825384c7d5441b4ea2ad2d8de37c099092bc086f"
+    },
+    "draft-markup-v1/pages/services/custom-ai-solutions/index.json.gz": {
+      "bytes": 9601,
+      "sha256": "59dcd112b6da46e25c9991f42b98b993e202c700fd875c6dfce95c124953dc71"
+    },
+    "draft-markup-v1/pages/services/customer-support-workflows/index.json.gz": {
+      "bytes": 8953,
+      "sha256": "0694c9b97d580bdd33f919c2d65e750326db804760a2318676999a19f71daf47"
+    },
+    "draft-markup-v1/pages/services/dashboard-development/index.json.gz": {
+      "bytes": 8483,
+      "sha256": "b83a8e5c3f15f836962f8d2b6d6d2a00d1c637d06d3cafb81362f4b2149e2202"
+    },
+    "draft-markup-v1/pages/services/data-synchronization/index.json.gz": {
+      "bytes": 9053,
+      "sha256": "ed49e973bd3ad6540062041044fb21540e530a076fda3458e46cc3fa3099b2dd"
+    },
+    "draft-markup-v1/pages/services/design-systems/index.json.gz": {
+      "bytes": 8401,
+      "sha256": "5be7fd1af10e3130f881543c61b3d0c7b6431e5b333222d4cecbca41600bf801"
+    },
+    "draft-markup-v1/pages/services/ebay-store-design/index.json.gz": {
+      "bytes": 8545,
+      "sha256": "a79d72f65ca7d17fdb308bf35a2de9de824474fd164ffb40a68e8ebae6402e24"
+    },
+    "draft-markup-v1/pages/services/ecommerce-automation/index.json.gz": {
+      "bytes": 8899,
+      "sha256": "91457ce221a108b03399e7556dab13f15be72565f344a57415bf453071f0c3cc"
+    },
+    "draft-markup-v1/pages/services/ecommerce-product-pages/index.json.gz": {
+      "bytes": 9267,
+      "sha256": "017130dc1a1bfac97ec63ecc56ef203c3a1118ba38fedc8bd853978ff33853f8"
+    },
+    "draft-markup-v1/pages/services/email-marketing/index.json.gz": {
+      "bytes": 9128,
+      "sha256": "595c13753721c9a98f14eb50cb8b5b02d04892b14135798156e326267f575fa5"
+    },
+    "draft-markup-v1/pages/services/flutter-app-development/index.json.gz": {
+      "bytes": 8559,
+      "sha256": "20ab7d17517b769b8f94884c7d93c140140f339971485a8f2530f07b4b422085"
+    },
+    "draft-markup-v1/pages/services/game-concepts/index.json.gz": {
+      "bytes": 8185,
+      "sha256": "e5cb68157082aba95e53313348539a49dadd0ca3ada5e17ce99b8a5df8471eb0"
+    },
+    "draft-markup-v1/pages/services/game-development/index.json.gz": {
+      "bytes": 8297,
+      "sha256": "d3a75afa3fa3ba3640628b275e682ff5f9df52fabbcc4b6414a06fb14caaace2"
+    },
+    "draft-markup-v1/pages/services/game-prototypes/index.json.gz": {
+      "bytes": 8240,
+      "sha256": "4ef0d5cfdacc741f7b8430105a0ca55d377183b898bc8f0c4eeebb7702f74db5"
+    },
+    "draft-markup-v1/pages/services/game-testing/index.json.gz": {
+      "bytes": 8244,
+      "sha256": "179ae1ba51d4369064cc18e6c998b09ff7be933f0d4aa3c7f6b27095353845e0"
+    },
+    "draft-markup-v1/pages/services/game-ui-ux/index.json.gz": {
+      "bytes": 9262,
+      "sha256": "a5ecf1502b1ac4cca13293023c71b2067ffbf5c5fc2e0c07e45b79dd0d83eef8"
+    },
+    "draft-markup-v1/pages/services/gameplay-design/index.json.gz": {
+      "bytes": 8244,
+      "sha256": "b31c85f072a454e6ca5783957e31ca61210a71c5e656e6d5574bebb06466d206"
+    },
+    "draft-markup-v1/pages/services/games-experiences/index.json.gz": {
+      "bytes": 8182,
+      "sha256": "b59a2b51e4553f9aed1a3a722f094f5ca2836a50d73081c5105f56b0da82dcef"
+    },
+    "draft-markup-v1/pages/services/gamification/index.json.gz": {
+      "bytes": 8344,
+      "sha256": "274f21b5edce6c9644528032f87a15dc488cf762052391e91d71cea747dbb770"
+    },
+    "draft-markup-v1/pages/services/generative-ai-development/index.json.gz": {
+      "bytes": 9186,
+      "sha256": "79415178e70bc7b41fa0717dfe848d96dc86e24a94988e8b76f4495aa813bbc8"
+    },
+    "draft-markup-v1/pages/services/go-to-market/index.json.gz": {
+      "bytes": 8809,
+      "sha256": "fdd826dc3bd05138839db9559fc212ed7a7f521266a2127f20ba584ddd0a5100"
+    },
+    "draft-markup-v1/pages/services/google-ads-ppc/index.json.gz": {
+      "bytes": 8711,
+      "sha256": "2c45c3ee2a9521f970a6bacb86c89aa6b6ad6656c42e0e7734a91f1cb9f74803"
+    },
+    "draft-markup-v1/pages/services/index.json.gz": {
+      "bytes": 19407,
+      "sha256": "4b7ac1a813aa870333dc015d0b4a172bebc5fdc8be8cec4f7d0e73cdf9482b6d"
+    },
+    "draft-markup-v1/pages/services/interactive-prototypes/index.json.gz": {
+      "bytes": 8400,
+      "sha256": "d92039ddf406099dfdb3ecd341f0dbefc775138c21b02ac5d2ffc390a9442fdc"
+    },
+    "draft-markup-v1/pages/services/inventory-automation/index.json.gz": {
+      "bytes": 8969,
+      "sha256": "48b2e3563421d7001a68d2231c6a7766b50927610a09a76adf801509cbc1417c"
+    },
+    "draft-markup-v1/pages/services/ios-android-apps/index.json.gz": {
+      "bytes": 8503,
+      "sha256": "3bfa146a52225a826af04a5c6e4ee9e046d7c0a2f46eeabb4a013346be2af90f"
+    },
+    "draft-markup-v1/pages/services/landing-page-design/index.json.gz": {
+      "bytes": 9268,
+      "sha256": "a4b5778b4a6b6298cb7fbeee6971932b0c4d9e95fc39a69923c5388b3bd7f7bf"
+    },
+    "draft-markup-v1/pages/services/lead-generation/index.json.gz": {
+      "bytes": 8359,
+      "sha256": "c02dfcc6cf37239ddd8708a07c3bd2f706504af7d55e54bbdfba8c11894df58e"
+    },
+    "draft-markup-v1/pages/services/logo-design/index.json.gz": {
+      "bytes": 8346,
+      "sha256": "9d089b89783b15b57015734a135a560c8f8ce4784285e4f03971535c6cc0dcdb"
+    },
+    "draft-markup-v1/pages/services/marketing-growth/index.json.gz": {
+      "bytes": 11139,
+      "sha256": "8054ee5fae5b48e7b4adbe0d8142bcdb41423b24c7c3146fee769bb4ffdd8b90"
+    },
+    "draft-markup-v1/pages/services/merchandise-design/index.json.gz": {
+      "bytes": 8324,
+      "sha256": "b6681c5ce1c1d85e55a00f202d1ee9166a96770c99898e3fce25ab0598f39047"
+    },
+    "draft-markup-v1/pages/services/mobile-app-development/index.json.gz": {
+      "bytes": 9010,
+      "sha256": "024d94ab0ffdb9750cf210bdcef5144475e71af3384388b2067851c93d655ded"
+    },
+    "draft-markup-v1/pages/services/mobile-games/index.json.gz": {
+      "bytes": 8330,
+      "sha256": "4c7cd34a7865f562fb4ff28493639b6f0d2e2d178a07f7da833be6d477b0b5e9"
+    },
+    "draft-markup-v1/pages/services/motion-graphics/index.json.gz": {
+      "bytes": 11136,
+      "sha256": "77380e06ea83eee6748ff39f9188f31c653132a19a48df7fb932b198455276a5"
+    },
+    "draft-markup-v1/pages/services/packaging-design/index.json.gz": {
+      "bytes": 8325,
+      "sha256": "cec365de44e94312fc01d27c37d6bba2e80d2fb5148ab5bd8af935648732afe5"
+    },
+    "draft-markup-v1/pages/services/paid-social/index.json.gz": {
+      "bytes": 8679,
+      "sha256": "374e94e204a84e5965fe8bcc073ab45d2b6df8365f057338858d47c33038e0e1"
+    },
+    "draft-markup-v1/pages/services/playable-brand-experiences/index.json.gz": {
+      "bytes": 8318,
+      "sha256": "c619e3b304061875768ce42ece286729742325e9cfe633015c8047b21d9a2028"
+    },
+    "draft-markup-v1/pages/services/print-stationery/index.json.gz": {
+      "bytes": 8308,
+      "sha256": "3722c9f7b81b1c64c750049537d1e2ec1b120ddcc32add1514618d757a9c54b8"
+    },
+    "draft-markup-v1/pages/services/product-demo-videos/index.json.gz": {
+      "bytes": 8592,
+      "sha256": "aa00a13a11766bcac1548809816ec7b8c722c83d5663ddf35afab215b55e9aba"
+    },
+    "draft-markup-v1/pages/services/product-discovery/index.json.gz": {
+      "bytes": 8423,
+      "sha256": "31813944ce49b389e4f0a2b95566d2f5757fc6f7ddecd687463d3ee98c3dc796"
+    },
+    "draft-markup-v1/pages/services/promotional-videos/index.json.gz": {
+      "bytes": 8466,
+      "sha256": "c98443bd8e8c383060e551b3812426f9c25eb3a2f0e2a601091b0ef1e742877c"
+    },
+    "draft-markup-v1/pages/services/saas-development/index.json.gz": {
+      "bytes": 8525,
+      "sha256": "17c7c3483d9b4a2f818958a52618949558e9a1182e1db0e69f7c3ab9b67a047d"
+    },
+    "draft-markup-v1/pages/services/saas-product-videos/index.json.gz": {
+      "bytes": 8587,
+      "sha256": "7bec1129943ddb13b5cc54b79e97b098a9793702912b6a4894e5a2f48d0cb1c2"
+    },
+    "draft-markup-v1/pages/services/seo/index.json.gz": {
+      "bytes": 8977,
+      "sha256": "a5ae6d6237b95af81eb21fae7b27408d982be08eb9869673904b10411b464708"
+    },
+    "draft-markup-v1/pages/services/shopify-development/index.json.gz": {
+      "bytes": 9224,
+      "sha256": "b5c493a4a74f6b2ab7cc31bc52417aa486b72777958367f6b8435ab01224b2d1"
+    },
+    "draft-markup-v1/pages/services/social-media-brand-assets/index.json.gz": {
+      "bytes": 8318,
+      "sha256": "4f4480ab08513d5be72d70ccec229fbc45847a85f85efec71c98928932c8a3a6"
+    },
+    "draft-markup-v1/pages/services/social-media-management/index.json.gz": {
+      "bytes": 8396,
+      "sha256": "a3c3b4a6fb1ef3aa62907fcd4bb267ce40d27c5d923f1a5d1ac3fbbda5bd6549"
+    },
+    "draft-markup-v1/pages/services/social-media-marketing/index.json.gz": {
+      "bytes": 8517,
+      "sha256": "37b64de7b4e90e0f8fb9ded7b0ce70d50180c8dd97e3aef4e0ceb4437686fa78"
+    },
+    "draft-markup-v1/pages/services/social-video-ads/index.json.gz": {
+      "bytes": 8516,
+      "sha256": "7478ddac588e5421e0721053c8df65ef32673c0275f51e1a1300f1b33cf08a83"
+    },
+    "draft-markup-v1/pages/services/store-integrations/index.json.gz": {
+      "bytes": 8555,
+      "sha256": "0444f72c89ed2c990e38e16fd06631dfe60283dea8eac9a06854817690e87e71"
+    },
+    "draft-markup-v1/pages/services/technical-seo/index.json.gz": {
+      "bytes": 8560,
+      "sha256": "d8f83076ae84a0f3d27e8bde0fa3e8a8780f4d848a50851c0a582af534247cd3"
+    },
+    "draft-markup-v1/pages/services/ugc-ad-creative/index.json.gz": {
+      "bytes": 8309,
+      "sha256": "6fdccedad9d8e59d78839b87aca0c17f99a07eff84ba2a0f97cf96fc70feef82"
+    },
+    "draft-markup-v1/pages/services/ui-ux-design/index.json.gz": {
+      "bytes": 8833,
+      "sha256": "0691561f5e2f42d257c814e53cfb74bcf8f0177fb28c90e06ac158e249e59be8"
+    },
+    "draft-markup-v1/pages/services/walmart-store-design/index.json.gz": {
+      "bytes": 8541,
+      "sha256": "fc43ca52b8f99e88408a2b196987205ad9ab760f72cedc82d9061874cd6d0340"
+    },
+    "draft-markup-v1/pages/services/web-app-development/index.json.gz": {
+      "bytes": 8507,
+      "sha256": "e407d2c6192425fe2aa58afea2272906d877ad2cea9e94a2819d1540a2b45804"
+    },
+    "draft-markup-v1/pages/services/webgl-threejs/index.json.gz": {
+      "bytes": 8385,
+      "sha256": "131aa03d694df40fcf6644a348f035e09627d9a37cf92862930050b1f8de93d2"
+    },
+    "draft-markup-v1/pages/services/website-design/index.json.gz": {
+      "bytes": 11032,
+      "sha256": "9c7b91da2db8ee92b8a88475441df0a7f7a928d26b497ebffeae7392336573b1"
+    },
+    "draft-markup-v1/pages/services/website-performance/index.json.gz": {
+      "bytes": 8554,
+      "sha256": "6dd8f8108ec71af809dfb0f1397960e411597f9d6c47a650ebe2bc35f7d89387"
+    },
+    "draft-markup-v1/pages/services/websites-ecommerce/index.json.gz": {
+      "bytes": 11224,
+      "sha256": "f58e0c18fcb5094977fdb25cc9b27b3fbfd73741707c0302da7b8d6bfc09af02"
+    },
+    "draft-markup-v1/pages/services/whatsapp-automation/index.json.gz": {
+      "bytes": 8946,
+      "sha256": "f641990959b938394e5bdb0f1da57c28f3c6d701170405b0403763df846d48f3"
+    },
+    "draft-markup-v1/pages/services/whatsapp-bots/index.json.gz": {
+      "bytes": 8608,
+      "sha256": "755223c289844cd1bf5962b92b814791cd6b8204c651e4b289342f8e5040091c"
+    },
+    "draft-markup-v1/pages/services/whiteboard-animation/index.json.gz": {
+      "bytes": 10286,
+      "sha256": "f89b6338fb352efe84bba498ddbeb141379ae13e3fc74df8167d09ff17a1630a"
+    },
+    "draft-markup-v1/pages/services/whiteboard-explainer-videos/index.json.gz": {
+      "bytes": 8269,
+      "sha256": "b3f54372bf2d04beb86df7ebbba7f5ad477eab5d12b26120670179d1fa38c785"
+    },
+    "draft-markup-v1/pages/services/wordpress-webflow/index.json.gz": {
+      "bytes": 9021,
+      "sha256": "bf106e63eb671afe406e98688d1acb79cacfd4bda71b3dec4d2ff665f0f0b61e"
+    },
+    "draft-markup-v1/pages/services/workflow-automation/index.json.gz": {
+      "bytes": 11605,
+      "sha256": "f6d6084660e0f6f0237c7e90bff68cba7c7fdccbdc53438ea69e31d7a8630d91"
+    },
+    "draft-markup-v1/pages/terms-and-conditions/index.json.gz": {
+      "bytes": 7149,
+      "sha256": "7c8c9238ab7edfc17b05ecca2f0c2c6830c8597ae92a6559f3757ec1c37c6e49"
+    },
+    "freeze.py": {
+      "bytes": 7257,
+      "sha256": "645361193eade6dd305aed9a46179d6b1fe9382afcb22946b86c8441f01ba3bf"
+    },
+    "golden/build-files.json": {
+      "bytes": 136762,
+      "sha256": "714a6a19a91eb954096c7ddcf927258c0acb64fb46ceace0ef4aec14455e1b4d"
+    },
+    "golden/discovery.json": {
+      "bytes": 36572,
+      "sha256": "ff502ac1bff820ef219eeb3c2bce124b046f6575a58fabc059840557df1a33a0"
+    },
+    "golden/freeze.json": {
+      "bytes": 29155,
+      "sha256": "5c2d4d9c7ac6b3d1457127748ef7c1734eda5c12a7f233889898acdd812933ea"
+    },
+    "golden/pages-index.json": {
+      "bytes": 447612,
+      "sha256": "e5b09b0665c7f3566696de8cdc0b5812169c1d96fcd081082af108569cb1aaba"
+    },
+    "golden/pages/404.json.gz": {
+      "bytes": 3528,
+      "sha256": "91f93a944a2ba6929bba9c0795c90adde2d27208f8bbb548cd1c84ec1cdd3131"
+    },
+    "golden/pages/about/index.json.gz": {
+      "bytes": 7526,
+      "sha256": "edf46480051ddc1d9a161898596aa19333733ede9e7d034d2851fe3aa96007db"
+    },
+    "golden/pages/case-studies/animation-cashopera/index.json.gz": {
+      "bytes": 5710,
+      "sha256": "e8e3b79d09e5a8473a6a1dba2287afa326776adfc18bc0ff4b4698719cc0c259"
+    },
+    "golden/pages/case-studies/animation-mediaone/index.json.gz": {
+      "bytes": 5733,
+      "sha256": "f2a001ac59be8c2e3ef1ed829175d5602eaa5e8861ee082f11083cdf9c23411b"
+    },
+    "golden/pages/case-studies/animation-petlea/index.json.gz": {
+      "bytes": 5717,
+      "sha256": "c7de0172384441c10f4d65c4327d0371c7179e094f9f9d3e917be507898c9ead"
+    },
+    "golden/pages/case-studies/animation-philips/index.json.gz": {
+      "bytes": 5721,
+      "sha256": "e7e6ef85aae3b4b5e74ee3c70622912e26f6eec31b3634ecb3194c6a57749248"
+    },
+    "golden/pages/case-studies/animation-quality-homes/index.json.gz": {
+      "bytes": 5740,
+      "sha256": "bf24b0b822438e7e1980b686339ddea0aac5c91660542dddd398a7926a225eb3"
+    },
+    "golden/pages/case-studies/animation-straightsource/index.json.gz": {
+      "bytes": 5832,
+      "sha256": "bf8cd1edcc31ba29432c8b7e6b80f042ead8cb93c47b44fcb0f481b1d0f9e0f7"
+    },
+    "golden/pages/case-studies/boddle/index.json.gz": {
+      "bytes": 6548,
+      "sha256": "77b2092ce657a7388b0111cab43ca53454f09004bd1a8c803fe17573b47da6dc"
+    },
+    "golden/pages/case-studies/cdrc/index.json.gz": {
+      "bytes": 7132,
+      "sha256": "6fd0fdbc0a6c41ebf3b20ce1437c2a971832dd9991dd3489309d7caeffcd0a7d"
+    },
+    "golden/pages/case-studies/cobra-kai/index.json.gz": {
+      "bytes": 6241,
+      "sha256": "a33a09d6f2272152437669663b9d10dfb21fe6415f1659163f3b059826ef50db"
+    },
+    "golden/pages/case-studies/email-outreach/index.json.gz": {
+      "bytes": 6328,
+      "sha256": "9741fa9fea7396c3479ff65539696be07f3fc2a9224b94d1d8f4eed8e8057d30"
+    },
+    "golden/pages/case-studies/fastestvpn/index.json.gz": {
+      "bytes": 6469,
+      "sha256": "4cf1f1234a5f9b28bb3057f534f060a1ef90f5ffc9cb6024e055d996a9ad9146"
+    },
+    "golden/pages/case-studies/forme/index.json.gz": {
+      "bytes": 6366,
+      "sha256": "c9083b046bf1f4bc3933e4271c8d3400d9095dd7e61bdd6607a548205f58eb7a"
+    },
+    "golden/pages/case-studies/index.json.gz": {
+      "bytes": 9002,
+      "sha256": "9f17fdc3414f00e1f8a77278e91210125fc129ff185dabd38b56a281973d1f27"
+    },
+    "golden/pages/case-studies/kinetic/index.json.gz": {
+      "bytes": 6142,
+      "sha256": "336981cdf3c53aa1c9dbe40ac2691ab6a078e2135593086fb62e6e6373b5a211"
+    },
+    "golden/pages/case-studies/lumen/index.json.gz": {
+      "bytes": 5908,
+      "sha256": "3b82c2015fe4fb83ef6236585703fef85ae01f7bf700c018be4471f633865df9"
+    },
+    "golden/pages/case-studies/nasyrtech/index.json.gz": {
+      "bytes": 5962,
+      "sha256": "b7e7386ec6d977c860e1bf08df353cd7b26d6184ca2480b49df1c44c932d7464"
+    },
+    "golden/pages/case-studies/orbit/index.json.gz": {
+      "bytes": 6367,
+      "sha256": "e354b36a06e6664e08614829fe55e791e7448dc218bd8b23bd0e115e68263c1b"
+    },
+    "golden/pages/case-studies/play-shift/index.json.gz": {
+      "bytes": 6169,
+      "sha256": "12d8c1276fc885d0e108056fc0b238793429f4e30ffbee774859ddfa46f02628"
+    },
+    "golden/pages/case-studies/pulse/index.json.gz": {
+      "bytes": 5882,
+      "sha256": "f9985c1345020f5eedcf3f1246fbfe4a7866e60dc28d9d2841e66ef2b6e99b60"
+    },
+    "golden/pages/case-studies/relay/index.json.gz": {
+      "bytes": 5972,
+      "sha256": "07525847a7a8b0a83ee67469657f5877a5420ae230a4db407990c3367723e46d"
+    },
+    "golden/pages/case-studies/signal/index.json.gz": {
+      "bytes": 5921,
+      "sha256": "759570d0117039b5033586992b668b862559674d0a63c3d1d9fb5d6f6448b116"
+    },
+    "golden/pages/case-studies/tesla-cybertruck/index.json.gz": {
+      "bytes": 6862,
+      "sha256": "b1566c8c9df500ff94c9667b9021512fc1d3888d238ba500d7be4b6eaeba856d"
+    },
+    "golden/pages/case-studies/vora/index.json.gz": {
+      "bytes": 6552,
+      "sha256": "f686b685fafbe90730d47b0a9f87e22449c5e637a56bbd550c2c1f250a4084fa"
+    },
+    "golden/pages/case-studies/whatsapp-workflow/index.json.gz": {
+      "bytes": 6403,
+      "sha256": "767b7580524abb81328569d66e8ac05e2b336418412a5504954b125b363f567a"
+    },
+    "golden/pages/case-studies/zoox/index.json.gz": {
+      "bytes": 6817,
+      "sha256": "0fcbe8f4d4b896accba1f92d3917989b95d1b9688270d4264788eec91a478054"
+    },
+    "golden/pages/contact/index.json.gz": {
+      "bytes": 8551,
+      "sha256": "5bfa2417b90b956dfe8334798552a2339465912914f46bc7e6a6aa5fdde8a983"
+    },
+    "golden/pages/index.json.gz": {
+      "bytes": 19808,
+      "sha256": "68a535872381eabac421b6f2a8bcea105d3da3279076f9f1af9ab69af9e26b53"
+    },
+    "golden/pages/locations/index.json.gz": {
+      "bytes": 6899,
+      "sha256": "a52a0526a3884d177a2bd6f5940966273f793e503baa8699172f9745b4004f97"
+    },
+    "golden/pages/portfolio/index.json.gz": {
+      "bytes": 9179,
+      "sha256": "3173e0e65f96a9f503c33e6ab7a066b446b4d82aa5a516e9b8ba2a9887ab1032"
+    },
+    "golden/pages/pricing/index.json.gz": {
+      "bytes": 25173,
+      "sha256": "e788636cfbd2f1a4f7ff6f4c0efc822111a1bd19c0b0124217cf4a01c894e007"
+    },
+    "golden/pages/privacy-policy/index.json.gz": {
+      "bytes": 7934,
+      "sha256": "68dde7205b16aaf2ec92cbd8116a4cec21acf1ae66f1a93db86c9fcbc54f9392"
+    },
+    "golden/pages/resources/animated-explainer-brief/index.json.gz": {
+      "bytes": 6513,
+      "sha256": "ff354b8ba6051813a3d936edc467250e46fe78d4ffa3c94edd5ac814cd17b607"
+    },
+    "golden/pages/resources/choose-first-workflow-automation/index.json.gz": {
+      "bytes": 7189,
+      "sha256": "913576e190a87b2c00fbbc33aee94a5b3806eb17aaf3a698d668c0a6ab752c06"
+    },
+    "golden/pages/resources/game-hud-handoff/index.json.gz": {
+      "bytes": 6694,
+      "sha256": "a454f665044fb63d7c1ee58b0803c9a60b807e0f5ec5f209a2beceb63d0909cf"
+    },
+    "golden/pages/resources/gtm-engineering-sales-sequences/index.json.gz": {
+      "bytes": 6003,
+      "sha256": "1c52bd8ae257ebe5b7b9c601de27dcf5195cc2b508367a18acba37a9fdce80b5"
+    },
+    "golden/pages/resources/index.json.gz": {
+      "bytes": 5390,
+      "sha256": "8588acee62d11d43dea9fbe7ece00447a808e663e891e40d7f6a0d8dbbe7a41e"
+    },
+    "golden/pages/resources/regional-launch-checklist/index.json.gz": {
+      "bytes": 7629,
+      "sha256": "6938a854acf9e9c876bd3f83b4cb1f45a5557dfa096c12e9e8644d66a10192d2"
+    },
+    "golden/pages/resources/tourism-website-redesign/index.json.gz": {
+      "bytes": 6944,
+      "sha256": "98b0d6932929b98a7acdc84e16579f1025366302209e88ffeb0648040c488348"
+    },
+    "golden/pages/resources/website-enquiry-handoff/index.json.gz": {
+      "bytes": 6409,
+      "sha256": "9ad6c00c2db35b59f8ffb1edaa2ca6533e1c98b0b60fea59d5dab1a7481366ad"
+    },
+    "golden/pages/resources/website-redesign-handover/index.json.gz": {
+      "bytes": 6637,
+      "sha256": "c0710c70a68a7418eb66b870533a631a8bd65daa7da50c1bfc2702554faa524a"
+    },
+    "golden/pages/service-areas/abu-dhabi/index.json.gz": {
+      "bytes": 7339,
+      "sha256": "80437c0f5e25f442ecc77fba0dd5e5f582204cbcef98142ca13c21a2ce13e1b5"
+    },
+    "golden/pages/service-areas/austin/index.json.gz": {
+      "bytes": 7370,
+      "sha256": "fefb5d0e6eead20c2cef3fbf1d4a0e84ebb609ba38da647faf85b0b729126131"
+    },
+    "golden/pages/service-areas/bangkok/index.json.gz": {
+      "bytes": 7313,
+      "sha256": "66688dd2716831afb5a57659e6219681b2615541b86e3be514c73772835a27ac"
+    },
+    "golden/pages/service-areas/birmingham/index.json.gz": {
+      "bytes": 7441,
+      "sha256": "e7fbed336c48a509c15606c500a27628dc67cc402366b47d4f2cc0793bd7e624"
+    },
+    "golden/pages/service-areas/boston/index.json.gz": {
+      "bytes": 7388,
+      "sha256": "47fcb13cb2db49594b762aa7f729f3752e04135ffb4afbaee0ad4cd9f4bbcb2b"
+    },
+    "golden/pages/service-areas/brisbane/index.json.gz": {
+      "bytes": 7399,
+      "sha256": "736a539712ed24d5a136697bde082e10242f9c2921f6a78415c9a5f09d55e139"
+    },
+    "golden/pages/service-areas/calgary/index.json.gz": {
+      "bytes": 7442,
+      "sha256": "c23f69aeb803b54bf1fd3f7400ab65f615dd5a26328dbeb3963208fe6b2a203d"
+    },
+    "golden/pages/service-areas/chicago/index.json.gz": {
+      "bytes": 7393,
+      "sha256": "c1bbfd500e48b317f84160b4df937c9226731bde839f7eccfd8f2ff02332cfd2"
+    },
+    "golden/pages/service-areas/dallas/index.json.gz": {
+      "bytes": 7306,
+      "sha256": "46e323e82eec2821ca55a418ac9a6a0b96543ed254d555ae85951b026c1e4d7e"
+    },
+    "golden/pages/service-areas/denver/index.json.gz": {
+      "bytes": 7428,
+      "sha256": "81aa9a121b9dc2010ea6baa1d33c4c806c77aeba470441f0cda1b3bda1a8161b"
+    },
+    "golden/pages/service-areas/doha/index.json.gz": {
+      "bytes": 7254,
+      "sha256": "37476afc4c1190b32ff6280c661548b4932cc414972d79e036946979b45d72c1"
+    },
+    "golden/pages/service-areas/dubai/index.json.gz": {
+      "bytes": 7359,
+      "sha256": "6757c8b5adc4a8576f5ce69693433b17dd22c8ce660ab7017c20168a5a8becbc"
+    },
+    "golden/pages/service-areas/edinburgh/index.json.gz": {
+      "bytes": 7386,
+      "sha256": "e557d6b9486d61000fb2c8ebfb94f24ab9c71cc4ec89bf840109a9ca930c9c01"
+    },
+    "golden/pages/service-areas/george-town/index.json.gz": {
+      "bytes": 7401,
+      "sha256": "da8bd60e2e85aa1258494075ac1b61e6f2806b1c1e0d2d64060fcceb05cd5974"
+    },
+    "golden/pages/service-areas/ho-chi-minh-city/index.json.gz": {
+      "bytes": 7431,
+      "sha256": "be1da956ec11504a149fd9cf999cb65c19e03fcdceafa910229f01d8733161d7"
+    },
+    "golden/pages/service-areas/houston/index.json.gz": {
+      "bytes": 7380,
+      "sha256": "129bf5791e5e63306a184fc1b0fe63cb278c28fd54b3be2201b50044716d3608"
+    },
+    "golden/pages/service-areas/index.json.gz": {
+      "bytes": 9722,
+      "sha256": "74f6fb85d06c6803abd7c8c5f7fb6b434fb66ff38f2f6c29d435d12bf263cba9"
+    },
+    "golden/pages/service-areas/jakarta/index.json.gz": {
+      "bytes": 7360,
+      "sha256": "744a13ba3e7c8859f2ccf92b8c97c99f626769bed8d2ee6c7ed633521dd28c35"
+    },
+    "golden/pages/service-areas/jeddah/index.json.gz": {
+      "bytes": 7296,
+      "sha256": "831de92da8e4b943284d15b62f564cac26e35d356a2bb699feb635e425d15d5e"
+    },
+    "golden/pages/service-areas/kuala-lumpur/index.json.gz": {
+      "bytes": 7472,
+      "sha256": "99e5486edf8c5b4acf842709ea9d3a19dba21b7042d1ab59c2ec426553593d84"
+    },
+    "golden/pages/service-areas/kuwait-city/index.json.gz": {
+      "bytes": 7328,
+      "sha256": "7c6b512d28247f67df73c6fdf0c2be1296f0c06f15e3f2afe41b502984659a1d"
+    },
+    "golden/pages/service-areas/london/index.json.gz": {
+      "bytes": 7297,
+      "sha256": "94b359634fc6332604ac358dce282fac821778ada930c56a629e6c1c0208da4b"
+    },
+    "golden/pages/service-areas/los-angeles/index.json.gz": {
+      "bytes": 7344,
+      "sha256": "567e3ae31920d2210a7a597394a236355f7ea99af3ad75ef789ac4b799505d9d"
+    },
+    "golden/pages/service-areas/manama/index.json.gz": {
+      "bytes": 7224,
+      "sha256": "6c764e7094c369d75d325f4ebc92c53b58c0e7bd8b2728c49e3ad0aa235d3f83"
+    },
+    "golden/pages/service-areas/manchester/index.json.gz": {
+      "bytes": 7345,
+      "sha256": "ff45c7c89c8ab721303b15514706e1bfad3c401209f4c8e731a50d7f891475af"
+    },
+    "golden/pages/service-areas/manila/index.json.gz": {
+      "bytes": 7409,
+      "sha256": "076b89fa4a0cb7be8b0176da3ab1f1432b7d72a3793ea3b04ccb06f4c5f925cb"
+    },
+    "golden/pages/service-areas/melbourne/index.json.gz": {
+      "bytes": 7369,
+      "sha256": "51b147c7ae6780d80ef32fa3814438abdd6e825ae50264c8829537ee65a21acb"
+    },
+    "golden/pages/service-areas/miami/index.json.gz": {
+      "bytes": 7354,
+      "sha256": "9a7cbbe04193d5d2e4b8e9d9697d6286c55a8b9da2f42d820a197aa4c6a665e8"
+    },
+    "golden/pages/service-areas/montreal/index.json.gz": {
+      "bytes": 7360,
+      "sha256": "ba7c2d94a5a78c9c6838ff9fe8c59591591e15dd5aef5fa68b5ea279876deb6f"
+    },
+    "golden/pages/service-areas/muscat/index.json.gz": {
+      "bytes": 7281,
+      "sha256": "d2b0f287e4a5427feeaae69c9dd09f643b6ef93c3d4c892071128383d7fe2470"
+    },
+    "golden/pages/service-areas/new-york/index.json.gz": {
+      "bytes": 7377,
+      "sha256": "51b575de11e7265c160f6befd2c96a4bd5fba1699b158b5409c0a06d5f158e51"
+    },
+    "golden/pages/service-areas/ottawa/index.json.gz": {
+      "bytes": 7375,
+      "sha256": "239d08fa75cdc5cfda1752904bdd4c0aa86f3a6324f90983bfc2553eb57a9bf4"
+    },
+    "golden/pages/service-areas/perth/index.json.gz": {
+      "bytes": 7335,
+      "sha256": "818c9088c190a609d08e30269b1d02874d779b2f1b1e3ebbbccd0ed852e68131"
+    },
+    "golden/pages/service-areas/riyadh/index.json.gz": {
+      "bytes": 7303,
+      "sha256": "08db954f927f20293288f2197e7e2ad4190835f41d89af2aa192379df2344a73"
+    },
+    "golden/pages/service-areas/san-francisco/index.json.gz": {
+      "bytes": 7461,
+      "sha256": "e37d3878dea68fe5090a3ec5be76ecea38eabae75d010a6538874c365c28f490"
+    },
+    "golden/pages/service-areas/seattle/index.json.gz": {
+      "bytes": 7348,
+      "sha256": "81ee51d4e417c8cec4796c3b337506759c097910c7b632699c1d8ea7d7934092"
+    },
+    "golden/pages/service-areas/sheridan/index.json.gz": {
+      "bytes": 7442,
+      "sha256": "f1c4216ad18e4ce5271221b328b265d556f4d0ac6e863a5e05ce0fc4d4f451e3"
+    },
+    "golden/pages/service-areas/singapore/index.json.gz": {
+      "bytes": 7445,
+      "sha256": "2a867f24a7dbf65a0f6710180a4dcd9818fde5098d9a0914473c146aaeedbae2"
+    },
+    "golden/pages/service-areas/sydney/index.json.gz": {
+      "bytes": 7437,
+      "sha256": "1b9996a4461a2f9d29216e86d232ed270fa8a42fe2934cdfe3dae9f6954e81b5"
+    },
+    "golden/pages/service-areas/toronto/index.json.gz": {
+      "bytes": 7923,
+      "sha256": "e04e05cf946e948b22fb47a9625ec9984fca402ffc7b26e36f245ef0b1793076"
+    },
+    "golden/pages/service-areas/vancouver/index.json.gz": {
+      "bytes": 7422,
+      "sha256": "afd07eeb62316dba3bed03f99316e96f574238183fa3551df0b2d32de8390d45"
+    },
+    "golden/pages/service-areas/washington-dc/index.json.gz": {
+      "bytes": 7368,
+      "sha256": "08f744015f93ee86a3762848800b26114d3a6f6cf379a5c995d3991a30722d90"
+    },
+    "golden/pages/services/2d-animation/index.json.gz": {
+      "bytes": 8729,
+      "sha256": "43ac1a8fc48a97f48a7bda9d772c743d3d3d66762d3863b94d39119435d66c11"
+    },
+    "golden/pages/services/3d-explainer-videos/index.json.gz": {
+      "bytes": 8376,
+      "sha256": "34ac92bcbcfaac4bf9c26e9df639df382c730a131e69ea96fab35276d350307a"
+    },
+    "golden/pages/services/3d-product-animation/index.json.gz": {
+      "bytes": 11126,
+      "sha256": "c722e85a209f9abd6a6405c2d1f080a470a19f85f8c33e0d02af5b5f73196897"
+    },
+    "golden/pages/services/ad-creative/index.json.gz": {
+      "bytes": 8326,
+      "sha256": "3e85b2c5ae45d6d855c55308c6cd946825207390591ebca77de9b38fd5e984d4"
+    },
+    "golden/pages/services/ai-assistants/index.json.gz": {
+      "bytes": 8554,
+      "sha256": "591bc78f6ec8f533cd3463f6a94b4b86ad6f1e073f5b088fc4488a0f725d0749"
+    },
+    "golden/pages/services/ai-automation/index.json.gz": {
+      "bytes": 11387,
+      "sha256": "71f851b519af01e9ac9c0b6ded67c1a9030c0866e45e3a1cf7b0c5e9d5d07dd9"
+    },
+    "golden/pages/services/ai-avatar-videos/index.json.gz": {
+      "bytes": 8315,
+      "sha256": "0ef36cdb274d26a39b93ed51ae84243ce7e2b5d7a2f3ef3dad14c0808d99302e"
+    },
+    "golden/pages/services/ai-chatbots-voice-agents/index.json.gz": {
+      "bytes": 9194,
+      "sha256": "9f91db8265d5c3c44ef1f1e119cf1d1928bed6e9a05ae070604f2dc213ac564e"
+    },
+    "golden/pages/services/ai-chatbots/index.json.gz": {
+      "bytes": 9030,
+      "sha256": "5ab46f09da3f64b77f6c2ae373dbeb325a13d4ed4e22476b6bb26e7e1417ec8e"
+    },
+    "golden/pages/services/ai-voice-agents/index.json.gz": {
+      "bytes": 8959,
+      "sha256": "b6a84930278fc557d8f8ddc8f0c47759822c387806fb1b36aad135cfb610b46d"
+    },
+    "golden/pages/services/animated-commercials/index.json.gz": {
+      "bytes": 10446,
+      "sha256": "1d0b9732c96d24c7dfa7b0c70099bfd99484d627d1ec50846fa79d15df269f69"
+    },
+    "golden/pages/services/animated-explainer-videos/index.json.gz": {
+      "bytes": 10656,
+      "sha256": "c962ad556c5cbfa60bf68ef9a3f978e13ad332a37ac5c4a68f547ca76f64145d"
+    },
+    "golden/pages/services/animation-video/index.json.gz": {
+      "bytes": 12586,
+      "sha256": "c9b90ea4966580dcbf14f7c00a1540c8c49948dc8da63e9d8500c5a5e17fff0a"
+    },
+    "golden/pages/services/api-integrations/index.json.gz": {
+      "bytes": 8435,
+      "sha256": "528c28673497314a6c14698313795f7f6bb55664484e5144b843e81095c32816"
+    },
+    "golden/pages/services/app-testing/index.json.gz": {
+      "bytes": 8468,
+      "sha256": "7bc60acf2480a1ff5edc37bc883381ea1f4129fd57cee6966ead5572b6dabdb7"
+    },
+    "golden/pages/services/apps-products/index.json.gz": {
+      "bytes": 8529,
+      "sha256": "46ba056cb68e40f3b8e84b3a8e1a88a2ffca633adbf898e00b254fcb21dcf7ab"
+    },
+    "golden/pages/services/art-direction/index.json.gz": {
+      "bytes": 8383,
+      "sha256": "630049bcfea827eac2caadc706a649091e0859c966fc2e5603e50408de695e28"
+    },
+    "golden/pages/services/brand-guidelines/index.json.gz": {
+      "bytes": 8368,
+      "sha256": "caee2002ecef3051ef4402f6bacb21b75baa1fb0532632e8515ac030c2c41085"
+    },
+    "golden/pages/services/brand-identity/index.json.gz": {
+      "bytes": 8378,
+      "sha256": "bbb5571ad29aad3bb064d5ba529305e9763870ee07b6a5e4b791285324f9f95c"
+    },
+    "golden/pages/services/brand-strategy/index.json.gz": {
+      "bytes": 8352,
+      "sha256": "17126a5235f04a9f5b36fec938a5c2e9db90cc9d6d0f8931961c68ce106ba797"
+    },
+    "golden/pages/services/branding-design/index.json.gz": {
+      "bytes": 8279,
+      "sha256": "1ea7267ffe3df26e5dfe04509b04d2d084783b49c8596140b3dcf857dd637b27"
+    },
+    "golden/pages/services/brochure-design/index.json.gz": {
+      "bytes": 8390,
+      "sha256": "0b03208616ab73148554f7564e3f0ece92f0a5bfd21107142b844899b050cf69"
+    },
+    "golden/pages/services/browser-games/index.json.gz": {
+      "bytes": 8360,
+      "sha256": "6adce515b335e222857751adaf39bc8a4d412912e5862905a4e6cf70d3435d81"
+    },
+    "golden/pages/services/business-process-automation/index.json.gz": {
+      "bytes": 10154,
+      "sha256": "4461de9cb96a9195ffe4d2a93897f020dd5fa34fa2f973b197495a29cd5f13eb"
+    },
+    "golden/pages/services/campaign-optimization/index.json.gz": {
+      "bytes": 8413,
+      "sha256": "46eaf54cb050ecce3c0cee3bbbd7221cdf02a90ddb1680b8a910f51ccae61756"
+    },
+    "golden/pages/services/cold-outreach/index.json.gz": {
+      "bytes": 8452,
+      "sha256": "f3e815697b9ae974d6ec0bad974606f163e0d8c89f05b9c4282b857033b61386"
+    },
+    "golden/pages/services/content-management/index.json.gz": {
+      "bytes": 8943,
+      "sha256": "b57d67d86a8b703932c6821c25cdf8275ad88052d598459a3e2c4ab625f8009e"
+    },
+    "golden/pages/services/content-strategy/index.json.gz": {
+      "bytes": 8952,
+      "sha256": "900a48a40cc59fc34ed933e7cb07ee954d2852e9dd036940298b0e4a7d1b7700"
+    },
+    "golden/pages/services/conversion-optimization/index.json.gz": {
+      "bytes": 8616,
+      "sha256": "756e334107baecc549485794f1282bbb5c18a6930516c8e24c0f8fbc4475b3ab"
+    },
+    "golden/pages/services/custom-ai-solutions/index.json.gz": {
+      "bytes": 9621,
+      "sha256": "d667fc6b456deb2e71c5b23c10f4552eb67bfa395e9a8bc87f100a4700c16f2f"
+    },
+    "golden/pages/services/customer-support-workflows/index.json.gz": {
+      "bytes": 8978,
+      "sha256": "391a3f2cd56bd0c5ca268faed2452185741f7f5f8af3acdfc8f704f6b22b5c78"
+    },
+    "golden/pages/services/dashboard-development/index.json.gz": {
+      "bytes": 8508,
+      "sha256": "6a9681de4c5506f3601b0e7e61d64d890bb991d06602f758592edfb556a5cee5"
+    },
+    "golden/pages/services/data-synchronization/index.json.gz": {
+      "bytes": 9078,
+      "sha256": "956f5a26b96ceb5618090aa1d1f31040e6e62a19dac02f42bd3b1b45bfe0c854"
+    },
+    "golden/pages/services/design-systems/index.json.gz": {
+      "bytes": 8424,
+      "sha256": "e0c2e3ef1e1493b273c6f930f290ad337a457e4ef604f2fa8a8a864fffcfa74c"
+    },
+    "golden/pages/services/ebay-store-design/index.json.gz": {
+      "bytes": 8573,
+      "sha256": "a8d8088dc7db010623f010fbf37ff59a1d02a8b2d6bd77e9564105e19465d5d7"
+    },
+    "golden/pages/services/ecommerce-automation/index.json.gz": {
+      "bytes": 8924,
+      "sha256": "0894b481c20e01badbb676a5f3f9702d1a8e86588e763c338e917b068163edbf"
+    },
+    "golden/pages/services/ecommerce-product-pages/index.json.gz": {
+      "bytes": 9298,
+      "sha256": "c9794d9a6d56569cc9a6bd370266ab432a4c596971c4bdb7604ab74c61d9d5b0"
+    },
+    "golden/pages/services/email-marketing/index.json.gz": {
+      "bytes": 9157,
+      "sha256": "a30f53bfcac640beca65d62fe3bbdfac6e4d153049e61132016c7eebc2cc3a88"
+    },
+    "golden/pages/services/flutter-app-development/index.json.gz": {
+      "bytes": 8581,
+      "sha256": "b034085d0953c0201cc33b5b5c89fc86f44ea1786a6af03b6b02ac2c8f165270"
+    },
+    "golden/pages/services/game-concepts/index.json.gz": {
+      "bytes": 8210,
+      "sha256": "f50487806529c88f7d3850dd3aff80cc622c0b15e9aea01e0b1cf2aa499edf8a"
+    },
+    "golden/pages/services/game-development/index.json.gz": {
+      "bytes": 8319,
+      "sha256": "1f97ad837cf09dfb498df53385540d968203773bdd54c4ef3f01156b39797c40"
+    },
+    "golden/pages/services/game-prototypes/index.json.gz": {
+      "bytes": 8268,
+      "sha256": "f8253acf81f64e2d7cbe6b58e91d53b4b8db8898f231647dad3501a20190c0cf"
+    },
+    "golden/pages/services/game-testing/index.json.gz": {
+      "bytes": 8270,
+      "sha256": "ffb1c069cf4b58fd2fc06fa1d4f28b218059dfd543dd546997563700162b0fc6"
+    },
+    "golden/pages/services/game-ui-ux/index.json.gz": {
+      "bytes": 9290,
+      "sha256": "e6d565ce049b92d268415ec85a3a5d9a982fa5bd15330b59b97402379747c021"
+    },
+    "golden/pages/services/gameplay-design/index.json.gz": {
+      "bytes": 8271,
+      "sha256": "d76336e0d895f5cfa8bef377fa3a1d1db88f7435eea47cf9283e243b0bd3eadf"
+    },
+    "golden/pages/services/games-experiences/index.json.gz": {
+      "bytes": 8201,
+      "sha256": "fa376241ae0f207212bf0d1de13cc829e15221d9a5359fe68a8b6ab827447c27"
+    },
+    "golden/pages/services/gamification/index.json.gz": {
+      "bytes": 8370,
+      "sha256": "fd6b7ed84a2bf9cda637ea8d1be63dffacd2360cd42ca43444e65a5b8c91cc2d"
+    },
+    "golden/pages/services/generative-ai-development/index.json.gz": {
+      "bytes": 9203,
+      "sha256": "e11183f066e180dca7f8be20943f0c97043bb84ed03f0b02cb8c646adec02131"
+    },
+    "golden/pages/services/go-to-market/index.json.gz": {
+      "bytes": 8835,
+      "sha256": "f66e50790f4150f31752624fa3ed725b293fb0bf6f073d8ee91364982d20c62a"
+    },
+    "golden/pages/services/google-ads-ppc/index.json.gz": {
+      "bytes": 8738,
+      "sha256": "bdc483a5bf1aae9584ea748561c10c109fce142713fdf28af29a7083eb8bb4e8"
+    },
+    "golden/pages/services/index.json.gz": {
+      "bytes": 19297,
+      "sha256": "040c24266859157edd6b446d02e9cfd01194c22fccc08fd555beb24505c6f278"
+    },
+    "golden/pages/services/interactive-prototypes/index.json.gz": {
+      "bytes": 8421,
+      "sha256": "1dcbce9896b9fced68582441f33be150f0441347e098d4e3a21be74853f9397e"
+    },
+    "golden/pages/services/inventory-automation/index.json.gz": {
+      "bytes": 8994,
+      "sha256": "fca15773c4296e0be29ad3c70d3f55aa0746b8910156dae56fedf862fc716fef"
+    },
+    "golden/pages/services/ios-android-apps/index.json.gz": {
+      "bytes": 8524,
+      "sha256": "7486ecc44533bd6a38ac38da6d91bb55ae9863304470e17731970c04e8907ac1"
+    },
+    "golden/pages/services/landing-page-design/index.json.gz": {
+      "bytes": 9300,
+      "sha256": "818f61f44903cd26daa1033dc4bad373e19c47e73b88bc4810d69bf46a6b24b0"
+    },
+    "golden/pages/services/lead-generation/index.json.gz": {
+      "bytes": 8388,
+      "sha256": "5e085cf5be656eb3f0136c754bc728d66005fd3c4308773dc0bbbb553eb5b868"
+    },
+    "golden/pages/services/logo-design/index.json.gz": {
+      "bytes": 8370,
+      "sha256": "0f86ca1bab49820ccf0ec95310fcd5010ecbe68db5a8312bf5d222771cc6aee0"
+    },
+    "golden/pages/services/marketing-growth/index.json.gz": {
+      "bytes": 11159,
+      "sha256": "a69abd6ea298e83548e1edd5a754903e3d3a2c56a06d28b545496f2eb93520cd"
+    },
+    "golden/pages/services/merchandise-design/index.json.gz": {
+      "bytes": 8348,
+      "sha256": "3d86af18889e2e31360f9dc997bae78366b192da8ae8f6c05aab382c157ba32f"
+    },
+    "golden/pages/services/mobile-app-development/index.json.gz": {
+      "bytes": 9027,
+      "sha256": "c1e7493f50f49c4ac409eb01af9fd3474152b06a95ac6b5b01a29da30fd5866f"
+    },
+    "golden/pages/services/mobile-games/index.json.gz": {
+      "bytes": 8353,
+      "sha256": "541719bded0ec8ffe69023c60b84160e287b1747ab66606a317ce38379a9c528"
+    },
+    "golden/pages/services/motion-graphics/index.json.gz": {
+      "bytes": 11158,
+      "sha256": "d608fcb24e15a3a7b3ba6e1baa22ff8bb8068f4ae2c1872251505bbc16e17486"
+    },
+    "golden/pages/services/packaging-design/index.json.gz": {
+      "bytes": 8349,
+      "sha256": "a6aa3820a5867907814838f5b2f692d2fb9603be8177489fb3500199d4d79bff"
+    },
+    "golden/pages/services/paid-social/index.json.gz": {
+      "bytes": 8711,
+      "sha256": "6d9de853aa6af2df9d64f63ac1342f2d36a156b99bdf6c1a67ca5583754aba3b"
+    },
+    "golden/pages/services/playable-brand-experiences/index.json.gz": {
+      "bytes": 8343,
+      "sha256": "16d0f29fa48694d12dc43262a5ea6fbad7f38d03079df66798cd49b25d22a224"
+    },
+    "golden/pages/services/print-stationery/index.json.gz": {
+      "bytes": 8332,
+      "sha256": "1068ecdd3779e501984213e4e80ef937d161c604c1eaa4662bcd8bf9d21af113"
+    },
+    "golden/pages/services/product-demo-videos/index.json.gz": {
+      "bytes": 8618,
+      "sha256": "f5ff83da93689150798c10aafcda4c06c988b8fb5e2198a91ab5fde0815a05b9"
+    },
+    "golden/pages/services/product-discovery/index.json.gz": {
+      "bytes": 8447,
+      "sha256": "91433b53c33d5224b466341a340e6b0b55fd856bebd160c18efb63c9b0ce6eb0"
+    },
+    "golden/pages/services/promotional-videos/index.json.gz": {
+      "bytes": 8494,
+      "sha256": "d8fbe58158c57d524cda0096db1d573bf25257b5a60af8e686ae56638eac0069"
+    },
+    "golden/pages/services/saas-development/index.json.gz": {
+      "bytes": 8544,
+      "sha256": "18bb1683354e07303ff7634088b0a41e5713c2b26db73ca94bacf4b08b79f696"
+    },
+    "golden/pages/services/saas-product-videos/index.json.gz": {
+      "bytes": 8615,
+      "sha256": "ba13b7d5c755f8a8a94e092c29312be851f6e86f5e1a88fe90171e2fb8cfa5c8"
+    },
+    "golden/pages/services/seo/index.json.gz": {
+      "bytes": 9003,
+      "sha256": "2b9b8507a3cecad78311827706d7f56a94d195a6196ceae7e54899eb888f279d"
+    },
+    "golden/pages/services/shopify-development/index.json.gz": {
+      "bytes": 9249,
+      "sha256": "ade79a4f346554305fb65e38a765482f02a269be2fef53f32e965efe8cabb2fc"
+    },
+    "golden/pages/services/social-media-brand-assets/index.json.gz": {
+      "bytes": 8345,
+      "sha256": "62169b513ce09a4e2d73ebce4a7266cc4e6c00c152edb9b94e84539183e9649b"
+    },
+    "golden/pages/services/social-media-management/index.json.gz": {
+      "bytes": 8423,
+      "sha256": "e42c951252c6632cd327a11c0bf3c1c05dda6271692e428ab4ce986156d2e42a"
+    },
+    "golden/pages/services/social-media-marketing/index.json.gz": {
+      "bytes": 8540,
+      "sha256": "7dffa853b6cf0b011f4a742abc915d9c92aafe11ff1446199be07f08549baf8d"
+    },
+    "golden/pages/services/social-video-ads/index.json.gz": {
+      "bytes": 8545,
+      "sha256": "758d2e91cf6e8c2d419efee82a2c627fff2f2dd57e60cfbea2e7d447686d4c22"
+    },
+    "golden/pages/services/store-integrations/index.json.gz": {
+      "bytes": 8585,
+      "sha256": "41b0f38978cf582ee51f27279680b0266d11748e438799725fa9ef6c8985916e"
+    },
+    "golden/pages/services/technical-seo/index.json.gz": {
+      "bytes": 8590,
+      "sha256": "e679b530f6497dccf82c388f0891161c3e525dd94ab3290fb65ba1cd81f49943"
+    },
+    "golden/pages/services/ugc-ad-creative/index.json.gz": {
+      "bytes": 8338,
+      "sha256": "f28490c1f52e9dd6c9a43d42c5dc7ed53317e1970b2e76ad559e4b062c4b29da"
+    },
+    "golden/pages/services/ui-ux-design/index.json.gz": {
+      "bytes": 8855,
+      "sha256": "87d7a1d5e82292478e5edc671fe22410130e26580fc40d439b84f7014293323b"
+    },
+    "golden/pages/services/walmart-store-design/index.json.gz": {
+      "bytes": 8568,
+      "sha256": "ddcdd3dd840c1e66c13951233a552177a948646657ce40dfda2e5473119c456f"
+    },
+    "golden/pages/services/web-app-development/index.json.gz": {
+      "bytes": 8527,
+      "sha256": "e03b72619f48928cb59b02b833fff9db770eb29146d90168ab72df12d96248e0"
+    },
+    "golden/pages/services/webgl-threejs/index.json.gz": {
+      "bytes": 8407,
+      "sha256": "9b7b45c3ad383102944a93e039b9e9ea41c42f2805df6b20889c3af3f58360a8"
+    },
+    "golden/pages/services/website-design/index.json.gz": {
+      "bytes": 11058,
+      "sha256": "773577ed29930f9768a7a4ba35342ddc0dabfb41ae65c597d07a8aa17ac41861"
+    },
+    "golden/pages/services/website-performance/index.json.gz": {
+      "bytes": 8579,
+      "sha256": "c71a9c44315cdd68b2366957fb404fb066241693f5fd448c6fc447cc246be8e2"
+    },
+    "golden/pages/services/websites-ecommerce/index.json.gz": {
+      "bytes": 11242,
+      "sha256": "f5416c572fe8b3a7d02db7a40d03e3d3efed553412fc4b3d064ae43a94f4fc66"
+    },
+    "golden/pages/services/whatsapp-automation/index.json.gz": {
+      "bytes": 8976,
+      "sha256": "867f7facd479e57a13fa63d8ff7bf0bcb57e7fad032c6bfd039163811aba3db8"
+    },
+    "golden/pages/services/whatsapp-bots/index.json.gz": {
+      "bytes": 8635,
+      "sha256": "2652244a40b30192beb9ce8810079125134d0658168af201b82cdb8131d1e3b6"
+    },
+    "golden/pages/services/whiteboard-animation/index.json.gz": {
+      "bytes": 10310,
+      "sha256": "8ca090a6ba5713ec5d948a5a45253c5de43af2a113a4980920b2521321e75b48"
+    },
+    "golden/pages/services/whiteboard-explainer-videos/index.json.gz": {
+      "bytes": 8297,
+      "sha256": "60587d770a7ca38771730c1880d5f6fa55a4be616b189009cb4ca5f5433f2592"
+    },
+    "golden/pages/services/wordpress-webflow/index.json.gz": {
+      "bytes": 9048,
+      "sha256": "966376401ffc9c2018a9f88a34427a8da14eeae8385f92d2a7fcd496ef549bb5"
+    },
+    "golden/pages/services/workflow-automation/index.json.gz": {
+      "bytes": 11624,
+      "sha256": "deb64a5856684f6d3b6984a776e1de79584ee8f72924c0a37bc65d54212369e8"
+    },
+    "golden/pages/terms-and-conditions/index.json.gz": {
+      "bytes": 7161,
+      "sha256": "7e6fa42a919f17cec8fb9f0c8b7158063172b2267bafbcbd5c37697b5f95bb24"
+    },
+    "golden/rights-index.json": {
+      "bytes": 36573,
+      "sha256": "f12bbdd4aa7fbe9ef885e7c9761f00b6b3cacf2b5e869236a7b70e208ddfa5bf"
+    },
+    "golden/rights.zip": {
+      "bytes": 161207,
+      "sha256": "cc54f0d27bb540074b1d8b7d9187bbd760ac25d556a220159009b8815f5d0094"
+    },
+    "golden/runtime.json": {
+      "bytes": 387862,
+      "sha256": "19543596ceccbc86c5d42af4119c410841f7395b7a24708d2e6b6b92ad8f1448"
+    },
+    "golden/seal.json": {
+      "bytes": 952,
+      "sha256": "5c831fd84fd1dd68fe02a5644dda5bf58ce4c275489b21e29daac7dafe31e7b2"
+    },
+    "golden/source-files.json": {
+      "bytes": 225363,
+      "sha256": "d69a7babce997b24373cb80d7bbe32a2f970363049088f6ddd8892814fbc953d"
+    },
+    "golden/styles.json": {
+      "bytes": 15801,
+      "sha256": "b11cb425877034b37c7814d2e1d518a3eb40a886db9c9141f51011cd4e7bd0c6"
+    },
+    "inventory.py": {
+      "bytes": 7458,
+      "sha256": "de08808ffe3c4c71b66cbc6d5ac153a7fe1b17ab387a12ac32a3cc50b5f72954"
+    },
+    "local_http.py": {
+      "bytes": 6914,
+      "sha256": "5d09e07a1ae22776080ccddfe4c06fbe37c57efd504868833fb3bbf933c232d1"
+    },
+    "markup_snapshot.py": {
+      "bytes": 4254,
+      "sha256": "822413f7e713cf43fcfb108847a23c2833e45ee8b41caf5c3d6be5d0f124b169"
+    },
+    "negative_control.py": {
+      "bytes": 2731,
+      "sha256": "a172dcb2f572a12eca8cd314819c8bbb9dc579923ff2c411d1bc941fce10361c"
+    },
+    "parity.py": {
+      "bytes": 9414,
+      "sha256": "13b44cbade85a3c0d5f05b01bbd27b428a2fafe4d33618005873cf97b6b70a0a"
+    },
+    "reports/golden-self-compare.json": {
+      "bytes": 207751,
+      "sha256": "c79b1e03023df0ed1d61142b6566ecb3010d28bf3bb1f6a9dff2d0bf95dec5db"
+    },
+    "test_mutations.py": {
+      "bytes": 3905,
+      "sha256": "cb3bce536fe93670a01baf8551c1faddc1243ebef582906f76f9b0f660833010"
+    },
+    "test_parity.py": {
+      "bytes": 1086,
+      "sha256": "460f5542bde5f9a7250cbdd866801a6d1f23298b68f11c87303abc36c9be94d4"
+    },
+    "verify.py": {
+      "bytes": 9758,
+      "sha256": "0875ad0faf07f870b5054414f6c9bb5144532a4530829fbfacabf2b248bc82b9"
+    }
+  },
+  "scope": "Read-only earlier parity folder; unsigned inventory captured at the start of R2; no earlier data serves as golden results."
+}

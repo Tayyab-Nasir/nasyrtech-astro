@@ -1,0 +1,39 @@
+{
+  "scope": "loopback-only-production-build",
+  "host": "127.0.0.1",
+  "port": 4871,
+  "assets": "../client",
+  "source": "worker/index.ts",
+  "sourceSha256": "835c47f0352e1f2f169546478254f2e204b27b4611be896174745c17d67fbfe0",
+  "clientTree": {
+    "count": 762,
+    "sha256": "a2b479e219753dd1f87d0abc2b99ec41e2288dd11afddf876a59dcf48828cd21"
+  },
+  "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+  "migrations": {
+    "count": 11,
+    "sha256": "40cc82016b743f2d8c6a633b24dea1619162f2df95eeb976cea3c52c2406ba4b"
+  },
+  "wranglerSha256": "cfb3ba180964af57dddd4791d60b08d7526d6b7232167a28f1dfc73e69469461",
+  "buildId": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+  "sourceRevision": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+  "sourceDirtyAtBuild": false,
+  "node": "v24.18.0",
+  "versions": {
+    "astro": "6.4.6",
+    "@astrojs/react": "5.0.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "vite": "7.3.7",
+    "esbuild": "0.28.2",
+    "wrangler": "4.154.0",
+    "miniflare": "5.20261019.2-beta"
+  },
+  "bindings": {
+    "ASSISTANT_LEAD_CAPTURE_ENABLED": "true",
+    "ASSISTANT_CALENDAR_ENABLED": "false",
+    "ASSISTANT_GMAIL_ENABLED": "false",
+    "ASSISTANT_ZOHO_ENABLED": "false",
+    "ASSISTANT_ZOHO_RELAY_ENABLED": "false"
+  }
+}

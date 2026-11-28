@@ -1,0 +1,78 @@
+{
+  "scope": "Existing normal-motion screenshots only. Recomputed counts/positions; not an animation trajectory, UI approval or speed result.",
+  "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "visualRun": "4518c71d-f19b-46b4-bb31-5b9e4a12e320",
+  "otherOriginalRun": "33df7552-9d30-4369-80c0-6bdca1d5d938",
+  "classificationSourceSha256": "77d66c6a3c56eb2586c2fefefb3de73b33f0ab42f44297028da87f80d798eaa8",
+  "pairs": 69,
+  "counts": {
+    "unmatched": 0,
+    "observed-difference": 38,
+    "no-difference-detected": 31
+  },
+  "unmatched": 0,
+  "classificationOfDifferences": {
+    "limited / inconclusive for visitor impact": 32,
+    "substantive captured-frame difference": 6
+  },
+  "substantive": [
+    "390/workflow/use-initial",
+    "768/home/first-intro",
+    "768/workflow/use-initial",
+    "1440/home/first-intro",
+    "1440/home/service-selected",
+    "1440/workflow/use-initial"
+  ],
+  "ringMobile": {
+    "files": [
+      {
+        "run": "4518c71d-f19b-46b4-bb31-5b9e4a12e320",
+        "shot": "reference-390/workflow-use-initial.png",
+        "sha256": "3c7dca9362e507358c211cd0429624e2c989c710f10e3d14586d5c42f8583129",
+        "selection": "primary"
+      },
+      {
+        "run": "4518c71d-f19b-46b4-bb31-5b9e4a12e320",
+        "shot": "scratch-390/workflow-use-initial.png",
+        "sha256": "54e7a633335243839c3f393bada5fc1e5c93267ba55dd72895ce92acca581cc2",
+        "selection": "primary"
+      },
+      {
+        "run": "33df7552-9d30-4369-80c0-6bdca1d5d938",
+        "shot": "reference-390/workflow-use-initial.png",
+        "sha256": "1debb59d81cbfc8902e8ef3b0390c81a858002d72eadc4ff646a77ed64c7d9a8",
+        "selection": "primary"
+      }
+    ],
+    "originalCandidateEarlierOriginal": [
+      {
+        "firstInkY": 463,
+        "meanXFirst3Rows": 165.6,
+        "rangeX": [
+          153,
+          178
+        ]
+      },
+      {
+        "firstInkY": 457,
+        "meanXFirst3Rows": 127.03,
+        "rangeX": [
+          117,
+          137
+        ]
+      },
+      {
+        "firstInkY": 463,
+        "meanXFirst3Rows": 166.24,
+        "rangeX": [
+          155,
+          178
+        ]
+      }
+    ],
+    "method": "uppermost three rows, R>65 in [53,449,222,496] without image registration",
+    "clockRecorded": false
+  },
+  "cropSha256": "71e0831d9c84b0d1b709480934882f163b53480c34ccc2d17e67ccb5f925d4f8",
+  "next": "Measure one matched real scroll into Customer support, rather than assuming all differences are timing."
+}

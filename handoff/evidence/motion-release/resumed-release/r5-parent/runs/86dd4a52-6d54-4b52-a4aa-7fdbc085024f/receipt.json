@@ -1,0 +1,170 @@
+{
+  "startedUTC": "2026-11-28T15:46:54.552158+00:00",
+  "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "scope": "In-process pricing DOM and synthetic worksheet fixtures only; not a package, real gesture, performance run or launch permit.",
+  "runs": {
+    "worksheet-r4": {
+      "exit": 1,
+      "bytes": 7728,
+      "sha256": "c067880e674b0fd6f1cf5f9a02b8a6cf16403a5685d036b03cbb76570c2d841b",
+      "origin": "008444ef-704a-4940-98ff-57b3dce6e539"
+    },
+    "worksheet-candidate": {
+      "exit": 0,
+      "bytes": 10077,
+      "sha256": "5f0fd649bf47ae8f109a0311c309c6463a0a4ae88980f036a79156bd7c211d35",
+      "origin": "008444ef-704a-4940-98ff-57b3dce6e539"
+    },
+    "worksheet-extra": {
+      "exit": 0,
+      "bytes": 12707,
+      "sha256": "a83f8c9317c7dfeba5a06ae74329f2651ee902e8e00e2f002e29a6d483c37090",
+      "origin": "008444ef-704a-4940-98ff-57b3dce6e539"
+    },
+    "pricing-r4": {
+      "exit": 1,
+      "bytes": 6914,
+      "sha256": "ed384bffdaa2cf60691487a95d202769d0a8bfda7c3aa94ad3936f9d55a19385",
+      "origin": "008444ef-704a-4940-98ff-57b3dce6e539"
+    },
+    "pricing-r5": {
+      "exit": 0,
+      "bytes": 6929,
+      "sha256": "0d61d53d2ee9fde06d47804b4b01e5f55a76791a7c53beada56ed13685ae9809",
+      "origin": "008444ef-704a-4940-98ff-57b3dce6e539"
+    },
+    "pricing-focus": {
+      "exit": 0,
+      "bytes": 782,
+      "sha256": "f8cc8c2b43bc5796d350d185ca4d466d12cc89cdf70a841459425c0357d0d422",
+      "origin": "008444ef-704a-4940-98ff-57b3dce6e539"
+    },
+    "pricing-suite": {
+      "exit": 0,
+      "bytes": 7408,
+      "sha256": "703edd2d7c4efd83ea3d9f5f7e784561d187b654460292010da62ca349caa892",
+      "origin": "008444ef-704a-4940-98ff-57b3dce6e539"
+    },
+    "pricing-types": {
+      "exit": 0,
+      "bytes": 60,
+      "sha256": "2d98d79ca556086a575054c31dd14631b0ba7f4d57c6690cb04742adc14d6d6e",
+      "origin": "008444ef-704a-4940-98ff-57b3dce6e539"
+    },
+    "pricing-size": {
+      "exit": 0,
+      "bytes": 442,
+      "sha256": "40621946235b1cd67ae208da1f40681924d6baa9be81d0f47be864f40957547c",
+      "origin": "008444ef-704a-4940-98ff-57b3dce6e539"
+    },
+    "worksheet-controls": {
+      "exit": 0,
+      "bytes": 10677,
+      "sha256": "39fb7c0731b7748a40105246b24b64cf1b2a2cdcb5a988079a3603cf3d2e5052",
+      "origin": "86dd4a52-6d54-4b52-a4aa-7fdbc085024f",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "qualifiedOfflineOnly": true,
+  "pins": {
+    "evidence/motion-release/resumed-release/r4-parent/review-runs/dfc76dd3-0c20-47cc-a237-1788966a17be/receipt.json": "01dbfbb993d14816bb97b7487c27b0e87a4d8f3faa99d921fe9f7a639bcb388f",
+    "evidence/motion-release/resumed-release/r4-parent/runs/98bbd6da-0586-42b9-b6ab-7f7e2adab83d/receipt.json": "d86a902cc731748fa076ccc3cef508eedadd1d59a6b0c99ba09a5355a9f39329",
+    "evidence/motion-release/resumed-release/r5-pricing/pricing.patch": "19b1c0b76bd070ed666a41e3262c7bbd505825f3b409b22b7ca006292c5a7944",
+    "evidence/motion-release/resumed-release/r5-pricing/probe.cjs": "88aea03ab614b89d4a6207ebe116b530a5a28e84c46d316bdd957b2e04fc8f65",
+    "evidence/motion-release/resumed-release/r5-pricing/elsewhere.cjs": "0ec932350ed7af1b569076756cd833e9606361424070a3b6774fbc48e641b56a",
+    "evidence/motion-release/resumed-release/r5-pricing/resolve.cjs": "a59fe1203d99b111c2f303ecd45c886a691841a3538fd46c4a3b29e1f59a8e38",
+    "evidence/motion-release/resumed-release/r5-pricing/bridge.mjs": "c4979324529482d049b23a1cfdc427b011b77082d790c08b49decfd3bb357f7d",
+    "evidence/motion-release/resumed-release/r5-pricing/green.log": "0d61d53d2ee9fde06d47804b4b01e5f55a76791a7c53beada56ed13685ae9809",
+    "evidence/motion-release/resumed-release/r5-pricing/elsewhere.log": "f8cc8c2b43bc5796d350d185ca4d466d12cc89cdf70a841459425c0357d0d422",
+    "evidence/motion-release/resumed-release/r5-worksheet/SHA256SUMS.txt": "a7c2ae72393df1033f0e5613f8e74dfa06de7c601fbc817b7a8be64d44b6925a",
+    "evidence/motion-release/resumed-release/r4-pricing/final/mini/tests/astro/independent.test.mjs": "3c73eee8032d850a27b04eac91f102190a202971e0e9a73ccd4b74739a493ffb",
+    "evidence/motion-release/resumed-release/r4-pricing/final/mini/measure.mjs": "8600f8aab8834ed1e0d1272168519eeea319241cefeb76ebdd6de1bc6d19c05c",
+    "evidence/motion-release/resumed-release/r4-independent/pricing/REVIEW.md": "979ad663c791d5dc16c1001e9be301764321367ef15e4e8d08bb150640843533",
+    "evidence/motion-release/resumed-release/r4-independent/worksheet/REVIEW.md": "97522629881be6e1df3d1e9533803760468420f1fad3dc9f016abaf260125f36",
+    "evidence/motion-release/resumed-release/r4-independent/pricing/probe.cjs": "d6d460e6319c21c726ea207e73a7c75776ccfbf50861e203221ce77defd3e00f",
+    "evidence/motion-release/resumed-release/r4-independent/worksheet/probe.py": "18256016752eea0c4fad4b762bdb80a20d8ba08b767f64af92f04868a137a205",
+    "evidence/motion-release/resumed-release/r4-independent/worksheet/observed.json": "a67473b1a5b8e38e4d8cc5d4c992dc9a0bb265aa7eea622c3b06234feb7ddf7e",
+    "evidence/motion-release/resumed-release/r4-independent/pricing/probe.log": "e18aefadd040bcaa58b3fe574877b7cf4cef921cd3bd82164adce4f0869a4dfa",
+    "evidence/motion-release/resumed-release/r4-independent/pricing/original.log": "06c5c5bc7dd4dd81c63c647cbec860fd6cb022e5de6f04fbc8d730809f4bf802",
+    "evidence/motion-release/resumed-release/r4-pricing/pricing.patch": "27b8151e63a4dd46035d98a4b2e58ad36534da96c80e955c49bbabe2a4ba08f1",
+    "evidence/motion-release/resumed-release/r4-worksheet/stream_diagnostic.py": "b327760b0179f4003ad55af58527ed5b6a033229d32269b53e77676e50ba9bbc",
+    "evidence/motion-release/resumed-release/r4-worksheet/parent_canary.py": "a8555514fdf5a345e2654ba03801927364ab96442af288f2b5b7a766926b2bd0",
+    "evidence/motion-release/resumed-release/r4-parent/no-sockets.cjs": "2cb8a5bbb7cd2ea2aba298d87c20f9e56eb5be35d71cf77cbd314badc81b57f0",
+    "motion-integration/scripts/astro/loopback-only.cjs": "119c1944237e0a3bae3e314986f7c2c65361831088e7c35a64e8af45217dc9d1",
+    "motion-integration/dist/client/pricing/index.html": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6",
+    "evidence/motion-release/publication/pricing-fixture.json": "5d1f506f98b60616bbd09f7e376ed38ea745ecc5b3ef8faabb00a6e5e8845f09",
+    "evidence/motion-release/resumed-release/r4-pricing/typecheck.cjs": "3cd32822b2a0ee10cd0aea05762fbca124e79c340f08d560f72932f15aeb60c4",
+    "evidence/motion-release/resumed-release/r5-worksheet/candidate.json": "5f0fd649bf47ae8f109a0311c309c6463a0a4ae88980f036a79156bd7c211d35",
+    "evidence/motion-release/resumed-release/r5-worksheet/controls.json": "fe8d7cd220e0015033ac386f2efd214a95bf6b7fb4e7afe20eff88c3fbb1acd2",
+    "evidence/motion-release/resumed-release/r5-worksheet/extra.json": "a83f8c9317c7dfeba5a06ae74329f2651ee902e8e00e2f002e29a6d483c37090",
+    "evidence/motion-release/resumed-release/r5-worksheet/final_boundary.py": "630e57f007b6302045157c284bf027ce7851cfb2ac5389b0466c22040ef9b2f7",
+    "evidence/motion-release/resumed-release/r5-worksheet/HANDOFF.md": "cb743cd37ffef5aa5854003f1580808b4126fd730134b8e847c4dadf8c09904d",
+    "evidence/motion-release/resumed-release/r5-worksheet/offline_slice.py": "1a6a839fe22761b03d5aeba2eebdacdfe36194e8420bcb1a2fe7f4f4664b17c4",
+    "evidence/motion-release/resumed-release/r5-worksheet/r4.json": "c067880e674b0fd6f1cf5f9a02b8a6cf16403a5685d036b03cbb76570c2d841b",
+    "evidence/motion-release/resumed-release/r5-worksheet/replay.py": "75d9e98b1d98820cce544c170344400c5d70c251139ed485592f6ed8e2c2a6dc"
+  },
+  "reconciles": "008444ef-704a-4940-98ff-57b3dce6e539",
+  "source": {
+    "strictBothPatches": true,
+    "sourceFiles": 35,
+    "changedByIncrement": [
+      "src/astro/pricing-first.ts"
+    ],
+    "priorProbeOnlyPathChanged": true
+  },
+  "pricing": {
+    "r4LostFocus": "BODY",
+    "r5Focus": [
+      "Compare",
+      "Compare",
+      "Compare"
+    ],
+    "secondSpaceClosed": true,
+    "otherFocusControls": 3,
+    "nativeDefaults": "not prevented; no browser navigation",
+    "firstWebComplete": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief",
+    "frozenViews": 84,
+    "frozenViewBytes": 1740771,
+    "suite": {
+      "tests": 53,
+      "pass": 53,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "types": "TS 5.9.3 targeted 4 [] FULL worktree src config overlaid: 0",
+    "wrapperBytesRawGzip9Brotli": [
+      228601,
+      40095,
+      31307
+    ]
+  },
+  "worksheet": {
+    "r4Failed": [
+      "identified short",
+      "late duplicate finish",
+      "late duplicate wire",
+      "trace duplicate",
+      "trace missing"
+    ],
+    "unchangedIndependentCases": 11,
+    "additionalSchedules": 12,
+    "unitMethods": 28,
+    "skips": 0,
+    "integratedStates": {
+      "VERIFIED": 2,
+      "UNVERIFIED": 16,
+      "MISMATCH": 1
+    },
+    "lateConflictClearsDigests": true,
+    "completeShort": "MISMATCH",
+    "physicalAllowance": false,
+    "previousLeafTimingWaived": false
+  },
+  "sharedClean": true,
+  "sourceMinisUnchanged": true,
+  "privateTempRemoved": true,
+  "endedUTC": "2026-11-28T15:46:58.798003+00:00"
+}

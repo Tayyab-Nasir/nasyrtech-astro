@@ -1,0 +1,36 @@
+{
+  "origin": "http://127.0.0.1:4873",
+  "revision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "identity": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "method": "GET",
+  "path": "/services/api-integrations/",
+  "at": "2026-11-28T12:43:47.013196+00:00",
+  "listenerBefore": {
+    "origin": "http://127.0.0.1:4873",
+    "pid": 42272,
+    "createdEpoch": 1795845329.4400868,
+    "image": "workerd.exe",
+    "verifiedLauncherPids": [
+      3812
+    ],
+    "mountedPackage": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+  },
+  "listenerAfter": {
+    "origin": "http://127.0.0.1:4873",
+    "pid": 42272,
+    "createdEpoch": 1795845329.4400868,
+    "image": "workerd.exe",
+    "verifiedLauncherPids": [
+      3812
+    ],
+    "mountedPackage": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+  },
+  "wire": {
+    "status": 200,
+    "location": null,
+    "mime": "text/html",
+    "relevantHeaders": {},
+    "bytes": 141140,
+    "bodySha256": "719ca148cc3aa5026f98ba5d10a66ee7941ac79f6ae33aefa22615929287ea94"
+  }
+}

@@ -1,0 +1,1812 @@
+diff --git a/src/ServiceAreasPage.tsx b/src/ServiceAreasPage.tsx
+index 9d14c7f..3c6794c 100644
+--- a/src/ServiceAreasPage.tsx
++++ b/src/ServiceAreasPage.tsx
+@@ -15,10 +15,10 @@ export function MarketHeroImage({ slug, alt, atlas = false }: { slug: string; al
+     src={source}
+     srcSet={candidates}
+     sizes="(max-width: 760px) 92vw, 54vw"
+     width={width} height={width * 5 / 8} fetchPriority="high" alt={alt}
+   />;
+ }
+ 
+ export default function ServiceAreasPage() {
+-  return <div className="service-area-page"><ServiceAreaAtlas/><CityDirectory/></div>;
++  return <div className="service-area-page"><ServiceAreaAtlas sourcePreview/><CityDirectory/></div>;
+ }
+\ No newline at end of file
+diff --git a/src/SiteAnalytics.tsx b/src/SiteAnalytics.tsx
+index d9f708a..564372c 100644
+--- a/src/SiteAnalytics.tsx
++++ b/src/SiteAnalytics.tsx
+@@ -1,88 +1,68 @@
+-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
++import { useEffect, type ReactNode } from 'react';
+ import { analyticsChannelFor, countablePage, worksheetPath, type AnalyticsEvent } from '../shared/site-analytics';
+-import {browserChoice, choiceEvent, choiceStatus, privacySignal, storeChoice, type Choice} from './analytics-choice';
++import { browserChoice, choiceEvent, choiceStatus, storeChoice } from './analytics-choice';
++import { publishSiteCounts, useSiteCounts } from './worksheet-events';
+ import './site-analytics.css';
+ 
+-
+-type Settings = {choice: Choice; choose: (enabled: boolean) => void; count: (event: AnalyticsEvent) => void};
+-// One controller owns the original per-page event set and privacy decisions. A
+-// worksheet or preference widget in a different React root reads that same controller.
+-const initial: Settings = {choice: 'loading', choose: () => {}, count: () => {}};
+-let currentSettings = initial;
+-const subscribers = new Set<() => void>();
+-const subscribe = (fn: () => void) => { subscribers.add(fn); return () => { subscribers.delete(fn); }; };
+-const getSettings = () => currentSettings;
+-const serverSettings = () => initial;
+-function publish(settings: Settings) {
+-  currentSettings = settings;
+-  subscribers.forEach(notify => notify());
++// Preserve dedupe across bfcache and a React strict-effect remount. A consumer
++// never queues actions for later delivery.
++const ledgers = new WeakMap<Document, Map<string, Set<AnalyticsEvent>>>();
++const refusedTransport = new WeakSet<Document>();
++export function installSiteCounts(page: string) {
++  const doc = document;
++  let pages = ledgers.get(document);
++  if (!pages) ledgers.set(document, pages = new Map());
++  let events = pages.get(page);
++  if (!events) pages.set(page, events = new Set());
++  const sent = events;
++  let active = true;
++  async function count(event: AnalyticsEvent) {
++    if (!active || refusedTransport.has(doc) || browserChoice() !== 'on' || document.visibilityState !== 'visible' ||
++        !countablePage(page) || sent.has(event) || (event !== 'page_open' && page !== worksheetPath)) return;
++    sent.add(event); // At most one attempt, including a rejected request.
++    const channel = analyticsChannelFor(page, new URLSearchParams(location.search));
++    try {
++      const response = await fetch('/api/site-count', {
++        method: 'POST', mode: 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer',
++        cache: 'no-store', redirect: 'error', keepalive: true, headers: {'Content-Type': 'application/json'},
++        body: JSON.stringify({event, page, channel}),
++      });
++      if (!response.ok) refusedTransport.add(doc);
++    } catch { refusedTransport.add(doc); } // No retry, alternate transport or endpoint.
++  }
++  const opened = () => count('page_open');
++  const restore = () => {
++    const choice = browserChoice();
++    publishSiteCounts({choice, choose: storeChoice, count});
++    if (choice === 'on') opened();
++  };
++  window.addEventListener('pageshow', restore);
++  window.addEventListener('storage', restore);
++  window.addEventListener(choiceEvent, restore);
++  document.addEventListener('visibilitychange', opened);
++  restore();
++  return () => {
++    active = false;
++    window.removeEventListener('pageshow', restore);
++    window.removeEventListener('storage', restore);
++    window.removeEventListener(choiceEvent, restore);
++    document.removeEventListener('visibilitychange', opened);
++    publishSiteCounts(null);
++  };
+ }
+ 
+-
++// Keep the original App's SSR interface. Astro starts measurement outside
++// every visible surface, so a missing sender cannot take their UI down.
+ export function SiteAnalytics({page, children}: {page: string; children: ReactNode}) {
+-  const [choice, setChoice] = useState<Choice>('loading');
+-  const current = useRef<Choice>('loading');
+-  const sent = useRef({page, events: new Set<AnalyticsEvent>()});
+-  useEffect(() => {
+-    const restore = () => {
+-      current.current = browserChoice();
+-      setChoice(current.current);
+-    };
+-    restore();
+-    window.addEventListener('pageshow', restore);
+-    window.addEventListener(choiceEvent, restore);
+-    window.addEventListener('storage', restore);
+-    return () => {
+-      window.removeEventListener('pageshow', restore);
+-      window.removeEventListener(choiceEvent, restore);
+-      window.removeEventListener('storage', restore);
+-    };
+-  }, []);
+-
+-  const choose = useCallback((enabled: boolean) => {
+-    const value = storeChoice(enabled);
+-    current.current = value;
+-    setChoice(value);
+-  }, []);
+-
+-  const count = useCallback((event: AnalyticsEvent) => {
+-    if (current.current !== 'on' || privacySignal() || document.visibilityState !== 'visible' ||
+-        !countablePage(page)) return;
+-    if (sent.current.page !== page) sent.current = {page, events: new Set<AnalyticsEvent>()};
+-    if (sent.current.events.has(event)) return;
+-    if (event !== 'page_open' && page !== worksheetPath) return;
+-    sent.current.events.add(event);
+-    const channel = analyticsChannelFor(page, new URLSearchParams(location.search));
+-    void fetch('/api/site-count', {
+-      method: 'POST', mode: 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer',
+-      cache: 'no-store', redirect: 'error', keepalive: true, headers: {'Content-Type': 'application/json'},
+-      body: JSON.stringify({event, page, channel}),
+-    }).catch(() => { /* Measurement never blocks the visit, download or enquiry. */ });
+-  }, [page]);
+-
+-  useEffect(() => {
+-    if (choice !== 'on') return;
+-    const opened = () => count('page_open');
+-    opened();
+-    document.addEventListener('visibilitychange', opened);
+-    return () => document.removeEventListener('visibilitychange', opened);
+-  }, [choice, count]);
+-
+-  useEffect(() => {
+-    const settings = {choice, choose, count};
+-    publish(settings);
+-    return () => { if (currentSettings === settings) publish(initial); };
+-  }, [choice, choose, count]);
++  useEffect(() => installSiteCounts(page), [page]);
+   return <>{children}</>;
+ }
+ 
+-export const useSiteCounts = () => useSyncExternalStore(subscribe, getSettings, serverSettings);
+-
+ export function AnalyticsChoices() {
+   const {choice, choose} = useSiteCounts();
+ 
+   return <div className="counts-settings">
+     <p role="status"><strong>Usage counts</strong> {choiceStatus[choice]}</p>
+     {choice !== 'blocked' && choice !== 'unavailable' && <div className="counts-actions" role="group" aria-label="Analytics preference for this browser">
+       <button type="button" disabled={choice === 'loading'} aria-pressed={choice === 'on'} onClick={() => choose(true)}>Turn counts on</button>
+       <button type="button" disabled={choice === 'loading'} aria-pressed={choice === 'off'} onClick={() => choose(false)}>Turn counts off</button>
+diff --git a/src/WorkflowWorksheet.tsx b/src/WorkflowWorksheet.tsx
+index 637d1dd..a40e967 100644
+--- a/src/WorkflowWorksheet.tsx
++++ b/src/WorkflowWorksheet.tsx
+@@ -1,44 +1,43 @@
+-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+-import { useSiteCounts } from './SiteAnalytics';
++import { createElement, useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
++import { useSiteCounts } from './worksheet-events';
+ import { ArrowUpRight, DownloadSimple, Plus } from '@phosphor-icons/react';
+ import { AnimatedWords } from './astro/WordMotion';
+ import { markets } from './market-index';
+-import { prepareWorksheet, readEditor, saveWorksheet } from './astro/native/worksheet-handoff';
+-import { assessWorkflow, duration, examples, fields, setupRecovery, validField, workflowDecision, worksheetNote, type Workflow } from './workflow-worksheet';
++import { changeWorksheetRows, downloadWorksheet, initialWorksheetRows, prepareWorksheet, readEditor, saveWorksheet, worksheetPreview } from './astro/native/worksheet-handoff';
++import { fields, validField, type Workflow } from './workflow-worksheet';
+ import './workflow-worksheet.css';
+ 
+ // Ship only canonical slugs to the early link, not the entire market copy/catalog.
+ const marketSlugs = markets.map(m => m.slug).join(' ');
+ 
+ export function WorkflowWorksheet({ contact }: { contact:string }) {
+   const worksheet = useRef<HTMLElement>(null);
+   const {choice, count} = useSiteCounts();
+-  const [tasks, setTasks] = useState<Workflow[]>(examples);
+-  const [active, setActive] = useState(1);
++  const [{tasks,active}, setRows] = useState(initialWorksheetRows);
++  const [adopted, setAdopted] = useState(false);
+ 
+   const task = tasks.find(item => item.id === active)!;
+-  const results = tasks.map(item => ({ task: item, result: assessWorkflow(item) }));
+-  const pilot = results.filter(entry => entry.task.ready && entry.result && entry.result.saved > 0)
+-    .sort((a, b) => b.result!.saved - a.result!.saved || a.result!.weeks! - b.result!.weeks!)[0];
+-  const label = (item: Workflow) => item.name.trim() || 'Workflow ' + item.id;
++  const preview = worksheetPreview<ReactElement>(tasks,(tag,cls,children,key)=>createElement(tag,{className:cls??undefined,key},...children));
+ 
+   useLayoutEffect(() => {
+     const section = worksheet.current!;
+     // Adopt native edits in the first commit, before an unrelated render can
+     // reset the controlled inputs. Do not mount a second tree or touch the film.
+     const state = prepareWorksheet(section);
+-    setTasks(readEditor(section, state));
+-    setActive(state.active);
++    setRows({tasks:readEditor(section, state),active:state.active});
++    state.live = true; state.controls = undefined;
++    setAdopted(true);
+   }, []);
+   useLayoutEffect(() => {
++    if (!adopted) return;
+     const state = prepareWorksheet(worksheet.current!);
+-    state.tasks = tasks; state.active = active; state.live = true;
+-  }, [tasks, active]);
++    state.tasks = tasks; state.active = active;
++  }, [adopted, tasks, active]);
+ 
+   useEffect(() => {
+     const section = worksheet.current;
+     if (choice !== 'on' || !section) return;
+     function countWhenVisible() {
+       const rect = section!.getBoundingClientRect();
+       if (rect.height > 0 && rect.top < window.innerHeight && rect.bottom > 0) count('worksheet_open');
+     }
+@@ -50,73 +49,51 @@ export function WorkflowWorksheet({ contact }: { contact:string }) {
+     document.addEventListener('visibilitychange', countWhenVisible);
+     return () => {
+       observer.disconnect();
+       document.removeEventListener('visibilitychange', countWhenVisible);
+     };
+   }, [choice, count]);
+ 
+   function update(changes: Partial<Workflow>) {
+-    setTasks(items => items.map(item => item.id === active ? { ...item, ...changes } : item));
+-  }
+-  function addTask() {
+-    if (tasks.length >= 3) return;
+-    const id = Math.max(...tasks.map(item => item.id)) + 1;
+-    setTasks([...tasks, { id, name: '', runs: '', manual: '', review: '', percent: '', extra: '', setup: '', ready: false }]);
+-    setActive(id);
++    setRows(rows => ({...rows,tasks:rows.tasks.map(item => item.id === rows.active ? {...item,...changes} : item)}));
+   }
+   function download() {
+-    const note = 'First workflow worksheet | NasyrTech\nPlanning estimates from the entered assumptions\n\n'
+-      + worksheetNote(tasks) + '\n\nWeekly time released = cases × (manual minutes − review minutes − exception rate × extra minutes).\n'
+-      + 'Setup recovery in weeks = setup hours × 60 ÷ weekly minutes released.\n'
+-      + 'Confirm the rule, name the exception owner and measure a pilot before rollout.\nhttps://www.nasyrtech.com/services/workflow-automation/#time-savings';
+-    const url = URL.createObjectURL(new Blob([note], { type: 'text/plain;charset=utf-8' }));
+-    const link = document.createElement('a');
+-    link.href = url; link.download = 'nasyrtech-workflow-worksheet.txt';
+-    document.body.append(link); link.click(); link.remove();
++    const section = worksheet.current!;
++    downloadWorksheet(readEditor(section,prepareWorksheet(section)));
+     count('worksheet_download');
+-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+   }
+ 
+   return <section ref={worksheet} className="section workflow-worksheet" data-inner-contact={contact} data-worksheet-markets={marketSlugs} id="time-savings" aria-labelledby="worksheet-title">
+     <div className="worksheet-heading"><h2 id="worksheet-title"><AnimatedWords text="What should you automate first?"/></h2>
+       <p>Compare the time your team spends on up to three workflows. Allow for the people who review routine cases and fix exceptions.</p></div>
+     <div className="worksheet-board">
+       <div className="worksheet-editor">
+         <div className="worksheet-picker" role="group" aria-label="Choose a workflow to edit">
+-          {tasks.map((item, i) => <button key={item.id} type="button" suppressHydrationWarning aria-pressed={item.id === active} onClick={() => setActive(item.id)}>Workflow {i + 1}</button>)}
+-          {tasks.length < 3 && <button type="button" onClick={addTask} aria-label="Add a workflow"><Plus size={16} aria-hidden="true"/> Add</button>}
++          {tasks.map((item, i) => <button key={item.id} type="button" suppressHydrationWarning aria-pressed={item.id === active} onClick={() => setRows(rows => ({...rows,active:item.id}))}>{'Workflow ' + (i + 1)}</button>)}
++          {tasks.length < 3 && <button type="button" onClick={() => setRows(rows => changeWorksheetRows(rows,'add'))} aria-label="Add a workflow"><Plus size={16} aria-hidden="true"/> Add</button>}
+         </div>
+         <label className="worksheet-name">Workflow name<input maxLength={72} value={task.name} onChange={event => update({ name: event.target.value })} placeholder="Name the task"/></label>
+         <p className="worksheet-input-help">The two examples are editable. Use timings from a typical week.</p>
+         <div className="worksheet-fields">
+           {fields.map(field => <label key={field.key}>{field.label}
+             <input type="number" inputMode={field.key === 'runs' ? 'numeric' : 'decimal'} min="0" max={field.max}
+               step={field.key === 'runs' ? '1' : 'any'} value={task[field.key]}
+               aria-invalid={task[field.key] !== '' && !validField(field.key, task[field.key]) || undefined}
+               onChange={event => update({ [field.key]: event.target.value })}/>
+           </label>)}
+         </div>
+         <label className="worksheet-owner"><input type="checkbox" checked={task.ready} onChange={event => update({ ready: event.target.checked })}/>
+           <span>We have a repeatable rule and a person responsible for exceptions.</span></label>
+-        {tasks.length > 1 && <button type="button" className="worksheet-remove" onClick={() => {
+-          const rest = tasks.filter(item => item.id !== active); setTasks(rest); setActive(rest[0].id);
+-        }}>Remove this workflow</button>}
++        {tasks.length > 1 && <button type="button" className="worksheet-remove" onClick={() => setRows(rows => changeWorksheetRows(rows,'remove'))}>Remove this workflow</button>}
+       </div>
+       <div className="worksheet-results">
+         <h3>Weekly time comparison</h3>
+-        <div aria-live="polite" aria-atomic="true" className="worksheet-estimates">{results.map(({task: item, result}) =>
+-          <div className="worksheet-result" key={item.id}>
+-            <div className="worksheet-result-name"><strong>{label(item)}</strong><span>{result ? workflowDecision(item, result.saved) : 'Inputs incomplete'}</span></div>
+-            {result ? <><p className="worksheet-figure">{duration(Math.abs(result.saved))}<span> {result.saved < 0 ? 'added' : 'released'} / week</span></p>
+-              <p className="worksheet-calculation">{duration(result.current)} today · {duration(result.future)} after automation<br/>Setup recovery: {setupRecovery(result.weeks)}</p></>
+-              : <p className="worksheet-calculation">Enter all six values. Cases must be whole numbers and the exception rate must be between 0 and 100%.</p>}
+-          </div>)}</div>
+-        <p className="worksheet-recommendation">{pilot ? <>Pilot <strong>{label(pilot.task)}</strong> first. It has the largest estimated time saving among workflows with a rule and an owner.</>
+-          : 'Choose a pilot once a workflow saves time, has a repeatable rule and has an owner for exceptions.'}</p>
++        <div aria-live="polite" aria-atomic="true" className="worksheet-estimates">{preview.cards}</div>
++        <p className="worksheet-recommendation">{preview.recommendation}</p>
+         <div className="worksheet-actions"><button type="button" onClick={download}><DownloadSimple size={18} aria-hidden="true"/>Download worksheet</button>
+           <a href={contact} suppressHydrationWarning onClick={e => { saveWorksheet(worksheet.current!, e.nativeEvent); count('worksheet_brief_start'); }}>Use in my project brief <ArrowUpRight size={18} aria-hidden="true"/></a></div>
+       </div>
+     </div>
+     <details className="worksheet-method" suppressHydrationWarning><summary>How the estimate works</summary>
+       <p>For each case, subtract routine review time and the expected extra time for exceptions from today’s manual time. Multiply that difference by cases per week. Divide one-time setup minutes by weekly minutes released to estimate when the setup effort is recovered.</p>
+       <p>For example, 25 enquiries at 6 minutes each take 150 minutes a week. A 1-minute review on each enquiry plus 4 extra minutes on 5 exceptions takes 45 minutes. That releases an estimated 1 hour 45 minutes a week. A four-hour setup would recover its time in about 2.3 weeks.</p>
+       <p>This estimates staff time. Software fees, ongoing maintenance and cash savings require a separate budget. In a pilot, record manual touches, misrouted cases and who resolved them.</p>
+diff --git a/src/analytics-choice.ts b/src/analytics-choice.ts
+index 8b8690a..af2c6b6 100644
+--- a/src/analytics-choice.ts
++++ b/src/analytics-choice.ts
+@@ -1,25 +1,38 @@
+ // Shared by the static privacy-page controls and the analytics controller. This
+ // module only manages a browser preference; importing it never sends an event.
+ export const preferenceKey='nasyrtech-optional-counts';
+ export const choiceEvent='nt:optional-counts-change';
+ // Early controls and the late analytics bundle share the same per-document
+ // veto. An unsavable opt-out must never fall back to an older stored 'on'.
++const sessionVeto = preferenceKey + '-write-veto';
+ declare global { interface Window { __ntCountsWriteFailed?: boolean } }
+ export type Choice='loading'|'on'|'off'|'blocked'|'unavailable';
+ export const choiceStatus:Record<Choice,string>={loading:'Checking your preference.',on:'On for this browser.',off:'Off for this browser.',blocked:'Off because your browser sends a privacy signal.',unavailable:'Off because your browser prevents us from saving an analytics preference.'};
+ export function privacySignal(){return (navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl===true||navigator.doNotTrack==='1';}
+-export function browserChoice():Choice{
+-  if(privacySignal())return 'blocked';
+-  if(window.__ntCountsWriteFailed)return 'unavailable';
+-  try{const saved=localStorage.getItem(preferenceKey);if(saved==='on'||saved==='off')return saved;
+-    if(sessionStorage.getItem(preferenceKey)!=='off')return 'on';
+-    localStorage.setItem(preferenceKey,'off');return 'off';
+-  }catch{return 'unavailable';}
++export function browserChoice(): Choice {
++  if (privacySignal()) return 'blocked';
++  if (window.__ntCountsWriteFailed) return 'unavailable';
++  try {
++    const saved = localStorage.getItem(preferenceKey);
++    if (saved === 'off') return 'off';
++    // A failed write must beat even an old explicit On; ordinary legacy values
++    // keep their original lower precedence.
++    if (sessionStorage.getItem(sessionVeto) === 'off') return 'unavailable';
++    if (saved === 'on' || sessionStorage.getItem(preferenceKey) !== 'off') return 'on';
++    localStorage.setItem(preferenceKey, 'off');
++    return 'off';
++  } catch { return 'unavailable'; }
+ }
+-export function storeChoice(enabled:boolean):Choice{
+-  if(privacySignal())return 'blocked';
+-  let result:Choice=enabled?'on':'off';
+-  try{localStorage.setItem(preferenceKey,result);window.__ntCountsWriteFailed=false;}
+-  catch{window.__ntCountsWriteFailed=true;result='unavailable';}
+-  window.dispatchEvent(new Event(choiceEvent));return result;
++export function storeChoice(enabled: boolean): Choice {
++  if (privacySignal()) return 'blocked';
++  try {
++    localStorage.setItem(preferenceKey, enabled ? 'on' : 'off');
++    window.__ntCountsWriteFailed = false;
++    if (enabled) sessionStorage.removeItem(sessionVeto);
++  } catch {
++    window.__ntCountsWriteFailed = true;
++    try { sessionStorage.setItem(sessionVeto, 'off'); } catch { /* Only this document can retain the veto. */ }
++  }
++  window.dispatchEvent(new Event(choiceEvent));
++  return browserChoice();
+ }
+diff --git a/src/astro/native/atlas-start.ts b/src/astro/native/atlas-start.ts
+index df1a2eb..549cbe2 100644
+--- a/src/astro/native/atlas-start.ts
++++ b/src/astro/native/atlas-start.ts
+@@ -1,29 +1,87 @@
+-// Parser-time on /service-areas/ only. Bind the source select, never intercept a
+-// link or depend on the separately mounted/filterable city directory.
++import { flatProjection } from '../../location-cartography';
++
++// Parser-time on /service-areas/ only. Bind the source nodes, not their live
++// replacements, links, keyboard defaults or the independently mounted directory.
+ function installAtlasGuide() {
+   const page = document.querySelector<HTMLElement>('.service-area-page');
+   const select = page?.querySelector<HTMLSelectElement>('#atlas-city');
+   const preview = page?.querySelector('.atlas-guide-preview');
+   const guide = preview?.querySelector<HTMLAnchorElement>('a.atlas-guide-link');
+   const place = preview?.querySelector('[aria-live] span');
+   const focus = preview?.querySelector('[aria-live] strong');
+-  if (!page || !select || !guide || !place || !focus) return;
++  const section = select?.closest<HTMLElement>('.market-atlas-intro');
++  const source = section?.querySelector<HTMLAnchorElement>('.atlas-point-source');
++  const coordinates = source?.querySelector('[data-atlas-coordinates]');
++  const sourceCity = source?.querySelector('.sr-only');
++  if (!page || !section || !select || !guide || !place || !focus || !source || !coordinates || !sourceCity) return;
++
++  const alternate = section.querySelector<HTMLTemplateElement>('template[data-atlas-alternate]');
++  const caption = section.querySelector('.atlas-chart-caption .market-map-control');
++  const mark = (viewport: Element | null, option: HTMLOptionElement) => {
++    if (!viewport) return;
++    for (const pin of viewport.querySelectorAll('.atlas-pin')) pin.setAttribute('aria-pressed', String(pin.textContent === option.label));
++    const dots = viewport.querySelectorAll('.atlas-leaders g');
++    const active = dots[Number(option.dataset.marker)];
++    const old = viewport.querySelector('.atlas-leaders [data-current="true"]');
++    if (!active || active === old) return;
++    old?.setAttribute('data-current', 'false');
++    old?.querySelector('circle')?.setAttribute('r', old.getAttribute('data-labelled') === 'true' ? '3.1' : '2.15');
++    active.setAttribute('data-current', 'true');
++    active.querySelector('circle')?.setAttribute('r', '4.5');
++  };
+ 
+   const sync = () => {
+     const option = select.selectedOptions[0];
+     const country = option?.closest('optgroup')?.label;
+-    if (!option?.dataset.guide || !option.dataset.focus || !country || page.dataset.atlasCity === option.value) return;
+-    guide.setAttribute('href', option.dataset.guide);
++    if (!option || !country || page.dataset.atlasCity === option.value) return;
++    const data = option.dataset;
++    if (!data.guide || !data.focus || !data.coordinates || !data.citation) return;
++    guide.setAttribute('href', data.guide);
+     guide.setAttribute('aria-label', 'Explore guide for ' + option.label);
+     place.textContent = option.label + ' / ' + country;
+-    focus.textContent = option.dataset.focus;
++    focus.textContent = data.focus;
++    source.setAttribute('href', data.citation);
++    coordinates.textContent = data.coordinates;
++    sourceCity.textContent = ', ' + option.label + ' coordinates';
++    mark(section.querySelector('.atlas-viewport'), option);
+     page.dataset.atlasCity = option.value;
+   };
++
++  section.addEventListener('click', event => {
++    if (event.defaultPrevented || event.button !== 0 || !(event.target instanceof Element)) return;
++    const pin = event.target.closest<HTMLButtonElement>('button.atlas-pin');
++    if (pin && !pin.disabled) {
++      const option = Array.from(select.options).find(item => item.label === pin.textContent);
++      if (option) { event.preventDefault(); select.value = option.value; sync(); }
++      return;
++    }
++    const button = event.target.closest<HTMLButtonElement>('.atlas-tools button[data-atlas-mode]');
++    const mode = button?.dataset.atlasMode;
++    if (!button || button.disabled || (mode !== 'map' && mode !== 'globe') || !alternate || !caption) return;
++    // This native click has one owner, even while the shared surface is listening
++    // for actions to replay. No key or navigation event is intercepted.
++    event.preventDefault();
++    page.dataset.atlasMode = mode;
++    const current = section.querySelector<HTMLElement>('.atlas-viewport');
++    const next = alternate.content.querySelector<HTMLElement>('.atlas-viewport');
++    if (!current || current.dataset.mode === mode || !next) return;
++    current.replaceWith(next);
++    alternate.content.append(current);
++    if (select.selectedOptions[0]) mark(next, select.selectedOptions[0]);
++    const land = next.querySelector<HTMLElement>('.atlas-flat-land');
++    if (land) {
++      const {unit, originX, originY} = flatProjection({width: next.clientWidth, height: next.clientHeight}, true);
++      Object.assign(land.style, {width: `${unit * 360}px`, height: `${unit * 180}px`, left: `${originX - unit * 180}px`, top: `${originY - unit * 90}px`});
++    }
++    for (const b of section.querySelectorAll<HTMLElement>('.atlas-tools button')) b.setAttribute('aria-pressed', String(b === button));
++    if (caption.lastChild) caption.lastChild.textContent = mode === 'map' ? 'Select a city' : 'Drag to rotate';
++  }, true);
++
+   select.addEventListener('input', sync);
+   select.addEventListener('change', sync);
+   // A browser can restore a form value without dispatching input/change.
+   const restore = () => { if (select.isConnected && select.selectedOptions[0]?.dataset.guide !== guide.getAttribute('href')) sync(); };
+   restore();
+   window.addEventListener('pageshow', restore, {once: true});
+ }
+ installAtlasGuide();
+diff --git a/src/astro/native/worksheet-handoff.ts b/src/astro/native/worksheet-handoff.ts
+index 7be8277..fa89afb 100644
+--- a/src/astro/native/worksheet-handoff.ts
++++ b/src/astro/native/worksheet-handoff.ts
+@@ -1,16 +1,80 @@
+ import { campaignMedium, campaignName, workflowCampaignSource } from '../../../shared/workflow-campaign';
+ 
+-import { examples, fields, keepWorksheetForContact, worksheetNote, type Workflow } from '../../workflow-worksheet';
++import { assessWorkflow, duration, examples, fields, keepWorksheetForContact, setupRecovery, validField, workflowDecision, worksheetNote, type Workflow } from '../../workflow-worksheet';
+ 
+ // The classic parser script and Astro's separate React build rendezvous on the
+ // existing section, never on module identity (or by exchanging user text via HTML).
+-type State = { id: string; tasks: Workflow[]; active: number; live: boolean };
++type Rows = { tasks: Workflow[]; active: number };
++type State = Rows & { id: string; live: boolean; controls?: {add: HTMLButtonElement; remove: HTMLButtonElement} };
+ type Section = HTMLElement & { __ntWorksheet?: State };
++// Hydrate the actual picker and estimates, not the two SSR examples; a
++// hydration bailout here would replace the editor and restart the native film.
++export function initialWorksheetRows(): Rows {
++  const section = typeof document !== 'undefined' && document.querySelector<Section>('#time-savings.workflow-worksheet');
++  const state = section && section.__ntWorksheet;
++  return state ? {tasks:state.tasks, active:state.active} : {tasks:examples, active:1};
++}
++export function changeWorksheetRows(rows: Rows, action: 'add' | 'remove'): Rows {
++  if (action === 'add' && rows.tasks.length < 3) {
++    const id = Math.max(...rows.tasks.map(t => t.id)) + 1;
++    return {tasks:[...rows.tasks,{id,name:'',runs:'',manual:'',review:'',percent:'',extra:'',setup:'',ready:false}],active:id};
++  }
++  if (action === 'remove' && rows.tasks.length > 1) {
++    const tasks = rows.tasks.filter(t => t.id !== rows.active);
++    return {tasks, active:tasks[0].id};
++  }
++  return rows;
++}
++export function downloadWorksheet(tasks: Workflow[]) {
++  const note = 'First workflow worksheet | NasyrTech\nPlanning estimates from the entered assumptions\n\n'
++    + worksheetNote(tasks) + '\n\nWeekly time released = cases × (manual minutes − review minutes − exception rate × extra minutes).\n'
++    + 'Setup recovery in weeks = setup hours × 60 ÷ weekly minutes released.\n'
++    + 'Confirm the rule, name the exception owner and measure a pilot before rollout.\nhttps://www.nasyrtech.com/services/workflow-automation/#time-savings';
++  const url = URL.createObjectURL(new Blob([note], {type:'text/plain;charset=utf-8'}));
++  const link = document.createElement('a');
++  link.href = url; link.download = 'nasyrtech-workflow-worksheet.txt';
++  document.body.append(link); link.click(); link.remove();
++  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
++}
++
++// One description of the comparison for server HTML, React and parser-time DOM.
++// Strings are always text children, never parsed markup (including entered names).
++export function worksheetPreview<N>(tasks: Workflow[], el: (tag:string, cls:string|null, children:(N|string)[], key?:number)=>N) {
++  const results=tasks.map(task=>({task,result:assessWorkflow(task)}));
++  const pilot=results.filter(e=>e.task.ready && e.result && e.result.saved>0)
++    .sort((a,b)=>b.result!.saved-a.result!.saved || a.result!.weeks!-b.result!.weeks!)[0];
++  const label=(t:Workflow)=>t.name.trim() || 'Workflow '+t.id;
++  const cards=results.map(({task,result})=>el('div','worksheet-result',[
++    el('div','worksheet-result-name',[el('strong',null,[label(task)]),el('span',null,[result?workflowDecision(task,result.saved):'Inputs incomplete'])]),
++    ...(result ? [el('p','worksheet-figure',[duration(Math.abs(result.saved)),el('span',null,[result.saved<0?' added / week':' released / week'])]),
++      el('p','worksheet-calculation',[duration(result.current)+' today · '+duration(result.future)+' after automation',el('br',null,[]),'Setup recovery: '+setupRecovery(result.weeks)])]
++      : [el('p','worksheet-calculation',['Enter all six values. Cases must be whole numbers and the exception rate must be between 0 and 100%.'])]),
++  ],task.id));
++  const recommendation=pilot?['Pilot ',el('strong',null,[label(pilot.task)],0),' first. It has the largest estimated time saving among workflows with a rule and an owner.']:
++    ['Choose a pilot once a workflow saves time, has a repeatable rule and has an owner for exceptions.'];
++  return {cards,recommendation};
++}
++function paintColdPreview(section: Section, state: State) {
++  const dom=worksheetPreview<HTMLElement>(state.tasks,(tag,cls,children)=>{
++    const node=document.createElement(tag); if(cls) node.className=cls; node.append(...children); return node;
++  });
++  section.querySelector('.worksheet-estimates')?.replaceChildren(...dom.cards);
++  section.querySelector('.worksheet-recommendation')?.replaceChildren(...dom.recommendation);
++  section.querySelectorAll<HTMLInputElement>('.worksheet-fields input').forEach((input,i)=>{
++    if (input.value && !validField(fields[i].key,input.value)) input.setAttribute('aria-invalid','true');
++    else input.removeAttribute('aria-invalid');
++  });
++}
++export function editColdWorksheet(section: Section) {
++  if (section.__ntWorksheet?.live) return;
++  const state=prepareWorksheet(section);
++  state.tasks=readEditor(section,state); paintColdPreview(section,state);
++}
+ export function prepareWorksheet(section: Section) {
+   const state: State = section.__ntWorksheet ??= { id: crypto.randomUUID(), tasks: examples, active: 1, live: false };
+   const link = section.querySelector<HTMLAnchorElement>('.worksheet-actions a');
+   if (link && section.dataset.innerContact) {
+     const target = new URL(section.dataset.innerContact, location.origin);
+     const query = new URLSearchParams(location.search), market = query.get('market'), source = workflowCampaignSource(query);
+     if (market && section.dataset.worksheetMarkets?.split(' ').includes(market)) target.searchParams.set('market', market);
+     if (source) {
+@@ -34,28 +98,52 @@ export function readEditor(section: HTMLElement, state: State): Workflow[] {
+   const name = section.querySelector<HTMLInputElement>('.worksheet-name input');
+   const owner = section.querySelector<HTMLInputElement>('.worksheet-owner input');
+   if (name) edited.name = name.value;
+   if (owner) edited.ready = owner.checked;
+   const inputs = section.querySelectorAll<HTMLInputElement>('.worksheet-fields input');
+   fields.forEach(({key}, i) => { if (inputs[i]) edited[key] = inputs[i].value; });
+   return state.tasks.map(item => item === active ? edited : item);
+ }
+-export function selectColdWorkflow(section: Section, button: HTMLButtonElement) {
++export function handleColdWorksheetButton(section: Section, button: HTMLButtonElement) {
++  if (section.__ntWorksheet?.live) return false;
+   const state = prepareWorksheet(section);
+-  if (state.live) return;
+-  const buttons = [...section.querySelectorAll('.worksheet-picker button[aria-pressed]')];
+-  const at = buttons.indexOf(button);
+-  if (at < 0 || !state.tasks[at]) return;
+   state.tasks = readEditor(section, state);
+-  const task = state.tasks[at]; state.active = task.id;
+-  buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i === at)));
++  if (button.matches('.worksheet-actions button')) {
++    // Do not queue a measurement to send after consent or the controller changes.
++    downloadWorksheet(state.tasks); paintColdPreview(section,state); return true;
++  }
++  const picker = section.querySelector<HTMLElement>('.worksheet-picker')!;
++  const buttons = [...picker.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')];
++  const at = buttons.indexOf(button);
++  if (at >= 0) state.active = state.tasks[at].id;
++  else {
++    // Retain the real Add/Remove nodes (including the SVG) while out of the UI.
++    const controls = state.controls ??= {add:picker.querySelector<HTMLButtonElement>('button:not([aria-pressed])')!,remove:section.querySelector<HTMLButtonElement>('.worksheet-remove')!};
++    const action = button === controls.add ? 'add' : button === controls.remove ? 'remove' : null;
++    if (!action) return false;
++    const byId = new Map(state.tasks.map((t,i) => [t.id,buttons[i]]));
++    const next = changeWorksheetRows(state,action);
++    for (const [id,b] of byId) if (!next.tasks.some(t => t.id === id)) b.remove();
++    next.tasks.forEach((t,i) => {
++      const b = byId.get(t.id) ?? document.createElement('button');
++      b.type = 'button'; b.textContent = 'Workflow ' + (i+1); b.setAttribute('aria-pressed',String(t.id === next.active));
++      if (!b.parentNode) picker.insertBefore(b,controls.add.parentNode === picker ? controls.add : null);
++    });
++    if (next.tasks.length === 3) controls.add.remove(); else if (!controls.add.parentNode) picker.append(controls.add);
++    if (next.tasks.length === 1) controls.remove.remove(); else if (!controls.remove.parentNode) section.querySelector('.worksheet-editor')!.append(controls.remove);
++    state.tasks = next.tasks; state.active = next.active;
++  }
++  const task = state.tasks.find(t => t.id === state.active)!;
++  picker.querySelectorAll('button[aria-pressed]').forEach((b,i) => b.setAttribute('aria-pressed',String(state.tasks[i].id === task.id)));
+   section.querySelector<HTMLInputElement>('.worksheet-name input')!.value = task.name;
+   section.querySelector<HTMLInputElement>('.worksheet-owner input')!.checked = task.ready;
+   section.querySelectorAll<HTMLInputElement>('.worksheet-fields input').forEach((input,i) => { input.value = task[fields[i].key]; });
++  paintColdPreview(section,state);
++  return true;
+ }
+ export function saveWorksheet(section: Section, event: Event & {__ntWorksheetSaved?: boolean}) {
+   const state = prepareWorksheet(section);
+   if (!event.__ntWorksheetSaved) {
+     keepWorksheetForContact(state.id, 'First workflow worksheet\n' + worksheetNote(readEditor(section, state)));
+     event.__ntWorksheetSaved = true;
+   }
+   return state.id;
+diff --git a/src/astro/native/worksheet-start.ts b/src/astro/native/worksheet-start.ts
+index 62b5438..64cef80 100644
+--- a/src/astro/native/worksheet-start.ts
++++ b/src/astro/native/worksheet-start.ts
+@@ -1,24 +1,30 @@
+-import { prepareWorksheet, saveWorksheet, selectColdWorkflow } from './worksheet-handoff';
++import { editColdWorksheet, handleColdWorksheetButton, prepareWorksheet, saveWorksheet } from './worksheet-handoff';
+ import { keepWorksheetForContact, requestedWorksheet } from '../../workflow-worksheet';
+ 
+ const whenParsed = (fn: () => void) => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, {once:true}) : fn();
+ // An openerless tab does not inherit sessionStorage. Hand the already-saved
+ // note to that tab over an origin-scoped channel; never persist it in localStorage
+ // or include it in the URL. The original storage reader enforces its id/TTL/size.
+ function openChannel(id: string) {
+   try { return new BroadcastChannel('nt:worksheet:' + id); } catch { return undefined; }
+ }
+ if (location.pathname === '/services/workflow-automation/') {
+   let channel: BroadcastChannel | undefined;
++  document.addEventListener('input', e => {
++    const section = e.target instanceof HTMLInputElement && e.target.closest<HTMLElement>('#time-savings.workflow-worksheet');
++    if (section) editColdWorksheet(section);
++  }, true);
+   document.addEventListener('click', e => {
+-    const button = e.target instanceof Element && e.target.closest<HTMLButtonElement>('.worksheet-picker button[aria-pressed]');
++    const button = e.target instanceof Element && e.target.closest<HTMLButtonElement>('.worksheet-picker button, .worksheet-remove, .worksheet-actions button');
+     const section = button && button.closest<HTMLElement>('#time-savings.workflow-worksheet');
+-    if (section && button && !e.defaultPrevented) selectColdWorkflow(section, button);
++    // Consume only the button click actually handled here; React must not queue
++    // the same discrete event during hydration. Keys and links keep their defaults.
++    if (section && button && !e.defaultPrevented && handleColdWorksheetButton(section, button)) e.stopPropagation();
+   }, true);
+   const sync = () => { const section = document.querySelector<HTMLElement>('#time-savings.workflow-worksheet'); if (section) prepareWorksheet(section); };
+   // Parser-time capture: no dependency on module delivery / DOMContentLoaded. Never
+   // cancel, replay, redirect, or manufacture a click (Enter, context menu and auxclick stay native).
+   for (const event of ['focusin','pointerdown','contextmenu','click','auxclick','dragstart']) document.addEventListener(event, e => {
+     const link = e.target instanceof Element && e.target.closest('.worksheet-actions a');
+     const section = link && link.closest<HTMLElement>('#time-savings.workflow-worksheet');
+     if (!section) return;
+diff --git a/src/astro/project-navigation.ts b/src/astro/project-navigation.ts
+index 0fd02d0..fc29be3 100644
+--- a/src/astro/project-navigation.ts
++++ b/src/astro/project-navigation.ts
+@@ -1,28 +1,33 @@
+ import { campaignMedium, campaignSourceFor, isLaunchJourney, isRedesignJourney, launchCampaign, redesignCampaign, type CampaignSource, type CampaignTag } from '../../shared/workflow-campaign';
+ import { requestedMarket, withProjectMarket, type Market } from '../market-index';
+ 
+ export const projectRoute = /^\/(?:services|pricing|portfolio|case-studies|contact)\//;
++// A campaign article can be the origin of a project link, not a project destination.
++export const needsProjectLinkContext = (path: string) => projectRoute.test(path) ||
++  path === launchCampaign.articlePath || path === redesignCampaign.articlePath;
+ export const marketFromQuery = () => requestedMarket(new URLSearchParams(window.location.search));
+ export const redesignFromLocation = () => {
+   const {pathname, search} = window.location;
+   const query = new URLSearchParams(search);
+   if (isRedesignJourney(pathname, query)) return campaignSourceFor(query, redesignCampaign.name);
+ };
+ export const launchFromLocation = () => {
+   const {pathname, search} = window.location;
+   const query = new URLSearchParams(search);
+   if (isLaunchJourney(pathname, query)) return campaignSourceFor(query, launchCampaign.name);
+ };
+ export const marketChange = 'project-market-change';
+ 
+ export function projectLinkFromLocation(path: string) {
+   const launch=launchFromLocation();
+-  return projectLinkFor(path,marketFromQuery(),location.pathname,
++  const current=location.pathname;
++  // The original provider accepts a requested market only on project pages.
++  return projectLinkFor(path,projectRoute.test(current) ? marketFromQuery() : undefined,current,
+     launch ? {name:launchCampaign.name,source:launch} : redesignFromLocation());
+ }
+ 
+ export function projectLinkFor(path: string, market?: Market, currentPath?: string, campaign?: CampaignSource | CampaignTag) {
+   // Both sections share the live form. A fragment jump keeps its draft,
+   // selected package and city in the same document.
+   if (currentPath === '/contact/' && path.startsWith('/contact/#')) return path.slice(currentPath.length);
+   if (!projectRoute.test(path)) return path;
+diff --git a/src/astro/runtime/assistant.ts b/src/astro/runtime/assistant.ts
+index c3bed2d..1a76154 100644
+--- a/src/astro/runtime/assistant.ts
++++ b/src/astro/runtime/assistant.ts
+@@ -1,27 +1,54 @@
+ import { enhance } from './surface';
+-import { installPrivacyChoices } from '../native/privacy-controls';
+ 
+ const installed = new WeakSet<Element>();
+ 
++// This preflight only refuses work; the optional reader must still authorize the sender.
++function offerCounts(page: string) {
++  let choiceModule: Promise<typeof import('../../analytics-choice')> | undefined;
++  let started = false;
++  async function check() {
++    if (started) return;
++    try {
++      const browser = navigator as Navigator & {globalPrivacyControl?: boolean};
++      if (browser.globalPrivacyControl === true || browser.doNotTrack === '1' ||
++          window.__ntCountsWriteFailed || localStorage.getItem('nasyrtech-optional-counts') === 'off') return;
++      const {browserChoice} = await (choiceModule ??= import('../../analytics-choice'));
++      if (started || browserChoice() !== 'on') return;
++      started = true;
++      const {installSiteCounts} = await import('../../SiteAnalytics');
++      installSiteCounts(page); // Rechecks permission after the download.
++    } catch { /* Blocked preference or sender: omit counts, never retry an import. */ }
++  }
++  window.addEventListener('pageshow', check);
++  window.addEventListener('storage', check);
++  window.addEventListener('nt:optional-counts-change', check);
++  void check();
++}
++
+ export function installAssistant() {
+   const shell = document.querySelector('#root > [data-motion]');
+   if (!shell || installed.has(shell)) return;
+   installed.add(shell);
+ 
+   // The original intentionally renders no launcher in its static, pre-intro HTML.
+   // Keep the client root inside the same inert/aria-hidden shell as the original.
+   const slot = document.createElement('span');
+   shell.insertBefore(slot, shell.querySelector(':scope > #site-menu'));
+-  // Exclude the rendered legal/error document even if its static file is served under an alias.
+-  const kind = document.body.dataset.pageKind;
+-  const path = kind === 'not-found' ? '/404/' : kind === 'privacy' ? '/privacy-policy/' :
+-    kind === 'terms' ? '/terms-and-conditions/' : location.pathname.replace(/\/?$/, '/');
+   enhance(slot, async () => {
+-    const [{default: React}, {default: AssistantLauncher}, {SiteAnalytics}] = await Promise.all([
+-      import('react'), import('../../AssistantLauncher'), import('../../SiteAnalytics'),
++    const [{default: React}, {default: AssistantLauncher}] = await Promise.all([
++      import('react'), import('../../AssistantLauncher'),
+     ]);
+-    return ({intro}) => React.createElement(SiteAnalytics, {page: path, children: React.createElement(AssistantLauncher, {ready: !intro})});
++    return ({intro}) => React.createElement(AssistantLauncher, {ready: !intro});
+   }, 'now');
+ 
+-  if (kind === 'privacy') installPrivacyChoices();
++  const kind = document.body.dataset.pageKind;
++  if (kind === 'privacy') {
++    // The published controls have already bound in the parser. Standalone shells
++    // without that prelude can bind them independently of the launcher.
++    if (document.querySelector('#analytics .counts-settings:not([data-privacy-ready="true"])')) {
++      void import('../native/privacy-controls').then(m => m.installPrivacyChoices()).catch(() => {});
++    }
++  } else if (kind !== 'terms' && kind !== 'not-found') {
++    offerCounts(location.pathname.replace(/\/?$/, '/'));
++  }
+ }
+diff --git a/src/astro/runtime/inner-area-atlas.tsx b/src/astro/runtime/inner-area-atlas.tsx
+index 75c7cc3..be87f8c 100644
+--- a/src/astro/runtime/inner-area-atlas.tsx
++++ b/src/astro/runtime/inner-area-atlas.tsx
+@@ -2,60 +2,69 @@ import { useCallback, useEffect, useState } from 'react';
+ import { ArrowDown, ArrowUpRight, ArrowsOutCardinal, GlobeHemisphereWest, MapTrifold } from '@phosphor-icons/react';
+ import { AtlasViewport, type AtlasSelection } from '../../AtlasViewport';
+ import { coordinateLabel, type AtlasMode } from '../../location-cartography';
+ import { marketCoordinates, marketGeography, marketLabelOffsets, marketMapCities } from '../../market-geography';
+ import { AnimatedWords } from '../WordMotion';
+ import { PhysicsLink } from '../../PhysicsControl';
+ import { marketCountries, marketPath, markets } from '../../market-index';
+ 
+-export default function ServiceAreaAtlas() {
+-  const [mode, setMode] = useState<AtlasMode>('globe');
++const sourcePage = () => typeof document === 'undefined' ? null : document.querySelector<HTMLElement>('.service-area-page');
++const citationHref = (slug: string) => `https://www.geonames.org/${marketCoordinates[slug].geoname}/`;
++
++export default function ServiceAreaAtlas({ sourcePreview = false }: { sourcePreview?: boolean } = {}) {
++  const [mode, setMode] = useState<AtlasMode>(() => sourcePage()?.dataset.atlasMode === 'map' ? 'map' : 'globe');
+   const [globeAvailable, setGlobeAvailable] = useState(true);
+   const [selected, setSelected] = useState<AtlasSelection<string>>(() => {
+     // The source atlas is detached before the live tree is rendered. Its page
+     // survives the swap and carries only the visitor's most recent native choice.
+-    const city = typeof document !== 'undefined' && document.querySelector<HTMLElement>('.service-area-page')?.dataset.atlasCity;
++    const city = sourcePage()?.dataset.atlasCity;
+     return city && markets.some(item => item.slug === city) ? {id: city, visits: 1} : {id: 'toronto', visits: 0};
+   });
+   const select = useCallback((id: string) => setSelected(previous => ({id, visits: previous.visits + 1})), []);
+   const showFlatMap = useCallback(() => { setGlobeAvailable(false); setMode('map'); }, []);
+   const market = markets.find(item => item.slug === selected.id)!;
+   const point = marketCoordinates[market.slug];
+   useEffect(() => {
+-    if ((navigator as Navigator & {connection?: {saveData: boolean}}).connection?.saveData) setMode('map');
++    if (!sourcePage()?.dataset.atlasMode && (navigator as Navigator & {connection?: {saveData: boolean}}).connection?.saveData) setMode('map');
+   }, []);
+ 
++  const viewport = (kind: AtlasMode) => <AtlasViewport cities={marketMapCities} geography={marketGeography} offsets={marketLabelOffsets}
++    name="Service area" mode={kind} selected={selected} onSelect={select} onGlobeUnavailable={showFlatMap}/>;
++
+   return <section className="section locations-page locations-intro market-atlas-intro" aria-labelledby="service-atlas-title">
+     <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Service areas</span></nav>
+     <div className="atlas-board">
+       <div className="atlas-main">
+         <div className="atlas-copy"><h1 id="service-atlas-title"><AnimatedWords text="Services"/><br/> <em><AnimatedWords text="by city."/></em></h1>
+           <p>Find a project example for your city. Work with NasyrTech remotely on website design, automation, digital marketing or animation.</p>
+           <PhysicsLink className="atlas-address-cta" href="#markets"><ArrowDown size={18} weight="bold" aria-hidden="true"/>Find your city</PhysicsLink>
+         </div>
+         <div className="atlas-chart">
+           <div className="atlas-tools market-map-control" role="group" aria-label="Map view">
+-            <button type="button" disabled={!globeAvailable} aria-pressed={mode === 'globe'} onClick={() => setMode('globe')}><GlobeHemisphereWest size={17} aria-hidden="true"/>Globe</button>
+-            <button type="button" aria-pressed={mode === 'map'} onClick={() => setMode('map')}><MapTrifold size={17} aria-hidden="true"/>Flat map</button>
++            <button type="button" data-atlas-mode="globe" disabled={!globeAvailable} aria-pressed={mode === 'globe'} onClick={() => setMode('globe')}><GlobeHemisphereWest size={17} aria-hidden="true"/>Globe</button>
++            <button type="button" data-atlas-mode="map" aria-pressed={mode === 'map'} onClick={() => setMode('map')}><MapTrifold size={17} aria-hidden="true"/>Flat map</button>
+           </div>
+-          <AtlasViewport cities={marketMapCities} geography={marketGeography} offsets={marketLabelOffsets} name="Service area"
+-            mode={mode} selected={selected} onSelect={select} onGlobeUnavailable={showFlatMap}/>
++          {viewport(mode)}
++          {sourcePreview && <template data-atlas-alternate="">{viewport('map')}</template>}
+           <div className="atlas-chart-caption"><span className="market-map-control"><ArrowsOutCardinal size={15} aria-hidden="true"/>{mode === 'globe' ? 'Drag to rotate' : 'Select a city'}</span>
+-            <a className="atlas-point-source" href={'https://www.geonames.org/' + point.geoname + '/'}>{coordinateLabel(point)} <span>· GeoNames</span><span className="sr-only">, {market.city} coordinates</span></a>
++            <a className="atlas-point-source" href={citationHref(market.slug)}><span data-atlas-coordinates="">{coordinateLabel(point)}</span> <span>· GeoNames</span><span className="sr-only">, {market.city} coordinates</span></a>
+           </div>
+         </div>
+       </div>
+       <div className="market-atlas-index">
+         <div className="atlas-select-field market-map-control">
+           <label htmlFor="atlas-city">City guide</label>
+           <select id="atlas-city" value={selected.id} onChange={event => select(event.target.value)}>
+             {marketCountries.map(country => <optgroup key={country} label={country}>
+               {markets.filter(item => item.country === country).map(item => <option key={item.slug} value={item.slug}
+-                data-guide={marketPath(item.slug)} data-focus={item.focus}>{item.city}</option>)}
++                data-guide={marketPath(item.slug)} data-focus={item.focus}
++                data-coordinates={sourcePreview ? coordinateLabel(marketCoordinates[item.slug]) : undefined}
++                data-citation={sourcePreview ? citationHref(item.slug) : undefined}
++                data-marker={sourcePreview ? markets.indexOf(item) : undefined}>{item.city}</option>)}
+             </optgroup>)}
+           </select>
+         </div>
+         <div className="atlas-guide-preview">
+           <div aria-live="polite" aria-atomic="true"><span>{market.city} / {market.country}</span><strong>{market.focus}</strong></div>
+           <PhysicsLink className="atlas-guide-link" href={marketPath(market.slug)} aria-label={'Explore guide for ' + market.city}>Explore guide <ArrowUpRight size={19} aria-hidden="true"/></PhysicsLink>
+         </div>
+       </div>
+diff --git a/src/layouts/Site.astro b/src/layouts/Site.astro
+index 74cae30..b02dbc6 100644
+--- a/src/layouts/Site.astro
++++ b/src/layouts/Site.astro
+@@ -1,27 +1,27 @@
+ ---
+ import type { Page } from '../routes';
+ import { headFor, jsonLD, noscriptCSS } from '../../scripts/prerender.mjs';
+ import { renderSourceRoute } from '../astro/StaticRoute';
+-import { projectRoute } from '../astro/project-navigation';
++import { needsProjectLinkContext } from '../astro/project-navigation';
+ import { contextAsset } from '../../scripts/astro/context-asset.mjs';
+ import { uiPrelude } from '../../scripts/astro/ui-prelude.mjs';
+ import baseCSS from '../astro/common.css?url';
+ import innerCSS from '../astro/inner.css?url';
+ import assistantStyle from '../assistant-panel.css?url';
+ import archivo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+ interface Props { page: Page }
+ const {page} = Astro.props;
+ const head = headFor(page);
+ const earlyControls = ['home','about','services','service','offering','specialty','portfolio','case','contact'].includes(page.kind) ? await uiPrelude('cold-buttons') : '';
+ const earlyPrivacy = page.kind === 'privacy' ? await uiPrelude('privacy-start') : '';
+ const earlyWorksheet = page.path === '/services/workflow-automation/' || page.kind === 'contact' ? await uiPrelude('worksheet-start') : '';
+ const earlyAtlas = page.kind === 'service-areas' ? await uiPrelude('atlas-start') : '';
+-const nativeLinks = projectRoute.test(page.path) ? `/assets/${(await contextAsset()).name}` : undefined;
++const nativeLinks = needsProjectLinkContext(page.path) ? `/assets/${(await contextAsset()).name}` : undefined;
+ const { body, early } = renderSourceRoute(page, (await Astro.slots.render('default')) ?? '');
+ ---
+ <!doctype html>
+ <html lang="en">
+   <head>
+     <meta charset="UTF-8" />
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+diff --git a/src/worksheet-events.ts b/src/worksheet-events.ts
+new file mode 100644
+index 0000000..5108b29
+--- /dev/null
++++ b/src/worksheet-events.ts
+@@ -0,0 +1,16 @@
++import { useSyncExternalStore } from 'react';
++import type { AnalyticsEvent } from '../shared/site-analytics';
++import type { Choice } from './analytics-choice';
++
++// An editor can subscribe without starting measurement. No storage, transport,
++// sender import, or queue: actions before/without a controller are simply dropped.
++type Settings = {choice: Choice; choose: (enabled: boolean) => void; count: (event: AnalyticsEvent) => void};
++const idle: Settings = {choice: 'loading', choose: () => {}, count: () => {}};
++let current = idle;
++const listeners = new Set<() => void>();
++function subscribe(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; }
++export const useSiteCounts = () => useSyncExternalStore(subscribe, () => current, () => idle);
++export function publishSiteCounts(settings: Settings | null) {
++  current = settings ?? idle;
++  for (const notify of listeners) notify();
++}
+diff --git a/tests/astro/article_context.test.mjs b/tests/astro/article_context.test.mjs
+new file mode 100644
+index 0000000..469fecb
+--- /dev/null
++++ b/tests/astro/article_context.test.mjs
+@@ -0,0 +1,60 @@
++// Use the published HTML and its actual parser script. No system, provider or network requests.
++import {test} from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import path from 'node:path';
++import {fileURLToPath} from 'node:url';
++import {Script} from 'node:vm';
++import {JSDOM} from 'jsdom';
++
++const client=path.resolve(process.env.ASTRO_ARTICLE_CLIENT ?? fileURLToPath(new URL('../../dist/client/',import.meta.url)));
++const base='https://example.invalid';
++const articles=[
++  {slug:'regional-launch-checklist',name:'product_launch_checklist',offering:'go-to-market',service:'marketing-growth',label:'Discuss your project'},
++  {slug:'website-redesign-handover',name:'website_redesign_brief',offering:'website-design',service:'websites-ecommerce',label:'start a website redesign enquiry'},
++];
++function openArticle(slug, query){
++  const dir=path.join(client,'resources',slug);
++  const dom=new JSDOM(readFileSync(path.join(dir,'index.html'),'utf8'),{runScripts:'outside-only',url:`${base}/resources/${slug}/?${new URLSearchParams(query)}`});
++  const w=dom.window,d=w.document;
++  const scripts=[...d.querySelectorAll('script[data-project-link-context]')];
++  assert.ok(scripts.length<=1,'only one parser-time owner');
++  for(const s of scripts){
++    const loc=new URL(s.src); assert.equal(loc.origin,base); assert.match(loc.pathname,/^\/assets\/project-context-[a-f0-9]+\.js$/); assert.ok(d.head.contains(s));
++    new Script(readFileSync(path.join(client,loc.pathname.slice(1)),'utf8'),{filename:loc.pathname}).runInContext(dom.getInternalVMContext());
++  }
++  return {dom,d,w};
++}
++const tag=(s,c)=>({utm_source:s,utm_medium:'organic_social',utm_campaign:c});
++const params=a=>Object.fromEntries(new URL(a.href).searchParams);
++for(const a of articles){
++  test(a.slug+' preserves a genuine copyable native brief link before hydration',()=>{
++    const {dom,d,w}=openArticle(a.slug,{...tag('linkedin',a.name),market:'toronto'});
++    try{
++      const links=[...d.querySelectorAll('article a')];const cta=links.find(x=>x.textContent===a.label);assert.ok(cta,'actual published article CTA');
++      const expected={service:a.service,offering:a.offering,...tag('linkedin',a.name)};
++      for(const name of ['contextmenu','focusin','pointerdown','auxclick']){
++        const e=new w.Event(name,{bubbles:true,cancelable:true});cta.dispatchEvent(e);
++        assert.equal(e.defaultPrevented,false,'never intercept native navigation or copying');
++        assert.deepEqual(params(cta),expected,'actual native href at '+name);assert.equal(new URL(cta.href).hash,'#project-brief');
++      }
++      d.dispatchEvent(new w.Event('DOMContentLoaded'));w.dispatchEvent(new w.Event('pageshow'));
++      assert.deepEqual(params(cta),expected,'repeat sync does not duplicate/remove parameters');
++      if(a.offering==='website-design'){
++        const brief=links.find(x=>x.pathname==='/services/website-design/');assert.ok(brief);assert.deepEqual(params(brief),tag('linkedin',a.name));
++      }
++      for(const x of links.filter(x=>x.hasAttribute('download')||x.origin!==base||x.pathname.startsWith('/resources/')||x.pathname==='/services/go-to-market/'))assert.deepEqual(params(x),{},'do not tag unrelated links or attach article market: '+x.pathname);
++    }finally{dom.window.close();}
++  });
++  test(a.slug+' rejects unknown, mismatched or incomplete campaign tags',()=>{
++    const other=articles.find(x=>x!==a).name;
++    for(const q of [{},tag('private-contact-string',a.name),tag('linkedin',other),{...tag('linkedin',a.name),utm_medium:'email'}]){
++      const {d,dom,w}=openArticle(a.slug,{...q,market:'toronto'});
++      try{const cta=[...d.querySelectorAll('article a')].find(x=>x.textContent===a.label);cta.dispatchEvent(new w.Event('focusin',{bubbles:true}));assert.deepEqual(params(cta),{service:a.service,offering:a.offering});}finally{dom.window.close();}
++    }
++  });
++}
++test('unrelated editorial pages do not need a project-context download',()=>{
++  const {d,dom}=openArticle('sports-club-website-redesign',tag('linkedin','website_redesign_brief'));
++  try{assert.equal(d.querySelectorAll('script[data-project-link-context]').length,0);}finally{dom.window.close();}
++});
+diff --git a/tests/astro/atlas_cold.test.mjs b/tests/astro/atlas_cold.test.mjs
+new file mode 100644
+index 0000000..d41a47d
+--- /dev/null
++++ b/tests/astro/atlas_cold.test.mjs
+@@ -0,0 +1,117 @@
++// Offline differential fixture. Run the immutable original with real React handlers;
++// exercise the candidate's actual parser, route registration, surface and atlas leaf.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {execFileSync} from 'node:child_process';
++import {readFile,writeFile} from 'node:fs/promises';
++import Module from 'node:module';
++import path from 'node:path';
++import {fileURLToPath} from 'node:url';
++import {setImmediate as tick} from 'node:timers/promises';
++import {build} from 'esbuild';
++import {JSDOM, VirtualConsole} from 'jsdom';
++import {uiPrelude} from '../../scripts/astro/ui-prelude.mjs';
++
++const repo=fileURLToPath(new URL('../..',import.meta.url)), ref=path.resolve(repo,'../reference/92e3337');
++const baseline='06adced10e4757076c18c1a2188b5cf96fca56b5';
++const reviewed=process.env.ATLAS_COLD_BASELINE === baseline;
++if(process.env.ATLAS_COLD_BASELINE && !reviewed)throw Error('Unrecognized atlas baseline');
++const gitSource=rel=>execFileSync('git',['show',`${baseline}:${rel}`],{cwd:repo,encoding:'utf8'});
++const common={bundle:true,write:false,jsx:'automatic',logLevel:'silent',target:'es2022'};
++const nodeOpts={...common,platform:'node',format:'cjs',mainFields:['module','main'],nodePaths:[path.join(repo,'node_modules')],external:['react','react-dom','three','fabric','@react-three/fiber'],loader:{'.css':'empty'}};
++const shared=`import React from 'react';import Page from './src/ServiceAreasPage';import {renderToString} from 'react-dom/server';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';export {flushSync};export const html=()=>renderToString(<Page/>);export function mount(target){const r=createRoot(target);flushSync(()=>r.render(<Page/>));return ()=>r.unmount();}`;
++const plugins=[{name:'hold-real-atlas-import',setup(b){
++  b.onLoad({filter:/[/\\]runtime[/\\]surface-react\.tsx$/},async a=>{const s=await readFile(a.path,'utf8');return {contents:s.replace('return ()=>root.unmount();','const dispose=()=>root.unmount();globalThis.__atlasUnmounts.push(dispose);return dispose;'),loader:'tsx',resolveDir:path.dirname(a.path)};});
++  b.onLoad({filter:/[/\\]runtime[/\\]inner\.ts$/},async a=>{const s=await readFile(a.path,'utf8');const expr="import('./inner-area-atlas')";assert.ok(s.includes(expr));return {contents:s.replace(expr,`globalThis.__atlasLeaf(()=>${expr})`),loader:'ts',resolveDir:path.dirname(a.path)};});
++  if(reviewed)b.onLoad({filter:/[/\\](?:inner-area-atlas|ServiceAreasPage)\.tsx$/},a=>({contents:gitSource(path.relative(repo,a.path).replaceAll('\\','/')),loader:'tsx',resolveDir:path.dirname(a.path)}));
++}}];
++const [reference,candidate,prelude]=await Promise.all([
++  build({...nodeOpts,stdin:{contents:shared,resolveDir:ref,loader:'tsx'}}),
++  build({...nodeOpts,plugins,stdin:{contents:shared+`export const boot=()=>import('./src/astro/runtime/boot');`,resolveDir:repo,loader:'tsx'}}),
++  reviewed?build({...common,stdin:{contents:gitSource('src/astro/native/atlas-start.ts'),resolveDir:repo,loader:'ts'},format:'iife',platform:'browser'}).then(r=>r.outputFiles[0].text):uiPrelude('atlas-start')
++]);
++function load(output){const name=path.join(repo,'atlas-cold.in-memory.cjs'),m=new Module(name);m.filename=name;m.paths=Module._nodeModulePaths(repo);m._compile(output.outputFiles[0].text,name);return m.exports;}
++const html=load(candidate).html();
++function env(body){
++  const vc=new VirtualConsole(),errors=[];vc.on('jsdomError',e=>errors.push(e.message));
++  const dom=new JSDOM(`<body data-page-kind="service-areas"><main id="main">${body}</main></body>`,{url:'http://127.0.0.1/service-areas/',pretendToBeVisual:true,runScripts:'outside-only',virtualConsole:vc});
++  const w=dom.window;class Observer{observe(){} unobserve(){} disconnect(){}}
++  w.IntersectionObserver=w.ResizeObserver=Observer;w.matchMedia=q=>({matches:q.includes('prefers-reduced-motion'),addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});
++  const old=new Map();function expose(k,v){old.set(k,Object.getOwnPropertyDescriptor(globalThis,k));Object.defineProperty(globalThis,k,{configurable:true,writable:true,value:v});}
++  for(const k of ['window','document','location','navigator','Element','HTMLElement','SVGElement','Node','HTMLInputElement','HTMLSelectElement','HTMLTextAreaElement','MutationObserver','KeyboardEvent','MouseEvent','Event','ResizeObserver','IntersectionObserver','matchMedia','requestAnimationFrame','cancelAnimationFrame','getComputedStyle'])expose(k,/^(getComputed|requestAnimation|cancelAnimation)/.test(k)?w[k].bind(w):w[k]);
++  expose('fetch',()=>{throw Error('network forbidden in atlas fixture');});
++  const unmounts=[];expose('__atlasUnmounts',unmounts);
++  const gate=Promise.withResolvers();let entered=false;expose('__atlasLeaf',load=>{entered=true;return gate.promise.then(load);});
++  return {w,gate,entered:()=>entered,q:s=>w.document.querySelector(s),async close(){for(const unmount of unmounts)unmount();await tick();await tick();w.close();for(const [k,d] of old)if(d)Object.defineProperty(globalThis,k,d);else delete globalThis[k];assert.deepEqual(errors,[]);}};
++}
++const clean=s=>s.replace(/\s+/g,' ').trim();
++function view(s){const v=s.querySelector('.atlas-viewport');return {mode:v.dataset.mode,label:v.getAttribute('aria-label'),tab:v.getAttribute('tabindex'),flat:!!v.querySelector('.atlas-flat-land'),poster:!!v.querySelector('.atlas-poster'),pressed:[...s.querySelectorAll('.atlas-tools button')].map(b=>b.getAttribute('aria-pressed')),caption:clean(s.querySelector('.atlas-chart-caption .market-map-control').textContent)};}
++function city(s){const a=s.querySelector('.atlas-guide-link'),c=s.querySelector('.atlas-point-source');return {slug:s.querySelector('#atlas-city').value,href:a.getAttribute('href'),name:a.getAttribute('aria-label'),place:s.querySelector('[aria-live] span').textContent,focus:s.querySelector('[aria-live] strong').textContent,coordinates:clean(c.textContent),citation:c.getAttribute('href')};}
++async function until(check,msg){for(let i=0;i<100&&!check();i++)await tick();assert.ok(check(),msg);}
++const section='.market-atlas-intro';
++function select(w,s,id,event='change'){const field=s.querySelector('#atlas-city');field.value=id;field.dispatchEvent(new w.Event(event,{bubbles:true}));}
++// Derive the independent oracle by operating the ORIGINAL component, not by
++// computing the expected city links/mode from candidate code or fixture literals.
++const original=await (async()=>{const e=env(''), app=load(reference),unmount=app.mount(e.q('main'));try{
++  const s=e.q(section),globe=view(s),cities=new Map(),flat=s.querySelector('.atlas-tools button:last-child');
++  assert.equal(flat.disabled,false);app.flushSync(()=>flat.click());const map=view(s);
++  for(const o of s.querySelectorAll('#atlas-city option')){app.flushSync(()=>select(e.w,s,o.value));cities.set(o.value,city(s));}
++  return {globe,map,cities};
++}finally{unmount();await e.close();}})();
++const observations={original:{globe:original.globe,map:original.map,cities:Object.fromEntries(original.cities)},mode:{},cities:{}};
++test.after(async()=>{if(process.env.ATLAS_COLD_REPORT)await writeFile(process.env.ATLAS_COLD_REPORT,JSON.stringify(observations,null,2)+'\n');});
++test('original: actual enabled Flat map and city controls supply the independent oracle',()=>{
++  assert.equal(original.globe.mode,'globe');assert.equal(original.map.mode,'map');assert.deepEqual(original.map.pressed,['false','true']);assert.equal(original.cities.size,41);
++  assert.deepEqual([original.cities.get('dubai').href,original.cities.get('dubai').coordinates,original.cities.get('dubai').citation],['/service-areas/dubai/','25.08° N / 55.31° E · GeoNames, Dubai coordinates','https://www.geonames.org/292223/']);
++});
++function fixture(){const e=env(html),app=load(candidate);e.w.eval(prelude);const s=e.q(section),record=[];
++  const append=e.w.Node.prototype.appendChild;e.w.Node.prototype.appendChild=function(n){const r=append.call(this,n);if(n.matches?.(section)&&n.isConnected)record.push({view:view(n),city:city(n)});return r;};
++  return {...e,app,s,record,async start(){await app.boot();await until(e.entered,'atlas leaf was not reached');assert.equal(e.q(section),s);},async finish(){e.gate.resolve();await until(()=>e.q('[data-astro-surface="ready"] '+section),'real atlas was not mounted');assert.ok(record.length,'first connected React tree was not observed');return e.q(section);}};
++}
++for(const phase of ['preboot','leaf-held'])test(`${phase}: one native Flat map activation survives first render and focus without owning scroll keys`,async()=>{
++  const f=fixture();try{if(phase==='leaf-held')await f.start();const flat=f.s.querySelector('.atlas-tools button:last-child');assert.equal(flat.disabled,false);flat.focus();
++    for(const key of ['ArrowDown','ArrowUp','Home','End','PageDown','PageUp','Tab'])assert.ok(flat.dispatchEvent(new f.w.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true})),key);
++    flat.click();const immediate=view(f.s);if(phase==='preboot')await f.start();const live=await f.finish();await tick();
++    observations.mode[phase]={immediate,first:f.record[0].view,settled:view(live),focusRestored:f.w.document.activeElement===live.querySelector('.atlas-tools button:last-child')};
++    assert.deepEqual(f.record[0].view,original.map,'the first connected React tree must be the requested map');assert.deepEqual(view(live),original.map);assert.deepEqual(immediate,original.map,'the source must show the requested mode before the leaf resolves');assert.equal(f.w.document.activeElement,live.querySelector('.atlas-tools button:last-child'));
++    live.querySelector('.atlas-tools button:first-child').click();await until(()=>view(live).mode==='globe','warm Globe is still owned by React');
++  }finally{await f.close();}
++});
++for(const [phase,event,focused] of [['preboot','input','.atlas-guide-link'],['leaf-held','change','.atlas-point-source']])test(`${phase}: all 41 cities match original guide, accessible name, coordinates and untouched citation before adoption`,async()=>{
++  const f=fixture();try{if(phase==='leaf-held')await f.start();
++    const links=()=>[...f.w.document.querySelectorAll('#markets .directory-country li a')].map(a=>a.getAttribute('href'));
++    const directory=[...original.cities.values()].map(v=>v.href);assert.deepEqual(links(),directory);
++    const cold={};for(const id of ['dubai',...original.cities.keys(),'dubai']){select(f.w,f.s,id,event);cold[id]=city(f.s);assert.deepEqual(view(f.s),original.globe);}
++    const anchor=f.s.querySelector(focused);anchor.focus();assert.equal(f.w.document.activeElement,anchor);
++    if(phase==='preboot')await f.start();const live=await f.finish();observations.cities[phase]={cold,first:f.record[0].city,settled:city(live),focusRestored:f.w.document.activeElement===live.querySelector(focused)};
++    for(const [id,actual] of Object.entries(cold))assert.deepEqual(actual,original.cities.get(id),id);
++    assert.deepEqual(f.record[0].city,original.cities.get('dubai'));assert.deepEqual(city(live),original.cities.get('dubai'));assert.deepEqual(view(live),original.globe);assert.equal(f.w.document.activeElement,live.querySelector(focused));assert.deepEqual(links(),directory);
++    f.app.flushSync(()=>select(f.w,live,'sydney'));assert.deepEqual(city(live),original.cities.get('sydney'));
++  }finally{await f.close();}
++});
++test('mixed inputs: selected city and final requested mode travel together; focused map pin still addresses the same city',async()=>{
++  const f=fixture();try{const buttons=f.s.querySelectorAll('.atlas-tools button');buttons[1].click();buttons[0].click();await f.start();buttons[1].click();
++    const pin=f.s.querySelector('.atlas-pin[aria-label="Focus Dubai on the map"]');assert.ok(pin);pin.focus();pin.click();
++    assert.deepEqual(city(f.s),original.cities.get('dubai'));assert.equal(pin.getAttribute('aria-pressed'),'true');assert.deepEqual(view(f.s),original.map);
++    const live=await f.finish();assert.deepEqual(f.record[0],{city:original.cities.get('dubai'),view:original.map});assert.equal(f.w.document.activeElement,live.querySelector('.atlas-pin[aria-label="Focus Dubai on the map"]'));
++  }finally{await f.close();}
++});
++test('cold guide leaves plain, modified and middle activation native; no external citation is activated',async()=>{
++  const f=fixture();try{await f.start();select(f.w,f.s,'dubai');const guide=f.s.querySelector('.atlas-guide-link');
++    for(const [type,init] of [['click',{}],['click',{ctrlKey:true}],['click',{metaKey:true}],['auxclick',{button:1}]]){
++      let result;f.w.document.addEventListener(type,e=>{result=[e.defaultPrevented,e.target.getAttribute('href')];e.preventDefault();},{once:true});
++      guide.dispatchEvent(new f.w.MouseEvent(type,{bubbles:true,cancelable:true,...init}));assert.deepEqual(result,[false,original.cities.get('dubai').href]);
++    }
++  }finally{await f.close();}
++});
++test('every city survives its own first connected React render and focus handoff',async()=>{
++  const faults=[],rows={};let i=0;
++  for(const [id,expected] of original.cities){const f=fixture();try{
++    const held=i%2===0,map=i%3!==0,selector=['#atlas-city','.atlas-guide-link','.atlas-point-source'][i%3];
++    if(held)await f.start();select(f.w,f.s,id,held?'change':'input');if(map)f.s.querySelector('.atlas-tools button:last-child').click();f.s.querySelector(selector).focus();
++    if(!held)await f.start();const live=await f.finish(),first=f.record[0],actual=city(live),mode=map?'map':'globe';
++    const row=rows[id]={first:first.city,mode:first.view.mode,focus:selector,focusRestored:f.w.document.activeElement===live.querySelector(selector)};
++    try{assert.deepEqual(first.city,expected);assert.deepEqual(actual,expected);assert.equal(first.view.mode,mode);assert.equal(view(live).mode,mode);assert.equal(row.focusRestored,true);}catch{faults.push(id);}
++  }finally{await f.close();}i++;}
++  observations.firstByCity=rows;assert.deepEqual(faults,[],'first-render state/focus diverged from the original for these cities');
++});
+diff --git a/tests/astro/atlas_first_action.py b/tests/astro/atlas_first_action.py
+index 16de1de..e06170f 100644
+--- a/tests/astro/atlas_first_action.py
++++ b/tests/astro/atlas_first_action.py
+@@ -5,18 +5,23 @@ from urllib.parse import urlsplit
+ from playwright.async_api import async_playwright
+ from review_browser_support import ROOT, CHROME_ARGS, browser_lock
+ 
+ # Only Playwright fulfillment exists; Chrome's resolver maps every host to NOTFOUND.
+ ORIGIN = 'http://atlas.invalid'
+ AREAS = '/service-areas/'
+ LINK = '.market-atlas-intro .atlas-guide-link'
+ DIRECTORY = '#markets .directory-country li a'
++SCENARIOS = ('preboot-flat', 'leaf-flat', 'new-tab', 'ordinary', 'middle', 'no-js')
++CITY_STATE = r'''s=>({slug:s.querySelector('select').value, href:s.querySelector('.atlas-guide-link').getAttribute('href'),
++  name:s.querySelector('.atlas-guide-link').getAttribute('aria-label'), place:s.querySelector('[aria-live] span').textContent,
++  focus:s.querySelector('[aria-live] strong').textContent, coordinates:s.querySelector('.atlas-point-source').textContent.replace(/\s+/g,' ').trim(),
++  citation:s.querySelector('.atlas-point-source').getAttribute('href')})'''
+ 
+-async def run(chrome, fixture):
++async def run(chrome, fixture, scenarios):
+     expected = {m['slug']: m for m in fixture['expected']}
+     all_links = [m['href'] for m in expected.values()]
+     assert len(set(all_links)) == len(all_links) == 41
+     async with async_playwright() as pw:
+         browser = await pw.chromium.launch(executable_path=chrome, args=[*CHROME_ARGS,'--disable-gpu-shader-disk-cache','--disk-cache-size=1'])
+         try:
+             async def scenario(action):
+                 js = action != 'no-js'
+@@ -25,51 +30,75 @@ async def run(chrome, fixture):
+                 held, release = asyncio.Event(), asyncio.Event()
+                 denied, errors, documents = [], [], []
+                 ctx.on('request', lambda req: documents.append(req.url) if req.is_navigation_request() else None)
+                 async def serve(route):
+                     req = route.request; u = urlsplit(req.url)
+                     if (u.scheme+'://'+u.netloc != ORIGIN or req.method != 'GET'):
+                         denied.append(req.url); return await route.abort()
+                     if req.resource_type == 'document' and u.path in fixture['pages']:
+-                        html = '<!doctype html><body data-page-kind="service-areas"><main id="main">'+fixture['pages'][u.path]+'</main>'
++                        html = '<!doctype html><head><style>'+fixture['css']+'</style></head><body data-page-kind="service-areas"><main id="main">'+fixture['pages'][u.path]+'</main>'
+                         if u.path == AREAS:
+                             html += '<script>'+fixture['prelude']+'</script><script type="module" src="/__atlas/entry.js"></script>'
+                         return await route.fulfill(body=html+'</body>', content_type='text/html; charset=utf-8')
+                     if u.path.startswith('/__atlas/'):
+                         name = u.path.split('/')[-1]
+-                        if name == fixture['leaf']:
++                        if name == ('entry.js' if action == 'preboot-flat' else fixture['leaf']):
+                             held.set(); await release.wait()
+                         return await route.fulfill(body=fixture['assets'][name], content_type='text/javascript')
++                    if u.path == '/images/locations/world-land.svg':
++                        return await route.fulfill(path=ROOT/'public/images/locations/world-land.svg', content_type='image/svg+xml')
+                     if req.resource_type in ('image','font','media'):
+                         return await route.fulfill(status=204)
+                     denied.append(u.path); await route.abort()
+                 await ctx.route('**/*', serve)
+                 await ctx.route_web_socket('**/*',lambda ws: ws.close())
+                 page = await ctx.new_page()
+                 page.on('pageerror',lambda e: errors.append(str(e)))
+                 link = page.locator(LINK)
+                 async def state(slug):
+                     m=expected[slug]
+-                    actual=await page.locator('.market-atlas-intro').evaluate('''s=>({
+-                      slug:s.querySelector('select').value, href:s.querySelector('.atlas-guide-link').getAttribute('href'),
+-                      name:s.querySelector('.atlas-guide-link').getAttribute('aria-label'),
+-                      place:s.querySelector('[aria-live] span').textContent,focus:s.querySelector('[aria-live] strong').textContent})''')
++                    actual=await page.locator('.market-atlas-intro').evaluate(CITY_STATE)
+                     assert actual==m, (action,actual,m)
+                 async def directory():
+                     assert await page.locator(DIRECTORY).evaluate_all("els=>els.map(a=>a.getAttribute('href'))") == all_links
+                 try:
+-                    await page.goto(ORIGIN+AREAS,wait_until='domcontentloaded'); await directory()
++                    await page.goto(ORIGIN+AREAS,wait_until='commit' if action=='preboot-flat' else 'domcontentloaded')
++                    if action=='preboot-flat': await page.wait_for_function("document.readyState !== 'loading'")
++                    await directory()
+                     if not js:
+                         assert not await page.locator('#atlas-city').is_visible(); assert await link.is_visible()
+                         await state('toronto')
+                         await page.locator(DIRECTORY+'[href="'+expected['dubai']['href']+'"]').click()
+                         assert page.url==ORIGIN+expected['dubai']['href']; return
+                     await asyncio.wait_for(held.wait(),5)
+                     assert not await page.locator('[data-astro-surface] .market-atlas-intro').count()
++                    if action in ('preboot-flat','leaf-flat'):
++                        flat=page.get_by_role('button',name='Flat map',exact=True)
++                        assert await flat.is_enabled()
++                        await flat.focus(); await page.evaluate("window.atlasScrollKeys=[];document.addEventListener('keydown',e=>atlasScrollKeys.push([e.key,e.defaultPrevented]))")
++                        for key in ('ArrowDown','Home','End'): await page.keyboard.press(key)
++                        assert await page.evaluate('atlasScrollKeys')==[[k,False] for k in ('ArrowDown','Home','End')]
++                        if action=='preboot-flat': await flat.click()
++                        else: await flat.press('Space')
++                        viewport=page.locator('.market-atlas-intro .atlas-viewport')
++                        assert await viewport.get_attribute('data-mode')=='map' and await flat.get_attribute('aria-pressed')=='true'
++                        assert await viewport.get_attribute('data-ready')=='false' and await viewport.locator('.atlas-flat-land').count()==1
++                        await page.select_option('#atlas-city','dubai');await state('dubai')
++                        focused=page.locator('.atlas-point-source') if action=='preboot-flat' else flat
++                        await focused.focus()  # deliberately never navigate the external citation
++                        await page.evaluate('''() => {window.firstAtlas=[];const state='''+CITY_STATE+''';const append=Node.prototype.appendChild;
++                          Node.prototype.appendChild=function(n){const r=append.call(this,n);if(n.matches?.('.market-atlas-intro')&&n.isConnected) firstAtlas.push([n.querySelector('.atlas-viewport').dataset.mode,state(n)]);return r;};}''')
++                        release.set()
++                        await page.locator('[data-astro-surface="ready"] .market-atlas-intro').wait_for()
++                        assert await page.evaluate('firstAtlas')==[['map',expected['dubai']]]
++                        assert await focused.evaluate('el=>el===document.activeElement');await state('dubai')
++                        await viewport.scroll_into_view_if_needed();await page.wait_for_function('''()=>document.querySelector('.market-atlas-intro .atlas-viewport[data-mode="map"][data-ready="true"] canvas')!==null''')
++                        assert await viewport.locator('canvas').evaluate('''c=>{const b=c.getContext('2d');return b&&c.width>1&&c.height>1&&b.getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)}'''), 'real Fabric canvas must draw'
++                        return
+                     await page.select_option('#atlas-city','dubai')
+                     if action=='ordinary':
+                         await link.click(); assert page.url==ORIGIN+expected['dubai']['href']
+                         assert 'Dubai' in await page.locator('h1').inner_text(); return
+                     async with ctx.expect_page() as opened:
+                         if action=='middle': await link.click(button='middle')
+                         else: await link.click(modifiers=['ControlOrMeta'])
+                     tab=await opened.value; await tab.wait_for_load_state('domcontentloaded')
+@@ -97,20 +126,22 @@ async def run(chrome, fixture):
+                     await link.focus(); release.set()
+                     await page.locator('[data-astro-surface="ready"] .market-atlas-intro').wait_for(); await state('dubai')
+                     history=await page.evaluate('firstGuideMounts'); assert history and set(history)=={expected['dubai']['href']},history
+                     assert await link.evaluate('a=>document.activeElement===a')
+                     await page.select_option('#atlas-city','sydney'); await state('sydney'); await directory()
+                 finally:
+                     release.set(); await ctx.close()
+                     assert not denied and not errors,(action,denied,errors)
+-            for action in ('new-tab','ordinary','middle','no-js'):
++            for action in scenarios:
+                 await scenario(action); print(action+': passed',flush=True)
+         finally: await browser.close()
+ 
+ if __name__=='__main__':
+     args=argparse.ArgumentParser(description=__doc__)
+     args.add_argument('--chrome',default='C:/Program Files/Google/Chrome/Application/chrome.exe')
+     args.add_argument('--lock',type=Path,default=ROOT.parent/'evidence/astra-r2/browser-lab.lock')
+     args.add_argument('--reviewed',action='store_true',help='negative control: use the 3c86c35 atlas and its missing prelude in memory')
++    args.add_argument('--baseline-06adced',action='store_true',help='replay the independently reviewed atlas and parser in memory')
++    args.add_argument('--scenario',choices=SCENARIOS,action='append',help='limit replay to named scenarios (repeatable)')
+     a=args.parse_args()
+-    f=json.loads(subprocess.check_output(['node','tests/astro/atlas_first_fixture.mjs']+(['--reviewed'] if a.reviewed else []),cwd=ROOT))
+-    with browser_lock(a.lock,timeout=25): asyncio.run(run(a.chrome,f))
++    f=json.loads(subprocess.check_output(['node','tests/astro/atlas_first_fixture.mjs']+(['--reviewed'] if a.reviewed else [])+(['--baseline-06adced'] if a.baseline_06adced else []),cwd=ROOT))
++    with browser_lock(a.lock,timeout=25): asyncio.run(run(a.chrome,f,a.scenario or SCENARIOS))
+diff --git a/tests/astro/atlas_first_fixture.mjs b/tests/astro/atlas_first_fixture.mjs
+index d298702..555b452 100644
+--- a/tests/astro/atlas_first_fixture.mjs
++++ b/tests/astro/atlas_first_fixture.mjs
+@@ -1,32 +1,37 @@
+ // Compile the real route, split installer/atlas/renderer and read-only reference in memory.
+ import assert from 'node:assert/strict';
+ import { execFileSync } from 'node:child_process';
++import { readFile } from 'node:fs/promises';
+ import { createRequire } from 'node:module';
+ import { compileFunction } from 'node:vm';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { build } from 'esbuild';
+ import { uiPrelude } from '../../scripts/astro/ui-prelude.mjs';
+ 
+ const repo=fileURLToPath(new URL('../../',import.meta.url));
+ const ref=path.resolve(repo,'../reference/92e3337');
+ const reviewed=process.argv.includes('--reviewed');
+-const oldAtlas=reviewed && execFileSync('git',['show','3c86c359a943b0aaedd5ce59b186818ca914fb12:src/astro/runtime/inner-area-atlas.tsx'],{cwd:repo,encoding:'utf8'});
+-const plugins=reviewed?[{name:'reviewed-atlas',setup(b){b.onLoad({filter:/[\\/]inner-area-atlas\.tsx$/},args=>({contents:oldAtlas,loader:'tsx',resolveDir:path.dirname(args.path)}));}}]:[];
++const coldReviewed=process.argv.includes('--baseline-06adced');
++assert.ok(!(reviewed && coldReviewed),'choose one historical baseline');
++const old=reviewed?'3c86c359a943b0aaedd5ce59b186818ca914fb12':coldReviewed?'06adced10e4757076c18c1a2188b5cf96fca56b5':null;
++const originalFile=rel=>execFileSync('git',['show',`${old}:${rel}`],{cwd:repo,encoding:'utf8'});
++const plugins=old?[{name:'reviewed-atlas',setup(b){b.onLoad({filter:/[\\/](?:ServiceAreasPage|inner-area-atlas)\.tsx$/},a=>({contents:originalFile(path.relative(repo,a.path).replaceAll('\\','/')),loader:'tsx',resolveDir:path.dirname(a.path)}));}}]:[];
+ const common={bundle:true,write:false,jsx:'automatic',target:'es2022',logLevel:'silent',plugins,loader:{'.css':'empty'},define:{'process.env.NODE_ENV':'"production"'}};
+ async function nodeSource(contents,resolveDir){
+   const r=await build({...common,stdin:{contents,resolveDir,loader:'tsx'},platform:'node',format:'cjs',mainFields:['module','main'],external:['react','react-dom','three','fabric','@react-three/fiber']});
+   const m={exports:{}};compileFunction(r.outputFiles[0].text,['module','exports','require'])(m,m.exports,createRequire(import.meta.url));return m.exports;
+ }
+-const {expected}=await nodeSource(`import {markets,marketCountries,marketPath} from './src/market-index';
+-export const expected=marketCountries.flatMap(country=>markets.filter(m=>m.country===country).map(m=>({slug:m.slug,href:marketPath(m.slug),name:'Explore guide for '+m.city,place:m.city+' / '+country,focus:m.focus})));`,ref);
++const {expected}=await nodeSource(`import {markets,marketCountries,marketPath} from './src/market-index';import {marketCoordinates} from './src/market-geography';import {coordinateLabel} from './src/location-cartography';
++export const expected=marketCountries.flatMap(country=>markets.filter(m=>m.country===country).map(m=>({slug:m.slug,href:marketPath(m.slug),name:'Explore guide for '+m.city,place:m.city+' / '+country,focus:m.focus,coordinates:(coordinateLabel(marketCoordinates[m.slug])+' · GeoNames, '+m.city+' coordinates').replace(/\\s+/g,' '),citation:'https://www.geonames.org/'+marketCoordinates[m.slug].geoname+'/'})));`,ref);
+ const {render}=await nodeSource(`import {renderToString} from 'react-dom/server';import {resolvePage} from './src/routes';import InnerPages from './src/InnerPages';import {MotionEnabled} from './src/astro/MotionPreference';
+ export function render(path){return renderToString(<MotionEnabled.Provider value={false}><InnerPages page={resolvePage(path)} ready/></MotionEnabled.Provider>)}`,repo);
+ const route='/service-areas/',pages=Object.fromEntries([route,route+'dubai/',route+'toronto/'].map(p=>[p,render(p)]));
+-const split=await build({...common,absWorkingDir:repo,stdin:{contents:`import {initState} from './src/astro/runtime/state';import {installInner} from './src/astro/runtime/inner';initState();installInner();`,resolveDir:repo,sourcefile:'entry.ts'},platform:'browser',format:'esm',splitting:true,minify:true,metafile:true,outdir:'in-memory',entryNames:'entry',chunkNames:'[name]-[hash]'});
++const split=await build({...common,absWorkingDir:repo,stdin:{contents:`import './src/astro/runtime/boot';`,resolveDir:repo,sourcefile:'entry.ts'},platform:'browser',format:'esm',splitting:true,minify:true,metafile:true,outdir:'in-memory',entryNames:'entry',chunkNames:'[name]-[hash]'});
+ const assets=Object.fromEntries(split.outputFiles.map(f=>[path.basename(f.path),f.text]));
+ const leaf=Object.entries(split.metafile.outputs).filter(([,v])=>v.entryPoint==='src/astro/runtime/inner-area-atlas.tsx').map(([p])=>path.basename(p));
+ assert.equal(leaf.length,1,'hold the atlas component itself, not the globe renderer');
+ // The reviewed candidate has no parser-time entry: exercise that behavior, not a missing-file exception.
+-const prelude=reviewed?'':await uiPrelude('atlas-start');
+-process.stdout.write(JSON.stringify({pages,assets,leaf:leaf[0],prelude,expected}));
++const prelude=reviewed?'':coldReviewed?(await build({...common,stdin:{contents:originalFile('src/astro/native/atlas-start.ts'),resolveDir:repo,loader:'ts'},format:'iife',platform:'browser',minify:true})).outputFiles[0].text:await uiPrelude('atlas-start');
++const css=(await Promise.all(['locations.css','service-areas.css'].map(f=>readFile(path.join(repo,'src',f),'utf8')))).join('\n');
++process.stdout.write(JSON.stringify({pages,assets,leaf:leaf[0],prelude,expected,css}));
+diff --git a/tests/astro/motion_assistant_optional_counts.test.mjs b/tests/astro/motion_assistant_optional_counts.test.mjs
+new file mode 100644
+index 0000000..2eb3aeb
+--- /dev/null
++++ b/tests/astro/motion_assistant_optional_counts.test.mjs
+@@ -0,0 +1,131 @@
++// No HTTP, browser, listener, dist or API service. Exercise the actual optional modules,
++// boot, launcher/panel and editor in independent JS realms; throw at actual module evaluation.
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import path from 'node:path';
++import {readFile} from 'node:fs/promises';
++import {fileURLToPath} from 'node:url';
++import {setTimeout as delay} from 'node:timers/promises';
++import {build} from 'esbuild';
++import {JSDOM} from 'jsdom';
++
++const root=fileURLToPath(new URL('../../',import.meta.url));
++const key='nasyrtech-optional-counts', worksheet='/services/workflow-automation/';
++const fragments=JSON.parse(await readFile(path.join(root,'tests/astro/motion_assistant_fragments.json'),'utf8'));
++const harness={name:'fail-optional-module-at-load',setup(b){
++  b.onLoad({filter:/[/\\](?:SiteAnalytics\.tsx|analytics-choice\.ts)$/},async({path:file})=>({
++    loader:file.endsWith('tsx')?'tsx':'ts',resolveDir:path.dirname(file),
++    contents:`globalThis.checkOptional(${JSON.stringify(path.basename(file))});\n`+await readFile(file,'utf8')
++  }));
++}};
++let inputGraph;
++async function compile(contents,capture=false){const output=await build({metafile:capture,stdin:{contents,resolveDir:root,loader:'tsx'},absWorkingDir:root,
++  bundle:true,write:false,format:'iife',globalName:'fixture',platform:'browser',jsx:'automatic',loader:{'.css':'empty'},
++  alias:{react:path.join(root,'node_modules/react'),'react-dom':path.join(root,'node_modules/react-dom')},
++  define:{'process.env.NODE_ENV':'"production"'},plugins:[harness],logLevel:'silent'});if(capture)inputGraph=output.metafile.inputs;return output.outputFiles[0].text;}
++const candidate=await compile(`import React from 'react';import {createRoot} from 'react-dom/client';
++  export const boot=()=>import('./src/astro/runtime/boot');
++  export async function editor(){const {default:WorkflowWorksheet}=await import('./src/astro/WorksheetIsland');createRoot(document.querySelector('#editor')).render(<WorkflowWorksheet contact="/contact/"/>);}`,true);
++const original=await compile(`import React from 'react';import {createRoot} from 'react-dom/client';import Launcher from '../reference/92e3337/src/AssistantLauncher';
++  import {SiteAnalytics,AnalyticsChoices} from '../reference/92e3337/src/SiteAnalytics';import {WorkflowWorksheet} from '../reference/92e3337/src/WorkflowWorksheet';
++  export function boot(){createRoot(document.querySelector('#editor')).render(<SiteAnalytics page={location.pathname}><Launcher ready/>{location.pathname==='/privacy-policy/'?<AnalyticsChoices/>:<WorkflowWorksheet contact="/contact/"/>}</SiteAnalytics>);}`);
++const privacyPrelude=(await import('../../scripts/astro/ui-prelude.mjs')).uiPrelude;
++const parser=await privacyPrelude('privacy-start');
++async function until(check,label){for(let i=0;i<100;i++){if(check())return;await delay(5);}assert.ok(check(),label);}
++function realm(t,{source=candidate,deny=[],saved,signal,pathname=worksheet,kind='specialty',sinkFails=false,session={},localReadonly=false,sessionReadonly=false,privacy=false,hidden=false}={}){
++  const dom=new JSDOM(`<body data-page-kind="${kind}"><div id="root"><div data-motion="off"><main><div id="editor"></div>${privacy?`<section id="analytics">${fragments.privacy}</section>`:''}</main><footer class="studio-footer"><nav aria-label="Studio actions"><button>Enable motion</button></nav></footer><dialog id="site-menu"></dialog></div></div></body>`,{url:'http://127.0.0.1'+pathname,runScripts:'outside-only',pretendToBeVisual:true});
++  const w=dom.window,d=w.document,seen=[],requests=[],refused=[];t.after(()=>w.close());
++  w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;w.matchMedia=()=>({matches:true,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});
++  w.ResizeObserver=w.IntersectionObserver=class{observe(){}unobserve(){}disconnect(){}};
++  w.sessionStorage.setItem('nt-assistant-greeting','seen');w.sessionStorage.setItem('nasyrtech-intro-3d-seen','true');w.localStorage.setItem('nasyrtech-motion','off');
++  if(saved)w.localStorage.setItem(key,saved);for(const [k,v] of Object.entries(session))w.sessionStorage.setItem(k,v);
++  if(signal)Object.defineProperty(w.navigator,signal,{value:signal==='doNotTrack'?'1':true});
++  const set=w.Storage.prototype.setItem;w.Storage.prototype.setItem=function(k,v){if((this===w.localStorage&&localReadonly)||(this===w.sessionStorage&&sessionReadonly))throw Error('read-only storage');return set.call(this,k,v);};
++  if(hidden)Object.defineProperty(d,'visibilityState',{configurable:true,value:'hidden'});
++  w.checkOptional=name=>{seen.push(name);if(deny.includes(name)){refused.push(name);throw Error('visitor blocked '+name);}};
++  w.fetch=async(url,init)=>{requests.push([url,init]);if(url==='/api/site-count'&&!sinkFails)return {ok:true,status:204};throw TypeError('request blocked in memory');};
++  w.URL.createObjectURL=()=>'blob:local-fixture';w.URL.revokeObjectURL=()=>{};
++  let downloads=0;w.HTMLAnchorElement.prototype.click=function(){if(this.download)downloads++;};
++  w.HTMLElement.prototype.getBoundingClientRect=function(){return {top:0,bottom:100,height:100,left:0,width:200,right:200};};
++  w.eval(source);if(privacy)w.eval(parser);
++  return {w,d,api:w.fixture,q:s=>d.querySelector(s),seen,refused,downloads:()=>downloads,requests,counts:()=>requests.filter(([u])=>u==='/api/site-count').map(([,i])=>JSON.parse(i.body))};
++}
++for(const blocked of ['analytics-choice.ts','SiteAnalytics.tsx'])test('real boot, launcher and worksheet survive rejected '+blocked,async t=>{
++  const f=realm(t,{deny:[blocked],saved:'on'});
++  await assert.doesNotReject(()=>f.api.boot(),'optional refusal prevented site entry');
++  await until(()=>f.q('.nt-launcher'),'optional refusal prevented the real launcher');
++  const motion=f.q('footer button');motion.click();assert.equal(f.q('[data-motion]').dataset.motion,'on');motion.click();assert.equal(f.q('[data-motion]').dataset.motion,'off');
++  await assert.doesNotReject(()=>f.api.editor(),'optional refusal prevented the real editor');
++  await until(()=>f.q('.worksheet-picker button[aria-label]'),'editor did not mount');
++  f.q('.worksheet-picker button[aria-label]').click();await until(()=>f.d.querySelectorAll('.worksheet-result').length===3,'original Add did not run');
++  f.q('.worksheet-actions button').click();assert.equal(f.downloads(),1);
++  f.q('.nt-launcher').click();await until(()=>f.q('.nt-panel-header'),'original assistant panel did not mount');
++  assert.ok(f.q('#nt-chat-message'),'real panel composer is missing');assert.match(f.q('.nt-panel-header').textContent,/NasyrTech/);
++  for(const e of ['pageshow','storage','nt:optional-counts-change'])f.w.dispatchEvent(new f.w.Event(e));await delay(15);
++  assert.deepEqual(f.refused,[blocked],'optional rejection must be observed exactly once');assert.deepEqual(f.counts(),[]);
++});
++for(const [label,opts] of [['saved Off',{saved:'off'}],['GPC',{signal:'globalPrivacyControl',saved:'on'}],['DNT',{signal:'doNotTrack',saved:'on'}]])test(label+' does not evaluate the measurement sender',async t=>{
++  const f=realm(t,opts);await f.api.boot();await f.api.editor();await until(()=>f.q('.nt-launcher')&&f.q('.worksheet-result'),'UI did not mount');
++  assert.deepEqual(f.seen,[],`optional module evaluated for ${label}`);assert.deepEqual(f.counts(),[]);
++});
++for(const [name,source] of [['original',original],['candidate',candidate]])test(name+': failed local opt-out on privacy followed by a fresh document',async t=>{
++  const first=realm(t,{source,pathname:'/privacy-policy/',kind:'privacy',saved:'on',privacy:source===candidate,localReadonly:true});
++  if(source===original)await first.api.boot();
++  await until(()=>first.q('.counts-actions button:last-child:not(:disabled)'),'no working privacy preference');
++  first.q('.counts-actions button:last-child').click();await until(()=>/prevents us from saving/.test(first.q('.counts-settings').textContent),'missing failure explanation');
++  assert.equal(first.w.localStorage.getItem(key),'on');assert.deepEqual(first.counts(),[]);
++  const next=realm(t,{source,pathname:'/about/',kind:'about',saved:'on',session:{...first.w.sessionStorage},localReadonly:true});
++  await next.api.boot();await until(()=>next.q('.nt-launcher'),'fresh document did not mount');await delay(25);
++  assert.equal(next.counts().length,source===original?1:0,'stale local On won over the failed opt-out in the next document');
++});
++for(const [name,source] of [['original',original],['candidate',candidate]])test(name+': visible worksheet counts original events once; rejected POST never replays',async t=>{
++  const f=realm(t,{source,saved:'on',sinkFails:true,hidden:true});await f.api.boot();if(source===candidate)await f.api.editor();
++  await until(()=>f.q('.nt-launcher')&&f.q('.worksheet-actions button'),'UI did not mount');assert.deepEqual(f.counts(),[],'hidden page sent');
++  Object.defineProperty(f.d,'visibilityState',{value:'visible',configurable:true});f.d.dispatchEvent(new f.w.Event('visibilitychange'));
++  await until(()=>f.counts().some(x=>x.event==='page_open'),'original endpoint not exercised');
++  f.q('.worksheet-actions button').click();f.q('.worksheet-actions button').click();f.d.dispatchEvent(new f.w.Event('visibilitychange'));f.w.dispatchEvent(new f.w.Event('pageshow'));await delay(20);
++  assert.equal(f.downloads(),2);assert.equal(f.counts().filter(x=>x.event==='page_open').length,1);assert.equal(new Set(f.counts().map(v=>v.event)).size,f.counts().length);
++  for(const [url,i] of f.requests){assert.equal(url,'/api/site-count');assert.deepEqual([i.method,i.mode,i.credentials,i.referrerPolicy,i.cache,i.redirect],['POST','same-origin','omit','no-referrer','no-store','error']);assert.equal(i.keepalive,true);assert.deepEqual(Object.keys(JSON.parse(i.body)).sort(),['channel','event','page']);}
++});
++for(const [name,source] of [['original',original],['candidate',candidate]])test(name+': allowed worksheet preserves all four event bodies, once per event',async t=>{
++  const f=realm(t,{source,pathname:worksheet+'?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin'});
++  await f.api.boot();if(source===candidate)await f.api.editor();
++  await until(()=>f.counts().some(x=>x.event==='worksheet_open'),'visible worksheet was not measured');
++  f.d.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();});
++  for(let i=0;i<2;i++){
++    f.q('.worksheet-actions button').click();f.q('.worksheet-actions a').dispatchEvent(new f.w.MouseEvent('click',{bubbles:true,cancelable:true}));
++    f.w.dispatchEvent(new f.w.Event('pageshow'));f.d.dispatchEvent(new f.w.Event('visibilitychange'));
++  }
++  await delay(15);assert.deepEqual(f.counts().map(v=>v.event).sort(),['page_open','worksheet_brief_start','worksheet_download','worksheet_open']);
++  for(const item of f.counts())assert.deepEqual(item,{event:item.event,page:worksheet,channel:'linkedin'});
++});
++test('after an endpoint refusal, later worksheet actions do not probe that transport again',async t=>{
++  const f=realm(t,{sinkFails:true});await f.api.boot();await until(()=>f.counts().length===1,'transport was not actually rejected');
++  await f.api.editor();await until(()=>f.q('.worksheet-actions button'),'worksheet did not mount');
++  f.q('.worksheet-actions button').click();f.d.dispatchEvent(new f.w.Event('visibilitychange'));f.w.dispatchEvent(new f.w.Event('pageshow'));await delay(15);
++  assert.deepEqual(f.counts().map(x=>x.event),['page_open']);assert.equal(f.downloads(),1);
++});
++for(const [name,kind,pathname] of [['privacy','privacy','/privacy-policy/index.html'],['terms','terms','/terms-and-conditions/index.html'],['404','not-found','/missing/']])test(name+': rejected optional code cannot change the native shell or parser controls',async t=>{
++  const f=realm(t,{kind,pathname,privacy:kind==='privacy',deny:['analytics-choice.ts','SiteAnalytics.tsx']});
++  if(kind==='privacy'){f.q('.counts-actions button:last-child').click();assert.equal(f.q('[role="status"]').textContent,'Usage counts Off for this browser.');}
++  await f.api.boot();await until(()=>f.q('.nt-launcher'),'legal or 404 launcher missing');assert.deepEqual(f.seen,[]);assert.deepEqual(f.counts(),[]);
++});
++test('storage changes can start measurement once; an Off already in storage wins before its event is delivered',async t=>{
++  const f=realm(t,{saved:'off'});await f.api.boot();await f.api.editor();await until(()=>f.q('.worksheet-actions button'),'worksheet unavailable');
++  f.q('.worksheet-actions button').click();assert.deepEqual(f.seen,[]);f.w.localStorage.setItem(key,'on');f.w.dispatchEvent(new f.w.Event('storage'));
++  await until(()=>f.counts().some(v=>v.event==='worksheet_open'),'eligible updated preference did not reach worksheet');
++  f.w.localStorage.setItem(key,'off');f.q('.worksheet-actions button').click();f.w.dispatchEvent(new f.w.Event('storage'));f.w.dispatchEvent(new f.w.Event('pageshow'));await delay(10);
++  assert.equal(f.downloads(),2);assert.deepEqual(f.counts().map(x=>x.event).sort(),['page_open','worksheet_open']);
++});
++test('if both storage writes fail, the veto is document-only and stale On is not claimed to be erased',async t=>{
++  const f=realm(t,{privacy:true,kind:'privacy',pathname:'/privacy-policy/',saved:'on',localReadonly:true,sessionReadonly:true});
++  f.q('.counts-actions button:last-child').click();f.w.dispatchEvent(new f.w.Event('pageshow'));assert.match(f.q('.counts-settings').textContent,/prevents us from saving/);
++  assert.equal(f.w.localStorage.getItem(key),'on');assert.ok(!Object.keys(f.w.sessionStorage).some(k=>k.includes('optional-counts')),'a fresh document has no saved veto to read');
++});
++test('the actual boot, launcher and island static import closures exclude both optional modules',()=>{
++  for(const root of ['src/astro/runtime/boot.ts','src/AssistantLauncher.tsx','src/astro/WorksheetIsland.tsx','src/WorkflowWorksheet.tsx']){
++    const walked=new Set();function visit(id){if(walked.has(id))return;walked.add(id);for(const dep of inputGraph[id]?.imports??[]){if(!dep.external&&dep.kind!=='dynamic-import')visit(dep.path);}}
++    assert.ok(inputGraph[root],root);visit(root);assert.ok(walked.size>1);
++    assert.deepEqual([...walked].filter(k=>k==='src/SiteAnalytics.tsx'||k==='src/analytics-choice.ts'||k==='shared/site-analytics.ts'),[],root);
++  }
++});
+diff --git a/tests/astro/worksheet_first_action.test.mjs b/tests/astro/worksheet_first_action.test.mjs
+index cfb7571..b9de6e3 100644
+--- a/tests/astro/worksheet_first_action.test.mjs
++++ b/tests/astro/worksheet_first_action.test.mjs
+@@ -2,39 +2,52 @@
+ // input elements and Web Storage. JSDOM does not turn Enter into an anchor click; the
+ // separate locked Chromium command exercises that physical default and actual navigation.
+ import assert from 'node:assert/strict';
+ import test from 'node:test';
+ import {existsSync} from 'node:fs';
+ import {createRequire} from 'node:module';
+ import {compileFunction} from 'node:vm';
+ import {fileURLToPath} from 'node:url';
++import {execFileSync} from 'node:child_process';
++import {createHash} from 'node:crypto';
++import {dirname,relative,resolve} from 'node:path';
+ import {build} from 'esbuild';
+ import {JSDOM} from 'jsdom';
+ import {act,createElement} from 'react';
+ import {renderToString} from 'react-dom/server';
+ 
+ const root=fileURLToPath(new URL('../../',import.meta.url)), require=createRequire(import.meta.url);
++const reviewed='06adced10e4757076c18c1a2188b5cf96fca56b5';
++// Negative control: replace only the reviewed worksheet sources and its then-counts
++// import in memory. Do not check out or overwrite a concurrently used worktree.
++const history=process.argv.includes('--reviewed')?[{name:'reviewed-worksheet',setup(builder){
++  builder.onLoad({filter:/[\\/](?:WorkflowWorksheet\.tsx|worksheet-(?:start|handoff)\.ts|SiteAnalytics\.tsx)$/},args=>{
++    const path=relative(root,args.path).replaceAll('\\','/');
++    return {contents:execFileSync('git',['-C',root,'show',reviewed+':'+path],{encoding:'utf8'}),loader:path.endsWith('.tsx')?'tsx':'ts',resolveDir:dirname(args.path)};
++  });
++}}]:[];
+ const entry=root+'/src/astro/native/worksheet-start.ts';
+-const early=existsSync(entry)?(await build({entryPoints:[entry],bundle:true,write:false,format:'iife',platform:'browser'})).outputFiles[0].text:'';
+-const b=await build({stdin:{contents:`export {default as Worksheet} from './src/astro/WorksheetIsland';export {default as Contact} from './src/astro/ContactIsland';export {requestedWorksheet,worksheetNote,examples} from './src/workflow-worksheet';export {offeringContact,offerings} from './src/service-offerings';`,resolveDir:root},bundle:true,write:false,platform:'node',format:'cjs',jsx:'automatic',mainFields:['module','main'],external:['react','react-dom'],loader:{'.css':'empty'}});
++const early=existsSync(entry)?(await build({entryPoints:[entry],bundle:true,write:false,format:'iife',platform:'browser',plugins:history})).outputFiles[0].text:'';
++const b=await build({stdin:{contents:`export {default as Worksheet} from './src/astro/WorksheetIsland';export {default as Contact} from './src/astro/ContactIsland';export {requestedWorksheet,worksheetNote,examples} from './src/workflow-worksheet';export {offeringContact,offerings} from './src/service-offerings';`,resolveDir:root},bundle:true,write:false,platform:'node',format:'cjs',jsx:'automatic',mainFields:['module','main'],external:['react','react-dom'],loader:{'.css':'empty'},plugins:history});
+ const m={exports:{}};compileFunction(b.outputFiles[0].text,['module','exports','require'])(m,m.exports,require);
+ const {Worksheet,Contact,requestedWorksheet,worksheetNote,examples,offeringContact,offerings}=m.exports;
+ const contact=offeringContact(offerings.find(o=>o.slug==='workflow-automation'));
+ const base='http://127.0.0.1',path='/services/workflow-automation/';
+ const query='?utm_source=linkedin&utm_medium=organic_social&utm_campaign=first-workflow&market=toronto';
+ const sourceHtml=renderToString(createElement(Worksheet,{contact})),contactHtml=renderToString(createElement(Contact));
+ const noteFor=(changes={})=>'First workflow worksheet\n'+worksheetNote(examples.map((r,i)=>i? r:{...r,...changes}));
+ const key='nasyrtech-workflow-worksheet';
+ function page(t,href,html,prime=()=>{},scripts=true){
+   const dom=new JSDOM(`<head>${scripts?`<script>${early}</script>`:''}</head><body><astro-island ssr>${html}</astro-island>`,{url:href,runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){w.BroadcastChannel=BroadcastChannel;prime(w);}}),w=dom.window;
+   w.matchMedia=()=>({matches:true,addEventListener(){},removeEventListener(){}});
+   const doc=w.document,$=s=>doc.querySelector(s);
+   let mounted=false;const island=$('astro-island');
+   const globals={window:w,document:doc,location:w.location,sessionStorage:w.sessionStorage,localStorage:w.localStorage,Element:w.Element,HTMLElement:w.HTMLElement,SVGElement:w.SVGElement,HTMLInputElement:w.HTMLInputElement,Event:w.Event,CustomEvent:w.CustomEvent,IntersectionObserver:class{observe(){}unobserve(){}disconnect(){}},requestAnimationFrame:w.requestAnimationFrame.bind(w),cancelAnimationFrame:w.cancelAnimationFrame.bind(w),fetch:async()=>{throw Error('offline: contact configuration denied');},IS_REACT_ACT_ENVIRONMENT:true};
++  Object.assign(globals,{URL:w.URL,Blob:w.Blob});
+   async function inPage(cb){const prev=Object.fromEntries(Object.keys(globals).map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));try{for(const [k,v] of Object.entries(globals))Object.defineProperty(globalThis,k,{value:v,configurable:true,writable:true});return await cb();}finally{for(const [k,d] of Object.entries(prev)){if(d)Object.defineProperty(globalThis,k,d);else delete globalThis[k];}}}
+   async function hydrate(Component,props={}){await inPage(()=>act(async()=>{const {default:reactClient}=await import('@astrojs/react/client.js');await reactClient(island)(Component,props,{},{client:'load'});island.removeAttribute('ssr');mounted=true;}));}
+   t.after(async()=>{if(mounted)await inPage(()=>act(async()=>island.dispatchEvent(new w.Event('astro:unmount'))));w.dispatchEvent(new w.PageTransitionEvent('pagehide'));w.close();});
+   return {w,doc,$,hydrate,inPage};
+ }
+ function input(p,selector,value){const i=p.$(selector);i.focus();i.value=value;i.dispatchEvent(new p.w.Event('input',{bubbles:true}));return i;}
+ function activate(p,type='click',init={}){const a=p.$('.worksheet-actions a');a.focus();let href;const inspect=e=>{assert.equal(e.defaultPrevented,false,'keep browser navigation native');href=a.href;e.preventDefault();};p.doc.addEventListener(type,inspect,{once:true});a.dispatchEvent(new p.w.MouseEvent(type,{bubbles:true,cancelable:true,...init}));return new URL(href);}
+ function verifyUrl(u){assert.equal(u.pathname,'/contact/');assert.equal(u.hash,'#project-brief');const {worksheet,...q}=Object.fromEntries(u.searchParams);assert.deepEqual(q,{service:'ai-automation',offering:'workflow-automation',market:'toronto',utm_campaign:'first-workflow',utm_medium:'organic_social',utm_source:'linkedin'});assert.match(worksheet,/^[a-f0-9-]{36}$/);return worksheet;}
+@@ -74,8 +87,90 @@ test('wrong, missing, or expired stored notes never populate an unrelated or fre
+   }
+ });
+ test('clearing a transferred note before the contact island commits stays cleared',async t=>{
+   const src=page(t,base+path+query,sourceHtml),url=activate(src);const d=page(t,url.href,contactHtml,w=>w.sessionStorage.setItem(key,src.w.sessionStorage.getItem(key)));await new Promise(setImmediate);assert.match(d.$('textarea').value,/First workflow/);input(d,'textarea','');await d.hydrate(Contact);assert.equal(d.$('textarea').value,'');
+ });
+ test('choosing the second existing workflow before React keeps both edited rows and the active selection',async t=>{
+   const p=page(t,base+path+query,sourceHtml);input(p,'.worksheet-fields input','50');const second=p.$('.worksheet-picker button:nth-child(2)');second.click();assert.equal(second.getAttribute('aria-pressed'),'true');assert.equal(p.$('.worksheet-fields input').value,'1');input(p,'.worksheet-fields input','9');const url=activate(p);verifyUrl(url);assert.equal(JSON.parse(p.w.sessionStorage.getItem(key)).note,'First workflow worksheet\n'+worksheetNote([{...examples[0],runs:'50'},{...examples[1],runs:'9'}]));await p.hydrate(Worksheet,{contact});assert.equal(p.$('.worksheet-fields input').value,'9');assert.equal(second.getAttribute('aria-pressed'),'true');assert.match(p.$('.worksheet-result').textContent,/3 h 30 min/);
+ });
++
++const picks=p=>[...p.doc.querySelectorAll('.worksheet-picker button[aria-pressed]')];
++const heldClick=(p,selector)=>{const b=p.$(selector);b.focus();b.click();};
++for(const action of ['Add','Remove'])test(`one cold ${action} on the selected second row survives the real Astro leaf exactly once`,async t=>{
++  const p=page(t,base+path+query,sourceHtml),runs=input(p,'.worksheet-fields input','50');
++  heldClick(p,'.worksheet-picker button:nth-child(2)');input(p,'.worksheet-name input','Edited second');input(p,'.worksheet-fields input','9');
++  const film=p.$('.worksheet-film'),video=p.$('video'),track=p.$('track');film.open=true;video.currentTime=5;
++  heldClick(p,action==='Add'?'button[aria-label="Add a workflow"]':'.worksheet-remove');
++  assert.equal(picks(p).length,action==='Add'?3:1,'row structure changes while the leaf is still held');
++  assert.equal(runs.value,action==='Add'?'':'50');
++  const coldResults=p.$('.worksheet-estimates');assert.equal(coldResults.children.length,action==='Add'?3:1,'cold comparison shows the same rows as the picker');assert.match(coldResults.textContent,/3 h 30 min/);
++  const coldCopy=coldResults.textContent;
++  await p.hydrate(Worksheet,{contact});
++  assert.equal(picks(p).length,action==='Add'?3:1,'a single enabled activation was applied');
++  assert.deepEqual(picks(p).map(b=>b.getAttribute('aria-pressed')),action==='Add'?['false','false','true']:['true']);
++  assert.equal(p.$('.worksheet-fields input'),runs);assert.equal(runs.value,action==='Add'?'':'50');
++  assert.equal(p.$('.worksheet-film'),film);assert.equal(p.$('video'),video);assert.equal(p.$('track'),track);assert.equal(film.open,true);assert.equal(video.currentTime,5);
++  assert.equal(p.$('.worksheet-estimates').children.length,action==='Add'?3:1);
++  assert.equal(p.$('.worksheet-estimates').textContent,coldCopy);
++  if(action==='Add'){
++    await p.inPage(()=>act(async()=>picks(p)[1].click()));assert.equal(runs.value,'9');assert.equal(p.$('.worksheet-name input').value,'Edited second');
++    await p.inPage(()=>act(async()=>picks(p)[0].click()));assert.equal(runs.value,'50');
++    await p.inPage(()=>act(async()=>p.$('.worksheet-remove').click()));assert.equal(picks(p).length,2,'a warm Remove must not run twice');assert.equal(runs.value,'9');
++  } else {
++    await p.inPage(()=>act(async()=>p.$('button[aria-label="Add a workflow"]').click()));assert.equal(picks(p).length,2,'a warm Add must not run twice');assert.equal(runs.value,'');
++  }
++});
++
++function downloads(w,files){
++  const blobs=new Map();w.Blob=Blob;
++  w.URL.createObjectURL=b=>{const id=`blob:${w.location.origin}/fixture-${blobs.size}`;blobs.set(id,b);return id;};
++  w.URL.revokeObjectURL=id=>blobs.delete(id);
++  w.document.addEventListener('click',e=>{const a=e.target.closest?.('a[download]');if(a){e.preventDefault();files.push({name:a.download,blob:blobs.get(a.href)});}});
++}
++test('one cold Download starts in the original click, uses the edited values, and does not repeat on hydrate',async t=>{
++  const files=[],p=page(t,base+path+query,sourceHtml,w=>downloads(w,files));
++  input(p,'.worksheet-fields input','50');picks(p)[1].click();input(p,'.worksheet-fields input','9');
++  heldClick(p,'.worksheet-actions button');assert.equal(files.length,1,'native Blob download during the first activation');
++  await p.hydrate(Worksheet,{contact});assert.equal(files.length,1);assert.equal(p.$('.worksheet-fields input').value,'9');
++  await p.inPage(()=>act(async()=>p.$('.worksheet-actions button').click()));assert.equal(files.length,2,'one additional warm activation, not two');
++  const expected='First workflow worksheet | NasyrTech\nPlanning estimates from the entered assumptions\n\n'+worksheetNote([{...examples[0],runs:'50'},{...examples[1],runs:'9'}])+'\n\nWeekly time released = cases × (manual minutes − review minutes − exception rate × extra minutes).\nSetup recovery in weeks = setup hours × 60 ÷ weekly minutes released.\nConfirm the rule, name the exception owner and measure a pilot before rollout.\nhttps://www.nasyrtech.com/services/workflow-automation/#time-savings';
++  for(const f of files){assert.equal(f.name,'nasyrtech-workflow-worksheet.txt');assert.equal(f.blob.type,'text/plain;charset=utf-8');const bytes=Buffer.from(await f.blob.arrayBuffer());assert.deepEqual(bytes,Buffer.from(expected));assert.equal(createHash('sha256').update(bytes).digest('hex'),'6ac058d6caa404485fddf19f38f55fc9f98f3e12d8e0ede576d2789774ef80b7');}
++});
++
++test('two identically named cold rows keep their IDs, active edit, focus and text selection through release',async t=>{
++  const p=page(t,base+path+query,sourceHtml),video=p.$('video'),track=p.$('track');
++  input(p,'.worksheet-fields input','50');heldClick(p,'button[aria-label="Add a workflow"]');
++  input(p,'.worksheet-name input','Route an enquiry');input(p,'.worksheet-fields input','17');
++  picks(p)[0].click();assert.equal(p.$('.worksheet-fields input').value,'50');heldClick(p,'.worksheet-remove');
++  assert.equal(picks(p).length,2);assert.equal(p.$('.worksheet-name input').value,'Prepare a weekly report');picks(p)[1].click();
++  assert.equal(p.$('.worksheet-fields input').value,'17');const name=input(p,'.worksheet-name input','Route <a> & keep');name.setSelectionRange(2,9,'backward');
++  assert.ok(!p.$('.worksheet-result-name a'),'entered names are text, never markup');
++  await p.hydrate(Worksheet,{contact});assert.equal(p.$('.worksheet-name input'),name);assert.equal(p.doc.activeElement,name);assert.deepEqual([name.selectionStart,name.selectionEnd,name.selectionDirection],[2,9,'backward']);
++  assert.equal(p.$('video'),video);assert.equal(p.$('track'),track);assert.equal(picks(p)[1].getAttribute('aria-pressed'),'true');assert.equal(name.value,'Route <a> & keep');assert.equal(p.$('.worksheet-fields input').value,'17');
++  const addr=await p.inPage(()=>activate(p));verifyUrl(addr);const note=JSON.parse(p.w.sessionStorage.getItem(key)).note;assert.match(note,/Prepare a weekly report[\s\S]*Route <a> & keep\nCases per week = 17,/);assert.doesNotMatch(note,/Cases per week = 50,/);
++});
++
++// Opt in with an explicit immutable original path; ordinary CI needs no sibling.
++const reference=process.argv.find(a=>a.startsWith('--reference='));
++if(reference)test('actual immutable original: active rows, two edited Blob byte oracles and native filename',async t=>{
++  const ref=resolve(reference.slice('--reference='.length)),rev=execFileSync('git',['-C',ref,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
++  assert.equal(rev,'92e33375410cece68bb5a7cb776e7bf1292bd0d8');
++  // Bare dependencies resolve with this worktree's existing require; no writes/install in reference.
++  const localDeps={name:'use-worktree-dependencies',setup(builder){builder.onResolve({filter:/^[^./\\]/},args=>{
++    if(args.resolveDir.startsWith(ref))return builder.resolve(args.path,{resolveDir:root,kind:args.kind});
++  });}};
++  const code=await build({entryPoints:[resolve(ref,'src/WorkflowWorksheet.tsx')],bundle:true,write:false,platform:'node',format:'cjs',mainFields:['module','main'],external:['react','react-dom'],jsx:'automatic',loader:{'.css':'empty'},plugins:[localDeps]});
++  const mod={exports:{}};compileFunction(code.outputFiles[0].text,['module','exports','require'])(mod,mod.exports,require);
++  const Original=mod.exports.WorkflowWorksheet,files=[],p=page(t,base+path+query,renderToString(createElement(Original)),w=>downloads(w,files),false);
++  const candidate=page(t,base+path+query,sourceHtml,()=>{},false);
++  for(const selector of ['.worksheet-estimates','.worksheet-recommendation'])assert.equal(candidate.$(selector).outerHTML.replaceAll('<!-- -->',''),p.$(selector).outerHTML.replaceAll('<!-- -->',''),'reference SSR copy and element structure');
++  await p.hydrate(Original);
++  const click=b=>p.inPage(()=>act(async()=>b.click()));
++  const edit=val=>p.inPage(()=>act(async()=>{const i=p.$('.worksheet-fields input');Object.getOwnPropertyDescriptor(p.w.HTMLInputElement.prototype,'value').set.call(i,val);i.dispatchEvent(new p.w.Event('input',{bubbles:true}));}));
++  await edit('50');await click(p.$('.worksheet-actions button'));await click(picks(p)[1]);await edit('9');await click(p.$('.worksheet-actions button'));
++  const results=[];for(const [i,f] of files.entries()){
++    const bytes=Buffer.from(await f.blob.arrayBuffer());assert.equal(f.name,'nasyrtech-workflow-worksheet.txt');assert.equal(f.blob.type,'text/plain;charset=utf-8');assert.match(bytes.toString(),/Route an enquiry\nCases per week = 50,/);assert.ok(bytes.toString().includes('Prepare a weekly report\nCases per week = '+(i?'9':'1')+','));
++    results.push({runs:i?[50,9]:[50,1],bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
++  }
++  assert.equal(results.length,2);await click(p.$('button[aria-label="Add a workflow"]'));assert.equal(picks(p).length,3);assert.equal(p.$('.worksheet-fields input').value,'');await click(picks(p)[1]);assert.equal(p.$('.worksheet-fields input').value,'9');await click(p.$('.worksheet-remove'));assert.equal(picks(p).length,2);assert.equal(p.$('.worksheet-fields input').value,'50');
++  console.log('ORIGINAL '+JSON.stringify({revision:rev,downloads:results}));
++});
+diff --git a/tests/astro/worksheet_first_browser.py b/tests/astro/worksheet_first_browser.py
+index ab5d3a6..f1d40ad 100644
+--- a/tests/astro/worksheet_first_browser.py
++++ b/tests/astro/worksheet_first_browser.py
+@@ -1,28 +1,101 @@
+ """Run against the parent's immutable loopback mount. No server, submissions, or remote requests."""
+ import argparse, asyncio, hashlib, json, re
+ from html.parser import HTMLParser
+ from pathlib import Path
+-from urllib.parse import parse_qsl, urlsplit
++from urllib.parse import parse_qsl, urldefrag, urlsplit
+ from uuid import UUID
+ from playwright.async_api import async_playwright, expect
+ from review_browser_support import browser_lock, CHROME_ARGS, origin
+ 
++if not __debug__: raise RuntimeError('Run without -O: navigation and package assertions must be enabled')
++
+ PATH = '/services/workflow-automation/'
+ Q = '?utm_source=linkedin&utm_medium=organic_social&utm_campaign=first-workflow&market=toronto#time-savings'
+ KEY = 'nasyrtech-workflow-worksheet'
++CASES = ('add','remove','download','cold','warm','new-tab','middle','video')
++# Actual immutable original download after typing 50 cases, second row untouched.
++ORIGINAL_FILE = (993, 'c48dd8117e8688cd1e9690bec724f4968c90ec4ad5078f874b575cdd92540ed3')
+ class Islands(HTMLParser):
+     def __init__(self): super().__init__(); self.modules=[]
+     def handle_starttag(self,tag,attrs):
+         if tag=='astro-island': self.modules.append(dict(attrs).get('component-url',''))
+ 
+ def asset(client,path,name):
+     data=(client/path.strip('/')/'index.html').read_bytes(); parser=Islands(); parser.feed(data.decode()); found=[u for u in parser.modules if name in u]; assert len(found)==1,(name,parser.modules); return data,urlsplit(found[0]).path
+ 
++class NavigationBodies:
++    """Record browser responses before the gesture; never fetch a missing body."""
++    def __init__(self, ctx, base):
++        self.base, self.requests, self.responses = base, [], []
++        ctx.on('request', self._request)
++        ctx.on('response', self._response)
++
++    def mark(self): return len(self.requests), len(self.responses)
++
++    def _request(self, req):
++        if req.is_navigation_request() and req.resource_type == 'document': self.requests.append(req)
++
++    def _response(self, response):
++        req = response.request
++        if not req.is_navigation_request() or req.resource_type != 'document': return
++        url = urlsplit(response.url)
++        async def capture():
++            try: return await asyncio.wait_for(response.body(), 10), None
++            except Exception as ex: return None, str(ex)
++        # Only collect bodies of the two authorized same-origin documents.
++        allowed = url.scheme+'://'+url.netloc == self.base and url.path in (PATH, '/contact/') and req.method == 'GET'
++        self.responses.append((response, asyncio.create_task(capture()) if allowed else None))
++
++    async def require(self, page, url, expected, mark):
++        target = urldefrag(url).url
++        def belongs(obj):
++            try: return obj.frame is page.main_frame
++            except Exception as ex: raise AssertionError('UNVERIFIED: navigation frame unavailable') from ex
++        reqs = [r for r in self.requests[mark[0]:] if belongs(r)]
++        matches = [(r,b) for r,b in self.responses[mark[1]:] if belongs(r)]
++        if not matches: raise AssertionError('UNVERIFIED: no first main-document browser response for this native tab')
++        assert len(matches)==1, 'multiple main-document responses; cannot substitute a later navigation'
++        response, pending = matches[0]; req = response.request
++        assert not reqs or (len(reqs)==1 and reqs[0] is req), 'ambiguous or repeated native document navigation'
++        assert req.url == response.url == target and req.method == 'GET', 'wrong native document destination/method'
++        assert req.redirected_from is None and req.redirected_to is None, 'redirected native document'
++        assert response.status==200 and not response.from_service_worker and response.headers.get('content-type','').split(';')[0].lower()=='text/html', 'not an unmodified HTTP 200 HTML document'
++        if pending is None: raise AssertionError('UNVERIFIED: no authorized first response body')
++        body, error = await pending
++        if body is None: raise AssertionError('UNVERIFIED: first native response body unavailable: '+str(error))
++        assert body == expected, 'first native document bytes differ from the named package'
++        return {'verified':True,'witness':'browser-context response.body','url':target,'status':response.status,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
++
++async def cold_control(page, section, mode, gate, row):
++    runs=section.get_by_role('spinbutton',name='Cases per week')
++    await runs.focus();await runs.press('Control+a');await runs.press('5');await runs.press('0');await expect(runs).to_have_value('50')
++    name={'add':'Add a workflow','remove':'Remove this workflow','download':'Download worksheet'}[mode]
++    button=section.get_by_role('button',name=name,exact=True);await button.focus()
++    await button.evaluate('''b=>{const s=b.closest('section');window.__sheetProof={events:[],input:s.querySelector('.worksheet-fields input'),video:s.querySelector('video'),track:s.querySelector('track')};document.addEventListener('click',e=>{if(e.target.closest('button')===b)__sheetProof.events.push(e.isTrusted)},true)}''')
++    downloads=[];page.on('download',downloads.append)
++    if mode=='download':
++        async with page.expect_download() as downloaded:await button.press('Enter')
++        file=await downloaded.value;assert file.page is page and file.suggested_filename=='nasyrtech-workflow-worksheet.txt'
++        path=await file.path();assert path is not None
++        data=path.read_bytes();digest=hashlib.sha256(data).hexdigest();assert (len(data),digest)==ORIGINAL_FILE,'native download differs from immutable original'
++        row['download']={'filename':file.suggested_filename,'bytes':len(data),'sha256':digest}
++    else:await button.click()
++    count,selected,value={'add':(3,'Workflow 3',''),'remove':(1,'Workflow 1','1'),'download':(2,'Workflow 1','50')}[mode]
++    picker=section.locator('.worksheet-picker button[aria-pressed]')
++    await expect(picker).to_have_count(count);await expect(section.get_by_role('button',name=selected,exact=True)).to_have_attribute('aria-pressed','true');await expect(runs).to_have_value(value)
++    gate.set();await page.wait_for_function("document.querySelector('#time-savings').__ntWorksheet?.live===true")
++    await expect(picker).to_have_count(count);await expect(section.locator('.worksheet-result')).to_have_count(count);await expect(runs).to_have_value(value)
++    assert await section.evaluate("s=>__sheetProof.input===s.querySelector('.worksheet-fields input') && __sheetProof.video===s.querySelector('video') && __sheetProof.track===s.querySelector('track')")
++    await section.locator('.worksheet-name input').fill('Post-release edit')
++    await expect(section.locator('.worksheet-result-name strong').filter(has_text=re.compile('^Post-release edit$'))).to_have_count(1)
++    assert await page.evaluate('__sheetProof.events')==[True] and len(downloads)==int(mode=='download'),'not exactly one trusted activation and its expected download count'
++    row.update(trustedButtonClicks=1,rowsAfterRelease=count,selected=selected)
++
+ async def run(browser,base,client,mode):
+     source,src=asset(client,PATH,'WorksheetIsland'); dest,dst=asset(client,'/contact/','ContactIsland'); source_gate=asyncio.Event(); contact_gate=asyncio.Event(); seen=set(); held=[]; errors=[]; blocked=[]
+     if mode=='warm':source_gate.set();contact_gate.set()
+     ctx=await browser.new_context(service_workers='block',reduced_motion='reduce');ctx.set_default_timeout(7500)
+     async def guard(r):
+         u=urlsplit(r.request.url)
+         if u.scheme+'://'+u.netloc!=base or r.request.method!='GET' or u.path.startswith(('/api/','/cdn-cgi/')):
+             blocked.append([r.request.method,u.path]);return await r.abort()
+@@ -35,50 +108,77 @@ async def run(browser,base,client,mode):
+             if 300<=resp.status<400: return await r.abort()
+             if u.path in (PATH,'/contact/'):
+                 body=await resp.body();assert body==(source if u.path==PATH else dest),'document differs from named package';seen.add(u.path)
+             await r.fulfill(response=resp)
+         except Exception as e:
+             if not ctx.browser or 'closed' in str(e).lower():return
+             errors.append(str(e));await r.abort()
+     await ctx.route('**/*',guard);await ctx.route_web_socket('**/*',lambda ws:ws.close());await ctx.add_init_script("localStorage.setItem('nasyrtech-optional-counts','off')")
+-    p=await ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));row={'case':mode}
++    witness=NavigationBodies(ctx,base);start=witness.mark();row={'case':mode,'documents':{'source':{'verified':False,'state':'UNVERIFIED'}}}
++    ctx.on('page',lambda page:page.on('pageerror',lambda e:errors.append(str(e))))
++    p=await ctx.new_page()
+     try:
+         await p.goto(base+PATH+Q,wait_until='commit');sec=p.locator('#time-savings');await sec.wait_for()
++        row['documents']['source']=await witness.require(p,base+PATH+Q,source,start)
+         if mode=='warm':await expect(p.locator('astro-island:not([ssr]) #time-savings')).to_be_visible()
+         else:
+             for _ in range(100):
+                 if src in held:break
+                 await asyncio.sleep(.025)
+             assert src in held and await sec.evaluate("s=>s.closest('astro-island').hasAttribute('ssr')"),'worksheet hold did not attach'
+-        if mode=='video':
++        if mode in ('add','remove','download'):
++            await cold_control(p,sec,mode,source_gate,row);assert seen=={PATH}
++        elif mode=='video':
++            await sec.locator('track').evaluate('t=>window.beforeCaptions=t')
+             await sec.locator('.worksheet-film summary').press('Enter');v=sec.locator('video');await v.evaluate("v=>{window.beforeFilm=v;v.textTracks[0].mode='showing'}");await v.press('Space');await p.wait_for_function('!beforeFilm.paused && beforeFilm.currentTime>1.5 && beforeFilm.textTracks[0].cues?.length>0');row['timeBefore']=await v.evaluate('v=>v.currentTime');source_gate.set();await expect(p.locator('astro-island:not([ssr]) #time-savings')).to_be_visible();await p.wait_for_function("t=>beforeFilm===document.querySelector('.worksheet-film video') && !beforeFilm.paused && beforeFilm.currentTime>t+.4 && beforeFilm.textTracks[0].mode==='showing'",arg=row['timeBefore']);row['timeAfter']=await v.evaluate('v=>v.currentTime');assert seen=={PATH}
++            assert await sec.locator('track').evaluate('t=>t===beforeCaptions'),'caption node replaced'
+         else:
+             runs=sec.get_by_role('spinbutton',name='Cases per week');await runs.focus();await runs.press('Control+a');await runs.press('5');await runs.press('0');await expect(runs).to_have_value('50');link=sec.get_by_role('link',name='Use in my project brief');await link.focus()
+-            if mode=='new-tab':
+-                async with ctx.expect_page() as opened:await link.click(modifiers=['Control'])
+-                d=await opened.value;assert await d.evaluate('window.opener === null'),'expected an openerless new tab'
++            # A safety check before an unintercepted first popup navigation, NOT its evidence.
++            href=await link.get_attribute('href'); assert href and href.startswith('/contact/?') and not urlsplit(href).netloc
++            assert await link.evaluate('a=>a.href')==base+href,'unsafe resolved contact origin'
++            click_mark=witness.mark()
++            row['documents']['contact']={'verified':False,'state':'UNVERIFIED'}
++            if mode in ('new-tab','middle'):
++                async with ctx.expect_page() as opened:
++                    if mode=='middle':await link.click(button='middle')
++                    else:await link.click(modifiers=['Control'])
++                d=await opened.value;assert d is not p and set(ctx.pages)=={p,d} and p.url==base+PATH+Q,'wrong native tab'
+             else:await link.press('Enter');d=p
+-            await d.wait_for_url('**/contact/**',wait_until='commit');q=dict(parse_qsl(urlsplit(d.url).query));wid=q.pop('worksheet');assert UUID(wid).version==4 and q==dict(service='ai-automation',offering='workflow-automation',market='toronto',utm_source='linkedin',utm_medium='organic_social',utm_campaign='first-workflow') and urlsplit(d.url).fragment=='project-brief',q
++            await d.wait_for_url('**/contact/**',wait_until='commit');assert d.url==base+href,'first destination differs from the native link'
++            if d is not p:
++                assert await d.evaluate('window.opener === null'),'expected an openerless new tab'
++                cdp=await ctx.new_cdp_session(d)
++                try: history=await cdp.send('Page.getNavigationHistory')
++                finally: await cdp.detach()
++                entries=[e['url'] for e in history['entries'] if urlsplit(e['url']).scheme in ('http','https')]
++                assert entries==[d.url] and history['entries'][history['currentIndex']]['url']==d.url,'not the first HTTP history entry in the new tab'
++            else:assert ctx.pages==[p],'ordinary navigation opened another tab'
++            q=dict(parse_qsl(urlsplit(d.url).query));wid=q.pop('worksheet');assert UUID(wid).version==4 and q==dict(service='ai-automation',offering='workflow-automation',market='toronto',utm_source='linkedin',utm_medium='organic_social',utm_campaign='first-workflow') and urlsplit(d.url).fragment=='project-brief',q
+             form=d.locator('#project-brief');note=form.locator('textarea[name=message]');await expect(note).to_have_value(re.compile(r'Route an enquiry\nCases per week = 50,[\s\S]*3 h 30 min released[\s\S]*Prepare a weekly report'))
+             actual=await d.evaluate('(k)=>JSON.parse(sessionStorage.getItem(k))',KEY);assert actual['id']==wid and actual['note']==await note.input_value();row.update(worksheet=wid,noteSha256=hashlib.sha256(actual['note'].encode()).hexdigest());await note.fill('My editable enquiry')
+             if mode!='warm':
+                 for _ in range(120):
+                     if dst in held:break
+                     await asyncio.sleep(.025)
+                 assert dst in held and await form.evaluate("s=>s.closest('astro-island').hasAttribute('ssr')")
+-            source_gate.set();contact_gate.set();await expect(form.locator('.brief-package-selection')).to_contain_text(re.compile('workflow automation',re.I));await expect(form.locator('.brief-market')).to_contain_text('Toronto, Canada');await expect(form.locator('[name=services]:checked')).to_have_count(1);await expect(form).to_contain_text('linkedin');await expect(note).to_have_value('My editable enquiry');assert seen=={PATH,'/contact/'}
++            source_gate.set();contact_gate.set();await expect(form.locator('.brief-package-selection')).to_contain_text(re.compile('workflow automation',re.I));await expect(form.locator('.brief-market')).to_contain_text('Toronto, Canada');await expect(form.locator('[name=services]:checked')).to_have_count(1);await expect(form).to_contain_text('linkedin');await expect(note).to_have_value('My editable enquiry')
++            assert await d.evaluate("performance.getEntriesByType('navigation').length===1 && performance.getEntriesByType('navigation')[0].type==='navigate' && performance.getEntriesByType('navigation')[0].redirectCount===0"),'not the first native navigation'
++            row['handoff']={'tab':'same' if d is p else 'new','editedNoteRetained':True,'relativeLink':True}
++            row['documents']['contact']=await witness.require(d,d.url,dest,click_mark)
++            assert set(row['documents'])=={'source','contact'} and (seen=={PATH,'/contact/'} or (d is not p and seen=={PATH}))
+         assert not errors,errors;assert not any(m=='POST' and path=='/api/assistant/leads' for m,path in blocked);row['ok']=True
+-    except Exception as ex:row.update(ok=False,error=str(ex)[:900])
+-    finally:source_gate.set();contact_gate.set();row.update(held=held,errors=errors,blockedBeforeNetwork=blocked);await ctx.close()
++    except Exception as ex:row.update(ok=False,error=repr(ex)[:900])
++    finally:source_gate.set();contact_gate.set();row.update(held=held,errors=errors,blockedBeforeNetwork=blocked,interceptedExactDocuments=sorted(seen));await ctx.close()
+     return row
+ 
+ async def main(a):
+     base=origin(a.port);pkg=a.package.resolve(strict=True);review=json.loads((pkg.parent/'review.json').read_bytes());receipt=json.loads((pkg/'server/local-preview.json').read_bytes());assert review['url']==base and review['buildId']==receipt['buildId'];lock=(Path(__file__).resolve().parents[3]/'evidence/astra-r2/browser-lab.lock').resolve(strict=True)
+     with browser_lock(lock):
+         async with async_playwright() as pw:
+             b=await pw.chromium.launch(args=CHROME_ARGS,executable_path=a.chrome);rows=[]
+             try:
+                 for case in a.cases:rows.append(await run(b,base,pkg/'client',case))
+             finally:await b.close()
+     report={'buildId':receipt['buildId'],'revision':receipt['sourceRevision'],'rows':rows,'ok':all(r['ok'] for r in rows)};print(json.dumps(report,indent=2));return 0 if report['ok'] else 1
+ if __name__=='__main__':
+-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--package',type=Path,required=True);ap.add_argument('--port',type=int,required=True);ap.add_argument('--chrome',default='C:/Program Files/Google/Chrome/Application/chrome.exe');ap.add_argument('--cases',nargs='+',choices=['cold','warm','new-tab','video'],default=['cold','warm','new-tab','video']);raise SystemExit(asyncio.run(main(ap.parse_args())))
++    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--package',type=Path,required=True);ap.add_argument('--port',type=int,required=True);ap.add_argument('--chrome',default='C:/Program Files/Google/Chrome/Application/chrome.exe');ap.add_argument('--cases',nargs='+',choices=CASES,default=CASES);raise SystemExit(asyncio.run(main(ap.parse_args())))
+diff --git a/tests/astro/worksheet_witness_test.py b/tests/astro/worksheet_witness_test.py
+new file mode 100644
+index 0000000..b8978c4
+--- /dev/null
++++ b/tests/astro/worksheet_witness_test.py
+@@ -0,0 +1,57 @@
++"""Offline controls for first browser-response evidence; no browser or listener."""
++import hashlib, unittest
++from typing import Any
++from types import SimpleNamespace as NS
++import worksheet_first_browser as verifier
++
++BASE = 'http://127.0.0.1:50020'
++URL = BASE + '/contact/?worksheet=example#project-brief'
++BODY = b'<!doctype html>\r\n<p>caf\xc3\xa9</p>'
++
++class Context:
++    def __init__(self): self.handlers = {}
++    def on(self, name, fn): self.handlers[name] = fn
++    def send(self, page, body=BODY, url=URL, method='GET', status=200, redirect=False, failure=False, nav=True):
++        url = url.partition('#')[0]
++        req = NS(url=url, frame=page.main_frame, method=method, resource_type='document', redirected_from=object() if redirect else None, redirected_to=None, is_navigation_request=lambda:nav)
++        async def read():
++            if failure: raise RuntimeError('first payload evicted')
++            return body
++        response = NS(url=url, request=req, frame=req.frame, status=status, from_service_worker=False, headers={'content-type':'text/html; charset=utf-8'}, body=read)
++        self.handlers['request'](req); self.handlers['response'](response)
++
++def page(): return NS(main_frame=object())
++
++class FirstDocument(unittest.IsolatedAsyncioTestCase):
++    async def asyncSetUp(self):
++        self.assertTrue(hasattr(verifier,'NavigationBodies'),'missing pre-armed actual browser-response witness; route fetch alone misses the native tab')
++        self.ctx=Context(); self.w=verifier.NavigationBodies(self.ctx,BASE); self.tab=page(); self.source=page(); self.start=self.w.mark()
++    async def verify(self): return await self.w.require(self.tab,URL,BODY,self.start)
++    async def test_native_response_without_a_route_callback(self):
++        self.ctx.send(self.tab); receipt=await self.verify()
++        self.assertEqual(receipt['sha256'],hashlib.sha256(BODY).hexdigest());self.assertEqual(receipt['bytes'],len(BODY));self.assertEqual(receipt['status'],200)
++    async def test_missing_actual_first_body_is_unverified(self):
++        with self.assertRaisesRegex(AssertionError,'UNVERIFIED'): await self.verify()
++    async def test_response_from_wrong_native_tab_is_not_evidence(self):
++        self.ctx.send(self.source)
++        with self.assertRaisesRegex(AssertionError,'UNVERIFIED'): await self.verify()
++    async def test_body_unavailable_never_falls_back_to_disk(self):
++        self.ctx.send(self.tab,failure=True)
++        with self.assertRaisesRegex(AssertionError,'UNVERIFIED'): await self.verify()
++    async def test_one_changed_byte_fails(self):
++        self.ctx.send(self.tab,body=BODY+b' ')
++        with self.assertRaisesRegex(AssertionError,'bytes'): await self.verify()
++    async def test_later_correct_navigation_does_not_rescue_the_first(self):
++        self.ctx.send(self.tab,body=b'wrong');self.ctx.send(self.tab)
++        with self.assertRaises(AssertionError): await self.verify()
++    async def test_a_response_before_the_click_is_not_evidence(self):
++        self.ctx.send(self.tab);self.start=self.w.mark()
++        with self.assertRaisesRegex(AssertionError,'UNVERIFIED'): await self.verify()
++    async def test_head_redirect_errors_and_wrong_query_are_not_proof(self):
++        cases:list[dict[str,Any]] = [{'method':'HEAD'},{'redirect':True},{'status':404},{'url':BASE+'/contact/?different'},{'url':'http://127.0.0.1:50021/contact/'},{'nav':False}]
++        for args in cases:
++            with self.subTest(args=args):
++                self.start=self.w.mark();self.ctx.send(self.tab,**args)
++                with self.assertRaises(AssertionError): await self.verify()
++
++if __name__=='__main__': unittest.main(verbosity=2)

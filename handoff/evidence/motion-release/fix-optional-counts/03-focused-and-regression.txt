@@ -1,0 +1,194 @@
+Command: export CI=1 ASTRO_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 npm_config_offline=true npm_config_audit=false npm_config_fund=false npm_config_update_notifier=false NODE_OPTIONS="--require=C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/scripts/astro/loopback-only.cjs"; node --test --test-concurrency=1 tests/astro/motion_assistant_optional_counts.test.mjs tests/astro/motion_assistant_ssr.test.mjs tests/astro/privacy_first_choice.test.mjs tests/astro/worksheet_first_action.test.mjs tests/astro/surface_recovery.test.mjs
+Exit: 1
+✖ real boot, launcher and worksheet survive rejected analytics-choice.ts (589.9877ms)
+✖ real boot, launcher and worksheet survive rejected SiteAnalytics.tsx (547.3931ms)
+✔ saved Off does not evaluate the measurement sender (185.3305ms)
+✔ GPC does not evaluate the measurement sender (184.7262ms)
+✔ DNT does not evaluate the measurement sender (186.3476ms)
+✔ original: failed local opt-out on privacy followed by a fresh document (202.7085ms)
+✔ candidate: failed local opt-out on privacy followed by a fresh document (280.1781ms)
+✔ original: visible worksheet counts original events once; rejected POST never replays (94.5207ms)
+✔ candidate: visible worksheet counts original events once; rejected POST never replays (218.1724ms)
+✔ candidate: SSR emits no launcher or panel for either ready value; privacy remains a genuine disabled fallback (535.1996ms)
+✔ original: SSR emits no launcher or panel for either ready value; privacy remains a genuine disabled fallback (480.5307ms)
+✔ saved preference replaces all SSR status text before any chat code; changes once and leaves focus (70.4104ms)
+✔ legacy privacy state is exact without chat/React (12.6072ms)
+✔ signal privacy state is exact without chat/React (11.2432ms)
+✔ unavailable privacy state is exact without chat/React (8.6041ms)
+✔ new privacy state is exact without chat/React (9.6281ms)
+✔ failed opt-out does not start allowing counts on a pageshow in the same document (9.6233ms)
+✔ entry: rejecting ./surface-react restores all original native service destinations (288.6645ms)
+✔ entry: rejecting ../../ServicesGallery restores all original native service destinations (151.0393ms)
+✔ entry: missing assistant (./surface-react) offers a retry without wiping an edited form (83.8129ms)
+✔ entry: missing assistant (../../AssistantLauncher) offers a retry without wiping an edited form (43.1499ms)
+✔ entry: unmatched Vite preload error stays visible without an automatic reload (draft=false) (41.5249ms)
+✔ entry: unmatched Vite preload error stays visible without an automatic reload (draft=true) (30.2332ms)
+✔ entry: an ordinary Flat map button leaves ArrowDown, Home and End to the browser while its atlas leaf is held (154.4311ms)
+✔ an enabled rotation control replays only its real arrow and Home shortcuts exactly once (60.3305ms)
+✔ first cold activation stores actual 50-case work; destination adopts it as editable input before React (310.4662ms)
+✔ hydrate the original controls, keep edits and player/track/disclosure nodes, then use the original second selection (93.3713ms)
+✔ openerless new tab receives only its own actual stored worksheet without localStorage or worksheet text in URL (88.3288ms)
+✔ no-JS copy, worksheet contact link, captions and native film are still present (25.8425ms)
+✔ reject unpublished campaign and invalid market, and never include editor text in the address (29.225ms)
+✔ wrong, missing, or expired stored notes never populate an unrelated or fresh contact form (79.9976ms)
+✔ clearing a transferred note before the contact island commits stays cleared (70.5455ms)
+Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  <WorksheetIsland contact={"/contact..."}>
+    <ScopedMotion>
+      <WorkflowWorksheet contact={"/contact..."}>
+        <section ref={{current:null}} className="section wo..." data-inner-contact={"/contact..."} ...>
+          <div>
+          <div className="worksheet-...">
+            <div className="worksheet-...">
+              <div className="worksheet-..." role="group" aria-label="Choose a w...">
+                <button type="button" suppressHydrationWarning={true} aria-pressed={true} onClick={function onClick}>
++                 1
+                ...
+                ...
+              ...
+            ...
+          ...
+
+    at throwOnHydrationMismatch (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:5547:11)
+    at beginWork (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:12508:17)
+    at runWithFiberInDEV (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:1045:30)
+    at performUnitOfWork (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:19176:22)
+    at workLoopSync (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:19004:41)
+    at renderRootConcurrent (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:19151:15)
+    at performWorkOnRoot (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:18014:11)
+    at performWorkOnRootViaSchedulerTask (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:20665:7)
+    at flushActQueue (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react\cjs\react.development.js:664:34)
+    at C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react\cjs\react.development.js:923:21
+✔ choosing the second existing workflow before React keeps both edited rows and the active selection (63.9667ms)
+Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  <WorksheetIsland contact={"/contact..."}>
+    <ScopedMotion>
+      <WorkflowWorksheet contact={"/contact..."}>
+        <section ref={{current:null}} className="section wo..." data-inner-contact={"/contact..."} ...>
+          <div>
+          <div className="worksheet-...">
+            <div className="worksheet-...">
+              <div className="worksheet-..." role="group" aria-label="Choose a w...">
+                <button type="button" suppressHydrationWarning={true} aria-pressed={true} onClick={function onClick}>
++                 1
+                ...
+                ...
+              ...
+            ...
+          ...
+
+    at throwOnHydrationMismatch (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:5547:11)
+    at beginWork (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:12508:17)
+    at runWithFiberInDEV (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:1045:30)
+    at performUnitOfWork (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:19176:22)
+    at workLoopSync (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:19004:41)
+    at renderRootConcurrent (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:19151:15)
+    at performWorkOnRoot (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:18014:11)
+    at performWorkOnRootViaSchedulerTask (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react-dom\cjs\react-dom-client.development.js:20665:7)
+    at flushActQueue (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react\cjs\react.development.js:664:34)
+    at C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\node_modules\react\cjs\react.development.js:923:21
+✖ one cold Add on the selected second row survives the real Astro leaf exactly once (74.609ms)
+✖ one cold Remove on the selected second row survives the real Astro leaf exactly once (62.8056ms)
+✔ one cold Download starts in the original click, uses the edited values, and does not repeat on hydrate (48.371ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 32
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12978.3912
+
+✖ failing tests:
+
+test at tests\astro\motion_assistant_optional_counts.test.mjs:52:66
+✖ real boot, launcher and worksheet survive rejected analytics-choice.ts (589.9877ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Studio guide/. Input:
+  
+  'NasyrTech Studio assistant'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:62:10)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processTimers (node:internal/timers:538:9)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'NasyrTech Studio assistant',
+    expected: /Studio guide/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\astro\motion_assistant_optional_counts.test.mjs:52:66
+✖ real boot, launcher and worksheet survive rejected SiteAnalytics.tsx (547.3931ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Studio guide/. Input:
+  
+  'NasyrTech Studio assistant'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/motion_assistant_optional_counts.test.mjs:62:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'NasyrTech Studio assistant',
+    expected: /Studio guide/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\astro\worksheet_first_action.test.mjs:86:38
+✖ one cold Add on the selected second row survives the real Astro leaf exactly once (74.609ms)
+  AssertionError [ERR_ASSERTION]: a single enabled activation was applied
+  
+  2 !== 3
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/worksheet_first_action.test.mjs:92:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\worksheet_first_action.test.mjs:86:38
+✖ one cold Remove on the selected second row survives the real Astro leaf exactly once (62.8056ms)
+  AssertionError [ERR_ASSERTION]: a single enabled activation was applied
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/worksheet_first_action.test.mjs:92:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

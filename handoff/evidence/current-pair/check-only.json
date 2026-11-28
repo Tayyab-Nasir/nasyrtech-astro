@@ -1,0 +1,518 @@
+{
+  "schema": "current-pair-check-v1",
+  "utc": "2026-11-28T07:12:47.674584+00:00",
+  "mode": "admission only / no browser / GET, no redirects",
+  "timingRuns": 0,
+  "browserLaunches": 0,
+  "packages": {
+    "original": {
+      "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+      "sourceTree": "aa19a711a5ab14a130700342360126bb138d6398",
+      "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+      "files": 802,
+      "allReadOnly": true,
+      "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004",
+      "origin": "http://127.0.0.1:4873",
+      "listener": {
+        "address": "http://127.0.0.1:4873",
+        "pid": 42272,
+        "createdEpoch": 1795845329.4400868,
+        "image": "workerd.exe",
+        "provenLauncherPids": [
+          3812
+        ],
+        "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+      },
+      "routes": {
+        "home": {
+          "method": "GET",
+          "path": "/",
+          "status": 200,
+          "contentType": "text/html",
+          "encoding": "gzip",
+          "encodedBodyBytes": 27989,
+          "decodedBytes": 297970,
+          "sha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+          "etag": "\"82e219f17bea15ec95e5959c9dc28879\"",
+          "shaMatchedDisk": true,
+          "linkedLocalJSAndCSS": [
+            "/assets/HomePage-isRiqidh.js",
+            "/assets/index-DCHmJTcb.css",
+            "/assets/index-MktSy_r5.js",
+            "/assets/motion-D8oSs74E.js",
+            "/assets/timeline-a3sj5zmn.js"
+          ],
+          "externalScriptOrStyleHostsNotFetched": [],
+          "speculativeHostsDeclaredNotFetched": [
+            "d8j0ntlcm91z4.cloudfront.net"
+          ],
+          "inlineExecutableScriptCount": 0,
+          "inlineExecutableSourceBytes": 0
+        },
+        "workflow": {
+          "method": "GET",
+          "path": "/services/workflow-automation/",
+          "status": 200,
+          "contentType": "text/html",
+          "encoding": "gzip",
+          "encodedBodyBytes": 17325,
+          "decodedBytes": 153942,
+          "sha256": "a2337d8704545af741ee8a25795ee34ba3ebda1a10f88b1bb69bc25c5cf0e941",
+          "etag": "\"5fda96be26799858a7a9582bd69fb899\"",
+          "shaMatchedDisk": true,
+          "linkedLocalJSAndCSS": [
+            "/assets/InnerPages-B0a_8M0r.css",
+            "/assets/InnerPages-CBtpeilP.js",
+            "/assets/index-DCHmJTcb.css",
+            "/assets/index-MktSy_r5.js",
+            "/assets/motion-D8oSs74E.js",
+            "/assets/timeline-a3sj5zmn.js"
+          ],
+          "externalScriptOrStyleHostsNotFetched": [],
+          "speculativeHostsDeclaredNotFetched": [
+            "d8j0ntlcm91z4.cloudfront.net"
+          ],
+          "inlineExecutableScriptCount": 0,
+          "inlineExecutableSourceBytes": 0
+        },
+        "pricing": {
+          "method": "GET",
+          "path": "/pricing/",
+          "status": 200,
+          "contentType": "text/html",
+          "encoding": "gzip",
+          "encodedBodyBytes": 29967,
+          "decodedBytes": 317370,
+          "sha256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2",
+          "etag": "\"34ca444464d31fcec47a3e71c59a5c99\"",
+          "shaMatchedDisk": true,
+          "linkedLocalJSAndCSS": [
+            "/assets/InnerPages-B0a_8M0r.css",
+            "/assets/InnerPages-CBtpeilP.js",
+            "/assets/index-DCHmJTcb.css",
+            "/assets/index-MktSy_r5.js",
+            "/assets/motion-D8oSs74E.js",
+            "/assets/timeline-a3sj5zmn.js"
+          ],
+          "externalScriptOrStyleHostsNotFetched": [],
+          "speculativeHostsDeclaredNotFetched": [
+            "d8j0ntlcm91z4.cloudfront.net"
+          ],
+          "inlineExecutableScriptCount": 0,
+          "inlineExecutableSourceBytes": 0
+        },
+        "contact": {
+          "method": "GET",
+          "path": "/contact/",
+          "status": 200,
+          "contentType": "text/html",
+          "encoding": "gzip",
+          "encodedBodyBytes": 12346,
+          "decodedBytes": 99345,
+          "sha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241",
+          "etag": "\"5b5e7a80afcadf7a5ca63350f0fac622\"",
+          "shaMatchedDisk": true,
+          "linkedLocalJSAndCSS": [
+            "/assets/InnerPages-B0a_8M0r.css",
+            "/assets/InnerPages-CBtpeilP.js",
+            "/assets/index-DCHmJTcb.css",
+            "/assets/index-MktSy_r5.js",
+            "/assets/motion-D8oSs74E.js",
+            "/assets/timeline-a3sj5zmn.js"
+          ],
+          "externalScriptOrStyleHostsNotFetched": [],
+          "speculativeHostsDeclaredNotFetched": [
+            "d8j0ntlcm91z4.cloudfront.net"
+          ],
+          "inlineExecutableScriptCount": 0,
+          "inlineExecutableSourceBytes": 0
+        },
+        "cdrc": {
+          "method": "GET",
+          "path": "/case-studies/cdrc/",
+          "status": 200,
+          "contentType": "text/html",
+          "encoding": "gzip",
+          "encodedBodyBytes": 11307,
+          "decodedBytes": 105750,
+          "sha256": "5cfdafc5b59cebf94ee3a54646df6606b7091366b434483b879855a46fb53b10",
+          "etag": "\"b8ab36fcf0ecaa162e1fe8b6fa1d8253\"",
+          "shaMatchedDisk": true,
+          "linkedLocalJSAndCSS": [
+            "/assets/InnerPages-B0a_8M0r.css",
+            "/assets/InnerPages-CBtpeilP.js",
+            "/assets/index-DCHmJTcb.css",
+            "/assets/index-MktSy_r5.js",
+            "/assets/motion-D8oSs74E.js",
+            "/assets/timeline-a3sj5zmn.js"
+          ],
+          "externalScriptOrStyleHostsNotFetched": [],
+          "speculativeHostsDeclaredNotFetched": [
+            "d8j0ntlcm91z4.cloudfront.net"
+          ],
+          "inlineExecutableScriptCount": 0,
+          "inlineExecutableSourceBytes": 0
+        },
+        "toronto": {
+          "method": "GET",
+          "path": "/service-areas/toronto/",
+          "status": 200,
+          "contentType": "text/html",
+          "encoding": "gzip",
+          "encodedBodyBytes": 11820,
+          "decodedBytes": 90793,
+          "sha256": "07fe5e493c3ffe746677edd0df38bed9fa7d0936f53fea7b0d65d818c2f4ef5e",
+          "etag": "\"bd05761fffd06d3bf218219521aa531f\"",
+          "shaMatchedDisk": true,
+          "linkedLocalJSAndCSS": [
+            "/assets/InnerPages-B0a_8M0r.css",
+            "/assets/InnerPages-CBtpeilP.js",
+            "/assets/index-DCHmJTcb.css",
+            "/assets/index-MktSy_r5.js",
+            "/assets/motion-D8oSs74E.js",
+            "/assets/timeline-a3sj5zmn.js"
+          ],
+          "externalScriptOrStyleHostsNotFetched": [],
+          "speculativeHostsDeclaredNotFetched": [
+            "d8j0ntlcm91z4.cloudfront.net"
+          ],
+          "inlineExecutableScriptCount": 0,
+          "inlineExecutableSourceBytes": 0
+        }
+      },
+      "assets": {
+        "/assets/HomePage-isRiqidh.js": {
+          "method": "GET",
+          "path": "/assets/HomePage-isRiqidh.js",
+          "status": 200,
+          "contentType": "text/javascript",
+          "encoding": "gzip",
+          "encodedBodyBytes": 5328,
+          "decodedBytes": 13150,
+          "sha256": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+          "etag": "\"e2fabd6d1f1f4d74852493ba5428a49d\""
+        },
+        "/assets/index-DCHmJTcb.css": {
+          "method": "GET",
+          "path": "/assets/index-DCHmJTcb.css",
+          "status": 200,
+          "contentType": "text/css",
+          "encoding": "gzip",
+          "encodedBodyBytes": 29459,
+          "decodedBytes": 145549,
+          "sha256": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+          "etag": "\"9d0dbecedef0914b67c2f49921a3775f\""
+        },
+        "/assets/index-MktSy_r5.js": {
+          "method": "GET",
+          "path": "/assets/index-MktSy_r5.js",
+          "status": 200,
+          "contentType": "text/javascript",
+          "encoding": "gzip",
+          "encodedBodyBytes": 130032,
+          "decodedBytes": 420402,
+          "sha256": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+          "etag": "\"c14f94b0db0223cf7978d89d5fc89c05\""
+        },
+        "/assets/motion-D8oSs74E.js": {
+          "method": "GET",
+          "path": "/assets/motion-D8oSs74E.js",
+          "status": 200,
+          "contentType": "text/javascript",
+          "encoding": "gzip",
+          "encodedBodyBytes": 55024,
+          "decodedBytes": 168983,
+          "sha256": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+          "etag": "\"0852585e1dc72f13d9be7165c04eb13b\""
+        },
+        "/assets/timeline-a3sj5zmn.js": {
+          "method": "GET",
+          "path": "/assets/timeline-a3sj5zmn.js",
+          "status": 200,
+          "contentType": "text/javascript",
+          "encoding": "gzip",
+          "encodedBodyBytes": 45155,
+          "decodedBytes": 114013,
+          "sha256": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8",
+          "etag": "\"dac3a54789273e03dc29efd4a430123b\""
+        },
+        "/assets/InnerPages-B0a_8M0r.css": {
+          "method": "GET",
+          "path": "/assets/InnerPages-B0a_8M0r.css",
+          "status": 200,
+          "contentType": "text/css",
+          "encoding": "gzip",
+          "encodedBodyBytes": 10146,
+          "decodedBytes": 49785,
+          "sha256": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+          "etag": "\"da8e7e5877aec5a730cf60529c9c5e06\""
+        },
+        "/assets/InnerPages-CBtpeilP.js": {
+          "method": "GET",
+          "path": "/assets/InnerPages-CBtpeilP.js",
+          "status": 200,
+          "contentType": "text/javascript",
+          "encoding": "gzip",
+          "encodedBodyBytes": 97236,
+          "decodedBytes": 332558,
+          "sha256": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+          "etag": "\"e4e9de031a588a6402370c5897d0411f\""
+        }
+      },
+      "uniqueLinkedLocalJSAndCSS": 7,
+      "httpGETs": 13
+    },
+    "candidate": {
+      "sourceRevision": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+      "buildId": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+      "reviewId": "656fd9cc-ab91-42aa-98fb-dfa07f65c707",
+      "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+      "artifact": {
+        "clientTree": {
+          "count": 762,
+          "sha256": "a2b479e219753dd1f87d0abc2b99ec41e2288dd11afddf876a59dcf48828cd21"
+        },
+        "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+        "migrations": {
+          "count": 11,
+          "sha256": "40cc82016b743f2d8c6a633b24dea1619162f2df95eeb976cea3c52c2406ba4b"
+        },
+        "wranglerSha256": "cfb3ba180964af57dddd4791d60b08d7526d6b7232167a28f1dfc73e69469461"
+      },
+      "sourceTree": "24ab7065d0f2492c783a309f3ff8c1b2d7baa080",
+      "workspaceHeadAtCheck": "89bd1e255c9c5facbb2c38ce4e4913ccc60421e6",
+      "cleanAtBuild": true,
+      "previewReceipt": "integration/editorial-162a916/refreshed-preview.json",
+      "origin": "http://127.0.0.1:4871",
+      "listener": {
+        "address": "http://127.0.0.1:4871",
+        "pid": 43516,
+        "createdEpoch": 1795847051.263172,
+        "image": "workerd.exe",
+        "provenLauncherPids": [
+          16836,
+          46632
+        ],
+        "mountedRoot": "site/.astro-local/656fd9cc-ab91-42aa-98fb-dfa07f65c707/package"
+      },
+      "routes": {
+        "home": {
+          "method": "GET",
+          "path": "/",
+          "status": 200,
+          "contentType": "text/html",
+          "encoding": "gzip",
+          "encodedBodyBytes": 30095,
+          "decodedBytes": 302652,
+          "sha256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410",
+          "etag": "\"e17354c1c3ac62bb03b3d5f325a0f848\"",
+          "shaMatchedDisk": true,
+          "linkedLocalJSAndCSS": [
+            "/assets/ContactIsland.D7T0yBMu.js",
+            "/assets/client.DnHyQILH.js",
+            "/assets/common-DCHmJTcb.css"
+          ],
+          "externalScriptOrStyleHostsNotFetched": [],
+          "speculativeHostsDeclaredNotFetched": [],
+          "inlineExecutableScriptCount": 2,
+          "inlineExecutableSourceBytes": 4775
+        },
+        "workflow": {
+          "method": "GET",
+          "path": "/services/workflow-automation/",
+          "status": 200,
+          "contentType": "text/html",
+          "encoding": "gzip",
+          "encodedBodyBytes": 17191,
+          "decodedBytes": 153480,
+          "sha256": "589b8508320d604e521876a1c422027f5141b06b3644976a194159f0969bcf64",
+          "etag": "\"458cce8404f8fb844380566b3efeca5e\"",
+          "shaMatchedDisk": true,
+          "linkedLocalJSAndCSS": [
+            "/assets/common-DCHmJTcb.css",
+            "/assets/inner-B0a_8M0r.css",
+            "/assets/project-context-50f7490a8ad71f1d.js"
+          ],
+          "externalScriptOrStyleHostsNotFetched": [],
+          "speculativeHostsDeclaredNotFetched": [],
+          "inlineExecutableScriptCount": 0,
+          "inlineExecutableSourceBytes": 0
+        },
+        "pricing": {
+          "method": "GET",
+          "path": "/pricing/",
+          "status": 200,
+          "contentType": "text/html",
+          "encoding": "gzip",
+          "encodedBodyBytes": 32004,
+          "decodedBytes": 321857,
+          "sha256": "3dccac3a92e13278379832b335e08fd8a9911dd5407bf1f97dcd87bb65c9dbfb",
+          "etag": "\"6de08b86b1b2e0d9caecf113e249b146\"",
+          "shaMatchedDisk": true,
+          "linkedLocalJSAndCSS": [
+            "/assets/PricingIsland.umlqEbqo.js",
+            "/assets/client.DnHyQILH.js",
+            "/assets/common-DCHmJTcb.css",
+            "/assets/inner-B0a_8M0r.css",
+            "/assets/project-context-50f7490a8ad71f1d.js"
+          ],
+          "externalScriptOrStyleHostsNotFetched": [],
+          "speculativeHostsDeclaredNotFetched": [],
+          "inlineExecutableScriptCount": 2,
+          "inlineExecutableSourceBytes": 4533
+        },
+        "contact": {
+          "method": "GET",
+          "path": "/contact/",
+          "status": 200,
+          "contentType": "text/html",
+          "encoding": "gzip",
+          "encodedBodyBytes": 14392,
+          "decodedBytes": 103824,
+          "sha256": "dfef5222122dd4010e3ac6650138a9550fdc1755978c080867de93bca1d1736a",
+          "etag": "\"83dda3103ca73b07244a9c25c86f28ce\"",
+          "shaMatchedDisk": true,
+          "linkedLocalJSAndCSS": [
+            "/assets/ContactIsland.D7T0yBMu.js",
+            "/assets/client.DnHyQILH.js",
+            "/assets/common-DCHmJTcb.css",
+            "/assets/inner-B0a_8M0r.css",
+            "/assets/project-context-50f7490a8ad71f1d.js"
+          ],
+          "externalScriptOrStyleHostsNotFetched": [],
+          "speculativeHostsDeclaredNotFetched": [],
+          "inlineExecutableScriptCount": 2,
+          "inlineExecutableSourceBytes": 4533
+        },
+        "cdrc": {
+          "method": "GET",
+          "path": "/case-studies/cdrc/",
+          "status": 200,
+          "contentType": "text/html",
+          "encoding": "gzip",
+          "encodedBodyBytes": 11175,
+          "decodedBytes": 105288,
+          "sha256": "dd67b638424b3b01c02ceac62da33f1b83c372c2d13db85e6c6b2d3b4e36f00f",
+          "etag": "\"9b8b63965a0b50193a3e57bf40bd0ae2\"",
+          "shaMatchedDisk": true,
+          "linkedLocalJSAndCSS": [
+            "/assets/common-DCHmJTcb.css",
+            "/assets/inner-B0a_8M0r.css",
+            "/assets/project-context-50f7490a8ad71f1d.js"
+          ],
+          "externalScriptOrStyleHostsNotFetched": [],
+          "speculativeHostsDeclaredNotFetched": [],
+          "inlineExecutableScriptCount": 0,
+          "inlineExecutableSourceBytes": 0
+        },
+        "toronto": {
+          "method": "GET",
+          "path": "/service-areas/toronto/",
+          "status": 200,
+          "contentType": "text/html",
+          "encoding": "gzip",
+          "encodedBodyBytes": 11639,
+          "decodedBytes": 90230,
+          "sha256": "7e5f5f2333edcbc691f36fff9c6b9c4579997106ab1af4c55c28e6686b21ac23",
+          "etag": "\"ce4f8820a4ce7201f1caae9d184b09d5\"",
+          "shaMatchedDisk": true,
+          "linkedLocalJSAndCSS": [
+            "/assets/common-DCHmJTcb.css",
+            "/assets/inner-B0a_8M0r.css"
+          ],
+          "externalScriptOrStyleHostsNotFetched": [],
+          "speculativeHostsDeclaredNotFetched": [],
+          "inlineExecutableScriptCount": 0,
+          "inlineExecutableSourceBytes": 0
+        }
+      },
+      "assets": {
+        "/assets/ContactIsland.D7T0yBMu.js": {
+          "method": "GET",
+          "path": "/assets/ContactIsland.D7T0yBMu.js",
+          "status": 200,
+          "contentType": "text/javascript",
+          "encoding": "gzip",
+          "encodedBodyBytes": 4128,
+          "decodedBytes": 10940,
+          "sha256": "7575e0b2a86b232ff59e73c16d51e757430570f59a7391ea0a06d515b03b0f85",
+          "etag": "\"51a77505a8d6284e51557bc991d3096a\""
+        },
+        "/assets/client.DnHyQILH.js": {
+          "method": "GET",
+          "path": "/assets/client.DnHyQILH.js",
+          "status": 200,
+          "contentType": "text/javascript",
+          "encoding": "gzip",
+          "encodedBodyBytes": 67013,
+          "decodedBytes": 214876,
+          "sha256": "9929a635d32df8fb05cee24b055058e7d099e7a1a3b5284502be7d5be6982acc",
+          "etag": "\"6cfae83b21dbfcf543f7139eb04f2100\""
+        },
+        "/assets/common-DCHmJTcb.css": {
+          "method": "GET",
+          "path": "/assets/common-DCHmJTcb.css",
+          "status": 200,
+          "contentType": "text/css",
+          "encoding": "gzip",
+          "encodedBodyBytes": 29459,
+          "decodedBytes": 145549,
+          "sha256": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+          "etag": "\"08d449d3c63488d1ff56cd0fb64231c4\""
+        },
+        "/assets/inner-B0a_8M0r.css": {
+          "method": "GET",
+          "path": "/assets/inner-B0a_8M0r.css",
+          "status": 200,
+          "contentType": "text/css",
+          "encoding": "gzip",
+          "encodedBodyBytes": 10146,
+          "decodedBytes": 49785,
+          "sha256": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+          "etag": "\"f4d9ded5cfe6c7d5a4bd74e2e28ecff0\""
+        },
+        "/assets/project-context-50f7490a8ad71f1d.js": {
+          "method": "GET",
+          "path": "/assets/project-context-50f7490a8ad71f1d.js",
+          "status": 200,
+          "contentType": "text/javascript",
+          "encoding": "gzip",
+          "encodedBodyBytes": 5350,
+          "decodedBytes": 16034,
+          "sha256": "50f7490a8ad71f1d63ef99783c7fb616c480c1d43ed6357849dc96cc143cdc90",
+          "etag": "\"3026e36fceb2739370bd4ed0ba374890\""
+        },
+        "/assets/PricingIsland.umlqEbqo.js": {
+          "method": "GET",
+          "path": "/assets/PricingIsland.umlqEbqo.js",
+          "status": 200,
+          "contentType": "text/javascript",
+          "encoding": "gzip",
+          "encodedBodyBytes": 9981,
+          "decodedBytes": 31539,
+          "sha256": "2110712e8f4ee9077577318ad02e056173939d95aa3bb6007e7959bb7205dfa7",
+          "etag": "\"b14f5e23aa1a0852ebb675228267ec3b\""
+        }
+      },
+      "uniqueLinkedLocalJSAndCSS": 6,
+      "httpGETs": 12
+    }
+  },
+  "samplingAuthorized": false,
+  "protocolSha256": "c41b679aa503e73ab92dff42f83d4e3f5bed1253be531d94cb4d1c019bc8038a",
+  "upstreamReadOnlyPins": {
+    "lab.py": "168567bbfe8db92f3712ed0fad3707faeaf13b5622ed03b218531dabdcf7b9e8",
+    "score.mjs": "af2ac6d7c5201cebc1fa6523cdc8398261a2780b698649bd1fc976feaa57f53d",
+    "visual.py": "343ddab607aa4cecd7ff5f9d21247b1417712194edcc749139c9bc3b23e3594e",
+    "isolation.py": "693b20ef38ad189ea4ecb24ce256a0fd7e134d5d35d7d4347b0aa7b32be1d31f",
+    "home-tbt-supplement/score.mjs": "c7e8f260d4c5bafc80489269add47c1af9455fc2078f41f708c3b4fb5c9b84a5"
+  },
+  "totals": {
+    "routeGETs": 12,
+    "distinctAssetGETsAcrossRoles": 13,
+    "visitorGETs": 25,
+    "redirectsFollowed": 0
+  },
+  "finishedUTC": "2026-11-28T07:12:48.977035+00:00",
+  "readiness": "Identity only. Current interim is never eligible for collection."
+}

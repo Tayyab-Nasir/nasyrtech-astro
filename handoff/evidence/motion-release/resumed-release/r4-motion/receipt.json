@@ -1,0 +1,92 @@
+{
+  "task": "NT-ASTRO-1128 / workflow orbit parity",
+  "status": "off-branch candidate only; not release approval",
+  "completedUtc": "2026-11-28T14:47:24.064066+00:00",
+  "base": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "original": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "parentEvidence": {
+    "path": "r3-release-review/parent-motion-entry/runs/e5eb7903-88c7-4485-9ed7-725880ab18f5/receipt.json",
+    "sha256": "7935d83f71131ad1c5a45db62560269aa202a57c2121fe808aed09854d20f648",
+    "finding": "repeatable-candidate-only-ring-restart",
+    "visits": 4
+  },
+  "unchangedShowcaseCssGitBlob": "7e0540435334a8dd66d564dd1c49078d348adf49",
+  "patch": {
+    "name": "workflow-orbit.patch",
+    "encoding": "UTF-8 LF",
+    "sha256": "7c40e25a11967284d54beb9d5c01fa6843a40bba305ac0413c4a35d11a140a64",
+    "bytes": 11094,
+    "paths": [
+      "src/astro/runtime/inner.ts",
+      "src/astro/runtime/inner-use-case-controls.ts",
+      "tests/astro/use_case_ownership.test.cjs"
+    ]
+  },
+  "scope": "Section only, service/specialty registrations. Synchronous click owner on existing native buttons; changed selection alone creates a new semantic detail subtree; 25px to zero in 450ms with original easing. The shared state supplies the OS default and remembered visitor override. Existing CSS owns all three rings; the shared heading behavior remains static-shell-owned. No edits to SSR markup, shared surface, CSS, pricing or worksheet.",
+  "checks": {
+    "redBeforeChange": {
+      "file": "red.log",
+      "exit": 1,
+      "failed": 7
+    },
+    "green": {
+      "file": "green.log",
+      "exit": 0,
+      "passed": 7
+    },
+    "realWReadOnlyGitApplyCheck": {
+      "file": "apply-check.log",
+      "exit": 0
+    },
+    "freshBlobApply": {
+      "file": "fresh-apply.log",
+      "exit": 0
+    },
+    "freshAppliedTree": {
+      "file": "fresh-green.log",
+      "exit": 0,
+      "passed": 7
+    },
+    "unmodifiedBaseReplay": {
+      "file": "base-replay-red.log",
+      "exit": 1,
+      "failed": 7
+    },
+    "controllerStrictTSC": {
+      "file": "controller-types.log",
+      "exit": 0
+    },
+    "unchangedExistingMotionRuntime": {
+      "file": "unchanged-surface.log",
+      "exit": 0,
+      "passed": 1
+    }
+  },
+  "replay": {
+    "cwd": {
+      "red": "base",
+      "green": "replay"
+    },
+    "environment": {
+      "NODE_PATH": "C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/node_modules",
+      "NODE_OPTIONS": "--require=<absolute cwd>/scripts/astro/loopback-only.cjs",
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "npm_config_offline": "true"
+    },
+    "command": "node --test --test-reporter=tap tests/astro/use_case_ownership.test.cjs"
+  },
+  "limitations": [
+    "No browser, listener, app build, package replay, CSS-clock or frame measurement. Intersection notifications and browser keyboard default click are modeled in jsdom; Web Animations calls are inspected, not timed.",
+    "Parser-time prelude, actual UA keyboard defaults, heading motion, complete routes and full existing suite not exercised; native prelude and existing tests unchanged.",
+    "Initial fixture discovery uncovered Phosphor CommonJS packaging incompatibility; the fixture bundles its actual ES module. harness-initial.log is not regression evidence."
+  ],
+  "nextOwner": "Independent patch review, then parent repeats the locked physical-node/CSS-clock browser protocol and genuine switches, keyboard/focus and reduced motion on a rebuilt sealed package before making any approval decision.",
+  "limits": {
+    "preReceiptFreeBytes": 1514926080,
+    "requiredFreeBytes": 1357905920,
+    "writesOnlyIn": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\resumed-release\\r4-motion",
+    "browser": false,
+    "externalSpend": 0,
+    "sharedWorktreeModified": false
+  }
+}

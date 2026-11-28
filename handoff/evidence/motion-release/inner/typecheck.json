@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-28T12:57:08+05:00",
+  "command": "node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+  "exitCode": 0,
+  "diagnostics": "",
+  "workingCopy": "motion-integration",
+  "base": "89bd1e255c9c5facbb2c38ce4e4913ccc60421e6",
+  "wroteDist": false
+}

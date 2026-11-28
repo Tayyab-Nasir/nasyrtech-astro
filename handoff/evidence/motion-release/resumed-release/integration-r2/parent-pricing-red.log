@@ -1,0 +1,287 @@
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+✔ cold website category Enter before even the directive starts survives React commit (483.5189ms)
+✔ cold primary pointer on service tab while the directive loader is held (187.5956ms)
+✔ a cold activation follows its control if the SSR nodes are replaced at handoff (181.4397ms)
+✔ cold comparison Space expands exactly once and next live activation collapses (178.8039ms)
+✔ cold roving tab key selects the next category and keeps keyboard focus (169.0716ms)
+✔ cold Tab, modified keys, nonprimary clicks and native package links are not consumed (83.5417ms)
+✔ verbatim left pricing section boundary (24.5246ms)
+✔ verbatim right pricing section boundary (24.2013ms)
+✔ query keeps wrong fallback inert; the native website quote and modified link work before React (143.7805ms)
+✔ failed native view cannot expose the wrong offer while React is held (170.1289ms)
+✔ no JavaScript leaves the original brand offer and native tier links without a gate (36.4871ms)
+✔ selected cold #pricing-category-0 "Enter" publishes the URL in the parser phase (85.4859ms)
+✔ selected cold #pricing-category-0 "Enter" publishes the URL in the held phase (89.6446ms)
+✔ selected cold #pricing-service-brand-strategy " " publishes the URL in the held phase (104.4084ms)
+✔ selected cold #pricing-category-0 "Home" publishes the URL in the parser phase (91.7436ms)
+✔ selected cold #pricing-service-brand-strategy "pointer" publishes the URL in the held phase (90.6006ms)
+✖ cold reselect supersedes pending selections and compare, but not a later compare (52.0963ms)
+✔ hydration never overwrites a later native fragment after a cold reselect (213.214ms)
+✔ selected tab remains passive on focus, Tab, modified or nonprimary activation, and mount (154.5861ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (parser) (756.1907ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (held) (603.272ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (live) (714.2097ms)
+✔ native query with market and campaign: available dynamic offer (209.0938ms)
+✔ native query with market and campaign: missing dynamic offer (194.8842ms)
+✔ first parser category branding-design: no actionable previous quote (182.0596ms)
+✔ first held category branding-design: no actionable previous quote (138.4623ms)
+✖ first parser category websites-ecommerce: no actionable previous quote (27.8153ms)
+✖ first held category websites-ecommerce: no actionable previous quote (30.1744ms)
+✖ first parser category apps-products: no actionable previous quote (38.3819ms)
+✖ first held category apps-products: no actionable previous quote (52.6655ms)
+✖ first parser category marketing-growth: no actionable previous quote (29.595ms)
+✖ first held category marketing-growth: no actionable previous quote (27.2666ms)
+✖ first parser category animation-video: no actionable previous quote (26.5948ms)
+✖ first held category animation-video: no actionable previous quote (35.8157ms)
+✖ first parser category games-experiences: no actionable previous quote (33.7657ms)
+✖ first held category games-experiences: no actionable previous quote (32.1294ms)
+✖ first parser category ai-automation: no actionable previous quote (31.7134ms)
+✖ first held category ai-automation: no actionable previous quote (42.0036ms)
+✖ cold service first, repeated activation and out-of-order family views retain last intent (23.5064ms)
+✖ outgoing cold selection from a campaign arrival keeps only applicable context (62.9575ms)
+✖ pending optional selection stays gated on failure and cannot overwrite a live choice (25.7012ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 25
+ℹ fail 16
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12016.2202
+
+✖ failing tests:
+
+test at tests\astro\pricing_cold.test.mjs:180:1
+✖ cold reselect supersedes pending selections and compare, but not a later compare (52.0963ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'website-design'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:184:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'website-design',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:271:95
+✖ first parser category websites-ecommerce: no actionable previous quote (27.8153ms)
+  AssertionError [ERR_ASSERTION]: previous offer is still actionable on the first input
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:271:95
+✖ first held category websites-ecommerce: no actionable previous quote (30.1744ms)
+  AssertionError [ERR_ASSERTION]: previous offer is still actionable on the first input
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:271:95
+✖ first parser category apps-products: no actionable previous quote (38.3819ms)
+  AssertionError [ERR_ASSERTION]: previous offer is still actionable on the first input
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:271:95
+✖ first held category apps-products: no actionable previous quote (52.6655ms)
+  AssertionError [ERR_ASSERTION]: previous offer is still actionable on the first input
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:271:95
+✖ first parser category marketing-growth: no actionable previous quote (29.595ms)
+  AssertionError [ERR_ASSERTION]: previous offer is still actionable on the first input
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:271:95
+✖ first held category marketing-growth: no actionable previous quote (27.2666ms)
+  AssertionError [ERR_ASSERTION]: previous offer is still actionable on the first input
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:271:95
+✖ first parser category animation-video: no actionable previous quote (26.5948ms)
+  AssertionError [ERR_ASSERTION]: previous offer is still actionable on the first input
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:271:95
+✖ first held category animation-video: no actionable previous quote (35.8157ms)
+  AssertionError [ERR_ASSERTION]: previous offer is still actionable on the first input
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:271:95
+✖ first parser category games-experiences: no actionable previous quote (33.7657ms)
+  AssertionError [ERR_ASSERTION]: previous offer is still actionable on the first input
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:271:95
+✖ first held category games-experiences: no actionable previous quote (32.1294ms)
+  AssertionError [ERR_ASSERTION]: previous offer is still actionable on the first input
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:271:95
+✖ first parser category ai-automation: no actionable previous quote (31.7134ms)
+  AssertionError [ERR_ASSERTION]: previous offer is still actionable on the first input
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:271:95
+✖ first held category ai-automation: no actionable previous quote (42.0036ms)
+  AssertionError [ERR_ASSERTION]: previous offer is still actionable on the first input
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:292:1
+✖ cold service first, repeated activation and out-of-order family views retain last intent (23.5064ms)
+  AssertionError [ERR_ASSERTION]: stale brand offer exposed
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:296:48)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:305:1
+✖ outgoing cold selection from a campaign arrival keeps only applicable context (62.9575ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(gated($('.pricing-plan.is-featured a')))
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:310:46)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\pricing_cold.test.mjs:315:1
+✖ pending optional selection stays gated on failure and cannot overwrite a live choice (25.7012ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(gated($('.pricing-plan.is-featured a')))
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/pricing_cold.test.mjs:317:90)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

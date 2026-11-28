@@ -1,0 +1,730 @@
+{
+  "reference": "reference/92e3337",
+  "equal": true,
+  "paths": 17,
+  "fields": [
+    "static text",
+    "links & controls",
+    "responsive images",
+    "media/tracks",
+    "semantic tags & roles",
+    "parsed FAQ JSON-LD"
+  ],
+  "rows": [
+    {
+      "url": "/locations/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "4779aa2e1148253290d0c4f681bae2f081893d52da754d1f190257cd8b46a37e",
+          "candidate": "4779aa2e1148253290d0c4f681bae2f081893d52da754d1f190257cd8b46a37e",
+          "items": 2428
+        },
+        "controls": {
+          "equal": true,
+          "reference": "7d6b144cb177328069918c10dbae71af2890dd20f58e400a34db7c9ceb672285",
+          "candidate": "7d6b144cb177328069918c10dbae71af2890dd20f58e400a34db7c9ceb672285",
+          "items": 29
+        },
+        "images": {
+          "equal": true,
+          "reference": "128acdd8bbdc4f9a43a798a6f2cb43fb945ddb9f8683d426740fa1c0fcc3400e",
+          "candidate": "128acdd8bbdc4f9a43a798a6f2cb43fb945ddb9f8683d426740fa1c0fcc3400e",
+          "items": 5
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "892a288109447cea6cb3a9ededafae9367e5484e6390dcc4f08b55061b3cba1a",
+          "candidate": "892a288109447cea6cb3a9ededafae9367e5484e6390dcc4f08b55061b3cba1a",
+          "items": 20
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        }
+      }
+    },
+    {
+      "url": "/service-areas/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "3aa9015148d34cc4f9c4fd4251e3a8da36209be20d0de97f791d38db8eee300d",
+          "candidate": "3aa9015148d34cc4f9c4fd4251e3a8da36209be20d0de97f791d38db8eee300d",
+          "items": 2866
+        },
+        "controls": {
+          "equal": true,
+          "reference": "12e5e9dc3902e8368cb16f887baa49a834b1e5ab88cfa22eac7549443e396850",
+          "candidate": "12e5e9dc3902e8368cb16f887baa49a834b1e5ab88cfa22eac7549443e396850",
+          "items": 118
+        },
+        "images": {
+          "equal": true,
+          "reference": "286806cbe891a144b773914018fba8b7b4cf67918cdc88aca49e47ab760e57fb",
+          "candidate": "286806cbe891a144b773914018fba8b7b4cf67918cdc88aca49e47ab760e57fb",
+          "items": 1
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "2e77c1854e2231e32f37194458f2e02c327b4d76f484f63da7c0a62d030881ae",
+          "candidate": "2e77c1854e2231e32f37194458f2e02c327b4d76f484f63da7c0a62d030881ae",
+          "items": 24
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        }
+      }
+    },
+    {
+      "url": "/portfolio/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "85ac8a9c9689166db7dbf620ae7959dd9a3f12ba3b82a4bf15c58ddbb3309417",
+          "candidate": "85ac8a9c9689166db7dbf620ae7959dd9a3f12ba3b82a4bf15c58ddbb3309417",
+          "items": 3256
+        },
+        "controls": {
+          "equal": true,
+          "reference": "02ded4baa704e807c3040953debe7fb5ef83390af2504e98d2c2ee4ed814ef6d",
+          "candidate": "02ded4baa704e807c3040953debe7fb5ef83390af2504e98d2c2ee4ed814ef6d",
+          "items": 34
+        },
+        "images": {
+          "equal": true,
+          "reference": "ff34a1d08406e47926bb6c6b9072a0f0f3186b1edfb8d16995df9a9e05d2588a",
+          "candidate": "ff34a1d08406e47926bb6c6b9072a0f0f3186b1edfb8d16995df9a9e05d2588a",
+          "items": 24
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "0f834cf6c7b42a934a98a105c6f7a4db01b833128ee9960358f8b70a3f1b0ccf",
+          "candidate": "0f834cf6c7b42a934a98a105c6f7a4db01b833128ee9960358f8b70a3f1b0ccf",
+          "items": 27
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        }
+      }
+    },
+    {
+      "url": "/services/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "107542678c32ab4da4b2432e648545f408eb6cb22d3549bf521755258efa6a71",
+          "candidate": "107542678c32ab4da4b2432e648545f408eb6cb22d3549bf521755258efa6a71",
+          "items": 20374
+        },
+        "controls": {
+          "equal": true,
+          "reference": "b39ed5e3ee25d2e12b8a50baaa01539380026d1c38145946d54ebb3d83bb1e54",
+          "candidate": "b39ed5e3ee25d2e12b8a50baaa01539380026d1c38145946d54ebb3d83bb1e54",
+          "items": 245
+        },
+        "images": {
+          "equal": true,
+          "reference": "1d84b11dea9a1b7172c4f4a5a44596438590579e9afa7ab100ec90d7776b157b",
+          "candidate": "1d84b11dea9a1b7172c4f4a5a44596438590579e9afa7ab100ec90d7776b157b",
+          "items": 14
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "c255f0e5833377e41592ccd3139dc21ad1d869a4bfb4ab825549204e9a3c0dd1",
+          "candidate": "c255f0e5833377e41592ccd3139dc21ad1d869a4bfb4ab825549204e9a3c0dd1",
+          "items": 89
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4388c25cda317d72d2860ec4e582b50d903d18eaca4c3a2b9ff16adac5f2383b",
+          "candidate": "4388c25cda317d72d2860ec4e582b50d903d18eaca4c3a2b9ff16adac5f2383b",
+          "items": 1
+        }
+      }
+    },
+    {
+      "url": "/services/game-ui-ux/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "2fdb690f7fdfeeb94b6d0b3bfe9b28924832ff087e78d3a9f7278efe81b8f2ba",
+          "candidate": "2fdb690f7fdfeeb94b6d0b3bfe9b28924832ff087e78d3a9f7278efe81b8f2ba",
+          "items": 6987
+        },
+        "controls": {
+          "equal": true,
+          "reference": "54a70ac1b34a9a2007945e74c838ed01d42ac3753fd747605e0402fe92d150a8",
+          "candidate": "54a70ac1b34a9a2007945e74c838ed01d42ac3753fd747605e0402fe92d150a8",
+          "items": 36
+        },
+        "images": {
+          "equal": true,
+          "reference": "397625dcf5434388e7430d4974061b729af376521b1e61fd4dd89938c2efa59f",
+          "candidate": "397625dcf5434388e7430d4974061b729af376521b1e61fd4dd89938c2efa59f",
+          "items": 3
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "c55f18c991cdcf46e5d485875d4506e1203082ea1637b81fe4c0a6424e2aa7c9",
+          "candidate": "c55f18c991cdcf46e5d485875d4506e1203082ea1637b81fe4c0a6424e2aa7c9",
+          "items": 32
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "524cf5c0508a69dadbbce0a485376c66ec028544040b769b2e50c68dc31b2260",
+          "candidate": "524cf5c0508a69dadbbce0a485376c66ec028544040b769b2e50c68dc31b2260",
+          "items": 1
+        }
+      }
+    },
+    {
+      "url": "/services/workflow-automation/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "fcbe130eec20300799d8500b9ee8d632979cd43aef284538270be22975d08697",
+          "candidate": "fcbe130eec20300799d8500b9ee8d632979cd43aef284538270be22975d08697",
+          "items": 9503
+        },
+        "controls": {
+          "equal": true,
+          "reference": "12dcdfc835d0c14ed88be9f97044d73d8a043b33456f867d9a420b4e23a44498",
+          "candidate": "12dcdfc835d0c14ed88be9f97044d73d8a043b33456f867d9a420b4e23a44498",
+          "items": 55
+        },
+        "images": {
+          "equal": true,
+          "reference": "49b700a6aec0cd46d685de97cb0085646c7b0059186cf3582333e5680df12f06",
+          "candidate": "49b700a6aec0cd46d685de97cb0085646c7b0059186cf3582333e5680df12f06",
+          "items": 3
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "6e5220ef22294cbe90f5e4dee7dc94a71e416051df594e1c3e45ab2a402b3712",
+          "candidate": "6e5220ef22294cbe90f5e4dee7dc94a71e416051df594e1c3e45ab2a402b3712",
+          "items": 3
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "c145dac330bc36c9ec8fe1b2ad1dc49e7a211f3ba12b1d4fd74fbaa9c1961ee3",
+          "candidate": "c145dac330bc36c9ec8fe1b2ad1dc49e7a211f3ba12b1d4fd74fbaa9c1961ee3",
+          "items": 45
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "e2341f94fdaf620c50457fa387d5148c6817e9995e353170dd40be9c51bb7c8b",
+          "candidate": "e2341f94fdaf620c50457fa387d5148c6817e9995e353170dd40be9c51bb7c8b",
+          "items": 1
+        }
+      }
+    },
+    {
+      "url": "/services/ai-automation/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "20acd1555475f620d8be5e9faec46c9fd63504b904e9751efd479cdbabf44125",
+          "candidate": "20acd1555475f620d8be5e9faec46c9fd63504b904e9751efd479cdbabf44125",
+          "items": 7086
+        },
+        "controls": {
+          "equal": true,
+          "reference": "1cb30ea0090713076951c6a21ce48c1d4614324a86885d29a85ed5772cddc94f",
+          "candidate": "1cb30ea0090713076951c6a21ce48c1d4614324a86885d29a85ed5772cddc94f",
+          "items": 83
+        },
+        "images": {
+          "equal": true,
+          "reference": "d8644ab09f09144f8fb8561f97601fc91f310f7d1187d1a00e5cca9e9cc9a92a",
+          "candidate": "d8644ab09f09144f8fb8561f97601fc91f310f7d1187d1a00e5cca9e9cc9a92a",
+          "items": 3
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "1af7083146ceeced632f323770612251fc30bba5f24cef16914c8c222561fb8b",
+          "candidate": "1af7083146ceeced632f323770612251fc30bba5f24cef16914c8c222561fb8b",
+          "items": 36
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "9e2a2cfe91b8866fb91768a2a98cd59fde62df24c04cc70ce4ff29da706de2a5",
+          "candidate": "9e2a2cfe91b8866fb91768a2a98cd59fde62df24c04cc70ce4ff29da706de2a5",
+          "items": 1
+        }
+      }
+    },
+    {
+      "url": "/services/3d-product-animation/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "3d25a983d9c167eabf94dbdea001076225d3724de78f80a528dfc13648fdc803",
+          "candidate": "3d25a983d9c167eabf94dbdea001076225d3724de78f80a528dfc13648fdc803",
+          "items": 7629
+        },
+        "controls": {
+          "equal": true,
+          "reference": "0369ebe0ba60b73e357ae58316ee69ef5b1f55e2b744ebf80a3f052a991a4430",
+          "candidate": "0369ebe0ba60b73e357ae58316ee69ef5b1f55e2b744ebf80a3f052a991a4430",
+          "items": 48
+        },
+        "images": {
+          "equal": true,
+          "reference": "73a1bfd3dbd0952f5b640da4eab876472b063abd80c71ea14fefe8b7eb6ecf54",
+          "candidate": "73a1bfd3dbd0952f5b640da4eab876472b063abd80c71ea14fefe8b7eb6ecf54",
+          "items": 9
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "6bdf015f8d7ba5d388ef2af950c5b7870dda0349499d8d4004b86dc49c6a1a82",
+          "candidate": "6bdf015f8d7ba5d388ef2af950c5b7870dda0349499d8d4004b86dc49c6a1a82",
+          "items": 1
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "64281201283c4da901ec45d5371dc89c3cf171a37c8854033c91d595f7af2051",
+          "candidate": "64281201283c4da901ec45d5371dc89c3cf171a37c8854033c91d595f7af2051",
+          "items": 43
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "ab5e8cfb1f31c38198b4d28a4166f56817fb514ff1890896934bdbf4d0667afa",
+          "candidate": "ab5e8cfb1f31c38198b4d28a4166f56817fb514ff1890896934bdbf4d0667afa",
+          "items": 1
+        }
+      }
+    },
+    {
+      "url": "/case-studies/tesla-cybertruck/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "03d1f865be09068d4de8cbef262ec7ba18dfd61bcdf91de921edbe235913a731",
+          "candidate": "03d1f865be09068d4de8cbef262ec7ba18dfd61bcdf91de921edbe235913a731",
+          "items": 3290
+        },
+        "controls": {
+          "equal": true,
+          "reference": "c319f610d82deaf9bca1b08371362e7afcb17401c85e5efcb2c18e3843011b31",
+          "candidate": "c319f610d82deaf9bca1b08371362e7afcb17401c85e5efcb2c18e3843011b31",
+          "items": 14
+        },
+        "images": {
+          "equal": true,
+          "reference": "9ce69d01de1398e638e8b60311500513bce3dcae42ff4be399533e9d42efd4ff",
+          "candidate": "9ce69d01de1398e638e8b60311500513bce3dcae42ff4be399533e9d42efd4ff",
+          "items": 4
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "e0e3b63356c1f54c5d70e0349cc8dfd212d75253b9c65626f7f4ee8c73537b4b",
+          "candidate": "e0e3b63356c1f54c5d70e0349cc8dfd212d75253b9c65626f7f4ee8c73537b4b",
+          "items": 1
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "115ffa03fc85295c48f826f326b380ec1a338efbc7226bfdfdc332a29971b0d2",
+          "candidate": "115ffa03fc85295c48f826f326b380ec1a338efbc7226bfdfdc332a29971b0d2",
+          "items": 19
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        }
+      }
+    },
+    {
+      "url": "/case-studies/email-outreach/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "018fd2f5984afad2a323064dcec3041c4f8736cce5c132bc60fd1e0045065327",
+          "candidate": "018fd2f5984afad2a323064dcec3041c4f8736cce5c132bc60fd1e0045065327",
+          "items": 2717
+        },
+        "controls": {
+          "equal": true,
+          "reference": "cb144dc1ba84eff8a7cce53ac66fffaf36ba24dfe52be19c6b3ac2808c2fff7e",
+          "candidate": "cb144dc1ba84eff8a7cce53ac66fffaf36ba24dfe52be19c6b3ac2808c2fff7e",
+          "items": 12
+        },
+        "images": {
+          "equal": true,
+          "reference": "c65727ae51c1c70a3938a8df0c3254906d01b31d0b9a1c038211c3120c1ca83c",
+          "candidate": "c65727ae51c1c70a3938a8df0c3254906d01b31d0b9a1c038211c3120c1ca83c",
+          "items": 2
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "66d9d8cf4ca55347a986d6e135454af380c13dcbd4df4bfd7de8461ede03c198",
+          "candidate": "66d9d8cf4ca55347a986d6e135454af380c13dcbd4df4bfd7de8461ede03c198",
+          "items": 15
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        }
+      }
+    },
+    {
+      "url": "/service-areas/toronto/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "dc359782c52518ca82f70e4145c74b6a489c79635fa3a3fadee0c1e44c77bbbb",
+          "candidate": "dc359782c52518ca82f70e4145c74b6a489c79635fa3a3fadee0c1e44c77bbbb",
+          "items": 4179
+        },
+        "controls": {
+          "equal": true,
+          "reference": "a0f2c57b77c0fe7873ebddef45df4a665f54c6ae3f910b8fdb9ce3134b2ae1a0",
+          "candidate": "a0f2c57b77c0fe7873ebddef45df4a665f54c6ae3f910b8fdb9ce3134b2ae1a0",
+          "items": 34
+        },
+        "images": {
+          "equal": true,
+          "reference": "29faceb4f157595fe2d6c82cb9bdb66101a4a7c91c72cc88262a4866dd8bedaf",
+          "candidate": "29faceb4f157595fe2d6c82cb9bdb66101a4a7c91c72cc88262a4866dd8bedaf",
+          "items": 3
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "c30503a7b70698017c79ffeaa7f9bf4eccb029f986d4d6b6676b1d689e3e7a62",
+          "candidate": "c30503a7b70698017c79ffeaa7f9bf4eccb029f986d4d6b6676b1d689e3e7a62",
+          "items": 27
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        }
+      }
+    },
+    {
+      "url": "/case-studies/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "e1e40a0dff546f2bec7bb69f69fb4d1ae961239eeab8269a4152b766f77536e1",
+          "candidate": "e1e40a0dff546f2bec7bb69f69fb4d1ae961239eeab8269a4152b766f77536e1",
+          "items": 4466
+        },
+        "controls": {
+          "equal": true,
+          "reference": "97a3828183f5991e98745ef18b3c41280cca7c79e25b207f7f54d8a112c52910",
+          "candidate": "97a3828183f5991e98745ef18b3c41280cca7c79e25b207f7f54d8a112c52910",
+          "items": 25
+        },
+        "images": {
+          "equal": true,
+          "reference": "958ec70a7090bc58efae4db1e126d7a6978af1413733749183b08a4653b97300",
+          "candidate": "958ec70a7090bc58efae4db1e126d7a6978af1413733749183b08a4653b97300",
+          "items": 24
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "fcbf3f468fedc3861ff804531ee115805aab492f83d2549366146e955ef38162",
+          "candidate": "fcbf3f468fedc3861ff804531ee115805aab492f83d2549366146e955ef38162",
+          "items": 27
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        }
+      }
+    },
+    {
+      "url": "/service-areas/austin/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "67e50fe6520105cd65fc60a386be4dca120ae9a4d6d868df0ddc9dd83a7a1a6a",
+          "candidate": "67e50fe6520105cd65fc60a386be4dca120ae9a4d6d868df0ddc9dd83a7a1a6a",
+          "items": 3551
+        },
+        "controls": {
+          "equal": true,
+          "reference": "e8c297ee42c01562c3bc06a8c8942c0850b47a207456500edf4799aabe7a7bc4",
+          "candidate": "e8c297ee42c01562c3bc06a8c8942c0850b47a207456500edf4799aabe7a7bc4",
+          "items": 26
+        },
+        "images": {
+          "equal": true,
+          "reference": "2d0764deb7460e128cf27b6a32f97bd3be4c5cb6de214590b759c5c9b2a4de42",
+          "candidate": "2d0764deb7460e128cf27b6a32f97bd3be4c5cb6de214590b759c5c9b2a4de42",
+          "items": 2
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "f39c33e675c46446e7b4e34a887d7433878d6ddc921f1cdf93ad9d6f4de39d3f",
+          "candidate": "f39c33e675c46446e7b4e34a887d7433878d6ddc921f1cdf93ad9d6f4de39d3f",
+          "items": 23
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        }
+      }
+    },
+    {
+      "url": "/about/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "6c2cd7ada1c4c2e8fdef9b6c906d16061bc80b2066df80094dcec1bb869ee157",
+          "candidate": "6c2cd7ada1c4c2e8fdef9b6c906d16061bc80b2066df80094dcec1bb869ee157",
+          "items": 4461
+        },
+        "controls": {
+          "equal": true,
+          "reference": "65430d161049008fdd1442f9015d88b6044e0d1e0d0b0bfc4ecb73e3ec1a898f",
+          "candidate": "65430d161049008fdd1442f9015d88b6044e0d1e0d0b0bfc4ecb73e3ec1a898f",
+          "items": 11
+        },
+        "images": {
+          "equal": true,
+          "reference": "8c0354acf86fbc4598c055e6370be27d16f3eae7972433b4819cbf00b11ddcf9",
+          "candidate": "8c0354acf86fbc4598c055e6370be27d16f3eae7972433b4819cbf00b11ddcf9",
+          "items": 4
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "abb1814f42a676bc86896eaeaa70e4aa1278840655c11f9ad08a6dd328af1785",
+          "candidate": "abb1814f42a676bc86896eaeaa70e4aa1278840655c11f9ad08a6dd328af1785",
+          "items": 17
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        }
+      }
+    },
+    {
+      "url": "/contact/",
+      "scope": "#faq",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "1e42518854861cd52cdb7d6f5d051d6384f7da162a967553f8196d1aa56ea8b5",
+          "candidate": "1e42518854861cd52cdb7d6f5d051d6384f7da162a967553f8196d1aa56ea8b5",
+          "items": 3595
+        },
+        "controls": {
+          "equal": true,
+          "reference": "57acc8666d6b0b036726a5ffef50812b426dc720b1ff9a101a33d2d3f8e1e2f5",
+          "candidate": "57acc8666d6b0b036726a5ffef50812b426dc720b1ff9a101a33d2d3f8e1e2f5",
+          "items": 10
+        },
+        "images": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "6fe7d9384046a601089c57c8e412151626ec6ebe5d33bb63c4e54733a36ecebf",
+          "candidate": "6fe7d9384046a601089c57c8e412151626ec6ebe5d33bb63c4e54733a36ecebf",
+          "items": 28
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4388c25cda317d72d2860ec4e582b50d903d18eaca4c3a2b9ff16adac5f2383b",
+          "candidate": "4388c25cda317d72d2860ec4e582b50d903d18eaca4c3a2b9ff16adac5f2383b",
+          "items": 1
+        }
+      }
+    },
+    {
+      "url": "/resources/sports-club-website-redesign/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "f4f15cd28b0a8f3aa7540e5710f3fbe73d2da47e6824e4850343089d8d8fff3a",
+          "candidate": "f4f15cd28b0a8f3aa7540e5710f3fbe73d2da47e6824e4850343089d8d8fff3a",
+          "items": 3505
+        },
+        "controls": {
+          "equal": true,
+          "reference": "f4c16b26a187dc534e6ecb6d170df90c5cc9f83fbbe167af1859205d666156cd",
+          "candidate": "f4c16b26a187dc534e6ecb6d170df90c5cc9f83fbbe167af1859205d666156cd",
+          "items": 9
+        },
+        "images": {
+          "equal": true,
+          "reference": "2f9cb0d3d6305242696c6936576d6e792ac47a8543fd71ca7bd10a55d3397aa0",
+          "candidate": "2f9cb0d3d6305242696c6936576d6e792ac47a8543fd71ca7bd10a55d3397aa0",
+          "items": 1
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "d4eaa027985d0cfbf379682258da30762bfe9396a7f8cda999ac38ba2f595275",
+          "candidate": "d4eaa027985d0cfbf379682258da30762bfe9396a7f8cda999ac38ba2f595275",
+          "items": 12
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        }
+      }
+    },
+    {
+      "url": "/resources/regional-launch-checklist/",
+      "scope": "all inner route content",
+      "results": {
+        "text": {
+          "equal": true,
+          "reference": "15369c8288b517e694ce18bc9af8f3ab6535814d9865793ca3a95f42e75b4b8f",
+          "candidate": "15369c8288b517e694ce18bc9af8f3ab6535814d9865793ca3a95f42e75b4b8f",
+          "items": 5755
+        },
+        "controls": {
+          "equal": true,
+          "reference": "c09e71361d8a2c1078de9e72e4af01d2fe923088bad2884624e7778f48bca702",
+          "candidate": "c09e71361d8a2c1078de9e72e4af01d2fe923088bad2884624e7778f48bca702",
+          "items": 11
+        },
+        "images": {
+          "equal": true,
+          "reference": "04805014d2370970fc3c1f29b4a67f457e3401605582500b5f4263f4a3521ead",
+          "candidate": "04805014d2370970fc3c1f29b4a67f457e3401605582500b5f4263f4a3521ead",
+          "items": 1
+        },
+        "audioVideo": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        },
+        "semantics": {
+          "equal": true,
+          "reference": "9483e5b4e99700419672fbcae515600de3e0251b903fb2172ec6ffcf398e3e9c",
+          "candidate": "9483e5b4e99700419672fbcae515600de3e0251b903fb2172ec6ffcf398e3e9c",
+          "items": 11
+        },
+        "jsonLd": {
+          "equal": true,
+          "reference": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidate": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "items": 0
+        }
+      }
+    }
+  ],
+  "issues": []
+}

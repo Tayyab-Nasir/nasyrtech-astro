@@ -1,0 +1,13 @@
+{
+  "base": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "patchSha256": "7c40e25a11967284d54beb9d5c01fa6843a40bba305ac0413c4a35d11a140a64",
+  "priorPhysicalSha256": "7935d83f71131ad1c5a45db62560269aa202a57c2121fe808aed09854d20f648",
+  "startUTC": "2026-11-28T15:09:24.344388+00:00",
+  "results": {},
+  "qualifiedOfflineOnly": false,
+  "scope": "Installer DOM/animation-call fixtures and scoped type check only; no R4 browser clocks, package, listener, install, or shared app change.",
+  "staticApplyCheck": true,
+  "error": "AssertionError()",
+  "sharedTreeRemainsClean": true,
+  "finishedUTC": "2026-11-28T15:09:25.544754+00:00"
+}

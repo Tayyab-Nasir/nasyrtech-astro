@@ -1,0 +1,3768 @@
+{
+  "uuid": "c7f167de-9905-40e4-9e15-4edf9d3ffd1a",
+  "target": "scratch",
+  "start": {
+    "at": "2026-11-28T12:54:27.875994+00:00",
+    "origin": "http://127.0.0.1:52987",
+    "identity": {
+      "sourceRevision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+      "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+      "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+    },
+    "listener": {
+      "pid": 16828,
+      "created": 1795870252.2200024,
+      "mountedRoot": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\10f6be22-7fc7-4d84-ba74-5d46a57af855\\package",
+      "address": "http://127.0.0.1:52987"
+    },
+    "matchedBytesSHA256": {
+      "/": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+      "/resources/sports-club-website-redesign/": "8cdd1d32dd2a0dc170c53de9cf30791c6b7f4e09516f48e1990930d6a67b5ef1",
+      "/assets/ContactIsland.BmYVwMZN.js": "d4789736102a7640fd780cfbb551883165ae174b2d1e0ad9f3908fc94a4fe05e",
+      "/assets/Site.astro_astro_type_script_index_0_lang.C-wn5GIz.js": "cb7685264116db55c3dad26cb285dd8f838378e4a38c1374b09ceba39b646a58",
+      "/assets/client.DbS_d84l.js": "a698c35d5b159b58cac1928fa78e56cfc7dfc7027801dcae9a3e44c6e17aa719",
+      "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "requested": [
+    "conversion",
+    "intro-motion",
+    "mobile-seven-panels",
+    "desktop-sticky",
+    "keyboard-reduced",
+    "menu-focus-disclosures",
+    "pricing-keyboard",
+    "catalog-portfolio-filters",
+    "case-media",
+    "maps",
+    "worksheet",
+    "assistant",
+    "offline-booking"
+  ],
+  "frozenCaseCount": 14,
+  "cases": [
+    {
+      "case": "conversion",
+      "testId": "ASTRA-R2-01-c7f167de",
+      "status": "pass",
+      "detail": {
+        "family": "Websites & e-commerce",
+        "serviceSlug": "websites-ecommerce",
+        "offering": "website-design",
+        "plan": "Complete",
+        "price": "$2,499",
+        "fit": "Up to 10 pages with CMS or blog",
+        "chosenHref": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete&market=toronto#project-brief",
+        "query": {
+          "service": "websites-ecommerce",
+          "offering": "website-design",
+          "package": "Complete",
+          "market": "toronto"
+        },
+        "form": {
+          "family": "Websites & e-commerce",
+          "package": "YOUR SELECTED SERVICE\nCustom website design & development\n\nComplete / $2,499 USD / one-time project\n\nUp to 10 pages with CMS or blog\n\nNo payment is taken. This package will be included in your enquiry.",
+          "market": "Project market\nToronto, Canada\nRemove"
+        },
+        "idempotencyKey": "c00bab89-dd5f-4562-b8b2-247d8c7e2551",
+        "receipt": "NT-bef9d68a-e509-4652-b888-d03625066d56",
+        "status": 201,
+        "attempts": 1
+      },
+      "seconds": 5.8
+    },
+    {
+      "case": "intro-motion",
+      "testId": "ASTRA-R2-02-c7f167de",
+      "status": "pass",
+      "detail": "Fresh, reload, replay, focus loop, escape, remembered pause.",
+      "seconds": 4.28
+    },
+    {
+      "case": "mobile-seven-panels",
+      "testId": "ASTRA-R2-03-c7f167de",
+      "status": "pass",
+      "detail": {
+        "branding-design": [
+          "/services/branding-design/",
+          "/pricing/?category=branding-design#packages",
+          "/contact/?service=branding-design#project-brief"
+        ],
+        "websites-ecommerce": [
+          "/services/websites-ecommerce/",
+          "/pricing/?category=websites-ecommerce#packages",
+          "/contact/?service=websites-ecommerce#project-brief"
+        ],
+        "apps-products": [
+          "/services/apps-products/",
+          "/pricing/?category=apps-products#packages",
+          "/contact/?service=apps-products#project-brief"
+        ],
+        "marketing-growth": [
+          "/services/marketing-growth/",
+          "/pricing/?category=marketing-growth#packages",
+          "/contact/?service=marketing-growth#project-brief"
+        ],
+        "animation-video": [
+          "/services/animation-video/",
+          "/pricing/?category=animation-video#packages",
+          "/contact/?service=animation-video#project-brief"
+        ],
+        "games-experiences": [
+          "/services/games-experiences/",
+          "/pricing/?category=games-experiences#packages",
+          "/contact/?service=games-experiences#project-brief"
+        ],
+        "ai-automation": [
+          "/services/ai-automation/",
+          "/pricing/?category=ai-automation#packages",
+          "/contact/?service=ai-automation#project-brief"
+        ]
+      },
+      "seconds": 2.8
+    },
+    {
+      "case": "desktop-sticky",
+      "testId": "ASTRA-R2-04-c7f167de",
+      "status": "pass",
+      "detail": {
+        "viewport": "1280x800",
+        "samples": 14,
+        "actionBottomMax": 772.19,
+        "directRail": {
+          "active": "apps-products",
+          "actualY": 3845,
+          "targetY": 3845.049107142857,
+          "focused": true
+        },
+        "breakpoints": [
+          {
+            "width": 999,
+            "height": 800,
+            "enabled": false,
+            "position": "static"
+          },
+          {
+            "width": 1000,
+            "height": 649,
+            "enabled": false,
+            "position": "static"
+          },
+          {
+            "width": 1000,
+            "height": 650,
+            "enabled": true,
+            "position": "sticky"
+          }
+        ],
+        "details": "sticky-geometry.json"
+      },
+      "seconds": 10.16
+    },
+    {
+      "case": "keyboard-reduced",
+      "testId": "ASTRA-R2-05-c7f167de",
+      "status": "pass",
+      "detail": {
+        "skipHash": "#main",
+        "activeOnSkip": "",
+        "firstMainTab": "<a class=\"location-inline\" href=\"/locations/\">addresses in <!-- -->Toronto, Sheridan, Brooklyn and Dubai</a>",
+        "desktopReduce": "off; unpinned; intro expired automatically"
+      },
+      "seconds": 1.73
+    },
+    {
+      "case": "menu-focus-disclosures",
+      "testId": "ASTRA-R2-06-c7f167de",
+      "status": "pass",
+      "detail": "Native modal, close focus, navigation, URL fragments, keyboard disclosures.",
+      "seconds": 2.06
+    },
+    {
+      "case": "pricing-keyboard",
+      "testId": "ASTRA-R2-07-c7f167de",
+      "status": "pass",
+      "detail": [
+        "brand-strategy",
+        "website-design",
+        "product-discovery",
+        "seo",
+        "2d-animation",
+        "game-concepts",
+        "custom-ai-solutions"
+      ],
+      "seconds": 1.3
+    },
+    {
+      "case": "catalog-portfolio-filters",
+      "testId": "ASTRA-R2-08-c7f167de",
+      "status": "pass",
+      "detail": {
+        "offerings": 85,
+        "whatsapp": 2,
+        "animation": 14,
+        "portfolioAll": 24,
+        "motionCards": 10
+      },
+      "seconds": 1.5
+    },
+    {
+      "case": "case-media",
+      "testId": "ASTRA-R2-09-c7f167de",
+      "status": "pass",
+      "detail": "Local walkthrough decoded; closed. HD advanced, paused and 4K selected. No live-site/Vimeo load.",
+      "seconds": 1.31
+    },
+    {
+      "case": "maps",
+      "testId": "ASTRA-R2-10-c7f167de",
+      "status": "pass",
+      "detail": {
+        "globeArrowChangedGeometry": true,
+        "flatMapPin": true,
+        "address": "brooklyn",
+        "market": "dubai"
+      },
+      "seconds": 2.67
+    },
+    {
+      "case": "worksheet",
+      "testId": "ASTRA-R2-11-c7f167de",
+      "status": "pass",
+      "detail": {
+        "download": "nasyrtech-workflow-worksheet.txt",
+        "source": "linkedin",
+        "worksheet": "3ff39069-aeab-46b2-bba5-664e13b071e7",
+        "noSubmit": true
+      },
+      "seconds": 1.59
+    },
+    {
+      "case": "assistant",
+      "testId": "ASTRA-R2-12-c7f167de",
+      "status": "pass",
+      "detail": {
+        "innerOriginalContract": "Real offline guide chat \u2192 form \u2192 back \u2192 Escape, focus returned; never submitted or booked.",
+        "home": {
+          "oneOpen": true,
+          "firstStarter": "I want to redesign my website",
+          "mode": "guide",
+          "status": 200,
+          "visibleReply": "Here is a published option for Custom website design & development. Compare the price, scope, timing and exclusions below. What are you hoping to achieve?",
+          "suggestions": 2,
+          "offerings": 1,
+          "projectFormFocus": true,
+          "requiredUncheckedConsent": true,
+          "backKeptReply": true,
+          "minimizeEscReturnFocus": true,
+          "noLead": true
+        }
+      },
+      "seconds": 5.58
+    },
+    {
+      "case": "offline-booking",
+      "testId": "ASTRA-R2-14-c7f167de",
+      "status": "pass",
+      "detail": {
+        "capabilities": {
+          "leadCapture": true,
+          "calendarConnected": false,
+          "emailConnected": false,
+          "aiAvailable": false,
+          "schedulingSpecialists": []
+        },
+        "probes": [
+          {
+            "route": "slots",
+            "status": 503,
+            "error": "calendar_unavailable"
+          },
+          {
+            "route": "book",
+            "status": 503,
+            "error": "calendar_unavailable"
+          },
+          {
+            "route": "booking-status",
+            "status": 503,
+            "error": "calendar_unavailable"
+          }
+        ],
+        "UI": "manual preference only; no submission, no Book control"
+      },
+      "seconds": 2.33
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "path": "/service-areas/toronto/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "conversion"
+    },
+    {
+      "path": "/services/website-design/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "conversion"
+    },
+    {
+      "path": "/pricing/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "conversion"
+    },
+    {
+      "path": "/contact/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "conversion"
+    },
+    {
+      "path": "/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "intro-motion"
+    },
+    {
+      "path": "/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "intro-motion"
+    },
+    {
+      "path": "/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "intro-motion"
+    },
+    {
+      "path": "/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "mobile-seven-panels"
+    },
+    {
+      "path": "/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "desktop-sticky"
+    },
+    {
+      "path": "/about/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "keyboard-reduced"
+    },
+    {
+      "path": "/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "keyboard-reduced"
+    },
+    {
+      "path": "/about/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "menu-focus-disclosures"
+    },
+    {
+      "path": "/locations/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "menu-focus-disclosures"
+    },
+    {
+      "path": "/about/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "menu-focus-disclosures"
+    },
+    {
+      "path": "/contact/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "menu-focus-disclosures"
+    },
+    {
+      "path": "/pricing/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "pricing-keyboard"
+    },
+    {
+      "path": "/services/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "catalog-portfolio-filters"
+    },
+    {
+      "path": "/portfolio/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "catalog-portfolio-filters"
+    },
+    {
+      "path": "/case-studies/cdrc/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "case-media"
+    },
+    {
+      "path": "/locations/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "maps"
+    },
+    {
+      "path": "/service-areas/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "maps"
+    },
+    {
+      "path": "/services/workflow-automation/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "worksheet"
+    },
+    {
+      "path": "/contact/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "worksheet"
+    },
+    {
+      "path": "/about/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "assistant"
+    },
+    {
+      "path": "/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "assistant"
+    },
+    {
+      "path": "/about/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "sourcePath": "/assets/analytics-choice.z_NPeNQQ.js",
+      "case": "offline-booking"
+    },
+    {
+      "path": "/about/",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "sourcePath": "/api/assistant/slots",
+      "case": "offline-booking"
+    },
+    {
+      "path": "/about/",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "sourcePath": "/api/assistant/book",
+      "case": "offline-booking"
+    },
+    {
+      "path": "/about/",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "sourcePath": "/api/assistant/booking-status",
+      "case": "offline-booking"
+    }
+  ],
+  "blockedExternalBrowser": [],
+  "locks": [
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T12:54:29.937+00:00",
+        "maxWaitSeconds": 85,
+        "acquired": "2026-11-28T12:54:29.937+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T12:54:43.776+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T12:54:44.285+00:00",
+        "maxWaitSeconds": 85,
+        "acquired": "2026-11-28T12:54:44.285+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T12:54:59.149+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T12:54:59.574+00:00",
+        "maxWaitSeconds": 85,
+        "acquired": "2026-11-28T12:54:59.574+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T12:55:05.478+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T12:55:05.831+00:00",
+        "maxWaitSeconds": 85,
+        "acquired": "2026-11-28T12:55:05.831+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T12:55:16.638+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T12:55:17.006+00:00",
+        "maxWaitSeconds": 85,
+        "acquired": "2026-11-28T12:55:17.006+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T12:55:20.198+00:00"
+      }
+    }
+  ],
+  "booking": {
+    "ok": true,
+    "count": 7,
+    "script": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\journeys\\booking-contracts.mjs",
+    "result": "booking/result.json",
+    "calls": {
+      "busy": 2,
+      "insert": 1,
+      "reconcile": 1,
+      "network": 0
+    }
+  },
+  "gateway": {
+    "ready": true,
+    "origin": "http://127.0.0.1:54730",
+    "uuid": "c7f167de-9905-40e4-9e15-4edf9d3ffd1a",
+    "email": "nt-astra-r2-c7f167de-9905-40e4-9e15-4edf9d3ffd1a@example.invalid",
+    "workerHash": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+    "migrations": [
+      {
+        "file": "0000_heavy_agent_zero.sql",
+        "sha256": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5"
+      },
+      {
+        "file": "0001_melodic_zarda.sql",
+        "sha256": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c"
+      },
+      {
+        "file": "0002_useful_moon_knight.sql",
+        "sha256": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81"
+      },
+      {
+        "file": "0003_fresh_madame_masque.sql",
+        "sha256": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292"
+      },
+      {
+        "file": "0004_nappy_spencer_smythe.sql",
+        "sha256": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453"
+      },
+      {
+        "file": "0005_slimy_smasher.sql",
+        "sha256": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129"
+      },
+      {
+        "file": "0006_strange_yellow_claw.sql",
+        "sha256": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6"
+      },
+      {
+        "file": "0007_lead_qualification.sql",
+        "sha256": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4"
+      },
+      {
+        "file": "0008_lead_service_attribution.sql",
+        "sha256": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd"
+      },
+      {
+        "file": "0009_lead_campaign_source.sql",
+        "sha256": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9"
+      },
+      {
+        "file": "0010_site_daily_counts.sql",
+        "sha256": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+      }
+    ],
+    "d1Persist": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\visitor-qa\\isolated-runs\\c7f167de-9905-40e4-9e15-4edf9d3ffd1a\\d1",
+    "initial": {
+      "assistant_leads": 0,
+      "assistant_bookings": 0,
+      "assistant_notifications": 0
+    },
+    "flags": {
+      "ASSISTANT_LEAD_CAPTURE_ENABLED": "true",
+      "ASSISTANT_CALENDAR_ENABLED": "false",
+      "ASSISTANT_GMAIL_ENABLED": "false",
+      "ASSISTANT_ZOHO_ENABLED": "false",
+      "ASSISTANT_ZOHO_RELAY_ENABLED": "false"
+    },
+    "scopeSQL": "SELECT id,email,offering,plan,brief,status,calendar_consent,email_consent,idempotency_key,consent_version FROM assistant_leads WHERE idempotency_key = ? AND email = ?",
+    "offlineEngine": "5.20261023.1-beta",
+    "cfEnabled": false,
+    "workerOutbound": "deny",
+    "privateBindings": [
+      "ASSISTANT_LEAD_CAPTURE_ENABLED",
+      "ASSISTANT_CALENDAR_ENABLED",
+      "ASSISTANT_GMAIL_ENABLED",
+      "ASSISTANT_ZOHO_ENABLED",
+      "ASSISTANT_ZOHO_RELAY_ENABLED",
+      "DB"
+    ],
+    "modules": [
+      {
+        "file": "index.js",
+        "sha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+      }
+    ]
+  },
+  "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+  },
+  "allowedMethods": {
+    "GET": 1419,
+    "POST": 6
+  },
+  "blocked": {
+    "GET /assets/analytics-choice.z_NPeNQQ.js [script]": 26
+  },
+  "gatewayVisitorDocuments": [
+    {
+      "path": "/service-areas/toronto/",
+      "status": 200,
+      "sha256": "600d18ee10517927ea34f0f266f0953d0eb28082ae8e5526247fcce98afd43e4"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b"
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "sha256": "6008e4fe410fdfeb6d3f11f57abdeb102b3c5d071a1badce433027e1856fafa6"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b"
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "sha256": "6008e4fe410fdfeb6d3f11f57abdeb102b3c5d071a1badce433027e1856fafa6"
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "sha256": "6008e4fe410fdfeb6d3f11f57abdeb102b3c5d071a1badce433027e1856fafa6"
+    },
+    {
+      "path": "/contact/",
+      "status": 200,
+      "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf"
+    },
+    {
+      "path": "/pricing/",
+      "status": 200,
+      "sha256": "b7ded2e8c1dfbd4b0279f59cceafdc30ae046f1210ab7aaad1fb8820760729c6"
+    },
+    {
+      "path": "/services/",
+      "status": 200,
+      "sha256": "490aff21d2783a0d28471c0e4d9771a7322d0237a8a78ed6685378de8970ade5"
+    },
+    {
+      "path": "/portfolio/",
+      "status": 200,
+      "sha256": "a700c9d161c0a11a2711a326036370e2273aacf06fcb5700ea24f3e7b412c896"
+    },
+    {
+      "path": "/case-studies/cdrc/",
+      "status": 200,
+      "sha256": "2d7e1877de9c3992a4fca4909dfebc04ca9804bab5f1814833c5e8db8a3a748b"
+    },
+    {
+      "path": "/locations/",
+      "status": 200,
+      "sha256": "f5d5b1c411159494f863c145f26baa6dce06f50a7f94677b9191f1349b3ea8ac"
+    },
+    {
+      "path": "/service-areas/",
+      "status": 200,
+      "sha256": "ac0c98ceb9777afae6b5dd62dfb3a666029cdf0a953c193c31e8b869d60d854b"
+    },
+    {
+      "path": "/services/workflow-automation/",
+      "status": 200,
+      "sha256": "354a2e6c9c3532022c57f60a5646a44ec1912249d5b675a6437b88b40da6f023"
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "sha256": "6008e4fe410fdfeb6d3f11f57abdeb102b3c5d071a1badce433027e1856fafa6"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b"
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "sha256": "6008e4fe410fdfeb6d3f11f57abdeb102b3c5d071a1badce433027e1856fafa6"
+    }
+  ],
+  "privateAPIRequests": [
+    "GET /api/assistant/config",
+    "GET /api/assistant/config",
+    "POST /api/assistant/leads",
+    "GET /api/assistant/config",
+    "GET /api/assistant/config",
+    "GET /api/assistant/config",
+    "GET /api/assistant/config",
+    "GET /api/assistant/config",
+    "GET /api/assistant/config",
+    "GET /api/assistant/config",
+    "GET /api/assistant/config",
+    "POST /api/assistant/chat",
+    "GET /api/assistant/config",
+    "GET /api/assistant/config",
+    "POST /api/assistant/chat",
+    "GET /api/assistant/config",
+    "GET /api/assistant/config",
+    "POST /api/assistant/slots",
+    "POST /api/assistant/book",
+    "POST /api/assistant/booking-status"
+  ],
+  "netEndpoints": [
+    {
+      "target": 54730,
+      "sink": 54738,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 9
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:54738']",
+          "events": 45
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:54738",
+          "events": 45
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:54730']",
+          "events": 19
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:54730",
+          "events": 19
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:54730",
+          "events": 19
+        }
+      ]
+    },
+    {
+      "target": 54730,
+      "sink": 26075,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 9
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:26075']",
+          "events": 36
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:26075",
+          "events": 36
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:54730']",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:54730",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:54730",
+          "events": 18
+        }
+      ]
+    },
+    {
+      "target": 54730,
+      "sink": 51380,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 4
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:51380']",
+          "events": 35
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:51380",
+          "events": 35
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:54730']",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:54730",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:54730",
+          "events": 18
+        }
+      ]
+    },
+    {
+      "target": 54730,
+      "sink": 9314,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 9
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:9314']",
+          "events": 42
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:9314",
+          "events": 42
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:54730']",
+          "events": 24
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:54730",
+          "events": 24
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:54730",
+          "events": 24
+        }
+      ]
+    },
+    {
+      "target": 54730,
+      "sink": 6187,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 3
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:6187']",
+          "events": 13
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:6187",
+          "events": 13
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:54730']",
+          "events": 6
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:54730",
+          "events": 6
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:54730",
+          "events": 6
+        }
+      ]
+    }
+  ],
+  "chromiumRouteProbes": [
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 392,
+          "params": {
+            "source_dependency": {
+              "id": 391,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 392,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 392,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 392,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 392,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 846,
+          "params": {
+            "source_dependency": {
+              "id": 845,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 846,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 846,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 846,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 846,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 866,
+          "params": {
+            "source_dependency": {
+              "id": 865,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 866,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 866,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 866,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 866,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 1200,
+          "params": {
+            "source_dependency": {
+              "id": 1199,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 1200,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 1200,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 1200,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 1200,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 1495,
+          "params": {
+            "source_dependency": {
+              "id": 1494,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 1495,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 1495,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 1495,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 1495,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 1572,
+          "params": {
+            "source_dependency": {
+              "id": 1571,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 1572,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 1572,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 1572,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 1572,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 1953,
+          "params": {
+            "source_dependency": {
+              "id": 1952,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 1953,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 1953,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 1953,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 1953,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 2217,
+          "params": {
+            "source_dependency": {
+              "id": 2216,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 2217,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 2217,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 2217,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 2217,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 353,
+          "params": {
+            "source_dependency": {
+              "id": 352,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 353,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 353,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 353,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 353,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 442,
+          "params": {
+            "source_dependency": {
+              "id": 441,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 442,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 442,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 442,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 442,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 450,
+          "params": {
+            "source_dependency": {
+              "id": 449,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 450,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 450,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 450,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 450,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 462,
+          "params": {
+            "source_dependency": {
+              "id": 461,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 462,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 462,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 462,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 462,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 473,
+          "params": {
+            "source_dependency": {
+              "id": 472,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 473,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 473,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 473,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 473,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 680,
+          "params": {
+            "source_dependency": {
+              "id": 679,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 680,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 680,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 680,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 680,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 951,
+          "params": {
+            "source_dependency": {
+              "id": 950,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 951,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 951,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 951,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 951,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 1356,
+          "params": {
+            "source_dependency": {
+              "id": 1355,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 1356,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 1356,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 1356,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 1356,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 314,
+          "params": {
+            "source_dependency": {
+              "id": 313,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 314,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 314,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 314,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 314,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 660,
+          "params": {
+            "source_dependency": {
+              "id": 659,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 660,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 660,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 660,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 660,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 1084,
+          "params": {
+            "source_dependency": {
+              "id": 1083,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 1084,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 1084,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 1084,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 1084,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 13,
+          "params": {
+            "source_dependency": {
+              "id": 12,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 13,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 13,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 13,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 13,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 305,
+          "params": {
+            "source_dependency": {
+              "id": 304,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 305,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 305,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 305,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 305,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 405,
+          "params": {
+            "source_dependency": {
+              "id": 404,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 405,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 405,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 405,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 405,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 711,
+          "params": {
+            "source_dependency": {
+              "id": 710,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 711,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 711,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 711,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 711,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 1056,
+          "params": {
+            "source_dependency": {
+              "id": 1055,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 1056,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 1056,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 1056,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 1056,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 1266,
+          "params": {
+            "source_dependency": {
+              "id": 1265,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 1266,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 1266,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 1266,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 1266,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 1599,
+          "params": {
+            "source_dependency": {
+              "id": 1598,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 1599,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 1599,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 1599,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 1599,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 1626,
+          "params": {
+            "source_dependency": {
+              "id": 1625,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 1626,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 1626,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 1626,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 1626,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 1634,
+          "params": {
+            "source_dependency": {
+              "id": 1633,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 1634,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 1634,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 1634,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 1634,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 253,
+          "params": {
+            "source_dependency": {
+              "id": 252,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 253,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 253,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 253,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 253,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 285,
+          "params": {
+            "source_dependency": {
+              "id": 284,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 285,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 285,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 285,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 285,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    }
+  ],
+  "socketAudit": [
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:54730",
+        "127.0.0.1:54738"
+      ],
+      "expectedVisitorPort": 54730,
+      "closedProxyPort": 54738,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 9,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:26075",
+        "127.0.0.1:54730"
+      ],
+      "expectedVisitorPort": 54730,
+      "closedProxyPort": 26075,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 9,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:51380",
+        "127.0.0.1:54730"
+      ],
+      "expectedVisitorPort": 54730,
+      "closedProxyPort": 51380,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 4,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:54730",
+        "127.0.0.1:9314"
+      ],
+      "expectedVisitorPort": 54730,
+      "closedProxyPort": 9314,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 9,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:54730",
+        "127.0.0.1:6187"
+      ],
+      "expectedVisitorPort": 54730,
+      "closedProxyPort": 6187,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 3,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+  ],
+  "stickyEvidence": {
+    "entry": "real keyboard skip; wrapper no longer inert",
+    "panels": [
+      {
+        "expected": "branding-design",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 3204,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "branding-design",
+            "live": "01 / 07 \u00b7 Branding & design",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "true",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/branding-design/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=branding-design#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=branding-design#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 3203.91,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 3324,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "branding-design",
+            "live": "01 / 07 \u00b7 Branding & design",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "true",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/branding-design/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=branding-design#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=branding-design#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 3323.91,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      },
+      {
+        "expected": "websites-ecommerce",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 3547,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 771.875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "websites-ecommerce",
+            "live": "02 / 07 \u00b7 Websites & e-commerce",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "true",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/websites-ecommerce/",
+                "x": 468.0625,
+                "y": 733.875,
+                "right": 587.0625,
+                "bottom": 771.875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=websites-ecommerce#packages",
+                "x": 611.0625,
+                "y": 733.875,
+                "right": 752.0625,
+                "bottom": 771.875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=websites-ecommerce#project-brief",
+                "x": 776.0625,
+                "y": 733.875,
+                "right": 884.0625,
+                "bottom": 771.875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 3546.76,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 3667,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 771.875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "websites-ecommerce",
+            "live": "02 / 07 \u00b7 Websites & e-commerce",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "true",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/websites-ecommerce/",
+                "x": 468.0625,
+                "y": 733.875,
+                "right": 587.0625,
+                "bottom": 771.875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=websites-ecommerce#packages",
+                "x": 611.0625,
+                "y": 733.875,
+                "right": 752.0625,
+                "bottom": 771.875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=websites-ecommerce#project-brief",
+                "x": 776.0625,
+                "y": 733.875,
+                "right": 884.0625,
+                "bottom": 771.875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 3666.76,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      },
+      {
+        "expected": "apps-products",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 3890,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "apps-products",
+            "live": "03 / 07 \u00b7 Web & mobile apps",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "true",
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/apps-products/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=apps-products#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=apps-products#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 3889.62,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 4010,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "apps-products",
+            "live": "03 / 07 \u00b7 Web & mobile apps",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "true",
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/apps-products/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=apps-products#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=apps-products#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 4009.62,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      },
+      {
+        "expected": "marketing-growth",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 4232,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "marketing-growth",
+            "live": "04 / 07 \u00b7 Digital marketing",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/marketing-growth/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=marketing-growth#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=marketing-growth#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 4232.48,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 4352,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "marketing-growth",
+            "live": "04 / 07 \u00b7 Digital marketing",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/marketing-growth/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=marketing-growth#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=marketing-growth#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 4352.48,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      },
+      {
+        "expected": "animation-video",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 4575,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "animation-video",
+            "live": "05 / 07 \u00b7 Animation & video",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "false",
+              "true",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/animation-video/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=animation-video#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=animation-video#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 4575.33,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 4695,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "animation-video",
+            "live": "05 / 07 \u00b7 Animation & video",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "false",
+              "true",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/animation-video/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=animation-video#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=animation-video#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 4695.33,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      },
+      {
+        "expected": "games-experiences",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 4918,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "games-experiences",
+            "live": "06 / 07 \u00b7 Games & experiences",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/games-experiences/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=games-experiences#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=games-experiences#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 4918.19,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 5038,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "games-experiences",
+            "live": "06 / 07 \u00b7 Games & experiences",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/games-experiences/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=games-experiences#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=games-experiences#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 5038.19,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      },
+      {
+        "expected": "ai-automation",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 5261,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "ai-automation",
+            "live": "07 / 07 \u00b7 AI & automation",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "actions": [
+              {
+                "href": "/services/ai-automation/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=ai-automation#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=ai-automation#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 5261.05,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 5381,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "ai-automation",
+            "live": "07 / 07 \u00b7 AI & automation",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "actions": [
+              {
+                "href": "/services/ai-automation/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=ai-automation#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=ai-automation#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 5381.05,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "width": 999,
+        "height": 800,
+        "enabled": false,
+        "position": "static"
+      },
+      {
+        "width": 1000,
+        "height": 649,
+        "enabled": false,
+        "position": "static"
+      },
+      {
+        "width": 1000,
+        "height": 650,
+        "enabled": true,
+        "position": "sticky"
+      }
+    ],
+    "directRail": {
+      "active": "apps-products",
+      "actualY": 3845,
+      "targetY": 3845.049107142857,
+      "focused": true
+    },
+    "discrepancies": []
+  },
+  "database": {
+    "finished": true,
+    "idempotencyKey": "c00bab89-dd5f-4562-b8b2-247d8c7e2551",
+    "beforeKey": [],
+    "initial": {
+      "assistant_leads": 0,
+      "assistant_bookings": 0,
+      "assistant_notifications": 0
+    },
+    "totals": {
+      "assistant_leads": 1,
+      "assistant_bookings": 0,
+      "assistant_notifications": 0
+    },
+    "submitted": {
+      "idempotencyKey": "c00bab89-dd5f-4562-b8b2-247d8c7e2551",
+      "email": "nt-astra-r2-c7f167de-9905-40e4-9e15-4edf9d3ffd1a@example.invalid",
+      "offering": "website-design",
+      "plan": "Complete",
+      "declaredHeaders": "Project market: Toronto, Canada\nServices: Websites & e-commerce\nBudget: Let\u2019s discuss",
+      "consent": true,
+      "calendarConsent": false,
+      "emailConsent": false
+    },
+    "capabilities": {
+      "leadCapture": true,
+      "emailConnected": false,
+      "calendarConnected": false,
+      "aiAvailable": false,
+      "schedulingSpecialists": []
+    },
+    "upstream": {
+      "methods": {
+        "GET": 1405
+      },
+      "api": [],
+      "html": [
+        "/",
+        "/about/",
+        "/case-studies/cdrc/",
+        "/contact/",
+        "/locations/",
+        "/portfolio/",
+        "/pricing/",
+        "/service-areas/",
+        "/service-areas/toronto/",
+        "/services/",
+        "/services/website-design/",
+        "/services/workflow-automation/"
+      ]
+    },
+    "rows": [
+      {
+        "id": "bef9d68a-e509-4652-b888-d03625066d56",
+        "email": "nt-astra-r2-c7f167de-9905-40e4-9e15-4edf9d3ffd1a@example.invalid",
+        "offering": "website-design",
+        "plan": "Complete",
+        "brief": "Project market: Toronto, Canada\nServices: Websites & e-commerce\nBudget: Let\u2019s discuss\n\nSynthetic local migration QA only. No contact requested. c7f167de-9905-40e4-9e15-4edf9d3ffd1a",
+        "status": "received",
+        "calendar_consent": 0,
+        "email_consent": 0,
+        "idempotency_key": "c00bab89-dd5f-4562-b8b2-247d8c7e2551",
+        "consent_version": "2026-10-29"
+      }
+    ],
+    "scopedRowCount": 1,
+    "leadAttempts": 1,
+    "api": [
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/assistant/leads",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/assistant/chat",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/assistant/chat",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/assistant/config",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/assistant/slots",
+        "status": 503
+      },
+      {
+        "method": "POST",
+        "path": "/api/assistant/book",
+        "status": 503
+      },
+      {
+        "method": "POST",
+        "path": "/api/assistant/booking-status",
+        "status": 503
+      }
+    ],
+    "siteCounts": [],
+    "blocked": [],
+    "externalWorkerAttempts": []
+  },
+  "gatewayExit": 0,
+  "persistedD1": {
+    "file": "d1\\d1\\miniflare-D1DatabaseObject\\01d3b7a21b43af290085fe40853833b238dd9bb4bea19a6d79fc450301cbb495.sqlite",
+    "mode": "read-only",
+    "idempotencyKey": "c00bab89-dd5f-4562-b8b2-247d8c7e2551",
+    "scopeSQL": "SELECT id,email,offering,plan,brief,status,calendar_consent,email_consent,idempotency_key,consent_version FROM assistant_leads WHERE idempotency_key = ? AND email = ?",
+    "rows": [
+      {
+        "id": "bef9d68a-e509-4652-b888-d03625066d56",
+        "email": "nt-astra-r2-c7f167de-9905-40e4-9e15-4edf9d3ffd1a@example.invalid",
+        "offering": "website-design",
+        "plan": "Complete",
+        "brief": "Project market: Toronto, Canada\nServices: Websites & e-commerce\nBudget: Let\u2019s discuss\n\nSynthetic local migration QA only. No contact requested. c7f167de-9905-40e4-9e15-4edf9d3ffd1a",
+        "status": "received",
+        "calendar_consent": 0,
+        "email_consent": 0,
+        "idempotency_key": "c00bab89-dd5f-4562-b8b2-247d8c7e2551",
+        "consent_version": "2026-10-29"
+      }
+    ],
+    "totals": {
+      "assistant_leads": 1,
+      "assistant_bookings": 0,
+      "assistant_notifications": 0
+    }
+  },
+  "proofChecks": {
+    "emptyAtStartup": true,
+    "onePostIfSelected": true,
+    "freshDatabaseTotals": true,
+    "readbackAgrees": true,
+    "scopedBeforeZero": true,
+    "scopedAfterOne": true,
+    "submissionKeyBound": true,
+    "receiptMatches": true,
+    "syntheticMatches": true,
+    "serviceFamily": true,
+    "offering": true,
+    "tier": true,
+    "market": true,
+    "consent": true
+  },
+  "guardrails": {
+    "packagedApiAndSchema": true,
+    "gatewayExit0": true,
+    "noExternalWorker": true,
+    "noDeniedUpstreamRequest": true,
+    "sharedStaticGETOnly": true,
+    "locksReleased": true,
+    "networkAudited": true,
+    "noPageErrors": true,
+    "noUnexpectedConsole": false
+  },
+  "scopedD1Verified": true,
+  "end": {
+    "at": "2026-11-28T12:55:20.680406+00:00",
+    "origin": "http://127.0.0.1:52987",
+    "identity": {
+      "sourceRevision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+      "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+      "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+    },
+    "listener": {
+      "pid": 16828,
+      "created": 1795870252.2200024,
+      "mountedRoot": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\10f6be22-7fc7-4d84-ba74-5d46a57af855\\package",
+      "address": "http://127.0.0.1:52987"
+    },
+    "matchedBytesSHA256": {
+      "/": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+      "/resources/sports-club-website-redesign/": "8cdd1d32dd2a0dc170c53de9cf30791c6b7f4e09516f48e1990930d6a67b5ef1",
+      "/assets/ContactIsland.BmYVwMZN.js": "d4789736102a7640fd780cfbb551883165ae174b2d1e0ad9f3908fc94a4fe05e",
+      "/assets/Site.astro_astro_type_script_index_0_lang.C-wn5GIz.js": "cb7685264116db55c3dad26cb285dd8f838378e4a38c1374b09ceba39b646a58",
+      "/assets/client.DbS_d84l.js": "a698c35d5b159b58cac1928fa78e56cfc7dfc7027801dcae9a3e44c6e17aa719",
+      "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "ok": false
+}

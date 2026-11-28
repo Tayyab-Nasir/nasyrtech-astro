@@ -1,0 +1,17 @@
+$ node --experimental-transform-types --import ./tests/assistant/register-types.mjs --test tests/assistant/workflow-worksheet.test.mjs
+(node:43928) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the worked example accounts for routine review, exceptions and initial setup (1.1035ms)
+✔ invalid, break-even and slower workflows produce distinct outcomes (0.2031ms)
+✔ worksheet campaigns use only recognized organic social tags (0.2557ms)
+✔ the printed campaign URL carries its source to the existing worksheet for GET and HEAD (23.2048ms)
+✔ the printed game brief address opens the worked example and preserves the selected market (0.5763ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 344.0306
+EXIT 0

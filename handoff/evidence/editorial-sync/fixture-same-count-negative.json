@@ -1,0 +1,8 @@
+{
+  "passedNegativeControl": true,
+  "count": 178,
+  "uniqueCount": 178,
+  "removed": "/resources/tourism-website-redesign/",
+  "substituted": "/__same-count-unpublished-resource__/",
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\site\\tests/astro\\built_site.py\", line 65, in test_publication\n    self.assertEqual(paths, PUBLIC_PATHS)\nAssertionError: Lists differ: ['/',[338 chars]', '/__same-count-unpublished-resource__/', '/[4960 chars]ce/'] != ['/',[338 chars]', '/resources/tourism-website-redesign/', '/r[4959 chars]ce/']\n\nFirst differing element 16:\n'/__same-count-unpublished-resource__/'\n'/resources/tourism-website-redesign/'\n\nDiff is 5931 characters long. Set self.maxDiff to None to see it.\n"
+}

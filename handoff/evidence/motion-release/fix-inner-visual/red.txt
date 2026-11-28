@@ -1,0 +1,203 @@
+node --import tsx --import ../evidence/motion-release/fix-inner-visual/read-baseline.mjs --test tests/astro/inner_visual_concept.test.mjs tests/astro/inner_visual_pixels.test.mjs
+exit_code=1
+(node:43536) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+concept first entry: {"connected":false,"same":false,"currentConnected":true,"matchingSource":true,"originalAnimations":0}
+✖ VORA first entry: original img stays connected and receives the authored one-shot reveal (341.9263ms)
+✖ below threshold, OS/site still mode and intro never start a wordmark animation (3117.5688ms)
+vancouver/hover: [{"same":true,"cells":96,"armed":false},{"same":true,"cells":96,"armed":false},{"same":true,"cells":96,"armed":true}]
+vancouver/focus: [{"same":true,"cells":96,"armed":false},{"same":true,"cells":96,"armed":false},{"same":true,"cells":96,"armed":true}]
+toronto/focus: [{"same":true,"cells":96,"armed":false},{"same":true,"cells":96,"armed":false},{"same":true,"cells":96,"armed":true}]
+(node:32368) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ vancouver: first hover arms the same 96-cell grid without waiting for paint callbacks (122.9233ms)
+✖ vancouver: first focus arms the same 96-cell grid without waiting for paint callbacks (41.9459ms)
+✖ toronto: first focus arms the same 96-cell grid without waiting for paint callbacks (21.5319ms)
+✖ a focus that precedes the optional art module is adopted without a second gesture (22.6163ms)
+✖ a populated but unarmed market grid is not mistaken for completed animation (21.5633ms)
+✔ non-market case-index pixels keep their two-frame preparation and native focus (132.8137ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 1
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13767.2309
+
+✖ failing tests:
+
+test at tests\astro\inner_visual_concept.test.mjs:37:1
+✖ VORA first entry: original img stays connected and receives the authored one-shot reveal (341.9263ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   connected: false,
+  -   connected: true,
+      currentConnected: true,
+      matchingSource: true,
+  +   originalAnimations: 0,
+  +   same: false
+  -   originalAnimations: 1,
+  -   same: true
+    }
+  
+      at TestContext.<anonymous> (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\tests\astro\inner_visual_concept.test.mjs:41:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { connected: false, same: false, currentConnected: true, matchingSource: true, originalAnimations: 0 },
+    expected: { connected: true, same: true, currentConnected: true, matchingSource: true, originalAnimations: 1 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_visual_concept.test.mjs:51:1
+✖ below threshold, OS/site still mode and intro never start a wordmark animation (3117.5688ms)
+  AssertionError [ERR_ASSERTION]: optional registration never became observable
+      at until (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\tests\astro\inner_visual_concept.test.mjs:18:93)
+      at async TestContext.<anonymous> (C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\tests\astro\inner_visual_concept.test.mjs:55:19)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_visual_pixels.test.mjs:26:3
+✖ vancouver: first hover arms the same 96-cell grid without waiting for paint callbacks (122.9233ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   armed: false,
+  -   armed: true,
+      cells: 96,
+      same: true
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_visual_pixels.test.mjs:32:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.start (node:internal/test_runner/test:1191:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { same: true, cells: 96, armed: false },
+    expected: { same: true, cells: 96, armed: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_visual_pixels.test.mjs:26:3
+✖ vancouver: first focus arms the same 96-cell grid without waiting for paint callbacks (41.9459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   armed: false,
+  -   armed: true,
+      cells: 96,
+      same: true
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_visual_pixels.test.mjs:32:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { same: true, cells: 96, armed: false },
+    expected: { same: true, cells: 96, armed: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_visual_pixels.test.mjs:26:3
+✖ toronto: first focus arms the same 96-cell grid without waiting for paint callbacks (21.5319ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   armed: false,
+  -   armed: true,
+      cells: 96,
+      same: true
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_visual_pixels.test.mjs:32:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { same: true, cells: 96, armed: false },
+    expected: { same: true, cells: 96, armed: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_visual_pixels.test.mjs:49:1
+✖ a focus that precedes the optional art module is adopted without a second gesture (22.6163ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   armed: false,
+  -   armed: true,
+      cells: 96,
+      same: true
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_visual_pixels.test.mjs:51:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { same: true, cells: 96, armed: false },
+    expected: { same: true, cells: 96, armed: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_visual_pixels.test.mjs:53:1
+✖ a populated but unarmed market grid is not mistaken for completed animation (21.5633ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   armed: false,
+  -   armed: true,
+      cells: 96,
+      same: true
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_visual_pixels.test.mjs:57:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { same: true, cells: 96, armed: false },
+    expected: { same: true, cells: 96, armed: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

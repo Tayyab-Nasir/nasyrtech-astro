@@ -1,0 +1,1841 @@
+{
+  "original": {
+    "globe": {
+      "mode": "globe",
+      "label": "Service area globe. Drag to rotate, or use the arrow keys.",
+      "tab": "0",
+      "flat": false,
+      "poster": true,
+      "pressed": [
+        "true",
+        "false"
+      ],
+      "caption": "Drag to rotate"
+    },
+    "map": {
+      "mode": "map",
+      "label": "Service area map. Select a city.",
+      "tab": null,
+      "flat": true,
+      "poster": false,
+      "pressed": [
+        "false",
+        "true"
+      ],
+      "caption": "Select a city"
+    },
+    "cities": {
+      "toronto": {
+        "slug": "toronto",
+        "href": "/service-areas/toronto/",
+        "name": "Explore guide for Toronto",
+        "place": "Toronto / Canada",
+        "focus": "Financial software demos",
+        "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+        "citation": "https://www.geonames.org/6167865/"
+      },
+      "vancouver": {
+        "slug": "vancouver",
+        "href": "/service-areas/vancouver/",
+        "name": "Explore guide for Vancouver",
+        "place": "Vancouver / Canada",
+        "focus": "VFX reels & production bids",
+        "coordinates": "49.25° N / 123.12° W · GeoNames, Vancouver coordinates",
+        "citation": "https://www.geonames.org/6173331/"
+      },
+      "montreal": {
+        "slug": "montreal",
+        "href": "/service-areas/montreal/",
+        "name": "Explore guide for Montréal",
+        "place": "Montréal / Canada",
+        "focus": "Indie game publisher pitches",
+        "coordinates": "45.51° N / 73.59° W · GeoNames, Montréal coordinates",
+        "citation": "https://www.geonames.org/6077243/"
+      },
+      "calgary": {
+        "slug": "calgary",
+        "href": "/service-areas/calgary/",
+        "name": "Explore guide for Calgary",
+        "place": "Calgary / Canada",
+        "focus": "Film location scouting",
+        "coordinates": "51.05° N / 114.09° W · GeoNames, Calgary coordinates",
+        "citation": "https://www.geonames.org/5913490/"
+      },
+      "ottawa": {
+        "slug": "ottawa",
+        "href": "/service-areas/ottawa/",
+        "name": "Explore guide for Ottawa",
+        "place": "Ottawa / Canada",
+        "focus": "Photonics pilot-run enquiries",
+        "coordinates": "45.41° N / 75.70° W · GeoNames, Ottawa coordinates",
+        "citation": "https://www.geonames.org/6094817/"
+      },
+      "austin": {
+        "slug": "austin",
+        "href": "/service-areas/austin/",
+        "name": "Explore guide for Austin",
+        "place": "Austin / United States",
+        "focus": "Hardware evaluation kits",
+        "coordinates": "30.27° N / 97.74° W · GeoNames, Austin coordinates",
+        "citation": "https://www.geonames.org/4671654/"
+      },
+      "boston": {
+        "slug": "boston",
+        "href": "/service-areas/boston/",
+        "name": "Explore guide for Boston",
+        "place": "Boston / United States",
+        "focus": "Research instrument demos",
+        "coordinates": "42.36° N / 71.06° W · GeoNames, Boston coordinates",
+        "citation": "https://www.geonames.org/4930956/"
+      },
+      "chicago": {
+        "slug": "chicago",
+        "href": "/service-areas/chicago/",
+        "name": "Explore guide for Chicago",
+        "place": "Chicago / United States",
+        "focus": "Wholesale food samples",
+        "coordinates": "41.85° N / 87.65° W · GeoNames, Chicago coordinates",
+        "citation": "https://www.geonames.org/4887398/"
+      },
+      "dallas": {
+        "slug": "dallas",
+        "href": "/service-areas/dallas/",
+        "name": "Explore guide for Dallas",
+        "place": "Dallas / United States",
+        "focus": "Trade showroom enquiries",
+        "coordinates": "32.78° N / 96.81° W · GeoNames, Dallas coordinates",
+        "citation": "https://www.geonames.org/4684888/"
+      },
+      "denver": {
+        "slug": "denver",
+        "href": "/service-areas/denver/",
+        "name": "Explore guide for Denver",
+        "place": "Denver / United States",
+        "focus": "Outdoor gear fit guides",
+        "coordinates": "39.74° N / 104.98° W · GeoNames, Denver coordinates",
+        "citation": "https://www.geonames.org/5419384/"
+      },
+      "houston": {
+        "slug": "houston",
+        "href": "/service-areas/houston/",
+        "name": "Explore guide for Houston",
+        "place": "Houston / United States",
+        "focus": "Project cargo quotations",
+        "coordinates": "29.76° N / 95.36° W · GeoNames, Houston coordinates",
+        "citation": "https://www.geonames.org/4699066/"
+      },
+      "los-angeles": {
+        "slug": "los-angeles",
+        "href": "/service-areas/los-angeles/",
+        "name": "Explore guide for Los Angeles",
+        "place": "Los Angeles / United States",
+        "focus": "Production reels & bookings",
+        "coordinates": "34.05° N / 118.24° W · GeoNames, Los Angeles coordinates",
+        "citation": "https://www.geonames.org/5368361/"
+      },
+      "miami": {
+        "slug": "miami",
+        "href": "/service-areas/miami/",
+        "name": "Explore guide for Miami",
+        "place": "Miami / United States",
+        "focus": "Flower orders & substitutions",
+        "coordinates": "25.77° N / 80.19° W · GeoNames, Miami coordinates",
+        "citation": "https://www.geonames.org/4164138/"
+      },
+      "new-york": {
+        "slug": "new-york",
+        "href": "/service-areas/new-york/",
+        "name": "Explore guide for New York City",
+        "place": "New York City / United States",
+        "focus": "Fabrication & finish samples",
+        "coordinates": "40.71° N / 74.01° W · GeoNames, New York City coordinates",
+        "citation": "https://www.geonames.org/5128581/"
+      },
+      "san-francisco": {
+        "slug": "san-francisco",
+        "href": "/service-areas/san-francisco/",
+        "name": "Explore guide for San Francisco",
+        "place": "San Francisco / United States",
+        "focus": "Software buyer evaluations",
+        "coordinates": "37.77° N / 122.42° W · GeoNames, San Francisco coordinates",
+        "citation": "https://www.geonames.org/5391959/"
+      },
+      "seattle": {
+        "slug": "seattle",
+        "href": "/service-areas/seattle/",
+        "name": "Explore guide for Seattle",
+        "place": "Seattle / United States",
+        "focus": "Vessel repair estimates",
+        "coordinates": "47.61° N / 122.33° W · GeoNames, Seattle coordinates",
+        "citation": "https://www.geonames.org/5809844/"
+      },
+      "sheridan": {
+        "slug": "sheridan",
+        "href": "/service-areas/sheridan/",
+        "name": "Explore guide for Sheridan",
+        "place": "Sheridan / United States",
+        "focus": "Made-to-measure commissions",
+        "coordinates": "44.80° N / 106.96° W · GeoNames, Sheridan coordinates",
+        "citation": "https://www.geonames.org/5838198/"
+      },
+      "washington-dc": {
+        "slug": "washington-dc",
+        "href": "/service-areas/washington-dc/",
+        "name": "Explore guide for Washington, DC",
+        "place": "Washington, DC / United States",
+        "focus": "Association meeting registration",
+        "coordinates": "38.90° N / 77.04° W · GeoNames, Washington, DC coordinates",
+        "citation": "https://www.geonames.org/4140963/"
+      },
+      "london": {
+        "slug": "london",
+        "href": "/service-areas/london/",
+        "name": "Explore guide for London",
+        "place": "London / United Kingdom",
+        "focus": "Merchant payment demos",
+        "coordinates": "51.51° N / 0.13° W · GeoNames, London coordinates",
+        "citation": "https://www.geonames.org/2643743/"
+      },
+      "manchester": {
+        "slug": "manchester",
+        "href": "/service-areas/manchester/",
+        "name": "Explore guide for Manchester",
+        "place": "Manchester / United Kingdom",
+        "focus": "Textile sample testing",
+        "coordinates": "53.48° N / 2.24° W · GeoNames, Manchester coordinates",
+        "citation": "https://www.geonames.org/2643123/"
+      },
+      "birmingham": {
+        "slug": "birmingham",
+        "href": "/service-areas/birmingham/",
+        "name": "Explore guide for Birmingham",
+        "place": "Birmingham / United Kingdom",
+        "focus": "Heirloom jewellery remodelling",
+        "coordinates": "52.48° N / 1.90° W · GeoNames, Birmingham coordinates",
+        "citation": "https://www.geonames.org/2655603/"
+      },
+      "edinburgh": {
+        "slug": "edinburgh",
+        "href": "/service-areas/edinburgh/",
+        "name": "Explore guide for Edinburgh",
+        "place": "Edinburgh / United Kingdom",
+        "focus": "Accessible performance listings",
+        "coordinates": "55.95° N / 3.20° W · GeoNames, Edinburgh coordinates",
+        "citation": "https://www.geonames.org/2650225/"
+      },
+      "sydney": {
+        "slug": "sydney",
+        "href": "/service-areas/sydney/",
+        "name": "Explore guide for Sydney",
+        "place": "Sydney / Australia",
+        "focus": "Conference delegate registration",
+        "coordinates": "33.87° S / 151.21° E · GeoNames, Sydney coordinates",
+        "citation": "https://www.geonames.org/2147714/"
+      },
+      "melbourne": {
+        "slug": "melbourne",
+        "href": "/service-areas/melbourne/",
+        "name": "Explore guide for Melbourne",
+        "place": "Melbourne / Australia",
+        "focus": "Wholesale coffee tastings",
+        "coordinates": "37.81° S / 144.96° E · GeoNames, Melbourne coordinates",
+        "citation": "https://www.geonames.org/2158177/"
+      },
+      "brisbane": {
+        "slug": "brisbane",
+        "href": "/service-areas/brisbane/",
+        "name": "Explore guide for Brisbane",
+        "place": "Brisbane / Australia",
+        "focus": "School excursion enquiries",
+        "coordinates": "27.47° S / 153.03° E · GeoNames, Brisbane coordinates",
+        "citation": "https://www.geonames.org/2174003/"
+      },
+      "perth": {
+        "slug": "perth",
+        "href": "/service-areas/perth/",
+        "name": "Explore guide for Perth",
+        "place": "Perth / Australia",
+        "focus": "Industrial robotics field trials",
+        "coordinates": "31.95° S / 115.86° E · GeoNames, Perth coordinates",
+        "citation": "https://www.geonames.org/2063523/"
+      },
+      "dubai": {
+        "slug": "dubai",
+        "href": "/service-areas/dubai/",
+        "name": "Explore guide for Dubai",
+        "place": "Dubai / United Arab Emirates",
+        "focus": "Exhibition samples & follow-up",
+        "coordinates": "25.08° N / 55.31° E · GeoNames, Dubai coordinates",
+        "citation": "https://www.geonames.org/292223/"
+      },
+      "abu-dhabi": {
+        "slug": "abu-dhabi",
+        "href": "/service-areas/abu-dhabi/",
+        "name": "Explore guide for Abu Dhabi",
+        "place": "Abu Dhabi / United Arab Emirates",
+        "focus": "Driving experience gift vouchers",
+        "coordinates": "24.45° N / 54.40° E · GeoNames, Abu Dhabi coordinates",
+        "citation": "https://www.geonames.org/292968/"
+      },
+      "riyadh": {
+        "slug": "riyadh",
+        "href": "/service-areas/riyadh/",
+        "name": "Explore guide for Riyadh",
+        "place": "Riyadh / Saudi Arabia",
+        "focus": "Translation rights enquiries",
+        "coordinates": "24.69° N / 46.72° E · GeoNames, Riyadh coordinates",
+        "citation": "https://www.geonames.org/108410/"
+      },
+      "jeddah": {
+        "slug": "jeddah",
+        "href": "/service-areas/jeddah/",
+        "name": "Explore guide for Jeddah",
+        "place": "Jeddah / Saudi Arabia",
+        "focus": "Historic district walking tours",
+        "coordinates": "21.49° N / 39.19° E · GeoNames, Jeddah coordinates",
+        "citation": "https://www.geonames.org/105343/"
+      },
+      "manama": {
+        "slug": "manama",
+        "href": "/service-areas/manama/",
+        "name": "Explore guide for Manama",
+        "place": "Manama / Bahrain",
+        "focus": "Jewellery viewing appointments",
+        "coordinates": "26.23° N / 50.59° E · GeoNames, Manama coordinates",
+        "citation": "https://www.geonames.org/290340/"
+      },
+      "kuwait-city": {
+        "slug": "kuwait-city",
+        "href": "/service-areas/kuwait-city/",
+        "name": "Explore guide for Kuwait City",
+        "place": "Kuwait City / Kuwait",
+        "focus": "Weaving classes and waitlists",
+        "coordinates": "29.37° N / 47.97° E · GeoNames, Kuwait City coordinates",
+        "citation": "https://www.geonames.org/285787/"
+      },
+      "muscat": {
+        "slug": "muscat",
+        "href": "/service-areas/muscat/",
+        "name": "Explore guide for Muscat",
+        "place": "Muscat / Oman",
+        "focus": "Group performance tickets",
+        "coordinates": "23.58° N / 58.41° E · GeoNames, Muscat coordinates",
+        "citation": "https://www.geonames.org/287286/"
+      },
+      "doha": {
+        "slug": "doha",
+        "href": "/service-areas/doha/",
+        "name": "Explore guide for Doha",
+        "place": "Doha / Qatar",
+        "focus": "Design exhibition loans",
+        "coordinates": "25.29° N / 51.53° E · GeoNames, Doha coordinates",
+        "citation": "https://www.geonames.org/290030/"
+      },
+      "singapore": {
+        "slug": "singapore",
+        "href": "/service-areas/singapore/",
+        "name": "Explore guide for Singapore",
+        "place": "Singapore / Singapore",
+        "focus": "Aircraft component exchange enquiries",
+        "coordinates": "1.29° N / 103.85° E · GeoNames, Singapore coordinates",
+        "citation": "https://www.geonames.org/1880252/"
+      },
+      "kuala-lumpur": {
+        "slug": "kuala-lumpur",
+        "href": "/service-areas/kuala-lumpur/",
+        "name": "Explore guide for Kuala Lumpur",
+        "place": "Kuala Lumpur / Malaysia",
+        "focus": "Runway collection preorders",
+        "coordinates": "3.14° N / 101.69° E · GeoNames, Kuala Lumpur coordinates",
+        "citation": "https://www.geonames.org/1735161/"
+      },
+      "george-town": {
+        "slug": "george-town",
+        "href": "/service-areas/george-town/",
+        "name": "Explore guide for George Town",
+        "place": "George Town / Malaysia",
+        "focus": "Shophouse guest room selection",
+        "coordinates": "5.41° N / 100.34° E · GeoNames, George Town coordinates",
+        "citation": "https://www.geonames.org/1735106/"
+      },
+      "jakarta": {
+        "slug": "jakarta",
+        "href": "/service-areas/jakarta/",
+        "name": "Explore guide for Jakarta",
+        "place": "Jakarta / Indonesia",
+        "focus": "Corporate craft gift orders",
+        "coordinates": "6.21° S / 106.85° E · GeoNames, Jakarta coordinates",
+        "citation": "https://www.geonames.org/1642911/"
+      },
+      "manila": {
+        "slug": "manila",
+        "href": "/service-areas/manila/",
+        "name": "Explore guide for Manila",
+        "place": "Manila / Philippines",
+        "focus": "Customer support pilot briefs",
+        "coordinates": "14.60° N / 120.98° E · GeoNames, Manila coordinates",
+        "citation": "https://www.geonames.org/1701668/"
+      },
+      "bangkok": {
+        "slug": "bangkok",
+        "href": "/service-areas/bangkok/",
+        "name": "Explore guide for Bangkok",
+        "place": "Bangkok / Thailand",
+        "focus": "Packaging machine trials",
+        "coordinates": "13.75° N / 100.50° E · GeoNames, Bangkok coordinates",
+        "citation": "https://www.geonames.org/1609350/"
+      },
+      "ho-chi-minh-city": {
+        "slug": "ho-chi-minh-city",
+        "href": "/service-areas/ho-chi-minh-city/",
+        "name": "Explore guide for Ho Chi Minh City",
+        "place": "Ho Chi Minh City / Vietnam",
+        "focus": "Fabric swatch approvals",
+        "coordinates": "10.82° N / 106.63° E · GeoNames, Ho Chi Minh City coordinates",
+        "citation": "https://www.geonames.org/1566083/"
+      }
+    }
+  },
+  "mode": {
+    "preboot": {
+      "immediate": {
+        "mode": "globe",
+        "label": "Service area globe. Drag to rotate, or use the arrow keys.",
+        "tab": "0",
+        "flat": false,
+        "poster": true,
+        "pressed": [
+          "true",
+          "false"
+        ],
+        "caption": "Drag to rotate"
+      },
+      "first": {
+        "mode": "globe",
+        "label": "Service area globe. Drag to rotate, or use the arrow keys.",
+        "tab": "0",
+        "flat": false,
+        "poster": true,
+        "pressed": [
+          "true",
+          "false"
+        ],
+        "caption": "Drag to rotate"
+      },
+      "settled": {
+        "mode": "globe",
+        "label": "Service area globe. Drag to rotate, or use the arrow keys.",
+        "tab": "0",
+        "flat": false,
+        "poster": true,
+        "pressed": [
+          "true",
+          "false"
+        ],
+        "caption": "Drag to rotate"
+      },
+      "focusRestored": true
+    },
+    "leaf-held": {
+      "immediate": {
+        "mode": "globe",
+        "label": "Service area globe. Drag to rotate, or use the arrow keys.",
+        "tab": "0",
+        "flat": false,
+        "poster": true,
+        "pressed": [
+          "true",
+          "false"
+        ],
+        "caption": "Drag to rotate"
+      },
+      "first": {
+        "mode": "globe",
+        "label": "Service area globe. Drag to rotate, or use the arrow keys.",
+        "tab": "0",
+        "flat": false,
+        "poster": true,
+        "pressed": [
+          "true",
+          "false"
+        ],
+        "caption": "Drag to rotate"
+      },
+      "settled": {
+        "mode": "map",
+        "label": "Service area map. Select a city.",
+        "tab": null,
+        "flat": true,
+        "poster": false,
+        "pressed": [
+          "false",
+          "true"
+        ],
+        "caption": "Select a city"
+      },
+      "focusRestored": true
+    }
+  },
+  "cities": {
+    "preboot": {
+      "cold": {
+        "dubai": {
+          "slug": "dubai",
+          "href": "/service-areas/dubai/",
+          "name": "Explore guide for Dubai",
+          "place": "Dubai / United Arab Emirates",
+          "focus": "Exhibition samples & follow-up",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "toronto": {
+          "slug": "toronto",
+          "href": "/service-areas/toronto/",
+          "name": "Explore guide for Toronto",
+          "place": "Toronto / Canada",
+          "focus": "Financial software demos",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "vancouver": {
+          "slug": "vancouver",
+          "href": "/service-areas/vancouver/",
+          "name": "Explore guide for Vancouver",
+          "place": "Vancouver / Canada",
+          "focus": "VFX reels & production bids",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "montreal": {
+          "slug": "montreal",
+          "href": "/service-areas/montreal/",
+          "name": "Explore guide for Montréal",
+          "place": "Montréal / Canada",
+          "focus": "Indie game publisher pitches",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "calgary": {
+          "slug": "calgary",
+          "href": "/service-areas/calgary/",
+          "name": "Explore guide for Calgary",
+          "place": "Calgary / Canada",
+          "focus": "Film location scouting",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "ottawa": {
+          "slug": "ottawa",
+          "href": "/service-areas/ottawa/",
+          "name": "Explore guide for Ottawa",
+          "place": "Ottawa / Canada",
+          "focus": "Photonics pilot-run enquiries",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "austin": {
+          "slug": "austin",
+          "href": "/service-areas/austin/",
+          "name": "Explore guide for Austin",
+          "place": "Austin / United States",
+          "focus": "Hardware evaluation kits",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "boston": {
+          "slug": "boston",
+          "href": "/service-areas/boston/",
+          "name": "Explore guide for Boston",
+          "place": "Boston / United States",
+          "focus": "Research instrument demos",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "chicago": {
+          "slug": "chicago",
+          "href": "/service-areas/chicago/",
+          "name": "Explore guide for Chicago",
+          "place": "Chicago / United States",
+          "focus": "Wholesale food samples",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "dallas": {
+          "slug": "dallas",
+          "href": "/service-areas/dallas/",
+          "name": "Explore guide for Dallas",
+          "place": "Dallas / United States",
+          "focus": "Trade showroom enquiries",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "denver": {
+          "slug": "denver",
+          "href": "/service-areas/denver/",
+          "name": "Explore guide for Denver",
+          "place": "Denver / United States",
+          "focus": "Outdoor gear fit guides",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "houston": {
+          "slug": "houston",
+          "href": "/service-areas/houston/",
+          "name": "Explore guide for Houston",
+          "place": "Houston / United States",
+          "focus": "Project cargo quotations",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "los-angeles": {
+          "slug": "los-angeles",
+          "href": "/service-areas/los-angeles/",
+          "name": "Explore guide for Los Angeles",
+          "place": "Los Angeles / United States",
+          "focus": "Production reels & bookings",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "miami": {
+          "slug": "miami",
+          "href": "/service-areas/miami/",
+          "name": "Explore guide for Miami",
+          "place": "Miami / United States",
+          "focus": "Flower orders & substitutions",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "new-york": {
+          "slug": "new-york",
+          "href": "/service-areas/new-york/",
+          "name": "Explore guide for New York City",
+          "place": "New York City / United States",
+          "focus": "Fabrication & finish samples",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "san-francisco": {
+          "slug": "san-francisco",
+          "href": "/service-areas/san-francisco/",
+          "name": "Explore guide for San Francisco",
+          "place": "San Francisco / United States",
+          "focus": "Software buyer evaluations",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "seattle": {
+          "slug": "seattle",
+          "href": "/service-areas/seattle/",
+          "name": "Explore guide for Seattle",
+          "place": "Seattle / United States",
+          "focus": "Vessel repair estimates",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "sheridan": {
+          "slug": "sheridan",
+          "href": "/service-areas/sheridan/",
+          "name": "Explore guide for Sheridan",
+          "place": "Sheridan / United States",
+          "focus": "Made-to-measure commissions",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "washington-dc": {
+          "slug": "washington-dc",
+          "href": "/service-areas/washington-dc/",
+          "name": "Explore guide for Washington, DC",
+          "place": "Washington, DC / United States",
+          "focus": "Association meeting registration",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "london": {
+          "slug": "london",
+          "href": "/service-areas/london/",
+          "name": "Explore guide for London",
+          "place": "London / United Kingdom",
+          "focus": "Merchant payment demos",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "manchester": {
+          "slug": "manchester",
+          "href": "/service-areas/manchester/",
+          "name": "Explore guide for Manchester",
+          "place": "Manchester / United Kingdom",
+          "focus": "Textile sample testing",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "birmingham": {
+          "slug": "birmingham",
+          "href": "/service-areas/birmingham/",
+          "name": "Explore guide for Birmingham",
+          "place": "Birmingham / United Kingdom",
+          "focus": "Heirloom jewellery remodelling",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "edinburgh": {
+          "slug": "edinburgh",
+          "href": "/service-areas/edinburgh/",
+          "name": "Explore guide for Edinburgh",
+          "place": "Edinburgh / United Kingdom",
+          "focus": "Accessible performance listings",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "sydney": {
+          "slug": "sydney",
+          "href": "/service-areas/sydney/",
+          "name": "Explore guide for Sydney",
+          "place": "Sydney / Australia",
+          "focus": "Conference delegate registration",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "melbourne": {
+          "slug": "melbourne",
+          "href": "/service-areas/melbourne/",
+          "name": "Explore guide for Melbourne",
+          "place": "Melbourne / Australia",
+          "focus": "Wholesale coffee tastings",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "brisbane": {
+          "slug": "brisbane",
+          "href": "/service-areas/brisbane/",
+          "name": "Explore guide for Brisbane",
+          "place": "Brisbane / Australia",
+          "focus": "School excursion enquiries",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "perth": {
+          "slug": "perth",
+          "href": "/service-areas/perth/",
+          "name": "Explore guide for Perth",
+          "place": "Perth / Australia",
+          "focus": "Industrial robotics field trials",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "abu-dhabi": {
+          "slug": "abu-dhabi",
+          "href": "/service-areas/abu-dhabi/",
+          "name": "Explore guide for Abu Dhabi",
+          "place": "Abu Dhabi / United Arab Emirates",
+          "focus": "Driving experience gift vouchers",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "riyadh": {
+          "slug": "riyadh",
+          "href": "/service-areas/riyadh/",
+          "name": "Explore guide for Riyadh",
+          "place": "Riyadh / Saudi Arabia",
+          "focus": "Translation rights enquiries",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "jeddah": {
+          "slug": "jeddah",
+          "href": "/service-areas/jeddah/",
+          "name": "Explore guide for Jeddah",
+          "place": "Jeddah / Saudi Arabia",
+          "focus": "Historic district walking tours",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "manama": {
+          "slug": "manama",
+          "href": "/service-areas/manama/",
+          "name": "Explore guide for Manama",
+          "place": "Manama / Bahrain",
+          "focus": "Jewellery viewing appointments",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "kuwait-city": {
+          "slug": "kuwait-city",
+          "href": "/service-areas/kuwait-city/",
+          "name": "Explore guide for Kuwait City",
+          "place": "Kuwait City / Kuwait",
+          "focus": "Weaving classes and waitlists",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "muscat": {
+          "slug": "muscat",
+          "href": "/service-areas/muscat/",
+          "name": "Explore guide for Muscat",
+          "place": "Muscat / Oman",
+          "focus": "Group performance tickets",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "doha": {
+          "slug": "doha",
+          "href": "/service-areas/doha/",
+          "name": "Explore guide for Doha",
+          "place": "Doha / Qatar",
+          "focus": "Design exhibition loans",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "singapore": {
+          "slug": "singapore",
+          "href": "/service-areas/singapore/",
+          "name": "Explore guide for Singapore",
+          "place": "Singapore / Singapore",
+          "focus": "Aircraft component exchange enquiries",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "kuala-lumpur": {
+          "slug": "kuala-lumpur",
+          "href": "/service-areas/kuala-lumpur/",
+          "name": "Explore guide for Kuala Lumpur",
+          "place": "Kuala Lumpur / Malaysia",
+          "focus": "Runway collection preorders",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "george-town": {
+          "slug": "george-town",
+          "href": "/service-areas/george-town/",
+          "name": "Explore guide for George Town",
+          "place": "George Town / Malaysia",
+          "focus": "Shophouse guest room selection",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "jakarta": {
+          "slug": "jakarta",
+          "href": "/service-areas/jakarta/",
+          "name": "Explore guide for Jakarta",
+          "place": "Jakarta / Indonesia",
+          "focus": "Corporate craft gift orders",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "manila": {
+          "slug": "manila",
+          "href": "/service-areas/manila/",
+          "name": "Explore guide for Manila",
+          "place": "Manila / Philippines",
+          "focus": "Customer support pilot briefs",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "bangkok": {
+          "slug": "bangkok",
+          "href": "/service-areas/bangkok/",
+          "name": "Explore guide for Bangkok",
+          "place": "Bangkok / Thailand",
+          "focus": "Packaging machine trials",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "ho-chi-minh-city": {
+          "slug": "ho-chi-minh-city",
+          "href": "/service-areas/ho-chi-minh-city/",
+          "name": "Explore guide for Ho Chi Minh City",
+          "place": "Ho Chi Minh City / Vietnam",
+          "focus": "Fabric swatch approvals",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        }
+      },
+      "first": {
+        "slug": "dubai",
+        "href": "/service-areas/dubai/",
+        "name": "Explore guide for Dubai",
+        "place": "Dubai / United Arab Emirates",
+        "focus": "Exhibition samples & follow-up",
+        "coordinates": "25.08° N / 55.31° E · GeoNames, Dubai coordinates",
+        "citation": "https://www.geonames.org/292223/"
+      },
+      "settled": {
+        "slug": "dubai",
+        "href": "/service-areas/dubai/",
+        "name": "Explore guide for Dubai",
+        "place": "Dubai / United Arab Emirates",
+        "focus": "Exhibition samples & follow-up",
+        "coordinates": "25.08° N / 55.31° E · GeoNames, Dubai coordinates",
+        "citation": "https://www.geonames.org/292223/"
+      },
+      "focusRestored": true
+    },
+    "leaf-held": {
+      "cold": {
+        "dubai": {
+          "slug": "dubai",
+          "href": "/service-areas/dubai/",
+          "name": "Explore guide for Dubai",
+          "place": "Dubai / United Arab Emirates",
+          "focus": "Exhibition samples & follow-up",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "toronto": {
+          "slug": "toronto",
+          "href": "/service-areas/toronto/",
+          "name": "Explore guide for Toronto",
+          "place": "Toronto / Canada",
+          "focus": "Financial software demos",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "vancouver": {
+          "slug": "vancouver",
+          "href": "/service-areas/vancouver/",
+          "name": "Explore guide for Vancouver",
+          "place": "Vancouver / Canada",
+          "focus": "VFX reels & production bids",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "montreal": {
+          "slug": "montreal",
+          "href": "/service-areas/montreal/",
+          "name": "Explore guide for Montréal",
+          "place": "Montréal / Canada",
+          "focus": "Indie game publisher pitches",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "calgary": {
+          "slug": "calgary",
+          "href": "/service-areas/calgary/",
+          "name": "Explore guide for Calgary",
+          "place": "Calgary / Canada",
+          "focus": "Film location scouting",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "ottawa": {
+          "slug": "ottawa",
+          "href": "/service-areas/ottawa/",
+          "name": "Explore guide for Ottawa",
+          "place": "Ottawa / Canada",
+          "focus": "Photonics pilot-run enquiries",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "austin": {
+          "slug": "austin",
+          "href": "/service-areas/austin/",
+          "name": "Explore guide for Austin",
+          "place": "Austin / United States",
+          "focus": "Hardware evaluation kits",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "boston": {
+          "slug": "boston",
+          "href": "/service-areas/boston/",
+          "name": "Explore guide for Boston",
+          "place": "Boston / United States",
+          "focus": "Research instrument demos",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "chicago": {
+          "slug": "chicago",
+          "href": "/service-areas/chicago/",
+          "name": "Explore guide for Chicago",
+          "place": "Chicago / United States",
+          "focus": "Wholesale food samples",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "dallas": {
+          "slug": "dallas",
+          "href": "/service-areas/dallas/",
+          "name": "Explore guide for Dallas",
+          "place": "Dallas / United States",
+          "focus": "Trade showroom enquiries",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "denver": {
+          "slug": "denver",
+          "href": "/service-areas/denver/",
+          "name": "Explore guide for Denver",
+          "place": "Denver / United States",
+          "focus": "Outdoor gear fit guides",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "houston": {
+          "slug": "houston",
+          "href": "/service-areas/houston/",
+          "name": "Explore guide for Houston",
+          "place": "Houston / United States",
+          "focus": "Project cargo quotations",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "los-angeles": {
+          "slug": "los-angeles",
+          "href": "/service-areas/los-angeles/",
+          "name": "Explore guide for Los Angeles",
+          "place": "Los Angeles / United States",
+          "focus": "Production reels & bookings",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "miami": {
+          "slug": "miami",
+          "href": "/service-areas/miami/",
+          "name": "Explore guide for Miami",
+          "place": "Miami / United States",
+          "focus": "Flower orders & substitutions",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "new-york": {
+          "slug": "new-york",
+          "href": "/service-areas/new-york/",
+          "name": "Explore guide for New York City",
+          "place": "New York City / United States",
+          "focus": "Fabrication & finish samples",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "san-francisco": {
+          "slug": "san-francisco",
+          "href": "/service-areas/san-francisco/",
+          "name": "Explore guide for San Francisco",
+          "place": "San Francisco / United States",
+          "focus": "Software buyer evaluations",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "seattle": {
+          "slug": "seattle",
+          "href": "/service-areas/seattle/",
+          "name": "Explore guide for Seattle",
+          "place": "Seattle / United States",
+          "focus": "Vessel repair estimates",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "sheridan": {
+          "slug": "sheridan",
+          "href": "/service-areas/sheridan/",
+          "name": "Explore guide for Sheridan",
+          "place": "Sheridan / United States",
+          "focus": "Made-to-measure commissions",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "washington-dc": {
+          "slug": "washington-dc",
+          "href": "/service-areas/washington-dc/",
+          "name": "Explore guide for Washington, DC",
+          "place": "Washington, DC / United States",
+          "focus": "Association meeting registration",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "london": {
+          "slug": "london",
+          "href": "/service-areas/london/",
+          "name": "Explore guide for London",
+          "place": "London / United Kingdom",
+          "focus": "Merchant payment demos",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "manchester": {
+          "slug": "manchester",
+          "href": "/service-areas/manchester/",
+          "name": "Explore guide for Manchester",
+          "place": "Manchester / United Kingdom",
+          "focus": "Textile sample testing",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "birmingham": {
+          "slug": "birmingham",
+          "href": "/service-areas/birmingham/",
+          "name": "Explore guide for Birmingham",
+          "place": "Birmingham / United Kingdom",
+          "focus": "Heirloom jewellery remodelling",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "edinburgh": {
+          "slug": "edinburgh",
+          "href": "/service-areas/edinburgh/",
+          "name": "Explore guide for Edinburgh",
+          "place": "Edinburgh / United Kingdom",
+          "focus": "Accessible performance listings",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "sydney": {
+          "slug": "sydney",
+          "href": "/service-areas/sydney/",
+          "name": "Explore guide for Sydney",
+          "place": "Sydney / Australia",
+          "focus": "Conference delegate registration",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "melbourne": {
+          "slug": "melbourne",
+          "href": "/service-areas/melbourne/",
+          "name": "Explore guide for Melbourne",
+          "place": "Melbourne / Australia",
+          "focus": "Wholesale coffee tastings",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "brisbane": {
+          "slug": "brisbane",
+          "href": "/service-areas/brisbane/",
+          "name": "Explore guide for Brisbane",
+          "place": "Brisbane / Australia",
+          "focus": "School excursion enquiries",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "perth": {
+          "slug": "perth",
+          "href": "/service-areas/perth/",
+          "name": "Explore guide for Perth",
+          "place": "Perth / Australia",
+          "focus": "Industrial robotics field trials",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "abu-dhabi": {
+          "slug": "abu-dhabi",
+          "href": "/service-areas/abu-dhabi/",
+          "name": "Explore guide for Abu Dhabi",
+          "place": "Abu Dhabi / United Arab Emirates",
+          "focus": "Driving experience gift vouchers",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "riyadh": {
+          "slug": "riyadh",
+          "href": "/service-areas/riyadh/",
+          "name": "Explore guide for Riyadh",
+          "place": "Riyadh / Saudi Arabia",
+          "focus": "Translation rights enquiries",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "jeddah": {
+          "slug": "jeddah",
+          "href": "/service-areas/jeddah/",
+          "name": "Explore guide for Jeddah",
+          "place": "Jeddah / Saudi Arabia",
+          "focus": "Historic district walking tours",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "manama": {
+          "slug": "manama",
+          "href": "/service-areas/manama/",
+          "name": "Explore guide for Manama",
+          "place": "Manama / Bahrain",
+          "focus": "Jewellery viewing appointments",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "kuwait-city": {
+          "slug": "kuwait-city",
+          "href": "/service-areas/kuwait-city/",
+          "name": "Explore guide for Kuwait City",
+          "place": "Kuwait City / Kuwait",
+          "focus": "Weaving classes and waitlists",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "muscat": {
+          "slug": "muscat",
+          "href": "/service-areas/muscat/",
+          "name": "Explore guide for Muscat",
+          "place": "Muscat / Oman",
+          "focus": "Group performance tickets",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "doha": {
+          "slug": "doha",
+          "href": "/service-areas/doha/",
+          "name": "Explore guide for Doha",
+          "place": "Doha / Qatar",
+          "focus": "Design exhibition loans",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "singapore": {
+          "slug": "singapore",
+          "href": "/service-areas/singapore/",
+          "name": "Explore guide for Singapore",
+          "place": "Singapore / Singapore",
+          "focus": "Aircraft component exchange enquiries",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "kuala-lumpur": {
+          "slug": "kuala-lumpur",
+          "href": "/service-areas/kuala-lumpur/",
+          "name": "Explore guide for Kuala Lumpur",
+          "place": "Kuala Lumpur / Malaysia",
+          "focus": "Runway collection preorders",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "george-town": {
+          "slug": "george-town",
+          "href": "/service-areas/george-town/",
+          "name": "Explore guide for George Town",
+          "place": "George Town / Malaysia",
+          "focus": "Shophouse guest room selection",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "jakarta": {
+          "slug": "jakarta",
+          "href": "/service-areas/jakarta/",
+          "name": "Explore guide for Jakarta",
+          "place": "Jakarta / Indonesia",
+          "focus": "Corporate craft gift orders",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "manila": {
+          "slug": "manila",
+          "href": "/service-areas/manila/",
+          "name": "Explore guide for Manila",
+          "place": "Manila / Philippines",
+          "focus": "Customer support pilot briefs",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "bangkok": {
+          "slug": "bangkok",
+          "href": "/service-areas/bangkok/",
+          "name": "Explore guide for Bangkok",
+          "place": "Bangkok / Thailand",
+          "focus": "Packaging machine trials",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        },
+        "ho-chi-minh-city": {
+          "slug": "ho-chi-minh-city",
+          "href": "/service-areas/ho-chi-minh-city/",
+          "name": "Explore guide for Ho Chi Minh City",
+          "place": "Ho Chi Minh City / Vietnam",
+          "focus": "Fabric swatch approvals",
+          "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+          "citation": "https://www.geonames.org/6167865/"
+        }
+      },
+      "first": {
+        "slug": "dubai",
+        "href": "/service-areas/dubai/",
+        "name": "Explore guide for Dubai",
+        "place": "Dubai / United Arab Emirates",
+        "focus": "Exhibition samples & follow-up",
+        "coordinates": "25.08° N / 55.31° E · GeoNames, Dubai coordinates",
+        "citation": "https://www.geonames.org/292223/"
+      },
+      "settled": {
+        "slug": "dubai",
+        "href": "/service-areas/dubai/",
+        "name": "Explore guide for Dubai",
+        "place": "Dubai / United Arab Emirates",
+        "focus": "Exhibition samples & follow-up",
+        "coordinates": "25.08° N / 55.31° E · GeoNames, Dubai coordinates",
+        "citation": "https://www.geonames.org/292223/"
+      },
+      "focusRestored": false
+    }
+  },
+  "firstByCity": {
+    "toronto": {
+      "first": {
+        "slug": "toronto",
+        "href": "/service-areas/toronto/",
+        "name": "Explore guide for Toronto",
+        "place": "Toronto / Canada",
+        "focus": "Financial software demos",
+        "coordinates": "43.65° N / 79.38° W · GeoNames, Toronto coordinates",
+        "citation": "https://www.geonames.org/6167865/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "vancouver": {
+      "first": {
+        "slug": "vancouver",
+        "href": "/service-areas/vancouver/",
+        "name": "Explore guide for Vancouver",
+        "place": "Vancouver / Canada",
+        "focus": "VFX reels & production bids",
+        "coordinates": "49.25° N / 123.12° W · GeoNames, Vancouver coordinates",
+        "citation": "https://www.geonames.org/6173331/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "montreal": {
+      "first": {
+        "slug": "montreal",
+        "href": "/service-areas/montreal/",
+        "name": "Explore guide for Montréal",
+        "place": "Montréal / Canada",
+        "focus": "Indie game publisher pitches",
+        "coordinates": "45.51° N / 73.59° W · GeoNames, Montréal coordinates",
+        "citation": "https://www.geonames.org/6077243/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "calgary": {
+      "first": {
+        "slug": "calgary",
+        "href": "/service-areas/calgary/",
+        "name": "Explore guide for Calgary",
+        "place": "Calgary / Canada",
+        "focus": "Film location scouting",
+        "coordinates": "51.05° N / 114.09° W · GeoNames, Calgary coordinates",
+        "citation": "https://www.geonames.org/5913490/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "ottawa": {
+      "first": {
+        "slug": "ottawa",
+        "href": "/service-areas/ottawa/",
+        "name": "Explore guide for Ottawa",
+        "place": "Ottawa / Canada",
+        "focus": "Photonics pilot-run enquiries",
+        "coordinates": "45.41° N / 75.70° W · GeoNames, Ottawa coordinates",
+        "citation": "https://www.geonames.org/6094817/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "austin": {
+      "first": {
+        "slug": "austin",
+        "href": "/service-areas/austin/",
+        "name": "Explore guide for Austin",
+        "place": "Austin / United States",
+        "focus": "Hardware evaluation kits",
+        "coordinates": "30.27° N / 97.74° W · GeoNames, Austin coordinates",
+        "citation": "https://www.geonames.org/4671654/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "boston": {
+      "first": {
+        "slug": "boston",
+        "href": "/service-areas/boston/",
+        "name": "Explore guide for Boston",
+        "place": "Boston / United States",
+        "focus": "Research instrument demos",
+        "coordinates": "42.36° N / 71.06° W · GeoNames, Boston coordinates",
+        "citation": "https://www.geonames.org/4930956/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "chicago": {
+      "first": {
+        "slug": "chicago",
+        "href": "/service-areas/chicago/",
+        "name": "Explore guide for Chicago",
+        "place": "Chicago / United States",
+        "focus": "Wholesale food samples",
+        "coordinates": "41.85° N / 87.65° W · GeoNames, Chicago coordinates",
+        "citation": "https://www.geonames.org/4887398/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "dallas": {
+      "first": {
+        "slug": "dallas",
+        "href": "/service-areas/dallas/",
+        "name": "Explore guide for Dallas",
+        "place": "Dallas / United States",
+        "focus": "Trade showroom enquiries",
+        "coordinates": "32.78° N / 96.81° W · GeoNames, Dallas coordinates",
+        "citation": "https://www.geonames.org/4684888/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "denver": {
+      "first": {
+        "slug": "denver",
+        "href": "/service-areas/denver/",
+        "name": "Explore guide for Denver",
+        "place": "Denver / United States",
+        "focus": "Outdoor gear fit guides",
+        "coordinates": "39.74° N / 104.98° W · GeoNames, Denver coordinates",
+        "citation": "https://www.geonames.org/5419384/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "houston": {
+      "first": {
+        "slug": "houston",
+        "href": "/service-areas/houston/",
+        "name": "Explore guide for Houston",
+        "place": "Houston / United States",
+        "focus": "Project cargo quotations",
+        "coordinates": "29.76° N / 95.36° W · GeoNames, Houston coordinates",
+        "citation": "https://www.geonames.org/4699066/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "los-angeles": {
+      "first": {
+        "slug": "los-angeles",
+        "href": "/service-areas/los-angeles/",
+        "name": "Explore guide for Los Angeles",
+        "place": "Los Angeles / United States",
+        "focus": "Production reels & bookings",
+        "coordinates": "34.05° N / 118.24° W · GeoNames, Los Angeles coordinates",
+        "citation": "https://www.geonames.org/5368361/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "miami": {
+      "first": {
+        "slug": "miami",
+        "href": "/service-areas/miami/",
+        "name": "Explore guide for Miami",
+        "place": "Miami / United States",
+        "focus": "Flower orders & substitutions",
+        "coordinates": "25.77° N / 80.19° W · GeoNames, Miami coordinates",
+        "citation": "https://www.geonames.org/4164138/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "new-york": {
+      "first": {
+        "slug": "new-york",
+        "href": "/service-areas/new-york/",
+        "name": "Explore guide for New York City",
+        "place": "New York City / United States",
+        "focus": "Fabrication & finish samples",
+        "coordinates": "40.71° N / 74.01° W · GeoNames, New York City coordinates",
+        "citation": "https://www.geonames.org/5128581/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "san-francisco": {
+      "first": {
+        "slug": "san-francisco",
+        "href": "/service-areas/san-francisco/",
+        "name": "Explore guide for San Francisco",
+        "place": "San Francisco / United States",
+        "focus": "Software buyer evaluations",
+        "coordinates": "37.77° N / 122.42° W · GeoNames, San Francisco coordinates",
+        "citation": "https://www.geonames.org/5391959/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "seattle": {
+      "first": {
+        "slug": "seattle",
+        "href": "/service-areas/seattle/",
+        "name": "Explore guide for Seattle",
+        "place": "Seattle / United States",
+        "focus": "Vessel repair estimates",
+        "coordinates": "47.61° N / 122.33° W · GeoNames, Seattle coordinates",
+        "citation": "https://www.geonames.org/5809844/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "sheridan": {
+      "first": {
+        "slug": "sheridan",
+        "href": "/service-areas/sheridan/",
+        "name": "Explore guide for Sheridan",
+        "place": "Sheridan / United States",
+        "focus": "Made-to-measure commissions",
+        "coordinates": "44.80° N / 106.96° W · GeoNames, Sheridan coordinates",
+        "citation": "https://www.geonames.org/5838198/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "washington-dc": {
+      "first": {
+        "slug": "washington-dc",
+        "href": "/service-areas/washington-dc/",
+        "name": "Explore guide for Washington, DC",
+        "place": "Washington, DC / United States",
+        "focus": "Association meeting registration",
+        "coordinates": "38.90° N / 77.04° W · GeoNames, Washington, DC coordinates",
+        "citation": "https://www.geonames.org/4140963/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "london": {
+      "first": {
+        "slug": "london",
+        "href": "/service-areas/london/",
+        "name": "Explore guide for London",
+        "place": "London / United Kingdom",
+        "focus": "Merchant payment demos",
+        "coordinates": "51.51° N / 0.13° W · GeoNames, London coordinates",
+        "citation": "https://www.geonames.org/2643743/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "manchester": {
+      "first": {
+        "slug": "manchester",
+        "href": "/service-areas/manchester/",
+        "name": "Explore guide for Manchester",
+        "place": "Manchester / United Kingdom",
+        "focus": "Textile sample testing",
+        "coordinates": "53.48° N / 2.24° W · GeoNames, Manchester coordinates",
+        "citation": "https://www.geonames.org/2643123/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "birmingham": {
+      "first": {
+        "slug": "birmingham",
+        "href": "/service-areas/birmingham/",
+        "name": "Explore guide for Birmingham",
+        "place": "Birmingham / United Kingdom",
+        "focus": "Heirloom jewellery remodelling",
+        "coordinates": "52.48° N / 1.90° W · GeoNames, Birmingham coordinates",
+        "citation": "https://www.geonames.org/2655603/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "edinburgh": {
+      "first": {
+        "slug": "edinburgh",
+        "href": "/service-areas/edinburgh/",
+        "name": "Explore guide for Edinburgh",
+        "place": "Edinburgh / United Kingdom",
+        "focus": "Accessible performance listings",
+        "coordinates": "55.95° N / 3.20° W · GeoNames, Edinburgh coordinates",
+        "citation": "https://www.geonames.org/2650225/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "sydney": {
+      "first": {
+        "slug": "sydney",
+        "href": "/service-areas/sydney/",
+        "name": "Explore guide for Sydney",
+        "place": "Sydney / Australia",
+        "focus": "Conference delegate registration",
+        "coordinates": "33.87° S / 151.21° E · GeoNames, Sydney coordinates",
+        "citation": "https://www.geonames.org/2147714/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "melbourne": {
+      "first": {
+        "slug": "melbourne",
+        "href": "/service-areas/melbourne/",
+        "name": "Explore guide for Melbourne",
+        "place": "Melbourne / Australia",
+        "focus": "Wholesale coffee tastings",
+        "coordinates": "37.81° S / 144.96° E · GeoNames, Melbourne coordinates",
+        "citation": "https://www.geonames.org/2158177/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "brisbane": {
+      "first": {
+        "slug": "brisbane",
+        "href": "/service-areas/brisbane/",
+        "name": "Explore guide for Brisbane",
+        "place": "Brisbane / Australia",
+        "focus": "School excursion enquiries",
+        "coordinates": "27.47° S / 153.03° E · GeoNames, Brisbane coordinates",
+        "citation": "https://www.geonames.org/2174003/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "perth": {
+      "first": {
+        "slug": "perth",
+        "href": "/service-areas/perth/",
+        "name": "Explore guide for Perth",
+        "place": "Perth / Australia",
+        "focus": "Industrial robotics field trials",
+        "coordinates": "31.95° S / 115.86° E · GeoNames, Perth coordinates",
+        "citation": "https://www.geonames.org/2063523/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "dubai": {
+      "first": {
+        "slug": "dubai",
+        "href": "/service-areas/dubai/",
+        "name": "Explore guide for Dubai",
+        "place": "Dubai / United Arab Emirates",
+        "focus": "Exhibition samples & follow-up",
+        "coordinates": "25.08° N / 55.31° E · GeoNames, Dubai coordinates",
+        "citation": "https://www.geonames.org/292223/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "abu-dhabi": {
+      "first": {
+        "slug": "abu-dhabi",
+        "href": "/service-areas/abu-dhabi/",
+        "name": "Explore guide for Abu Dhabi",
+        "place": "Abu Dhabi / United Arab Emirates",
+        "focus": "Driving experience gift vouchers",
+        "coordinates": "24.45° N / 54.40° E · GeoNames, Abu Dhabi coordinates",
+        "citation": "https://www.geonames.org/292968/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "riyadh": {
+      "first": {
+        "slug": "riyadh",
+        "href": "/service-areas/riyadh/",
+        "name": "Explore guide for Riyadh",
+        "place": "Riyadh / Saudi Arabia",
+        "focus": "Translation rights enquiries",
+        "coordinates": "24.69° N / 46.72° E · GeoNames, Riyadh coordinates",
+        "citation": "https://www.geonames.org/108410/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "jeddah": {
+      "first": {
+        "slug": "jeddah",
+        "href": "/service-areas/jeddah/",
+        "name": "Explore guide for Jeddah",
+        "place": "Jeddah / Saudi Arabia",
+        "focus": "Historic district walking tours",
+        "coordinates": "21.49° N / 39.19° E · GeoNames, Jeddah coordinates",
+        "citation": "https://www.geonames.org/105343/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "manama": {
+      "first": {
+        "slug": "manama",
+        "href": "/service-areas/manama/",
+        "name": "Explore guide for Manama",
+        "place": "Manama / Bahrain",
+        "focus": "Jewellery viewing appointments",
+        "coordinates": "26.23° N / 50.59° E · GeoNames, Manama coordinates",
+        "citation": "https://www.geonames.org/290340/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "kuwait-city": {
+      "first": {
+        "slug": "kuwait-city",
+        "href": "/service-areas/kuwait-city/",
+        "name": "Explore guide for Kuwait City",
+        "place": "Kuwait City / Kuwait",
+        "focus": "Weaving classes and waitlists",
+        "coordinates": "29.37° N / 47.97° E · GeoNames, Kuwait City coordinates",
+        "citation": "https://www.geonames.org/285787/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "muscat": {
+      "first": {
+        "slug": "muscat",
+        "href": "/service-areas/muscat/",
+        "name": "Explore guide for Muscat",
+        "place": "Muscat / Oman",
+        "focus": "Group performance tickets",
+        "coordinates": "23.58° N / 58.41° E · GeoNames, Muscat coordinates",
+        "citation": "https://www.geonames.org/287286/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "doha": {
+      "first": {
+        "slug": "doha",
+        "href": "/service-areas/doha/",
+        "name": "Explore guide for Doha",
+        "place": "Doha / Qatar",
+        "focus": "Design exhibition loans",
+        "coordinates": "25.29° N / 51.53° E · GeoNames, Doha coordinates",
+        "citation": "https://www.geonames.org/290030/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "singapore": {
+      "first": {
+        "slug": "singapore",
+        "href": "/service-areas/singapore/",
+        "name": "Explore guide for Singapore",
+        "place": "Singapore / Singapore",
+        "focus": "Aircraft component exchange enquiries",
+        "coordinates": "1.29° N / 103.85° E · GeoNames, Singapore coordinates",
+        "citation": "https://www.geonames.org/1880252/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "kuala-lumpur": {
+      "first": {
+        "slug": "kuala-lumpur",
+        "href": "/service-areas/kuala-lumpur/",
+        "name": "Explore guide for Kuala Lumpur",
+        "place": "Kuala Lumpur / Malaysia",
+        "focus": "Runway collection preorders",
+        "coordinates": "3.14° N / 101.69° E · GeoNames, Kuala Lumpur coordinates",
+        "citation": "https://www.geonames.org/1735161/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "george-town": {
+      "first": {
+        "slug": "george-town",
+        "href": "/service-areas/george-town/",
+        "name": "Explore guide for George Town",
+        "place": "George Town / Malaysia",
+        "focus": "Shophouse guest room selection",
+        "coordinates": "5.41° N / 100.34° E · GeoNames, George Town coordinates",
+        "citation": "https://www.geonames.org/1735106/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "jakarta": {
+      "first": {
+        "slug": "jakarta",
+        "href": "/service-areas/jakarta/",
+        "name": "Explore guide for Jakarta",
+        "place": "Jakarta / Indonesia",
+        "focus": "Corporate craft gift orders",
+        "coordinates": "6.21° S / 106.85° E · GeoNames, Jakarta coordinates",
+        "citation": "https://www.geonames.org/1642911/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    },
+    "manila": {
+      "first": {
+        "slug": "manila",
+        "href": "/service-areas/manila/",
+        "name": "Explore guide for Manila",
+        "place": "Manila / Philippines",
+        "focus": "Customer support pilot briefs",
+        "coordinates": "14.60° N / 120.98° E · GeoNames, Manila coordinates",
+        "citation": "https://www.geonames.org/1701668/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-point-source",
+      "focusRestored": false
+    },
+    "bangkok": {
+      "first": {
+        "slug": "bangkok",
+        "href": "/service-areas/bangkok/",
+        "name": "Explore guide for Bangkok",
+        "place": "Bangkok / Thailand",
+        "focus": "Packaging machine trials",
+        "coordinates": "13.75° N / 100.50° E · GeoNames, Bangkok coordinates",
+        "citation": "https://www.geonames.org/1609350/"
+      },
+      "mode": "globe",
+      "focus": "#atlas-city",
+      "focusRestored": true
+    },
+    "ho-chi-minh-city": {
+      "first": {
+        "slug": "ho-chi-minh-city",
+        "href": "/service-areas/ho-chi-minh-city/",
+        "name": "Explore guide for Ho Chi Minh City",
+        "place": "Ho Chi Minh City / Vietnam",
+        "focus": "Fabric swatch approvals",
+        "coordinates": "10.82° N / 106.63° E · GeoNames, Ho Chi Minh City coordinates",
+        "citation": "https://www.geonames.org/1566083/"
+      },
+      "mode": "globe",
+      "focus": ".atlas-guide-link",
+      "focusRestored": true
+    }
+  }
+}

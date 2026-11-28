@@ -1,0 +1,318 @@
+[
+ {
+  "case": "ordinary",
+  "expected": "VERIFIED",
+  "state": "VERIFIED",
+  "expectedPredicate": true,
+  "actualPredicate": true,
+  "firstResponseVerified": true,
+  "matchesSpec": true,
+  "digestAtHook": true,
+  "rowDigest": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+  "diagnosticDigest": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+  "wire": 1,
+  "finish": 1,
+  "trace": {
+   "frameId": "0d6e4079e36703ebd37c0072",
+   "loaderId": "a7937b64b8caa58f03721bb6",
+   "requestId": "a7937b64b8caa58f03721bb6"
+  },
+  "reasons": [],
+  "parentError": "",
+  "parentRowFingerprint": "b970a9c712119928d9b2f748ff43eb6f43745003aa53c1b7754fff74efde96aa",
+  "syntheticEditRetained": true,
+  "commands": [
+   "Network.enable",
+   "Network.streamResourceContent"
+  ]
+ },
+ {
+  "case": "wrong body",
+  "expected": "MISMATCH",
+  "state": "MISMATCH",
+  "expectedPredicate": false,
+  "actualPredicate": false,
+  "firstResponseVerified": false,
+  "matchesSpec": true,
+  "digestAtHook": true,
+  "rowDigest": "2f0307cfbe3a8662a2ae5a70c31d589c54c203d47e914c30ed06d5c2aeee4429",
+  "diagnosticDigest": "2f0307cfbe3a8662a2ae5a70c31d589c54c203d47e914c30ed06d5c2aeee4429",
+  "wire": 1,
+  "finish": 1,
+  "trace": {
+   "frameId": "0d6e4079e36703ebd37c0072",
+   "loaderId": "a7937b64b8caa58f03721bb6",
+   "requestId": "a7937b64b8caa58f03721bb6"
+  },
+  "reasons": [],
+  "parentError": "see structured diagnostic",
+  "parentRowFingerprint": "a66a3a747597d44aff816922252eb6b2543302a48ff7c2dab7679b7f665b6395",
+  "syntheticEditRetained": true,
+  "commands": [
+   "Network.enable",
+   "Network.streamResourceContent"
+  ]
+ },
+ {
+  "case": "precheck duplicate wire",
+  "expected": "UNVERIFIED",
+  "state": "UNVERIFIED",
+  "expectedPredicate": false,
+  "actualPredicate": false,
+  "firstResponseVerified": false,
+  "matchesSpec": true,
+  "digestAtHook": false,
+  "rowDigest": null,
+  "diagnosticDigest": null,
+  "wire": 2,
+  "finish": 1,
+  "trace": {
+   "frameId": "0d6e4079e36703ebd37c0072",
+   "loaderId": "a7937b64b8caa58f03721bb6",
+   "requestId": "a7937b64b8caa58f03721bb6"
+  },
+  "reasons": [
+   "outer_check_failed",
+   "wire_conflict"
+  ],
+  "parentError": "see structured diagnostic",
+  "parentRowFingerprint": "8af4b6009a45be9ae4c04657db5d121e81077f4a2421574bbeaa63bf97ffa252",
+  "syntheticEditRetained": true,
+  "commands": [
+   "Network.enable",
+   "Network.streamResourceContent"
+  ]
+ },
+ {
+  "case": "late duplicate wire",
+  "expected": "UNVERIFIED",
+  "state": "VERIFIED",
+  "expectedPredicate": false,
+  "actualPredicate": true,
+  "firstResponseVerified": true,
+  "matchesSpec": false,
+  "digestAtHook": true,
+  "rowDigest": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+  "diagnosticDigest": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+  "wire": 2,
+  "finish": 1,
+  "trace": {
+   "frameId": "0d6e4079e36703ebd37c0072",
+   "loaderId": "a7937b64b8caa58f03721bb6",
+   "requestId": "a7937b64b8caa58f03721bb6"
+  },
+  "reasons": [],
+  "parentError": "",
+  "parentRowFingerprint": "5b13f75f09946b8eb2a64718f892ba3cbf2fcd33980ec0cf237e25ab1a2cfc84",
+  "syntheticEditRetained": true,
+  "commands": [
+   "Network.enable",
+   "Network.streamResourceContent"
+  ]
+ },
+ {
+  "case": "late duplicate finish",
+  "expected": "UNVERIFIED",
+  "state": "VERIFIED",
+  "expectedPredicate": false,
+  "actualPredicate": true,
+  "firstResponseVerified": true,
+  "matchesSpec": false,
+  "digestAtHook": true,
+  "rowDigest": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+  "diagnosticDigest": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+  "wire": 1,
+  "finish": 2,
+  "trace": {
+   "frameId": "0d6e4079e36703ebd37c0072",
+   "loaderId": "a7937b64b8caa58f03721bb6",
+   "requestId": "a7937b64b8caa58f03721bb6"
+  },
+  "reasons": [],
+  "parentError": "",
+  "parentRowFingerprint": "3850015b392cd044f592ebdf74fae053c55c1467dccb6adc5558ce2d23a1eabf",
+  "syntheticEditRetained": true,
+  "commands": [
+   "Network.enable",
+   "Network.streamResourceContent"
+  ]
+ },
+ {
+  "case": "late same-session wrong target",
+  "expected": "UNVERIFIED",
+  "state": "UNVERIFIED",
+  "expectedPredicate": false,
+  "actualPredicate": false,
+  "firstResponseVerified": false,
+  "matchesSpec": true,
+  "digestAtHook": true,
+  "rowDigest": null,
+  "diagnosticDigest": null,
+  "wire": 1,
+  "finish": 1,
+  "trace": {
+   "frameId": "0d6e4079e36703ebd37c0072",
+   "loaderId": "a7937b64b8caa58f03721bb6",
+   "requestId": "a7937b64b8caa58f03721bb6"
+  },
+  "reasons": [
+   "outer_check_failed",
+   "session_target_conflict"
+  ],
+  "parentError": "",
+  "parentRowFingerprint": "64d384c43f1faa70ef33026919eaeb38bc56fd0ad1bd6d94f6b1af883e95358e",
+  "syntheticEditRetained": true,
+  "commands": [
+   "Network.enable",
+   "Network.streamResourceContent"
+  ]
+ },
+ {
+  "case": "unrelated session after read",
+  "expected": "VERIFIED",
+  "state": "VERIFIED",
+  "expectedPredicate": true,
+  "actualPredicate": true,
+  "firstResponseVerified": true,
+  "matchesSpec": true,
+  "digestAtHook": true,
+  "rowDigest": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+  "diagnosticDigest": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+  "wire": 1,
+  "finish": 1,
+  "trace": {
+   "frameId": "0d6e4079e36703ebd37c0072",
+   "loaderId": "a7937b64b8caa58f03721bb6",
+   "requestId": "a7937b64b8caa58f03721bb6"
+  },
+  "reasons": [],
+  "parentError": "",
+  "parentRowFingerprint": "ccfde4a593889ee09ef8568120eeefd0e511c7c46271989597f178bea51377d6",
+  "syntheticEditRetained": true,
+  "commands": [
+   "Network.enable",
+   "Network.streamResourceContent"
+  ]
+ },
+ {
+  "case": "all raw absent",
+  "expected": "UNVERIFIED",
+  "state": "UNVERIFIED",
+  "expectedPredicate": false,
+  "actualPredicate": false,
+  "firstResponseVerified": false,
+  "matchesSpec": true,
+  "digestAtHook": false,
+  "rowDigest": null,
+  "diagnosticDigest": null,
+  "wire": 0,
+  "finish": 0,
+  "trace": {
+   "frameId": "0d6e4079e36703ebd37c0072",
+   "loaderId": "a7937b64b8caa58f03721bb6",
+   "requestId": "a7937b64b8caa58f03721bb6"
+  },
+  "reasons": [
+   "finish_absent",
+   "outer_check_failed",
+   "request_absent",
+   "response_absent",
+   "wire_absent"
+  ],
+  "parentError": "see structured diagnostic",
+  "parentRowFingerprint": "9a854f64de26fa5a58ec5262fb3aa53a21c88752c3c3dc8e704f250b65339928",
+  "syntheticEditRetained": true,
+  "commands": [
+   "Network.enable"
+  ]
+ },
+ {
+  "case": "trace missing",
+  "expected": "UNVERIFIED",
+  "state": "UNVERIFIED",
+  "expectedPredicate": false,
+  "actualPredicate": false,
+  "firstResponseVerified": false,
+  "matchesSpec": false,
+  "digestAtHook": false,
+  "rowDigest": null,
+  "diagnosticDigest": null,
+  "wire": 0,
+  "finish": 0,
+  "trace": {
+   "frameId": null,
+   "loaderId": null,
+   "requestId": null
+  },
+  "reasons": [
+   "outer_check_failed"
+  ],
+  "parentError": "see structured diagnostic",
+  "parentRowFingerprint": "599294bf5f09a6e358db469997d48db60b15ff479cad97ccb469f60440a9f8c5",
+  "syntheticEditRetained": true,
+  "commands": [
+   "Network.enable"
+  ],
+  "expectedDistinctTraceCauses": true,
+  "observedDistinctTraceCauses": false
+ },
+ {
+  "case": "trace duplicate",
+  "expected": "UNVERIFIED",
+  "state": "UNVERIFIED",
+  "expectedPredicate": false,
+  "actualPredicate": false,
+  "firstResponseVerified": false,
+  "matchesSpec": false,
+  "digestAtHook": false,
+  "rowDigest": null,
+  "diagnosticDigest": null,
+  "wire": 0,
+  "finish": 0,
+  "trace": {
+   "frameId": null,
+   "loaderId": null,
+   "requestId": null
+  },
+  "reasons": [
+   "outer_check_failed"
+  ],
+  "parentError": "see structured diagnostic",
+  "parentRowFingerprint": "599294bf5f09a6e358db469997d48db60b15ff479cad97ccb469f60440a9f8c5",
+  "syntheticEditRetained": true,
+  "commands": [
+   "Network.enable"
+  ],
+  "expectedDistinctTraceCauses": true,
+  "observedDistinctTraceCauses": false
+ },
+ {
+  "case": "identified short",
+  "expected": "MISMATCH",
+  "state": "UNVERIFIED",
+  "expectedPredicate": false,
+  "actualPredicate": false,
+  "firstResponseVerified": false,
+  "matchesSpec": false,
+  "digestAtHook": false,
+  "rowDigest": null,
+  "diagnosticDigest": null,
+  "wire": 1,
+  "finish": 1,
+  "trace": {
+   "frameId": null,
+   "loaderId": null,
+   "requestId": null
+  },
+  "reasons": [
+   "outer_check_failed"
+  ],
+  "parentError": "see structured diagnostic",
+  "parentRowFingerprint": "c7a58642c75be6c4b64443236ba44682971b27683c976cd8b80ec059ebf6653e",
+  "syntheticEditRetained": true,
+  "commands": [
+   "Network.enable",
+   "Network.streamResourceContent"
+  ]
+ }
+]

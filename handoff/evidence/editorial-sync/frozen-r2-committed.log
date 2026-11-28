@@ -1,0 +1,77 @@
+{
+  "ok": false,
+  "scope": "Static semantic and asset checks only. Not full migration or browser/performance acceptance.",
+  "buildId": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+  "goldenCommit": "489e9e5a6b215e46681e12291896b157466498cf",
+  "documents": 178,
+  "publishedRoutes": 178,
+  "routeSetMatches": false,
+  "equalDocumentCounts": {
+    "animated_words": 178,
+    "body_text": 177,
+    "canonical": 178,
+    "controls": 178,
+    "copy": 177,
+    "credit_labels": 178,
+    "crops": 178,
+    "head_links": 178,
+    "headings": 177,
+    "hidden_copy": 177,
+    "inline_css": 175,
+    "jsonld": 178,
+    "labels": 178,
+    "landmarks": 178,
+    "lang": 178,
+    "links": 177,
+    "media": 178,
+    "meta": 178,
+    "noscript": 178,
+    "resources": 0,
+    "screen_reader_copy": 178,
+    "targets": 178,
+    "title": 178,
+    "verbatim_body_text": 0,
+    "visible_copy": 177,
+    "visible_headings": 177
+  },
+  "normalizedVerbatimBodyMismatches": [
+    "/resources/"
+  ],
+  "imageAndFontPreloadMismatches": [],
+  "publicNonImplementationFiles": 573,
+  "fixedPublicFileMismatches": [
+    "route-manifest.json",
+    "sitemap.xml"
+  ],
+  "rightsDocuments": 196,
+  "rightsMismatches": [],
+  "robotsMatch": true,
+  "sitemapsMatch": false,
+  "sitemapEntries": {
+    "service-areas-sitemap.xml": 42,
+    "services-sitemap.xml": 93,
+    "sitemap.xml": 178
+  },
+  "contractualFieldMismatchCounts": {
+    "body_text": 1,
+    "copy": 1,
+    "headings": 1,
+    "hidden_copy": 1,
+    "links": 1,
+    "visible_copy": 1,
+    "visible_headings": 1
+  },
+  "allFieldMismatchCounts": {
+    "inline_css": 3,
+    "resources": 178,
+    "verbatim_body_text": 178,
+    "body_text": 1,
+    "copy": 1,
+    "headings": 1,
+    "hidden_copy": 1,
+    "links": 1,
+    "visible_copy": 1,
+    "visible_headings": 1
+  },
+  "report": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\site\\.astro-evidence\\20261128T055136673010Z-static.json"
+}

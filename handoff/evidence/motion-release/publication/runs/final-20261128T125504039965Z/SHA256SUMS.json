@@ -1,0 +1,16 @@
+{
+ "document-projection.json": "cc7f326f6d5a817a170da641c25979b0071885d4208cc4ddf989b4b669c5663f",
+ "framework-differences.json": "70aee9f189d27cd6f3da41376090996122fee6ceb080f2d4670a19980dec9e82",
+ "generated-pricing-fragments.json": "4fdd9a8a3a37c2751c8b34586f0e4f9c39a4426dc3d32e93b49cb9c2a5264392",
+ "http.json": "ef2d2a1bfc5d810f011906c137971a1a863dbbaed0ea34d12fb395e3dfd65192",
+ "loading-hint-differences.json": "bd702d5d36600365405eb894a2da0185b82a025e03a7c9c38607165708b545a0",
+ "media-and-references.json": "3b7c801799b4faaa2ab7663c108fa044b2c4b73304253e6c2274d560ceec62ad",
+ "negative-controls.json": "df1b909647bde8cc7c580a534ea6c43083fdb5cab38fa1ad8bc9a4273a88c469",
+ "protected-assets.json": "06996997a72b6d98919708ec87e25ec392dfeefb3dc1e0671854dfbffa0ce606",
+ "redirects.json": "6e6bce1b6907fc3570a514a1ebd99949586337d3e02aa7ff39a4015167cf8644",
+ "routes.json": "72472a62e68ab41d807ad7ebcc69be3db0df17f0b97de3d140cfa5b3b676b335",
+ "semantic-diff.json": "69e5eab5b1779cceb2e488cfbd7cae49a117dfca1d97e846169e7dd5de185863",
+ "seo-discovery.json": "f163c332b901923b9b2779e655f43ee936349e0c9da976994d3eeaa14a8d977c",
+ "summary.json": "9b122aa00273fa90e0492e87fce4e4d119cc1e3c86f11dbd5c809e8dfcb0c370",
+ "worker-and-http.json": "47122b77e454c0ec1c937f18ed865c26fe4af5ec2dcabafbede3e783282fca50"
+}

@@ -1,0 +1,18 @@
+Command: node ../evidence/motion-release/fix-pricing/check-text.cjs
+Exit: 0
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+{
+  "scope": "prior packaged shell with newly compiled wrapper and newly rendered pricing section; not a new package",
+  "priorPackageDocument": "bb34be10561fcbd7de6dc58b0d4beae4f52b0a876812ae075f739cc1ffdea23a",
+  "sealedReferenceDigest": "4494bb2da9e96774f24643c4ed5f6fdcebe7eee4d00f47d81e4042fdf2749d48",
+  "before": {
+    "sha256": "6b15c0b82b62dc988a0db166c52a8b5c6ccec8beda481511e5e7fbcb104d9e40",
+    "left": false,
+    "right": false
+  },
+  "after": {
+    "sha256": "4494bb2da9e96774f24643c4ed5f6fdcebe7eee4d00f47d81e4042fdf2749d48",
+    "left": true,
+    "right": true
+  }
+}

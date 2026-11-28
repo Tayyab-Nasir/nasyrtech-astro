@@ -1,0 +1,31 @@
+$ python -B test_delta.py --baseline
+test_delta (__main__.Check.test_delta) ... FAIL
+test_receipt (__main__.Check.test_receipt) ... ok
+
+======================================================================
+FAIL: test_delta (__main__.Check.test_delta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\evidence\motion-release\resumed-release\gallery-cue\test_delta.py", line 20, in test_delta
+    self.assertIn('failurePhase',R['visits']['2-scratch'],'unmodified receipt has no failure phase or entry geometry')
+AssertionError: 'failurePhase' not found in {'responseHeaders': {'cache-control': 'public, max-age=0, must-revalidate', 'content-encoding': 'gzip', 'content-type': 'text/html; charset=utf-8'}, 'documents': [{'path': '/', 'status': 200, 'sha256': 'd418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b'}], 'consoleErrors': ['Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector', 'Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector'], 'unmatched': 'Page.wait_for_function: Timeout 4500ms exceeded.'} : unmodified receipt has no failure phase or entry geometry
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=1)
+exit 1
+
+$ python -B test_delta.py
+test_delta (__main__.Check.test_delta) ... ok
+test_receipt (__main__.Check.test_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.194s
+
+OK
+exit 0
+
+$ git apply --reverse --check --no-index diagnostic.patch
+
+exit 0

@@ -1,0 +1,81 @@
+{
+  "reason": "fresh Windows Git checkout CRLF differs from documented release representation for seven tracked, unchanged plaintext downloads/captions; use only current Git blobs and frozen per-file SHA/byte size. No public request or other checkout output. Everything except line endings is identical. No code, HTML, JS, CSS, SEO or image modifications.",
+  "frozen_source": "489e9e5a6b215e46681e12291896b157466498cf",
+  "target_source": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "ledger_sha256": "714a6a19a91eb954096c7ddcf927258c0acb64fb46ceace0ef4aec14455e1b4d",
+  "files": [
+    {
+      "asset": "downloads/game-ui-ux-screen-brief.txt",
+      "identical_git_blob_in_both_revisions": "63c49f1f065a7cad0cc8b255d6533b4b9b960bc7",
+      "git_blob_sha256": "44af39128f2c1bcb58e374576d693ba4ea84dc0e139512b835ead8570d10f730",
+      "windows_checkout_sha256": "7919e4a7afdc63339f1db49af76c644c967caeeaaeab1ea7dbd388abadb1c0e0",
+      "release_representation_sha256": "44af39128f2c1bcb58e374576d693ba4ea84dc0e139512b835ead8570d10f730",
+      "bytes": 3451,
+      "crlf_line_numbers_one_based": [],
+      "sha_matches_frozen_asset_ledger": true
+    },
+    {
+      "asset": "downloads/toronto-reconciliation-production-brief.txt",
+      "identical_git_blob_in_both_revisions": "e0c266ed4c93785ac06edeb03667c33ed62739f1",
+      "git_blob_sha256": "28057f359ac1d1f778acc452ad783ee6218f583fb59ccbbbdfe4b64675ce0e5b",
+      "windows_checkout_sha256": "146206cec13f3a6f1a95e9403d7cc10451e199cbf0c814d7d6e8b52c94a19f5d",
+      "release_representation_sha256": "28057f359ac1d1f778acc452ad783ee6218f583fb59ccbbbdfe4b64675ce0e5b",
+      "bytes": 3277,
+      "crlf_line_numbers_one_based": [],
+      "sha_matches_frozen_asset_ledger": true
+    },
+    {
+      "asset": "downloads/website-redesign-brief.txt",
+      "identical_git_blob_in_both_revisions": "d2943432ca35b0b725076f5ad2c198951a7e7989",
+      "git_blob_sha256": "14a1bc3d138b93a9c1c01adc039039075f0ba31813ef22f60d3dab16eb49ead8",
+      "windows_checkout_sha256": "c696b077a62358430c45df973b37918f02364440ca030da73025f067772c998b",
+      "release_representation_sha256": "14a1bc3d138b93a9c1c01adc039039075f0ba31813ef22f60d3dab16eb49ead8",
+      "bytes": 1978,
+      "crlf_line_numbers_one_based": [],
+      "sha_matches_frozen_asset_ledger": true
+    },
+    {
+      "asset": "downloads/website-redesign-url-map.csv",
+      "identical_git_blob_in_both_revisions": "2bc403d9d962e4fb5e970db48f985fc28a1a4749",
+      "git_blob_sha256": "a9a63b3b7259a4fa3f7a18b25de2b6e7300638ed27f6ffece781d3e10e47d153",
+      "windows_checkout_sha256": "39a3dc69644bf61af41df20900558bab7b029daa935d20880cbde966aebbffa4",
+      "release_representation_sha256": "a9a63b3b7259a4fa3f7a18b25de2b6e7300638ed27f6ffece781d3e10e47d153",
+      "bytes": 563,
+      "crlf_line_numbers_one_based": [],
+      "sha_matches_frozen_asset_ledger": true
+    },
+    {
+      "asset": "videos/first-workflow.vtt",
+      "identical_git_blob_in_both_revisions": "a97ec98c3b6916eccf96c79e77485063ce3212e0",
+      "git_blob_sha256": "7642e270fcdedea947c8838915576102bbdaf00f113083989f4fd2bc35e6df8f",
+      "windows_checkout_sha256": "608a433f4b8fe74508068412b5c00eb77989fa83c1b4a17c3f3cb0d41ee7c7f0",
+      "release_representation_sha256": "9a0f63a4ed8854675392eb93bd11abad1eb2478828023d692a4e2859a94cf59e",
+      "bytes": 842,
+      "crlf_line_numbers_one_based": [
+        1,
+        2
+      ],
+      "sha_matches_frozen_asset_ledger": true
+    },
+    {
+      "asset": "videos/game-ui-ux-footbridge.vtt",
+      "identical_git_blob_in_both_revisions": "50d5d90241883fca997da997f9e971b28cb313bc",
+      "git_blob_sha256": "05421a3ee1c97a1021df3a4abc4c4f52ea05279e31eb99cda8424ff6e5bfe362",
+      "windows_checkout_sha256": "d3ae48cffc5139026d4bb2721f4720ef82e94cc68d58a47597a348170ad87b58",
+      "release_representation_sha256": "05421a3ee1c97a1021df3a4abc4c4f52ea05279e31eb99cda8424ff6e5bfe362",
+      "bytes": 477,
+      "crlf_line_numbers_one_based": [],
+      "sha_matches_frozen_asset_ledger": true
+    },
+    {
+      "asset": "videos/toronto-reconciliation.vtt",
+      "identical_git_blob_in_both_revisions": "00cef9909206acd2b3100f2f674b7c4f19910347",
+      "git_blob_sha256": "524e373271974bb6ef31197bb97a70315e913cafa64c16b761fe98e41c8c8ef9",
+      "windows_checkout_sha256": "b2ba9dfd35f1267a198ca9d49910a89f45b9e8e3757d637312b8ecba20a4919d",
+      "release_representation_sha256": "524e373271974bb6ef31197bb97a70315e913cafa64c16b761fe98e41c8c8ef9",
+      "bytes": 136,
+      "crlf_line_numbers_one_based": [],
+      "sha_matches_frozen_asset_ledger": true
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+$ node tests/astro/worksheet_first_action.test.mjs --reviewed
+✔ first cold activation stores actual 50-case work; destination adopts it as editable input before React (261.6168ms)
+✔ hydrate the original controls, keep edits and player/track/disclosure nodes, then use the original second selection (85.0161ms)
+✔ openerless new tab receives only its own actual stored worksheet without localStorage or worksheet text in URL (83.9285ms)
+✔ no-JS copy, worksheet contact link, captions and native film are still present (18.5037ms)
+✔ reject unpublished campaign and invalid market, and never include editor text in the address (26.7086ms)
+✔ wrong, missing, or expired stored notes never populate an unrelated or fresh contact form (68.8323ms)
+✔ clearing a transferred note before the contact island commits stays cleared (65.4321ms)
+✔ choosing the second existing workflow before React keeps both edited rows and the active selection (55.0791ms)
+✖ one cold Add on the selected second row survives the real Astro leaf exactly once (23.7043ms)
+✖ one cold Remove on the selected second row survives the real Astro leaf exactly once (23.199ms)
+✖ one cold Download starts in the original click, uses the edited values, and does not repeat on hydrate (20.4391ms)
+✖ two identically named cold rows keep their IDs, active edit, focus and text selection through release (27.0853ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 8
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 767.1605
+
+✖ failing tests:
+
+test at tests\astro\worksheet_first_action.test.mjs:98:38
+✖ one cold Add on the selected second row survives the real Astro leaf exactly once (23.7043ms)
+  AssertionError [ERR_ASSERTION]: row structure changes while the leaf is still held
+  
+  2 !== 3
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/worksheet_first_action.test.mjs:103:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\worksheet_first_action.test.mjs:98:38
+✖ one cold Remove on the selected second row survives the real Astro leaf exactly once (23.199ms)
+  AssertionError [ERR_ASSERTION]: row structure changes while the leaf is still held
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/worksheet_first_action.test.mjs:103:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\worksheet_first_action.test.mjs:129:1
+✖ one cold Download starts in the original click, uses the edited values, and does not repeat on hydrate (20.4391ms)
+  AssertionError [ERR_ASSERTION]: native Blob download during the first activation
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/worksheet_first_action.test.mjs:132:51)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\worksheet_first_action.test.mjs:139:1
+✖ two identically named cold rows keep their IDs, active edit, focus and text selection through release (27.0853ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '17' !== '50'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/worksheet_first_action.test.mjs:143:30)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '17',
+    expected: '50',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+EXIT 1

@@ -1,0 +1,23 @@
+# NT-ASTRO-1128 · independent patch review
+
+**Request changes.** Home config passes offline. Pricing fixes the frozen journey’s first Branding activation, not an arbitrary first choice. The worksheet fixes the previously reported late-response race but can still certify a replacement document. No UI or release approval.
+
+Verified `motion-integration` at `6725852be1d5f5a761d16ecd5f57b5129a60dfad`, direct child of `5aabe04b8847ee32ad968f18c78eb1d0e5940217`; original `reference/92e3337` at `92e33375410cece68bb5a7cb776e7bf1292bd0d8`. `round.diff` and the Git diff have the same SHA-256: `050c2d12c40845163661c42a8508a0dcb989be102b079794106ed5f0d39e48e0`. Six files, +367/−25; `git diff --check` clean. All three proposed patches’ additions/deletions are present; the only extra hunk is the four-line built-home regression.
+
+**Worksheet — first-document proof still blocked.** `tests/astro/worksheet_first_browser.py:73–106,118–139` samples navigation timing before capturing a loader. Root commits are recorded, but a commit matching the *first sampled* loader is accepted; network observation starts later. A same-URL replacement between `Page.enable` and the first `Page.getFrameTree` can therefore become its own baseline. The history can still contain one link entry. This is a verifier defect, not evidence of a visitor receiving wrong bytes.
+
+Independent adverse control using the committed `TimedTab`, `Context`, and `NavigationBodies`: initialize the tab with one wrong byte; at `('Page.getFrameTree', 1)` replace the loader and content while retaining URL, frame ID and history, and deliver the actual collector callback:
+
+```python
+p.frame['loaderId'] = 'second'; p.content = BODY
+p.listeners['Page.frameNavigated']({'frame': dict(p.frame)})
+# Run once without, once with: ctx.send(p)  # replacement response only
+```
+
+Both returned `verified=True`: offline cached bytes without the pair; `browser-context response.body` with it. Moving the same event to frame read 2 rejected both. **Require a loader tied to the first committed tab, or return UNVERIFIED for an intervening root commit that cannot be attributed; do not refetch.** The previous `Page.enable` race separately passed: a late good body used the observed response, a wrong byte failed, an unreadable body was UNVERIFIED; the parent revision accepted cached bytes for all three. Stock offline witness suites: **18/18**. No replacement GET or reload was added to the witness.
+
+**Pricing — canonical reselect passes; other first choices still wait.** Original `src/CatalogPages.tsx:118,122–133` calls `select()` even on reselect: category chooses its first service, comparison collapses, history is replaced, not pushed. Executing the original handler confirmed two explicit Branding choices each write once. With the candidate’s actual parser script in a minimal DOM, default Branding wrote `/pricing/?category=branding-design&service=brand-strategy#packages` once; the Complete href remained native and correct. The parent wrote nothing before hydration. But choosing Websites **first**, before React, still left Branding selected, `/pricing/` unchanged and Ctrl-click unconsumed on the **Branding** Complete href. The original Website choice yields `offering=website-design`. This limitation already existed in `5aabe04`; the “all categories” test mounts after category zero (`tests/astro/pricing_cold.test.mjs:219–228`). Test a nondefault first choice with the module held; don’t expose an old tier as the new selection.
+
+`data-pricing-path` is a catalog-generated offer URL, not a general contextual link: all 85 values are `/pricing/?category=…&service=…#packages`. It also changes the 84 optional JSON views and their computed integrity values. Only the initial no-query parser branch reads it (`src/pages/[...path].astro:27–35,55–63`); query arrivals use `pricing-native.ts:36–43`. The native helper retained Toronto and the matching redesign campaign on Website Complete, and retained only Toronto on Branding. No initial-query context loss found.
+
+**Home — offscreen config passes.** Route line 80 now schedules the existing form on load. The config effect and reader match the original. Without an intersection, executing that effect through the installed directives gave one read and the original result in each case: denied → unavailable, mail → ready with email, no mail → ready without email. Parent: zero reads, still checking in all three. This establishes state, not pixel height, gallery raster or cold-JS cost. Those and physical first-input/popup checks remain open. No browser, site build, network, Git mutation or env-file access in this review.

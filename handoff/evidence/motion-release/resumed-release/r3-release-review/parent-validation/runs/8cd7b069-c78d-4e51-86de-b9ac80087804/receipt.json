@@ -1,0 +1,57 @@
+{
+  "scope": "Offline patch validation only, not physical navigation, independent install, final package, speed or release.",
+  "utc": "2026-11-28T13:53:52.910820+00:00",
+  "baseRevision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "mountedBuildUnchanged": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+  "oldProof": "9ec07851249c2276f821e6779ce52eee6cde47003d34af68cfb38c758e94fe37",
+  "patches": {
+    "pricing.patch": "88d2403997f696721183baed3f36420be5d58304df813591185584aeb2812b8b",
+    "request-bound-witness.patch": "278b6708fd445534b1c1cffae60032b3d2dc7a41e8cf8ae5f5fc05fc87c54b23"
+  },
+  "results": {
+    "pricing": {
+      "exit": 0,
+      "logSha256": "ea36787e280e3c3378f021ccb41a15ca81408fe1fe4d33a8a39e926b084b4acf",
+      "tests": 51,
+      "pass": 51,
+      "fail": 0,
+      "skipped": 0,
+      "frozenViews": {
+        "names": 84,
+        "bytes": 1740771,
+        "matched": 84,
+        "sri": 84,
+        "fixtureSHA": "5d1f506f98b60616bbd09f7e376ed38ea745ecc5b3ef8faabb00a6e5e8845f09"
+      }
+    },
+    "worksheet-unit": {
+      "exit": 0,
+      "logSha256": "1d61404e62fb893a39793a23a56258e316a475979003bc763fa9767df75fd3f4",
+      "tests": 26
+    },
+    "worksheet-adverse": {
+      "exit": 0,
+      "logSha256": "bfaad2f52a086b0a24aef707b2b9dd64acb857c03cb93c9515d6842c14a133f4",
+      "accepted": {
+        "driver_fallback": false,
+        "unbound_pair": false,
+        "stop_pair": false,
+        "valid": true
+      }
+    }
+  },
+  "pricingCheckedSourceCount": 35,
+  "worksheetCheckedSourceCount": 5,
+  "unchangedIndependentPricingAssertionHash": "63e498be424f90a581e3deb493a2c38e11deaaba22b3cf9787f3c950b8e6d72e",
+  "normalizedPatchedFiles": {
+    "src/astro/pricing-first.ts": "6e1b47c92576cf8fb0114511e22cabc36f1e81da88ecd9ce07b6e0a6a6b6e5e9",
+    "src/astro/pricing-native.ts": "1b25cc134e8f1738f544b8c91b46099655352c6b0fa7bd8aa7c4b52730adb7f2",
+    "src/astro/pricing-views.server.ts": "ab01cd71cca9afefa1ee83352880d070c06aa5edf6ea67fed9a5b5f1e838af96",
+    "src/pages/[...path].astro": "9a50fdc9c4311b2ea28963761543af422d0199b222cbf9863a4a41a21c7a0c29",
+    "tests/astro/native_popup_channel.py": "ba380632400ee0496b429d001ff98471eb60633c1aa427cfebd7ca414be7960c",
+    "tests/astro/native_popup_witness_test.py": "27c82de62b853457d2023b92aa17b7bf8878fc7f2a465d6e626082b448c86484",
+    "tests/astro/pricing_cold.test.mjs": "3bbb5b3fe525b7c3fa5de39d820ddc5ba61c12e0f4a9a60f2923d2f8267bdf86",
+    "tests/astro/worksheet_first_browser.py": "4fed4ceb036eb9433f321de31b72f5c7fbd346ef947567501efa40b4d3e5535c"
+  },
+  "pass": true
+}

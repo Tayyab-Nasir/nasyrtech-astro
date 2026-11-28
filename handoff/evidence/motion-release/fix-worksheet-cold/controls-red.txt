@@ -1,0 +1,78 @@
+$ node --test --test-concurrency=1 tests/astro/worksheet_first_action.test.mjs
+✔ first cold activation stores actual 50-case work; destination adopts it as editable input before React (266.8887ms)
+✔ hydrate the original controls, keep edits and player/track/disclosure nodes, then use the original second selection (85.8178ms)
+✔ openerless new tab receives only its own actual stored worksheet without localStorage or worksheet text in URL (83.3995ms)
+✔ no-JS copy, worksheet contact link, captions and native film are still present (19.5557ms)
+✔ reject unpublished campaign and invalid market, and never include editor text in the address (28.5064ms)
+✔ wrong, missing, or expired stored notes never populate an unrelated or fresh contact form (66.9826ms)
+✔ clearing a transferred note before the contact island commits stays cleared (65.5201ms)
+✔ choosing the second existing workflow before React keeps both edited rows and the active selection (54.9611ms)
+✖ one cold Add on the selected second row survives the real Astro leaf exactly once (44.8063ms)
+✖ one cold Remove on the selected second row survives the real Astro leaf exactly once (44.5115ms)
+✖ one cold Download starts in the original click, uses the edited values, and does not repeat on hydrate (24.8422ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 8
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2680.1526
+
+✖ failing tests:
+
+test at tests\astro\worksheet_first_action.test.mjs:86:38
+✖ one cold Add on the selected second row survives the real Astro leaf exactly once (44.8063ms)
+  AssertionError [ERR_ASSERTION]: a single enabled activation was applied
+  
+  2 !== 3
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/worksheet_first_action.test.mjs:92:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\worksheet_first_action.test.mjs:86:38
+✖ one cold Remove on the selected second row survives the real Astro leaf exactly once (44.5115ms)
+  AssertionError [ERR_ASSERTION]: a single enabled activation was applied
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/worksheet_first_action.test.mjs:92:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\worksheet_first_action.test.mjs:112:1
+✖ one cold Download starts in the original click, uses the edited values, and does not repeat on hydrate (24.8422ms)
+  AssertionError [ERR_ASSERTION]: native Blob download during the first activation
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/worksheet_first_action.test.mjs:115:51)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+EXIT 1

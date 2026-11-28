@@ -1,0 +1,25 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "tests/astro/preview-preflight.test.mjs"
+  ],
+  "exit": 0,
+  "trackedFilesIndependentlyHashed": 1696,
+  "rawFileBlobMismatches": [],
+  "nodeModulesAbsent": true,
+  "distAbsent": true,
+  "cleanAfterTests": true,
+  "networkOrListenTripwires": 0,
+  "isolatedHome": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\handoff-review\\resumed-release\\clean-handoff\\home",
+  "isolatedTemp": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\handoff-review\\resumed-release\\clean-handoff\\temp",
+  "requiredOfflineControls": {
+    "NPM_CONFIG_OFFLINE": "true",
+    "ASTRO_TELEMETRY_DISABLED": "1",
+    "WRANGLER_SEND_METRICS": "false",
+    "CLOUDFLARE_CF_FETCH_ENABLED": "false",
+    "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV": "false",
+    "NODE_OPTIONS": "--require \"C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/handoff-review/resumed-release/clean-handoff/checkout-6725852/scripts/astro/loopback-only.cjs\" --require \"C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/handoff-review/resumed-release/clean-handoff/no-io.cjs\""
+  },
+  "scope": "Only tracked Node preflight rejection tests, not the full built-site suite, build, browser, listener, runtime or rollback."
+}

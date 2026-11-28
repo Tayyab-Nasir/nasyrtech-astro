@@ -1,0 +1,345 @@
+{
+  "ok": true,
+  "utc": "2026-11-28T05:56:36.838503+00:00",
+  "scope": "Editorial + publication only; not a full migration, interaction, visual or cutover gate. No public GET/POST or protected listener used.",
+  "commit": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+  "parent": "4ca40cc900064cb37c0099019a4a0911023de3d6",
+  "source": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "sealedOriginalPackage": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "oldAstroBuild": "932a241173b8026f7dac9577f9415b5f979073be67785c1e4bdb10d2e3ff28f8",
+  "astroBuild": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+  "astroClientTree": {
+    "count": 762,
+    "sha256": "a2b479e219753dd1f87d0abc2b99ec41e2288dd11afddf876a59dcf48828cd21"
+  },
+  "cleanBuild": true,
+  "matchedGitBlobIds": {
+    "public/images/resources/sports-club-cover.webp": "debacfd4c1c1bcde85b49cada267b0cdc4c57135",
+    "public/downloads/sports-club-website-one-program-test.xlsx": "a76629e8b722a331a39f37f80138effb6a472732",
+    "scripts/verify-seo.mjs": "9d94fa615ea58a74666136be24941bbb27552bcf",
+    "src/InnerPages.tsx": "46641da41557fbad01bdd7629f34529076d3b349",
+    "src/ResourcesPage.tsx": "97ee384978bd875e2bda6768bfab6d86ca884d2b",
+    "src/SportsClubWebsiteArticle.tsx": "ac212c6f5e6da3c8f1472289bd430d682db57d95",
+    "src/routes.ts": "df98247150b06067d0f4593409376eeed0e0cb35"
+  },
+  "astroPrerenderOnlyOneLastmodRow": true,
+  "loopback": {
+    "address": "127.0.0.1:4874",
+    "original": "Read-only HTTP server for sealed current-original public files",
+    "candidate": "Packaged local Wrangler/workerd, isolated scratch state and HOME",
+    "workerdPid": 22416,
+    "launcherPid": 20768,
+    "localOnly": true,
+    "noTunnel": true,
+    "noLiveReload": true,
+    "requests": "GET only",
+    "closed": true
+  },
+  "HTTP200": {
+    "/resources/": {
+      "originalBytes": 69623,
+      "astroBytes": 69060,
+      "originalSHA256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495",
+      "astroSHA256": "56ddf32574993705925fede6d467992c35c4cc0abb8aa63fb166bf7916644600",
+      "byteEqual": false
+    },
+    "/resources/sports-club-website-redesign/": {
+      "originalBytes": 66728,
+      "astroBytes": 66165,
+      "originalSHA256": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+      "astroSHA256": "b14bb2598ad73fe62abc91e4425eb629a7fc7e79f3f047d981fea84fc3dfae7f",
+      "byteEqual": false
+    },
+    "/images/resources/sports-club-cover.webp": {
+      "originalBytes": 83378,
+      "astroBytes": 83378,
+      "originalSHA256": "3a8bac074195401977f86c738c8cc64f93a5b22525972b4316883106586295ab",
+      "astroSHA256": "3a8bac074195401977f86c738c8cc64f93a5b22525972b4316883106586295ab",
+      "byteEqual": true
+    },
+    "/downloads/sports-club-website-one-program-test.xlsx": {
+      "originalBytes": 5475,
+      "astroBytes": 5475,
+      "originalSHA256": "54e7adcbda427c125a1de8d23d6a008d85a9e38738a4f185c8909542ec1438d6",
+      "astroSHA256": "54e7adcbda427c125a1de8d23d6a008d85a9e38738a4f185c8909542ec1438d6",
+      "byteEqual": true
+    },
+    "/sitemap.xml": {
+      "originalBytes": 14231,
+      "astroBytes": 14231,
+      "originalSHA256": "f80aa8b9ff613b3f55118c7ebf2297beb38ae8e8416f88702262282ccc86fe35",
+      "astroSHA256": "f80aa8b9ff613b3f55118c7ebf2297beb38ae8e8416f88702262282ccc86fe35",
+      "byteEqual": true
+    },
+    "/services-sitemap.xml": {
+      "originalBytes": 7457,
+      "astroBytes": 7457,
+      "originalSHA256": "04780c6b3b0c5710460e6bef3802f7227885da61f8b6648b796e4b1f60f60eea",
+      "astroSHA256": "04780c6b3b0c5710460e6bef3802f7227885da61f8b6648b796e4b1f60f60eea",
+      "byteEqual": true
+    },
+    "/service-areas-sitemap.xml": {
+      "originalBytes": 3205,
+      "astroBytes": 3205,
+      "originalSHA256": "7222ff7126f3137311c67ff14814061666e8e4c6b98548aaa33bcc72cba33416",
+      "astroSHA256": "7222ff7126f3137311c67ff14814061666e8e4c6b98548aaa33bcc72cba33416",
+      "byteEqual": true
+    },
+    "/robots.txt": {
+      "originalBytes": 237,
+      "astroBytes": 237,
+      "originalSHA256": "32e5dd6d2770e1fb565f667f8dd5422e01e1ea613129452f326e82e480d6fe68",
+      "astroSHA256": "32e5dd6d2770e1fb565f667f8dd5422e01e1ea613129452f326e82e480d6fe68",
+      "byteEqual": true
+    },
+    "/route-manifest.json": {
+      "originalBytes": 25028,
+      "astroBytes": 25028,
+      "originalSHA256": "b17b8670c68f39f393635b4a675e5285caf9c6fd1c6d75468061652d4589ac16",
+      "astroSHA256": "b17b8670c68f39f393635b4a675e5285caf9c6fd1c6d75468061652d4589ac16",
+      "byteEqual": true
+    }
+  },
+  "semantics": {
+    "/resources/": {
+      "matchingFields": [
+        "animated_words",
+        "body_text",
+        "canonical",
+        "controls",
+        "copy",
+        "credit_labels",
+        "crops",
+        "head_links",
+        "headings",
+        "hidden_copy",
+        "jsonld",
+        "labels",
+        "landmarks",
+        "lang",
+        "links",
+        "media",
+        "meta",
+        "noscript",
+        "screen_reader_copy",
+        "targets",
+        "title",
+        "visible_copy",
+        "visible_headings"
+      ],
+      "matchingSHA256ByField": {
+        "animated_words": "b554a83fad96218e4db60cc14735213d375c5dd462fd103b5b6137583c107d4d",
+        "body_text": "14200abca17e70cf61d010331852b268f33e54fb7ad46df8ef19db61d89001b8",
+        "canonical": "e80f10ca5dd05776ed30d77d65dcf5e0bd3363cd144eeac5eec2fdf14cb8d472",
+        "controls": "5fa21d77e08092a6f51481b26992380bccfd01b89496a89120f55feabd8361f9",
+        "copy": "b0726e716e00d292dfbf976a77e42043301591d0d6aa25879d0d5d0afd406a48",
+        "credit_labels": "b63d82c5181c51aeafef3081a62d3e3ccf3e9efe1e0f6517f509f434f5f0e881",
+        "crops": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "head_links": "75d1c8e292645b2fa99d186ac61daa051ca6e562294fbe4ebc1fbd420ed2365c",
+        "headings": "481a06ad3533540ad80cd6e46f7f20831bb2808ea876474fd49dd63a4320052f",
+        "hidden_copy": "2b8ae26f5e7b9daea275c405dcf537b2b3e121a4f3bd0002139b0c062a4b91d9",
+        "jsonld": "f68a1b231eb881e0797f410459163705e806ccaa9b424d17fa0571caa6eec059",
+        "labels": "b50a98e670c729effc9307fc057e6ecafbc264973f30441451912f42eb3038d9",
+        "landmarks": "c6ff1ec41f9019604cddfb7730829dbf713412fe61fe412948009ec736da2d0c",
+        "lang": "50eac10e7966a04e139902940a2a8e129a4597574c709cb8d01939ace56ff9c3",
+        "links": "cb6cac8fa91c525679321d0388e60333d39e8bf3bc1bad9c62a29ffede39643f",
+        "media": "2f53efad5a2e570d7f17df1fa115bc944c0a5ad566ee2c5361822e87ee2cdd77",
+        "meta": "a085d11a2a30407b77b84f93ddadc1ef4bd9e08dd161a503be38088dae556f53",
+        "noscript": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+        "screen_reader_copy": "8ab69d45f71f09f883cc7534f5cd0ceca194ef3fa9b72e94bd9ab32489638828",
+        "targets": "b08d1e4bb5803c872c141236f28a9e2f07435ed60217a6d10dfac025b180ad90",
+        "title": "ae17ce15bd878369a43a30ff6e5315e45b9833b8b214d723b97fe673fe01f0cc",
+        "visible_copy": "bbbb2107b3a1917db46ca37c1ad78e1bab609f7f1974e37bad25be98a3d94211",
+        "visible_headings": "8a66cda52ce4933e0d6da596b529224a05db4dc12f9dc53f081d64ea2e4276a3"
+      },
+      "normalizedVerbatimTextEqual": true,
+      "fontAndImageHintsEqual": true,
+      "title": [
+        "Business Guides & Resources | NasyrTech"
+      ],
+      "canonical": [
+        "https://www.nasyrtech.com/resources/"
+      ],
+      "h1": [
+        "Good ideas. Put to work."
+      ],
+      "listing": [
+        {
+          "attrs": {
+            "href": "/resources/sports-club-website-redesign/"
+          },
+          "text": "Sports club website redesign checklist",
+          "descendant_text": "Sports club website redesign checklist",
+          "hidden": false
+        }
+      ]
+    },
+    "/resources/sports-club-website-redesign/": {
+      "matchingFields": [
+        "animated_words",
+        "body_text",
+        "canonical",
+        "controls",
+        "copy",
+        "credit_labels",
+        "crops",
+        "head_links",
+        "headings",
+        "hidden_copy",
+        "jsonld",
+        "labels",
+        "landmarks",
+        "lang",
+        "links",
+        "media",
+        "meta",
+        "noscript",
+        "screen_reader_copy",
+        "targets",
+        "title",
+        "visible_copy",
+        "visible_headings"
+      ],
+      "matchingSHA256ByField": {
+        "animated_words": "f7437c71c824615b8a78dc9c87e897d96ddf9233b35ed05fb39d2f9be1a3bff9",
+        "body_text": "38c561d7039eccea15253a87b5cac96de3e35f81abd38231077ed084bd293b44",
+        "canonical": "c4369f315d3e4ea112dac8e93588de4256a05429f4843892cdd1a91578964e98",
+        "controls": "5fa21d77e08092a6f51481b26992380bccfd01b89496a89120f55feabd8361f9",
+        "copy": "7056dc0d77195bab212b398746439adca5a5f56bd3b90a2dc86a84aa72d5e216",
+        "credit_labels": "b63d82c5181c51aeafef3081a62d3e3ccf3e9efe1e0f6517f509f434f5f0e881",
+        "crops": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "head_links": "2a0345481c011b35c8fb963c7c445491a9e70ea77c8ed9ca7dba8cd6bff306d0",
+        "headings": "12ce5a8acef2819424236e85c2c557a979d46f620ac4e8b358d20335587bd111",
+        "hidden_copy": "3d8b36e7c9f1db483419a13dab0a40ab32ba3d8cd7c8aea6bd061534ff7a63bf",
+        "jsonld": "4b4b9a56c4df74c0130db68dc09d8a1159123656bbcbbfceaccbb15ae7341eef",
+        "labels": "59c57a6b1f109b1e1c22e491b1349777084b36f5ea1e946a36fa68f1e1373f45",
+        "landmarks": "e7632e71e10adbbe3a6aaecee7b25f65c2e0297a7a4a93280d1fce87f328b788",
+        "lang": "50eac10e7966a04e139902940a2a8e129a4597574c709cb8d01939ace56ff9c3",
+        "links": "f471a13ee13b72efa966422b464c3c5501fcd1fe84ff362e4acd61fa4b8e6c28",
+        "media": "db22efff5a73396ceff4f1ba5bef3ac4e7481126838b1fd8474837edac77c602",
+        "meta": "fc77d4ab895eecc431f144395af7af5637a303894c8159d567c7eaeef151e769",
+        "noscript": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+        "screen_reader_copy": "21f8110f31ee4dd987c7521123216b687c8aabb985b66d4e593cd781eead1b67",
+        "targets": "c34a4a1965f58e3ef49846f661089f3f588f57db6fc4bbab9456629490f1eb9f",
+        "title": "19847b3ab9830c2916a7c3787d8cdba7c24382d7c611c6fdd6696b6907e54fa5",
+        "visible_copy": "a9b20f841d38e0bd5abd96445dc3614d0dd2fba9c051f40f0cb412ebb1aee7c4",
+        "visible_headings": "b3c8fe08837dd1accf80763c683d944d72fab52e0186239d077c1741245c21fc"
+      },
+      "normalizedVerbatimTextEqual": true,
+      "fontAndImageHintsEqual": true,
+      "title": [
+        "Sports Club Website Redesign Checklist | NasyrTech"
+      ],
+      "canonical": [
+        "https://www.nasyrtech.com/resources/sports-club-website-redesign/"
+      ],
+      "h1": [
+        "Sports club website redesign checklist"
+      ],
+      "articleBytes": 4706,
+      "articleSha256": "fc1e13d77a3ba5487b1d1eb51edb264ff2d89d57354a170afa630feb1636e91d",
+      "allArticleTextNodesSha256": "53ec6f483f43e00d6c09eb40b1ead67dfdf06c761880362e968d685d7a63a9b4",
+      "textNodes": 39,
+      "articleSchema": {
+        "@type": "Article",
+        "headline": "Sports club website redesign checklist",
+        "description": "Plan a sports club website redesign around registration, schedules, sponsor pages, accessible forms and a CMS your volunteers can manage.",
+        "image": "https://www.nasyrtech.com/images/resources/sports-club-cover.webp",
+        "datePublished": "2026-11-28",
+        "dateModified": "2026-11-28",
+        "author": {
+          "@id": "https://www.nasyrtech.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://www.nasyrtech.com/#organization"
+        },
+        "mainEntityOfPage": "https://www.nasyrtech.com/resources/sports-club-website-redesign/"
+      },
+      "date": {
+        "attribute": "2026-11-28",
+        "display": "November 28, 2026"
+      },
+      "articleLinks": [
+        {
+          "href": "/",
+          "label": "Home",
+          "download": false
+        },
+        {
+          "href": "/resources/",
+          "label": "Resources",
+          "download": false
+        },
+        {
+          "href": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "label": "W3C guidance for form labels",
+          "download": false
+        },
+        {
+          "href": "/resources/website-redesign-handover/",
+          "label": "website redesign handover checklist",
+          "download": false
+        },
+        {
+          "href": "https://developers.google.com/search/docs/crawling-indexing/301-redirects",
+          "label": "Google\u2019s redirects guidance",
+          "download": false
+        },
+        {
+          "href": "/downloads/sports-club-website-one-program-test.xlsx",
+          "label": "Download the editable one-program test worksheet (Excel)",
+          "download": true
+        },
+        {
+          "href": "/services/website-design/",
+          "label": "Explore website design",
+          "download": false
+        },
+        {
+          "href": "/contact/",
+          "label": "discuss your club\u2019s website with NasyrTech",
+          "download": false
+        }
+      ],
+      "cover": {
+        "src": "/images/resources/sports-club-cover.webp",
+        "alt": "A volunteer checks a phone beside a folded jersey and a fixture sheet at an indoor sports club",
+        "width": "1440",
+        "height": "960",
+        "decoding": "async"
+      }
+    }
+  },
+  "fixture": {
+    "old": 177,
+    "new": 178,
+    "added": [
+      "/resources/sports-club-website-redesign/"
+    ],
+    "removed": [],
+    "priorOrderPreserved": true,
+    "allPublicationFilesByteEqual": true,
+    "articleLastmod": "2026-11-28"
+  },
+  "priorAstroClient": {
+    "fromCount": 759,
+    "toCount": 762,
+    "unchangedExistingBytes": 756,
+    "added": [
+      "downloads/sports-club-website-one-program-test.xlsx",
+      "images/resources/sports-club-cover.webp",
+      "resources/sports-club-website-redesign/index.html"
+    ],
+    "removed": [],
+    "modified": [
+      "resources/index.html",
+      "route-manifest.json",
+      "sitemap.xml"
+    ]
+  },
+  "worker": {
+    "trackedEntryUnchanged": true,
+    "packagedSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+    "onlyBundleDelta": "One sports-club row from the shared route table."
+  }
+}

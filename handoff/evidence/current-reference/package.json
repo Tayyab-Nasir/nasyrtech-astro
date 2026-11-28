@@ -1,0 +1,20 @@
+{
+  "all_files_os_read_only": true,
+  "bytes": 192872197,
+  "canonical_pages": 178,
+  "client_file_count": 770,
+  "client_html_files": 179,
+  "config_sha256": "cbb2695d273ab1a1ae721df98c5a38245055c338dd8734763c50fe4c36a1896a",
+  "dependency_receipt": "source-dependencies.json",
+  "file_count": 802,
+  "free_bytes_after_seal": 8895750144,
+  "homepage_sha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+  "identity_algorithm": "SHA-256 of ASCII lines path_sha256 SP decimal_file_size SP file_sha256 LF, sorted lexicographically by path_sha256; paths UTF-8 with / relative to dist; all regular files incl private server and release metadata, no symlinks",
+  "no_build_stubs": true,
+  "package_sha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "private_server_entry_sha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004",
+  "server_file_count": 8,
+  "source_commit": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "stash_dist": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\reference\\92e3337\\.sites-runtime\\reference-qa\\stash\\71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5\\dist",
+  "visitor_assets": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\reference\\92e3337\\.sites-runtime\\reference-qa\\stash\\71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5\\dist\\client"
+}

@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "scope": "Editorial field and claim check only; not an interactive test or whole-site certification. No network.",
+  "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "comparisonBuild": "932a241173b8026f7dac9577f9415b5f979073be67785c1e4bdb10d2e3ff28f8",
+  "comparisonRevision": "7c330cf4aa8edb06b6a9db9231e133492d338c42",
+  "sheetSha256": "99ebf171274c67bee0b405bd03c6a580b892d433b14bf41d71417abd0f5639b0",
+  "proposals": 9,
+  "distinctPages": 7,
+  "rowPageChecks": 10,
+  "checks": [
+    {
+      "id": "W1",
+      "path": "/services/website-design/",
+      "originalAndCanonicalMatch": true,
+      "proposedAbsentFromComparisonField": true,
+      "snapshotSha256": "2ee4af1065d473f95f419bf854fb8180b1efe59b1e251baa98e1de838625f28b",
+      "astroHtmlSha256": "e8328dd45453cdb97275020997885b7e5212e74a2779fa9fc9fd7de5f91f6e6f"
+    },
+    {
+      "id": "P1",
+      "path": "/pricing/",
+      "originalAndCanonicalMatch": true,
+      "proposedAbsentFromComparisonField": true,
+      "snapshotSha256": "49f9ba5863c1ab42bd0bc9fe2cb3eb9cde4c6ef6e8f228d65e9bdfff79e148f2",
+      "astroHtmlSha256": "3dccac3a92e13278379832b335e08fd8a9911dd5407bf1f97dcd87bb65c9dbfb"
+    },
+    {
+      "id": "Q1",
+      "path": "/services/website-design/",
+      "originalAndCanonicalMatch": true,
+      "proposedAbsentFromComparisonField": true,
+      "snapshotSha256": "2ee4af1065d473f95f419bf854fb8180b1efe59b1e251baa98e1de838625f28b",
+      "astroHtmlSha256": "e8328dd45453cdb97275020997885b7e5212e74a2779fa9fc9fd7de5f91f6e6f"
+    },
+    {
+      "id": "R1",
+      "path": "/resources/website-enquiry-handoff/",
+      "originalAndCanonicalMatch": true,
+      "proposedAbsentFromComparisonField": true,
+      "snapshotSha256": "6ba670bca6a355f42c3c7f568d90cd8fe96c44e2a570e01c59ca10c1f03a8e2d",
+      "astroHtmlSha256": "01d5d042c59a15f3377dd02bafc9bf0e5b8ca67fba012c9a5eae00c6ac0fb253"
+    },
+    {
+      "id": "C1",
+      "path": "/case-studies/cdrc/",
+      "originalAndCanonicalMatch": true,
+      "proposedAbsentFromComparisonField": true,
+      "snapshotSha256": "0e4125b75e2205b66c42828caf69b3fc7f3240f28200758b50b521b960cdfe0c",
+      "astroHtmlSha256": "dd67b638424b3b01c02ceac62da33f1b83c372c2d13db85e6c6b2d3b4e36f00f"
+    },
+    {
+      "id": "A1",
+      "path": "/services/workflow-automation/",
+      "originalAndCanonicalMatch": true,
+      "proposedAbsentFromComparisonField": true,
+      "snapshotSha256": "9f62901ed0571701cee293f6ee72c08939b8aa421b598a6df6e15a70e2382445",
+      "astroHtmlSha256": "589b8508320d604e521876a1c422027f5141b06b3644976a194159f0969bcf64"
+    },
+    {
+      "id": "H1",
+      "path": "/",
+      "originalAndCanonicalMatch": true,
+      "proposedAbsentFromComparisonField": true,
+      "snapshotSha256": "b7a0412cb6ed2563955156eba94179e9005477b87cb448c5f8f32b65d8787d81",
+      "astroHtmlSha256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+    },
+    {
+      "id": "E1",
+      "path": "/contact/",
+      "originalAndCanonicalMatch": true,
+      "proposedAbsentFromComparisonField": true,
+      "snapshotSha256": "6ef8983ba465fadb1f624c1d53a23d3d4a1b8a87ba2f4b19d29830b6f92cef39",
+      "astroHtmlSha256": "dfef5222122dd4010e3ac6650138a9550fdc1755978c080867de93bca1d1736a"
+    },
+    {
+      "id": "E1",
+      "path": "/",
+      "originalAndCanonicalMatch": true,
+      "proposedAbsentFromComparisonField": true,
+      "snapshotSha256": "b7a0412cb6ed2563955156eba94179e9005477b87cb448c5f8f32b65d8787d81",
+      "astroHtmlSha256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+    },
+    {
+      "id": "M1",
+      "path": "/case-studies/cdrc/",
+      "originalAndCanonicalMatch": true,
+      "proposedAbsentFromComparisonField": true,
+      "snapshotSha256": "0e4125b75e2205b66c42828caf69b3fc7f3240f28200758b50b521b960cdfe0c",
+      "astroHtmlSha256": "dd67b638424b3b01c02ceac62da33f1b83c372c2d13db85e6c6b2d3b4e36f00f"
+    }
+  ],
+  "negativeControls": [
+    {
+      "id": "W1",
+      "expectedRejection": "W1: proposed amount differs from inventory"
+    },
+    {
+      "id": "H1",
+      "expectedRejection": "H1: original not in tracked source"
+    },
+    {
+      "id": "E1",
+      "expectedRejection": "E1: canonical page"
+    }
+  ],
+  "checkedAtUTC": "2026-11-28T06:06:24.758105+00:00"
+}

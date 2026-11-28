@@ -1,0 +1,57 @@
+---
+import type { Page } from '../routes';
+import { headFor, jsonLD, noscriptCSS } from '../../scripts/prerender.mjs';
+import { renderSourceRoute } from '../astro/StaticRoute';
+import { needsProjectLinkContext } from '../astro/project-navigation';
+import { contextAsset } from '../../scripts/astro/context-asset.mjs';
+import { uiPrelude } from '../../scripts/astro/ui-prelude.mjs';
+import baseCSS from '../astro/common.css?url';
+import innerCSS from '../astro/inner.css?url';
+import assistantStyle from '../assistant-panel.css?url';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+interface Props { page: Page }
+const {page} = Astro.props;
+const head = headFor(page);
+const earlyControls = ['home','about','services','service','offering','specialty','portfolio','case','contact'].includes(page.kind) ? await uiPrelude('cold-buttons') : '';
+const earlyPrivacy = page.kind === 'privacy' ? await uiPrelude('privacy-start') : '';
+const earlyWorksheet = page.path === '/services/workflow-automation/' || page.kind === 'contact' ? await uiPrelude('worksheet-start') : '';
+const earlyAtlas = page.kind === 'service-areas' ? await uiPrelude('atlas-start') : '';
+const nativeLinks = needsProjectLinkContext(page.path) ? `/assets/${(await contextAsset()).name}` : undefined;
+const { body, early } = renderSourceRoute(page, (await Astro.slots.render('default')) ?? '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <Fragment set:html={early} />
+    <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" />
+    <meta name="theme-color" content="#fcfcfa" />
+    <title>{head.title}</title>
+    <meta name="description" content={head.description} />
+    <link rel="canonical" href={head.canonical} />
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="NasyrTech" />
+    {['url','image','image:alt'].map(key => <meta property={`og:${key}`} content={head.social[key]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    {['title','description'].map(key => <meta property={`og:${key}`} content={head.social[key]} />)}
+    {Object.entries({...head.twitter,...head.verification}).map(([name,content]) => <meta name={name} content={content} />)}
+    {head.noindex && <meta name="robots" content="noindex,follow" />}
+    {head.schemas.map(schema => <script type="application/ld+json" is:inline set:html={jsonLD(schema)} />)}
+    <link rel="stylesheet" href={baseCSS} />
+    {page.kind !== 'home' && <link rel="stylesheet" href={innerCSS} />}
+    <link rel="preload" as="font" href={archivo} type="font/woff2" crossorigin />
+    {nativeLinks && <script is:inline data-project-link-context src={nativeLinks}></script>}
+    {earlyControls && <script is:inline set:html={earlyControls} />}
+    {earlyWorksheet && <script is:inline set:html={earlyWorksheet} />}
+  </head>
+  <body data-page-kind={page.kind} data-page-index={page.index} data-assistant-style={assistantStyle}>
+    <div id="root" set:html={body} />
+    {earlyPrivacy && <script is:inline set:html={earlyPrivacy} />}
+    {earlyAtlas && <script is:inline set:html={earlyAtlas} />}
+    <noscript><style is:inline set:html={noscriptCSS} /></noscript>
+    <script>
+      import '../astro/runtime/boot';
+    </script>
+  </body>
+</html>

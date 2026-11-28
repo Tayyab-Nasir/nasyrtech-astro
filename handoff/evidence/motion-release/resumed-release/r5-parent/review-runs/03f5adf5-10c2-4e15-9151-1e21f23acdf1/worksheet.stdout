@@ -1,0 +1,249 @@
+{
+ "scope": "offline fixtures only",
+ "manifestSHA256": "a7c2ae72393df1033f0e5613f8e74dfa06de7c601fbc817b7a8be64d44b6925a",
+ "auditDeniedAttempts": [],
+ "passed": 6,
+ "total": 7,
+ "rows": [
+  {
+   "case": "short body; detach error",
+   "expected": {
+    "state": "UNVERIFIED",
+    "rowSha": null,
+    "diagnosticSha": null,
+    "firstResponseVerified": false,
+    "accepted": false,
+    "sourceVerified": true,
+    "noteEditObserved": true
+   },
+   "observed": {
+    "state": "UNVERIFIED",
+    "rowSha": null,
+    "diagnosticSha": null,
+    "firstResponseVerified": false,
+    "accepted": false,
+    "sourceVerified": true,
+    "noteEditObserved": true
+   },
+   "match": true,
+   "atAwait": {
+    "fired": true,
+    "tabSessionAlreadyDetached": true,
+    "hasProvisionalDigest": false
+   },
+   "closed": false,
+   "reasons": [
+    "detach_failed"
+   ],
+   "historyEntries": 1,
+   "sameEntry": true,
+   "unchangedURL": true,
+   "serializedRowSHA256": "fe8eb5cf80f13d3b639d5551fd968e1a700a9e0317b94847ea950fcaa28a1233"
+  },
+  {
+   "case": "late main-frame pair",
+   "expected": {
+    "state": "UNVERIFIED",
+    "rowSha": null,
+    "diagnosticSha": null,
+    "firstResponseVerified": false,
+    "accepted": false,
+    "sourceVerified": true,
+    "noteEditObserved": true
+   },
+   "observed": {
+    "state": "UNVERIFIED",
+    "rowSha": null,
+    "diagnosticSha": null,
+    "firstResponseVerified": false,
+    "accepted": false,
+    "sourceVerified": true,
+    "noteEditObserved": true
+   },
+   "match": true,
+   "atAwait": {
+    "fired": true,
+    "tabSessionAlreadyDetached": true,
+    "hasProvisionalDigest": false
+   },
+   "closed": true,
+   "reasons": [
+    "late_navigation_conflict"
+   ],
+   "historyEntries": 1,
+   "sameEntry": true,
+   "unchangedURL": true,
+   "serializedRowSHA256": "ed689f1496956b60bb0ad544d20bf871a0ffddd5fd2c07bdfd9396736d502773"
+  },
+  {
+   "case": "late worksheet error",
+   "expected": {
+    "state": "UNVERIFIED",
+    "rowSha": null,
+    "diagnosticSha": null,
+    "firstResponseVerified": false,
+    "accepted": false,
+    "sourceVerified": true,
+    "noteEditObserved": true
+   },
+   "observed": {
+    "state": "UNVERIFIED",
+    "rowSha": null,
+    "diagnosticSha": null,
+    "firstResponseVerified": false,
+    "accepted": false,
+    "sourceVerified": true,
+    "noteEditObserved": true
+   },
+   "match": true,
+   "atAwait": {
+    "fired": true,
+    "tabSessionAlreadyDetached": true,
+    "hasProvisionalDigest": false
+   },
+   "closed": true,
+   "reasons": [
+    "worksheet_errors"
+   ],
+   "historyEntries": 1,
+   "sameEntry": true,
+   "unchangedURL": true,
+   "serializedRowSHA256": "77cab5bec912b3edd4b3f303a4d64c3015ec426f46ac4209e440da8ac080790f"
+  },
+  {
+   "case": "same-URL history change before last history read",
+   "expected": {
+    "state": "UNVERIFIED",
+    "rowSha": null,
+    "diagnosticSha": null,
+    "firstResponseVerified": false,
+    "accepted": false,
+    "sourceVerified": true,
+    "noteEditObserved": true
+   },
+   "observed": {
+    "state": "UNVERIFIED",
+    "rowSha": null,
+    "diagnosticSha": null,
+    "firstResponseVerified": false,
+    "accepted": false,
+    "sourceVerified": true,
+    "noteEditObserved": true
+   },
+   "match": true,
+   "atAwait": {
+    "fired": true,
+    "tabSessionAlreadyDetached": true,
+    "hasProvisionalDigest": false
+   },
+   "closed": true,
+   "reasons": [
+    "observation_incomplete",
+    "worksheet_observation_failed"
+   ],
+   "historyEntries": 2,
+   "sameEntry": false,
+   "unchangedURL": true,
+   "serializedRowSHA256": "a874c76296720d537c8dfb19da86f41a8e592a7c55ee547dab82a3c222ec13e4"
+  },
+  {
+   "case": "same-URL history change",
+   "expected": {
+    "state": "UNVERIFIED",
+    "rowSha": null,
+    "diagnosticSha": null,
+    "firstResponseVerified": false,
+    "accepted": false,
+    "sourceVerified": true,
+    "noteEditObserved": true
+   },
+   "observed": {
+    "state": "VERIFIED",
+    "rowSha": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+    "diagnosticSha": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+    "firstResponseVerified": true,
+    "accepted": true,
+    "sourceVerified": true,
+    "noteEditObserved": true
+   },
+   "match": false,
+   "atAwait": {
+    "fired": true,
+    "tabSessionAlreadyDetached": true,
+    "hasProvisionalDigest": false
+   },
+   "closed": true,
+   "reasons": [],
+   "historyEntries": 2,
+   "sameEntry": false,
+   "unchangedURL": true,
+   "serializedRowSHA256": "a74c28240488c02c25926e96d3aebb496adfefe7bc747893d4dcadf1e9463385"
+  },
+  {
+   "case": "source absent; note retained",
+   "expected": {
+    "state": "VERIFIED",
+    "rowSha": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+    "diagnosticSha": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+    "firstResponseVerified": true,
+    "accepted": false,
+    "sourceVerified": false,
+    "noteEditObserved": true
+   },
+   "observed": {
+    "state": "VERIFIED",
+    "rowSha": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+    "diagnosticSha": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+    "firstResponseVerified": true,
+    "accepted": false,
+    "sourceVerified": false,
+    "noteEditObserved": true
+   },
+   "match": true,
+   "atAwait": {
+    "fired": true,
+    "tabSessionAlreadyDetached": true,
+    "hasProvisionalDigest": false
+   },
+   "closed": true,
+   "reasons": [],
+   "historyEntries": 1,
+   "sameEntry": true,
+   "unchangedURL": true,
+   "serializedRowSHA256": "39e17256071bba65d28633ab97365b73b9e384c55f6b03229971954aef007181"
+  },
+  {
+   "case": "source verified; note absent",
+   "expected": {
+    "state": "VERIFIED",
+    "rowSha": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+    "diagnosticSha": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+    "firstResponseVerified": true,
+    "accepted": false,
+    "sourceVerified": true,
+    "noteEditObserved": false
+   },
+   "observed": {
+    "state": "VERIFIED",
+    "rowSha": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+    "diagnosticSha": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+    "firstResponseVerified": true,
+    "accepted": false,
+    "sourceVerified": true,
+    "noteEditObserved": false
+   },
+   "match": true,
+   "atAwait": {
+    "fired": true,
+    "tabSessionAlreadyDetached": true,
+    "hasProvisionalDigest": false
+   },
+   "closed": true,
+   "reasons": [],
+   "historyEntries": 1,
+   "sameEntry": true,
+   "unchangedURL": true,
+   "serializedRowSHA256": "202f47f881ccfa2a78823610166ba52317d08b3a028e4a2f4a3158150d3a7fd2"
+  }
+ ]
+}

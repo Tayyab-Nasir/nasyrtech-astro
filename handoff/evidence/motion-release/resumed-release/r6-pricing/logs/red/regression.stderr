@@ -1,0 +1,321 @@
+A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  <PricingIsland>
+    <ScopedMotion>
+      <PricingConfigurator initialSlug={undefined}>
+        <section className="section pr..." id="packages" aria-labelledby="packages-t...">
+          <div>
+          <div>
+          <div id="pricing-se..." role="tabpanel" aria-labelledby="pricing-ca...">
+            <div className="pricing-se...">
+              <span>
+              <a
+                className="text-link"
++               href="/services/branding-design/"
+-               href="/services/branding-design/?market=toronto"
+              >
+            <div>
+            <div suppressHydrationWarning={true} role="tabpanel" id="pricing-pl..." aria-labelledby="pricing-se...">
+              <motion.div initial={false} animate={{opacity:1,y:0}} transition={{duration:0.3}}>
+                <div style={{opacity:1, ...}} ref={function}>
+                  <div className="pricing-se...">
+                    <div>
+                    <p>
+                    <a
+                      className="text-link"
++                     href="/services/brand-strategy/"
+-                     href="/services/brand-strategy/?market=toronto"
+                    >
+                  <div className="pricing-pl...">
+                    <motion.article className="pricing-pl..." whileHover={undefined} transition={{type:"spring", ...}}>
+                      <article className="pricing-pl..." style={{}} ref={function}>
+                        <div>
+                        <h4>
+                        <p>
+                        <div>
+                        <div>
+                        <ul>
+                        <PhysicsLink className="pill-butto..." href={"/contact..."}>
+                          <motion.a style={{x:{...},y:{...}}} onPointerMove={function onPointerMove} ...>
+                            <a
+                              onPointerMove={function onPointerMove}
+                              onPointerLeave={function reset}
+                              onPointerCancel={function reset}
+                              onBlur={function reset}
+                              className="pill-button dark"
++                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Focused#projec..."}
+-                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Focused&market..."}
+                              style={{transform:"none"}}
+                              ref={function}
+                            >
+                        ...
+                    <motion.article className="pricing-pl..." whileHover={undefined} transition={{type:"spring", ...}}>
+                      <article className="pricing-pl..." style={{}} ref={function}>
+                        <div>
+                        <h4>
+                        <p>
+                        <div>
+                        <div>
+                        <ul>
+                        <PhysicsLink className="pill-butto..." href={"/contact..."}>
+                          <motion.a style={{x:{...},y:{...}}} onPointerMove={function onPointerMove} ...>
+                            <a
+                              onPointerMove={function onPointerMove}
+                              onPointerLeave={function reset}
+                              onPointerCancel={function reset}
+                              onBlur={function reset}
+                              className="pill-button light"
++                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Complete#proje..."}
+-                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Complete&marke..."}
+                              style={{transform:"none"}}
+                              ref={function}
+                            >
+                        ...
+                    <motion.article className="pricing-pl..." whileHover={undefined} transition={{type:"spring", ...}}>
+                      <article className="pricing-pl..." style={{}} ref={function}>
+                        <div>
+                        <h4>
+                        <p>
+                        <div>
+                        <div>
+                        <ul>
+                        <PhysicsLink className="pill-butto..." href={"/contact..."}>
+                          <motion.a style={{x:{...},y:{...}}} onPointerMove={function onPointerMove} ...>
+                            <a
+                              onPointerMove={function onPointerMove}
+                              onPointerLeave={function reset}
+                              onPointerCancel={function reset}
+                              onBlur={function reset}
+                              className="pill-button dark"
++                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Connected#proj..."}
+-                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Connected&mark..."}
+                              style={{transform:"none"}}
+                              ref={function}
+                            >
+                        ...
+              ...
+
+A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  <PricingIsland>
+    <ScopedMotion>
+      <PricingConfigurator initialSlug={undefined}>
+        <section className="section pr..." id="packages" aria-labelledby="packages-t...">
+          <div>
+          <div>
+          <div id="pricing-se..." role="tabpanel" aria-labelledby="pricing-ca...">
+            <div className="pricing-se...">
+              <span>
+              <a
+                className="text-link"
++               href="/services/branding-design/"
+-               href="/services/branding-design/?market=toronto"
+              >
+            <div>
+            <div suppressHydrationWarning={true} role="tabpanel" id="pricing-pl..." aria-labelledby="pricing-se...">
+              <motion.div initial={false} animate={{opacity:1,y:0}} transition={{duration:0.3}}>
+                <div style={{opacity:1, ...}} ref={function}>
+                  <div className="pricing-se...">
+                    <div>
+                    <p>
+                    <a
+                      className="text-link"
++                     href="/services/brand-strategy/"
+-                     href="/services/brand-strategy/?market=toronto"
+                    >
+                  <div className="pricing-pl...">
+                    <motion.article className="pricing-pl..." whileHover={undefined} transition={{type:"spring", ...}}>
+                      <article className="pricing-pl..." style={{}} ref={function}>
+                        <div>
+                        <h4>
+                        <p>
+                        <div>
+                        <div>
+                        <ul>
+                        <PhysicsLink className="pill-butto..." href={"/contact..."}>
+                          <motion.a style={{x:{...},y:{...}}} onPointerMove={function onPointerMove} ...>
+                            <a
+                              onPointerMove={function onPointerMove}
+                              onPointerLeave={function reset}
+                              onPointerCancel={function reset}
+                              onBlur={function reset}
+                              className="pill-button dark"
++                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Focused#projec..."}
+-                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Focused&market..."}
+                              style={{transform:"none"}}
+                              ref={function}
+                            >
+                        ...
+                    <motion.article className="pricing-pl..." whileHover={undefined} transition={{type:"spring", ...}}>
+                      <article className="pricing-pl..." style={{}} ref={function}>
+                        <div>
+                        <h4>
+                        <p>
+                        <div>
+                        <div>
+                        <ul>
+                        <PhysicsLink className="pill-butto..." href={"/contact..."}>
+                          <motion.a style={{x:{...},y:{...}}} onPointerMove={function onPointerMove} ...>
+                            <a
+                              onPointerMove={function onPointerMove}
+                              onPointerLeave={function reset}
+                              onPointerCancel={function reset}
+                              onBlur={function reset}
+                              className="pill-button light"
++                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Complete#proje..."}
+-                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Complete&marke..."}
+                              style={{transform:"none"}}
+                              ref={function}
+                            >
+                        ...
+                    <motion.article className="pricing-pl..." whileHover={undefined} transition={{type:"spring", ...}}>
+                      <article className="pricing-pl..." style={{}} ref={function}>
+                        <div>
+                        <h4>
+                        <p>
+                        <div>
+                        <div>
+                        <ul>
+                        <PhysicsLink className="pill-butto..." href={"/contact..."}>
+                          <motion.a style={{x:{...},y:{...}}} onPointerMove={function onPointerMove} ...>
+                            <a
+                              onPointerMove={function onPointerMove}
+                              onPointerLeave={function reset}
+                              onPointerCancel={function reset}
+                              onBlur={function reset}
+                              className="pill-button dark"
++                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Connected#proj..."}
+-                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Connected&mark..."}
+                              style={{transform:"none"}}
+                              ref={function}
+                            >
+                        ...
+              ...
+
+A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  <PricingIsland>
+    <ScopedMotion>
+      <PricingConfigurator initialSlug={undefined}>
+        <section className="section pr..." id="packages" aria-labelledby="packages-t...">
+          <div>
+          <div>
+          <div id="pricing-se..." role="tabpanel" aria-labelledby="pricing-ca...">
+            <div className="pricing-se...">
+              <span>
+              <a
+                className="text-link"
++               href="/services/branding-design/"
+-               href="/services/branding-design/?market=toronto"
+              >
+            <div>
+            <div suppressHydrationWarning={true} role="tabpanel" id="pricing-pl..." aria-labelledby="pricing-se...">
+              <motion.div initial={false} animate={{opacity:1,y:0}} transition={{duration:0.3}}>
+                <div style={{opacity:1, ...}} ref={function}>
+                  <div className="pricing-se...">
+                    <div>
+                    <p>
+                    <a
+                      className="text-link"
++                     href="/services/brand-strategy/"
+-                     href="/services/brand-strategy/?market=toronto"
+                    >
+                  <div className="pricing-pl...">
+                    <motion.article className="pricing-pl..." whileHover={undefined} transition={{type:"spring", ...}}>
+                      <article className="pricing-pl..." style={{}} ref={function}>
+                        <div>
+                        <h4>
+                        <p>
+                        <div>
+                        <div>
+                        <ul>
+                        <PhysicsLink className="pill-butto..." href={"/contact..."}>
+                          <motion.a style={{x:{...},y:{...}}} onPointerMove={function onPointerMove} ...>
+                            <a
+                              onPointerMove={function onPointerMove}
+                              onPointerLeave={function reset}
+                              onPointerCancel={function reset}
+                              onBlur={function reset}
+                              className="pill-button dark"
++                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Focused#projec..."}
+-                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Focused&market..."}
+                              style={{transform:"none"}}
+                              ref={function}
+                            >
+                        ...
+                    <motion.article className="pricing-pl..." whileHover={undefined} transition={{type:"spring", ...}}>
+                      <article className="pricing-pl..." style={{}} ref={function}>
+                        <div>
+                        <h4>
+                        <p>
+                        <div>
+                        <div>
+                        <ul>
+                        <PhysicsLink className="pill-butto..." href={"/contact..."}>
+                          <motion.a style={{x:{...},y:{...}}} onPointerMove={function onPointerMove} ...>
+                            <a
+                              onPointerMove={function onPointerMove}
+                              onPointerLeave={function reset}
+                              onPointerCancel={function reset}
+                              onBlur={function reset}
+                              className="pill-button light"
++                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Complete#proje..."}
+-                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Complete&marke..."}
+                              style={{transform:"none"}}
+                              ref={function}
+                            >
+                        ...
+                    <motion.article className="pricing-pl..." whileHover={undefined} transition={{type:"spring", ...}}>
+                      <article className="pricing-pl..." style={{}} ref={function}>
+                        <div>
+                        <h4>
+                        <p>
+                        <div>
+                        <div>
+                        <ul>
+                        <PhysicsLink className="pill-butto..." href={"/contact..."}>
+                          <motion.a style={{x:{...},y:{...}}} onPointerMove={function onPointerMove} ...>
+                            <a
+                              onPointerMove={function onPointerMove}
+                              onPointerLeave={function reset}
+                              onPointerCancel={function reset}
+                              onBlur={function reset}
+                              className="pill-button dark"
++                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Connected#proj..."}
+-                             href={"/contact/?service=branding-design&offering=brand-strategy&package=Connected&mark..."}
+                              style={{transform:"none"}}
+                              ref={function}
+                            >
+                        ...
+              ...
+

@@ -1,0 +1,121 @@
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+✔ cold website category Enter before even the directive starts survives React commit (252.1768ms)
+✔ cold primary pointer on service tab while the directive loader is held (104.7331ms)
+✔ a cold activation follows its control if the SSR nodes are replaced at handoff (97.6231ms)
+✔ cold comparison Space expands exactly once and next live activation collapses (113.2268ms)
+✔ cold roving tab key selects the next category and keeps keyboard focus (148.6157ms)
+✔ cold Tab, modified keys, nonprimary clicks and native package links are not consumed (90.0479ms)
+✔ verbatim left pricing section boundary (51.6774ms)
+✔ verbatim right pricing section boundary (50.5503ms)
+✔ query keeps wrong fallback inert; the native website quote and modified link work before React (164.8559ms)
+✔ failed native view cannot expose the wrong offer while React is held (130.5432ms)
+✔ no JavaScript leaves the original brand offer and native tier links without a gate (54.336ms)
+✔ selected cold #pricing-category-0 "Enter" publishes the URL in the parser phase (124.6581ms)
+✔ selected cold #pricing-category-0 "Enter" publishes the URL in the held phase (106.3855ms)
+✔ selected cold #pricing-service-brand-strategy " " publishes the URL in the held phase (98.9594ms)
+✔ selected cold #pricing-category-0 "Home" publishes the URL in the parser phase (92.8691ms)
+✔ selected cold #pricing-service-brand-strategy "pointer" publishes the URL in the held phase (122.7092ms)
+✔ cold reselect supersedes pending selections and compare, but not a later compare (235.1675ms)
+✔ hydration never overwrites a later native fragment after a cold reselect (143.2977ms)
+✔ selected tab remains passive on focus, Tab, modified or nonprimary activation, and mount (111.477ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (parser) (561.645ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (held) (409.2404ms)
+✔ frozen keyboard sequence: all categories, tiers, roving focus (live) (404.5712ms)
+✔ native query with market and campaign: available dynamic offer (200.6692ms)
+✔ native query with market and campaign: missing dynamic offer (148.7109ms)
+✔ first parser category branding-design: no actionable previous quote (137.2359ms)
+✔ first held category branding-design: no actionable previous quote (130.4487ms)
+✔ first parser category websites-ecommerce: no actionable previous quote (190.9706ms)
+✔ first held category websites-ecommerce: no actionable previous quote (190.434ms)
+✔ first parser category apps-products: no actionable previous quote (185.5684ms)
+✔ first held category apps-products: no actionable previous quote (190.4436ms)
+✔ first parser category marketing-growth: no actionable previous quote (202.004ms)
+✔ first held category marketing-growth: no actionable previous quote (248.5697ms)
+✔ first parser category animation-video: no actionable previous quote (207.8966ms)
+✔ first held category animation-video: no actionable previous quote (187.7225ms)
+✔ first parser category games-experiences: no actionable previous quote (208.4789ms)
+✔ first held category games-experiences: no actionable previous quote (190.2743ms)
+✔ first parser category ai-automation: no actionable previous quote (196.0417ms)
+✔ first held category ai-automation: no actionable previous quote (197.091ms)
+✔ cold service first, repeated activation and out-of-order family views retain last intent (344.7763ms)
+✔ outgoing cold selection from a campaign arrival keeps only applicable context (190.9792ms)
+✔ pending optional selection stays actionable on failure and cannot overwrite a live choice (258.7987ms)
+✔ synchronous all 85 offers, second choice, focus and all plan fields: parser (5382.6592ms)
+✔ synchronous all 85 offers, second choice, focus and all plan fields: held (5440.2868ms)
+RETRY {"attempts":2,"path":"/pricing/?category=websites-ecommerce&service=website-design#packages","selected":"true","panel":"pricing-service-website-design","price":"$2,499","href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","actionable":true}
+SECOND {"next":"ui-ux-design","found":true,"serviceList":"Websites & e-commerce services","explore":"/services/websites-ecommerce/"}
+COLD parser Enter delayed {"path":"/pricing/?category=websites-ecommerce&service=website-design#packages","selected":"true","panel":"pricing-service-website-design","price":"$2,499","href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","actionable":true}
+COLD held pointer delayed {"path":"/pricing/?category=websites-ecommerce&service=website-design#packages","selected":"true","panel":"pricing-service-website-design","price":"$2,499","href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","actionable":true}
+✔ independent a later deliberate retry can recover after a transient rejected view (173.2961ms)
+✔ independent second Website service is reachable before first asset resolves (90.7751ms)
+✔ independent immediate parser Enter delayed (82.4309ms)
+✔ independent immediate held pointer delayed (87.8679ms)
+COLD held Enter rejected {"path":"/pricing/?category=websites-ecommerce&service=website-design#packages","selected":"true","panel":"pricing-service-website-design","price":"$2,499","href":"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief","actionable":true}
+✔ independent immediate held Enter rejected (82.3176ms)
+NATIVE [["click",0,false,false,"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief"],["click",0,true,false,"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief"],["auxclick",1,false,false,"/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief"]] WRITES ["/pricing/?category=websites-ecommerce&service=website-design#packages","/pricing/?category=apps-products&service=product-discovery#packages","/pricing/?category=branding-design&service=brand-strategy#packages"]
+✔ independent accepted selected view native click, Ctrl/middle defaults; second choice and hydration (229.6227ms)
+✔ independent unrecognized query not carried into selected contacts or history (127.8486ms)
+▲ [WARNING] "esbuild" should be marked as external for use with "require.resolve" [require-resolve-not-external]
+
+    ../../../../../../motion-integration/node_modules/esbuild/lib/main.js:1950:36:
+      1950 │   const libMainJS = require.resolve("esbuild");
+           ╵                                     ~~~~~~~~~
+
+FIXTURE {"names":84,"bytes":1740771,"matched":84,"sri":84,"fixtureSHA":"5d1f506f98b60616bbd09f7e376ed38ea745ecc5b3ef8faabb00a6e5e8845f09"}
+✔ independent real pricing response: exactly all 84 published names bytes and SRI (1224.1639ms)
+✖ partial SSR choice, native defaults, second offer and Compare handoff (false) (3.1482ms)
+✖ partial SSR choice, native defaults, second offer and Compare handoff (true) (0.4659ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 51
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23177.569
+
+✖ failing tests:
+
+test at tests\astro\independent.test.mjs:348:36
+✖ partial SSR choice, native defaults, second offer and Compare handoff (false) (3.1482ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  10 !== 2
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/resumed-release/r4-pricing/work/mini/tests/astro/independent.test.mjs:349:56)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 10,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\independent.test.mjs:348:36
+✖ partial SSR choice, native defaults, second offer and Compare handoff (true) (0.4659ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  10 !== 2
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/resumed-release/r4-pricing/work/mini/tests/astro/independent.test.mjs:349:56)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 10,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

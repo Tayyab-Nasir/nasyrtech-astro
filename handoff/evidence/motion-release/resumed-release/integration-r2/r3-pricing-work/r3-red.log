@@ -1,0 +1,22 @@
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+✖ synchronous all 85 offers, second choice, focus and all plan fields: parser (219.7096ms)
+✖ synchronous all 85 offers, second choice, focus and all plan fields: held (105.3401ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2733.1302
+
+✖ failing tests:
+
+test at tests\astro\r3-red.test.mjs:330:38
+✖ synchronous all 85 offers, second choice, focus and all plan fields: parser (219.7096ms)
+  AssertionError [ERR_ASSERTION]: brand-identity all visible/editorial text
+  + actual - expected
+  
+  + '02 / Choose your serviceExplore branding & design Brand strategy & positioningBrand identity designLogo designBrand guidelinesPackaging designPrint collateral & stationeryBrochures & promotional materialsMerchandise designSocial media brand assetsArt directionBrand strategy & positioningBBrraanndd ssttrraatteeggyy && ppoossiittiioonniinnggGive your business a clear place in the market. We connect audience needs, competitive context and your strengths into positioning your team can use.See the service 01 / One priorityFocusedOne brand / one priority audience$499USD / one-time project1–2 weeks2 consolidated review roundsDiscovery workshopCompetitor and audience researchPositioning, value proposition and messaging documentChoose focused Make your next move.02 / The full pictureRecommendedCompleteOne brand / up to 3 audience segments$999USD / one-time project2–3 weeks3 consolidated review roundsDiscovery workshopCompetitor and audience researchPositioning, value proposition and messaging documentCustomer personas and messaging hierarchyChoose complete Make your next move.03 / More possibilitiesConnectedOne brand / up to 5 segments and 2 markets$1,799USD / one-time project3–4 weeks4 consolidated review roundsDiscovery workshopCompetitor and audience researchPositioning, value proposition and messaging documentCustomer personas and messaging hierarchyChoose connected Make your next move.Compare all inclusionsIncluded scope. Clear boundaries.Digital des
+ℹ pass 0
+ℹ fail 2

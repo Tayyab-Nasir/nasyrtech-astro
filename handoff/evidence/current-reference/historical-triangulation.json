@@ -1,0 +1,1454 @@
+{
+  "purpose": "Historical triangulation only. Substitute only exact build-fingerprinted script/link src/href URLs in a private in-memory copy; do not alter any package, current comparison or public data. Does not prove a current live readback for an unsampled route.",
+  "previous_source": "489e9e5a6b215e46681e12291896b157466498cf",
+  "current_source": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "verified_current_tree_count": 1551,
+  "current_commit_tree": "aa19a711a5ab14a130700342360126bb138d6398",
+  "upstream_revision_exists_and_same_tree": true,
+  "tracked_revision_delta": [
+    "A\tpublic/downloads/sports-club-website-one-program-test.xlsx",
+    "A\tpublic/images/resources/sports-club-cover.webp",
+    "M\tscripts/prerender.mjs",
+    "M\tscripts/verify-seo.mjs",
+    "M\tsrc/InnerPages.tsx",
+    "M\tsrc/ResourcesPage.tsx",
+    "A\tsrc/SportsClubWebsiteArticle.tsx",
+    "M\tsrc/routes.ts"
+  ],
+  "build_asset_url_map": {
+    "/assets/AssistantPanel-CEpUlhEi.js": "/assets/AssistantPanel-834_UnBq.js",
+    "/assets/BrandDepthScene-C94BVFNc.js": "/assets/BrandDepthScene-Mc19dF4p.js",
+    "/assets/Check.es-B2TuotCb.js": "/assets/Check.es-Oje7a5WW.js",
+    "/assets/ContactSection-ClF-XHLO.js": "/assets/ContactSection-D39Ivl5F.js",
+    "/assets/HomePage-isRiqidh.js": "/assets/HomePage-y6zD0RVR.js",
+    "/assets/InnerPages-CBtpeilP.js": "/assets/InnerPages-Cjq7dGS_.js",
+    "/assets/Minus.es-DZ_ZExzz.js": "/assets/Minus.es-DOXTIn2N.js",
+    "/assets/index-MktSy_r5.js": "/assets/index-Duf16p08.js",
+    "/assets/location-flat-map-DIfLzmfK.js": "/assets/location-flat-map-CGzNQCjB.js",
+    "/assets/location-globe-l8BhvnJ7.js": "/assets/location-globe-Bmu1KxYh.js"
+  },
+  "matched_previous_after_only_asset_url_substitution": 176,
+  "old_canonicals": 177,
+  "matched_previous_without_current_live_readback": 80,
+  "previous_documents_with_other_changes": [
+    "/resources/"
+  ],
+  "rows": [
+    {
+      "path": "/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "5a77cc110189a448941d921b448a95a11e48851207cfbbb05a178be4833f87e6",
+      "prior_approved_document_sha256": "5a77cc110189a448941d921b448a95a11e48851207cfbbb05a178be4833f87e6",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/about/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "6d56191db50be7a6d1f5cfd6107f08adfba571994d23b30bd193c214ef2d8e82",
+      "prior_approved_document_sha256": "6d56191db50be7a6d1f5cfd6107f08adfba571994d23b30bd193c214ef2d8e82",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "434b259e3d35041975618b801e4fe52f99b9cc154073403d5b850162fb2d7e44",
+      "prior_approved_document_sha256": "434b259e3d35041975618b801e4fe52f99b9cc154073403d5b850162fb2d7e44",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/pricing/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "72026c282ab3fc785668c7d3ac7405551753b02a5129db1aa82e3eb503579a95",
+      "prior_approved_document_sha256": "72026c282ab3fc785668c7d3ac7405551753b02a5129db1aa82e3eb503579a95",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/portfolio/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "e73a1de3948f03ebc7c53e917d4bd5c59cc8609f30d173769447b7f1babc2b9e",
+      "prior_approved_document_sha256": "e73a1de3948f03ebc7c53e917d4bd5c59cc8609f30d173769447b7f1babc2b9e",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "20f41bd8fe0f872db62fc7bd8491af7e7a4f005761ddaa0c96a5a6914b3b4a64",
+      "prior_approved_document_sha256": "20f41bd8fe0f872db62fc7bd8491af7e7a4f005761ddaa0c96a5a6914b3b4a64",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/contact/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "d5890a7c50fbdc8fd55f800ec1a3029631fe4635b917e666dcac0d64ad36a46b",
+      "prior_approved_document_sha256": "d5890a7c50fbdc8fd55f800ec1a3029631fe4635b917e666dcac0d64ad36a46b",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/privacy-policy/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "09a9722229e3f7e5141aef1f69796664d09aa14651210ff77f9079b7bab4f240",
+      "prior_approved_document_sha256": "09a9722229e3f7e5141aef1f69796664d09aa14651210ff77f9079b7bab4f240",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/terms-and-conditions/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "db8e27b918092e1df7c7165becffc5be2a1ea6fa41e8d34c059751fb73b438e0",
+      "prior_approved_document_sha256": "db8e27b918092e1df7c7165becffc5be2a1ea6fa41e8d34c059751fb73b438e0",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/locations/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "f91f1521101e8520df335b15e374ad012dd36883b3f3d28863b0001087ddd9a7",
+      "prior_approved_document_sha256": "f91f1521101e8520df335b15e374ad012dd36883b3f3d28863b0001087ddd9a7",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "4591e176ca2e83ee8b9f90725ca9a414f1d1860f378c4fb96cd44b31b43f5289",
+      "prior_approved_document_sha256": "4591e176ca2e83ee8b9f90725ca9a414f1d1860f378c4fb96cd44b31b43f5289",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/resources/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "ecdebadcdb33f4d64617c2d97ca5928c7940a26b3dc2850e29fd7ba6a7fbd25c",
+      "prior_approved_document_sha256": "63a445122f994c61894bd5491c1318c50014d2e6498e02474db13f11bb97a88b",
+      "matches_older_production_source_after_only_link_substitution": false,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/resources/regional-launch-checklist/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "905017b368f62ea66054bad8597cdef9369644ef6b24744fb52c256fd49720b3",
+      "prior_approved_document_sha256": "905017b368f62ea66054bad8597cdef9369644ef6b24744fb52c256fd49720b3",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/resources/game-hud-handoff/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "d2828c6e536dc21a951acd67ff94577178e177df660852603f1912884791bdbd",
+      "prior_approved_document_sha256": "d2828c6e536dc21a951acd67ff94577178e177df660852603f1912884791bdbd",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/resources/gtm-engineering-sales-sequences/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "6b6978a4077fa9e9a92dc9d04d28974df088a6c70ea24b127b52dcf213237ad5",
+      "prior_approved_document_sha256": "6b6978a4077fa9e9a92dc9d04d28974df088a6c70ea24b127b52dcf213237ad5",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/resources/website-redesign-handover/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "b1153112e4393deb484f46ba287295b7f4a1c0e6ec29df1711cb0f92c9f93951",
+      "prior_approved_document_sha256": "b1153112e4393deb484f46ba287295b7f4a1c0e6ec29df1711cb0f92c9f93951",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/resources/tourism-website-redesign/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "9ce0176faf919ab2c361a74030ddf088481bcc9015cdbd3a43864c47a6d2a1e2",
+      "prior_approved_document_sha256": "9ce0176faf919ab2c361a74030ddf088481bcc9015cdbd3a43864c47a6d2a1e2",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/resources/website-enquiry-handoff/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "30cb10dd0f24540c231bd4c3a09e3e415797e63bc82ad0035008e2f4e49ed6f5",
+      "prior_approved_document_sha256": "30cb10dd0f24540c231bd4c3a09e3e415797e63bc82ad0035008e2f4e49ed6f5",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/resources/choose-first-workflow-automation/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "ebe922357fc058cff42e4c53bc87e27f36073a026fb208692868a98d3d6cd692",
+      "prior_approved_document_sha256": "ebe922357fc058cff42e4c53bc87e27f36073a026fb208692868a98d3d6cd692",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/resources/animated-explainer-brief/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "b019be88cf1ad6d4569f2e6041a9ff2edb70996ab26f74538e262c406ceec189",
+      "prior_approved_document_sha256": "b019be88cf1ad6d4569f2e6041a9ff2edb70996ab26f74538e262c406ceec189",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/toronto/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "39949b98f7acd654a49614589d767e8904c05e942a62870fdb3e4fe7470828f0",
+      "prior_approved_document_sha256": "39949b98f7acd654a49614589d767e8904c05e942a62870fdb3e4fe7470828f0",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/vancouver/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "099062015fc75db536e7cd732a6ac265ac7ffe8b515397d9030334fac3e941d1",
+      "prior_approved_document_sha256": "099062015fc75db536e7cd732a6ac265ac7ffe8b515397d9030334fac3e941d1",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/austin/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "0d9a501b0ddc26b937a7041491a35e85fa5f72597b6968cb559e58743a23e69d",
+      "prior_approved_document_sha256": "0d9a501b0ddc26b937a7041491a35e85fa5f72597b6968cb559e58743a23e69d",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/boston/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "cbf03234324324090d3babd3fb7703d44841fc1bd9666dee4760087e8183dbc5",
+      "prior_approved_document_sha256": "cbf03234324324090d3babd3fb7703d44841fc1bd9666dee4760087e8183dbc5",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/chicago/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "bb595330afd5315f967ff74bb583335701cd76968aeaecfa3bd71708bf23e9e3",
+      "prior_approved_document_sha256": "bb595330afd5315f967ff74bb583335701cd76968aeaecfa3bd71708bf23e9e3",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/dallas/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "9b344e0dc2f422883e4860a7108e76fa31439868f34fd3279449bd210adbd6b1",
+      "prior_approved_document_sha256": "9b344e0dc2f422883e4860a7108e76fa31439868f34fd3279449bd210adbd6b1",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/denver/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "07497a3bb5b737d1e8b1d2e8355543cd7793f137606b4e9b74fd8a10ae361992",
+      "prior_approved_document_sha256": "07497a3bb5b737d1e8b1d2e8355543cd7793f137606b4e9b74fd8a10ae361992",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/houston/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "c98fb39552079891ac2fa70d48a1165eb6acb40859d5b28d2170a4ae537636ff",
+      "prior_approved_document_sha256": "c98fb39552079891ac2fa70d48a1165eb6acb40859d5b28d2170a4ae537636ff",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/los-angeles/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "dcc0f1e25ca84a41aee61bd4e235295c891f26a581af167f36dfab36926333ba",
+      "prior_approved_document_sha256": "dcc0f1e25ca84a41aee61bd4e235295c891f26a581af167f36dfab36926333ba",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/miami/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "d6dd3b8bae2c6d8d0b29e109ce6bbc5a5d92ac8da6696e129568ab6636b2f46e",
+      "prior_approved_document_sha256": "d6dd3b8bae2c6d8d0b29e109ce6bbc5a5d92ac8da6696e129568ab6636b2f46e",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/new-york/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "9bfb7531728e905c43b50d3672ba5a35ee3043635e7fc9f71d1c25fd90e71f15",
+      "prior_approved_document_sha256": "9bfb7531728e905c43b50d3672ba5a35ee3043635e7fc9f71d1c25fd90e71f15",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/san-francisco/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "ada116e12271c34380e756c52241d1823e512c6fb2f1310681e5ce8984ed9038",
+      "prior_approved_document_sha256": "ada116e12271c34380e756c52241d1823e512c6fb2f1310681e5ce8984ed9038",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/seattle/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "cf7f11bf69e6a0af955c5ebcba918fe03cdc4eb73071d9cf2a1b9acb28db7c12",
+      "prior_approved_document_sha256": "cf7f11bf69e6a0af955c5ebcba918fe03cdc4eb73071d9cf2a1b9acb28db7c12",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/sheridan/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "585e45ffae0d1b860c5e346c895da9edb63bf740915a7d636fad5b5c6c81b03d",
+      "prior_approved_document_sha256": "585e45ffae0d1b860c5e346c895da9edb63bf740915a7d636fad5b5c6c81b03d",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/washington-dc/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "b2213e0cad20f75ea20127ab11750c8e04be78191b12be99650477613071a81b",
+      "prior_approved_document_sha256": "b2213e0cad20f75ea20127ab11750c8e04be78191b12be99650477613071a81b",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/london/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "0f725eeb504bead2e60b09cbefa379c5839b7e11b2fc1eecbc6d76f2b0c03587",
+      "prior_approved_document_sha256": "0f725eeb504bead2e60b09cbefa379c5839b7e11b2fc1eecbc6d76f2b0c03587",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/dubai/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "29525bde72291190a3809cf23835eba571c745d3da3d0e9f416a281420d74bc8",
+      "prior_approved_document_sha256": "29525bde72291190a3809cf23835eba571c745d3da3d0e9f416a281420d74bc8",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/sydney/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "fc7a85430db68eed7841b304b1a0a0f568d04222e1ae1aa20ef8cbf0b97f0d7f",
+      "prior_approved_document_sha256": "fc7a85430db68eed7841b304b1a0a0f568d04222e1ae1aa20ef8cbf0b97f0d7f",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/montreal/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "52400e816a21efde115c069f67a8fb7d4848d9d8429d215b2e542be23eb01947",
+      "prior_approved_document_sha256": "52400e816a21efde115c069f67a8fb7d4848d9d8429d215b2e542be23eb01947",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/calgary/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "17fcf6617a42ff5610cbf05d2dbebcfafdae4b1fb7e7f34cde4576de053dfb9e",
+      "prior_approved_document_sha256": "17fcf6617a42ff5610cbf05d2dbebcfafdae4b1fb7e7f34cde4576de053dfb9e",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/ottawa/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "c928834fd84da6e321a9280d300edfd32d783c6462fcc4fa528d8c98a0a0f662",
+      "prior_approved_document_sha256": "c928834fd84da6e321a9280d300edfd32d783c6462fcc4fa528d8c98a0a0f662",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/manchester/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "071ee1ddc547c3d87065540ff2b73480918350ab79c8409b0b575133fe82e685",
+      "prior_approved_document_sha256": "071ee1ddc547c3d87065540ff2b73480918350ab79c8409b0b575133fe82e685",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/birmingham/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "f9d976212e35bce1b751bfb54133de05a0a3fdd5557793f20766781e7c99d64b",
+      "prior_approved_document_sha256": "f9d976212e35bce1b751bfb54133de05a0a3fdd5557793f20766781e7c99d64b",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/edinburgh/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "20be376439163ac29cb67a28bdaf99bba32aee22146467bc485dc3328a4e2301",
+      "prior_approved_document_sha256": "20be376439163ac29cb67a28bdaf99bba32aee22146467bc485dc3328a4e2301",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/melbourne/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "fae497d48d67d156eb539cf5e7cea5f45eb042c05255dedaaf271fa5319dc5e1",
+      "prior_approved_document_sha256": "fae497d48d67d156eb539cf5e7cea5f45eb042c05255dedaaf271fa5319dc5e1",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/brisbane/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "2f063a95cee6ab50cbce9554d837857ab5e79a2f9812df5a65cf1322c7b71dd6",
+      "prior_approved_document_sha256": "2f063a95cee6ab50cbce9554d837857ab5e79a2f9812df5a65cf1322c7b71dd6",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/perth/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "c241853e7eea2e61d31e4413689da56d4c9975d8148761900a301909cfe6c37c",
+      "prior_approved_document_sha256": "c241853e7eea2e61d31e4413689da56d4c9975d8148761900a301909cfe6c37c",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/riyadh/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "0770f0a156f1c660bf45776768a01883affea80e8459252a5f52b63ea9420e36",
+      "prior_approved_document_sha256": "0770f0a156f1c660bf45776768a01883affea80e8459252a5f52b63ea9420e36",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/jeddah/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "e2dccf466ea24950eb88a2e344343e59bc32378109b4be573c4e5ab23b25808a",
+      "prior_approved_document_sha256": "e2dccf466ea24950eb88a2e344343e59bc32378109b4be573c4e5ab23b25808a",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/doha/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "086c678ee3bffa3c25643ffbb9e035fee26de1e8da516966616a48556fb33aa4",
+      "prior_approved_document_sha256": "086c678ee3bffa3c25643ffbb9e035fee26de1e8da516966616a48556fb33aa4",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/kuwait-city/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "8a8ee84939ba147d861ebff9acbff2f87ac61fab24534e6a027ec6a34f3982b6",
+      "prior_approved_document_sha256": "8a8ee84939ba147d861ebff9acbff2f87ac61fab24534e6a027ec6a34f3982b6",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/manama/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "16b33ae3bd0a23aeb7ab53780c9ab1ee0549e536913859c8b5cfd50fc460ee03",
+      "prior_approved_document_sha256": "16b33ae3bd0a23aeb7ab53780c9ab1ee0549e536913859c8b5cfd50fc460ee03",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/muscat/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "5d42656d3193f68b28545c11038fa8759ee715ba24805535b904e9c0fb455842",
+      "prior_approved_document_sha256": "5d42656d3193f68b28545c11038fa8759ee715ba24805535b904e9c0fb455842",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/abu-dhabi/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "d8548c82d9a96503ba01b327ee733496766bfbbb745f4e910b8d57608d1522bc",
+      "prior_approved_document_sha256": "d8548c82d9a96503ba01b327ee733496766bfbbb745f4e910b8d57608d1522bc",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/singapore/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "cf8237a379efcb1a99d98ee947dcd21bf08ae4a62cedff8cf34cc596eb83453c",
+      "prior_approved_document_sha256": "cf8237a379efcb1a99d98ee947dcd21bf08ae4a62cedff8cf34cc596eb83453c",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/kuala-lumpur/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "d78fb46fd989ef7b819b33b9f021084f0ec22543cb7004eef9a2f04946cb315d",
+      "prior_approved_document_sha256": "d78fb46fd989ef7b819b33b9f021084f0ec22543cb7004eef9a2f04946cb315d",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/george-town/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "c41f5f9cb31d2c7fbb254ecdcea4263a8069322dfb652d742653a1fb9fba1378",
+      "prior_approved_document_sha256": "c41f5f9cb31d2c7fbb254ecdcea4263a8069322dfb652d742653a1fb9fba1378",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/jakarta/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "7b09aad5ee641fae8b77552aed6e73a46b00f1391a18e49ed4e99c06815ad6b6",
+      "prior_approved_document_sha256": "7b09aad5ee641fae8b77552aed6e73a46b00f1391a18e49ed4e99c06815ad6b6",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/manila/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "f1f452a17d62ce4cfac52b3070023b87bdb293cbd5aa6b6df585c87dc8fd9e2f",
+      "prior_approved_document_sha256": "f1f452a17d62ce4cfac52b3070023b87bdb293cbd5aa6b6df585c87dc8fd9e2f",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/bangkok/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "63e69efc3851da8c88c03c17ab1f0ee6b65b95318d66e5158870f7cf90413147",
+      "prior_approved_document_sha256": "63e69efc3851da8c88c03c17ab1f0ee6b65b95318d66e5158870f7cf90413147",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/service-areas/ho-chi-minh-city/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "48f03f1a4fe493ab02981b664ff888ea92c99ef666343ae334ba7c0e98fd412c",
+      "prior_approved_document_sha256": "48f03f1a4fe493ab02981b664ff888ea92c99ef666343ae334ba7c0e98fd412c",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/branding-design/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "eef14db125704c4c9acab84d7fb6f821ecc1978ffea25b695e1e4811d2a86a07",
+      "prior_approved_document_sha256": "eef14db125704c4c9acab84d7fb6f821ecc1978ffea25b695e1e4811d2a86a07",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/websites-ecommerce/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "b0d39f643a79b7413a50fb693a4088ff3b3f9e41b71f385737b925a521893dc3",
+      "prior_approved_document_sha256": "b0d39f643a79b7413a50fb693a4088ff3b3f9e41b71f385737b925a521893dc3",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/apps-products/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "a446b88e0367d80eb3a02667e41f8e54cbded4d44248ade3ee3163ca7ee6d584",
+      "prior_approved_document_sha256": "a446b88e0367d80eb3a02667e41f8e54cbded4d44248ade3ee3163ca7ee6d584",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/marketing-growth/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "309799af88708bc060bcfc20aa2b62636627f0323bd5f34f4c639780b9d66280",
+      "prior_approved_document_sha256": "309799af88708bc060bcfc20aa2b62636627f0323bd5f34f4c639780b9d66280",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/animation-video/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "8cb14ad955b858c68b0c5a402e069f3243e316d858fb905df9fc425a74e95b4a",
+      "prior_approved_document_sha256": "8cb14ad955b858c68b0c5a402e069f3243e316d858fb905df9fc425a74e95b4a",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/games-experiences/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "46f731cd367a90db0fe6ebf5598645941b5cc67697b648c1f949e3781e57a527",
+      "prior_approved_document_sha256": "46f731cd367a90db0fe6ebf5598645941b5cc67697b648c1f949e3781e57a527",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/ai-automation/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "a5036b99c8255c4ec3f5b1451eda9e6b1dfdf841fbb5b17012e2ae652c66650a",
+      "prior_approved_document_sha256": "a5036b99c8255c4ec3f5b1451eda9e6b1dfdf841fbb5b17012e2ae652c66650a",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/ui-ux-design/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "399b978154b358f6cf71b6a75fcccfa1ba2990a9eed952583c9fdb64602df515",
+      "prior_approved_document_sha256": "399b978154b358f6cf71b6a75fcccfa1ba2990a9eed952583c9fdb64602df515",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/mobile-app-development/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "c6331183dcffb05fb5286a4ae3b37ba439028dc65e8ec6ea98b89c90e9d24bbf",
+      "prior_approved_document_sha256": "c6331183dcffb05fb5286a4ae3b37ba439028dc65e8ec6ea98b89c90e9d24bbf",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/social-media-marketing/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "85971ee8d603d65bd9e05122ecf3bdca4875fb6ab0006a41b53f7854def6ce4d",
+      "prior_approved_document_sha256": "85971ee8d603d65bd9e05122ecf3bdca4875fb6ab0006a41b53f7854def6ce4d",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/custom-ai-solutions/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "23c4e367fccc7c12642667d2fa98c04d454f8666fc1827a4842a71d437c78354",
+      "prior_approved_document_sha256": "23c4e367fccc7c12642667d2fa98c04d454f8666fc1827a4842a71d437c78354",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/generative-ai-development/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "f5dc18a37f8fafa6ad2d93186e824c130e53ba46df508d872debb4411546c00b",
+      "prior_approved_document_sha256": "f5dc18a37f8fafa6ad2d93186e824c130e53ba46df508d872debb4411546c00b",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/ai-chatbots-voice-agents/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "c3debf3d4b485462020d01496c8b200de872cdfcd5fd42cea6df9e1af52259c4",
+      "prior_approved_document_sha256": "c3debf3d4b485462020d01496c8b200de872cdfcd5fd42cea6df9e1af52259c4",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/workflow-automation/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "0bb80b1861ccc263f1a615760393518ebb80e35bdff248d0c30db8ac00122a91",
+      "prior_approved_document_sha256": "0bb80b1861ccc263f1a615760393518ebb80e35bdff248d0c30db8ac00122a91",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/animated-explainer-videos/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "c41e3e3ba9870afa5a3a2badbe5d4b68c99c700d8a3a692e20b6106d32f93a11",
+      "prior_approved_document_sha256": "c41e3e3ba9870afa5a3a2badbe5d4b68c99c700d8a3a692e20b6106d32f93a11",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/whiteboard-animation/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "273dfbb00158c429097c33ebae247fc8e220a7ba821022ec9a40df42e3569885",
+      "prior_approved_document_sha256": "273dfbb00158c429097c33ebae247fc8e220a7ba821022ec9a40df42e3569885",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/3d-product-animation/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "4ed9f756060c0908758dfc32611e4e68af9117e433eb84066873ee8654e001c1",
+      "prior_approved_document_sha256": "4ed9f756060c0908758dfc32611e4e68af9117e433eb84066873ee8654e001c1",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/animated-commercials/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "898aeabb4e23090a97c6d469ddec771e01fd1a35a0f5dea5d37ee1a22b66b3e0",
+      "prior_approved_document_sha256": "898aeabb4e23090a97c6d469ddec771e01fd1a35a0f5dea5d37ee1a22b66b3e0",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/motion-graphics/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "e04dc41da4073f4d7c500a5d2d1a2aaae9030acc2c14e68a227574084ba911b4",
+      "prior_approved_document_sha256": "e04dc41da4073f4d7c500a5d2d1a2aaae9030acc2c14e68a227574084ba911b4",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/brand-strategy/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "e473b25b0fe43cc0283bb48be12fe42ab878306bb35c044429459a44dcb86496",
+      "prior_approved_document_sha256": "e473b25b0fe43cc0283bb48be12fe42ab878306bb35c044429459a44dcb86496",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/brand-identity/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "823825ec4669c94517a8ea744bf391606070d9ac2504984daeea61b4369a76f6",
+      "prior_approved_document_sha256": "823825ec4669c94517a8ea744bf391606070d9ac2504984daeea61b4369a76f6",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/logo-design/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "e5a72b728a0c9d940cfc0ab916a0e0b034683fb6a69829e1ab83134b432b0e0e",
+      "prior_approved_document_sha256": "e5a72b728a0c9d940cfc0ab916a0e0b034683fb6a69829e1ab83134b432b0e0e",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/brand-guidelines/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "190c9ca0dbabc1125659971e67b58da7a64d7cc22c28cfd038fd8348ff65914b",
+      "prior_approved_document_sha256": "190c9ca0dbabc1125659971e67b58da7a64d7cc22c28cfd038fd8348ff65914b",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/packaging-design/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "14e8474ff0bff92d3bc06ced80a02d1ac41f886e390163180a9eb50406a30567",
+      "prior_approved_document_sha256": "14e8474ff0bff92d3bc06ced80a02d1ac41f886e390163180a9eb50406a30567",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/print-stationery/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "a9dc940b8dfbce13d380f36a5c09e2c421ccf69ec4e6b8e5404b8ac3b43e8c82",
+      "prior_approved_document_sha256": "a9dc940b8dfbce13d380f36a5c09e2c421ccf69ec4e6b8e5404b8ac3b43e8c82",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/brochure-design/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "797d5a4ec95ccef4719ae683769d62669df2ab4b53bb62cee177ac78b8b666fd",
+      "prior_approved_document_sha256": "797d5a4ec95ccef4719ae683769d62669df2ab4b53bb62cee177ac78b8b666fd",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/merchandise-design/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "7b33f3d0c4b15c95774072a3aefbab443a76d632bf0bf0bbbd1fc7a53ebcc7f9",
+      "prior_approved_document_sha256": "7b33f3d0c4b15c95774072a3aefbab443a76d632bf0bf0bbbd1fc7a53ebcc7f9",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/social-media-brand-assets/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "705fcd51e6aff23caef3ddc96b686dea75779be7f905362646d9a6f28b0176d1",
+      "prior_approved_document_sha256": "705fcd51e6aff23caef3ddc96b686dea75779be7f905362646d9a6f28b0176d1",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/art-direction/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "3048b75500f4450f37c2ee62c308f2843a32b7b9224c37060c77dc0f586ae30c",
+      "prior_approved_document_sha256": "3048b75500f4450f37c2ee62c308f2843a32b7b9224c37060c77dc0f586ae30c",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/website-design/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "772744f93079fa46be330b38a73437fb5198b8fd4ed755a656a09c928d3145f8",
+      "prior_approved_document_sha256": "772744f93079fa46be330b38a73437fb5198b8fd4ed755a656a09c928d3145f8",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/landing-page-design/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "d891b74d8aaed086f45cce50db4a781ff6a3ae71288d52bf0d6a86d5608a33f1",
+      "prior_approved_document_sha256": "d891b74d8aaed086f45cce50db4a781ff6a3ae71288d52bf0d6a86d5608a33f1",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/wordpress-webflow/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "38924b4441d167e57ed6f1962c4da8c71a7bb606577fde7ffb73701233d08b02",
+      "prior_approved_document_sha256": "38924b4441d167e57ed6f1962c4da8c71a7bb606577fde7ffb73701233d08b02",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/shopify-development/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "7f40a98e62747709938dba8ae2a0d896aa08416c5de1010e1001704eb8ad9425",
+      "prior_approved_document_sha256": "7f40a98e62747709938dba8ae2a0d896aa08416c5de1010e1001704eb8ad9425",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/walmart-store-design/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "2e70f62e7e7d86db181350c4475e83e7695a9ee9d6acb6e3d1c873f0f3a4c5c5",
+      "prior_approved_document_sha256": "2e70f62e7e7d86db181350c4475e83e7695a9ee9d6acb6e3d1c873f0f3a4c5c5",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/ebay-store-design/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "65cae72719b340dd53d2cffd496203030f7db06cbcc5df6fdc58f5c01d82717b",
+      "prior_approved_document_sha256": "65cae72719b340dd53d2cffd496203030f7db06cbcc5df6fdc58f5c01d82717b",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/ecommerce-product-pages/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "30ecd3d3f90ffcdd545e92edb01eae8c3a55bd782454409b30972854bb7b67ff",
+      "prior_approved_document_sha256": "30ecd3d3f90ffcdd545e92edb01eae8c3a55bd782454409b30972854bb7b67ff",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/content-management/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "2d9350717f8c8b933763ac47415226266a1e478f64ab4e14bfa2dcfb005a1939",
+      "prior_approved_document_sha256": "2d9350717f8c8b933763ac47415226266a1e478f64ab4e14bfa2dcfb005a1939",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/website-performance/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "55cc2f48c3550903a7628923444e951d8fcaba4a6c9939d09b29f295dd1e3924",
+      "prior_approved_document_sha256": "55cc2f48c3550903a7628923444e951d8fcaba4a6c9939d09b29f295dd1e3924",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/technical-seo/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "820155080ed266518f1d12abaccfa30d69a401d7371dcdb358860ac3ff4274f1",
+      "prior_approved_document_sha256": "820155080ed266518f1d12abaccfa30d69a401d7371dcdb358860ac3ff4274f1",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/store-integrations/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "ca98d502a75ad7a9f195796bf0ea1bb4a225303bfaac6d0b79fb967ceb1cadec",
+      "prior_approved_document_sha256": "ca98d502a75ad7a9f195796bf0ea1bb4a225303bfaac6d0b79fb967ceb1cadec",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/product-discovery/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "a26b35bc8973f0244b7bba1f4e8c07b9832cf5bbda498ac3e1a165bffa32c340",
+      "prior_approved_document_sha256": "a26b35bc8973f0244b7bba1f4e8c07b9832cf5bbda498ac3e1a165bffa32c340",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/interactive-prototypes/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "1da832a7ca2ea4d878eb32f165de357c5bc5ba17038f8578842ef552f7206c30",
+      "prior_approved_document_sha256": "1da832a7ca2ea4d878eb32f165de357c5bc5ba17038f8578842ef552f7206c30",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/design-systems/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "8d161775b74b58989db111acf1623d3d5dbf917e36cb62cf45eaed16bd698c93",
+      "prior_approved_document_sha256": "8d161775b74b58989db111acf1623d3d5dbf917e36cb62cf45eaed16bd698c93",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/web-app-development/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "782b9bf93d76f4f7df5d4057bb26f4ec4fa39e9302d3addf947ca9d38f2d86b5",
+      "prior_approved_document_sha256": "782b9bf93d76f4f7df5d4057bb26f4ec4fa39e9302d3addf947ca9d38f2d86b5",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/ios-android-apps/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "d6be269eff0625dde5ea72fe80cbb23b4a536fb17ac3365f2cd2b7e4b546ce17",
+      "prior_approved_document_sha256": "d6be269eff0625dde5ea72fe80cbb23b4a536fb17ac3365f2cd2b7e4b546ce17",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/saas-development/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "07b1e075ef22f62dd8f0597ba4ab50fb064b9a784861ecb6f994f02b095683e5",
+      "prior_approved_document_sha256": "07b1e075ef22f62dd8f0597ba4ab50fb064b9a784861ecb6f994f02b095683e5",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/api-integrations/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "73806f97283c102c378b57b1eda7e485679b15f303e48c04284c17d2ce80a4f2",
+      "prior_approved_document_sha256": "73806f97283c102c378b57b1eda7e485679b15f303e48c04284c17d2ce80a4f2",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/dashboard-development/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "80a95f80b764cbdb9364f5cd6da417bd243e4ce88b4437ec9c9445aa5f96211f",
+      "prior_approved_document_sha256": "80a95f80b764cbdb9364f5cd6da417bd243e4ce88b4437ec9c9445aa5f96211f",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/app-testing/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "8f0ea5ed4d876e7a2955e410bc2faa28aa1a267638e2b4cde6bbbba493919a1b",
+      "prior_approved_document_sha256": "8f0ea5ed4d876e7a2955e410bc2faa28aa1a267638e2b4cde6bbbba493919a1b",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/flutter-app-development/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "67ed84d8fdffd26cd02bc7c4442d93498f02455e68ca6620d1c16128040d38ef",
+      "prior_approved_document_sha256": "67ed84d8fdffd26cd02bc7c4442d93498f02455e68ca6620d1c16128040d38ef",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/seo/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "a9d34dc6189864543a90da9eaf96d7815c5ee2311b3c5d35e9230e17b11ac284",
+      "prior_approved_document_sha256": "a9d34dc6189864543a90da9eaf96d7815c5ee2311b3c5d35e9230e17b11ac284",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/social-media-management/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "a028071e19132ee8515407d07ccefeae57919770c3bd3da18c8deef2c08db42e",
+      "prior_approved_document_sha256": "a028071e19132ee8515407d07ccefeae57919770c3bd3da18c8deef2c08db42e",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/content-strategy/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "ab93a8c05a6260facd9fe7fd4deb2bdd4e76c4b60ff177469897d8eaa33b617d",
+      "prior_approved_document_sha256": "ab93a8c05a6260facd9fe7fd4deb2bdd4e76c4b60ff177469897d8eaa33b617d",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/google-ads-ppc/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "90b1440a39f6e74c08913a544175dcab831c1b7b4309d975801f1a3d92bc5ec4",
+      "prior_approved_document_sha256": "90b1440a39f6e74c08913a544175dcab831c1b7b4309d975801f1a3d92bc5ec4",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/paid-social/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "140b51f487b6bc6120c1f4db399ec666765f9e8bc91cf05c6ce1ddebe597b887",
+      "prior_approved_document_sha256": "140b51f487b6bc6120c1f4db399ec666765f9e8bc91cf05c6ce1ddebe597b887",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/ad-creative/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "5de4e0fd769d48a0ef0ef4ea2dfee476d5d7365e00774b0979609e8b6c2b105a",
+      "prior_approved_document_sha256": "5de4e0fd769d48a0ef0ef4ea2dfee476d5d7365e00774b0979609e8b6c2b105a",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/campaign-optimization/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "ca2126e380623de94b174021ad86a2b446c488ff52b9731b5ef9408920d2cfe8",
+      "prior_approved_document_sha256": "ca2126e380623de94b174021ad86a2b446c488ff52b9731b5ef9408920d2cfe8",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/email-marketing/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "4bb218083338bda4fb1c13a054f15d9b057ee252221a4fab3217c99d371c5c34",
+      "prior_approved_document_sha256": "4bb218083338bda4fb1c13a054f15d9b057ee252221a4fab3217c99d371c5c34",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/cold-outreach/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "1650de43332a8b3d503a50ce1659307497af7bcfe68162bc43d02d799bab69e7",
+      "prior_approved_document_sha256": "1650de43332a8b3d503a50ce1659307497af7bcfe68162bc43d02d799bab69e7",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/go-to-market/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "c89c678c5114bc925884249b9edaeeb0904c74e9200bad874591d862d2a33c1d",
+      "prior_approved_document_sha256": "c89c678c5114bc925884249b9edaeeb0904c74e9200bad874591d862d2a33c1d",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/lead-generation/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "856db695c16b5ef1c8f957665d072eecd99f1bc99cac98151ddd4c70295edb93",
+      "prior_approved_document_sha256": "856db695c16b5ef1c8f957665d072eecd99f1bc99cac98151ddd4c70295edb93",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/conversion-optimization/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "1a88660311491d9f772f30b458ea95523a1ea1476ca1286c63e2b50ff9ab75d6",
+      "prior_approved_document_sha256": "1a88660311491d9f772f30b458ea95523a1ea1476ca1286c63e2b50ff9ab75d6",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/2d-animation/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "432c9246c291c987832fbe00b57e04dea00b4c01d529eabad9022203dbb445cb",
+      "prior_approved_document_sha256": "432c9246c291c987832fbe00b57e04dea00b4c01d529eabad9022203dbb445cb",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/whiteboard-explainer-videos/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "0f4fe0ae499f5aab1a35e2f91e9d5d3f807e4f72be042fbeb2db03c0c9c6fbb7",
+      "prior_approved_document_sha256": "0f4fe0ae499f5aab1a35e2f91e9d5d3f807e4f72be042fbeb2db03c0c9c6fbb7",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/3d-explainer-videos/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "d70c5e0db3d50fda90c39bb348b7dd9e5e1bbff90a1a69a7c376c26032024f6e",
+      "prior_approved_document_sha256": "d70c5e0db3d50fda90c39bb348b7dd9e5e1bbff90a1a69a7c376c26032024f6e",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/saas-product-videos/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "b4f6fc08fa09f67b2aa7f9de43020a88394a98cfac64e64bcbc651c07065c5d2",
+      "prior_approved_document_sha256": "b4f6fc08fa09f67b2aa7f9de43020a88394a98cfac64e64bcbc651c07065c5d2",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/product-demo-videos/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "62b80d3bf9d2544055b5a8d668e646462bad711a9f51c9a8b4a0517b4018499d",
+      "prior_approved_document_sha256": "62b80d3bf9d2544055b5a8d668e646462bad711a9f51c9a8b4a0517b4018499d",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/promotional-videos/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "011ea2bc5a551736fa38aa5f646bf6f3ce86f62bd76cefc87758d9d9dbaac572",
+      "prior_approved_document_sha256": "011ea2bc5a551736fa38aa5f646bf6f3ce86f62bd76cefc87758d9d9dbaac572",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/ugc-ad-creative/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "384f95fe175c98690d542915345cac797bb73722d147b3dee6b29d4c9a687692",
+      "prior_approved_document_sha256": "384f95fe175c98690d542915345cac797bb73722d147b3dee6b29d4c9a687692",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/ai-avatar-videos/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "a9f24fe2cd5d138b8a80dd6de357b16cccda624da188b4eb2f25f16c8c015b32",
+      "prior_approved_document_sha256": "a9f24fe2cd5d138b8a80dd6de357b16cccda624da188b4eb2f25f16c8c015b32",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/social-video-ads/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "87a3ba00b36e976e6d6941175b7c875380e2f3f0ed088fab400a35d7f0cff861",
+      "prior_approved_document_sha256": "87a3ba00b36e976e6d6941175b7c875380e2f3f0ed088fab400a35d7f0cff861",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/game-concepts/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "edd295b1787e9a3645c128a4380065dd6090dc276eca0ec55bc3aa018977b5ee",
+      "prior_approved_document_sha256": "edd295b1787e9a3645c128a4380065dd6090dc276eca0ec55bc3aa018977b5ee",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/gameplay-design/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "3b3ecd6acf27151afee330e9fd17c81dfdaba1e248a1366e77342bdb8a3bb065",
+      "prior_approved_document_sha256": "3b3ecd6acf27151afee330e9fd17c81dfdaba1e248a1366e77342bdb8a3bb065",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/game-ui-ux/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "e3e2ac969240e8c71a1606f77f6ef559aa5371b1ab551f4407cc96d5a9b70d77",
+      "prior_approved_document_sha256": "e3e2ac969240e8c71a1606f77f6ef559aa5371b1ab551f4407cc96d5a9b70d77",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/game-prototypes/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "16637b184a111bdc786c0c7a1b70c6d4356a0c1b93754f4eb88ea96e01b4830d",
+      "prior_approved_document_sha256": "16637b184a111bdc786c0c7a1b70c6d4356a0c1b93754f4eb88ea96e01b4830d",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/game-development/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "abb86868a4904e46a69302345dd5c08f52b0e858f028ff914cb91353ccf470c1",
+      "prior_approved_document_sha256": "abb86868a4904e46a69302345dd5c08f52b0e858f028ff914cb91353ccf470c1",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/browser-games/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "0dfdb645482470ac6f703aaacd7459e6be7b770883f13aac43f20a5d24adb482",
+      "prior_approved_document_sha256": "0dfdb645482470ac6f703aaacd7459e6be7b770883f13aac43f20a5d24adb482",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/mobile-games/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "dfa28bfd1da5d3326b0b22eb1e3b2d66bd175da85925ff251ea033a752f563eb",
+      "prior_approved_document_sha256": "dfa28bfd1da5d3326b0b22eb1e3b2d66bd175da85925ff251ea033a752f563eb",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/game-testing/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "713672790c526d2decb076ff3fdbce7bfab48f1800bd50e55d0b4893d7fbb32f",
+      "prior_approved_document_sha256": "713672790c526d2decb076ff3fdbce7bfab48f1800bd50e55d0b4893d7fbb32f",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/playable-brand-experiences/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "93891a8b18f2671118c0993b8560f823c972b97062767e86db881e81d218cd51",
+      "prior_approved_document_sha256": "93891a8b18f2671118c0993b8560f823c972b97062767e86db881e81d218cd51",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/webgl-threejs/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "a672247e077bf12c5017752ef6bf0bc04e44079a168b6dd7043c367718207980",
+      "prior_approved_document_sha256": "a672247e077bf12c5017752ef6bf0bc04e44079a168b6dd7043c367718207980",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/gamification/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "21e5b0cee2da6ad4facebabc3e943e40af64925614314700039d0b861464e067",
+      "prior_approved_document_sha256": "21e5b0cee2da6ad4facebabc3e943e40af64925614314700039d0b861464e067",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/ai-chatbots/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "6084a98ac5391c4f3838907d4ad89df62cfc4341c3bc681a9f591bc16a8b7dc3",
+      "prior_approved_document_sha256": "6084a98ac5391c4f3838907d4ad89df62cfc4341c3bc681a9f591bc16a8b7dc3",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/ai-voice-agents/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "b515fd7ff47893133d731d128864ffa87aacf904b3d02de4ea728e2658abcc91",
+      "prior_approved_document_sha256": "b515fd7ff47893133d731d128864ffa87aacf904b3d02de4ea728e2658abcc91",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/ai-assistants/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "00a5b40f6862680b4882d03db75f2d3c19ac28c934ac5c1be55295a7281bef97",
+      "prior_approved_document_sha256": "00a5b40f6862680b4882d03db75f2d3c19ac28c934ac5c1be55295a7281bef97",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/services/business-process-automation/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "16e2d73da3c00b4c582fce9d14dcb24ed3b0c077db638e713f9ddee779f7c30c",
+      "prior_approved_document_sha256": "16e2d73da3c00b4c582fce9d14dcb24ed3b0c077db638e713f9ddee779f7c30c",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/whatsapp-automation/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "6d12cff2d317c028c9245831655baf6f382cf58d1a2af8a122365a4bf77b48a9",
+      "prior_approved_document_sha256": "6d12cff2d317c028c9245831655baf6f382cf58d1a2af8a122365a4bf77b48a9",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/whatsapp-bots/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "8e495c2ec860bcee13453ab46be446fc89401d3d80f5aac562a740681d0ae044",
+      "prior_approved_document_sha256": "8e495c2ec860bcee13453ab46be446fc89401d3d80f5aac562a740681d0ae044",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/inventory-automation/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "85d00b42e7577a85c9fd7ff1993fefcdae9ecb46d2ce60d4503e21eaf35ddb64",
+      "prior_approved_document_sha256": "85d00b42e7577a85c9fd7ff1993fefcdae9ecb46d2ce60d4503e21eaf35ddb64",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/ecommerce-automation/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "6d58ebe1a1edd685a830030568d0a1e69304b3f16d631a430621a1aa35da0521",
+      "prior_approved_document_sha256": "6d58ebe1a1edd685a830030568d0a1e69304b3f16d631a430621a1aa35da0521",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/customer-support-workflows/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "9fad5ae4f01aa9a838d00ae22fc026cafff30afb2512f675367ae255ed98127f",
+      "prior_approved_document_sha256": "9fad5ae4f01aa9a838d00ae22fc026cafff30afb2512f675367ae255ed98127f",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/services/data-synchronization/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "8089e6cd0f203c8e1cfd8c1222d71d753c33cb16583e61fb9723723ef895fbf4",
+      "prior_approved_document_sha256": "8089e6cd0f203c8e1cfd8c1222d71d753c33cb16583e61fb9723723ef895fbf4",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": false
+    },
+    {
+      "path": "/case-studies/vora/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "49f1cc0a6c62b0071e72677f17847cff7957aa95cf8edec0e2fc3474ccafd924",
+      "prior_approved_document_sha256": "49f1cc0a6c62b0071e72677f17847cff7957aa95cf8edec0e2fc3474ccafd924",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/forme/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "c7271eb974870f58b9515462925beaa0d8477aba41b0081816216cfdfa1559ff",
+      "prior_approved_document_sha256": "c7271eb974870f58b9515462925beaa0d8477aba41b0081816216cfdfa1559ff",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/play-shift/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "574f38a90d19323e8f8306d4b47ee2bafd63e3e6482ff932baa0544679aa225a",
+      "prior_approved_document_sha256": "574f38a90d19323e8f8306d4b47ee2bafd63e3e6482ff932baa0544679aa225a",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/nasyrtech/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "a485410a041148f40aea51b6de3b7a989ae3d86a724a3cf6b0b3d9134f440508",
+      "prior_approved_document_sha256": "a485410a041148f40aea51b6de3b7a989ae3d86a724a3cf6b0b3d9134f440508",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/orbit/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "99473bf0d8556fe77e8b9cd702e051c994435a0b27973f6863b174226a8e9597",
+      "prior_approved_document_sha256": "99473bf0d8556fe77e8b9cd702e051c994435a0b27973f6863b174226a8e9597",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/pulse/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "370a61b97e9f1c68d3e8a5a26d258d7e5956fb808cfbe9b0a9b268a03af68425",
+      "prior_approved_document_sha256": "370a61b97e9f1c68d3e8a5a26d258d7e5956fb808cfbe9b0a9b268a03af68425",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/relay/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "c26e61ebc8f7e51c3cfb101fd515797b211438a0cb20a57c98c53e427ffde747",
+      "prior_approved_document_sha256": "c26e61ebc8f7e51c3cfb101fd515797b211438a0cb20a57c98c53e427ffde747",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/signal/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "e109ffc0fca0e2d184a45337a0a68a587d00601625fa70579a111c5890e264b9",
+      "prior_approved_document_sha256": "e109ffc0fca0e2d184a45337a0a68a587d00601625fa70579a111c5890e264b9",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/lumen/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "f59339617a119de9ec2af2c6347848feef0243513a97cda1bd71a133d2fef062",
+      "prior_approved_document_sha256": "f59339617a119de9ec2af2c6347848feef0243513a97cda1bd71a133d2fef062",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/kinetic/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "d3204f80b70f7ed446f49c98c50970e163a5b2dd41c0bc3063efc0334612acde",
+      "prior_approved_document_sha256": "d3204f80b70f7ed446f49c98c50970e163a5b2dd41c0bc3063efc0334612acde",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/tesla-cybertruck/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "344897fcfabed012a31b86f6c3d1d15a5db7aaa2ed8b3d6df08b6760e21bf638",
+      "prior_approved_document_sha256": "344897fcfabed012a31b86f6c3d1d15a5db7aaa2ed8b3d6df08b6760e21bf638",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/cdrc/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "81a281b395401ed63f42dd7ed06ca87fd0b2a8ac4fa2140b335db45a9a2fdd40",
+      "prior_approved_document_sha256": "81a281b395401ed63f42dd7ed06ca87fd0b2a8ac4fa2140b335db45a9a2fdd40",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/fastestvpn/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "1fef03f8e40efedf19e3c5cf88d76ecf03af714b5555b47bf7dffce1c768ca66",
+      "prior_approved_document_sha256": "1fef03f8e40efedf19e3c5cf88d76ecf03af714b5555b47bf7dffce1c768ca66",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/zoox/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "102b3d4530f7151f49ea2e0bbdbe14ee8adfe57d63d8f377511a957fa8cd79de",
+      "prior_approved_document_sha256": "102b3d4530f7151f49ea2e0bbdbe14ee8adfe57d63d8f377511a957fa8cd79de",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/boddle/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "7f77612ebb0758f6b8f17f06f5f5f3cae3ee1795e4359a09f4782eba5a357755",
+      "prior_approved_document_sha256": "7f77612ebb0758f6b8f17f06f5f5f3cae3ee1795e4359a09f4782eba5a357755",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/cobra-kai/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "077d7161bf8037d2c3acd776a5c9b01fd3c5c7363f118066dc8de228aa9b470f",
+      "prior_approved_document_sha256": "077d7161bf8037d2c3acd776a5c9b01fd3c5c7363f118066dc8de228aa9b470f",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/whatsapp-workflow/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "77b8fad5aaefa7c7457da385421f1a3261ad22c620afaceba46aeb09c92b8a0c",
+      "prior_approved_document_sha256": "77b8fad5aaefa7c7457da385421f1a3261ad22c620afaceba46aeb09c92b8a0c",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/email-outreach/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "76b5990080a7b8e7a71c53e12f0e4f1999c13e6e0904e9b3942fbfadeeeb58b2",
+      "prior_approved_document_sha256": "76b5990080a7b8e7a71c53e12f0e4f1999c13e6e0904e9b3942fbfadeeeb58b2",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/animation-cashopera/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "d51e375ddefcd52144d1682584f6e6d563dfb66724b5032dac00f141ef4570a0",
+      "prior_approved_document_sha256": "d51e375ddefcd52144d1682584f6e6d563dfb66724b5032dac00f141ef4570a0",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/animation-petlea/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "354529eded26f47c12ab5e595df6bd85edd8cc94932d160d284544fc27dc31ed",
+      "prior_approved_document_sha256": "354529eded26f47c12ab5e595df6bd85edd8cc94932d160d284544fc27dc31ed",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/animation-philips/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "b13f0ff80f02a429bb1984445b2cf95b65ee23232d4161d4c3f893e60f5ce8f0",
+      "prior_approved_document_sha256": "b13f0ff80f02a429bb1984445b2cf95b65ee23232d4161d4c3f893e60f5ce8f0",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/animation-quality-homes/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "887a9639a5a687f28eb307691ccbfa0a285a7e2665647993272c5a8733a5b496",
+      "prior_approved_document_sha256": "887a9639a5a687f28eb307691ccbfa0a285a7e2665647993272c5a8733a5b496",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/animation-mediaone/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "6d7a3aebe46d6a3c75573260094a2e884db8b56836a5e453692b4213813d266b",
+      "prior_approved_document_sha256": "6d7a3aebe46d6a3c75573260094a2e884db8b56836a5e453692b4213813d266b",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    },
+    {
+      "path": "/case-studies/animation-straightsource/",
+      "renamed_script_or_link_url_attributes": 2,
+      "renamed_copy_sha256": "49d62106039e750d933570e6a4f01a1c3805f15787f1f5163dd9ba6516940011",
+      "prior_approved_document_sha256": "49d62106039e750d933570e6a4f01a1c3805f15787f1f5163dd9ba6516940011",
+      "matches_older_production_source_after_only_link_substitution": true,
+      "has_separate_current_live_receipt": true
+    }
+  ]
+}

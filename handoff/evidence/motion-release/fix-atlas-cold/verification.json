@@ -1,0 +1,64 @@
+{
+  "fixture": "source components; not a built package or physical browser",
+  "base": "06adced10e4757076c18c1a2188b5cf96fca56b5",
+  "original": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "node": "v24.18.0",
+  "exitCodes": {
+    "before": 1,
+    "after": 0
+  },
+  "exactCityMatches": {
+    "before": {
+      "preboot": 1,
+      "leaf-held": 1
+    },
+    "after": {
+      "preboot": 41,
+      "leaf-held": 41
+    }
+  },
+  "originalCities": 41,
+  "physicalFixtureCompiled": {
+    "before": {
+      "expected": 41,
+      "pages": 3,
+      "assets": 89,
+      "leaf": "inner-area-atlas-6OGAISC6.js",
+      "ssrBytes": 44422,
+      "ssrGzipBytes": 7222,
+      "parserBytes": 843,
+      "parserGzipBytes": 436
+    },
+    "after": {
+      "expected": 41,
+      "pages": 3,
+      "assets": 89,
+      "leaf": "inner-area-atlas-M7GVCX5U.js",
+      "ssrBytes": 57373,
+      "ssrGzipBytes": 9485,
+      "parserBytes": 3114,
+      "parserGzipBytes": 1350
+    }
+  },
+  "semanticFieldsCompared": 23,
+  "semanticDifferences": [],
+  "normalizedVerbatimEqual": true,
+  "renderers": {
+    "src/AtlasViewport.tsx": {
+      "sameBytes": true,
+      "sha256": "29ab76dc64691d7acde65f8b27c7a0abeac94bb963dc83c76d248eb6882e04f8"
+    },
+    "src/location-flat-map.ts": {
+      "sameBytes": true,
+      "sha256": "76536345dc1d6c2f8418d0e2d2437273130e8ccd31f2032444a9331ec988c1ac"
+    },
+    "src/location-globe.ts": {
+      "sameBytes": true,
+      "sha256": "54b2991163f024142627b8a5aaaf09c7d8323b771500de8f613d412f19a69801"
+    }
+  },
+  "firstRenderCityModeAndFocusMatches": {
+    "before": 14,
+    "after": 41
+  }
+}

@@ -1,0 +1,21 @@
+test_home_enquiry_starts_before_scrolling (__main__.BuiltSite.test_home_enquiry_starts_before_scrolling) ... FAIL
+
+======================================================================
+FAIL: test_home_enquiry_starts_before_scrolling (__main__.BuiltSite.test_home_enquiry_starts_before_scrolling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\motion-integration\tests\astro\built_site.py", line 176, in test_home_enquiry_starts_before_scrolling
+    self.assertEqual([a.get('client') for a in forms], ['load'], 'Resolve the original offscreen form state on page load')
+AssertionError: Lists differ: ['visible'] != ['load']
+
+First differing element 0:
+'visible'
+'load'
+
+- ['visible']
++ ['load'] : Resolve the original offscreen form state on page load
+
+----------------------------------------------------------------------
+Ran 1 test in 0.144s
+
+FAILED (failures=1)

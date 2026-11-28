@@ -1,0 +1,147 @@
+{
+  "mode": "offline archive and sealed input validation only",
+  "executionAuthorizedByThisReport": false,
+  "candidateOptInHTTP": null,
+  "candidatePositiveD1BeforeAfter": null,
+  "qualificationPassed": true,
+  "review": "fb5048d8-74b8-4a38-80c5-c60488a936b1",
+  "identity": {
+    "sourceRevision": "be024942aa141f687fb58a009dd363ff05c3a5de",
+    "buildId": "06c99d24dded96b8c0f1c8b4d92790d744851f364b6488f59247dd568e3100bd",
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+  },
+  "artifactMetadata": {
+    "clientTree": {
+      "count": 949,
+      "sha256": "51c03d97a89d2b249ec87f8accb3af0b8443e99a5391a515fbbd04f3d0395c29"
+    },
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+    "migrations": {
+      "count": 11,
+      "sha256": "40cc82016b743f2d8c6a633b24dea1619162f2df95eeb976cea3c52c2406ba4b"
+    },
+    "wranglerSha256": "cfb3ba180964af57dddd4791d60b08d7526d6b7232167a28f1dfc73e69469461"
+  },
+  "pinnedInputDigests": {
+    "evidence/motion-release/visitor-qa/isolated-runs/350fb00a-5025-45d8-bd64-950d83bd3c6e/result.json": "221e70353d3562d3f7c2a53b493f3093fb50423387f4a5d422f61fa598a4f29c",
+    "evidence/motion-release/visitor-qa/isolated-runs/b90aa6fb-a6d9-483c-9a5e-29619d60c36c/result.json": "c32ffca6478383b30159399c5344cb79199012c318bdf11bef0926c1c2b64d34",
+    "evidence/motion-release/visitor-qa/isolated-runs/350fb00a-5025-45d8-bd64-950d83bd3c6e/private-plan.json": "c6c69fa50514b0c53f23be84898359ce5370dff08a558acfa07c351ff307fc18",
+    "motion-integration/.astro-local/fb5048d8-74b8-4a38-80c5-c60488a936b1/review.json": "794528613b07e3d7bb0eff2d8253fc4d7d32e23cbff2ca9ef74465d2be60b794",
+    "motion-integration/.astro-local/fb5048d8-74b8-4a38-80c5-c60488a936b1/package/server/local-preview.json": "1645d51cb42cd58fe16f27665c850f1ccfd2a0a7a2d075e1e2e51de2e750c210",
+    "evidence/motion-release/consent-contrast/manifest.json": "ee24801b5f6e5597aa91c924635d48eaf5df4a7d82819a552d583732d737e997",
+    "evidence/motion-release/consent-contrast/qualification.json": "83c21bd4d78eb30b2c501cd4177bca4ece94708a73231521b2f075829f353700",
+    "evidence/current-pair/admission.py": "f5292120f2eab28698549cce6e621a015b19bc0028614f0d4791a47b760d6150",
+    "evidence/motion-release/visitor-qa/isolated.py": "9f7bf291265681cfc29db2ef35e9aa5321635df7b1a5491076bf21ce70e00fc9",
+    "evidence/astra-r2/journeys/journeys.py": "97695821b145851d7572e42f9f48a42801e40ef9cefe88512debf83d527cbb14"
+  },
+  "verifiedCaseInputBytes": {
+    "/about/": {
+      "sha256": "c4f30703f25c19aea29fe18ba0c10a68cf652f851e9d01365210782ff927e40a",
+      "bytes": 120224
+    },
+    "/assets/Site.astro_astro_type_script_index_0_lang.DFSBIpJ_.js": {
+      "sha256": "73615ab152f21e4d8419dc2eba0b0a8ef9940eb3b76dfccd2d402f00efc5c31d",
+      "bytes": 19017
+    },
+    "/assets/SiteAnalytics.CbMQUqRK.js": {
+      "sha256": "6cdf0d1cd3b76668dcdaa4b1b3f86c472bd2474fa38adcc91e84bb9f31e21cc8",
+      "bytes": 2646
+    },
+    "/assets/analytics-choice.z_NPeNQQ.js": {
+      "sha256": "20cef887a46a9a0425be7282564a7e4ea58349ba82c9b1994d1d0a329badba1d",
+      "bytes": 1106
+    },
+    "/assets/index.Dxc6DlyU.js": {
+      "sha256": "2cf8cc0de97e1d4ebc53e80baa93b7fc944c8a32a17ddc2fcb72d129aa57e63c",
+      "bytes": 8487
+    },
+    "/assets/jsx-runtime.u17CrQMm.js": {
+      "sha256": "158671ca747dc8bd9874f7dc436ba4576af1f90ea02dba567022f0b3b81e231f",
+      "bytes": 479
+    },
+    "/assets/workflow-campaign.nLVQhSUJ.js": {
+      "sha256": "a5786b70aa32ae095c5d5b394aca46953ed420ebf86291606fbb68eee13d2420",
+      "bytes": 1042
+    },
+    "/assets/worksheet-events.D0mA_XD7.js": {
+      "sha256": "33be430c09e21474cc56fa1ec44d1f237618d3a908abc9399e60aa6bf3422873",
+      "bytes": 271
+    },
+    "/privacy-policy/": {
+      "sha256": "9c0076b33be31dc6387177a92600d241ba7a41eb5fe249a19ef00dcf187a8776",
+      "bytes": 79075
+    }
+  },
+  "verifiedMigrationFiles": {
+    "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+    "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+    "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+    "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+    "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+    "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+    "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+    "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+    "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+    "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+    "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+  },
+  "referenceOnly": {
+    "offPersists": true,
+    "optInStatus": 204,
+    "globalPrivacyControl": "no counts",
+    "doNotTrack": "no counts",
+    "sampledPreOptInAggregate": null,
+    "persistedCountsAfter": [
+      {
+        "day": "2026-11-28",
+        "page": "/about/",
+        "event": "page_open",
+        "channel": "untagged",
+        "total": 1
+      }
+    ]
+  },
+  "strictCandidate": {
+    "run": "350fb00a-5025-45d8-bd64-950d83bd3c6e",
+    "freeze": "12/14",
+    "readerDenialsAllCases": 27,
+    "countPosts": 0,
+    "error": "Timeout 5500ms exceeded while waiting for event \"response\""
+  },
+  "negativeWorkerControls": {
+    "actualPackagedGET": {
+      "job": "6384da0e-2ecc-4b9b-bab3-dd54b56d37f7",
+      "status": 405,
+      "before": {
+        "assistant_leads": 0,
+        "assistant_bookings": 0,
+        "assistant_notifications": 0,
+        "counts": []
+      },
+      "after": {
+        "assistant_leads": 0,
+        "assistant_bookings": 0,
+        "assistant_notifications": 0,
+        "counts": []
+      },
+      "reopenedReadOnly": true
+    },
+    "actualPackagedGPC": {
+      "job": "633f730a-43a6-496d-856f-366065bc1d5e",
+      "status": 204,
+      "before": {
+        "assistant_leads": 0,
+        "assistant_bookings": 0,
+        "assistant_notifications": 0,
+        "counts": []
+      },
+      "after": {
+        "assistant_leads": 0,
+        "assistant_bookings": 0,
+        "assistant_notifications": 0,
+        "counts": []
+      },
+      "reopenedReadOnly": true
+    }
+  }
+}

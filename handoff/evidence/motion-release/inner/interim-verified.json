@@ -1,0 +1,269 @@
+{
+  "base": "http://127.0.0.1:4871",
+  "fixture": false,
+  "lock": {
+    "path": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+    "offset": 0,
+    "length": 1
+  },
+  "cases": [
+    {
+      "case": "studio",
+      "path": "/locations/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 5000ms\n  - waiting for locator(\".atlas-viewport[data-ready=true][data-mode=globe]\").first\n\nAria snapshot:\n- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"NasyrTech home\":\n    - /url: /\n    - img \"NasyrTech\"\n  - navigation \"Main navigation\":\n    - link \"The studio\":\n      - /url: /about/\n    - link \"Services\":\n      - /url: /services/\n    - link \"Pricing\":\n      - /url: /pricing/\n    - link \"Portfolio\":\n      - /url: /portfolio/\n    - link \"Case studies\":\n      - /url: /case-studies/\n  - link \"Let's talk\":\n    - /url: /contact/\n    - text: Let's talk\n    - img\n  - button \"Open navigation\":\n    - img\n- main:\n  - region \"Studio locations.\":\n    - navigation \"Breadcrumb\":\n      - link \"Home\":\n        - /url: /\n      - text: / Locations\n    - heading \"Studio locations.\" [level=1]:\n      - text: Studio\n      - emphasis: locations.\n    - paragraph: Find NasyrTech in Canada, the United States and the United Arab Emirates. Choose a city to explore.\n    - link \"View Toronto address\":\n      - /url: \"#toronto\"\n    - group \"Map view\":\n      - button \"Globe\" [pressed]\n      - button \"Flat map\"\n    - group \"Studio globe. Drag to rotate, or use the arrow keys.\":\n      - button \"Focus Toronto on the globe\" [pressed]: Toronto\n      - button \"Focus Sheri",
+      "fixtureJS": []
+    },
+    {
+      "case": "fallback",
+      "path": "/locations/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to be disabled\nActual value: enabled \nCall log:\n  - Expect \"to_be_disabled\" with timeout 5500ms\n  - waiting for locator(\".atlas-tools button\").first\n    14 \u00d7 locator resolved to <button type=\"button\" aria-pressed=\"true\">\u2026</button>\n       - unexpected value \"enabled\"\n\nAria snapshot:\n- button \"Globe\" [pressed]",
+      "fixtureJS": []
+    },
+    {
+      "case": "areas",
+      "path": "/service-areas/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 5000ms\n  - waiting for locator(\".atlas-viewport[data-ready=true][data-mode=globe]\").first\n\nAria snapshot:\n- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"NasyrTech home\":\n    - /url: /\n    - img \"NasyrTech\"\n  - navigation \"Main navigation\":\n    - link \"The studio\":\n      - /url: /about/\n    - link \"Services\":\n      - /url: /services/\n    - link \"Pricing\":\n      - /url: /pricing/\n    - link \"Portfolio\":\n      - /url: /portfolio/\n    - link \"Case studies\":\n      - /url: /case-studies/\n  - link \"Let's talk\":\n    - /url: /contact/\n    - text: Let's talk\n    - img\n  - button \"Open navigation\":\n    - img\n- main:\n  - region \"Services by city.\":\n    - navigation \"Breadcrumb\":\n      - link \"Home\":\n        - /url: /\n      - text: / Service areas\n    - heading \"Services by city.\" [level=1]:\n      - text: Services\n      - emphasis: by city.\n    - paragraph: Find a project example for your city. Work with NasyrTech remotely on website design, automation, digital marketing or animation.\n    - link \"Find your city\":\n      - /url: \"#markets\"\n    - group \"Map view\":\n      - button \"Globe\" [pressed]\n      - button \"Flat map\"\n    - group \"Service area globe. Drag to rotate, or use the arrow keys.\":\n      - button \"Focus Toronto on the globe\" [pressed]: T",
+      "fixtureJS": []
+    },
+    {
+      "case": "portfolio",
+      "path": "/portfolio/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to have attribute 'true'\nActual value: false \nCall log:\n  - Expect \"to_have_attribute\" with timeout 5000ms\n  - waiting for get_by_role(\"button\", name=\"Games\", exact=True)\n    14 \u00d7 locator resolved to <button class=\"\" type=\"button\" aria-pressed=\"false\">Games</button>\n       - unexpected value \"false\"\n\nAria snapshot:\n- button \"Games\"",
+      "fixtureJS": []
+    },
+    {
+      "case": "gallery",
+      "path": "/services/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to have attribute 'games-experiences'\nActual value: branding-design \nCall log:\n  - Expect \"to_have_attribute\" with timeout 5000ms\n  - waiting for locator(\".service-scroll-sequence\")\n    13 \u00d7 locator resolved to <div class=\"service-scroll-sequence \" data-active-service=\"branding-design\">\u2026</div>\n       - unexpected value \"branding-design\"\n\nAria snapshot:\n- article:\n  - button \"01 Branding & design\" [expanded]\n  - link \"Explore Branding & design\":\n    - /url: /services/branding-design/\n- article:\n  - button \"02 Websites & e-commerce\"\n- article:\n  - button \"03 Web & mobile apps\"\n- article:\n  - button \"04 Digital marketing\"\n- article:\n  - button \"05 Animation & video\"\n- article:\n  - button \"06 Games & experiences\"\n- article:\n  - button \"07 AI & automation\"\n- region \"Branding & design\":\n  - heading \"Branding & design\" [level=3]\n  - paragraph: Build a consistent identity across every customer touchpoint. Our branding and graphic design services connect your logo, brand guidelines, packaging and merchandise into a visual system people can recognise.\n  - heading \"Identity & direction\" [level=4]\n  - list\n  - heading \"Packaging & print\" [level=4]\n  - list\n  - heading \"Brand in the world\" [level=4]\n  - list\n  - link \"Explore branding & design\":\n    - /url: /services/branding-design/\n  - link \"Compare packages\":\n    - /url: /pricing/?category=branding-design#packages\n  - li",
+      "fixtureJS": []
+    },
+    {
+      "case": "offering",
+      "path": "/services/game-ui-ux/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 5000ms\n  - waiting for locator(\".game-brief-watch video[controls]\").first\n\nAria snapshot:\n- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"NasyrTech home\":\n    - /url: /\n    - img \"NasyrTech\"\n  - navigation \"Main navigation\":\n    - link \"The studio\":\n      - /url: /about/\n    - link \"Services\":\n      - /url: /services/\n    - link \"Pricing\":\n      - /url: /pricing/\n    - link \"Portfolio\":\n      - /url: /portfolio/\n    - link \"Case studies\":\n      - /url: /case-studies/\n  - link \"Let's talk\":\n    - /url: /contact/\n    - text: Let's talk\n    - img\n  - button \"Open navigation\":\n    - img\n- main:\n  - navigation \"Breadcrumb\":\n    - link \"Home\":\n      - /url: /\n    - text: /\n    - link \"Services\":\n      - /url: /services/\n    - text: /\n    - link \"Games & experiences\":\n      - /url: /services/games-experiences/\n    - text: / Game UI/UX\n  - img\n  - text: Games & experiences / NasyrTech\n  - heading \"Game UI/UX .\" [level=1]\n  - paragraph: Design game menus, HUDs and feedback around what the player needs to do next. Get editable Figma files and interface assets for your development team.\n  - link \"Plan this project\":\n    - /url: /contact/?service=games-experiences&offering=game-ui-ux#project-brief\n    - text: Plan this project\n    - img\n  - link \"",
+      "fixtureJS": []
+    },
+    {
+      "case": "worksheet",
+      "path": "/services/workflow-automation/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to have text 'Workflow 3'\nActual value: Workflow 1 \nCall log:\n  - Expect \"to_have_text\" with timeout 5000ms\n  - waiting for locator(\".worksheet-picker button[aria-pressed=true]\")\n    14 \u00d7 locator resolved to <button type=\"button\" aria-pressed=\"true\">\u2026</button>\n       - unexpected value \"Workflow 1\"\n\nAria snapshot:\n- button \"Workflow 1\" [pressed]",
+      "fixtureJS": []
+    },
+    {
+      "case": "service",
+      "path": "/services/ai-automation/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to have text 'Internal knowledge'\nActual value: Customer support \nCall log:\n  - Expect \"to_have_text\" with timeout 5000ms\n  - waiting for locator(\".use-case-detail h3\")\n    14 \u00d7 locator resolved to <h3>Customer support</h3>\n       - unexpected value \"Customer support\"\n\nAria snapshot:\n- heading \"Customer support\" [level=3]",
+      "fixtureJS": []
+    },
+    {
+      "case": "motion-film",
+      "path": "/services/3d-product-animation/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Page.wait_for_function: Timeout 5500ms exceeded.",
+      "fixtureJS": []
+    },
+    {
+      "case": "media",
+      "path": "/case-studies/tesla-cybertruck/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 5000ms\n  - waiting for locator(\".full-homepage-view img\").first\n\nAria snapshot:\n- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"NasyrTech home\":\n    - /url: /\n    - img \"NasyrTech\"\n  - navigation \"Main navigation\":\n    - link \"The studio\":\n      - /url: /about/\n    - link \"Services\":\n      - /url: /services/\n    - link \"Pricing\":\n      - /url: /pricing/\n    - link \"Portfolio\":\n      - /url: /portfolio/\n    - link \"Case studies\":\n      - /url: /case-studies/\n  - link \"Let's talk\":\n    - /url: /contact/\n    - text: Let's talk\n    - img\n  - button \"Open navigation\":\n    - img\n- main:\n  - navigation \"Breadcrumb\":\n    - link \"Home\":\n      - /url: /\n    - text: /\n    - link \"Case studies\":\n      - /url: /case-studies/\n    - text: / Cybertruck 3D\n  - heading \"Cybertruck 3D\" [level=1]\n  - paragraph: The vehicle becomes the experience.\n  - text: Website design, development & 3D motion Client project / NasyrTech\n  - link \"Explore the live website (opens in a new tab)\":\n    - /url: https://tesla-3d.framer.website/\n    - text: Explore the live website\n    - img\n    - text: (opens in a new tab)\n  - text: tesla-3d.framer.website\n  - region \"Cybertruck 3D project presentation\":\n    - text: tesla-3d.framer.website Homepage walkthrough\n    - button \"Wa",
+      "fixtureJS": []
+    },
+    {
+      "case": "workflow",
+      "path": "/case-studies/email-outreach/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to have text 'Prepare a draft'\nActual value: Relevant context \nCall log:\n  - Expect \"to_have_text\" with timeout 5000ms\n  - waiting for locator(\".workflow-stage h3\")\n    14 \u00d7 locator resolved to <h3>Relevant context</h3>\n       - unexpected value \"Relevant context\"\n\nAria snapshot:\n- heading \"Relevant context\" [level=3]",
+      "fixtureJS": []
+    },
+    {
+      "case": "toronto",
+      "path": "/service-areas/toronto/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Page.wait_for_function: Timeout 5500ms exceeded.",
+      "fixtureJS": []
+    },
+    {
+      "case": "case-pixels",
+      "path": "/case-studies/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to have count '96'\nActual value: 0 \nCall log:\n  - Expect \"to_have_count\" with timeout 5000ms\n  - waiting for locator(\".case-index-row .pixel-reveal\").first.locator(\"i\")\n    14 \u00d7 locator resolved to 0 elements\n       - unexpected value \"0\"\n",
+      "fixtureJS": []
+    },
+    {
+      "case": "art",
+      "path": "/service-areas/austin/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Page.wait_for_function: Timeout 5500ms exceeded.",
+      "fixtureJS": []
+    },
+    {
+      "case": "about",
+      "path": "/about/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to have attribute 'true'\nActual value: false \nCall log:\n  - Expect \"to_have_attribute\" with timeout 5000ms\n  - waiting for locator(\".process-card-toggle\").nth(1)\n    14 \u00d7 locator resolved to <button aria-expanded=\"false\" class=\"process-card-toggle\" aria-controls=\"stage-detail-1\">\u2026</button>\n       - unexpected value \"false\"\n\nAria snapshot:\n- button \"02 Explore Create We explore the ideas, shape the direction, and make every interaction count.\":\n  - text: 02 Explore\n  - img\n  - text: Create We explore the ideas, shape the direction, and make every interaction count.",
+      "fixtureJS": []
+    },
+    {
+      "case": "contact-faq",
+      "path": "/contact/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "deniedConfigReads": [
+        "/api/assistant/config"
+      ],
+      "failure": "Locator expected to have attribute 'true'\nActual value: false \nCall log:\n  - Expect \"to_have_attribute\" with timeout 5000ms\n  - waiting for locator(\"#faq-question-1\")\n    14 \u00d7 locator resolved to <button id=\"faq-question-1\" aria-expanded=\"false\" aria-controls=\"faq-answer-1\">\u2026</button>\n       - unexpected value \"false\"\n\nAria snapshot:\n- button \"Can you create a complete brand identity, beyond a logo?\":\n  - text: Can you create a complete brand identity, beyond a logo?\n  - img",
+      "fixtureJS": []
+    },
+    {
+      "case": "article",
+      "path": "/resources/sports-club-website-redesign/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "fixtureJS": []
+    },
+    {
+      "case": "region",
+      "path": "/resources/regional-launch-checklist/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "fixtureJS": []
+    },
+    {
+      "case": "market-order",
+      "path": "/services/ai-automation/?market=vancouver",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": false,
+      "failure": "Locator expected to have attribute 're.compile('^/service-areas/vancouver/#')'\nActual value: /service-areas/toronto/#automation \nCall log:\n  - Expect \"to_have_attribute\" with timeout 5000ms\n  - waiting for locator(\".service-market-examples > ul li a\").first\n    14 \u00d7 locator resolved to <a href=\"/service-areas/toronto/#automation\">\u2026</a>\n       - unexpected value \"/service-areas/toronto/#automation\"\n\nAria snapshot:\n- link \"Toronto Financial software demos\":\n  - /url: /service-areas/toronto/#automation\n  - text: Toronto\n  - strong: Financial software demos",
+      "fixtureJS": []
+    },
+    {
+      "case": "reduced-art",
+      "path": "/service-areas/austin/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": true,
+      "off": [
+        "none",
+        "none"
+      ],
+      "failure": "Locator expected to have attribute 'on'\nActual value: off \nCall log:\n  - Expect \"to_have_attribute\" with timeout 5000ms\n  - waiting for locator(\"#root > [data-motion]\")\n    14 \u00d7 locator resolved to <div data-motion=\"off\" class=\"inner-shell\">\u2026</div>\n       - unexpected value \"off\"\n\nAria snapshot:\n- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"NasyrTech home\":\n    - /url: /\n  - navigation \"Main navigation\"\n  - link \"Let's talk\":\n    - /url: /contact/?market=austin\n  - button \"Open navigation\"\n- main:\n  - navigation \"Breadcrumb\"\n  - heading \"Digital services in Austin.\" [level=1]\n  - paragraph: Plan a hardware launch in Austin with a product website, evaluation-kit requests, technical marketing and animation that shows the board in use.\n  - link \"Start a project\":\n    - /url: /contact/?market=austin#project-brief\n  - link \"Explore services\":\n    - /url: \"#services\"\n  - figure \"Cropped photo by Quintin Soloviev (CC BY 4.0)\"\n  - region \"Help engineers choose an evaluation kit\"\n  - region \"Services in Austin\"\n  - region \"Before you brief us\"\n  - region \"Working with the studio\"\n- contentinfo:\n  - link \"NasyrTech home\":\n    - /url: /\n  - heading \"Good people. Bold ideas. Great work.\" [level=2]\n  - text: Let\u2019s make it happen.\n  - link \"Start a project\":\n    - /url: /contact/?market=austin\n  - link \"Contact NasyrTech\":\n    - /url: /contact/?market=austin\n  - navigation ",
+      "fixtureJS": []
+    },
+    {
+      "case": "reduced-film",
+      "path": "/services/3d-product-animation/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": true,
+      "initialReducedMotion": true,
+      "failure": "Page.wait_for_function: Timeout 5500ms exceeded.",
+      "fixtureJS": []
+    },
+    {
+      "case": "nojs-studio",
+      "path": "/locations/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": false,
+      "initialReducedMotion": false,
+      "addresses": 4,
+      "fixtureJS": []
+    },
+    {
+      "case": "nojs-areas",
+      "path": "/service-areas/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "jsEnabled": false,
+      "initialReducedMotion": false,
+      "nativeCityLinks": 41,
+      "fixtureJS": []
+    }
+  ]
+}

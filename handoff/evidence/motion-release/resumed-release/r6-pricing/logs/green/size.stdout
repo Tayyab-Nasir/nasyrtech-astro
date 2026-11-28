@@ -1,0 +1,3 @@
+before {"pricingWrapper":[32519,9640,8065],"inlineScripts":[3565,1379,1110]}
+after {"pricingWrapper":[229137,40304,31571],"inlineScripts":[200166,35510,27738]}
+order: UTF-8, gzip-9, Brotli default; component fixture, not a full document or transfer

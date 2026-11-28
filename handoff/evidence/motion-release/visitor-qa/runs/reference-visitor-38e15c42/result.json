@@ -1,0 +1,2771 @@
+{
+  "mode": "static GET only, motion states sampled; no benchmark",
+  "start": {
+    "at": "2026-11-28T07:34:16.177389+00:00",
+    "origin": "http://127.0.0.1:4873",
+    "identity": {
+      "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+      "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+      "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004"
+    },
+    "listener": {
+      "address": "http://127.0.0.1:4873",
+      "pid": 42272,
+      "createdEpoch": 1795845329.4400868,
+      "image": "workerd.exe",
+      "provenLauncherPids": [
+        3812
+      ],
+      "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+    },
+    "matchedBytesSHA256": {
+      "/": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+      "/resources/sports-club-website-redesign/": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+      "/assets/HomePage-isRiqidh.js": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+      "/assets/InnerPages-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+      "/assets/InnerPages-CBtpeilP.js": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+      "/assets/index-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/index-MktSy_r5.js": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+      "/assets/motion-D8oSs74E.js": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+      "/assets/timeline-a3sj5zmn.js": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "cases": [
+    {
+      "case": "ticker-signature-replay",
+      "checks": {
+        "two-ticker-lanes-move-oppositely": {
+          "pass": true,
+          "observed": {
+            "x": [
+              [
+                -41.111,
+                -2582.26
+              ],
+              [
+                -87.253,
+                -2545.44
+              ]
+            ]
+          }
+        },
+        "signature-draws-on-scroll": {
+          "pass": true,
+          "observed": [
+            {
+              "y": 6548,
+              "stroke": "0 1"
+            },
+            {
+              "y": 6892,
+              "stroke": "0.15873753275961094 1"
+            },
+            {
+              "y": 7452,
+              "stroke": "0.5363541988192696 1"
+            }
+          ]
+        },
+        "footer-film-playback": {
+          "pass": true,
+          "observed": {
+            "time": 0.7872,
+            "paused": false,
+            "src": "/videos/ambient/footer-desktop.mp4"
+          }
+        },
+        "intro-focus-loop": {
+          "pass": true,
+          "observed": {
+            "motion": "on",
+            "inert": true,
+            "focus": "brand-object-control",
+            "dialog": true,
+            "launcher": false
+          }
+        },
+        "footer-replay-escape-returns-focus": {
+          "pass": true,
+          "observed": {
+            "sessionSeen": "true",
+            "focus": "Replay intro"
+          }
+        }
+      },
+      "started": "2026-11-28T07:34:21.796023+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:34:28.299869+00:00"
+    },
+    {
+      "case": "about-menu-process",
+      "checks": {
+        "mobile-menu-first-action-escape": {
+          "pass": true,
+          "observed": {
+            "focus": "Open navigation"
+          }
+        },
+        "process-card-expands-geometry": {
+          "pass": true,
+          "observed": {
+            "heights": [
+              0,
+              85.875
+            ]
+          }
+        },
+        "menu-native-navigation": {
+          "pass": true,
+          "observed": {
+            "path": "/locations/",
+            "status": 200,
+            "sha256": "9ac863ee14d1926f03bcb8908011e69fb806e278b9e6112684ff827a25358ee6"
+          }
+        }
+      },
+      "started": "2026-11-28T07:34:28.304872+00:00",
+      "documents": [
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "51461870c59f74f2645ba9194a990f09d064b6841fefcf44170f3521ef716815"
+        },
+        {
+          "path": "/locations/",
+          "status": 200,
+          "sha256": "9ac863ee14d1926f03bcb8908011e69fb806e278b9e6112684ff827a25358ee6"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:34:30.265168+00:00"
+    },
+    {
+      "case": "services-index",
+      "checks": {
+        "service-index-manual-gallery": {
+          "pass": true,
+          "observed": "animation-video"
+        },
+        "catalog-search-filter-empty": {
+          "pass": true,
+          "observed": {
+            "before": 85,
+            "WhatsApp": [
+              "/services/whatsapp-automation/",
+              "/services/whatsapp-bots/"
+            ],
+            "afterFilter": 14,
+            "live": "14 services"
+          }
+        }
+      },
+      "started": "2026-11-28T07:34:30.270167+00:00",
+      "documents": [
+        {
+          "path": "/services/",
+          "status": 200,
+          "sha256": "89beb49084cd30adff715202aa849109f30f791dc879614ff07676c084e24a26"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "images": [
+        "services-filter.jpg"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:34:33.100306+00:00"
+    },
+    {
+      "case": "service-family",
+      "checks": {
+        "service-use-case-updates-copy": {
+          "pass": true,
+          "observed": {
+            "from": "Business websites",
+            "to": "Online stores"
+          }
+        },
+        "service-method-switch": {
+          "pass": true,
+          "observed": "Implement the interface, content model and agreed business functionality."
+        },
+        "specific-faq-open-closes-previous": {
+          "pass": true,
+          "observed": "Will the website support search engines?"
+        }
+      },
+      "started": "2026-11-28T07:35:02.649363+00:00",
+      "documents": [
+        {
+          "path": "/services/websites-ecommerce/",
+          "status": 200,
+          "sha256": "ad3dac873fd567a9153fc54463d17d684449715507222123e862f52992faefd1"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:35:04.019599+00:00"
+    },
+    {
+      "case": "specialty-worksheet",
+      "checks": {
+        "service-use-case-updates-copy": {
+          "pass": true,
+          "observed": {
+            "from": "Customer support",
+            "to": "Internal knowledge"
+          }
+        },
+        "service-method-switch": {
+          "pass": true,
+          "observed": "Integrate approved tools, permissions, review points and failure handling."
+        },
+        "specific-faq-open-closes-previous": {
+          "pass": true,
+          "observed": "What are the package prices?"
+        },
+        "live-worksheet-valid-invalid-add-remove": {
+          "pass": true,
+          "observed": {
+            "before": "Route an enquiry\nReady for a pilot\n\n1 h 45 min released / week\n\n2 h 30 min today \u00b7 45 min after automation\nSetup recovery: 2.3 weeks",
+            "after": "Route an enquiry\nReady for a pilot\n\n3 h 30 min released / week\n\n5 h today \u00b7 1 h 30 min after automation\nSetup recovery: 1.1 weeks",
+            "addedResults": 3
+          }
+        }
+      },
+      "started": "2026-11-28T07:35:04.025804+00:00",
+      "documents": [
+        {
+          "path": "/services/workflow-automation/",
+          "status": 200,
+          "sha256": "a2337d8704545af741ee8a25795ee34ba3ebda1a10f88b1bb69bc25c5cf0e941"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:35:05.918590+00:00"
+    },
+    {
+      "case": "offering-family",
+      "checks": {
+        "scope-card-lifts-on-hover": {
+          "pass": true,
+          "observed": [
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              -5
+            ]
+          ]
+        },
+        "offering-method-native-key-action": {
+          "pass": true,
+          "observed": "Review devices, accessibility, metadata and critical journeys before handover."
+        },
+        "offering-scoped-directory": {
+          "pass": true,
+          "observed": 12
+        },
+        "native-catalog-faq": {
+          "pass": true,
+          "observed": "What do you need from us to start?"
+        },
+        "website-redesign-downloads": {
+          "pass": true,
+          "observed": [
+            {
+              "href": "/downloads/website-redesign-brief.txt",
+              "filename": "website-redesign-brief.txt",
+              "size": 1978,
+              "sha256": "14a1bc3d138b93a9c1c01adc039039075f0ba31813ef22f60d3dab16eb49ead8",
+              "matchesSealedFile": true
+            },
+            {
+              "href": "/downloads/website-redesign-url-map.csv",
+              "filename": "website-redesign-url-map.csv",
+              "size": 563,
+              "sha256": "a9a63b3b7259a4fa3f7a18b25de2b6e7300638ed27f6ffece781d3e10e47d153",
+              "matchesSealedFile": true
+            }
+          ]
+        }
+      },
+      "started": "2026-11-28T07:35:05.924589+00:00",
+      "documents": [
+        {
+          "path": "/services/website-design/",
+          "status": 200,
+          "sha256": "a83e56583e69dde942226c562ad7b393f1744dc0c2765411449f9a9ef7513180"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:35:09.435359+00:00"
+    },
+    {
+      "case": "game-brief",
+      "checks": {
+        "footbridge-details-creates-disposes-native-player": {
+          "pass": true,
+          "observed": {
+            "file": "/videos/game-ui-ux-footbridge.mp4",
+            "caption": "/videos/game-ui-ux-footbridge.vtt",
+            "nativeControls": true,
+            "preload": "none"
+          }
+        }
+      },
+      "started": "2026-11-28T07:35:55.797954+00:00",
+      "documents": [
+        {
+          "path": "/services/game-ui-ux/",
+          "status": 200,
+          "sha256": "b536e9daa520de1d5c7fc30603dfed5a378ae16d720c1126f7175a92b26ded2c"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:35:56.600822+00:00"
+    },
+    {
+      "case": "pricing",
+      "checks": {
+        "pricing-select-and-compare": {
+          "pass": true,
+          "observed": {
+            "query": {
+              "category": [
+                "websites-ecommerce"
+              ],
+              "service": [
+                "website-design"
+              ]
+            },
+            "scopeRows": [
+              11,
+              14
+            ],
+            "tiers": [
+              "Focused",
+              "Complete",
+              "Connected"
+            ]
+          }
+        },
+        "selected-tier-reaches-contact": {
+          "pass": true,
+          "observed": {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+          }
+        }
+      },
+      "started": "2026-11-28T07:35:56.607056+00:00",
+      "documents": [
+        {
+          "path": "/pricing/",
+          "status": 200,
+          "sha256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2"
+        },
+        {
+          "path": "/contact/",
+          "status": 200,
+          "sha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:35:57.788769+00:00"
+    },
+    {
+      "case": "contact",
+      "checks": {
+        "contact-package-and-city-reselection": {
+          "pass": true,
+          "observed": {
+            "family": "Websites & e-commerce",
+            "summary": "YOUR SELECTED SERVICE\nCustom website design & development\n\nComplete / $2,499 USD / one-time project\n\nUp to 10 pages with CMS or blog\n\nNo payment is taken. This package will be included in your enquiry.",
+            "market": "Project market\nToronto, Canada\nRemove"
+          }
+        },
+        "contact-faq-keyboard-switch": {
+          "pass": true,
+          "observed": {
+            "question": "Can you create a complete brand identity, beyond a logo?",
+            "expanded": "true"
+          }
+        },
+        "privacy-checkbox-starts-unchecked": {
+          "pass": true,
+          "observed": {
+            "submitDisabledWithConfigBlocked": true,
+            "noSubmitPerformed": true
+          }
+        }
+      },
+      "started": "2026-11-28T07:35:57.794413+00:00",
+      "documents": [
+        {
+          "path": "/contact/",
+          "status": 200,
+          "sha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:35:58.773587+00:00"
+    },
+    {
+      "case": "portfolio",
+      "checks": {
+        "portfolio-filter-live-count": {
+          "pass": true,
+          "observed": {
+            "all": 24,
+            "motion": 10,
+            "live": "10 projects"
+          }
+        },
+        "portfolio-tilt-and-pixel-arm": {
+          "pass": true,
+          "observed": {
+            "before": "none",
+            "after": "matrix3d(0.99939, 0.000690933, -0.0349142, 0, 0, 0.999804, 0.0197856, 0, 0.034921, -0.0197735, 0.999194, 0, 0, 0, 0, 1)",
+            "cells": 96
+          }
+        }
+      },
+      "started": "2026-11-28T07:36:00.105537+00:00",
+      "documents": [
+        {
+          "path": "/portfolio/",
+          "status": 200,
+          "sha256": "71e9248a6a075c175666e96fa1034afbde46194798a50ab71172025645f427fb"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:36:01.872582+00:00"
+    },
+    {
+      "case": "case-index",
+      "checks": {
+        "case-index-key-focus-arms-pixels": {
+          "pass": true,
+          "observed": {
+            "links": 24,
+            "cells": 96
+          }
+        },
+        "case-index-real-target": {
+          "pass": true,
+          "observed": {
+            "path": "/case-studies/tesla-cybertruck/",
+            "status": 200,
+            "sha256": "d49428b95c6be91608f5dc97314ba0ad3a86043e198c9bcb07399b94eb81b2fb"
+          }
+        }
+      },
+      "started": "2026-11-28T07:36:01.880581+00:00",
+      "documents": [
+        {
+          "path": "/case-studies/",
+          "status": 200,
+          "sha256": "cba2e989bb768247240bb4e3407a609312e14dbc1580097cdd94fe6344e6813b"
+        },
+        {
+          "path": "/case-studies/tesla-cybertruck/",
+          "status": 200,
+          "sha256": "d49428b95c6be91608f5dc97314ba0ad3a86043e198c9bcb07399b94eb81b2fb"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:36:03.041243+00:00"
+    },
+    {
+      "case": "case-media",
+      "checks": {
+        "cdrc-image-live-opt-in-local-walkthrough": {
+          "pass": true,
+          "observed": {
+            "src": "/videos/cdrc-homepage-walkthrough.mp4",
+            "time": 0.0939,
+            "ready": 4,
+            "native": true
+          }
+        },
+        "hd-plays-and-4k-selected": {
+          "pass": true,
+          "observed": {
+            "src": "/videos/project-cdrc-4k.mp4",
+            "paused": true
+          }
+        }
+      },
+      "started": "2026-11-28T07:36:03.048677+00:00",
+      "documents": [
+        {
+          "path": "/case-studies/cdrc/",
+          "status": 200,
+          "sha256": "5cfdafc5b59cebf94ee3a54646df6606b7091366b434483b879855a46fb53b10"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:36:04.330231+00:00"
+    },
+    {
+      "case": "case-film-gate",
+      "checks": {
+        "explicit-film-embed-init-close-no-provider-traffic": {
+          "pass": true,
+          "observed": {
+            "before": 0,
+            "declaredAfterClick": "player.vimeo.com",
+            "afterClose": 0,
+            "externalDocumentBlockedBeforeDispatch": true
+          }
+        }
+      },
+      "started": "2026-11-28T07:36:05.910202+00:00",
+      "documents": [
+        {
+          "path": "/case-studies/animation-philips/",
+          "status": 200,
+          "sha256": "fea262e890c0900818c590181ec8da03d717256776bfe04318f411cbebd2896c"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:36:06.934574+00:00"
+    },
+    {
+      "case": "case-workflows",
+      "checks": {
+        "/case-studies/whatsapp-workflow/-stage-and-replay": {
+          "pass": true,
+          "observed": {
+            "finalStage": "STAGE 5 / 5",
+            "heading": "CRM handoff",
+            "afterReplay": "STAGE 1 / 5"
+          }
+        },
+        "/case-studies/email-outreach/-stage-and-replay": {
+          "pass": true,
+          "observed": {
+            "finalStage": "STAGE 5 / 5",
+            "heading": "Reply and handoff",
+            "afterReplay": "STAGE 1 / 5"
+          }
+        }
+      },
+      "started": "2026-11-28T07:36:06.943921+00:00",
+      "documents": [
+        {
+          "path": "/case-studies/whatsapp-workflow/",
+          "status": 200,
+          "sha256": "0238e120bcd5f8268d212b6620ac755be9d38c6984ba9fe6c701aafa00a4856d"
+        },
+        {
+          "path": "/case-studies/email-outreach/",
+          "status": 200,
+          "sha256": "b5130dc19f4aac1a6a7903b97425ab02c7a94c2cbec93afa925b67be5c7c64cb"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:36:08.827967+00:00"
+    },
+    {
+      "case": "case-concept",
+      "checks": {
+        "concept-wordmark-reveals": {
+          "pass": false,
+          "observed": {
+            "minOpacity": 0.0519942,
+            "maxOpacity": 1,
+            "maxTranslateY": 0
+          }
+        },
+        "concept-film-in-view-advances": {
+          "pass": true,
+          "observed": {
+            "src": "/videos/nasyrtech-product-hd.mp4",
+            "time": 0.0624
+          }
+        }
+      },
+      "started": "2026-11-28T07:36:08.836520+00:00",
+      "documents": [
+        {
+          "path": "/case-studies/vora/",
+          "status": 200,
+          "sha256": "3453025305f751547c9ec5b53ac0a8a4b2f135f36bb625f1e669dbfd26774e4f"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "fail",
+      "ended": "2026-11-28T07:36:11.419607+00:00"
+    },
+    {
+      "case": "markets",
+      "checks": {
+        "vancouver-project-preview-arms-pixels": {
+          "pass": true,
+          "observed": {
+            "href": "/case-studies/animation-philips/?market=vancouver",
+            "cells": 96
+          }
+        },
+        "vancouver-market-brief-native-scope": {
+          "pass": true,
+          "observed": {
+            "details": "Deliverable\nUp to 4 content updates per month\nEstimated delivery\nMonthly delivery\nReviews\n2 review rounds / month",
+            "localHref": "/services/content-management/?market=vancouver"
+          }
+        },
+        "toronto-project-preview-arms-pixels": {
+          "pass": true,
+          "observed": {
+            "href": "/case-studies/animation-cashopera/?market=toronto",
+            "cells": 96
+          }
+        },
+        "toronto-market-brief-native-scope": {
+          "pass": true,
+          "observed": {
+            "details": "Deliverable\n1 landing page / up to 6 sections\nEstimated delivery\n1\u20132 weeks\nReviews\n2 consolidated review rounds",
+            "localHref": "/services/landing-page-design/?market=toronto"
+          }
+        },
+        "toronto-reconciliation-inline-player-on-first-gesture": {
+          "pass": true,
+          "observed": {
+            "file": "/videos/toronto-reconciliation.mp4",
+            "captions": "/videos/toronto-reconciliation.vtt",
+            "time": 0.083665
+          }
+        }
+      },
+      "started": "2026-11-28T07:36:13.085968+00:00",
+      "documents": [
+        {
+          "path": "/service-areas/vancouver/",
+          "status": 200,
+          "sha256": "d88033e1908bac64cfe300b52e7d440093b720998b36bee5ce709c5ec811b4c7"
+        },
+        {
+          "path": "/service-areas/toronto/",
+          "status": 200,
+          "sha256": "07fe5e493c3ffe746677edd0df38bed9fa7d0936f53fea7b0d65d818c2f4ef5e"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:36:16.523966+00:00"
+    },
+    {
+      "case": "legal",
+      "checks": {
+        "terms-toc-moves-to-real-section": {
+          "pass": true,
+          "observed": {
+            "hash": "#revisions-and-feedback",
+            "y": 1106,
+            "h1RolledBefore": 2
+          }
+        },
+        "analytics-control-persists": {
+          "pass": true,
+          "observed": "Usage counts Off for this browser."
+        },
+        "count-setting-is-reversible": {
+          "pass": true,
+          "observed": {
+            "onText": "Usage counts On for this browser.",
+            "beacons": "blocked before network in this static test"
+          }
+        }
+      },
+      "started": "2026-11-28T07:36:16.533030+00:00",
+      "documents": [
+        {
+          "path": "/privacy-policy/",
+          "status": 200,
+          "sha256": "e8c6e229ef50ee76ca45afefd8f74e183147fefab7746838f286282952a1508a"
+        },
+        {
+          "path": "/terms-and-conditions/",
+          "status": 200,
+          "sha256": "ce18860290674d076d5ce230686481aab8bc8a5e28bb0ed682df433997d89047"
+        },
+        {
+          "path": "/privacy-policy/",
+          "status": 200,
+          "sha256": "e8c6e229ef50ee76ca45afefd8f74e183147fefab7746838f286282952a1508a"
+        }
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:36:19.138474+00:00"
+    },
+    {
+      "case": "resources-article",
+      "checks": {
+        "resources-directory-animated-title-and-article-nav": {
+          "pass": true,
+          "observed": {
+            "path": "/resources/sports-club-website-redesign/",
+            "status": 200,
+            "sha256": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b"
+          }
+        },
+        "editorial-article-reading-progress-and-new-xlsx": {
+          "pass": true,
+          "observed": {
+            "before": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "after": [
+              0.705,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "download": {
+              "href": "/downloads/sports-club-website-one-program-test.xlsx",
+              "filename": "sports-club-website-one-program-test.xlsx",
+              "size": 5475,
+              "sha256": "54e7adcbda427c125a1de8d23d6a008d85a9e38738a4f185c8909542ec1438d6",
+              "matchesSealedFile": true
+            }
+          }
+        }
+      },
+      "started": "2026-11-28T07:36:19.152758+00:00",
+      "documents": [
+        {
+          "path": "/resources/",
+          "status": 200,
+          "sha256": "3db5c07a548bf2af4d91360dff1aaa9c76fae47db56c85a6d638aad4118f7495"
+        },
+        {
+          "path": "/resources/sports-club-website-redesign/",
+          "status": 200,
+          "sha256": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "images": [
+        "sports-article-workbook.jpg"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:36:21.194858+00:00"
+    },
+    {
+      "case": "location-ticker",
+      "checks": {
+        "location-ticker-gsap-scrub": {
+          "pass": true,
+          "observed": [
+            {
+              "scroll": 1222,
+              "trackX": 0
+            },
+            {
+              "scroll": 1662,
+              "trackX": -223.656
+            },
+            {
+              "scroll": 2262,
+              "trackX": -643.01
+            }
+          ]
+        }
+      },
+      "started": "2026-11-28T07:36:25.508594+00:00",
+      "documents": [
+        {
+          "path": "/locations/",
+          "status": 200,
+          "sha256": "9ac863ee14d1926f03bcb8908011e69fb806e278b9e6112684ff827a25358ee6"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:36:28.484197+00:00"
+    },
+    {
+      "case": "not-found",
+      "checks": {
+        "real-404-animated-heading-and-recovery": {
+          "pass": true,
+          "observed": {
+            "path": "/services/",
+            "status": 200,
+            "sha256": "89beb49084cd30adff715202aa849109f30f791dc879614ff07676c084e24a26"
+          }
+        }
+      },
+      "started": "2026-11-28T07:36:28.494195+00:00",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "documents": [
+        {
+          "path": "/visitor-qa-not-a-real-page/",
+          "status": 404,
+          "sha256": "472fcf46036737e02e9cc101cfcb1884b16a12bc08730a550daa2e5cbffa2299"
+        },
+        {
+          "path": "/services/",
+          "status": 200,
+          "sha256": "89beb49084cd30adff715202aa849109f30f791dc879614ff07676c084e24a26"
+        }
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:36:29.468550+00:00"
+    }
+  ],
+  "requested": [
+    "ticker-signature-replay",
+    "about-menu-process",
+    "services-index",
+    "service-family",
+    "specialty-worksheet",
+    "offering-family",
+    "game-brief",
+    "pricing",
+    "contact",
+    "portfolio",
+    "case-index",
+    "case-media",
+    "case-film-gate",
+    "case-workflows",
+    "case-concept",
+    "markets",
+    "legal",
+    "resources-article",
+    "location-ticker",
+    "not-found"
+  ],
+  "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+  },
+  "locks": [
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:34:16.412+00:00",
+        "maxWaitSeconds": 85,
+        "acquired": "2026-11-28T07:34:21.216+00:00",
+        "waitSeconds": 4.813,
+        "released": "2026-11-28T07:34:33.458+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:34:33.885+00:00",
+        "maxWaitSeconds": 85,
+        "acquired": "2026-11-28T07:35:02.110+00:00",
+        "waitSeconds": 28.219,
+        "released": "2026-11-28T07:35:09.725+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:35:10.175+00:00",
+        "maxWaitSeconds": 85,
+        "acquired": "2026-11-28T07:35:55.244+00:00",
+        "waitSeconds": 45.078,
+        "released": "2026-11-28T07:35:59.075+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:35:59.493+00:00",
+        "maxWaitSeconds": 85,
+        "acquired": "2026-11-28T07:35:59.493+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T07:36:04.746+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:36:05.202+00:00",
+        "maxWaitSeconds": 85,
+        "acquired": "2026-11-28T07:36:05.202+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T07:36:12.182+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:36:12.504+00:00",
+        "maxWaitSeconds": 85,
+        "acquired": "2026-11-28T07:36:12.504+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T07:36:21.485+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:36:21.866+00:00",
+        "maxWaitSeconds": 85,
+        "acquired": "2026-11-28T07:36:24.869+00:00",
+        "waitSeconds": 3.0,
+        "released": "2026-11-28T07:36:29.705+00:00"
+      }
+    }
+  ],
+  "allowedMethods": {
+    "GET": 524
+  },
+  "blocked": {
+    "GET /api/assistant/config [fetch]": 2,
+    "POST /api/site-count [fetch]": 22,
+    "GET <foreign origin> [document]": 1
+  },
+  "netEndpoints": [
+    {
+      "target": 4873,
+      "sink": 64027,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 9
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:64027']",
+          "events": 31
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:64027",
+          "events": 31
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4873']",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4873",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4873",
+          "events": 18
+        }
+      ]
+    },
+    {
+      "target": 4873,
+      "sink": 16965,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 5
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:16965']",
+          "events": 24
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:16965",
+          "events": 24
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4873']",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4873",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4873",
+          "events": 18
+        }
+      ]
+    },
+    {
+      "target": 4873,
+      "sink": 42140,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 3
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:42140']",
+          "events": 27
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:42140",
+          "events": 27
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4873']",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4873",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4873",
+          "events": 18
+        }
+      ]
+    },
+    {
+      "target": 4873,
+      "sink": 3588,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 4
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:3588']",
+          "events": 20
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:3588",
+          "events": 20
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4873']",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4873",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4873",
+          "events": 18
+        }
+      ]
+    },
+    {
+      "target": 4873,
+      "sink": 45153,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 4
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:45153']",
+          "events": 25
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:45153",
+          "events": 25
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4873']",
+          "events": 24
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4873",
+          "events": 24
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4873",
+          "events": 24
+        }
+      ]
+    },
+    {
+      "target": 4873,
+      "sink": 55201,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 5
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:55201']",
+          "events": 27
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:55201",
+          "events": 27
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4873']",
+          "events": 24
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4873",
+          "events": 24
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4873",
+          "events": 24
+        }
+      ]
+    },
+    {
+      "target": 4873,
+      "sink": 17447,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 3
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:17447']",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:17447",
+          "events": 18
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4873']",
+          "events": 12
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4873",
+          "events": 12
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4873",
+          "events": 12
+        }
+      ]
+    }
+  ],
+  "chromiumRouteProbes": [
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 165,
+          "params": {
+            "source_dependency": {
+              "id": 164,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 165,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 165,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 165,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 165,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 190,
+          "params": {
+            "source_dependency": {
+              "id": 189,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 190,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 190,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 190,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 190,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 225,
+          "params": {
+            "source_dependency": {
+              "id": 224,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 225,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 225,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 225,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 225,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 241,
+          "params": {
+            "source_dependency": {
+              "id": 240,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 241,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 241,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 241,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 241,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 251,
+          "params": {
+            "source_dependency": {
+              "id": 250,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 251,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 251,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 251,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 251,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 374,
+          "params": {
+            "source_dependency": {
+              "id": 373,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 374,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 374,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 374,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 374,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 579,
+          "params": {
+            "source_dependency": {
+              "id": 578,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 579,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 579,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 579,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 579,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 613,
+          "params": {
+            "source_dependency": {
+              "id": 612,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 613,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 613,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 613,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 613,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 151,
+          "params": {
+            "source_dependency": {
+              "id": 150,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 151,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 151,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 151,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 151,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 291,
+          "params": {
+            "source_dependency": {
+              "id": 290,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 291,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 291,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 291,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 291,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 330,
+          "params": {
+            "source_dependency": {
+              "id": 329,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 330,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 330,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 330,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 330,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 414,
+          "params": {
+            "source_dependency": {
+              "id": 413,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 414,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 414,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 414,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 414,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 245,
+          "params": {
+            "source_dependency": {
+              "id": 244,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 245,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 245,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 245,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 245,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 374,
+          "params": {
+            "source_dependency": {
+              "id": 373,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 374,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 374,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 374,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 374,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 191,
+          "params": {
+            "source_dependency": {
+              "id": 190,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 191,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 191,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 191,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 191,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 327,
+          "params": {
+            "source_dependency": {
+              "id": 326,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 327,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 327,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 327,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 327,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 486,
+          "params": {
+            "source_dependency": {
+              "id": 485,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 486,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 486,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 486,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 486,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 151,
+          "params": {
+            "source_dependency": {
+              "id": 150,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 151,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 151,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 151,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 151,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 298,
+          "params": {
+            "source_dependency": {
+              "id": 297,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 298,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 298,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 298,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 298,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 384,
+          "params": {
+            "source_dependency": {
+              "id": 383,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 384,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 384,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 384,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 384,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 155,
+          "params": {
+            "source_dependency": {
+              "id": 154,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 155,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 155,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 155,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 155,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 279,
+          "params": {
+            "source_dependency": {
+              "id": 278,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 279,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 279,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 279,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 279,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 458,
+          "params": {
+            "source_dependency": {
+              "id": 457,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 458,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 458,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 458,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 458,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 624,
+          "params": {
+            "source_dependency": {
+              "id": 623,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 624,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 624,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 624,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 624,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 167,
+          "params": {
+            "source_dependency": {
+              "id": 166,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 167,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 167,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 167,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 167,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 189,
+          "params": {
+            "source_dependency": {
+              "id": 188,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 189,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 189,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 189,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 189,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    }
+  ],
+  "socketAudit": [
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:4873",
+        "127.0.0.1:64027"
+      ],
+      "expectedVisitorPort": 4873,
+      "closedProxyPort": 64027,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 9,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:16965",
+        "127.0.0.1:4873"
+      ],
+      "expectedVisitorPort": 4873,
+      "closedProxyPort": 16965,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 5,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:42140",
+        "127.0.0.1:4873"
+      ],
+      "expectedVisitorPort": 4873,
+      "closedProxyPort": 42140,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 3,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:3588",
+        "127.0.0.1:4873"
+      ],
+      "expectedVisitorPort": 4873,
+      "closedProxyPort": 3588,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 4,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:45153",
+        "127.0.0.1:4873"
+      ],
+      "expectedVisitorPort": 4873,
+      "closedProxyPort": 45153,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 4,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:4873",
+        "127.0.0.1:55201"
+      ],
+      "expectedVisitorPort": 4873,
+      "closedProxyPort": 55201,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 5,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:17447",
+        "127.0.0.1:4873"
+      ],
+      "expectedVisitorPort": 4873,
+      "closedProxyPort": 17447,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 3,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+  ],
+  "end": {
+    "at": "2026-11-28T07:36:30.070386+00:00",
+    "origin": "http://127.0.0.1:4873",
+    "identity": {
+      "sourceRevision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+      "packageSha256": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+      "workerSha256": "88e32d6bcc2a54a46f7be38995448b7faae3b72b0194a38c9e492092347e3004"
+    },
+    "listener": {
+      "address": "http://127.0.0.1:4873",
+      "pid": 42272,
+      "createdEpoch": 1795845329.4400868,
+      "image": "workerd.exe",
+      "provenLauncherPids": [
+        3812
+      ],
+      "mountedRoot": "reference/92e3337/.sites-runtime/reference-qa/stash/71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5/dist"
+    },
+    "matchedBytesSHA256": {
+      "/": "e3c50da75bdacbeb201c356e61f8e1edd4b0fa26483e8dd299984f81459158aa",
+      "/resources/sports-club-website-redesign/": "c93e08d23ef0575fadad3d8396465f7e05fea8c265c81f0cbbe768486090187b",
+      "/assets/HomePage-isRiqidh.js": "5b29f3db6e914a7ec751c074f2498818a3844a754ef79d590582e064195cf2d3",
+      "/assets/InnerPages-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c",
+      "/assets/InnerPages-CBtpeilP.js": "44f5e0f5c9b4fe181623a46a09d5ecad6c3d17dbc107c9c9153f0f93910f8ad8",
+      "/assets/index-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/index-MktSy_r5.js": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+      "/assets/motion-D8oSs74E.js": "02b27a88f63b5026635c77f8f62f5e026c2d4f23b7ace44b034e4434bf3379d1",
+      "/assets/timeline-a3sj5zmn.js": "11f2be75561459741488a454669fb26b048799f90e44d4fee6288c765734b1a8"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "guardPassed": true,
+  "completed": true,
+  "allChecksPass": false
+}

@@ -1,0 +1,90 @@
+{
+  "scope": "Dynamic-state diagnostic only. Two retained original visits share the original build; phase not matched. Not approval/threshold/waiver.",
+  "originalRuns": [
+    "3a83b956-1959-427e-a0b0-5d4ae53d8a10",
+    "33df7552-9d30-4369-80c0-6bdca1d5d938"
+  ],
+  "candidate": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "guarded69": {
+    "unmatched": 0,
+    "observed-difference": 37,
+    "no-difference-detected": 32
+  },
+  "fieldDifferencePairs": 0,
+  "checkedRawScreenshotHashes": 138,
+  "subset": "all new pairs with fractionOver16 > 0.001",
+  "rows": [
+    {
+      "key": "390/home/first-intro",
+      "pixels": 329160,
+      "sameOriginalTwoRunsOver16": 5073,
+      "originalVsCandidateOver16": 1476
+    },
+    {
+      "key": "390/home/work",
+      "pixels": 329160,
+      "sameOriginalTwoRunsOver16": 5871,
+      "originalVsCandidateOver16": 4029
+    },
+    {
+      "key": "390/workflow/use-initial",
+      "pixels": 329160,
+      "sameOriginalTwoRunsOver16": 2250,
+      "originalVsCandidateOver16": 3254
+    },
+    {
+      "key": "390/workflow/use-selected",
+      "pixels": 329160,
+      "sameOriginalTwoRunsOver16": 636,
+      "originalVsCandidateOver16": 1866
+    },
+    {
+      "key": "768/home/first-intro",
+      "pixels": 786432,
+      "sameOriginalTwoRunsOver16": 34946,
+      "originalVsCandidateOver16": 26683
+    },
+    {
+      "key": "768/home/work",
+      "pixels": 786432,
+      "sameOriginalTwoRunsOver16": 8533,
+      "originalVsCandidateOver16": 7248
+    },
+    {
+      "key": "768/workflow/use-initial",
+      "pixels": 786432,
+      "sameOriginalTwoRunsOver16": 3850,
+      "originalVsCandidateOver16": 4487
+    },
+    {
+      "key": "768/workflow/use-selected",
+      "pixels": 786432,
+      "sameOriginalTwoRunsOver16": 1169,
+      "originalVsCandidateOver16": 2264
+    },
+    {
+      "key": "1440/home/first-intro",
+      "pixels": 1296000,
+      "sameOriginalTwoRunsOver16": 25610,
+      "originalVsCandidateOver16": 13422
+    },
+    {
+      "key": "1440/home/work",
+      "pixels": 1296000,
+      "sameOriginalTwoRunsOver16": 3915,
+      "originalVsCandidateOver16": 3227
+    },
+    {
+      "key": "1440/home/service-selected",
+      "pixels": 1296000,
+      "sameOriginalTwoRunsOver16": 0,
+      "originalVsCandidateOver16": 96261
+    },
+    {
+      "key": "1440/workflow/use-initial",
+      "pixels": 1296000,
+      "sameOriginalTwoRunsOver16": 2132,
+      "originalVsCandidateOver16": 4374
+    }
+  ]
+}

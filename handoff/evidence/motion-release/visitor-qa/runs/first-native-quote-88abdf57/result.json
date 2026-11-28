@@ -1,0 +1,450 @@
+{
+  "qualification": {
+    "selection": "repair-6725852",
+    "revision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+    "tree": "c66dba337d22f400206a6f6e806382918d185345",
+    "reviewedParent": "5aabe04b8847ee32ad968f18c78eb1d0e5940217",
+    "reviewId": "799f330c-8764-44cc-bcf3-32e3fe89ae25",
+    "package": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\799f330c-8764-44cc-bcf3-32e3fe89ae25\\package",
+    "buildId": "9db46498b1cf20c1b8fb6ff7db4ccc45c1f44a932dd0aa8eb61f39f6781c7b5f",
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+    "origin": "http://127.0.0.1:52986",
+    "homeSha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+    "reviewReceiptSha256": "5cc6b904b003efcd9c6057abcf3630663f11a3392878ed40abb5ea7543110126",
+    "buildReceiptSha256": "e90a2b9087bb4c5d2b9e81a629a14d8f57a19b406dd8a614192e29e82b048c52"
+  },
+  "test": "First Websites Enter, native Complete click; candidate pricing module held; no POST",
+  "cases": {
+    "original": {
+      "guard": {
+        "browserExecutable": {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+          "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+          "requiredVersion": "158.0.8127.88"
+        },
+        "locks": [
+          {
+            "browserLock": {
+              "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+              "offset": 0,
+              "length": 1,
+              "waitStarted": "2026-11-28T12:33:36.707+00:00",
+              "maxWaitSeconds": 45,
+              "acquired": "2026-11-28T12:33:36.707+00:00",
+              "waitSeconds": 0.0,
+              "released": "2026-11-28T12:33:39.014+00:00"
+            }
+          }
+        ],
+        "allowedMethods": {
+          "GET": 30
+        },
+        "blocked": {
+          "POST /api/site-count [fetch]": 1
+        },
+        "netEndpoints": [
+          {
+            "target": 4873,
+            "sink": 9935,
+            "events": [
+              {
+                "type": "UDP_CONNECT",
+                "key": "address",
+                "address": "[2001:4860:4860::8888]:443",
+                "events": 2
+              },
+              {
+                "type": "TCP_CONNECT",
+                "key": "address_list",
+                "address": "['127.0.0.1:9935']",
+                "events": 14
+              },
+              {
+                "type": "TCP_CONNECT_ATTEMPT",
+                "key": "address",
+                "address": "127.0.0.1:9935",
+                "events": 14
+              },
+              {
+                "type": "TCP_CONNECT",
+                "key": "address_list",
+                "address": "['127.0.0.1:4873']",
+                "events": 6
+              },
+              {
+                "type": "TCP_CONNECT_ATTEMPT",
+                "key": "address",
+                "address": "127.0.0.1:4873",
+                "events": 6
+              },
+              {
+                "type": "TCP_CONNECT",
+                "key": "remote_address",
+                "address": "127.0.0.1:4873",
+                "events": 6
+              }
+            ]
+          }
+        ],
+        "chromiumRouteProbes": [
+          {
+            "sources": [
+              {
+                "type": "SOCKET_ALIVE",
+                "phase": 1,
+                "id": 13,
+                "params": {
+                  "source_dependency": {
+                    "id": 12,
+                    "type": 49
+                  }
+                }
+              },
+              {
+                "type": "UDP_CONNECT",
+                "phase": 1,
+                "id": 13,
+                "params": {
+                  "address": "[2001:4860:4860::8888]:443"
+                }
+              },
+              {
+                "type": "UDP_CONNECT",
+                "phase": 2,
+                "id": 13,
+                "params": {}
+              },
+              {
+                "type": "UDP_LOCAL_ADDRESS",
+                "phase": 0,
+                "id": 13,
+                "params": {
+                  "localAddressAssigned": true
+                }
+              },
+              {
+                "type": "SOCKET_ALIVE",
+                "phase": 2,
+                "id": 13,
+                "params": {}
+              },
+              {
+                "type": "SOCKET_ALIVE",
+                "phase": 1,
+                "id": 147,
+                "params": {
+                  "source_dependency": {
+                    "id": 146,
+                    "type": 49
+                  }
+                }
+              },
+              {
+                "type": "UDP_CONNECT",
+                "phase": 1,
+                "id": 147,
+                "params": {
+                  "address": "[2001:4860:4860::8888]:443"
+                }
+              },
+              {
+                "type": "UDP_CONNECT",
+                "phase": 2,
+                "id": 147,
+                "params": {}
+              },
+              {
+                "type": "UDP_LOCAL_ADDRESS",
+                "phase": 0,
+                "id": 147,
+                "params": {
+                  "localAddressAssigned": true
+                }
+              },
+              {
+                "type": "SOCKET_ALIVE",
+                "phase": 2,
+                "id": 147,
+                "params": {}
+              }
+            ],
+            "udpTrafficEvents": []
+          }
+        ],
+        "socketAudit": [
+          {
+            "ipSocketAttemptEndpoints": [
+              "127.0.0.1:4873",
+              "127.0.0.1:9935"
+            ],
+            "expectedVisitorPort": 4873,
+            "closedProxyPort": 9935,
+            "browserIPv6LocalRouteLookupsWithoutDatagrams": 2,
+            "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "path": "/pricing/",
+          "status": 200,
+          "sha256": "1e0a13fbbbb076c8b224c92fb2099cdabfa381e9ab2ecb144adfa58048c62dc2"
+        },
+        {
+          "path": "/contact/",
+          "status": 200,
+          "sha256": "6c4dda54fc6baaefbade97475f4a440d5ae382ea2d40d7005c0c26ad67d63241"
+        }
+      ],
+      "holdPricingIsland": false,
+      "before": {
+        "path": "/pricing/",
+        "selected": "false",
+        "panel": "pricing-service-brand-strategy",
+        "price": "$999",
+        "href": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+        "inert": false,
+        "shown": true,
+        "islandSSR": null
+      },
+      "afterFirstEnter": {
+        "path": "/pricing/?category=websites-ecommerce&service=website-design#packages",
+        "selected": "true",
+        "panel": "pricing-service-website-design",
+        "price": "$2,499",
+        "href": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief",
+        "inert": false,
+        "shown": true,
+        "islandSSR": null
+      },
+      "beforeNativeClick": {
+        "path": "/pricing/?category=websites-ecommerce&service=website-design#packages",
+        "selected": "true",
+        "panel": "pricing-service-website-design",
+        "price": "$2,499",
+        "href": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief",
+        "inert": false,
+        "shown": true,
+        "islandSSR": null
+      },
+      "actualTarget": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief",
+      "ok": true
+    },
+    "candidate": {
+      "guard": {
+        "browserExecutable": {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+          "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+          "requiredVersion": "158.0.8127.88"
+        },
+        "locks": [
+          {
+            "browserLock": {
+              "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+              "offset": 0,
+              "length": 1,
+              "waitStarted": "2026-11-28T12:33:39.394+00:00",
+              "maxWaitSeconds": 45,
+              "acquired": "2026-11-28T12:33:39.394+00:00",
+              "waitSeconds": 0.0,
+              "released": "2026-11-28T12:33:41.177+00:00"
+            }
+          }
+        ],
+        "allowedMethods": {
+          "GET": 80
+        },
+        "blocked": {
+          "GET /assets/analytics-choice.z_NPeNQQ.js [script]": 2
+        },
+        "netEndpoints": [
+          {
+            "target": 52986,
+            "sink": 54425,
+            "events": [
+              {
+                "type": "UDP_CONNECT",
+                "key": "address",
+                "address": "[2001:4860:4860::8888]:443",
+                "events": 2
+              },
+              {
+                "type": "TCP_CONNECT",
+                "key": "address_list",
+                "address": "['127.0.0.1:54425']",
+                "events": 13
+              },
+              {
+                "type": "TCP_CONNECT_ATTEMPT",
+                "key": "address",
+                "address": "127.0.0.1:54425",
+                "events": 13
+              },
+              {
+                "type": "TCP_CONNECT",
+                "key": "address_list",
+                "address": "['127.0.0.1:52986']",
+                "events": 8
+              },
+              {
+                "type": "TCP_CONNECT_ATTEMPT",
+                "key": "address",
+                "address": "127.0.0.1:52986",
+                "events": 8
+              },
+              {
+                "type": "TCP_CONNECT",
+                "key": "remote_address",
+                "address": "127.0.0.1:52986",
+                "events": 6
+              }
+            ]
+          }
+        ],
+        "chromiumRouteProbes": [
+          {
+            "sources": [
+              {
+                "type": "SOCKET_ALIVE",
+                "phase": 1,
+                "id": 14,
+                "params": {
+                  "source_dependency": {
+                    "id": 13,
+                    "type": 49
+                  }
+                }
+              },
+              {
+                "type": "UDP_CONNECT",
+                "phase": 1,
+                "id": 14,
+                "params": {
+                  "address": "[2001:4860:4860::8888]:443"
+                }
+              },
+              {
+                "type": "UDP_CONNECT",
+                "phase": 2,
+                "id": 14,
+                "params": {}
+              },
+              {
+                "type": "UDP_LOCAL_ADDRESS",
+                "phase": 0,
+                "id": 14,
+                "params": {
+                  "localAddressAssigned": true
+                }
+              },
+              {
+                "type": "SOCKET_ALIVE",
+                "phase": 2,
+                "id": 14,
+                "params": {}
+              },
+              {
+                "type": "SOCKET_ALIVE",
+                "phase": 1,
+                "id": 428,
+                "params": {
+                  "source_dependency": {
+                    "id": 427,
+                    "type": 49
+                  }
+                }
+              },
+              {
+                "type": "UDP_CONNECT",
+                "phase": 1,
+                "id": 428,
+                "params": {
+                  "address": "[2001:4860:4860::8888]:443"
+                }
+              },
+              {
+                "type": "UDP_CONNECT",
+                "phase": 2,
+                "id": 428,
+                "params": {}
+              },
+              {
+                "type": "UDP_LOCAL_ADDRESS",
+                "phase": 0,
+                "id": 428,
+                "params": {
+                  "localAddressAssigned": true
+                }
+              },
+              {
+                "type": "SOCKET_ALIVE",
+                "phase": 2,
+                "id": 428,
+                "params": {}
+              }
+            ],
+            "udpTrafficEvents": []
+          }
+        ],
+        "socketAudit": [
+          {
+            "ipSocketAttemptEndpoints": [
+              "127.0.0.1:52986",
+              "127.0.0.1:54425"
+            ],
+            "expectedVisitorPort": 52986,
+            "closedProxyPort": 54425,
+            "browserIPv6LocalRouteLookupsWithoutDatagrams": 2,
+            "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "path": "/pricing/",
+          "status": 200,
+          "sha256": "e9c1f8d2aa97e67ef52afd1e3bde8117f53132f365af40b98b156317f9e33a0d"
+        },
+        {
+          "path": "/contact/",
+          "status": 200,
+          "sha256": "9bb0d3e81c92e5de5ec9591897955bc6568ecf1b74b55ddc4502a73b999025bf"
+        }
+      ],
+      "holdPricingIsland": true,
+      "leaf": "/assets/PricingIsland.DGPlwZAC.js",
+      "before": {
+        "path": "/pricing/",
+        "selected": "false",
+        "panel": "pricing-service-brand-strategy",
+        "price": "$999",
+        "href": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+        "inert": false,
+        "shown": true,
+        "islandSSR": true
+      },
+      "afterFirstEnter": {
+        "path": "/pricing/",
+        "selected": "false",
+        "panel": "pricing-service-brand-strategy",
+        "price": "$999",
+        "href": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+        "inert": false,
+        "shown": true,
+        "islandSSR": true
+      },
+      "beforeNativeClick": {
+        "path": "/pricing/",
+        "selected": "false",
+        "panel": "pricing-service-brand-strategy",
+        "price": "$999",
+        "href": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+        "inert": false,
+        "shown": true,
+        "islandSSR": true
+      },
+      "actualTarget": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+      "ok": false
+    }
+  }
+}

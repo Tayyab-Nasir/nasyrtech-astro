@@ -1,0 +1,14 @@
+{
+  "study": "NT-ASTRO-1128 QA-LONG-HOME",
+  "path": "/",
+  "windowMs": 45000,
+  "cutoff": "45,000 ms after navigation time origin; do not extend for a missing metric. Qualifying Lighthouse overlap must be witnessed by 45,000 ms, never by trace-shutdown tail alone.",
+  "pilot": "One excluded cold feasibility/warm-up visit before the five numbered cold visits, for each variant. Stop if valid pilot is censored. Never pool the pilot, any superseded attempt, or an 18 s visit into the five.",
+  "visits": 5,
+  "measurement": "Pinned R2 lab.perf_run and lab.device; original browser, CDP, cache and read-only network guards; no edits to intro, animation or loading delay; use unmodified Lighthouse 13.6.0 observed FCP/Interactive/TotalBlockingTime in navigation mode.",
+  "admission": "R2 persistent external CPU sample for 3 s before each attempt, while holding shared browser lock. At >=25% release lock, sleep 10 s and recheck; at most four probes per attempt. If all four are high or lock/deadline expires, stop rather than start a contested visit.",
+  "retention": "During capture use the R2 >=25% persistent external machine CPU rule. Keep every raw attempt. At most one replacement per slot only for objectively flagged CPU or instrumentation failure. A second contaminated/invalid attempt is excluded, not counted as a clean sample. Clean missing TBT/TTI is a real null and is never retried or selected away.",
+  "hosts": "127.0.0.1:4870 original and 127.0.0.1:4871 packaged candidate only; preflight matches local files and workerd/Wrangler listener. New simultaneous runs into the same variant are refused. No OS/server cache flush; Chrome profile/cache cold for pilot and each numbered visit.",
+  "budgetSeconds": 900,
+  "quantiles": "Type 7: sorted values, interpolate (n-1)*p, plus minimum, median, Q1, Q3, IQR and maximum. Summaries over observable clean visits only; explicitly distinguish censored, excluded and not run."
+}

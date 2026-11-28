@@ -1,0 +1,25 @@
+{
+  "base": "89bd1e255c9c5facbb2c38ce4e4913ccc60421e6",
+  "scope": "Home source plus check-time memory-only fixture; not a compiled release package.",
+  "homeFilesSha256": {
+    "src/astro/runtime/home-gallery-layout.ts": "bdf502f84f2f27ac0fc140be694b88fd939d81cf3ec718a14a438c1cdd8a2910",
+    "src/astro/runtime/home-hero.tsx": "32462d827f4ac225076eda0c8e398008df9075b02a397b23a014582c8674613e",
+    "src/astro/runtime/home-motion-control.ts": "d8dcdf632bd78df226ff0e33cc999d993e45f394a7098992cd26174e6c3e3f1a",
+    "src/astro/runtime/home-ticker.tsx": "baa1b2281079b11e8b978abea0fe3f4efd043298cb56aa537404a0685e9ef4ce",
+    "src/astro/runtime/home.ts": "f8e58bde853693c3dae55658e0ebd72fbe6db5ca42384d46ec0258be1db5bcf3",
+    "src/HomePage.tsx": "f999c187a70eec4394b77628f1ac216523f2506721d78e0172e18c1f985ffa73",
+    "tests/astro/motion_home_browser.py": "5295266f25f2291d7cd3bd46fa191e5cb05e3a6baf4d439a35e5f56d6b50d789",
+    "tests/astro/motion_home_contract.test.mjs": "465b07a2426a9ffb5b61ffe15a7c1950f420382ad756a108b88c4ed8892a8359",
+    "tests/astro/motion_home_fixture.mjs": "a25c144a53bed3e8287862cb7ed9c4b9b0041f85f350ed7cdfe25b4efe9ec522"
+  },
+  "memoryBundle": {
+    "modules": 43,
+    "sortedModuleMapSha256": "3f182d405bdc3c6680abe2dfb44fbb44f09e715ead6b824597cd1e7603a89ff8",
+    "coldRequestsFromFinalNotPresentInThisRebuild": []
+  },
+  "defaultHomeBrowserReceiptSha256": "86b4c43b521f29b074022fd5727c6843632bdb7ada3acbd5a45ea6403ce078fd",
+  "originalAndFinalScrollSamplesStructurallyEqual": true,
+  "desktopPhysicalPositions": 14,
+  "activeServiceCount": 7,
+  "realVisibleCenterHitActions": 42
+}

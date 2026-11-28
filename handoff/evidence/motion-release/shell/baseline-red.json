@@ -1,0 +1,90 @@
+{
+  "description": "Original pre-implementation locked observations: pairs in execution order; failure excerpts limited to first error lines from process output.",
+  "pairs": [
+    {
+      "command": "python -B tests/astro/motion_shell_browser.py interim; RED=$?; python -B tests/astro/motion_shell_browser.py reference; REF=$?; printf 'interim=%s reference=%s\\n' \"$RED\" \"$REF\"; test \"$RED\" = 1 && test \"$REF\" = 0",
+      "cases": [
+        "intro",
+        "menu"
+      ],
+      "totals": {
+        "interim": {
+          "cases": 2,
+          "passed": 0
+        },
+        "reference": {
+          "cases": 2,
+          "passed": 2
+        }
+      },
+      "incumbent": [
+        {
+          "case": "intro",
+          "status": "PASS",
+          "detail": {
+            "fresh": "keyboard skip; tab loop; focus; inert",
+            "replay": "restores invoker",
+            "pausedAutoExitMs": 272
+          }
+        },
+        {
+          "case": "menu",
+          "status": "PASS",
+          "detail": {
+            "nativeModal": true,
+            "escapeRestoresFocus": true,
+            "nativeNavigation": "/locations/"
+          }
+        }
+      ],
+      "pairedExit": "interim=1 reference=0"
+    },
+    {
+      "command": "python -B tests/astro/motion_shell_browser.py interim --case motion --case deadline; RED=$?; python -B tests/astro/motion_shell_browser.py reference --case motion --case deadline; REF=$?; printf 'interim=%s reference=%s\\n' \"$RED\" \"$REF\"; test \"$RED\" = 1 && test \"$REF\" = 0",
+      "cases": [
+        "motion",
+        "deadline"
+      ],
+      "totals": {
+        "interim": {
+          "cases": 2,
+          "passed": 0
+        },
+        "reference": {
+          "cases": 2,
+          "passed": 2
+        }
+      },
+      "incumbent": [
+        {
+          "case": "motion",
+          "status": "PASS",
+          "detail": {
+            "heroDistinctTransforms": 102,
+            "revealDistinctTransforms": 18,
+            "manifesto": "changed on scroll",
+            "cursor": "spring + link icon",
+            "progress": "positive",
+            "footerFilm": "played then paused"
+          }
+        },
+        {
+          "case": "deadline",
+          "status": "PASS",
+          "detail": {
+            "motionAutoExitMs": 5424,
+            "hash": "about",
+            "viewportTop": 32
+          }
+        }
+      ],
+      "pairedExit": "interim=1 reference=0"
+    }
+  ],
+  "interimFailureExcerpts": {
+    "intro": "Locator expected to be focused\nActual value: None\nError: element(s) not found",
+    "menu": "Locator expected to be visible\nActual value: None\nError: element(s) not found",
+    "motion": "Locator expected to have attribute 'on'\nActual value: off",
+    "deadline": "Page.wait_for_function: Timeout 13000ms exceeded."
+  }
+}

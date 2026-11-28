@@ -1,0 +1,3382 @@
+{
+  "commandHeld": "npm ci --offline --include=dev --no-audit --no-fund",
+  "gate": "capacity; no npm install attempted and no npm error is claimed",
+  "targetPlatform": "win32/x64",
+  "lockSha256": "25e9bfdea1ee8afec205988c5fc83c87080cdc2809a7792f6881800b75b0531b",
+  "cacheInspection": "per-entry local content-addressed blob presence; those in sample also SHA-verified; NOT an npm registry-index or lifecycle/installation certification",
+  "eligibleLockEntries": 671,
+  "presence": {
+    "optional_present": 85,
+    "nonOptional_present": 586
+  },
+  "missingContentEntries": [],
+  "sampledWindowsLockPaths": 671,
+  "sampledWindowsTarRegularPayloadBytes": 829770201,
+  "sampledNonoptionalTarRegularPayloadBytes": 416253010,
+  "sample": [
+    {
+      "lockedPath": "node_modules/@cloudflare/workerd-windows-64",
+      "regularFilePayloadBytes": 102029427,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/wrangler/node_modules/@cloudflare/workerd-windows-64",
+      "regularFilePayloadBytes": 101251187,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@rspack/binding-win32-x64-msvc",
+      "regularFilePayloadBytes": 47764510,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@remotion/compositor-win32-x64-msvc",
+      "regularFilePayloadBytes": 29889408,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/astro/node_modules/@img/sharp-win32-x64",
+      "regularFilePayloadBytes": 19890145,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@img/sharp-win32-x64",
+      "regularFilePayloadBytes": 19812379,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/three",
+      "regularFilePayloadBytes": 30764975,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@phosphor-icons/react",
+      "regularFilePayloadBytes": 33027417,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/fabric",
+      "regularFilePayloadBytes": 22222881,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@esbuild/win32-x64",
+      "regularFilePayloadBytes": 11695109,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@remotion/bundler/node_modules/@esbuild/win32-x64",
+      "regularFilePayloadBytes": 11671045,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/astro/node_modules/@esbuild/win32-x64",
+      "regularFilePayloadBytes": 11386885,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/drizzle-kit/node_modules/@esbuild/win32-x64",
+      "regularFilePayloadBytes": 10617862,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/typescript",
+      "regularFilePayloadBytes": 23625066,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@esbuild-kit/core-utils/node_modules/@esbuild/win32-x64",
+      "regularFilePayloadBytes": 9551322,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@img/sharp-wasm32",
+      "regularFilePayloadBytes": 9325870,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/wrangler",
+      "regularFilePayloadBytes": 15779604,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@cloudflare/vite-plugin/node_modules/wrangler",
+      "regularFilePayloadBytes": 15756291,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/wrangler/node_modules/miniflare",
+      "regularFilePayloadBytes": 12102015,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/miniflare",
+      "regularFilePayloadBytes": 11237971,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@dimforge/rapier3d-compat",
+      "regularFilePayloadBytes": 7522790,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mediabunny",
+      "regularFilePayloadBytes": 10579863,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/studio",
+      "regularFilePayloadBytes": 9363780,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/gsap",
+      "regularFilePayloadBytes": 6258071,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/drizzle-kit",
+      "regularFilePayloadBytes": 10267084,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/web-streams-polyfill",
+      "regularFilePayloadBytes": 9036205,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@astrojs/compiler",
+      "regularFilePayloadBytes": 5259391,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/react-dom",
+      "regularFilePayloadBytes": 8063782,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@shikijs/langs",
+      "regularFilePayloadBytes": 8650980,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@mediabunny/aac-encoder",
+      "regularFilePayloadBytes": 4698341,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/wrangler/node_modules/workerd",
+      "regularFilePayloadBytes": 5013288,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/workerd",
+      "regularFilePayloadBytes": 5011402,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/framer-motion",
+      "regularFilePayloadBytes": 4858750,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/drizzle-orm",
+      "regularFilePayloadBytes": 10420427,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/webpack",
+      "regularFilePayloadBytes": 5775664,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@fontsource-variable/archivo",
+      "regularFilePayloadBytes": 1084229,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/zod",
+      "regularFilePayloadBytes": 5797652,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@rollup/rollup-win32-x64-msvc",
+      "regularFilePayloadBytes": 2660900,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@cloudflare/vite-plugin",
+      "regularFilePayloadBytes": 4399251,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/codemods",
+      "regularFilePayloadBytes": 4692898,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@rollup/rollup-win32-x64-gnu",
+      "regularFilePayloadBytes": 2092575,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/motion-dom",
+      "regularFilePayloadBytes": 3734235,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/astro",
+      "regularFilePayloadBytes": 2830835,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tldts",
+      "regularFilePayloadBytes": 2977311,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/unstorage/node_modules/lru-cache",
+      "regularFilePayloadBytes": 3334485,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@mediabunny/mp3-encoder",
+      "regularFilePayloadBytes": 1681990,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@napi-rs/wasm-runtime",
+      "regularFilePayloadBytes": 5172721,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/rollup",
+      "regularFilePayloadBytes": 2901039,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@react-three/fiber",
+      "regularFilePayloadBytes": 2378458,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/unifont/node_modules/undici",
+      "regularFilePayloadBytes": 2210664,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/vite",
+      "regularFilePayloadBytes": 2244268,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/prismjs",
+      "regularFilePayloadBytes": 2052735,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/media-parser",
+      "regularFilePayloadBytes": 2798279,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/renderer",
+      "regularFilePayloadBytes": 2787830,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/node",
+      "regularFilePayloadBytes": 2613701,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@cloudflare/workers-types",
+      "regularFilePayloadBytes": 2531593,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/terser",
+      "regularFilePayloadBytes": 2354204,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@mediabunny/flac-encoder",
+      "regularFilePayloadBytes": 1621853,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/parser",
+      "regularFilePayloadBytes": 2000784,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/studio-server/node_modules/@babel/parser",
+      "regularFilePayloadBytes": 1883259,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/codemods/node_modules/@babel/parser",
+      "regularFilePayloadBytes": 1883259,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/cli/node_modules/@babel/parser",
+      "regularFilePayloadBytes": 1883259,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/wrangler/node_modules/undici",
+      "regularFilePayloadBytes": 1670065,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/undici",
+      "regularFilePayloadBytes": 1652058,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/studio-server",
+      "regularFilePayloadBytes": 1372807,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@asamuzakjp/css-color",
+      "regularFilePayloadBytes": 2097817,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/jsdom",
+      "regularFilePayloadBytes": 3179723,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/svgo",
+      "regularFilePayloadBytes": 1494938,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/remotion",
+      "regularFilePayloadBytes": 1700893,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/caniuse-lite",
+      "regularFilePayloadBytes": 1484941,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/css-tree",
+      "regularFilePayloadBytes": 1362649,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/three",
+      "regularFilePayloadBytes": 1640565,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@rspack/core",
+      "regularFilePayloadBytes": 1544488,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/types",
+      "regularFilePayloadBytes": 2750769,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/oniguruma-to-es",
+      "regularFilePayloadBytes": 997453,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/csso/node_modules/css-tree",
+      "regularFilePayloadBytes": 1155242,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@emnapi/core",
+      "regularFilePayloadBytes": 2217756,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@remotion/studio-server/node_modules/@babel/types",
+      "regularFilePayloadBytes": 2412281,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/codemods/node_modules/@babel/types",
+      "regularFilePayloadBytes": 2412281,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@fontsource-variable/caveat",
+      "regularFilePayloadBytes": 244072,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/js-yaml",
+      "regularFilePayloadBytes": 960180,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/node-fetch-native",
+      "regularFilePayloadBytes": 738781,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ajv",
+      "regularFilePayloadBytes": 1033496,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/sharp",
+      "regularFilePayloadBytes": 962168,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/source-map-support/node_modules/source-map",
+      "regularFilePayloadBytes": 805224,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/recast/node_modules/source-map",
+      "regularFilePayloadBytes": 805224,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/core",
+      "regularFilePayloadBytes": 810551,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/shiki",
+      "regularFilePayloadBytes": 601994,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/iconv-lite",
+      "regularFilePayloadBytes": 348518,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/oniguruma-parser",
+      "regularFilePayloadBytes": 663934,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/helpers",
+      "regularFilePayloadBytes": 877305,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@asamuzakjp/css-color/node_modules/lru-cache",
+      "regularFilePayloadBytes": 804301,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@shikijs/themes",
+      "regularFilePayloadBytes": 1484289,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/fflate",
+      "regularFilePayloadBytes": 796742,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/google-auth-library",
+      "regularFilePayloadBytes": 784244,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/traverse",
+      "regularFilePayloadBytes": 708138,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/csso",
+      "regularFilePayloadBytes": 605504,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@shikijs/engine-oniguruma",
+      "regularFilePayloadBytes": 233506,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/unenv",
+      "regularFilePayloadBytes": 625906,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/regex",
+      "regularFilePayloadBytes": 559829,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tsx",
+      "regularFilePayloadBytes": 396881,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@tybys/wasm-util",
+      "regularFilePayloadBytes": 826156,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/csstype",
+      "regularFilePayloadBytes": 1253449,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/acorn",
+      "regularFilePayloadBytes": 565327,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/diff",
+      "regularFilePayloadBytes": 519469,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/enhanced-resolve",
+      "regularFilePayloadBytes": 543900,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/h3",
+      "regularFilePayloadBytes": 529501,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/astro/node_modules/sharp",
+      "regularFilePayloadBytes": 533628,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/fontkitten",
+      "regularFilePayloadBytes": 345306,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/generator",
+      "regularFilePayloadBytes": 539451,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/parse5/node_modules/entities",
+      "regularFilePayloadBytes": 540551,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/lenis",
+      "regularFilePayloadBytes": 457528,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mdn-data",
+      "regularFilePayloadBytes": 732388,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ast-types",
+      "regularFilePayloadBytes": 673481,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@tanstack/virtual-core",
+      "regularFilePayloadBytes": 404945,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/canvas",
+      "regularFilePayloadBytes": 487787,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@module-federation/runtime-core",
+      "regularFilePayloadBytes": 486640,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/blake3-wasm",
+      "regularFilePayloadBytes": 437586,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/canvas",
+      "regularFilePayloadBytes": 402510,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@remotion/cli",
+      "regularFilePayloadBytes": 489787,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/hast-util-raw/node_modules/entities",
+      "regularFilePayloadBytes": 327668,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/hast-util-from-html/node_modules/entities",
+      "regularFilePayloadBytes": 327668,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/studio-shared",
+      "regularFilePayloadBytes": 447860,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/magic-string",
+      "regularFilePayloadBytes": 459761,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/parse5",
+      "regularFilePayloadBytes": 695873,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/csso/node_modules/mdn-data",
+      "regularFilePayloadBytes": 591444,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/unstorage",
+      "regularFilePayloadBytes": 365914,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/magicast",
+      "regularFilePayloadBytes": 381526,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/bignumber.js",
+      "regularFilePayloadBytes": 351589,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/react",
+      "regularFilePayloadBytes": 408108,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/entities",
+      "regularFilePayloadBytes": 412892,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@drizzle-team/brocli",
+      "regularFilePayloadBytes": 360392,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/player",
+      "regularFilePayloadBytes": 334459,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/decimal.js",
+      "regularFilePayloadBytes": 284347,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/hast-util-raw/node_modules/parse5",
+      "regularFilePayloadBytes": 387231,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/hast-util-from-html/node_modules/parse5",
+      "regularFilePayloadBytes": 387231,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@emnapi/runtime",
+      "regularFilePayloadBytes": 436901,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@remotion/web-renderer",
+      "regularFilePayloadBytes": 290848,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/media",
+      "regularFilePayloadBytes": 336701,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tr46",
+      "regularFilePayloadBytes": 225902,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@remotion/paths",
+      "regularFilePayloadBytes": 302968,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/node-addon-api",
+      "regularFilePayloadBytes": 396312,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/es-module-lexer",
+      "regularFilePayloadBytes": 175452,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/crossws",
+      "regularFilePayloadBytes": 270684,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/meshoptimizer",
+      "regularFilePayloadBytes": 263546,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/runtime",
+      "regularFilePayloadBytes": 247215,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/recast",
+      "regularFilePayloadBytes": 251819,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/studio-protocol",
+      "regularFilePayloadBytes": 278313,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/postcss",
+      "regularFilePayloadBytes": 218290,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/esprima",
+      "regularFilePayloadBytes": 314361,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/source-map",
+      "regularFilePayloadBytes": 185657,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/webpack-sources",
+      "regularFilePayloadBytes": 246797,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/json5",
+      "regularFilePayloadBytes": 235198,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tough-cookie",
+      "regularFilePayloadBytes": 227724,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/get-tsconfig",
+      "regularFilePayloadBytes": 163865,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-to-markdown",
+      "regularFilePayloadBytes": 198862,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/css-select",
+      "regularFilePayloadBytes": 328078,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/postcss-selector-parser",
+      "regularFilePayloadBytes": 215009,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@speed-highlight/core",
+      "regularFilePayloadBytes": 245751,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/svgo/node_modules/commander",
+      "regularFilePayloadBytes": 176667,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tldts-core",
+      "regularFilePayloadBytes": 222678,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/fast-uri",
+      "regularFilePayloadBytes": 220886,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/bundler",
+      "regularFilePayloadBytes": 243754,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@cloudflare/kv-asset-handler",
+      "regularFilePayloadBytes": 182501,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/baseline-browser-mapping",
+      "regularFilePayloadBytes": 135684,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@emnapi/wasi-threads",
+      "regularFilePayloadBytes": 232189,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@xtuc/long",
+      "regularFilePayloadBytes": 190308,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/argparse",
+      "regularFilePayloadBytes": 171548,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/neo-async",
+      "regularFilePayloadBytes": 297636,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/node-mock-http",
+      "regularFilePayloadBytes": 148270,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/kiwi-schema",
+      "regularFilePayloadBytes": 243911,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/memfs",
+      "regularFilePayloadBytes": 178126,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/helper-module-transforms",
+      "regularFilePayloadBytes": 161712,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ultrahtml",
+      "regularFilePayloadBytes": 163597,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/html-entities",
+      "regularFilePayloadBytes": 132312,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/source-map-js",
+      "regularFilePayloadBytes": 142723,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/terser-webpack-plugin",
+      "regularFilePayloadBytes": 180364,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark",
+      "regularFilePayloadBytes": 209945,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/gaxios",
+      "regularFilePayloadBytes": 231037,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/electron-to-chromium",
+      "regularFilePayloadBytes": 202711,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/saxes",
+      "regularFilePayloadBytes": 163774,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@cloudflare/vite-plugin/node_modules/ws",
+      "regularFilePayloadBytes": 151410,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@module-federation/sdk",
+      "regularFilePayloadBytes": 179306,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ws",
+      "regularFilePayloadBytes": 151087,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-core-commonmark",
+      "regularFilePayloadBytes": 266731,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/css-what",
+      "regularFilePayloadBytes": 573531,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/esbuild",
+      "regularFilePayloadBytes": 147361,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/bundler/node_modules/esbuild",
+      "regularFilePayloadBytes": 146953,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/node-abi/node_modules/semver",
+      "regularFilePayloadBytes": 118657,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/astro/node_modules/semver",
+      "regularFilePayloadBytes": 118657,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/readable-stream",
+      "regularFilePayloadBytes": 123971,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/css-loader",
+      "regularFilePayloadBytes": 142112,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/prompts",
+      "regularFilePayloadBytes": 186815,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/astro/node_modules/esbuild",
+      "regularFilePayloadBytes": 143823,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-to-hast",
+      "regularFilePayloadBytes": 131742,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ajv-keywords",
+      "regularFilePayloadBytes": 131806,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/node-fetch",
+      "regularFilePayloadBytes": 107319,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/smol-toml",
+      "regularFilePayloadBytes": 140039,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@cspotcode/source-map-support",
+      "regularFilePayloadBytes": 102089,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/cssstyle",
+      "regularFilePayloadBytes": 216766,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/drizzle-kit/node_modules/esbuild",
+      "regularFilePayloadBytes": 135343,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/unified",
+      "regularFilePayloadBytes": 145932,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@jridgewell/trace-mapping",
+      "regularFilePayloadBytes": 146724,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/astro/node_modules/get-tsconfig",
+      "regularFilePayloadBytes": 97010,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/sharp/node_modules/semver",
+      "regularFilePayloadBytes": 101065,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/css-loader/node_modules/semver",
+      "regularFilePayloadBytes": 101065,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@esbuild-kit/core-utils/node_modules/esbuild",
+      "regularFilePayloadBytes": 131272,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/ast",
+      "regularFilePayloadBytes": 207436,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@tweenjs/tween.js",
+      "regularFilePayloadBytes": 161333,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webgpu/types",
+      "regularFilePayloadBytes": 124868,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/media-utils",
+      "regularFilePayloadBytes": 115379,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/undici-types",
+      "regularFilePayloadBytes": 116546,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/devalue",
+      "regularFilePayloadBytes": 110412,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/eslint",
+      "regularFilePayloadBytes": 195627,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/jsonc-parser",
+      "regularFilePayloadBytes": 212821,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/nwsapi",
+      "regularFilePayloadBytes": 104024,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/mime-db",
+      "regularFilePayloadBytes": 205539,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/studio/node_modules/semver",
+      "regularFilePayloadBytes": 93390,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/studio-server/node_modules/semver",
+      "regularFilePayloadBytes": 93390,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/cli/node_modules/semver",
+      "regularFilePayloadBytes": 93390,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/source-map-support",
+      "regularFilePayloadBytes": 85177,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/property-information",
+      "regularFilePayloadBytes": 122232,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/react",
+      "regularFilePayloadBytes": 178663,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@shikijs/vscode-textmate",
+      "regularFilePayloadBytes": 129644,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@rspack/plugin-react-refresh",
+      "regularFilePayloadBytes": 97113,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/watchpack",
+      "regularFilePayloadBytes": 108498,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/aria-query",
+      "regularFilePayloadBytes": 176114,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/wasm-parser",
+      "regularFilePayloadBytes": 137455,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@rspack/binding",
+      "regularFilePayloadBytes": 113218,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/youch",
+      "regularFilePayloadBytes": 90774,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/picomatch",
+      "regularFilePayloadBytes": 93759,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@esbuild-kit/core-utils",
+      "regularFilePayloadBytes": 64096,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/domutils",
+      "regularFilePayloadBytes": 166738,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/anymatch/node_modules/picomatch",
+      "regularFilePayloadBytes": 90605,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@clack/prompts",
+      "regularFilePayloadBytes": 94642,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/chokidar",
+      "regularFilePayloadBytes": 82062,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/timeline-utils",
+      "regularFilePayloadBytes": 114830,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/buffer",
+      "regularFilePayloadBytes": 91279,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/zustand",
+      "regularFilePayloadBytes": 95173,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/schema-utils",
+      "regularFilePayloadBytes": 95453,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/neotraverse",
+      "regularFilePayloadBytes": 140237,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/motion-utils",
+      "regularFilePayloadBytes": 95659,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/yargs-parser",
+      "regularFilePayloadBytes": 85628,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ufo",
+      "regularFilePayloadBytes": 112244,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/dotenv",
+      "regularFilePayloadBytes": 93328,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/bl/node_modules/buffer",
+      "regularFilePayloadBytes": 82527,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-from-markdown",
+      "regularFilePayloadBytes": 105775,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/p-queue",
+      "regularFilePayloadBytes": 85075,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@cspotcode/source-map-support/node_modules/@jridgewell/trace-mapping",
+      "regularFilePayloadBytes": 92278,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/parse-latin",
+      "regularFilePayloadBytes": 72096,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/vfile",
+      "regularFilePayloadBytes": 121686,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/rrweb-cssom",
+      "regularFilePayloadBytes": 105478,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@poppinss/dumper",
+      "regularFilePayloadBytes": 104281,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@csstools/css-color-parser",
+      "regularFilePayloadBytes": 105150,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@sindresorhus/is",
+      "regularFilePayloadBytes": 106135,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/axobject-query",
+      "regularFilePayloadBytes": 110878,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/jest-worker",
+      "regularFilePayloadBytes": 81896,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/whatwg-url",
+      "regularFilePayloadBytes": 98558,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/cosmiconfig",
+      "regularFilePayloadBytes": 78453,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@csstools/css-calc",
+      "regularFilePayloadBytes": 71012,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/gcp-metadata",
+      "regularFilePayloadBytes": 62315,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/google-logging-utils",
+      "regularFilePayloadBytes": 62989,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/semver",
+      "regularFilePayloadBytes": 68343,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/commander",
+      "regularFilePayloadBytes": 62442,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/browserslist",
+      "regularFilePayloadBytes": 70631,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tapable",
+      "regularFilePayloadBytes": 73418,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tslib",
+      "regularFilePayloadBytes": 90359,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@jridgewell/sourcemap-codec",
+      "regularFilePayloadBytes": 96626,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/template",
+      "regularFilePayloadBytes": 70678,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-extension-gfm-table",
+      "regularFilePayloadBytes": 94909,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/unifont",
+      "regularFilePayloadBytes": 66410,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/hast-util-to-html",
+      "regularFilePayloadBytes": 73017,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@jridgewell/gen-mapping",
+      "regularFilePayloadBytes": 93797,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@svgr/hast-util-to-babel-ast",
+      "regularFilePayloadBytes": 73033,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@img/colour",
+      "regularFilePayloadBytes": 73264,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/path-to-regexp",
+      "regularFilePayloadBytes": 112042,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@csstools/color-helpers",
+      "regularFilePayloadBytes": 80870,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/ofetch",
+      "regularFilePayloadBytes": 63925,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/sax",
+      "regularFilePayloadBytes": 61678,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/eslint-scope",
+      "regularFilePayloadBytes": 78356,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@shikijs/core",
+      "regularFilePayloadBytes": 64401,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/events",
+      "regularFilePayloadBytes": 82778,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/xxhash-wasm",
+      "regularFilePayloadBytes": 138631,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-extension-gfm-footnote",
+      "regularFilePayloadBytes": 79466,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ajv-formats",
+      "regularFilePayloadBytes": 56763,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/babel__traverse",
+      "regularFilePayloadBytes": 85966,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tiny-inflate",
+      "regularFilePayloadBytes": 43000,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@clack/core",
+      "regularFilePayloadBytes": 56045,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@csstools/css-tokenizer",
+      "regularFilePayloadBytes": 72983,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/character-entities",
+      "regularFilePayloadBytes": 44634,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/regex-recursion",
+      "regularFilePayloadBytes": 53810,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/helper-compilation-targets",
+      "regularFilePayloadBytes": 53791,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@vitejs/plugin-react",
+      "regularFilePayloadBytes": 46248,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/bl",
+      "regularFilePayloadBytes": 64427,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@jridgewell/remapping",
+      "regularFilePayloadBytes": 59366,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/execa",
+      "regularFilePayloadBytes": 57525,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/its-fine",
+      "regularFilePayloadBytes": 60079,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/helper-validator-identifier",
+      "regularFilePayloadBytes": 48813,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/hast-util-from-html",
+      "regularFilePayloadBytes": 59888,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/http-cache-semantics",
+      "regularFilePayloadBytes": 50444,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/helper-module-imports",
+      "regularFilePayloadBytes": 63720,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@astrojs/internal-helpers",
+      "regularFilePayloadBytes": 46873,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@module-federation/webpack-bundler-runtime",
+      "regularFilePayloadBytes": 95037,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/debug",
+      "regularFilePayloadBytes": 42793,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/cookie",
+      "regularFilePayloadBytes": 60539,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/unist-util-visit-parents",
+      "regularFilePayloadBytes": 62728,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/style-loader",
+      "regularFilePayloadBytes": 58928,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-extension-gfm-autolink-literal",
+      "regularFilePayloadBytes": 65381,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/open",
+      "regularFilePayloadBytes": 46288,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/domhandler",
+      "regularFilePayloadBytes": 75339,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/hastscript",
+      "regularFilePayloadBytes": 47094,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/react-reconciler",
+      "regularFilePayloadBytes": 47859,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/human-signals",
+      "regularFilePayloadBytes": 44307,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-symbol",
+      "regularFilePayloadBytes": 40530,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/eventemitter3",
+      "regularFilePayloadBytes": 74386,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/safer-buffer",
+      "regularFilePayloadBytes": 42299,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/xmlchars",
+      "regularFilePayloadBytes": 58957,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/remark-rehype",
+      "regularFilePayloadBytes": 48301,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/hast-util-to-text",
+      "regularFilePayloadBytes": 36397,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-types",
+      "regularFilePayloadBytes": 38308,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/formdata-polyfill",
+      "regularFilePayloadBytes": 32220,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/iron-webcrypto",
+      "regularFilePayloadBytes": 50071,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/prebuild-install",
+      "regularFilePayloadBytes": 34180,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@types/webxr",
+      "regularFilePayloadBytes": 45995,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/json-bigint",
+      "regularFilePayloadBytes": 37345,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@shikijs/primitive",
+      "regularFilePayloadBytes": 39290,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/obug",
+      "regularFilePayloadBytes": 29669,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/hast-util-raw",
+      "regularFilePayloadBytes": 34246,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@rollup/pluginutils",
+      "regularFilePayloadBytes": 68566,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/pathe",
+      "regularFilePayloadBytes": 51332,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/code-frame",
+      "regularFilePayloadBytes": 34632,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/leb128",
+      "regularFilePayloadBytes": 48526,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/jsesc",
+      "regularFilePayloadBytes": 32280,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@csstools/css-parser-algorithms",
+      "regularFilePayloadBytes": 45381,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/scheduler",
+      "regularFilePayloadBytes": 82659,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/react-refresh",
+      "regularFilePayloadBytes": 58408,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@astrojs/react",
+      "regularFilePayloadBytes": 33680,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/safe-buffer",
+      "regularFilePayloadBytes": 32101,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-gfm-table",
+      "regularFilePayloadBytes": 33805,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/graceful-fs",
+      "regularFilePayloadBytes": 32535,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/fdir",
+      "regularFilePayloadBytes": 53291,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/babel__core",
+      "regularFilePayloadBytes": 33020,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@jridgewell/resolve-uri",
+      "regularFilePayloadBytes": 53153,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-subtokenize",
+      "regularFilePayloadBytes": 51162,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/svg-parser",
+      "regularFilePayloadBytes": 47859,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tinyexec",
+      "regularFilePayloadBytes": 28021,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/stringify-entities",
+      "regularFilePayloadBytes": 31318,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/error-stack-parser",
+      "regularFilePayloadBytes": 35935,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/package-manager-detector",
+      "regularFilePayloadBytes": 30934,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@tanstack/react-virtual",
+      "regularFilePayloadBytes": 56532,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/readdirp",
+      "regularFilePayloadBytes": 26832,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/https-proxy-agent",
+      "regularFilePayloadBytes": 35157,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ohash",
+      "regularFilePayloadBytes": 24287,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/symbol-tree",
+      "regularFilePayloadBytes": 57073,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@shikijs/types",
+      "regularFilePayloadBytes": 30770,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tar-stream",
+      "regularFilePayloadBytes": 27671,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/nth-check",
+      "regularFilePayloadBytes": 42555,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/unist-util-visit",
+      "regularFilePayloadBytes": 35985,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@astrojs/markdown-remark",
+      "regularFilePayloadBytes": 28299,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/react-use-measure",
+      "regularFilePayloadBytes": 29307,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/helper-string-parser",
+      "regularFilePayloadBytes": 31816,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/minimist",
+      "regularFilePayloadBytes": 33202,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/estree-walker",
+      "regularFilePayloadBytes": 50243,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ci-info",
+      "regularFilePayloadBytes": 30685,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@svgr/babel-plugin-transform-svg-component",
+      "regularFilePayloadBytes": 32766,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tar-fs",
+      "regularFilePayloadBytes": 32792,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@types/react-dom",
+      "regularFilePayloadBytes": 32862,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/rehype-parse",
+      "regularFilePayloadBytes": 24530,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/esrecurse/node_modules/estraverse",
+      "regularFilePayloadBytes": 37094,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/postcss-value-parser",
+      "regularFilePayloadBytes": 27193,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/hast-util-from-parse5",
+      "regularFilePayloadBytes": 24308,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/estraverse",
+      "regularFilePayloadBytes": 36325,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tinyglobby",
+      "regularFilePayloadBytes": 39288,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/agent-base",
+      "regularFilePayloadBytes": 31286,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/detect-libc",
+      "regularFilePayloadBytes": 26437,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@ungap/structured-clone",
+      "regularFilePayloadBytes": 29712,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/fetch-blob",
+      "regularFilePayloadBytes": 21755,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/unist-util-is",
+      "regularFilePayloadBytes": 31489,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/youch-core",
+      "regularFilePayloadBytes": 22454,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/remark-gfm",
+      "regularFilePayloadBytes": 21993,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/punycode",
+      "regularFilePayloadBytes": 33514,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/webidl-conversions",
+      "regularFilePayloadBytes": 24242,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/markdown-table",
+      "regularFilePayloadBytes": 28549,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-find-and-replace",
+      "regularFilePayloadBytes": 23267,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/gensync",
+      "regularFilePayloadBytes": 28891,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@jridgewell/source-map",
+      "regularFilePayloadBytes": 33473,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@rspack/lite-tapable",
+      "regularFilePayloadBytes": 62172,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/postcss-modules-local-by-default",
+      "regularFilePayloadBytes": 26331,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/update-browserslist-db",
+      "regularFilePayloadBytes": 23332,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-gfm-autolink-literal",
+      "regularFilePayloadBytes": 24786,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/vfile-message",
+      "regularFilePayloadBytes": 46403,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/extend",
+      "regularFilePayloadBytes": 23461,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/vitefu",
+      "regularFilePayloadBytes": 24001,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/rehype-stringify",
+      "regularFilePayloadBytes": 20197,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/fs-monkey",
+      "regularFilePayloadBytes": 22866,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/rc",
+      "regularFilePayloadBytes": 17255,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@types/hast",
+      "regularFilePayloadBytes": 35267,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-gfm-footnote",
+      "regularFilePayloadBytes": 24051,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ecdsa-sig-formatter",
+      "regularFilePayloadBytes": 20588,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-extension-gfm-strikethrough",
+      "regularFilePayloadBytes": 27585,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/retext-smartypants",
+      "regularFilePayloadBytes": 23876,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/cookie-es",
+      "regularFilePayloadBytes": 47858,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@svgr/core",
+      "regularFilePayloadBytes": 24799,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/loader-runner",
+      "regularFilePayloadBytes": 21025,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/helper-globals",
+      "regularFilePayloadBytes": 23079,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/dom-serializer",
+      "regularFilePayloadBytes": 28813,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/trough",
+      "regularFilePayloadBytes": 22877,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/hast-util-to-parse5",
+      "regularFilePayloadBytes": 20064,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/devlop",
+      "regularFilePayloadBytes": 22010,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/remark-stringify",
+      "regularFilePayloadBytes": 19639,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/compat-data",
+      "regularFilePayloadBytes": 68207,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/wasm-edit",
+      "regularFilePayloadBytes": 34634,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@astrojs/telemetry",
+      "regularFilePayloadBytes": 20559,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-gfm",
+      "regularFilePayloadBytes": 22153,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-extension-gfm-task-list-item",
+      "regularFilePayloadBytes": 24410,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/js-tokens",
+      "regularFilePayloadBytes": 15069,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/cssesc",
+      "regularFilePayloadBytes": 17488,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/remark-parse",
+      "regularFilePayloadBytes": 19481,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/stackframe",
+      "regularFilePayloadBytes": 23612,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/github-slugger",
+      "regularFilePayloadBytes": 15900,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mrmime",
+      "regularFilePayloadBytes": 33008,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-character",
+      "regularFilePayloadBytes": 42421,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/http-proxy-agent",
+      "regularFilePayloadBytes": 23348,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@cloudflare/unenv-preset",
+      "regularFilePayloadBytes": 31620,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/cross-spawn",
+      "regularFilePayloadBytes": 16094,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@rolldown/pluginutils",
+      "regularFilePayloadBytes": 23220,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/jws",
+      "regularFilePayloadBytes": 18822,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/radix3",
+      "regularFilePayloadBytes": 31613,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@poppinss/colors/node_modules/kleur",
+      "regularFilePayloadBytes": 20250,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/json-schema",
+      "regularFilePayloadBytes": 31748,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/mdast",
+      "regularFilePayloadBytes": 29432,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-gfm-task-list-item",
+      "regularFilePayloadBytes": 19413,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/node-releases",
+      "regularFilePayloadBytes": 62032,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/json-schema-traverse",
+      "regularFilePayloadBytes": 22220,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-gfm-strikethrough",
+      "regularFilePayloadBytes": 17849,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/estree",
+      "regularFilePayloadBytes": 26153,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-extension-gfm",
+      "regularFilePayloadBytes": 20321,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/captions",
+      "regularFilePayloadBytes": 27329,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tunnel-agent",
+      "regularFilePayloadBytes": 16679,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/lru-cache",
+      "regularFilePayloadBytes": 15714,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/studio/node_modules/lru-cache",
+      "regularFilePayloadBytes": 15643,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/studio-server/node_modules/lru-cache",
+      "regularFilePayloadBytes": 15643,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/cli/node_modules/lru-cache",
+      "regularFilePayloadBytes": 15643,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@capsizecss/unpack",
+      "regularFilePayloadBytes": 19383,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-edit-map",
+      "regularFilePayloadBytes": 25903,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@module-federation/runtime",
+      "regularFilePayloadBytes": 26312,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/no-case",
+      "regularFilePayloadBytes": 25128,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/nanoid",
+      "regularFilePayloadBytes": 25291,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/postcss-modules-scope",
+      "regularFilePayloadBytes": 17465,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mime-types",
+      "regularFilePayloadBytes": 18272,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/simple-get",
+      "regularFilePayloadBytes": 14971,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/w3c-xmlserializer",
+      "regularFilePayloadBytes": 17973,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/wast-printer",
+      "regularFilePayloadBytes": 39576,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/whatwg-mimetype",
+      "regularFilePayloadBytes": 16721,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/error-stack-parser-es",
+      "regularFilePayloadBytes": 30049,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/resolve-pkg-maps",
+      "regularFilePayloadBytes": 15037,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/rehype-raw",
+      "regularFilePayloadBytes": 12527,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@esbuild-kit/esm-loader",
+      "regularFilePayloadBytes": 13364,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/dom-webcodecs",
+      "regularFilePayloadBytes": 23062,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-factory-destination",
+      "regularFilePayloadBytes": 20549,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/convert-source-map",
+      "regularFilePayloadBytes": 15854,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/defu",
+      "regularFilePayloadBytes": 20683,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/p-limit",
+      "regularFilePayloadBytes": 16103,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/wasm-gen",
+      "regularFilePayloadBytes": 28065,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-sanitize-uri",
+      "regularFilePayloadBytes": 17917,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/html-escaper",
+      "regularFilePayloadBytes": 15567,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-factory-label",
+      "regularFilePayloadBytes": 17588,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/rehype",
+      "regularFilePayloadBytes": 13285,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@astrojs/prism",
+      "regularFilePayloadBytes": 14321,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/jwa",
+      "regularFilePayloadBytes": 14052,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tiny-invariant",
+      "regularFilePayloadBytes": 14809,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/helper-wasm-bytecode",
+      "regularFilePayloadBytes": 34232,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/vfile-location",
+      "regularFilePayloadBytes": 12377,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/xml-name-validator",
+      "regularFilePayloadBytes": 13574,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/string_decoder",
+      "regularFilePayloadBytes": 14427,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/character-entities-html4",
+      "regularFilePayloadBytes": 11364,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-factory-title",
+      "regularFilePayloadBytes": 16527,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@svgr/plugin-jsx",
+      "regularFilePayloadBytes": 12846,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/openai-whisper",
+      "regularFilePayloadBytes": 17198,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/json-parse-even-better-errors",
+      "regularFilePayloadBytes": 10426,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-to-string",
+      "regularFilePayloadBytes": 12692,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@poppinss/colors",
+      "regularFilePayloadBytes": 14490,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/suspend-react",
+      "regularFilePayloadBytes": 13333,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@svgr/babel-plugin-svg-dynamic-title",
+      "regularFilePayloadBytes": 13835,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/napi-build-utils",
+      "regularFilePayloadBytes": 12670,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/unist-util-modify-children",
+      "regularFilePayloadBytes": 13619,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/zwitch",
+      "regularFilePayloadBytes": 13752,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-extension-gfm-tagfilter",
+      "regularFilePayloadBytes": 11960,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/p-timeout",
+      "regularFilePayloadBytes": 13155,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@svgr/babel-plugin-add-jsx-attribute",
+      "regularFilePayloadBytes": 13493,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-factory-space",
+      "regularFilePayloadBytes": 17845,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/yallist",
+      "regularFilePayloadBytes": 14766,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/which",
+      "regularFilePayloadBytes": 9975,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/studio/node_modules/yallist",
+      "regularFilePayloadBytes": 14752,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/studio-server/node_modules/yallist",
+      "regularFilePayloadBytes": 14752,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/cli/node_modules/yallist",
+      "regularFilePayloadBytes": 14752,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/glob-to-regexp",
+      "regularFilePayloadBytes": 18100,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/escalade",
+      "regularFilePayloadBytes": 12385,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/hast-util-parse-selector",
+      "regularFilePayloadBytes": 12652,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-chunked",
+      "regularFilePayloadBytes": 16255,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/helper-plugin-utils",
+      "regularFilePayloadBytes": 11761,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/lower-case",
+      "regularFilePayloadBytes": 17661,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/fast-string-truncated-width",
+      "regularFilePayloadBytes": 12139,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/helper-validator-option",
+      "regularFilePayloadBytes": 11775,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/unist-util-position",
+      "regularFilePayloadBytes": 12779,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@poppinss/dumper/node_modules/supports-color",
+      "regularFilePayloadBytes": 10717,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/unist-util-stringify-position",
+      "regularFilePayloadBytes": 13180,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/dset",
+      "regularFilePayloadBytes": 10779,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/unist-util-visit-children",
+      "regularFilePayloadBytes": 13681,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/kleur",
+      "regularFilePayloadBytes": 9893,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/dequal",
+      "regularFilePayloadBytes": 14229,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@svgr/babel-plugin-transform-react-native-svg",
+      "regularFilePayloadBytes": 13196,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/get-stream",
+      "regularFilePayloadBytes": 12176,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@shikijs/engine-javascript",
+      "regularFilePayloadBytes": 11898,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/hast-util-whitespace",
+      "regularFilePayloadBytes": 11781,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-combine-extensions",
+      "regularFilePayloadBytes": 12387,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/whatwg-encoding",
+      "regularFilePayloadBytes": 13339,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@svgr/babel-preset",
+      "regularFilePayloadBytes": 14145,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/unist-util-remove-position",
+      "regularFilePayloadBytes": 11038,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/use-sync-external-store",
+      "regularFilePayloadBytes": 28183,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/node-abi",
+      "regularFilePayloadBytes": 18697,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-definitions",
+      "regularFilePayloadBytes": 10772,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/array-iterate",
+      "regularFilePayloadBytes": 10941,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/streaming",
+      "regularFilePayloadBytes": 20032,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@oslojs/encoding",
+      "regularFilePayloadBytes": 17748,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/retext-latin",
+      "regularFilePayloadBytes": 12446,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/base64-js",
+      "regularFilePayloadBytes": 9624,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/helper-wasm-section",
+      "regularFilePayloadBytes": 19727,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mdast-util-phrasing",
+      "regularFilePayloadBytes": 10032,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/babel__generator",
+      "regularFilePayloadBytes": 11441,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/esrecurse",
+      "regularFilePayloadBytes": 13527,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-resolve-all",
+      "regularFilePayloadBytes": 10316,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/icss-utils",
+      "regularFilePayloadBytes": 9998,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ini",
+      "regularFilePayloadBytes": 9304,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@remotion/licensing",
+      "regularFilePayloadBytes": 14262,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@poppinss/exception",
+      "regularFilePayloadBytes": 9835,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/elevenlabs",
+      "regularFilePayloadBytes": 15859,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/clsx",
+      "regularFilePayloadBytes": 8555,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/regex-utilities",
+      "regularFilePayloadBytes": 15439,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/postcss-modules-extract-imports",
+      "regularFilePayloadBytes": 11185,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/fontace",
+      "regularFilePayloadBytes": 9851,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-factory-whitespace",
+      "regularFilePayloadBytes": 12143,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/signal-exit",
+      "regularFilePayloadBytes": 9958,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/html-encoding-sniffer",
+      "regularFilePayloadBytes": 11662,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/camelcase",
+      "regularFilePayloadBytes": 11697,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-decode-numeric-character-reference",
+      "regularFilePayloadBytes": 11414,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/comma-separated-tokens",
+      "regularFilePayloadBytes": 9971,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-classify-character",
+      "regularFilePayloadBytes": 11428,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/decode-named-character-reference",
+      "regularFilePayloadBytes": 9277,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/destr",
+      "regularFilePayloadBytes": 11035,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/pump",
+      "regularFilePayloadBytes": 8913,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-decode-string",
+      "regularFilePayloadBytes": 11088,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-normalize-identifier",
+      "regularFilePayloadBytes": 12256,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/nlcst",
+      "regularFilePayloadBytes": 13124,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/isexe",
+      "regularFilePayloadBytes": 10956,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/plugin-transform-react-jsx-source",
+      "regularFilePayloadBytes": 9186,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/supports-color",
+      "regularFilePayloadBytes": 8452,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-html-tag-name",
+      "regularFilePayloadBytes": 10426,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/chrome-trace-event",
+      "regularFilePayloadBytes": 9806,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/postcss-modules-values",
+      "regularFilePayloadBytes": 9657,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@babel/plugin-transform-react-jsx-self",
+      "regularFilePayloadBytes": 9022,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/data-uri-to-buffer",
+      "regularFilePayloadBytes": 10049,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/nlcst-to-string",
+      "regularFilePayloadBytes": 8828,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/retext-stringify",
+      "regularFilePayloadBytes": 10991,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/fast-deep-equal",
+      "regularFilePayloadBytes": 12966,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/anymatch",
+      "regularFilePayloadBytes": 9654,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/deep-extend",
+      "regularFilePayloadBytes": 9190,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/dot-case",
+      "regularFilePayloadBytes": 10481,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/snake-case",
+      "regularFilePayloadBytes": 10360,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/node-domexception",
+      "regularFilePayloadBytes": 29162,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/normalize-path",
+      "regularFilePayloadBytes": 9219,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/error-ex",
+      "regularFilePayloadBytes": 9036,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/fast-wrap-ansi",
+      "regularFilePayloadBytes": 10710,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/character-entities-legacy",
+      "regularFilePayloadBytes": 9141,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/data-urls",
+      "regularFilePayloadBytes": 7834,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/wasm-opt",
+      "regularFilePayloadBytes": 14437,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/retext",
+      "regularFilePayloadBytes": 10293,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/micromark-util-encode",
+      "regularFilePayloadBytes": 7971,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/remark-smartypants",
+      "regularFilePayloadBytes": 7648,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@module-federation/error-codes",
+      "regularFilePayloadBytes": 11663,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/yocto-queue",
+      "regularFilePayloadBytes": 8117,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/trim-lines",
+      "regularFilePayloadBytes": 7493,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@svgr/babel-plugin-svg-em-dimensions",
+      "regularFilePayloadBytes": 7988,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/space-separated-tokens",
+      "regularFilePayloadBytes": 7753,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/longest-streak",
+      "regularFilePayloadBytes": 7661,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@xtuc/ieee754",
+      "regularFilePayloadBytes": 8575,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/tinyclip",
+      "regularFilePayloadBytes": 8131,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ccount",
+      "regularFilePayloadBytes": 7344,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/flattie",
+      "regularFilePayloadBytes": 6956,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/buffer-equal-constant-time",
+      "regularFilePayloadBytes": 5232,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/dom-mediacapture-transform",
+      "regularFilePayloadBytes": 7780,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/utf8",
+      "regularFilePayloadBytes": 12286,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/common-ancestor-path",
+      "regularFilePayloadBytes": 9161,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/web-namespaces",
+      "regularFilePayloadBytes": 7443,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/fonts",
+      "regularFilePayloadBytes": 10195,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/npm-run-path",
+      "regularFilePayloadBytes": 8128,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ms",
+      "regularFilePayloadBytes": 6721,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/html-void-elements",
+      "regularFilePayloadBytes": 6899,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/bail",
+      "regularFilePayloadBytes": 6353,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/uncrypto",
+      "regularFilePayloadBytes": 7871,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/domelementtype",
+      "regularFilePayloadBytes": 11359,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@clack/prompts/node_modules/sisteransi",
+      "regularFilePayloadBytes": 7426,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@clack/core/node_modules/sisteransi",
+      "regularFilePayloadBytes": 7426,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/helper-buffer",
+      "regularFilePayloadBytes": 10781,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/ieee754",
+      "regularFilePayloadBytes": 6796,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/acorn-import-phases",
+      "regularFilePayloadBytes": 7462,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@svgr/babel-plugin-replace-jsx-attribute-value",
+      "regularFilePayloadBytes": 7038,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mimic-response",
+      "regularFilePayloadBytes": 6003,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@module-federation/runtime-tools",
+      "regularFilePayloadBytes": 7879,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/onetime",
+      "regularFilePayloadBytes": 6173,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/babel__template",
+      "regularFilePayloadBytes": 6409,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/is-arrayish",
+      "regularFilePayloadBytes": 4053,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/picocolors",
+      "regularFilePayloadBytes": 6373,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/helper-api-error",
+      "regularFilePayloadBytes": 11298,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/sisteransi",
+      "regularFilePayloadBytes": 6791,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/unist",
+      "regularFilePayloadBytes": 6262,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/parse-json",
+      "regularFilePayloadBytes": 5409,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/decompress-response",
+      "regularFilePayloadBytes": 5472,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/floating-point-hex-parser",
+      "regularFilePayloadBytes": 6373,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/callsites",
+      "regularFilePayloadBytes": 6332,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/end-of-stream",
+      "regularFilePayloadBytes": 6295,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@svgr/babel-plugin-remove-jsx-attribute",
+      "regularFilePayloadBytes": 5014,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@remotion/zod-types",
+      "regularFilePayloadBytes": 7157,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/helper-numbers",
+      "regularFilePayloadBytes": 10464,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/buffer-from",
+      "regularFilePayloadBytes": 5047,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/expand-template",
+      "regularFilePayloadBytes": 5410,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/strip-json-comments",
+      "regularFilePayloadBytes": 5061,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/lines-and-columns",
+      "regularFilePayloadBytes": 5386,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/merge-stream",
+      "regularFilePayloadBytes": 4306,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/path-key",
+      "regularFilePayloadBytes": 4553,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/util-deprecate",
+      "regularFilePayloadBytes": 5481,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/chownr",
+      "regularFilePayloadBytes": 5709,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/import-fresh",
+      "regularFilePayloadBytes": 4693,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/is-stream",
+      "regularFilePayloadBytes": 5927,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/has-flag",
+      "regularFilePayloadBytes": 4419,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/debug",
+      "regularFilePayloadBytes": 6478,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/resolve-from",
+      "regularFilePayloadBytes": 4641,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/eslint-scope",
+      "regularFilePayloadBytes": 6270,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/github-from-package",
+      "regularFilePayloadBytes": 4608,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/mimic-fn",
+      "regularFilePayloadBytes": 4457,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/define-lazy-prop",
+      "regularFilePayloadBytes": 4446,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/simple-concat",
+      "regularFilePayloadBytes": 4624,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/inherits",
+      "regularFilePayloadBytes": 3958,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/path-type",
+      "regularFilePayloadBytes": 5407,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/is-wsl",
+      "regularFilePayloadBytes": 3757,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/parent-module",
+      "regularFilePayloadBytes": 3922,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@svgr/babel-plugin-remove-jsx-empty-expression",
+      "regularFilePayloadBytes": 3712,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/once",
+      "regularFilePayloadBytes": 4046,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/escape-string-regexp",
+      "regularFilePayloadBytes": 3659,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/is-plain-obj",
+      "regularFilePayloadBytes": 4080,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/mkdirp-classic",
+      "regularFilePayloadBytes": 4498,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/@types/ms",
+      "regularFilePayloadBytes": 5101,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@types/stats.js",
+      "regularFilePayloadBytes": 4529,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@astrojs/telemetry/node_modules/is-wsl",
+      "regularFilePayloadBytes": 3664,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/to-fast-properties",
+      "regularFilePayloadBytes": 3496,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/is-potential-custom-element-name",
+      "regularFilePayloadBytes": 3918,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/is-inside-container",
+      "regularFilePayloadBytes": 3480,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/require-from-string",
+      "regularFilePayloadBytes": 3422,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@webassemblyjs/ieee754",
+      "regularFilePayloadBytes": 5342,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/fast-string-width",
+      "regularFilePayloadBytes": 3515,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/@astrojs/telemetry/node_modules/is-docker",
+      "regularFilePayloadBytes": 3481,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/which-pm-runs",
+      "regularFilePayloadBytes": 3161,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/is-inside-container/node_modules/is-docker",
+      "regularFilePayloadBytes": 3154,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/strip-final-newline",
+      "regularFilePayloadBytes": 3046,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/is-docker",
+      "regularFilePayloadBytes": 3013,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/piccolore",
+      "regularFilePayloadBytes": 3750,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/wrappy",
+      "regularFilePayloadBytes": 2961,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/shebang-command",
+      "regularFilePayloadBytes": 2556,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/shebang-regex",
+      "regularFilePayloadBytes": 2828,
+      "optional": false
+    },
+    {
+      "lockedPath": "node_modules/fs-constants",
+      "regularFilePayloadBytes": 2223,
+      "optional": true
+    },
+    {
+      "lockedPath": "node_modules/boolbase",
+      "regularFilePayloadBytes": 1330,
+      "optional": false
+    }
+  ],
+  "logicalBytesOwnedAtPreflight": 547739715,
+  "maxExtraStorageBytes": 891289600,
+  "maxAdditionalBytesBySizeCap": 343549885,
+  "observedFreeBytes": 1898057728,
+  "minimumFreeBytes": 1342177280,
+  "maxAdditionalBytesByFreeFloor": 555880448,
+  "allowedAdditionalBytes": 343549885,
+  "lowerBoundOverRemainingAllowance": 486220316,
+  "scope": "Uncompressed locked tar file payload for distinct installation paths, before npm cache/temp, Git physical cluster overhead and dist. No sibling dependency tree measured or used."
+}

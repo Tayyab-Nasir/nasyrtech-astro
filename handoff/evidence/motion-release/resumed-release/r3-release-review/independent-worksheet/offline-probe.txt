@@ -1,0 +1,83 @@
+# Run with the installed Playwright Python: python -I -B offline-probe.txt
+import ast, asyncio, contextlib, difflib, hashlib, importlib.util, io, json, os, re, runpy, selectors, shutil, subprocess, sys, time, unittest
+from pathlib import Path
+from types import SimpleNamespace as NS
+from urllib.parse import urlsplit
+from importlib.metadata import version
+OUT = Path(__file__).resolve().parent
+E = OUT.parents[1]; P = E.parents[2]; W = P/'motion-integration'; R = E/'integration-r2/r3-witness-work'; A = R/'apply-check/tests/astro'; B = E/'review-b2/worksheet'
+SHA='278b6708fd445534b1c1cffae60032b3d2dc7a41e8cf8ae5f5fc05fc87c54b23'; REV='048d12980ee8e27a6464d7ff27761f911294d46f'
+assert __debug__ and sys.dont_write_bytecode and shutil.disk_usage(OUT).free > 1342177280+1048576
+# On Windows the default asyncio self-pipe can create a loopback listener even for pure unit tests.
+class Timers(selectors.SelectSelector):
+    def select(self,timeout=None):
+        assert not self.get_map() and timeout is not None, 'no descriptor or unbounded waits permitted'
+        if timeout>0: time.sleep(timeout)
+        return []
+class Loop(asyncio.SelectorEventLoop):
+    def __init__(self): super().__init__(Timers())
+    def _make_self_pipe(self): pass
+    def _close_self_pipe(self): pass
+    def _write_to_self(self): pass
+class Policy(asyncio.DefaultEventLoopPolicy):
+    _loop_factory=Loop
+asyncio.set_event_loop_policy(Policy())
+def audit(event,args):
+    if event.startswith('socket.') or event in ('os.system','os.startfile'): raise RuntimeError('forbidden: '+event)
+    if event=='subprocess.Popen':
+        exe,cmd=args[:2]; name=Path(exe or (cmd.split(' ',1)[0] if isinstance(cmd,str) else cmd[0])).stem.lower()
+        if not (name in ('git','git.exe','node','node.exe') and ((name.startswith('git') and 'show' in str(cmd)) or (name.startswith('node') and str(B/'driver-body.cjs') in str(cmd)))): raise RuntimeError('forbidden child: '+str(cmd))
+sys.addaudithook(audit)
+clock=time.monotonic(); H=lambda b:hashlib.sha256(b).hexdigest(); data=(R/'request-bound-witness.patch').read_bytes(); assert H(data)==SHA
+files=['worksheet_first_browser.py','native_popup_witness_test.py','native_popup_channel.py','review_browser_support.py','worksheet_witness_test.py']; parts=[]; basebytes={}
+for i,n in enumerate(files):
+    rel='tests/astro/'+n
+    old=b'' if i==2 else subprocess.check_output(['git','-C',str(W),'show',REV+':'+rel]); basebytes[n]=old
+    new=(A/n).read_text(encoding='utf-8'); assert new==(R/rel).read_text(encoding='utf-8')
+    if i>2: assert new==old.decode(); continue
+    parts+=['diff --git a/'+rel+' b/'+rel+'\n']; parts+=['new file mode 100644\n'] if i==2 else []
+    parts.extend(difflib.unified_diff(old.decode().splitlines(True),new.splitlines(True),fromfile='/dev/null' if i==2 else 'a/'+rel,tofile='b/'+rel))
+assert ''.join(parts).encode()==data
+sys.path.insert(0,str(A)); import worksheet_first_browser as g, native_popup_witness_test as f
+assert Path(g.__file__).resolve().parent==A and Path(f.__file__).resolve().parent==A
+buf=io.StringIO(); suite=unittest.defaultTestLoader.loadTestsFromNames(['worksheet_witness_test','native_popup_witness_test']); result=unittest.TextTestRunner(stream=buf,verbosity=2).run(suite); assert result.wasSuccessful() and not result.skipped,buf.getvalue()
+log=io.StringIO()
+with contextlib.redirect_stdout(log):
+    ns=runpy.run_path(str(R/'independent_replay.py')); asyncio.run(ns['main']())
+v=ns['v']; original=v.Bus; v.Bus=ns['original_bus']; oldguard=NS(__file__=str(W/'tests/astro/worksheet_first_browser.py')); exec(compile(basebytes['worksheet_first_browser.py'],oldguard.__file__,'exec'),oldguard.__dict__)
+async def baseline():
+    rows={}
+    for k,p in [('driver_fallback',True),('unbound_pair',True),('replace',False),('replace',True),('stop_pair',False)]:
+        a=await v.check(oldguard,k,p); rows[k+'/'+str(p)]={'accept':a['accepted'],'generic_reads':a['bodyReadFromRequest'],'why':a.get('reason')}
+        assert a['accepted']==(k in ('driver_fallback','unbound_pair'))
+    return rows
+old=asyncio.run(baseline()); v.Bus=original
+async def native(mode):
+    b=f.RecordingBrowser();w=g.NavigationBodies(f.Context(),f.BASE);t=f.Tab();m=await w.popup_mark(b);net=b.network
+    if mode not in ('pre-enable replay','pre-enable no replay'):
+        net.target='main';net.created=True;net.notice('main');await w.channel.task
+    b.document(t); n=len(net.rows)
+    if mode=='pre-enable no replay': net.rows.clear()
+    if mode=='good decoded HTML': net.bodies['first']=f.BODY.decode('utf-8')
+    if mode=='wrong bytes': net.bodies['first']=b'X'+f.BODY[1:]
+    if mode=='missing first, later good': del net.bodies['first'];net.bodies['second']=f.BODY
+    try:
+        a=await w.require(t,f.URL,f.BODY,m,native_popup=True); row={'outcome':'VERIFIED','receipt':a}
+    except AssertionError as ex: row={'outcome':'UNVERIFIED' if 'UNVERIFIED' in str(ex) else 'MISMATCH','reason':str(ex)}
+    finally: await w.channel.close()
+    row.update(queuedBeforeEnable=n,bodyReads=net.reads);return row
+source=(A/'worksheet_first_browser.py').read_text(encoding='utf-8'); run=next(x for x in ast.parse(source).body if getattr(x,'name','')=='run'); guard=next(x for x in run.body if getattr(x,'name','')=='guard')
+async def routed(url,method='GET'):
+    env=dict(native_document=f.TARGET,base=f.BASE,errors=[],blocked=[],urlsplit=urlsplit);exec(compile(ast.Module(body=[guard],type_ignores=[]),'guard','exec'),env)
+    calls=[]
+    async def abort(): calls.append('abort')
+    async def forbidden(*args,**kwargs): raise AssertionError('forward/fulfill attempted')
+    req=NS(url=url,method=method,is_navigation_request=lambda:True,resource_type='document');await env['guard'](NS(request=req,abort=abort,fetch=forbidden,fulfill=forbidden,continue_=forbidden));assert calls==['abort'];return {'calls':calls,'errors':env['errors'],'blocked':env['blocked']}
+async def extras():
+    expected={'timely binary':'VERIFIED','pre-enable replay':'VERIFIED','pre-enable no replay':'UNVERIFIED','good decoded HTML':'UNVERIFIED','wrong bytes':'MISMATCH','missing first, later good':'UNVERIFIED'}; rows={m:await native(m) for m in expected};assert {k:r['outcome'] for k,r in rows.items()}==expected
+    routes={k:await routed(*args) for k,args in {'allowed native':(f.TARGET,),'foreign':('https://invalid.example/x',),'same-origin POST':(f.TARGET,'POST')}.items()};return rows,routes
+rows,routes=asyncio.run(extras()); dr=v.DRIVER; calls={k:[a['name'] for a in val['calls']] for k,val in dr['results'].items()}; assert calls['empty-unfulfilled']==['Network.getResponseBody','Network.loadNetworkResource','IO.read','IO.close']; assert all('Network.loadNetworkResource' not in names for key,names in calls.items() if key!='empty-unfulfilled')
+rec={'patchSHA256':SHA,'base':REV,'reconstructedExactPatch':True,'unittestCount':result.testsRun,'skipped':len(result.skipped),'unitOutput':buf.getvalue(),'installedPlaywright':version('playwright'),'driverMethodSHA256':dr['driverMethodSha256'],'offlineDriverCommands':calls,'r3IndependentOutput':log.getvalue(),'baselineIndependent':old,'newIndependentSimulation':rows,'routeCallbackSimulation':routes,'historicalScriptHashes':{n:H((B/n).read_bytes()) for n in ('independent.py','driver-body.cjs')},'elapsedSeconds':round(time.monotonic()-clock,3)}
+raw=(json.dumps(rec,indent=2)+'\n').encode();assert len(raw)+sum(x.stat().st_size for x in OUT.iterdir() if x.is_file())<1048576 and shutil.disk_usage(OUT).free-len(raw)>1342177280
+with (OUT/'offline-results.json').open('xb') as out: out.write(raw)
+print('provenance exact; units',result.testsRun,'skipped',len(result.skipped),'installed',rec['installedPlaywright'],dr['driverMethodSha256']);print('old',old);print('R3 historical',[(s.split(' ',1)[0],json.loads(s.split(' ',1)[1])['accepted']) for s in log.getvalue().splitlines() if not s.startswith('installed')]);print('R3 fresh',[(m,x['outcome'],x.get('reason'),x['queuedBeforeEnable'],x['bodyReads']) for m,x in rows.items()]);print('routes',routes,'seconds',rec['elapsedSeconds'],'result_bytes',len(raw))

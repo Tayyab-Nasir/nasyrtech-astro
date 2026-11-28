@@ -1,0 +1,21 @@
+{
+  "title": "NasyrTech \u00b7 Astro QA \u00b7 048d129 \u00b7 Reviewed",
+  "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+  "htmlSha256": "25d31fd3d457d79a0d01c4143125861c038e5f348436247fe8f60a21c0cf96ca",
+  "imagesUnchanged": 26,
+  "selectedPngHashes": 138,
+  "visualSheets": 18,
+  "scope": "Independent reviewers requested changes. Offline and local evidence only, not a release or UI approval.",
+  "receipt": "parent-review/runs/232500db-0179-4814-bd52-62b9850324ea/result.json",
+  "inputs": {
+    "integration-r2/parent-review/runs/232500db-0179-4814-bd52-62b9850324ea/result.json": "9ec07851249c2276f821e6779ce52eee6cde47003d34af68cfb38c758e94fe37",
+    "integration-r2/parent-review/runs/232500db-0179-4814-bd52-62b9850324ea/pricing.log": "078dffd765b667a26df3f1d3f894003e5879333fd37b17f5347659c3571a9ba5",
+    "review-b2/pricing/review.md": "4df23bc1c93e87b5949e922678c747d9021bffbaedffb9cb968b68f70668c5b2",
+    "review-b2/worksheet/review.md": "59876d0bf29002b51a6eaf403cdeb65196e4604b10af436f96f548615b00e778",
+    "review-b2/worksheet/controls.json": "4670a9d42b274c2f611661381419bec01280e38a09536f008e31bc7a43229787",
+    "integration-r2/privacy-negative/report.json": "85e6e09aa35c67409d40eb6298a4571f6a70b7d5e402331f0379134f3c903040",
+    "integration-r2/founder-visual-files.json": "f1c0d6a990d102b44d5a2604b27215e6b2de943c7106fb3f857a95cc00e7c097",
+    "integration-r2/Astro-QA-048d129.html": "bc7f7d6f20271f27e54295eb28a79167efc818b2a422ff36efa81c1cfa138f65"
+  }
+}

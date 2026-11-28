@@ -1,0 +1,38 @@
+{
+  "revision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "pricingScope": "no-network packaged parser in jsdom; not a mounted browser",
+  "wrongOffer": {
+    "userAction": "Websites & e-commerce",
+    "selected": "false",
+    "location": "/pricing/",
+    "actual": "/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief",
+    "expected": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete#project-brief"
+  },
+  "worksheetScope": "existing actual witness fed timing controls; not a visitor redirect",
+  "replacedBeforeFirstSample": [
+    {
+      "frameRead": 1,
+      "replacementResponse": false,
+      "accepted": true,
+      "receipt": "Chrome first navigation + offline loaded document bytes"
+    },
+    {
+      "frameRead": 1,
+      "replacementResponse": true,
+      "accepted": true,
+      "receipt": "browser-context response.body"
+    },
+    {
+      "frameRead": 2,
+      "replacementResponse": false,
+      "accepted": false,
+      "rejection": "first native frame/loader changed"
+    },
+    {
+      "frameRead": 2,
+      "replacementResponse": true,
+      "accepted": false,
+      "rejection": "first native frame/loader changed"
+    }
+  ]
+}

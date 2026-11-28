@@ -1,0 +1,225 @@
+✔ original: actual enabled Flat map and city controls supply the independent oracle (1.562ms)
+✖ preboot: one native Flat map activation survives first render and focus without owning scroll keys (322.5893ms)
+✖ leaf-held: one native Flat map activation survives first render and focus without owning scroll keys (352.4821ms)
+✖ preboot: all 41 cities match original guide, accessible name, coordinates and untouched citation before adoption (402.6077ms)
+✖ leaf-held: all 41 cities match original guide, accessible name, coordinates and untouched citation before adoption (296.338ms)
+✖ mixed inputs: selected city and final requested mode travel together; focused map pin still addresses the same city (100.8341ms)
+✔ cold guide leaves plain, modified and middle activation native; no external citation is activated (80.3746ms)
+✖ every city survives its own first connected React render and focus handoff (4457.1512ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 2
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9964.8931
+
+✖ failing tests:
+
+test at tests\astro\atlas_cold.test.mjs:71:44
+✖ preboot: one native Flat map activation survives first render and focus without owning scroll keys (322.5893ms)
+  AssertionError [ERR_ASSERTION]: the first connected React tree must be the requested map
+  + actual - expected
+  
+    {
+  +   caption: 'Drag to rotate',
+  +   flat: false,
+  +   label: 'Service area globe. Drag to rotate, or use the arrow keys.',
+  +   mode: 'globe',
+  +   poster: true,
+  -   caption: 'Select a city',
+  -   flat: true,
+  -   label: 'Service area map. Select a city.',
+  -   mode: 'map',
+  -   poster: false,
+      pressed: [
+  +     'true',
+        'false',
+  -     'true'
+      ],
+  +   tab: '0'
+  -   tab: null
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/atlas_cold.test.mjs:76:12)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { mode: 'globe', label: 'Service area globe. Drag to rotate, or use the arrow keys.', tab: '0', flat: false, poster: true, pressed: [ 'true', 'false' ], caption: 'Drag to rotate' },
+    expected: { mode: 'map', label: 'Service area map. Select a city.', tab: null, flat: true, poster: false, pressed: [ 'false', 'true' ], caption: 'Select a city' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\atlas_cold.test.mjs:71:44
+✖ leaf-held: one native Flat map activation survives first render and focus without owning scroll keys (352.4821ms)
+  AssertionError [ERR_ASSERTION]: the first connected React tree must be the requested map
+  + actual - expected
+  
+    {
+  +   caption: 'Drag to rotate',
+  +   flat: false,
+  +   label: 'Service area globe. Drag to rotate, or use the arrow keys.',
+  +   mode: 'globe',
+  +   poster: true,
+  -   caption: 'Select a city',
+  -   flat: true,
+  -   label: 'Service area map. Select a city.',
+  -   mode: 'map',
+  -   poster: false,
+      pressed: [
+  +     'true',
+        'false',
+  -     'true'
+      ],
+  +   tab: '0'
+  -   tab: null
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/atlas_cold.test.mjs:76:12)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { mode: 'globe', label: 'Service area globe. Drag to rotate, or use the arrow keys.', tab: '0', flat: false, poster: true, pressed: [ 'true', 'false' ], caption: 'Drag to rotate' },
+    expected: { mode: 'map', label: 'Service area map. Select a city.', tab: null, flat: true, poster: false, pressed: [ 'false', 'true' ], caption: 'Select a city' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\atlas_cold.test.mjs:80:123
+✖ preboot: all 41 cities match original guide, accessible name, coordinates and untouched citation before adoption (402.6077ms)
+  AssertionError [ERR_ASSERTION]: dubai
+  + actual - expected
+  
+    {
+  +   citation: 'https://www.geonames.org/6167865/',
+  +   coordinates: '43.65° N / 79.38° W · GeoNames, Toronto coordinates',
+  -   citation: 'https://www.geonames.org/292223/',
+  -   coordinates: '25.08° N / 55.31° E · GeoNames, Dubai coordinates',
+      focus: 'Exhibition samples & follow-up',
+      href: '/service-areas/dubai/',
+      name: 'Explore guide for Dubai',
+      place: 'Dubai / United Arab Emirates',
+      slug: 'dubai'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/atlas_cold.test.mjs:87:58)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { slug: 'dubai', href: '/service-areas/dubai/', name: 'Explore guide for Dubai', place: 'Dubai / United Arab Emirates', focus: 'Exhibition samples & follow-up', coordinates: '43.65° N / 79.38° W · GeoNames, Toronto coordinates', citation: 'https://www.geonames.org/6167865/' },
+    expected: { slug: 'dubai', href: '/service-areas/dubai/', name: 'Explore guide for Dubai', place: 'Dubai / United Arab Emirates', focus: 'Exhibition samples & follow-up', coordinates: '25.08° N / 55.31° E · GeoNames, Dubai coordinates', citation: 'https://www.geonames.org/292223/' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\atlas_cold.test.mjs:80:123
+✖ leaf-held: all 41 cities match original guide, accessible name, coordinates and untouched citation before adoption (296.338ms)
+  AssertionError [ERR_ASSERTION]: dubai
+  + actual - expected
+  
+    {
+  +   citation: 'https://www.geonames.org/6167865/',
+  +   coordinates: '43.65° N / 79.38° W · GeoNames, Toronto coordinates',
+  -   citation: 'https://www.geonames.org/292223/',
+  -   coordinates: '25.08° N / 55.31° E · GeoNames, Dubai coordinates',
+      focus: 'Exhibition samples & follow-up',
+      href: '/service-areas/dubai/',
+      name: 'Explore guide for Dubai',
+      place: 'Dubai / United Arab Emirates',
+      slug: 'dubai'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/atlas_cold.test.mjs:87:58)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { slug: 'dubai', href: '/service-areas/dubai/', name: 'Explore guide for Dubai', place: 'Dubai / United Arab Emirates', focus: 'Exhibition samples & follow-up', coordinates: '43.65° N / 79.38° W · GeoNames, Toronto coordinates', citation: 'https://www.geonames.org/6167865/' },
+    expected: { slug: 'dubai', href: '/service-areas/dubai/', name: 'Explore guide for Dubai', place: 'Dubai / United Arab Emirates', focus: 'Exhibition samples & follow-up', coordinates: '25.08° N / 55.31° E · GeoNames, Dubai coordinates', citation: 'https://www.geonames.org/292223/' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\atlas_cold.test.mjs:92:1
+✖ mixed inputs: selected city and final requested mode travel together; focused map pin still addresses the same city (100.8341ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(pin)
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/atlas_cold.test.mjs:94:91)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\atlas_cold.test.mjs:107:1
+✖ every city survives its own first connected React render and focus handoff (4457.1512ms)
+  AssertionError [ERR_ASSERTION]: first-render state/focus diverged from the original for these cities
+  + actual - expected
+  
+  + [
+  +   'vancouver',
+  +   'montreal',
+  +   'ottawa',
+  +   'austin',
+  +   'chicago',
+  +   'dallas',
+  +   'houston',
+  +   'los-angeles',
+  +   'new-york',
+  +   'san-francisco',
+  +   'sheridan',
+  +   'washington-dc',
+  +   'manchester',
+  +   'birmingham',
+  +   'sydney',
+  +   'melbourne',
+  +   'perth',
+  +   'dubai',
+  +   'riyadh',
+  +   'jeddah',
+  +   'kuwait-city',
+  +   'muscat',
+  +   'singapore',
+  +   'kuala-lumpur',
+  +   'jakarta',
+  +   'manila',
+  +   'ho-chi-minh-city'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/atlas_cold.test.mjs:116:40)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'vancouver',        'montreal',
+      'ottawa',           'austin',
+      'chicago',          'dallas',
+      'houston',          'los-angeles',
+      'new-york',         'san-francisco',
+      'sheridan',         'washington-dc',
+      'manchester',       'birmingham',
+      'sydney',           'melbourne',
+      'perth',            'dubai',
+      'riyadh',           'jeddah',
+      'kuwait-city',      'muscat',
+      'singapore',        'kuala-lumpur',
+      'jakarta',          'manila',
+      'ho-chi-minh-city'
+    ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,871 @@
+[
+  {
+    "path": "/about/",
+    "kind": "about"
+  },
+  {
+    "path": "/services/",
+    "kind": "services"
+  },
+  {
+    "path": "/pricing/",
+    "kind": "pricing"
+  },
+  {
+    "path": "/portfolio/",
+    "kind": "portfolio"
+  },
+  {
+    "path": "/case-studies/",
+    "kind": "cases"
+  },
+  {
+    "path": "/contact/",
+    "kind": "contact"
+  },
+  {
+    "path": "/privacy-policy/",
+    "kind": "privacy"
+  },
+  {
+    "path": "/terms-and-conditions/",
+    "kind": "terms"
+  },
+  {
+    "path": "/locations/",
+    "kind": "locations"
+  },
+  {
+    "path": "/service-areas/",
+    "kind": "service-areas"
+  },
+  {
+    "path": "/resources/",
+    "kind": "resources"
+  },
+  {
+    "path": "/resources/regional-launch-checklist/",
+    "kind": "resource-article"
+  },
+  {
+    "path": "/resources/game-hud-handoff/",
+    "kind": "resource-article"
+  },
+  {
+    "path": "/resources/gtm-engineering-sales-sequences/",
+    "kind": "resource-article"
+  },
+  {
+    "path": "/resources/website-redesign-handover/",
+    "kind": "resource-article"
+  },
+  {
+    "path": "/resources/tourism-website-redesign/",
+    "kind": "resource-article"
+  },
+  {
+    "path": "/resources/sports-club-website-redesign/",
+    "kind": "resource-article"
+  },
+  {
+    "path": "/resources/website-enquiry-handoff/",
+    "kind": "resource-article"
+  },
+  {
+    "path": "/resources/choose-first-workflow-automation/",
+    "kind": "resource-article"
+  },
+  {
+    "path": "/resources/animated-explainer-brief/",
+    "kind": "resource-article"
+  },
+  {
+    "path": "/service-areas/toronto/",
+    "kind": "market",
+    "index": 0
+  },
+  {
+    "path": "/service-areas/vancouver/",
+    "kind": "market",
+    "index": 1
+  },
+  {
+    "path": "/service-areas/austin/",
+    "kind": "market",
+    "index": 2
+  },
+  {
+    "path": "/service-areas/boston/",
+    "kind": "market",
+    "index": 3
+  },
+  {
+    "path": "/service-areas/chicago/",
+    "kind": "market",
+    "index": 4
+  },
+  {
+    "path": "/service-areas/dallas/",
+    "kind": "market",
+    "index": 5
+  },
+  {
+    "path": "/service-areas/denver/",
+    "kind": "market",
+    "index": 6
+  },
+  {
+    "path": "/service-areas/houston/",
+    "kind": "market",
+    "index": 7
+  },
+  {
+    "path": "/service-areas/los-angeles/",
+    "kind": "market",
+    "index": 8
+  },
+  {
+    "path": "/service-areas/miami/",
+    "kind": "market",
+    "index": 9
+  },
+  {
+    "path": "/service-areas/new-york/",
+    "kind": "market",
+    "index": 10
+  },
+  {
+    "path": "/service-areas/san-francisco/",
+    "kind": "market",
+    "index": 11
+  },
+  {
+    "path": "/service-areas/seattle/",
+    "kind": "market",
+    "index": 12
+  },
+  {
+    "path": "/service-areas/sheridan/",
+    "kind": "market",
+    "index": 13
+  },
+  {
+    "path": "/service-areas/washington-dc/",
+    "kind": "market",
+    "index": 14
+  },
+  {
+    "path": "/service-areas/london/",
+    "kind": "market",
+    "index": 15
+  },
+  {
+    "path": "/service-areas/dubai/",
+    "kind": "market",
+    "index": 16
+  },
+  {
+    "path": "/service-areas/sydney/",
+    "kind": "market",
+    "index": 17
+  },
+  {
+    "path": "/service-areas/montreal/",
+    "kind": "market",
+    "index": 18
+  },
+  {
+    "path": "/service-areas/calgary/",
+    "kind": "market",
+    "index": 19
+  },
+  {
+    "path": "/service-areas/ottawa/",
+    "kind": "market",
+    "index": 20
+  },
+  {
+    "path": "/service-areas/manchester/",
+    "kind": "market",
+    "index": 21
+  },
+  {
+    "path": "/service-areas/birmingham/",
+    "kind": "market",
+    "index": 22
+  },
+  {
+    "path": "/service-areas/edinburgh/",
+    "kind": "market",
+    "index": 23
+  },
+  {
+    "path": "/service-areas/melbourne/",
+    "kind": "market",
+    "index": 24
+  },
+  {
+    "path": "/service-areas/brisbane/",
+    "kind": "market",
+    "index": 25
+  },
+  {
+    "path": "/service-areas/perth/",
+    "kind": "market",
+    "index": 26
+  },
+  {
+    "path": "/service-areas/riyadh/",
+    "kind": "market",
+    "index": 27
+  },
+  {
+    "path": "/service-areas/jeddah/",
+    "kind": "market",
+    "index": 28
+  },
+  {
+    "path": "/service-areas/doha/",
+    "kind": "market",
+    "index": 29
+  },
+  {
+    "path": "/service-areas/kuwait-city/",
+    "kind": "market",
+    "index": 30
+  },
+  {
+    "path": "/service-areas/manama/",
+    "kind": "market",
+    "index": 31
+  },
+  {
+    "path": "/service-areas/muscat/",
+    "kind": "market",
+    "index": 32
+  },
+  {
+    "path": "/service-areas/abu-dhabi/",
+    "kind": "market",
+    "index": 33
+  },
+  {
+    "path": "/service-areas/singapore/",
+    "kind": "market",
+    "index": 34
+  },
+  {
+    "path": "/service-areas/kuala-lumpur/",
+    "kind": "market",
+    "index": 35
+  },
+  {
+    "path": "/service-areas/george-town/",
+    "kind": "market",
+    "index": 36
+  },
+  {
+    "path": "/service-areas/jakarta/",
+    "kind": "market",
+    "index": 37
+  },
+  {
+    "path": "/service-areas/manila/",
+    "kind": "market",
+    "index": 38
+  },
+  {
+    "path": "/service-areas/bangkok/",
+    "kind": "market",
+    "index": 39
+  },
+  {
+    "path": "/service-areas/ho-chi-minh-city/",
+    "kind": "market",
+    "index": 40
+  },
+  {
+    "path": "/services/branding-design/",
+    "kind": "service",
+    "index": 0
+  },
+  {
+    "path": "/services/websites-ecommerce/",
+    "kind": "service",
+    "index": 1
+  },
+  {
+    "path": "/services/apps-products/",
+    "kind": "service",
+    "index": 2
+  },
+  {
+    "path": "/services/marketing-growth/",
+    "kind": "service",
+    "index": 3
+  },
+  {
+    "path": "/services/animation-video/",
+    "kind": "service",
+    "index": 4
+  },
+  {
+    "path": "/services/games-experiences/",
+    "kind": "service",
+    "index": 5
+  },
+  {
+    "path": "/services/ai-automation/",
+    "kind": "service",
+    "index": 6
+  },
+  {
+    "path": "/services/ui-ux-design/",
+    "kind": "specialty",
+    "index": 0
+  },
+  {
+    "path": "/services/mobile-app-development/",
+    "kind": "specialty",
+    "index": 1
+  },
+  {
+    "path": "/services/social-media-marketing/",
+    "kind": "specialty",
+    "index": 2
+  },
+  {
+    "path": "/services/custom-ai-solutions/",
+    "kind": "specialty",
+    "index": 3
+  },
+  {
+    "path": "/services/generative-ai-development/",
+    "kind": "specialty",
+    "index": 4
+  },
+  {
+    "path": "/services/ai-chatbots-voice-agents/",
+    "kind": "specialty",
+    "index": 5
+  },
+  {
+    "path": "/services/workflow-automation/",
+    "kind": "specialty",
+    "index": 6
+  },
+  {
+    "path": "/services/animated-explainer-videos/",
+    "kind": "specialty",
+    "index": 7
+  },
+  {
+    "path": "/services/whiteboard-animation/",
+    "kind": "specialty",
+    "index": 8
+  },
+  {
+    "path": "/services/3d-product-animation/",
+    "kind": "specialty",
+    "index": 9
+  },
+  {
+    "path": "/services/animated-commercials/",
+    "kind": "specialty",
+    "index": 10
+  },
+  {
+    "path": "/services/motion-graphics/",
+    "kind": "specialty",
+    "index": 11
+  },
+  {
+    "path": "/services/brand-strategy/",
+    "kind": "offering",
+    "index": 0
+  },
+  {
+    "path": "/services/brand-identity/",
+    "kind": "offering",
+    "index": 1
+  },
+  {
+    "path": "/services/logo-design/",
+    "kind": "offering",
+    "index": 2
+  },
+  {
+    "path": "/services/brand-guidelines/",
+    "kind": "offering",
+    "index": 3
+  },
+  {
+    "path": "/services/packaging-design/",
+    "kind": "offering",
+    "index": 4
+  },
+  {
+    "path": "/services/print-stationery/",
+    "kind": "offering",
+    "index": 5
+  },
+  {
+    "path": "/services/brochure-design/",
+    "kind": "offering",
+    "index": 6
+  },
+  {
+    "path": "/services/merchandise-design/",
+    "kind": "offering",
+    "index": 7
+  },
+  {
+    "path": "/services/social-media-brand-assets/",
+    "kind": "offering",
+    "index": 8
+  },
+  {
+    "path": "/services/art-direction/",
+    "kind": "offering",
+    "index": 9
+  },
+  {
+    "path": "/services/website-design/",
+    "kind": "offering",
+    "index": 10
+  },
+  {
+    "path": "/services/landing-page-design/",
+    "kind": "offering",
+    "index": 12
+  },
+  {
+    "path": "/services/wordpress-webflow/",
+    "kind": "offering",
+    "index": 13
+  },
+  {
+    "path": "/services/shopify-development/",
+    "kind": "offering",
+    "index": 14
+  },
+  {
+    "path": "/services/walmart-store-design/",
+    "kind": "offering",
+    "index": 15
+  },
+  {
+    "path": "/services/ebay-store-design/",
+    "kind": "offering",
+    "index": 16
+  },
+  {
+    "path": "/services/ecommerce-product-pages/",
+    "kind": "offering",
+    "index": 17
+  },
+  {
+    "path": "/services/content-management/",
+    "kind": "offering",
+    "index": 18
+  },
+  {
+    "path": "/services/website-performance/",
+    "kind": "offering",
+    "index": 19
+  },
+  {
+    "path": "/services/technical-seo/",
+    "kind": "offering",
+    "index": 20
+  },
+  {
+    "path": "/services/store-integrations/",
+    "kind": "offering",
+    "index": 21
+  },
+  {
+    "path": "/services/product-discovery/",
+    "kind": "offering",
+    "index": 22
+  },
+  {
+    "path": "/services/interactive-prototypes/",
+    "kind": "offering",
+    "index": 23
+  },
+  {
+    "path": "/services/design-systems/",
+    "kind": "offering",
+    "index": 24
+  },
+  {
+    "path": "/services/web-app-development/",
+    "kind": "offering",
+    "index": 25
+  },
+  {
+    "path": "/services/ios-android-apps/",
+    "kind": "offering",
+    "index": 27
+  },
+  {
+    "path": "/services/saas-development/",
+    "kind": "offering",
+    "index": 28
+  },
+  {
+    "path": "/services/api-integrations/",
+    "kind": "offering",
+    "index": 29
+  },
+  {
+    "path": "/services/dashboard-development/",
+    "kind": "offering",
+    "index": 30
+  },
+  {
+    "path": "/services/app-testing/",
+    "kind": "offering",
+    "index": 31
+  },
+  {
+    "path": "/services/flutter-app-development/",
+    "kind": "offering",
+    "index": 32
+  },
+  {
+    "path": "/services/seo/",
+    "kind": "offering",
+    "index": 33
+  },
+  {
+    "path": "/services/social-media-management/",
+    "kind": "offering",
+    "index": 35
+  },
+  {
+    "path": "/services/content-strategy/",
+    "kind": "offering",
+    "index": 36
+  },
+  {
+    "path": "/services/google-ads-ppc/",
+    "kind": "offering",
+    "index": 37
+  },
+  {
+    "path": "/services/paid-social/",
+    "kind": "offering",
+    "index": 38
+  },
+  {
+    "path": "/services/ad-creative/",
+    "kind": "offering",
+    "index": 39
+  },
+  {
+    "path": "/services/campaign-optimization/",
+    "kind": "offering",
+    "index": 40
+  },
+  {
+    "path": "/services/email-marketing/",
+    "kind": "offering",
+    "index": 41
+  },
+  {
+    "path": "/services/cold-outreach/",
+    "kind": "offering",
+    "index": 42
+  },
+  {
+    "path": "/services/go-to-market/",
+    "kind": "offering",
+    "index": 43
+  },
+  {
+    "path": "/services/lead-generation/",
+    "kind": "offering",
+    "index": 44
+  },
+  {
+    "path": "/services/conversion-optimization/",
+    "kind": "offering",
+    "index": 45
+  },
+  {
+    "path": "/services/2d-animation/",
+    "kind": "offering",
+    "index": 46
+  },
+  {
+    "path": "/services/whiteboard-explainer-videos/",
+    "kind": "offering",
+    "index": 48
+  },
+  {
+    "path": "/services/3d-explainer-videos/",
+    "kind": "offering",
+    "index": 49
+  },
+  {
+    "path": "/services/saas-product-videos/",
+    "kind": "offering",
+    "index": 52
+  },
+  {
+    "path": "/services/product-demo-videos/",
+    "kind": "offering",
+    "index": 53
+  },
+  {
+    "path": "/services/promotional-videos/",
+    "kind": "offering",
+    "index": 54
+  },
+  {
+    "path": "/services/ugc-ad-creative/",
+    "kind": "offering",
+    "index": 55
+  },
+  {
+    "path": "/services/ai-avatar-videos/",
+    "kind": "offering",
+    "index": 56
+  },
+  {
+    "path": "/services/social-video-ads/",
+    "kind": "offering",
+    "index": 57
+  },
+  {
+    "path": "/services/game-concepts/",
+    "kind": "offering",
+    "index": 60
+  },
+  {
+    "path": "/services/gameplay-design/",
+    "kind": "offering",
+    "index": 61
+  },
+  {
+    "path": "/services/game-ui-ux/",
+    "kind": "offering",
+    "index": 62
+  },
+  {
+    "path": "/services/game-prototypes/",
+    "kind": "offering",
+    "index": 63
+  },
+  {
+    "path": "/services/game-development/",
+    "kind": "offering",
+    "index": 64
+  },
+  {
+    "path": "/services/browser-games/",
+    "kind": "offering",
+    "index": 65
+  },
+  {
+    "path": "/services/mobile-games/",
+    "kind": "offering",
+    "index": 66
+  },
+  {
+    "path": "/services/game-testing/",
+    "kind": "offering",
+    "index": 67
+  },
+  {
+    "path": "/services/playable-brand-experiences/",
+    "kind": "offering",
+    "index": 68
+  },
+  {
+    "path": "/services/webgl-threejs/",
+    "kind": "offering",
+    "index": 69
+  },
+  {
+    "path": "/services/gamification/",
+    "kind": "offering",
+    "index": 70
+  },
+  {
+    "path": "/services/ai-chatbots/",
+    "kind": "offering",
+    "index": 72
+  },
+  {
+    "path": "/services/ai-voice-agents/",
+    "kind": "offering",
+    "index": 73
+  },
+  {
+    "path": "/services/ai-assistants/",
+    "kind": "offering",
+    "index": 74
+  },
+  {
+    "path": "/services/business-process-automation/",
+    "kind": "offering",
+    "index": 76
+  },
+  {
+    "path": "/services/whatsapp-automation/",
+    "kind": "offering",
+    "index": 77
+  },
+  {
+    "path": "/services/whatsapp-bots/",
+    "kind": "offering",
+    "index": 78
+  },
+  {
+    "path": "/services/inventory-automation/",
+    "kind": "offering",
+    "index": 79
+  },
+  {
+    "path": "/services/ecommerce-automation/",
+    "kind": "offering",
+    "index": 80
+  },
+  {
+    "path": "/services/customer-support-workflows/",
+    "kind": "offering",
+    "index": 81
+  },
+  {
+    "path": "/services/data-synchronization/",
+    "kind": "offering",
+    "index": 82
+  },
+  {
+    "path": "/case-studies/vora/",
+    "kind": "case",
+    "index": 0
+  },
+  {
+    "path": "/case-studies/forme/",
+    "kind": "case",
+    "index": 1
+  },
+  {
+    "path": "/case-studies/play-shift/",
+    "kind": "case",
+    "index": 2
+  },
+  {
+    "path": "/case-studies/nasyrtech/",
+    "kind": "case",
+    "index": 3
+  },
+  {
+    "path": "/case-studies/orbit/",
+    "kind": "case",
+    "index": 4
+  },
+  {
+    "path": "/case-studies/pulse/",
+    "kind": "case",
+    "index": 5
+  },
+  {
+    "path": "/case-studies/relay/",
+    "kind": "case",
+    "index": 6
+  },
+  {
+    "path": "/case-studies/signal/",
+    "kind": "case",
+    "index": 7
+  },
+  {
+    "path": "/case-studies/lumen/",
+    "kind": "case",
+    "index": 8
+  },
+  {
+    "path": "/case-studies/kinetic/",
+    "kind": "case",
+    "index": 9
+  },
+  {
+    "path": "/case-studies/tesla-cybertruck/",
+    "kind": "case",
+    "index": 10
+  },
+  {
+    "path": "/case-studies/cdrc/",
+    "kind": "case",
+    "index": 11
+  },
+  {
+    "path": "/case-studies/fastestvpn/",
+    "kind": "case",
+    "index": 12
+  },
+  {
+    "path": "/case-studies/zoox/",
+    "kind": "case",
+    "index": 13
+  },
+  {
+    "path": "/case-studies/boddle/",
+    "kind": "case",
+    "index": 14
+  },
+  {
+    "path": "/case-studies/cobra-kai/",
+    "kind": "case",
+    "index": 15
+  },
+  {
+    "path": "/case-studies/whatsapp-workflow/",
+    "kind": "case",
+    "index": 16
+  },
+  {
+    "path": "/case-studies/email-outreach/",
+    "kind": "case",
+    "index": 17
+  },
+  {
+    "path": "/case-studies/animation-cashopera/",
+    "kind": "case",
+    "index": 18
+  },
+  {
+    "path": "/case-studies/animation-petlea/",
+    "kind": "case",
+    "index": 19
+  },
+  {
+    "path": "/case-studies/animation-philips/",
+    "kind": "case",
+    "index": 20
+  },
+  {
+    "path": "/case-studies/animation-quality-homes/",
+    "kind": "case",
+    "index": 21
+  },
+  {
+    "path": "/case-studies/animation-mediaone/",
+    "kind": "case",
+    "index": 22
+  },
+  {
+    "path": "/case-studies/animation-straightsource/",
+    "kind": "case",
+    "index": 23
+  },
+  {
+    "path": "/404/",
+    "kind": "not-found"
+  }
+]

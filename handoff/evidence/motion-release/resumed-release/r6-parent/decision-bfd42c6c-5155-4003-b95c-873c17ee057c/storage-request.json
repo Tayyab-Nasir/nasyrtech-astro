@@ -1,0 +1,17 @@
+{
+  "job": "NT-ASTRO-1128",
+  "scope": "Independent local rebuild storage only",
+  "capacitySnapshot": "storage-preflight.json",
+  "snapshotUTC": "2026-11-28T16:47:28.945703+00:00",
+  "clarificationOutcome": "timed_out",
+  "founderResponse": null,
+  "interpretation": "No decision received; neither an approval nor a rejection.",
+  "existingTotalWriteCapMiB": 850,
+  "proposedTotalWriteCapMiB": 1984,
+  "newGrantIssued": false,
+  "alternativeVolumeDesignated": false,
+  "deletionAuthorized": false,
+  "browserTrialAuthorized": false,
+  "cutoverAuthorized": false,
+  "nextOwner": "Founder: select the local storage path/allowance. Hermes: verify fresh capacity and remaining prerequisites before any rebuild."
+}

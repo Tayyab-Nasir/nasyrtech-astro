@@ -1,0 +1,181 @@
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+✖ /services/websites-ecommerce/ first service method is synchronous and survives optional work (585.3233ms)
+✖ /services/workflow-automation/ first service method is synchronous and survives optional work (301.2968ms)
+✖ /services/website-design/ first service method is synchronous and survives optional work (386.7719ms)
+✖ /services/websites-ecommerce/ first FAQ switch and second click close exactly once (171.3856ms)
+✖ /services/workflow-automation/ first FAQ switch and second click close exactly once (165.2873ms)
+✖ portfolio first Motion & video matches exact membership/order/status before and after grid adoption (669.594ms)
+✖ whatsapp-workflow first action on last step; Replay and Next each advance once (184.9951ms)
+✖ email-outreach first action on last step; Replay and Next each advance once (170.9919ms)
+✖ a Space press spanning optional loading keeps the native FAQ target and default click (139.7997ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 0
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4949.3215
+
+✖ failing tests:
+
+test at tests\astro\inner_cold_controls.test.mjs:34:136
+✖ /services/websites-ecommerce/ first service method is synchronous and survives optional work (585.3233ms)
+  AssertionError [ERR_ASSERTION]: selected state was not present at completion of the first Enter
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_cold_controls.test.mjs:35:287)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_cold_controls.test.mjs:34:136
+✖ /services/workflow-automation/ first service method is synchronous and survives optional work (301.2968ms)
+  AssertionError [ERR_ASSERTION]: selected state was not present at completion of the first Enter
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_cold_controls.test.mjs:35:287)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_cold_controls.test.mjs:34:136
+✖ /services/website-design/ first service method is synchronous and survives optional work (386.7719ms)
+  AssertionError [ERR_ASSERTION]: selected state was not present at completion of the first Enter
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_cold_controls.test.mjs:35:287)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_cold_controls.test.mjs:36:91
+✖ /services/websites-ecommerce/ first FAQ switch and second click close exactly once (171.3856ms)
+  AssertionError [ERR_ASSERTION]: FAQ did not switch on first native click
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_cold_controls.test.mjs:37:365)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_cold_controls.test.mjs:36:91
+✖ /services/workflow-automation/ first FAQ switch and second click close exactly once (165.2873ms)
+  AssertionError [ERR_ASSERTION]: FAQ did not switch on first native click
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_cold_controls.test.mjs:37:365)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_cold_controls.test.mjs:38:1
+✖ portfolio first Motion & video matches exact membership/order/status before and after grid adoption (669.594ms)
+  AssertionError [ERR_ASSERTION]: still showed All work after first Enter
+  + actual - expected
+  
+    [
+      '/case-studies/tesla-cybertruck/',
+  +   '/case-studies/cdrc/',
+  +   '/case-studies/fastestvpn/',
+  +   '/case-studies/zoox/',
+  +   '/case-studies/boddle/',
+  +   '/case-studies/cobra-kai/',
+      '/case-studies/animation-cashopera/',
+      '/case-studies/animation-petlea/',
+      '/case-studies/animation-philips/',
+      '/case-studies/animation-quality-homes/',
+      '/case-studies/animation-mediaone/',
+      '/case-studies/animation-straightsource/',
+  +   '/case-studies/vora/',
+  +   '/case-studies/forme/',
+      '/case-studies/play-shift/',
+      '/case-studies/nasyrtech/',
+  +   '/case-studies/orbit/',
+  +   '/case-studies/pulse/',
+  +   '/case-studies/relay/',
+  +   '/case-studies/signal/',
+  +   '/case-studies/lumen/',
+      '/case-studies/kinetic/',
+  +   '/case-studies/whatsapp-workflow/',
+  +   '/case-studies/email-outreach/'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_cold_controls.test.mjs:39:542)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '/case-studies/tesla-cybertruck/', '/case-studies/cdrc/', '/case-studies/fastestvpn/', '/case-studies/zoox/', '/case-studies/boddle/', '/case-studies/cobra-kai/', '/case-studies/animation-cashopera/', '/case-studies/animation-petlea/', '/case-studies/animation-philips/', '/case-studies/animation-quality-homes/', '/case-studies/animation-mediaone/', '/case-studies/animation-straightsource/', '/case-studies/vora/', '/case-studies/forme/', '/case-studies/play-shift/', '/case-studies/nasyrtech/', '/case-studies/orbit/', '/case-studies/pulse/', '/case-studies/relay/', '/case-studies/signal/', '/case-studies/lumen/', '/case-studies/kinetic/', '/case-studies/whatsapp-workflow/', '/case-studies/email-outreach/' ],
+    expected: [ '/case-studies/tesla-cybertruck/', '/case-studies/animation-cashopera/', '/case-studies/animation-petlea/', '/case-studies/animation-philips/', '/case-studies/animation-quality-homes/', '/case-studies/animation-mediaone/', '/case-studies/animation-straightsource/', '/case-studies/play-shift/', '/case-studies/nasyrtech/', '/case-studies/kinetic/' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_cold_controls.test.mjs:40:104
+✖ whatsapp-workflow first action on last step; Replay and Next each advance once (184.9951ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /5 \/ 5/. Input:
+  
+  'STAGE 1 / 5'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_cold_controls.test.mjs:41:247)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'STAGE 1 / 5',
+    expected: /5 \/ 5/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_cold_controls.test.mjs:40:104
+✖ email-outreach first action on last step; Replay and Next each advance once (170.9919ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /5 \/ 5/. Input:
+  
+  'STAGE 1 / 5'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_cold_controls.test.mjs:41:247)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'STAGE 1 / 5',
+    expected: /5 \/ 5/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\astro\inner_cold_controls.test.mjs:42:1
+✖ a Space press spanning optional loading keeps the native FAQ target and default click (139.7997ms)
+  AssertionError [ERR_ASSERTION]: focus moved to a different node before Space keyup
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/motion-integration/tests/astro/inner_cold_controls.test.mjs:43:251)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

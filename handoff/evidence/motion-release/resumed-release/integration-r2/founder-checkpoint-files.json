@@ -1,0 +1,76 @@
+{
+  "scope": "November 28 build-specific checkpoint. Evidence files only; not release, consent, or UI approval.",
+  "correctedRevision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "correctedBuildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+  "supersededRevision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "files": [
+    {
+      "path": "evidence/motion-release/visitor-qa/isolated-runs/f603febe-b53d-44eb-bd2b-b91d15de26cc/result.json",
+      "sha256": "d9d1dfdfbfe999841cc3b58d541fb89c28a9a8671636f36edec50837bd748f69"
+    },
+    {
+      "path": "evidence/motion-release/resumed-release/worksheet-physical-1.json",
+      "sha256": "a3b534f89a5edf23a3fe14d72f02b774bb71a1e4daeaf158eb55ce4f2495f4ff"
+    },
+    {
+      "path": "evidence/motion-release/side-by-side/runs/33df7552-9d30-4369-80c0-6bdca1d5d938/observations.json",
+      "sha256": "3650efe5d94c3c46ecea8296526eb30dfa363745f170d61c540a9a5dc2e50530"
+    },
+    {
+      "path": "evidence/motion-release/side-by-side/runs/33df7552-9d30-4369-80c0-6bdca1d5d938/comparison.json",
+      "sha256": "26c380b10faaa70abe86124ed2f8142f2b643fae98565ace23d4657553a12b68"
+    },
+    {
+      "path": "evidence/motion-release/resumed-release/parent-gap-controls-6725852.json",
+      "sha256": "da49640bfa389abb675cfc1871f45dfc132b93d811e91584da7b751af8112f95"
+    },
+    {
+      "path": "evidence/motion-release/visitor-qa/runs/first-native-quote-88abdf57/result.json",
+      "sha256": "f6db3c56bf293502ca3eabd959e69a9994f470763d1c0dd7b9df99523993bec6"
+    },
+    {
+      "path": "evidence/motion-release/resumed-release/integration-r2/scratch-mount.json",
+      "sha256": "7c428d7cec065489ed669fd45146cca57bdb8dc148ad9049b2bc03e136582bb4"
+    },
+    {
+      "path": "evidence/motion-release/visitor-qa/isolated-runs/c7f167de-9905-40e4-9e15-4edf9d3ffd1a/result.json",
+      "sha256": "554510540d4daaad1237fc0e6755b08f2fae7a912287f94c3d8c4b4c7f059c5e"
+    },
+    {
+      "path": "evidence/motion-release/resumed-release/integration-r2/worksheet-runs/23e4fe5d-224c-43df-b6ed-535ddc4780b9/result.json",
+      "sha256": "3bb27e7794a8529cf831ead111d57289837b86fe7faf1f9f5717f34b74ca040c"
+    },
+    {
+      "path": "evidence/motion-release/visitor-qa/runs/first-native-quote-76484ae3/result.json",
+      "sha256": "dfc3b2778b0b90360d601a3c37e6734beeaf16049bd31f3a98e5631f09172fa4"
+    },
+    {
+      "path": "evidence/motion-release/publication/runs/final-20261128T125504039965Z/summary.json",
+      "sha256": "9b122aa00273fa90e0492e87fce4e4d119cc1e3c86f11dbd5c809e8dfcb0c370"
+    },
+    {
+      "path": "evidence/motion-release/publication/runs/final-20261128T125504039965Z/SHA256SUMS.json",
+      "sha256": "70c7b4e49d6557115494769b1d668767a03ab8e188a6448fc8254dc60c59c9d0"
+    },
+    {
+      "path": "evidence/motion-release/publication/runs/final-20261128T125504039965Z/seo-discovery.json",
+      "sha256": "f163c332b901923b9b2779e655f43ee936349e0c9da976994d3eeaa14a8d977c"
+    },
+    {
+      "path": "evidence/motion-release/resumed-release/integration-r2/canonical-doc/runs/scratch-c1e594da-c4bd-4a37-a00c-28573ba2ffda/result.json",
+      "sha256": "430ccf6da0ee6edf0923221432bc8c049ae0b4328ce98033073ff6f58700e799"
+    },
+    {
+      "path": "evidence/motion-release/resumed-release/canonical-doc/runs/reference-a45159f0-daa5-4ca3-ad0d-d1f2eb92e997/result.json",
+      "sha256": "d5adddc5b049c81917b7ca070527007b770654d9dcf707a973d411abfb89a1bb"
+    },
+    {
+      "path": "evidence/motion-release/resumed-release/integration-r2/parent-pricing-green.log",
+      "sha256": "11dd2cbdfb1043fe9401b7aebf680e7ea1025b0b64255e4f2525ea5af347627b"
+    },
+    {
+      "path": "evidence/motion-release/resumed-release/integration-r2/parent-worksheet-green.log",
+      "sha256": "c035136e70976b30ed4a8cca6a39fae3f173c0a07e5340400a53c5dedb860c54"
+    }
+  ]
+}

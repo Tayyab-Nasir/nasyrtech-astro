@@ -1,0 +1,112 @@
+{
+ "404Cases": [
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/__astro-build-probe-not-found__/",
+   "purpose": "true-404",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/__nasyrtech-migration-nonexistent-page__/",
+   "purpose": "historical-true-404",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/assets/__publication-missing__.js",
+   "purpose": "missing-script",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/images/__publication-missing__.webp",
+   "purpose": "missing-image",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/downloads/__publication-missing__.xlsx",
+   "purpose": "missing-download",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/first-workflow/not-a-real-channel/",
+   "purpose": "worker-alias-error",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/game-brief/unmapped-control/",
+   "purpose": "unknown-alias-subpath",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/.assetsignore",
+   "purpose": "nonpublic-serving-config",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  },
+  {
+   "differsFromHome": true,
+   "matchesStandalone404": true,
+   "path": "/_headers",
+   "purpose": "nonpublic-serving-config",
+   "sha256": "3e68fa57de92d4b62534c724eb0e128d525db4bfdf85b241b5549758e869f7a6",
+   "status": 404
+  }
+ ],
+ "captureIssues": [],
+ "countsByMethod": {
+  "GET": 998,
+  "HEAD": 356
+ },
+ "drift": [],
+ "headOnlyPublicInbox": {
+  "bodySha256": null,
+  "bytes": 0,
+  "diskFile": null,
+  "diskSha256": null,
+  "expectedLocation": null,
+  "expectedStatus": 200,
+  "kind": "public-shell-headers-only",
+  "location": null,
+  "method": "HEAD",
+  "mime": "text/html",
+  "relevantHeaders": {
+   "cache-control": "private, no-store",
+   "content-security-policy": "frame-ancestors 'none'",
+   "referrer-policy": "no-referrer",
+   "x-content-type-options": "nosniff",
+   "x-frame-options": "DENY",
+   "x-robots-tag": "noindex, nofollow, noarchive"
+  },
+  "status": 200
+ },
+ "priorBodyReceiptCount": 0,
+ "requests": 1354,
+ "server5xx": 0,
+ "statuses": {
+  "200": 947,
+  "307": 356,
+  "308": 42,
+  "404": 9
+ }
+}

@@ -1,0 +1,41 @@
+{
+  "task": "QA-INITIAL-CSS",
+  "baseCommit": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+  "baseVerifierBlob": "9d94fa615ea58a74666136be24941bbb27552bcf",
+  "patch": "initial-case-css.patch",
+  "patchBytes": 6470,
+  "patchSHA256": "8245e45cfcdce7433b0a86c1b933065e233b2b2bb1b6a0eeed328fbc4db46bc4",
+  "originalPackage": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "candidatePackage": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+  "sealedInputs": {
+    "whatsapp-workflow": "Original document and both CSS files matched sealed per-file hashes; Astro pair equals original in order.",
+    "email-outreach": "Original document and both CSS files matched sealed per-file hashes; Astro pair equals original in order."
+  },
+  "oldBroadExit": 1,
+  "oldMatrixMismatches": 60,
+  "matrixTotal": 144,
+  "matrixMismatch": 0,
+  "acceptedPositive": 16,
+  "rejectedNegative": 128,
+  "patchedBroadExit": 0,
+  "patchCheck": "Passed against the exact Git blob in a non-repository sandbox and, read-only, against the site checkout.",
+  "remainingBroadFailures": [],
+  "budget": {
+    "startUTC": "2026-11-28T06:31:14+00:00",
+    "finishedUTC": "2026-11-28T06:42:40.730191+00:00",
+    "elapsedSeconds": 687,
+    "maxSeconds": 720,
+    "maxNewBytes": 20971520,
+    "largestObservedDisposablePayloadBytes": 142978,
+    "retainedEvidenceBytesIncludingThisFile": 164703,
+    "sandboxDirsAfterRun": 0,
+    "note": "Initial/final sizes of each disposable sandbox counted excluding read-only links; no large assets copied."
+  },
+  "boundary": {
+    "activeTreeEdited": false,
+    "browser": false,
+    "network": false,
+    "build": false,
+    "gitRefsChanged": false
+  }
+}

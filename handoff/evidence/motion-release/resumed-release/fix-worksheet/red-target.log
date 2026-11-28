@@ -1,0 +1,24 @@
+test_trace_must_belong_to_a_new_native_page_target (native_popup_witness_test.FirstCommitChronology.test_trace_must_belong_to_a_new_native_page_target) ... 
+  test_trace_must_belong_to_a_new_native_page_target (native_popup_witness_test.FirstCommitChronology.test_trace_must_belong_to_a_new_native_page_target) (old=['main'], target='main') ... FAIL
+  test_trace_must_belong_to_a_new_native_page_target (native_popup_witness_test.FirstCommitChronology.test_trace_must_belong_to_a_new_native_page_target) (old=[], target='other') ... FAIL
+
+======================================================================
+FAIL: test_trace_must_belong_to_a_new_native_page_target (native_popup_witness_test.FirstCommitChronology.test_trace_must_belong_to_a_new_native_page_target) (old=['main'], target='main')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\evidence\motion-release\resumed-release\fix-worksheet\native_popup_witness_test.py", line 251, in test_trace_must_belong_to_a_new_native_page_target
+    with self.assertRaisesRegex(AssertionError, 'UNVERIFIED'):
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_trace_must_belong_to_a_new_native_page_target (native_popup_witness_test.FirstCommitChronology.test_trace_must_belong_to_a_new_native_page_target) (old=[], target='other')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Asus\NasyrTech\Astro-Migration\evidence\motion-release\resumed-release\fix-worksheet\native_popup_witness_test.py", line 251, in test_trace_must_belong_to_a_new_native_page_target
+    with self.assertRaisesRegex(AssertionError, 'UNVERIFIED'):
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+FAILED (failures=2)

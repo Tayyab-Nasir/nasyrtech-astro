@@ -1,0 +1,1836 @@
+{
+ "counts": {
+  "unmatched": 0,
+  "observed-difference": 38,
+  "no-difference-detected": 31
+ },
+ "pairs": [
+  {
+   "key": "390/home/first-intro",
+   "issues": [],
+   "shots": [
+    "reference-390/home-first-intro.png",
+    "scratch-390/home-first-intro.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 9463,
+    "pixelsOver16": 2672,
+    "fractionOver16": 0.0081176,
+    "meanAbsRGB": 0.3542,
+    "boundsOver16": [
+     77,
+     330,
+     347,
+     587
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/home/settled-hero",
+   "issues": [],
+   "shots": [
+    "reference-390/home-settled-hero.png",
+    "scratch-390/home-settled-hero.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 513,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0019,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/home/work",
+   "issues": [],
+   "shots": [
+    "reference-390/home-work.png",
+    "scratch-390/home-work.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 4103,
+    "pixelsOver16": 4021,
+    "fractionOver16": 0.0122159,
+    "meanAbsRGB": 0.9444,
+    "boundsOver16": [
+     0,
+     0,
+     386,
+     142
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/home/service-selected",
+   "issues": [],
+   "shots": [
+    "reference-390/home-service-selected.png",
+    "scratch-390/home-service-selected.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 339,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0004,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/workflow/top",
+   "issues": [],
+   "shots": [
+    "reference-390/workflow-top.png",
+    "scratch-390/workflow-top.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 645,
+    "pixelsOver16": 8,
+    "fractionOver16": 2.43e-05,
+    "meanAbsRGB": 0.0062,
+    "boundsOver16": [
+     22,
+     25,
+     51,
+     52
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/workflow/use-initial",
+   "issues": [],
+   "shots": [
+    "reference-390/workflow-use-initial.png",
+    "scratch-390/workflow-use-initial.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 5726,
+    "pixelsOver16": 3339,
+    "fractionOver16": 0.010144,
+    "meanAbsRGB": 0.648,
+    "boundsOver16": [
+     56,
+     457,
+     218,
+     667
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/workflow/use-selected",
+   "issues": [],
+   "shots": [
+    "reference-390/workflow-use-selected.png",
+    "scratch-390/workflow-use-selected.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 1247,
+    "pixelsOver16": 6,
+    "fractionOver16": 1.82e-05,
+    "meanAbsRGB": 0.0026,
+    "boundsOver16": [
+     189,
+     0,
+     191,
+     3
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/workflow/worksheet",
+   "issues": [],
+   "shots": [
+    "reference-390/workflow-worksheet.png",
+    "scratch-390/workflow-worksheet.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "390/pricing/top",
+   "issues": [],
+   "shots": [
+    "reference-390/pricing-top.png",
+    "scratch-390/pricing-top.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 655,
+    "pixelsOver16": 3,
+    "fractionOver16": 9.1e-06,
+    "meanAbsRGB": 0.0057,
+    "boundsOver16": [
+     22,
+     48,
+     25,
+     52
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/pricing/packages",
+   "issues": [],
+   "shots": [
+    "reference-390/pricing-packages.png",
+    "scratch-390/pricing-packages.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "390/pricing/comparison-open",
+   "issues": [],
+   "shots": [
+    "reference-390/pricing-comparison-open.png",
+    "scratch-390/pricing-comparison-open.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "390/contact/top",
+   "issues": [],
+   "shots": [
+    "reference-390/contact-top.png",
+    "scratch-390/contact-top.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 659,
+    "pixelsOver16": 3,
+    "fractionOver16": 9.1e-06,
+    "meanAbsRGB": 0.0056,
+    "boundsOver16": [
+     22,
+     48,
+     25,
+     52
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/contact/faq-initial",
+   "issues": [],
+   "shots": [
+    "reference-390/contact-faq-initial.png",
+    "scratch-390/contact-faq-initial.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "390/contact/faq-open",
+   "issues": [],
+   "shots": [
+    "reference-390/contact-faq-open.png",
+    "scratch-390/contact-faq-open.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "390/contact/assistant-open",
+   "issues": [],
+   "shots": [
+    "reference-390/contact-assistant-open.png",
+    "scratch-390/contact-assistant-open.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "390/cdrc/top",
+   "issues": [],
+   "shots": [
+    "reference-390/cdrc-top.png",
+    "scratch-390/cdrc-top.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 647,
+    "pixelsOver16": 2,
+    "fractionOver16": 6.1e-06,
+    "meanAbsRGB": 0.0048,
+    "boundsOver16": [
+     23,
+     49,
+     24,
+     51
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/cdrc/media-initial",
+   "issues": [],
+   "shots": [
+    "reference-390/cdrc-media-initial.png",
+    "scratch-390/cdrc-media-initial.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "390/cdrc/full-homepage",
+   "issues": [],
+   "shots": [
+    "reference-390/cdrc-full-homepage.png",
+    "scratch-390/cdrc-full-homepage.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 6,
+    "pixelsOver16": 3,
+    "fractionOver16": 9.1e-06,
+    "meanAbsRGB": 0.0011,
+    "boundsOver16": [
+     25,
+     0,
+     26,
+     3
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/cdrc/gallery",
+   "issues": [],
+   "shots": [
+    "reference-390/cdrc-gallery.png",
+    "scratch-390/cdrc-gallery.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "390/toronto/top",
+   "issues": [],
+   "shots": [
+    "reference-390/toronto-top.png",
+    "scratch-390/toronto-top.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 622,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0039,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/toronto/package-closed",
+   "issues": [],
+   "shots": [
+    "reference-390/toronto-package-closed.png",
+    "scratch-390/toronto-package-closed.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "390/toronto/package-open",
+   "issues": [],
+   "shots": [
+    "reference-390/toronto-package-open.png",
+    "scratch-390/toronto-package-open.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 12,
+    "pixelsOver16": 12,
+    "fractionOver16": 3.65e-05,
+    "meanAbsRGB": 0.0034,
+    "boundsOver16": [
+     123,
+     0,
+     127,
+     3
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "390/toronto/reconciliation",
+   "issues": [],
+   "shots": [
+    "reference-390/toronto-reconciliation.png",
+    "scratch-390/toronto-reconciliation.png"
+   ],
+   "pixels": {
+    "size": [
+     390,
+     844
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "768/home/first-intro",
+   "issues": [],
+   "shots": [
+    "reference-768/home-first-intro.png",
+    "scratch-768/home-first-intro.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 41841,
+    "pixelsOver16": 35842,
+    "fractionOver16": 0.0455755,
+    "meanAbsRGB": 3.7487,
+    "boundsOver16": [
+     148,
+     375,
+     689,
+     749
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "768/home/settled-hero",
+   "issues": [],
+   "shots": [
+    "reference-768/home-settled-hero-stream-97.png",
+    "scratch-768/home-settled-hero-stream-97.png"
+   ],
+   "matchedFilm": {
+    "reference": {
+     "shot": "reference-768/home-settled-hero-stream-97.png",
+     "sha256": "9b573810bcec4b7898d52188e3c2ef272b557040b6423f0806dda47f3a8a7798",
+     "film": {
+      "word": "inspire",
+      "source": "/videos/ambient/hero-mobile.mp4",
+      "playing": true,
+      "framesAdvanced": true,
+      "preFrame": 4,
+      "postFrame": 4.041667
+     },
+     "stream": {
+      "kind": "Page.screencastFrame",
+      "swap": 1795871299.243794,
+      "metadata": {
+       "offsetTop": 0,
+       "pageScaleFactor": 1,
+       "deviceWidth": 768,
+       "deviceHeight": 1024,
+       "scrollOffsetX": 0,
+       "scrollOffsetY": 0,
+       "timestamp": 1795871299.243794,
+       "monotonicTimestamp": 685944.17977
+      },
+      "lo": {
+       "pts": 4,
+       "n": 97,
+       "submitted": 1795871299227.3,
+       "display": 1795871299235.5,
+       "callback": 1795871299227.2,
+       "observed": 1795871299229.3,
+       "clockOK": true,
+       "generation": true,
+       "filmVisible": true
+      },
+      "hi": {
+       "pts": 4.041667,
+       "n": 98,
+       "submitted": 1795871299269.0999,
+       "display": 1795871299277.2,
+       "callback": 1795871299268.9,
+       "observed": 1795871299271.5,
+       "clockOK": true,
+       "generation": true,
+       "filmVisible": true
+      }
+     }
+    },
+    "candidate": {
+     "shot": "scratch-768/home-settled-hero-stream-97.png",
+     "sha256": "8e4c477b715bfdd80e1263bf50b9cabc5df9624ecc48ebe6ef6172bce2289598",
+     "film": {
+      "word": "inspire",
+      "source": "/videos/ambient/hero-mobile.mp4",
+      "playing": true,
+      "framesAdvanced": true,
+      "preFrame": 4,
+      "postFrame": 4.041667
+     },
+     "stream": {
+      "kind": "Page.screencastFrame",
+      "swap": 1795871347.168631,
+      "metadata": {
+       "offsetTop": 0,
+       "pageScaleFactor": 1,
+       "deviceWidth": 768,
+       "deviceHeight": 1024,
+       "scrollOffsetX": 0,
+       "scrollOffsetY": 0,
+       "timestamp": 1795871347.168631,
+       "monotonicTimestamp": 685992.103079
+      },
+      "lo": {
+       "pts": 4,
+       "n": 97,
+       "submitted": 1795871347135.6,
+       "display": 1795871347143.6,
+       "callback": 1795871347135.2002,
+       "observed": 1795871347139.6,
+       "clockOK": true,
+       "generation": true,
+       "filmVisible": true
+      },
+      "hi": {
+       "pts": 4.041667,
+       "n": 98,
+       "submitted": 1795871347177.7002,
+       "display": 1795871347185.2002,
+       "callback": 1795871347176.8,
+       "observed": 1795871347180,
+       "clockOK": true,
+       "generation": true,
+       "filmVisible": true
+      }
+     }
+    }
+   },
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 499,
+    "pixelsOver16": 8,
+    "fractionOver16": 1.02e-05,
+    "meanAbsRGB": 0.0012,
+    "boundsOver16": [
+     513,
+     591,
+     515,
+     613
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "768/home/work",
+   "issues": [],
+   "shots": [
+    "reference-768/home-work.png",
+    "scratch-768/home-work.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 4115,
+    "pixelsOver16": 146,
+    "fractionOver16": 0.0001856,
+    "meanAbsRGB": 0.0081,
+    "boundsOver16": [
+     71,
+     82,
+     695,
+     154
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "768/home/service-selected",
+   "issues": [],
+   "shots": [
+    "reference-768/home-service-selected.png",
+    "scratch-768/home-service-selected.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "768/workflow/top",
+   "issues": [],
+   "shots": [
+    "reference-768/workflow-top.png",
+    "scratch-768/workflow-top.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 568,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0015,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "768/workflow/use-initial",
+   "issues": [],
+   "shots": [
+    "reference-768/workflow-use-initial.png",
+    "scratch-768/workflow-use-initial.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 7734,
+    "pixelsOver16": 4554,
+    "fractionOver16": 0.0057907,
+    "meanAbsRGB": 0.3696,
+    "boundsOver16": [
+     443,
+     122,
+     655,
+     382
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "768/workflow/use-selected",
+   "issues": [],
+   "shots": [
+    "reference-768/workflow-use-selected.png",
+    "scratch-768/workflow-use-selected.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 6075,
+    "pixelsOver16": 2332,
+    "fractionOver16": 0.0029653,
+    "meanAbsRGB": 0.1069,
+    "boundsOver16": [
+     443,
+     122,
+     655,
+     382
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "768/workflow/worksheet",
+   "issues": [],
+   "shots": [
+    "reference-768/workflow-worksheet.png",
+    "scratch-768/workflow-worksheet.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "768/pricing/top",
+   "issues": [],
+   "shots": [
+    "reference-768/pricing-top.png",
+    "scratch-768/pricing-top.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 660,
+    "pixelsOver16": 6,
+    "fractionOver16": 7.6e-06,
+    "meanAbsRGB": 0.0026,
+    "boundsOver16": [
+     24,
+     51,
+     28,
+     55
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "768/pricing/packages",
+   "issues": [],
+   "shots": [
+    "reference-768/pricing-packages.png",
+    "scratch-768/pricing-packages.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "768/pricing/comparison-open",
+   "issues": [],
+   "shots": [
+    "reference-768/pricing-comparison-open.png",
+    "scratch-768/pricing-comparison-open.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "768/contact/top",
+   "issues": [],
+   "shots": [
+    "reference-768/contact-top.png",
+    "scratch-768/contact-top.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 674,
+    "pixelsOver16": 27,
+    "fractionOver16": 3.43e-05,
+    "meanAbsRGB": 0.0029,
+    "boundsOver16": [
+     24,
+     28,
+     53,
+     55
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "768/contact/faq-initial",
+   "issues": [],
+   "shots": [
+    "reference-768/contact-faq-initial.png",
+    "scratch-768/contact-faq-initial.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "768/contact/faq-open",
+   "issues": [],
+   "shots": [
+    "reference-768/contact-faq-open.png",
+    "scratch-768/contact-faq-open.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "768/contact/assistant-open",
+   "issues": [],
+   "shots": [
+    "reference-768/contact-assistant-open.png",
+    "scratch-768/contact-assistant-open.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "768/cdrc/top",
+   "issues": [],
+   "shots": [
+    "reference-768/cdrc-top.png",
+    "scratch-768/cdrc-top.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 567,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0012,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "768/cdrc/media-initial",
+   "issues": [],
+   "shots": [
+    "reference-768/cdrc-media-initial.png",
+    "scratch-768/cdrc-media-initial.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "768/cdrc/full-homepage",
+   "issues": [],
+   "shots": [
+    "reference-768/cdrc-full-homepage.png",
+    "scratch-768/cdrc-full-homepage.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 282,
+    "pixelsOver16": 8,
+    "fractionOver16": 1.02e-05,
+    "meanAbsRGB": 0.0009,
+    "boundsOver16": [
+     54,
+     0,
+     56,
+     4
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "768/cdrc/gallery",
+   "issues": [],
+   "shots": [
+    "reference-768/cdrc-gallery.png",
+    "scratch-768/cdrc-gallery.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "768/toronto/top",
+   "issues": [],
+   "shots": [
+    "reference-768/toronto-top.png",
+    "scratch-768/toronto-top.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 1554,
+    "pixelsOver16": 5,
+    "fractionOver16": 6.4e-06,
+    "meanAbsRGB": 0.0025,
+    "boundsOver16": [
+     25,
+     30,
+     28,
+     54
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "768/toronto/package-closed",
+   "issues": [],
+   "shots": [
+    "reference-768/toronto-package-closed.png",
+    "scratch-768/toronto-package-closed.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "768/toronto/package-open",
+   "issues": [],
+   "shots": [
+    "reference-768/toronto-package-open.png",
+    "scratch-768/toronto-package-open.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 33,
+    "pixelsOver16": 33,
+    "fractionOver16": 4.2e-05,
+    "meanAbsRGB": 0.0055,
+    "boundsOver16": [
+     284,
+     0,
+     295,
+     3
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "768/toronto/reconciliation",
+   "issues": [],
+   "shots": [
+    "reference-768/toronto-reconciliation.png",
+    "scratch-768/toronto-reconciliation.png"
+   ],
+   "pixels": {
+    "size": [
+     768,
+     1024
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "1440/home/first-intro",
+   "issues": [],
+   "shots": [
+    "reference-1440/home-first-intro.png",
+    "scratch-1440/home-first-intro.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 36460,
+    "pixelsOver16": 24095,
+    "fractionOver16": 0.0185918,
+    "meanAbsRGB": 1.3827,
+    "boundsOver16": [
+     497,
+     222,
+     1013,
+     676
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/home/settled-hero",
+   "issues": [],
+   "shots": [
+    "reference-1440/home-settled-hero-stream-96.png",
+    "scratch-1440/home-settled-hero-stream-98.png"
+   ],
+   "matchedFilm": {
+    "reference": {
+     "shot": "reference-1440/home-settled-hero-stream-96.png",
+     "sha256": "bd55e43f01a055e80c314b3852874fdbd0e7493e22befe246c66692f0aaebb8e",
+     "film": {
+      "word": "inspire",
+      "source": "/videos/ambient/hero-desktop.mp4",
+      "playing": true,
+      "framesAdvanced": true,
+      "preFrame": 4.041667,
+      "postFrame": 4.083333
+     },
+     "stream": {
+      "kind": "Page.screencastFrame",
+      "swap": 1795871395.443375,
+      "metadata": {
+       "offsetTop": 0,
+       "pageScaleFactor": 1,
+       "deviceWidth": 1440,
+       "deviceHeight": 900,
+       "scrollOffsetX": 0,
+       "scrollOffsetY": 0,
+       "timestamp": 1795871395.443375,
+       "monotonicTimestamp": 686040.376282
+      },
+      "lo": {
+       "pts": 4.041667,
+       "n": 96,
+       "submitted": 1795871395427.1,
+       "display": 1795871395435.1,
+       "callback": 1795871395426.8,
+       "observed": 1795871395429.8,
+       "clockOK": true,
+       "generation": true,
+       "filmVisible": true
+      },
+      "hi": {
+       "pts": 4.083333,
+       "n": 97,
+       "submitted": 1795871395468.7,
+       "display": 1795871395476.7,
+       "callback": 1795871395468.5,
+       "observed": 1795871395470.8,
+       "clockOK": true,
+       "generation": true,
+       "filmVisible": true
+      }
+     }
+    },
+    "candidate": {
+     "shot": "scratch-1440/home-settled-hero-stream-98.png",
+     "sha256": "17556c53ab12c75d84ce8eb5916a5b4e5e0f16435dd0f3db9711b9f8f8c146c6",
+     "film": {
+      "word": "inspire",
+      "source": "/videos/ambient/hero-desktop.mp4",
+      "playing": true,
+      "framesAdvanced": true,
+      "preFrame": 4.041667,
+      "postFrame": 4.083333
+     },
+     "stream": {
+      "kind": "Page.screencastFrame",
+      "swap": 1795871444.051403,
+      "metadata": {
+       "offsetTop": 0,
+       "pageScaleFactor": 1,
+       "deviceWidth": 1440,
+       "deviceHeight": 900,
+       "scrollOffsetX": 0,
+       "scrollOffsetY": 0,
+       "timestamp": 1795871444.051403,
+       "monotonicTimestamp": 686088.982769
+      },
+      "lo": {
+       "pts": 4.041667,
+       "n": 98,
+       "submitted": 1795871444026.7002,
+       "display": 1795871444034.9001,
+       "callback": 1795871444026.5,
+       "observed": 1795871444028.9001,
+       "clockOK": true,
+       "generation": true,
+       "filmVisible": true
+      },
+      "hi": {
+       "pts": 4.083333,
+       "n": 99,
+       "submitted": 1795871444068.3,
+       "display": 1795871444076.5,
+       "callback": 1795871444068.1,
+       "observed": 1795871444071.2002,
+       "clockOK": true,
+       "generation": true,
+       "filmVisible": true
+      }
+     }
+    }
+   },
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 1020,
+    "pixelsOver16": 156,
+    "fractionOver16": 0.0001204,
+    "meanAbsRGB": 0.0029,
+    "boundsOver16": [
+     59,
+     32,
+     105,
+     75
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/home/work",
+   "issues": [],
+   "shots": [
+    "reference-1440/home-work.png",
+    "scratch-1440/home-work.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 3253,
+    "pixelsOver16": 463,
+    "fractionOver16": 0.0003573,
+    "meanAbsRGB": 0.0357,
+    "boundsOver16": [
+     135,
+     89,
+     1291,
+     218
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/home/service-selected",
+   "issues": [],
+   "shots": [
+    "reference-1440/home-service-selected.png",
+    "scratch-1440/home-service-selected.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 379712,
+    "pixelsOver16": 55648,
+    "fractionOver16": 0.0429383,
+    "meanAbsRGB": 3.3325,
+    "boundsOver16": [
+     117,
+     73,
+     1360,
+     642
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/workflow/top",
+   "issues": [],
+   "shots": [
+    "reference-1440/workflow-top.png",
+    "scratch-1440/workflow-top.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 1067,
+    "pixelsOver16": 90,
+    "fractionOver16": 6.94e-05,
+    "meanAbsRGB": 0.0035,
+    "boundsOver16": [
+     58,
+     31,
+     105,
+     76
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/workflow/use-initial",
+   "issues": [],
+   "shots": [
+    "reference-1440/workflow-use-initial.png",
+    "scratch-1440/workflow-use-initial.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 7645,
+    "pixelsOver16": 4518,
+    "fractionOver16": 0.0034861,
+    "meanAbsRGB": 0.2217,
+    "boundsOver16": [
+     826,
+     163,
+     1038,
+     423
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/workflow/use-selected",
+   "issues": [],
+   "shots": [
+    "reference-1440/workflow-use-selected.png",
+    "scratch-1440/workflow-use-selected.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 2093,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0008,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/workflow/worksheet",
+   "issues": [],
+   "shots": [
+    "reference-1440/workflow-worksheet.png",
+    "scratch-1440/workflow-worksheet.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "1440/pricing/top",
+   "issues": [],
+   "shots": [
+    "reference-1440/pricing-top.png",
+    "scratch-1440/pricing-top.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 1076,
+    "pixelsOver16": 14,
+    "fractionOver16": 1.08e-05,
+    "meanAbsRGB": 0.0025,
+    "boundsOver16": [
+     58,
+     33,
+     104,
+     75
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/pricing/packages",
+   "issues": [],
+   "shots": [
+    "reference-1440/pricing-packages.png",
+    "scratch-1440/pricing-packages.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "1440/pricing/comparison-open",
+   "issues": [],
+   "shots": [
+    "reference-1440/pricing-comparison-open.png",
+    "scratch-1440/pricing-comparison-open.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "1440/contact/top",
+   "issues": [],
+   "shots": [
+    "reference-1440/contact-top.png",
+    "scratch-1440/contact-top.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 1086,
+    "pixelsOver16": 23,
+    "fractionOver16": 1.77e-05,
+    "meanAbsRGB": 0.0029,
+    "boundsOver16": [
+     58,
+     32,
+     105,
+     75
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/contact/faq-initial",
+   "issues": [],
+   "shots": [
+    "reference-1440/contact-faq-initial.png",
+    "scratch-1440/contact-faq-initial.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "1440/contact/faq-open",
+   "issues": [],
+   "shots": [
+    "reference-1440/contact-faq-open.png",
+    "scratch-1440/contact-faq-open.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "1440/contact/assistant-open",
+   "issues": [],
+   "shots": [
+    "reference-1440/contact-assistant-open.png",
+    "scratch-1440/contact-assistant-open.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "1440/cdrc/top",
+   "issues": [],
+   "shots": [
+    "reference-1440/cdrc-top.png",
+    "scratch-1440/cdrc-top.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 1056,
+    "pixelsOver16": 20,
+    "fractionOver16": 1.54e-05,
+    "meanAbsRGB": 0.0027,
+    "boundsOver16": [
+     59,
+     32,
+     105,
+     75
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/cdrc/media-initial",
+   "issues": [],
+   "shots": [
+    "reference-1440/cdrc-media-initial.png",
+    "scratch-1440/cdrc-media-initial.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "1440/cdrc/full-homepage",
+   "issues": [],
+   "shots": [
+    "reference-1440/cdrc-full-homepage.png",
+    "scratch-1440/cdrc-full-homepage.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 15,
+    "pixelsOver16": 15,
+    "fractionOver16": 1.16e-05,
+    "meanAbsRGB": 0.0012,
+    "boundsOver16": [
+     89,
+     0,
+     94,
+     3
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/cdrc/gallery",
+   "issues": [],
+   "shots": [
+    "reference-1440/cdrc-gallery.png",
+    "scratch-1440/cdrc-gallery.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "1440/toronto/top",
+   "issues": [],
+   "shots": [
+    "reference-1440/toronto-top.png",
+    "scratch-1440/toronto-top.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 993,
+    "pixelsOver16": 11,
+    "fractionOver16": 8.5e-06,
+    "meanAbsRGB": 0.0022,
+    "boundsOver16": [
+     59,
+     64,
+     67,
+     75
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/toronto/package-closed",
+   "issues": [],
+   "shots": [
+    "reference-1440/toronto-package-closed.png",
+    "scratch-1440/toronto-package-closed.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  },
+  {
+   "key": "1440/toronto/package-open",
+   "issues": [],
+   "shots": [
+    "reference-1440/toronto-package-open.png",
+    "scratch-1440/toronto-package-open.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 48,
+    "pixelsOver16": 45,
+    "fractionOver16": 3.47e-05,
+    "meanAbsRGB": 0.0046,
+    "boundsOver16": [
+     609,
+     0,
+     624,
+     3
+    ]
+   },
+   "fieldDifferences": [],
+   "outcome": "observed-difference"
+  },
+  {
+   "key": "1440/toronto/reconciliation",
+   "issues": [],
+   "shots": [
+    "reference-1440/toronto-reconciliation.png",
+    "scratch-1440/toronto-reconciliation.png"
+   ],
+   "pixels": {
+    "size": [
+     1440,
+     900
+    ],
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0,
+    "boundsOver16": null
+   },
+   "fieldDifferences": [],
+   "outcome": "no-difference-detected"
+  }
+ ],
+ "sheets": [
+  "390-home-sheet.jpg",
+  "390-workflow-sheet.jpg",
+  "390-pricing-sheet.jpg",
+  "390-contact-sheet.jpg",
+  "390-cdrc-sheet.jpg",
+  "390-toronto-sheet.jpg",
+  "768-home-sheet.jpg",
+  "768-workflow-sheet.jpg",
+  "768-pricing-sheet.jpg",
+  "768-contact-sheet.jpg",
+  "768-cdrc-sheet.jpg",
+  "768-toronto-sheet.jpg",
+  "1440-home-sheet.jpg",
+  "1440-workflow-sheet.jpg",
+  "1440-pricing-sheet.jpg",
+  "1440-contact-sheet.jpg",
+  "1440-cdrc-sheet.jpg",
+  "1440-toronto-sheet.jpg"
+ ],
+ "uiApproval": null,
+ "visitDiagnostics": {}
+}

@@ -1,0 +1,13 @@
+// Build only a private source slice, always from immutable Git objects. No installs or index.
+import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url'; import {execFileSync as run} from 'node:child_process'; import {createHash} from 'node:crypto'; import assert from 'node:assert/strict';
+const here=path.dirname(fileURLToPath(import.meta.url)), project=path.resolve(here,'../../../../..'), repo=path.join(project,'motion-integration'), mini=path.join(here,'mini'), patch=path.resolve(here,'../../fix-pricing/pricing.patch'), pin='6725852be1d5f5a761d16ecd5f57b5129a60dfad';
+const sha=b=>createHash('sha256').update(b).digest('hex'); assert.equal(sha(fs.readFileSync(patch)),'450ae11bc39c1bf4c4d1052b12c339062d3e4e4258bf584e4ab180362f6ba93f');
+const git=(...args)=>run('git',['--no-optional-locks','-C',repo,...args],{maxBuffer:8*1024*1024}); const tree=new Set(git('ls-tree','-r','--name-only',pin,'--','src','shared','tests/astro/pricing_cold.test.mjs','tsconfig.json').toString().trim().split(/\r?\n/));
+const read=f=>git('show',pin+':'+f); const queue=['src/astro/PricingIsland.tsx','src/astro/pricing-native.ts','src/astro/pricing-index.ts','src/astro/pricing-views.server.ts','src/pages/assets/pricing-views/[slug].json.ts']; const seen=new Set(); let bytes=0;
+function put(f,b){assert.ok(!f.split('/').includes('..')&&!path.isAbsolute(f));const target=path.join(mini,f);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,b);bytes+=b.length;}
+while(queue.length){const f=queue.pop();if(seen.has(f))continue;seen.add(f);const b=read(f);put(f,b);for(const [,spec] of b.toString().matchAll(/(?:from\s*|import\s*\(\s*|import\s*)['"](\.[^'"]+)['"]/g)){const raw=path.posix.normalize(path.posix.join(path.posix.dirname(f),spec));const dep=[raw,...['.tsx','.ts','.json','/index.ts','/index.tsx'].map(s=>raw+s)].find(n=>tree.has(n));if(dep)queue.push(dep);}}
+for(const f of ['src/pages/[...path].astro','tests/astro/pricing_cold.test.mjs','tsconfig.json'])put(f,read(f));
+const modules=path.join(mini,'node_modules');if(!fs.existsSync(modules))fs.symlinkSync(path.join(repo,'node_modules'),modules,'junction');
+for(const extra of [['--check'],[]])run('git',['--no-optional-locks','apply','--no-index','--whitespace=error-all',...extra,patch],{cwd:mini,stdio:'inherit'});
+const patched=fs.readFileSync(path.join(mini,'tests/astro/pricing_cold.test.mjs'),'utf8'); const ext=path.join(here,'independent.inc');if(fs.existsSync(ext))put('tests/astro/independent.test.mjs',Buffer.from(patched+'\n'+fs.readFileSync(ext,'utf8')));
+console.log(JSON.stringify({base:pin,patchSHA256:sha(fs.readFileSync(patch)),trackedSliceBytes:bytes,dependencySourceFiles:seen.size,mini}));

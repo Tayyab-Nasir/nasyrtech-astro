@@ -1,0 +1,195 @@
+{
+  "patchSHA256": "278b6708fd445534b1c1cffae60032b3d2dc7a41e8cf8ae5f5fc05fc87c54b23",
+  "base": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "reconstructedExactPatch": true,
+  "unittestCount": 26,
+  "skipped": 0,
+  "unitOutput": "test_a_response_before_the_click_is_not_evidence (worksheet_witness_test.FirstDocument.test_a_response_before_the_click_is_not_evidence) ... ok\ntest_body_unavailable_never_falls_back_to_disk (worksheet_witness_test.FirstDocument.test_body_unavailable_never_falls_back_to_disk) ... ok\ntest_head_redirect_errors_and_wrong_query_are_not_proof (worksheet_witness_test.FirstDocument.test_head_redirect_errors_and_wrong_query_are_not_proof) ... ok\ntest_later_correct_navigation_does_not_rescue_the_first (worksheet_witness_test.FirstDocument.test_later_correct_navigation_does_not_rescue_the_first) ... ok\ntest_missing_actual_first_body_is_unverified (worksheet_witness_test.FirstDocument.test_missing_actual_first_body_is_unverified) ... ok\ntest_native_response_without_a_route_callback (worksheet_witness_test.FirstDocument.test_native_response_without_a_route_callback) ... ok\ntest_one_changed_byte_fails (worksheet_witness_test.FirstDocument.test_one_changed_byte_fails) ... ok\ntest_response_from_wrong_native_tab_is_not_evidence (worksheet_witness_test.FirstDocument.test_response_from_wrong_native_tab_is_not_evidence) ... ok\ntest_anchored_first_and_replacement_with_and_without_response (native_popup_witness_test.FirstCommitChronology.test_anchored_first_and_replacement_with_and_without_response) ... ok\ntest_incomplete_or_wrong_trace_never_confirms_good_bytes (native_popup_witness_test.FirstCommitChronology.test_incomplete_or_wrong_trace_never_confirms_good_bytes) ... ok\ntest_late_actual_redirect_304_or_error_wins_over_good_cache (native_popup_witness_test.FirstCommitChronology.test_late_actual_redirect_304_or_error_wins_over_good_cache) ... ok\ntest_lone_good_response_after_unobserved_replacement_is_not_proof (native_popup_witness_test.FirstCommitChronology.test_lone_good_response_after_unobserved_replacement_is_not_proof) ... ok\ntest_preobservation_replacement_with_only_second_pair_already_delivered (native_popup_witness_test.FirstCommitChronology.test_preobservation_replacement_with_only_second_pair_already_delivered) ... ok\ntest_trace_must_belong_to_a_new_native_page_target (native_popup_witness_test.FirstCommitChronology.test_trace_must_belong_to_a_new_native_page_target) ... ok\ntest_wrong_first_byte_replaced_before_first_loader_sample (native_popup_witness_test.FirstCommitChronology.test_wrong_first_byte_replaced_before_first_loader_sample) ... ok\ntest_generic_body_never_runs_at_any_native_await (native_popup_witness_test.LateNativeEvidence.test_generic_body_never_runs_at_any_native_await) ... ok\ntest_main_frame_replaced_during_strict_body_is_not_the_same_tab_proof (native_popup_witness_test.LateNativeEvidence.test_main_frame_replaced_during_strict_body_is_not_the_same_tab_proof) ... ok\ntest_main_navigation_during_strict_body_await_is_ambiguous (native_popup_witness_test.LateNativeEvidence.test_main_navigation_during_strict_body_await_is_ambiguous) ... ok\ntest_no_second_navigation_or_unpaired_late_request (native_popup_witness_test.LateNativeEvidence.test_no_second_navigation_or_unpaired_late_request) ... ok\ntest_protocol_navigation_cannot_hide_behind_one_late_playwright_pair (native_popup_witness_test.LateNativeEvidence.test_protocol_navigation_cannot_hide_behind_one_late_playwright_pair) ... ok\ntest_same_url_changed_or_missing_frame_loader_or_history_is_not_first_document (native_popup_witness_test.LateNativeEvidence.test_same_url_changed_or_missing_frame_loader_or_history_is_not_first_document) ... ok\ntest_unrelated_tab_activity_cannot_supply_or_invalidate_cached_proof (native_popup_witness_test.LateNativeEvidence.test_unrelated_tab_activity_cannot_supply_or_invalidate_cached_proof) ... ok\ntest_bracketed_request_bound_bytes_only (native_popup_witness_test.NativeTabProof.test_bracketed_request_bound_bytes_only) ... ok\ntest_unbound_generic_body_cannot_supply_the_first_bytes (native_popup_witness_test.NativeTabProof.test_unbound_generic_body_cannot_supply_the_first_bytes) ... ok\ntest_wrong_bytes_navigation_history_or_mime_is_never_proof (native_popup_witness_test.NativeTabProof.test_wrong_bytes_navigation_history_or_mime_is_never_proof) ... ok\ntest_request_channel_cannot_substitute (native_popup_witness_test.RequestBoundControls.test_request_channel_cannot_substitute) ... ok\n\n----------------------------------------------------------------------\nRan 26 tests in 1.175s\n\nOK\n",
+  "installedPlaywright": "1.62.0",
+  "driverMethodSHA256": "0cb04fc055f59a864718f7621fda5c25ca268308eccece50fdad31df65b30f20",
+  "offlineDriverCommands": {
+    "original": [
+      "Network.getResponseBody"
+    ],
+    "fulfilled": [
+      "Network.getResponseBody"
+    ],
+    "unreadable": [
+      "Network.getResponseBody"
+    ],
+    "empty-unfulfilled": [
+      "Network.getResponseBody",
+      "Network.loadNetworkResource",
+      "IO.read",
+      "IO.close"
+    ]
+  },
+  "r3IndependentOutput": "driver_fallback {\"accepted\": false, \"bodyReadFromRequest\": [], \"browserCommands\": [\"Target.getTargets\", \"Tracing.start\", \"Tracing.end\"], \"pageCommands\": [\"Page.enable\", \"Network.enable\", \"Page.getFrameTree\", \"Target.getTargetInfo\", \"Page.getNavigationHistory\"], \"pageContentSHA256\": \"6fb8e94f207b733e85617557f84729408fb87c3a5106afcecb60a6d2f15d4106\", \"reason\": \"UNVERIFIED: first native response body unavailable: empty or absent body\", \"sampledLoader\": \"first\"}\nunbound_pair {\"accepted\": false, \"bodyReadFromRequest\": [], \"browserCommands\": [\"Target.getTargets\", \"Tracing.start\", \"Tracing.end\"], \"pageCommands\": [\"Page.enable\", \"Network.enable\", \"Page.getFrameTree\", \"Target.getTargetInfo\", \"Page.getNavigationHistory\", \"Page.getNavigationHistory\", \"Page.getFrameTree\"], \"pageContentSHA256\": \"6fb8e94f207b733e85617557f84729408fb87c3a5106afcecb60a6d2f15d4106\", \"reason\": \"first native document bytes differ from the named package\", \"sampledLoader\": \"first\"}\nstop_pair {\"accepted\": false, \"bodyReadFromRequest\": [], \"browserCommands\": [\"Target.getTargets\", \"Tracing.start\", \"Tracing.end\"], \"pageCommands\": [\"Page.enable\", \"Network.enable\", \"Page.getFrameTree\", \"Target.getTargetInfo\", \"Page.getNavigationHistory\"], \"pageContentSHA256\": \"f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1\", \"reason\": \"UNVERIFIED: new main-document evidence while closing trace\", \"sampledLoader\": \"first\"}\nvalid {\"accepted\": true, \"bodyReadFromRequest\": [], \"browserCommands\": [\"Target.getTargets\", \"Tracing.start\", \"Tracing.end\"], \"pageCommands\": [\"Page.enable\", \"Network.enable\", \"Page.getFrameTree\", \"Target.getTargetInfo\", \"Page.getNavigationHistory\", \"Page.getNavigationHistory\", \"Page.getFrameTree\"], \"pageContentSHA256\": \"f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1\", \"receipt\": {\"bytes\": 18, \"firstDocument\": {\"anchor\": \"pre-gesture Chrome navigationStart + CommitLoad\", \"bodyRequestId\": \"first\", \"bodySessionId\": \"network-session\", \"frameId\": \"popup\", \"loaderId\": \"first\", \"requestId\": \"first\", \"targetId\": \"popup\", \"wireStatus\": 200}, \"sha256\": \"f055d5a228bb4cfcf787e6c2fd31b10e27e9b9deea527192211bff41040975f1\", \"status\": 200, \"url\": \"http://127.0.0.1:50020/contact/?worksheet=qa\", \"verified\": true, \"witness\": \"Chrome Network.getResponseBody(requestId)\"}, \"sampledLoader\": \"first\"}\ninstalled driver {\"driverMethodSha256\": \"0cb04fc055f59a864718f7621fda5c25ca268308eccece50fdad31df65b30f20\", \"results\": {\"empty-unfulfilled\": {\"body\": \"PGh0bWw+ZXhhY3Q8L2h0bWw+\", \"calls\": [{\"args\": {\"requestId\": \"first\"}, \"name\": \"Network.getResponseBody\"}, {\"args\": {\"frameId\": \"popup\", \"options\": {\"disableCache\": false, \"includeCredentials\": true}, \"url\": \"http://127.0.0.1:50020/contact/?worksheet=qa\"}, \"name\": \"Network.loadNetworkResource\"}, {\"args\": {\"handle\": \"reader\"}, \"name\": \"IO.read\"}, {\"args\": {\"handle\": \"reader\"}, \"name\": \"IO.close\"}]}, \"fulfilled\": {\"body\": \"\", \"calls\": [{\"args\": {\"requestId\": \"first\"}, \"name\": \"Network.getResponseBody\"}]}, \"original\": {\"body\": \"PGh0bWw+c3RhbGU8L2h0bWw+\", \"calls\": [{\"args\": {\"requestId\": \"first\"}, \"name\": \"Network.getResponseBody\"}]}, \"unreadable\": {\"calls\": [{\"args\": {\"requestId\": \"first\"}, \"name\": \"Network.getResponseBody\"}], \"error\": \"Error: body evicted\"}}}\n",
+  "baselineIndependent": {
+    "driver_fallback/True": {
+      "accept": true,
+      "generic_reads": [
+        "first"
+      ],
+      "why": null
+    },
+    "unbound_pair/True": {
+      "accept": true,
+      "generic_reads": [
+        "second"
+      ],
+      "why": null
+    },
+    "replace/False": {
+      "accept": false,
+      "generic_reads": [],
+      "why": "UNVERIFIED: expected one navigation start for the popup, saw 2"
+    },
+    "replace/True": {
+      "accept": false,
+      "generic_reads": [
+        "second"
+      ],
+      "why": "UNVERIFIED: expected one navigation start for the popup, saw 2"
+    },
+    "stop_pair/False": {
+      "accept": false,
+      "generic_reads": [
+        "late"
+      ],
+      "why": "UNVERIFIED: new main-document evidence while closing trace"
+    }
+  },
+  "newIndependentSimulation": {
+    "timely binary": {
+      "outcome": "VERIFIED",
+      "receipt": {
+        "verified": true,
+        "witness": "Chrome Network.getResponseBody(requestId)",
+        "url": "http://127.0.0.1:50020/contact/?worksheet=example",
+        "status": 200,
+        "bytes": 29,
+        "sha256": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+        "firstDocument": {
+          "frameId": "main",
+          "loaderId": "first",
+          "requestId": "first",
+          "anchor": "pre-gesture Chrome navigationStart + CommitLoad",
+          "targetId": "main",
+          "bodyRequestId": "first",
+          "bodySessionId": "network-session",
+          "wireStatus": 200
+        }
+      },
+      "queuedBeforeEnable": 0,
+      "bodyReads": [
+        {
+          "requestId": "first"
+        }
+      ]
+    },
+    "pre-enable replay": {
+      "outcome": "VERIFIED",
+      "receipt": {
+        "verified": true,
+        "witness": "Chrome Network.getResponseBody(requestId)",
+        "url": "http://127.0.0.1:50020/contact/?worksheet=example",
+        "status": 200,
+        "bytes": 29,
+        "sha256": "b41475985be0c5b54d0c6c10591242e482a7bd6bfd4a6c88e87cadcc7c09b5fd",
+        "firstDocument": {
+          "frameId": "main",
+          "loaderId": "first",
+          "requestId": "first",
+          "anchor": "pre-gesture Chrome navigationStart + CommitLoad",
+          "targetId": "main",
+          "bodyRequestId": "first",
+          "bodySessionId": "network-session",
+          "wireStatus": 200
+        }
+      },
+      "queuedBeforeEnable": 3,
+      "bodyReads": [
+        {
+          "requestId": "first"
+        }
+      ]
+    },
+    "pre-enable no replay": {
+      "outcome": "UNVERIFIED",
+      "reason": "UNVERIFIED: first native response body unavailable: UNVERIFIED: missing, redirected or conflicting raw document request/response ID",
+      "queuedBeforeEnable": 3,
+      "bodyReads": []
+    },
+    "good decoded HTML": {
+      "outcome": "UNVERIFIED",
+      "reason": "UNVERIFIED: first native response body unavailable: only decoded text available, not original bytes",
+      "queuedBeforeEnable": 0,
+      "bodyReads": [
+        {
+          "requestId": "first"
+        }
+      ]
+    },
+    "wrong bytes": {
+      "outcome": "MISMATCH",
+      "reason": "first native document bytes differ from the named package",
+      "queuedBeforeEnable": 0,
+      "bodyReads": [
+        {
+          "requestId": "first"
+        }
+      ]
+    },
+    "missing first, later good": {
+      "outcome": "UNVERIFIED",
+      "reason": "UNVERIFIED: first native response body unavailable: no resource for request ID",
+      "queuedBeforeEnable": 0,
+      "bodyReads": [
+        {
+          "requestId": "first"
+        }
+      ]
+    }
+  },
+  "routeCallbackSimulation": {
+    "allowed native": {
+      "calls": [
+        "abort"
+      ],
+      "errors": [
+        "UNVERIFIED: safety route intercepted the native document"
+      ],
+      "blocked": []
+    },
+    "foreign": {
+      "calls": [
+        "abort"
+      ],
+      "errors": [],
+      "blocked": [
+        [
+          "GET",
+          "/x"
+        ]
+      ]
+    },
+    "same-origin POST": {
+      "calls": [
+        "abort"
+      ],
+      "errors": [],
+      "blocked": [
+        [
+          "POST",
+          "/contact/"
+        ]
+      ]
+    }
+  },
+  "historicalScriptHashes": {
+    "independent.py": "44941b1b1b12ca56b5077e6736cc0dc5abe8aeffd12f6518e5800b26d2f2c8ea",
+    "driver-body.cjs": "b075a67621ec0feb56d671d733d819d94c6360509e6495e405f2f50f3667a302"
+  },
+  "elapsedSeconds": 1.61
+}

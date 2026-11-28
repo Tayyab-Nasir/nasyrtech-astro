@@ -1,0 +1,102 @@
+diff --git a/scripts/verify-seo.mjs b/scripts/verify-seo.mjs
+index 9d94fa615ea58a74666136be24941bbb27552bcf..66789585e573c7211bd1fd7cf8219c101cb23b1b 100644
+--- a/scripts/verify-seo.mjs
++++ b/scripts/verify-seo.mjs
+@@ -1,6 +1,7 @@
+ import assert from "node:assert/strict";
+ import { readFile, access } from "node:fs/promises";
+ import { runnerImport } from "vite";
++import { checkInitialCaseCss } from "./check-initial-case-css.mjs";
+ 
+ const html = await readFile("dist/client/index.html", "utf8");
+ const documents = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+@@ -257,7 +258,7 @@
+  assert(page.includes('Synthetic')||page.includes('synthetic'),`${slug}: sample data disclosure`);
+  assert(page.includes('concept')&&page.includes('Replay'),`${slug}: interactive original concept`);
+  assert(!page.includes('class="section local-film"')&&!page.includes('Play the film'),`${slug}: closing film section must be removed`);
+- assert(/<link rel="stylesheet" href="\/assets\/InnerPages-/.test(page),`${slug}: media layout must be styled before hydration`);
++ await checkInitialCaseCss(slug, page, path=>readFile('dist/client'+path,'utf8'));
+ }
+ for(const file of ['videos/whatsapp-workflow-hd.mp4','videos/whatsapp-workflow-4k.mp4','videos/email-outreach-hd.mp4','images/projects/whatsapp-film-poster.webp','images/projects/email-outreach-film-poster.webp']) await access(`dist/client/${file}`);
+ for(const [route,document] of pageHtml) {
+diff --git a/scripts/check-initial-case-css.mjs b/scripts/check-initial-case-css.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f2aac38eac9d47035c6e53f81ce62cf6fa89d1e1
+--- /dev/null
++++ b/scripts/check-initial-case-css.mjs
+@@ -0,0 +1,75 @@
++import assert from 'node:assert/strict';
++import {parse} from 'parse5';
++import postcss from 'postcss';
++
++// Representative, first-paint layout from the approved case studies. A fourth
++// column is the mobile value; the full CSS/visual review is a separate gate.
++const layout = [
++  ['.case-cover','max-width','1700px'], ['.inner-image-stage','overflow','hidden'],
++  ['.inner-image-stage.is-site-capture','aspect-ratio','1265/712'],
++  ['.inner-image-stage img','width','100%'], ['.inner-image-stage img','height','100%'],
++  ['.inner-image-stage.is-site-capture img','object-fit','contain'],
++  ['.inner-image-stage.is-site-capture img','transform','none!important'],
++  ['.workflow-workspace','overflow','hidden'], ['.workflow-layout','display','grid'],
++  ['.workflow-layout','grid-template-columns','1fr 1.7fr','1fr'],
++  ['.workflow-steps','display','flex','grid'], ['.workflow-steps','flex-direction','column'],
++  ['.workflow-steps','grid-template-columns',undefined,'1fr 1fr'],
++  ['.workflow-stage','position','relative'], ['.workflow-stage','min-height','410px','400px'],
++  ['.next-case-media','overflow','hidden'], ['.next-case-media>img.source-art','object-fit','contain'],
++];
++const wanted = new Set(layout.map(([s])=>s));
++const tidy = s => s.trim().replace(/\s+/g,' ').replace(/\s*([>/])\s*/g,'$1');
++const attrs = n => Object.fromEntries((n.attrs||[]).map(a=>[a.name,a.value]));
++function* elements(n) { yield n; for(const child of n.childNodes||[]) yield* elements(child); }
++function onScreen(media, width) {
++  return media.toLowerCase().split(',').some(q=>{
++    q=q.replace(/\s+/g,'');
++    if(['','all','screen'].includes(q)) return true;
++    const m=/^(?:(?:only)?screenand)?\((max|min)-width:(\d+)px\)$/.exec(q);
++    return !!m && (m[1]==='max' ? width<=Number(m[2]) : width>=Number(m[2]));
++  });
++}
++
++export async function checkInitialCaseCss(slug, html, readCss) {
++  const cache=new Map();
++  for(const scriptingEnabled of [true,false]) {
++    const doc=parse(html,{scriptingEnabled});
++    const root=doc.childNodes.find(n=>n.tagName==='html');
++    const head=root.childNodes.find(n=>n.tagName==='head');
++    const body=[...elements(root.childNodes.find(n=>n.tagName==='body'))];
++    const has=(node,c)=>attrs(node).class?.split(/\s+/).includes(c);
++    for(const cls of ['case-cover','workflow-workspace','workflow-layout','workflow-steps','workflow-stage','next-case-media'])
++      assert(body.some(n=>has(n,cls)),`${slug}: missing initial .${cls} element`);
++    assert(body.some(n=>n.tagName==='img' && has(n.parentNode,'inner-image-stage') && has(n.parentNode,'is-site-capture')),`${slug}: missing case capture`);
++    assert(body.some(n=>n.tagName==='img' && has(n,'source-art') && has(n.parentNode,'next-case-media')),`${slug}: missing next-case preview artwork`);
++    const links=head.childNodes.flatMap(n=>!scriptingEnabled && n.tagName==='noscript' ? n.childNodes : [n]);
++    for(const width of [1440,761,760,390]) {
++      const values=new Map();
++      for(const link of links) {
++        if(link.tagName!=='link') continue;
++        const a=attrs(link), rel=(a.rel||'').toLowerCase().split(/\s+/);
++        if(!rel.includes('stylesheet') || rel.includes('alternate') || 'disabled' in a || a.title ||
++           Object.keys(a).some(k=>k.startsWith('on')) || (a.type && a.type.toLowerCase()!=='text/css') || !onScreen(a.media||'',width)) continue;
++        // Packaged, root-relative CSS only. Never read remote, escaped or traversing URLs.
++        if(!/^\/(?:[\w-]+\/)*[\w.-]+\.css(?:\?[^#]*)?$/.test(a.href||'')) continue;
++        const path=a.href.split('?')[0];
++        if(!cache.has(path)) cache.set(path,postcss.parse(await readCss(path),{from:undefined}));
++        cache.get(path).walkRules(rule=>{
++          // Ignore print, keyframes, supports, nested rules and other unproven contexts.
++          for(let p=rule.parent;p.type!=='root';p=p.parent)
++            if(p.type!=='atrule'||p.name.toLowerCase()!=='media'||!onScreen(p.params,width)) return;
++          for(const selector of rule.selectors.map(tidy).filter(s=>wanted.has(s))) {
++            for(const d of rule.nodes) if(d.type==='decl') {
++              const key=selector+'|'+d.prop.toLowerCase(), previous=values.get(key);
++              if(!previous?.important || d.important) values.set(key,d);
++            }
++          }
++        });
++      }
++      for(const [s,p,desktop,mobile=desktop] of layout) {
++        const d=values.get(s+'|'+p), value=d && tidy(d.value)+(d.important?'!important':'');
++        assert.equal(value,width<=760?mobile:desktop,`${slug}: ${s} { ${p} } at ${width}px (${scriptingEnabled?'default':'no-JS'} head)`);
++      }
++    }
++  }
++}

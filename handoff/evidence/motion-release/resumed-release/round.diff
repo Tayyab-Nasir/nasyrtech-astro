@@ -1,0 +1,479 @@
+diff --git a/src/astro/PricingConfigurator.tsx b/src/astro/PricingConfigurator.tsx
+index 995723e..d1d6713 100644
+--- a/src/astro/PricingConfigurator.tsx
++++ b/src/astro/PricingConfigurator.tsx
+@@ -49,7 +49,7 @@ export default function PricingConfigurator({initialSlug}: {initialSlug?:string}
+   return (
+     <section className="section pricing-configurator" id="packages" aria-labelledby="packages-title"><div className="pricing-section-label"><h2 id="packages-title">Find your package</h2><span>01 / Choose your direction</span></div><div ref={categoryTabs} className="pricing-category-tabs" role="tablist" aria-label="Service categories">{services.map((s,index)=>{const TabIcon=icons[index];return <button disabled={buttonsPending} key={s.id} id={`pricing-category-${index}`} role="tab" tabIndex={selection.family===index?0:-1} aria-selected={selection.family===index} aria-controls="pricing-service-panel" onKeyDown={e=>arrowTabs(e,index,services.length,i=>select(offerings.find(o=>o.parent===i)!))} onClick={()=>select(offerings.find(o=>o.parent===index)!)}><TabIcon size={23}/><span>{s.title}</span></button>;})}</div>
+       <div id="pricing-service-panel" role="tabpanel" aria-labelledby={`pricing-category-${selection.family}`}><div className="pricing-section-label"><span>02 / Choose your service</span><a className="text-link" href={projectLink(`/services/${family.id}/`)}>Explore {family.title.toLowerCase()} <ArrowUpRight size={17}/></a></div><div ref={serviceTabs} className="pricing-service-tabs" role="tablist" aria-label={`${family.title} services`}>{familyOffers.map((offer,i)=><button disabled={buttonsPending} key={offer.slug} role="tab" id={`pricing-service-${offer.slug}`} tabIndex={item.slug===offer.slug?0:-1} aria-selected={item.slug===offer.slug} aria-controls="pricing-plan-panel" onKeyDown={e=>arrowTabs(e,i,familyOffers.length,n=>select(familyOffers[n]))} onClick={()=>select(offer)}>{offer.title}</button>)}</div>
+-      <div role="tabpanel" id="pricing-plan-panel" aria-labelledby={`pricing-service-${item.slug}`}>
++      <div role="tabpanel" id="pricing-plan-panel" aria-labelledby={`pricing-service-${item.slug}`} data-pricing-path={pricingPath(family.id,item.slug)}>
+         <m.div key={item.slug} initial={enabled?{opacity:0,y:15}:false} animate={{opacity:1,y:0}} transition={{duration:.3}}>
+           <div className="pricing-selected-service"><div><Icon size={32} weight="light"/><h3><AnimatedWords text={item.title}/></h3></div><p>{item.intro}</p><a className="text-link" href={projectLink(offeringPath(item))}>See the service <ArrowUpRight size={17}/></a></div>
+           <div className="pricing-plan-grid">{plans.map((plan,i)=><m.article key={plan.name} className={`pricing-plan ${i===1?'is-featured':''} pixel-target`} whileHover={enabled?{y:-7}:undefined} transition={{type:'spring',stiffness:170,damping:22}}>
+diff --git a/src/pages/[...path].astro b/src/pages/[...path].astro
+index f8e7b2c..61a4787 100644
+--- a/src/pages/[...path].astro
++++ b/src/pages/[...path].astro
+@@ -48,6 +48,18 @@ const worksheet = page.path === '/services/workflow-automation/' ? offeringConta
+             } else if (event.button !== 0) return;
+             event.preventDefault();
+             event.stopPropagation();
++            // On the canonical SSR page, reselecting its current tab needs no
++            // new content. Commit the same URL as the live select() now, not
++            // after hydration. This selection also resets any queued compare
++            // or different tab: the visible, collapsed offer is the final one.
++            if (button.getAttribute('aria-selected') === 'true') {
++              const path = entry.querySelector('#pricing-plan-panel')?.dataset.pricingPath;
++              if (path) {
++                history.replaceState(null, '', path);
++                pending.length = 0;
++                return;
++              }
++            }
+             pending.push(button.id || null); // The comparison button has no id.
+           }
+           entry.addEventListener('click', capture, true);
+@@ -65,5 +77,5 @@ const worksheet = page.path === '/services/workflow-automation/' ? offeringConta
+     </script><PricingIsland client:pricing={JSON.stringify({index:pricingIndex,integrity:nativePricingIntegrity()})} /></div>}
+   {page.kind === 'contact' && <ContactIsland client:load />}
+   {worksheet && <WorksheetIsland contact={worksheet} client:load />}
+-  {page.kind === 'home' && <ContactIsland client:visible={{rootMargin:'200px'}} />}
++  {page.kind === 'home' && <ContactIsland client:load />}
+ </Site>
+diff --git a/tests/astro/built_site.py b/tests/astro/built_site.py
+index 6d1f8f3..f3d5375 100644
+--- a/tests/astro/built_site.py
++++ b/tests/astro/built_site.py
+@@ -171,6 +171,10 @@ class BuiltSite(unittest.TestCase):
+                     self.assertNotEqual(a.get('type'),'module')
+                     self.assertTrue((CLIENT/a['src'].lstrip('/')).is_file())
+ 
++    def test_home_enquiry_starts_before_scrolling(self):
++        forms = [a for a in doc('/').attrs('astro-island') if 'ContactIsland.' in a.get('component-url', '')]
++        self.assertEqual([a.get('client') for a in forms], ['load'], 'Resolve the original offscreen form state on page load')
++
+     def test_native_pricing_assets_match_their_build_integrity(self):
+         import html
+         from urllib.parse import urlsplit, parse_qs
+diff --git a/tests/astro/native_popup_witness_test.py b/tests/astro/native_popup_witness_test.py
+index 7095f40..45f9aa6 100644
+--- a/tests/astro/native_popup_witness_test.py
++++ b/tests/astro/native_popup_witness_test.py
+@@ -1,4 +1,6 @@
+ """Offline adverse controls for a first HTTP document when a native tab attached late."""
++import asyncio
++import hashlib
+ import base64
+ import unittest
+ from typing import Any
+@@ -13,6 +15,9 @@ class Tab:
+         self.nav=[[TARGET, nav_type, redirects, 200, worker, len(BODY)]]
+         self.frame={'id':'main','loaderId':'first','url':URL,'mimeType':mime}
+         self.history=history if history is not None else [{'id':2,'url':URL,'transitionType':'link'}]
++    def on(self, name, callback):
++        if not hasattr(self, 'listeners'): self.listeners = {}
++        self.listeners[name] = callback
+     async def new_cdp_session(self, p):
+         assert p is self
+         return self
+@@ -49,4 +54,149 @@ class NativeTabProof(unittest.IsolatedAsyncioTestCase):
+         with self.assertRaises(AssertionError): await self.exercise(tab, lambda ctx,p:ctx.send(p,body=b'wrong!'))
+         self.assertFalse(tab.offline)
+ 
++
++# Deliver callbacks at actual suspension points, not just before require().
++class TimedTab(Tab):
++    def __init__(self, phase, fire, **opts):
++        super().__init__(**opts)
++        self.phase, self.fire, self.fired = phase, fire, False
++        self.calls = {}
++
++    async def tick(self, name):
++        number = self.calls.get(name, 0) + 1
++        self.calls[name] = number
++        if (name, number) == self.phase:
++            asyncio.get_running_loop().call_soon(self.fire, self)
++            await asyncio.sleep(0)
++            self.fired = True
++
++    async def evaluate(self, expression):
++        name = 'opener' if 'window.opener' in expression else ('count' if 'length' in expression else 'navigation')
++        await self.tick(name)
++        return await super().evaluate(expression)
++
++    async def new_cdp_session(self, page):
++        await self.tick('attach')
++        return await super().new_cdp_session(page)
++
++    async def send(self, command, opts=None):
++        await self.tick(command)
++        return await super().send(command, opts)
++
++    async def detach(self):
++        await self.tick('detach')
++        await super().detach()
++
++
++class LateNativeEvidence(unittest.IsolatedAsyncioTestCase):
++    async def test_first_response_is_authoritative_at_every_fallback_await(self):
++        phases = [(name, 1) for name in ('opener', 'navigation', 'attach', 'Page.enable',
++                  'Page.getFrameTree', 'Page.getNavigationHistory', 'Network.enable',
++                  'Network.emulateNetworkConditions', 'Page.getResourceContent', 'count', 'detach')]
++        phases += [('Page.getNavigationHistory', 2), ('Page.getFrameTree', 2)]
++        for phase in phases:
++            for opts, error in (({}, None), ({'body': b'X' + BODY[1:]}, 'bytes differ'),
++                                ({'failure': True}, 'UNVERIFIED: first native response body unavailable')):
++                with self.subTest(phase=phase, opts=opts):
++                    ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark()
++                    tab = TimedTab(phase, lambda p: ctx.send(p, **opts))
++                    check = witness.require(tab, URL, BODY, mark, native_popup=True)
++                    if error:
++                        with self.assertRaisesRegex(AssertionError, error): await check
++                    else:
++                        self.assertEqual((await check)['witness'], 'browser-context response.body')
++                    self.assertTrue(tab.fired)
++
++    async def test_same_url_changed_or_missing_frame_loader_or_history_is_not_first_document(self):
++        for key, value in (('loaderId', 'second'), ('id', 'new'), ('loaderId', ''), ('id', '')):
++            with self.subTest(key=key, value=value):
++                tab = TimedTab(('Page.getResourceContent', 1), lambda p: p.frame.update({key: value}))
++                ctx = Context(); witness = NavigationBodies(ctx, BASE)
++                with self.assertRaises(AssertionError): await witness.require(tab, URL, BODY, witness.mark(), native_popup=True)
++                self.assertTrue(tab.fired)
++        for key in ('loaderId', 'id'):
++            with self.subTest(missing=key):
++                tab = Tab(); del tab.frame[key]; ctx = Context(); witness = NavigationBodies(ctx, BASE)
++                with self.assertRaises(AssertionError): await witness.require(tab, URL, BODY, witness.mark(), native_popup=True)
++        tab = TimedTab(('Page.getResourceContent', 1), lambda p: p.history[0].update(id=3))
++        ctx = Context(); witness = NavigationBodies(ctx, BASE)
++        with self.assertRaises(AssertionError): await witness.require(tab, URL, BODY, witness.mark(), native_popup=True)
++
++    async def test_no_second_navigation_or_unpaired_late_request(self):
++        for kind in ('two pairs', 'duplicate request', 'duplicate response', 'different request', 'unpaired request'):
++            with self.subTest(kind=kind):
++                ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark()
++                def emit(p):
++                    # Replay exactly the chosen subset of the prearmed context's callbacks.
++                    events = {}; maker = Context()
++                    maker.handlers = {k: (lambda obj, k=k: events.update({k: obj})) for k in ctx.handlers}
++                    maker.send(p)
++                    if kind == 'different request':
++                        ctx.handlers['request'](events['request'])
++                        maker.send(p)  # A fresh response/request pair; deliver only the response.
++                        ctx.handlers['response'](events['response'])
++                        return
++                    if kind != 'unpaired request': ctx.send(p)
++                    if kind in ('two pairs', 'duplicate request', 'unpaired request'): ctx.handlers['request'](events['request'])
++                    if kind in ('two pairs', 'duplicate response'): ctx.handlers['response'](events['response'])
++                tab = TimedTab(('detach', 1), emit)
++                with self.assertRaises(AssertionError): await witness.require(tab, URL, BODY, mark, native_popup=True)
++                self.assertTrue(tab.fired)
++
++    async def test_main_navigation_during_strict_body_await_is_ambiguous(self):
++        for native in (False, True):
++            for part in ('request', 'response', 'both'):
++                with self.subTest(native=native, part=part):
++                    ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark(); tab = Tab()
++                    on_response = ctx.handlers['response']
++                    def install(response):
++                        async def body():
++                            await asyncio.sleep(0)
++                            ctx.handlers['response'] = on_response if part != 'request' else lambda r: None
++                            if part == 'response': ctx.handlers['request'] = lambda r: None
++                            ctx.send(tab)
++                            return BODY
++                        response.body = body
++                        on_response(response)
++                    ctx.handlers['response'] = install
++                    ctx.send(tab)
++                    with self.assertRaises(AssertionError): await witness.require(tab, URL, BODY, mark, native_popup=native)
++
++    async def test_protocol_navigation_cannot_hide_behind_one_late_playwright_pair(self):
++        for event, payload in (
++            ('Network.requestWillBeSent', {'frameId':'main', 'type':'Document', 'loaderId':'next', 'request':{'url':TARGET}}),
++            ('Page.frameNavigated', {'frame':{'id':'main', 'loaderId':'next', 'url':URL}}),
++        ):
++            with self.subTest(event=event):
++                ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark(); listeners = {}
++                def late(p):
++                    if event in listeners: listeners[event](payload)
++                    ctx.send(p)  # An observed good body is not proof against a second navigation.
++                tab = TimedTab(('detach', 1), late); tab.on = listeners.__setitem__
++                with self.assertRaisesRegex(AssertionError, 'main.document navigation'):
++                    await witness.require(tab, URL, BODY, mark, native_popup=True)
++
++    async def test_main_frame_replaced_during_strict_body_is_not_the_same_tab_proof(self):
++        ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark(); tab = Tab()
++        record = ctx.handlers['response']
++        def install(response):
++            async def body():
++                await asyncio.sleep(0)
++                tab.main_frame = object()
++                return BODY
++            response.body = body
++            record(response)
++        ctx.handlers['response'] = install; ctx.send(tab)
++        with self.assertRaisesRegex(AssertionError, 'main frame'):
++            await witness.require(tab, URL, BODY, mark, native_popup=True)
++
++    async def test_unrelated_tab_activity_cannot_supply_or_invalidate_cached_proof(self):
++        ctx = Context(); witness = NavigationBodies(ctx, BASE); mark = witness.mark()
++        tab = TimedTab(('Page.getResourceContent', 1), lambda p: ctx.send(Tab(), body=b'other'))
++        result = await witness.require(tab, URL, BODY, mark, native_popup=True)
++        self.assertTrue(tab.fired and tab.offline and tab.closed)
++        self.assertEqual(result['witness'], 'Chrome first navigation + offline loaded document bytes')
++        self.assertEqual(result['sha256'], hashlib.sha256(BODY).hexdigest())
++
++
+ if __name__=='__main__':unittest.main(verbosity=2)
+diff --git a/tests/astro/pricing_cold.test.mjs b/tests/astro/pricing_cold.test.mjs
+index 4afcbae..eb06b01 100644
+--- a/tests/astro/pricing_cold.test.mjs
++++ b/tests/astro/pricing_cold.test.mjs
+@@ -138,3 +138,125 @@ test('no JavaScript leaves the original brand offer and native tier links withou
+   assert.equal(doc.querySelector('#pricing-plan-panel').getAttribute('aria-labelledby'),'pricing-service-brand-strategy');
+   assert.equal(doc.querySelector('.pricing-plan.is-featured a').getAttribute('href'),'/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief');
+ });
++
++// The existing press() models the UA's uncancelled Enter/Space click. Observe the
++// selected state and native URLs immediately, without sleeps or ready-status polling.
++const brandPath='/pricing/?category=branding-design&service=brand-strategy#packages';
++const brandContact='/contact/?service=branding-design&offering=brand-strategy&package=Complete#project-brief';
++function observeHistory(w){
++  const writes=[];
++  const replace=w.history.replaceState.bind(w.history);
++  w.history.replaceState=(state,title,url)=>{writes.push(String(url));return replace(state,title,url);};
++  return writes;
++}
++for(const [phase,control,activation] of [
++  ['parser','#pricing-category-0','Enter'], ['held','#pricing-category-0','Enter'],
++  ['held','#pricing-service-brand-strategy',' '], ['parser','#pricing-category-0','Home'],
++  ['held','#pricing-service-brand-strategy','pointer'],
++]){
++  test(`selected cold ${control} ${JSON.stringify(activation)} publishes the URL in the ${phase} phase`,async t=>{
++    const {$,w,start,press,click,mount}=await fixture(t);
++    if(phase==='held')start();
++    const tab=$(control),quote=$('.pricing-plan.is-featured a');
++    const writes=observeHistory(w),length=w.history.length;
++    assert.equal(tab.getAttribute('aria-selected'),'true');
++    assert.equal(w.location.href,canonical,'a passive visit must remain canonical');
++    assert.equal(quote.getAttribute('href'),brandContact);
++    if(activation==='pointer')click(tab);else press(tab,activation);
++    assert.equal(tab.getAttribute('aria-selected'),'true');
++    assert.equal(w.location.pathname+w.location.search+w.location.hash,brandPath,'selected before hydration: URL must already identify the offer');
++    assert.equal($('#pricing-plan-panel').getAttribute('aria-labelledby'),'pricing-service-brand-strategy');
++    assert.equal(quote.getAttribute('href'),brandContact);
++    await mount();
++    assert.equal(w.location.pathname+w.location.search+w.location.hash,brandPath);
++    assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact);
++    assert.deepEqual(writes,[brandPath],'one activation must not replay a second replace');
++    assert.equal(w.history.length,length,'selection replaces, never pushes');
++  });
++}
++
++test('cold reselect supersedes pending selections and compare, but not a later compare',async t=>{
++  const {$,w,press,start,mount}=await fixture(t);start();
++  const compare=$('.pricing-compare-toggle'),brand=$('#pricing-category-0');
++  press(compare,' ');press($('#pricing-category-1'),'Enter');
++  assert.equal(w.location.href,canonical,'do not publish a new offer while old native tiers are on screen');
++  assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact);
++  const writes=observeHistory(w);
++  press(brand,'Enter');
++  assert.equal(w.location.pathname+w.location.search+w.location.hash,brandPath);
++  press(compare,' ');await mount();
++  assert.equal($('#pricing-category-0').getAttribute('aria-selected'),'true');
++  assert.equal(compare.getAttribute('aria-expanded'),'true');
++  assert.equal($('.pricing-plan.is-featured a').getAttribute('href'),brandContact);
++  assert.deepEqual(writes,[brandPath],'no older queued action changes the later explicit selection');
++});
++
++test('hydration never overwrites a later native fragment after a cold reselect',async t=>{
++  const {$,w,press,mount}=await fixture(t);const length=w.history.length;
++  press($('#pricing-category-0'),'Enter');
++  assert.equal(w.history.length,length);
++  w.location.hash='faq'; // Native fragment navigation after the activation creates an entry.
++  await mount();assert.equal(w.location.hash,'#faq');assert.equal(w.history.length,length+1);
++  const back=new Promise(resolve=>w.addEventListener('popstate',resolve,{once:true}));
++  w.history.back();await back;
++  assert.equal(w.location.pathname+w.location.search+w.location.hash,brandPath);
++});
++
++test('selected tab remains passive on focus, Tab, modified or nonprimary activation, and mount',async t=>{
++  const {$,w,start,key,click,mount}=await fixture(t);start();
++  const tab=$('#pricing-category-0'),writes=observeHistory(w);tab.focus();
++  for(const [k,mod] of [['Tab',{}],['Home',{ctrlKey:true}],['Enter',{altKey:true}]])assert.equal(key(tab,k,mod),true);
++  for(const mod of [{ctrlKey:true},{metaKey:true},{shiftKey:true},{altKey:true},{button:1},{button:2}])assert.equal(click(tab,mod),true);
++  await mount();assert.equal(w.location.href,canonical);assert.deepEqual(writes,[]);
++});
++
++const journeyFamilies=[['branding-design','brand-strategy'],['websites-ecommerce','website-design'],['apps-products','product-discovery'],['marketing-growth','seo'],['animation-video','2d-animation'],['games-experiences','game-concepts'],['ai-automation','custom-ai-solutions']];
++for(const phase of ['parser','held','live'])test(`frozen keyboard sequence: all categories, tiers, roving focus (${phase})`,async t=>{
++  const {$,w,start,press,mount}=await fixture(t);
++  if(phase==='held')start();else if(phase==='live')await mount();
++  const length=w.history.length;
++  assert.equal(w.document.querySelectorAll('.pricing-category-tabs [role=tab]').length,journeyFamilies.length);
++  for(const [i,[category,service]] of journeyFamilies.entries()){
++    const tab=$(`#pricing-category-${i}`);
++    if(i===0&&phase!=='live')press(tab,'Enter');else await act(async()=>press(tab,'Enter'));
++    // Same ordering as journeys.py: no wait for mount/URL before reading selected tab + URL.
++    assert.equal(tab.getAttribute('aria-selected'),'true');
++    assert.equal(w.location.pathname+w.location.search+w.location.hash,`/pricing/?category=${category}&service=${service}#packages`);
++    assert.equal($('#pricing-plan-panel').getAttribute('aria-labelledby'),`pricing-service-${service}`);
++    const cards=[...w.document.querySelectorAll('.pricing-plan')];assert.equal(cards.length,3);
++    for(const card of cards)assert.equal(card.querySelector('a').getAttribute('href'),`/contact/?service=${category}&offering=${service}&package=${card.querySelector('h4').textContent}#project-brief`);
++    if(i===0&&phase!=='live')await mount();
++  }
++  for(const [from,key,destination] of [
++    ['#pricing-category-6','Home','pricing-category-0'],['#pricing-category-0','End','pricing-category-6'],
++    ['#pricing-category-6','ArrowRight','pricing-category-0'],['#pricing-service-brand-strategy','End','pricing-service-art-direction'],
++    ['#pricing-service-art-direction','Home','pricing-service-brand-strategy'],
++  ]){
++    await act(async()=>press($(from),key));
++    assert.equal(w.document.activeElement.id,destination);assert.equal($(`#${destination}`).getAttribute('aria-selected'),'true');
++  }
++  assert.equal(w.location.pathname+w.location.search+w.location.hash,brandPath);assert.equal(w.history.length,length);
++});
++
++for(const assetOK of [true,false])test(`native query with market and campaign: ${assetOK?'available':'missing'} dynamic offer`,async t=>{
++  const tags='&utm_source=linkedin&utm_medium=organic_social&utm_campaign=website_redesign_brief';
++  const search=query+tags+'#packages';const asset=Promise.withResolvers();
++  const {$,entry,w,start,press,mount}=await fixture(t,search,()=>asset.promise);
++  const link=()=>$('.pricing-plan.is-featured a').getAttribute('href');
++  const contact='/contact/?service=websites-ecommerce&offering=website-design&package=Complete&market=toronto'+tags+'#project-brief';
++  const nativeSettled=new Promise(resolve=>{
++    const observer=new w.MutationObserver(()=>{if($('.pricing-compare-toggle').disabled){observer.disconnect();resolve();}});
++    observer.observe(entry,{subtree:true,attributes:true,attributeFilter:['disabled']});
++  });
++  start();assert.equal(entry.inert,true);
++  asset.resolve(assetOK?{ok:true,json:async()=>({slug:'website-design',html:webMarkup})}:{ok:false});
++  await nativeSettled;
++  if(assetOK){assert.equal(entry.inert,false);assert.equal(link(),contact);assert.equal($('.pricing-compare-toggle').disabled,true);}
++  else {assert.equal(entry.inert,true);assert.equal(entry.style.visibility,'hidden');}
++  await mount();assert.equal(entry.inert,false);assert.equal(link(),contact);
++  await act(async()=>press($('#pricing-category-1'),'Enter'));
++  assert.equal(w.location.pathname+w.location.search+w.location.hash,'/pricing/'+search);assert.equal(link(),contact);
++  await act(async()=>press($('#pricing-category-0'),'Enter'));
++  assert.equal(w.location.search,'?category=branding-design&service=brand-strategy&market=toronto');
++  assert.equal(link(),brandContact.replace('#project-brief','&market=toronto#project-brief'));
++});
+diff --git a/tests/astro/worksheet_first_browser.py b/tests/astro/worksheet_first_browser.py
+index 8bd367a..ddeb2e4 100644
+--- a/tests/astro/worksheet_first_browser.py
++++ b/tests/astro/worksheet_first_browser.py
+@@ -48,38 +48,92 @@ class NavigationBodies:
+ 
+     async def require(self, page, url, expected, mark, *, native_popup=False):
+         target = urldefrag(url).url
++        main_frame = page.main_frame
+         def belongs(obj):
+-            try: return obj.frame is page.main_frame
++            try: return obj.frame is main_frame
+             except Exception as ex: raise AssertionError('UNVERIFIED: navigation frame unavailable') from ex
+-        reqs = [r for r in self.requests[mark[0]:] if belongs(r)]
+-        matches = [(r,b) for r,b in self.responses[mark[1]:] if belongs(r)]
++        def observations():
++            # Read from the gesture mark, never from a counter taken after an await.
++            assert page.main_frame is main_frame, 'native main frame changed'
++            reqs = [r for r in self.requests[mark[0]:] if belongs(r)]
++            matches = [(r,b) for r,b in self.responses[mark[1]:] if belongs(r)]
++            assert len(matches) <= 1, 'multiple main-document responses; cannot substitute a later navigation'
++            assert len(reqs) <= 1, 'ambiguous or repeated native document navigation'
++            if reqs and matches:
++                assert reqs[0] is matches[0][0].request, 'response is not the observed main-document request'
++            req = matches[0][0].request if matches else (reqs[0] if reqs else None)
++            if req is not None:
++                assert req.url == target and req.method == 'GET', 'wrong native document destination/method'
++                assert req.redirected_from is None and req.redirected_to is None, 'redirected native document'
++            return reqs, matches
++
++        initial, matches = observations()
+         if not matches and native_popup:
+             assert urlsplit(target).path == '/contact/' and self.base == urlsplit(target).scheme+'://'+urlsplit(target).netloc
+-            assert not reqs or (len(reqs)==1 and reqs[0].method=='GET' and reqs[0].url==target and not reqs[0].redirected_from and not reqs[0].redirected_to)
+-            assert (await page.evaluate('window.opener === null')) and page.url==url
+-            nav=await page.evaluate("performance.getEntriesByType('navigation').map(n=>[n.name,n.type,n.redirectCount,n.responseStatus,n.workerStart,n.decodedBodySize])")
+-            assert len(nav)==1 and urldefrag(nav[0][0]).url==target and nav[0][1:5]==['navigate',0,200,0] and nav[0][5]==len(expected),nav
+-            cd=await page.context.new_cdp_session(page);await cd.send('Page.enable');frame=(await cd.send('Page.getFrameTree'))['frameTree']['frame']
+-            assert not frame.get('unreachableUrl') and urldefrag(frame['url']).url==target and frame['mimeType']=='text/html' and 'parentId' not in frame
+-            history=await cd.send('Page.getNavigationHistory'); actual=[x for x in history['entries'] if x['url']!='about:blank']
+-            assert len(actual)==1 and actual[0]['url']==url and actual[0]['transitionType']=='link' and history['entries'][history['currentIndex']]['id']==actual[0]['id'],history
+-            # Prove the bytes Chromium already holds, not a replacement GET. Disconnect
+-            # this fully settled tab and forbid new main documents; never reload or seek.
+-            await cd.send('Network.enable');await cd.send('Network.emulateNetworkConditions',{'offline':True,'latency':0,'downloadThroughput':0,'uploadThroughput':0}); n=len(self.requests),len(self.responses)
++            assert (await page.evaluate('window.opener === null')) and page.url == url
++            nav = await page.evaluate("performance.getEntriesByType('navigation').map(n=>[n.name,n.type,n.redirectCount,n.responseStatus,n.workerStart,n.decodedBodySize])")
++            assert len(nav)==1 and urldefrag(nav[0][0]).url==target and nav[0][1:5]==['navigate',0,200,0] and nav[0][5]==len(expected), nav
++            cd = await page.context.new_cdp_session(page)
++
++            # CDP can see a *new* navigation even when Playwright missed the first
++            # request. Never mistake that later pair for delayed delivery of the first.
++            commits, document_requests = [], []
++            def committed(event):
++                f = event['frame']
++                if 'parentId' not in f: commits.append((f.get('id'), f.get('loaderId')))
++            def requested(event):
++                if event.get('type') == 'Document': document_requests.append(event.get('frameId'))
++            cd.on('Page.frameNavigated', committed)
++            cd.on('Network.requestWillBeSent', requested)
++
++            async def document_identity():
++                frame = (await cd.send('Page.getFrameTree'))['frameTree']['frame']
++                assert not frame.get('unreachableUrl') and urldefrag(frame['url']).url==target and frame['mimeType']=='text/html' and 'parentId' not in frame
++                assert frame.get('id') and frame.get('loaderId'), 'UNVERIFIED: missing main frame or document loader identity'
++                return frame['id'], frame['loaderId']
++
++            async def entry_id():
++                history = await cd.send('Page.getNavigationHistory')
++                actual = [x for x in history['entries'] if x['url'] != 'about:blank']
++                assert len(actual)==1 and actual[0]['url']==url and actual[0]['transitionType']=='link' and history['entries'][history['currentIndex']]['id']==actual[0]['id'], history
++                return actual[0]['id']
++
+             try:
+-                content=await cd.send('Page.getResourceContent',{'frameId':frame['id'],'url':target}); body=base64.b64decode(content['content'],validate=True) if content['base64Encoded'] else content['content'].encode('utf8')
+-                assert body==expected and n==(len(self.requests),len(self.responses)) and await page.evaluate("performance.getEntriesByType('navigation').length") == 1,'first native document did not match the package offline'
+-            finally:await cd.detach()
+-            return {'verified':True,'witness':'Chrome first navigation + offline loaded document bytes','url':target,'status':200,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
++                await cd.send('Page.enable')
++                identity = await document_identity()
++                first_entry = await entry_id()
++                await cd.send('Network.enable')
++                await cd.send('Network.emulateNetworkConditions', {'offline':True,'latency':0,'downloadThroughput':0,'uploadThroughput':0})
++                # Only the existing, disconnected resource. No reload, navigation or GET.
++                cache_error = 'empty CDP result'
++                try:
++                    content = await cd.send('Page.getResourceContent', {'frameId':identity[0], 'url':target})
++                except Exception as ex:
++                    content = None
++                    cache_error = str(ex)
++                assert await page.evaluate("performance.getEntriesByType('navigation').length") == 1
++                assert await entry_id() == first_entry, 'first native history entry changed'
++                assert await document_identity() == identity, 'first native frame/loader changed'
++            finally:
++                await cd.detach()
++            # Detach itself can yield a real response. No await on the cached return path.
++            reqs, matches = observations()
++            assert all(c == identity for c in commits) and identity[0] not in document_requests and None not in document_requests, 'ambiguous main-document navigation during offline observation'
++            assert page.url == url, 'native tab changed destination'
++            if not matches:
++                assert len(reqs) == len(initial), 'unpaired main-document request while observing cached bytes'
++                if content is None: raise AssertionError('UNVERIFIED: offline document content unavailable: '+cache_error)
++                body = base64.b64decode(content['content'],validate=True) if content['base64Encoded'] else content['content'].encode('utf8')
++                assert body == expected, 'first native document did not match the package offline'
++                return {'verified':True,'witness':'Chrome first navigation + offline loaded document bytes','url':target,'status':200,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
+         if not matches: raise AssertionError('UNVERIFIED: no first main-document browser response for this native tab')
+-        assert len(matches)==1, 'multiple main-document responses; cannot substitute a later navigation'
+-        response, pending = matches[0]; req = response.request
+-        assert not reqs or (len(reqs)==1 and reqs[0] is req), 'ambiguous or repeated native document navigation'
+-        assert req.url == response.url == target and req.method == 'GET', 'wrong native document destination/method'
+-        assert req.redirected_from is None and req.redirected_to is None, 'redirected native document'
++        response, pending = matches[0]
++        assert response.url == target, 'wrong native document destination'
+         assert response.status==200 and not response.from_service_worker and response.headers.get('content-type','').split(';')[0].lower()=='text/html', 'not an unmodified HTTP 200 HTML document'
+         if pending is None: raise AssertionError('UNVERIFIED: no authorized first response body')
+         body, error = await pending
++        observations()  # A second main navigation or redirect during body() invalidates this proof.
++        if native_popup: assert page.url == url, 'native tab changed destination'
+         if body is None: raise AssertionError('UNVERIFIED: first native response body unavailable: '+str(error))
+         assert body == expected, 'first native document bytes differ from the named package'
+         return {'verified':True,'witness':'browser-context response.body','url':target,'status':response.status,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}

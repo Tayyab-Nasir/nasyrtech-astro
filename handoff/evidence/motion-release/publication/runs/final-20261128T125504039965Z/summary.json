@@ -1,0 +1,77 @@
+{
+ "actual404Status": 404,
+ "budget": {
+  "diskFreeBytes": 1631354880,
+  "limitBytes": 26214400,
+  "ownedEvidenceBytes": 19426332
+ },
+ "canonical200": 178,
+ "captureIntervalUTC": [
+  "2026-11-28T12:55:05.525515+00:00",
+  "2026-11-28T12:56:24.223996+00:00"
+ ],
+ "checkedUTC": "2026-11-28T12:56:40.883608+00:00",
+ "expectedPricingFragments": 84,
+ "frameworkFiles": [
+  16,
+  111
+ ],
+ "httpReceiptSha256": "ef2d2a1bfc5d810f011906c137971a1a863dbbaed0ea34d12fb395e3dfd65192",
+ "issues": [],
+ "loadingHintChangedDocuments": 179,
+ "missingReferencedLocalAssets": 0,
+ "negativeControls": [
+  "title",
+  "article_text",
+  "destination",
+  "workbook"
+ ],
+ "nonPublicServingConfigs404": 2,
+ "origin": "http://127.0.0.1:52987",
+ "package": {
+  "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+  "buildReceiptSha256": "c3cbf4d1547f1cdb0a37e9f1a3fec21732ac18fda645dba9daede15a3833cf8f",
+  "cleanBuild": true,
+  "clientTree": {
+   "count": 949,
+   "sha256": "8997ddc040c2e2154744b3bff7001813c542e96046fe1fa8f854b3cb8cf7e6ff"
+  },
+  "migrations": {
+   "count": 11,
+   "sha256": "40cc82016b743f2d8c6a633b24dea1619162f2df95eeb976cea3c52c2406ba4b"
+  },
+  "reviewId": "10f6be22-7fc7-4d84-ba74-5d46a57af855",
+  "reviewReceiptSha256": "ba343236a4feb4e34f972cea1da26a4a2c72525b6cb8702db4f2c8c17409b9b2",
+  "role": "final",
+  "sourceRevision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+  "sourceWorkerSha256FromReceipt": "835c47f0352e1f2f169546478254f2e204b27b4611be896174745c17d67fbfe0",
+  "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+  "wranglerSha256": "cfb3ba180964af57dddd4791d60b08d7526d6b7232167a28f1dfc73e69469461"
+ },
+ "protectedFiles": 575,
+ "protectedNameByteMatches": 575,
+ "protectedServed200": 573,
+ "redirects": 398,
+ "reference": {
+  "HTTPReceiptSha256": "6428eafb3c5969df1d960b13fbb2e5f5324a98e1e565e4956cc1d8282f4a9a64",
+  "recheckedHistoricalCurrentBodies": 226,
+  "revision": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "seal": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5"
+ },
+ "requests": 1354,
+ "result": "PASS-STATIC-ONLY",
+ "role": "final",
+ "scope": "Static local publication only. Not a release decision, browser/JS or motion check, interaction/consent/provider test, load measurement, production crawl, deployment, or permission to promote.",
+ "semanticDocumentMatches": 179,
+ "semanticDocuments": 179,
+ "semanticFields": 23,
+ "sourceOfHttp": "fresh complete sweep",
+ "standalone404AndErrorCases": 9,
+ "staticMarkupTotals": {
+  "animatedWords": 8258,
+  "jsonld": 630,
+  "links": 12409,
+  "media": 2552
+ },
+ "worker5xx": 0
+}

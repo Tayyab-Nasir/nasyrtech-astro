@@ -1,0 +1,244 @@
+{
+  "base": "http://127.0.0.1:4873",
+  "fixture": false,
+  "lock": {
+    "path": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+    "offset": 0,
+    "length": 1
+  },
+  "cases": [
+    {
+      "case": "studio",
+      "path": "/locations/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "glDrawCalls": 20,
+      "keyboardCx": [
+        "283.6098016366714",
+        "255.03350972255976"
+      ],
+      "fabricSample": [
+        [
+          1800508437,
+          6226
+        ],
+        [
+          1523036256,
+          6256
+        ]
+      ],
+      "fixtureJS": []
+    },
+    {
+      "case": "fallback",
+      "path": "/locations/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "fabricSample": [
+        [
+          1800508437,
+          6226
+        ],
+        [
+          1523036256,
+          6256
+        ]
+      ],
+      "fixtureJS": []
+    },
+    {
+      "case": "areas",
+      "path": "/service-areas/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "glDrawCalls": 36,
+      "keyboardCx": [
+        "277.99384735966066",
+        "250.16263024054211"
+      ],
+      "fabricSample": [
+        [
+          -1751250361,
+          5430
+        ],
+        [
+          1125006221,
+          5422
+        ]
+      ],
+      "fixtureJS": []
+    },
+    {
+      "case": "portfolio",
+      "path": "/portfolio/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "selection": [
+        24,
+        3,
+        "3 projects"
+      ],
+      "fixtureJS": []
+    },
+    {
+      "case": "gallery",
+      "path": "/services/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "matchedServices": [
+        "Shopify store design & developmentSShhooppiiffyy ssttoorree ddeessiiggnn && ddeevveellooppmmeenntt"
+      ],
+      "fixtureJS": []
+    },
+    {
+      "case": "service",
+      "path": "/services/ai-automation/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "use": "Internal knowledge",
+      "fixtureJS": []
+    },
+    {
+      "case": "worksheet",
+      "path": "/services/workflow-automation/",
+      "passed": false,
+      "blocked": [],
+      "errors": [],
+      "estimate": "3 h 30 min released / week",
+      "failure": "",
+      "fixtureJS": []
+    },
+    {
+      "case": "offering",
+      "path": "/services/game-ui-ux/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "video": {
+        "src": "/videos/game-ui-ux-footbridge.mp4",
+        "time": 0.182419,
+        "ready": 4,
+        "controls": true,
+        "width": 540
+      },
+      "fixtureJS": []
+    },
+    {
+      "case": "media",
+      "path": "/case-studies/tesla-cybertruck/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "video": {
+        "src": "/videos/cybertruck-homepage-walkthrough.mp4",
+        "time": 0.1033,
+        "ready": 4,
+        "controls": true,
+        "width": 1280
+      },
+      "fixtureJS": []
+    },
+    {
+      "case": "workflow",
+      "path": "/case-studies/email-outreach/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "fixtureJS": []
+    },
+    {
+      "case": "motion-film",
+      "path": "/services/3d-product-animation/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "initial": {
+        "src": "/videos/nasyrtech-product-hd.mp4",
+        "time": 0.1087,
+        "ready": 4,
+        "controls": false,
+        "width": 1920
+      },
+      "quality": {
+        "src": "/videos/nasyrtech-product-4k.mp4",
+        "time": 0.1056,
+        "ready": 4,
+        "controls": false,
+        "width": 3840
+      },
+      "fixtureJS": []
+    },
+    {
+      "case": "art",
+      "path": "/service-areas/austin/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "transform": [
+        "matrix(1.28, 0, 0, 1.28, 0, -16.0078)",
+        "matrix(1.28, 0, 0, 1.28, 0, -6.80204)"
+      ],
+      "fixtureJS": []
+    },
+    {
+      "case": "case-pixels",
+      "path": "/case-studies/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "fixtureJS": []
+    },
+    {
+      "case": "toronto",
+      "path": "/service-areas/toronto/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "video": {
+        "src": "/videos/toronto-reconciliation.mp4",
+        "time": 0.099729,
+        "ready": 4,
+        "controls": true,
+        "width": 800
+      },
+      "fixtureJS": []
+    },
+    {
+      "case": "about",
+      "path": "/about/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "fixtureJS": []
+    },
+    {
+      "case": "contact-faq",
+      "path": "/contact/",
+      "passed": false,
+      "blocked": [
+        [
+          "GET",
+          "127.0.0.1",
+          "/api/assistant/config"
+        ]
+      ],
+      "errors": [],
+      "failure": "{'case': 'contact-faq', 'path': '/contact/', 'passed': False, 'blocked': [['GET', '127.0.0.1', '/api/assistant/config']], 'errors': []}",
+      "fixtureJS": []
+    },
+    {
+      "case": "article",
+      "path": "/resources/sports-club-website-redesign/",
+      "passed": true,
+      "blocked": [],
+      "errors": [],
+      "fixtureJS": []
+    }
+  ]
+}

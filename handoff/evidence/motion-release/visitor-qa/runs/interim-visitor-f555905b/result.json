@@ -1,0 +1,4642 @@
+{
+  "mode": "static GET only, motion states sampled; no benchmark",
+  "start": {
+    "at": "2026-11-28T07:36:40.130653+00:00",
+    "origin": "http://127.0.0.1:4871",
+    "identity": {
+      "sourceRevision": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+      "buildId": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+      "reviewId": "656fd9cc-ab91-42aa-98fb-dfa07f65c707",
+      "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+    },
+    "listener": {
+      "address": "http://127.0.0.1:4871",
+      "pid": 43516,
+      "createdEpoch": 1795847051.263172,
+      "image": "workerd.exe",
+      "provenLauncherPids": [
+        16836,
+        46632
+      ],
+      "mountedRoot": "site/.astro-local/656fd9cc-ab91-42aa-98fb-dfa07f65c707/package"
+    },
+    "matchedBytesSHA256": {
+      "/": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410",
+      "/resources/sports-club-website-redesign/": "b14bb2598ad73fe62abc91e4425eb629a7fc7e79f3f047d981fea84fc3dfae7f",
+      "/assets/ContactIsland.D7T0yBMu.js": "7575e0b2a86b232ff59e73c16d51e757430570f59a7391ea0a06d515b03b0f85",
+      "/assets/client.DnHyQILH.js": "9929a635d32df8fb05cee24b055058e7d099e7a1a3b5284502be7d5be6982acc",
+      "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "cases": [
+    {
+      "case": "hero",
+      "checks": {
+        "first-visit-dialog-inert-focused": {
+          "pass": false,
+          "observed": {
+            "motion": "off",
+            "inert": false,
+            "focus": "",
+            "dialog": false,
+            "launcher": false
+          }
+        },
+        "entry-releases-page": {
+          "pass": false,
+          "observed": {
+            "motion": "off",
+            "inert": false,
+            "focus": "",
+            "dialog": false,
+            "launcher": false
+          }
+        },
+        "hero-lineY": {
+          "pass": false,
+          "observed": {
+            "min": 0,
+            "max": 0,
+            "end": 0
+          }
+        },
+        "hero-rot": {
+          "pass": false,
+          "observed": {
+            "min": 0,
+            "max": 0,
+            "end": 0
+          }
+        },
+        "hero-captionY": {
+          "pass": false,
+          "observed": {
+            "min": 0,
+            "max": 0,
+            "end": 0
+          }
+        },
+        "hero-underline": {
+          "pass": false,
+          "observed": {
+            "min": 1,
+            "max": 1,
+            "end": 1
+          }
+        },
+        "typewriter-new-complete-word": {
+          "pass": false,
+          "observed": [
+            "matter"
+          ]
+        },
+        "ambient-video-clock-advances": {
+          "pass": false,
+          "observed": {
+            "src": null,
+            "last": 0
+          }
+        }
+      },
+      "started": "2026-11-28T07:36:41.026334+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+        }
+      ],
+      "images": [
+        "home-entry.jpg",
+        "home-settled.jpg"
+      ],
+      "frames": [
+        {
+          "ms": -5,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 37,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 79,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 120,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 162,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 204,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 245,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 287,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 329,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 370,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 412,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 454,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 495,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 537,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 579,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 620,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 662,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 704,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 745,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 787,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 829,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 870,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 912,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 954,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 995,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1037,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1079,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1120,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1162,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1204,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1245,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1287,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1329,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1370,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1412,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1454,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1495,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1537,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1579,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1620,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1662,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1704,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1745,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1787,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1829,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1870,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1912,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1954,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 1995,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2037,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2079,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2120,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2162,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2204,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2245,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2287,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2328,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2370,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2412,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2454,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2495,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2537,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2579,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2620,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2662,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2704,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2745,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2787,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2829,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2870,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2912,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2953,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 2995,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3037,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3079,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3120,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3162,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3204,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3245,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3287,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3329,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3370,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3412,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3453,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3495,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3537,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3579,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3620,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3662,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3704,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3745,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3787,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3828,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3870,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3912,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3953,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        },
+        {
+          "ms": 3995,
+          "inert": false,
+          "lineY": 0,
+          "rot": 0,
+          "captionY": 0,
+          "underline": 1,
+          "glyphY": 0,
+          "text": "matter",
+          "video": 0,
+          "gsapLine": 0
+        }
+      ],
+      "status": "fail",
+      "ended": "2026-11-28T07:36:49.948761+00:00"
+    },
+    {
+      "case": "hover",
+      "checks": {
+        "physics-cta-pointer-position": {
+          "pass": false,
+          "observed": [
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        "rolling-nav-glyph-translates": {
+          "pass": false,
+          "observed": [
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        "study-hover-magnetic-pixels": {
+          "pass": false,
+          "observed": {
+            "magnet": [
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1,
+                0,
+                0
+              ]
+            ],
+            "pixel": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cursor": "",
+            "href": "/case-studies/cdrc/"
+          }
+        },
+        "card-keyboard-focus-reveals": {
+          "pass": false,
+          "observed": "study-card "
+        }
+      },
+      "started": "2026-11-28T07:36:49.954758+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+        }
+      ],
+      "images": [
+        "home-hover.jpg"
+      ],
+      "status": "fail",
+      "ended": "2026-11-28T07:36:55.151847+00:00"
+    },
+    {
+      "case": "triggers",
+      "checks": {
+        "manifesto-scroll-scrub-and-reverse": {
+          "pass": false,
+          "observed": [
+            {
+              "y": 2528,
+              "top": 919.78125,
+              "colors": [
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)"
+              ],
+              "progress": "matrix(0, 0, 0, 1, 0, 0)",
+              "triggerCount": null
+            },
+            {
+              "y": 2952,
+              "top": 495.78125,
+              "colors": [
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)"
+              ],
+              "progress": "matrix(0, 0, 0, 1, 0, 0)",
+              "triggerCount": null
+            },
+            {
+              "y": 3352,
+              "top": 95.78125,
+              "colors": [
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)"
+              ],
+              "progress": "matrix(0, 0, 0, 1, 0, 0)",
+              "triggerCount": null
+            },
+            {
+              "y": 2528,
+              "top": 919.78125,
+              "colors": [
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)",
+                "rgb(21, 21, 21)"
+              ],
+              "progress": "matrix(0, 0, 0, 1, 0, 0)",
+              "triggerCount": null
+            }
+          ]
+        },
+        "reading-progress-tracks-scroll": {
+          "pass": false,
+          "observed": [
+            "matrix(0, 0, 0, 1, 0, 0)",
+            "matrix(0, 0, 0, 1, 0, 0)",
+            "matrix(0, 0, 0, 1, 0, 0)",
+            "matrix(0, 0, 0, 1, 0, 0)"
+          ]
+        },
+        "intersection-reveal-translates-and-settles": {
+          "pass": false,
+          "observed": {
+            "range": [
+              0,
+              0
+            ],
+            "last": 0
+          }
+        }
+      },
+      "started": "2026-11-28T07:36:55.157861+00:00",
+      "documents": [
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+        },
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+        }
+      ],
+      "status": "fail",
+      "ended": "2026-11-28T07:37:01.209973+00:00"
+    },
+    {
+      "case": "sticky",
+      "checks": {
+        "sticky-enabled": {
+          "pass": false,
+          "observed": {
+            "class": "service-scroll-sequence ",
+            "motion": "off"
+          }
+        },
+        "sticky-branding-design": {
+          "pass": false,
+          "observed": {
+            "physicalY": [
+              3189,
+              3290
+            ],
+            "selected": [
+              "branding-design",
+              "branding-design"
+            ],
+            "widths": [
+              722,
+              76,
+              76,
+              76,
+              76,
+              76,
+              76
+            ],
+            "hits": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "sticky-websites-ecommerce": {
+          "pass": false,
+          "observed": {
+            "physicalY": [
+              3478,
+              3580
+            ],
+            "selected": [
+              "branding-design",
+              "branding-design"
+            ],
+            "widths": [
+              722,
+              76,
+              76,
+              76,
+              76,
+              76,
+              76
+            ],
+            "hits": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "sticky-apps-products": {
+          "pass": false,
+          "observed": {
+            "physicalY": [
+              3768,
+              3869
+            ],
+            "selected": [
+              "branding-design",
+              "branding-design"
+            ],
+            "widths": [
+              722,
+              76,
+              76,
+              76,
+              76,
+              76,
+              76
+            ],
+            "hits": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "sticky-marketing-growth": {
+          "pass": false,
+          "observed": {
+            "physicalY": [
+              4057,
+              4159
+            ],
+            "selected": [
+              "branding-design",
+              "branding-design"
+            ],
+            "widths": [
+              722,
+              76,
+              76,
+              76,
+              76,
+              76,
+              76
+            ],
+            "hits": [
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        "sticky-animation-video": {
+          "pass": false,
+          "observed": {
+            "physicalY": [
+              4347,
+              4448
+            ],
+            "selected": [
+              "branding-design",
+              "branding-design"
+            ],
+            "widths": [
+              722,
+              76,
+              76,
+              76,
+              76,
+              76,
+              76
+            ],
+            "hits": [
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        "sticky-games-experiences": {
+          "pass": false,
+          "observed": {
+            "physicalY": [
+              4636,
+              4737
+            ],
+            "selected": [
+              "branding-design",
+              "branding-design"
+            ],
+            "widths": [
+              722,
+              76,
+              76,
+              76,
+              76,
+              76,
+              76
+            ],
+            "hits": [
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        "sticky-ai-automation": {
+          "pass": false,
+          "observed": {
+            "physicalY": [
+              4926,
+              5027
+            ],
+            "selected": [
+              "branding-design",
+              "branding-design"
+            ],
+            "widths": [
+              722,
+              76,
+              76,
+              76,
+              76,
+              76,
+              76
+            ],
+            "hits": [
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        "rail-keyboard-jump": {
+          "pass": false,
+          "observed": {
+            "y": 5027,
+            "target": 3730.1776785714283,
+            "active": "branding-design"
+          }
+        },
+        "physical-cta-click-opens-correct-service": {
+          "pass": false,
+          "observed": "Not clicked: wrong active panel or obscured target"
+        }
+      },
+      "started": "2026-11-28T07:37:02.434479+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+        }
+      ],
+      "panels": [
+        {
+          "category": "branding-design",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 3189,
+              "height": 2826,
+              "stickyTop": -81.09375,
+              "stickyBottom": 2744.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": 846.90625,
+                  "right": 681.03125,
+                  "bottom": 884.90625,
+                  "w": 141,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": 846.90625,
+                  "right": 887.03125,
+                  "bottom": 884.90625,
+                  "w": 171,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": 846.90625,
+                  "right": 1051.03125,
+                  "bottom": 884.90625,
+                  "w": 129,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                }
+              ],
+              "targetY": 3188.95,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 3290,
+              "height": 2826,
+              "stickyTop": -182.09375,
+              "stickyBottom": 2643.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": 745.90625,
+                  "right": 681.03125,
+                  "bottom": 783.90625,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": 745.90625,
+                  "right": 887.03125,
+                  "bottom": 783.90625,
+                  "w": 171,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": 745.90625,
+                  "right": 1051.03125,
+                  "bottom": 783.90625,
+                  "w": 129,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 3290.25,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            }
+          ]
+        },
+        {
+          "category": "websites-ecommerce",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 3478,
+              "height": 2826,
+              "stickyTop": -370.09375,
+              "stickyBottom": 2455.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": 557.90625,
+                  "right": 681.03125,
+                  "bottom": 595.90625,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": 557.90625,
+                  "right": 887.03125,
+                  "bottom": 595.90625,
+                  "w": 171,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": 557.90625,
+                  "right": 1051.03125,
+                  "bottom": 595.90625,
+                  "w": 129,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 3478.37,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 3580,
+              "height": 2826,
+              "stickyTop": -472.09375,
+              "stickyBottom": 2353.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": 455.90625,
+                  "right": 681.03125,
+                  "bottom": 493.90625,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": 455.90625,
+                  "right": 887.03125,
+                  "bottom": 493.90625,
+                  "w": 171,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": 455.90625,
+                  "right": 1051.03125,
+                  "bottom": 493.90625,
+                  "w": 129,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 3579.67,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            }
+          ]
+        },
+        {
+          "category": "apps-products",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 3768,
+              "height": 2826,
+              "stickyTop": -660.09375,
+              "stickyBottom": 2165.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": 267.90625,
+                  "right": 681.03125,
+                  "bottom": 305.90625,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": 267.90625,
+                  "right": 887.03125,
+                  "bottom": 305.90625,
+                  "w": 171,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": 267.90625,
+                  "right": 1051.03125,
+                  "bottom": 305.90625,
+                  "w": 129,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 3767.8,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 3869,
+              "height": 2826,
+              "stickyTop": -761.09375,
+              "stickyBottom": 2064.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": 166.90625,
+                  "right": 681.03125,
+                  "bottom": 204.90625,
+                  "w": 141,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": 166.90625,
+                  "right": 887.03125,
+                  "bottom": 204.90625,
+                  "w": 171,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": 166.90625,
+                  "right": 1051.03125,
+                  "bottom": 204.90625,
+                  "w": 129,
+                  "h": 38,
+                  "hit": true,
+                  "hitTag": "A",
+                  "hitClass": "text-link"
+                }
+              ],
+              "targetY": 3869.1,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            }
+          ]
+        },
+        {
+          "category": "marketing-growth",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4057,
+              "height": 2826,
+              "stickyTop": -949.09375,
+              "stickyBottom": 1876.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": -21.09375,
+                  "right": 681.03125,
+                  "bottom": 16.90625,
+                  "w": 141,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": -21.09375,
+                  "right": 887.03125,
+                  "bottom": 16.90625,
+                  "w": 171,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": -21.09375,
+                  "right": 1051.03125,
+                  "bottom": 16.90625,
+                  "w": 129,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                }
+              ],
+              "targetY": 4057.23,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4159,
+              "height": 2826,
+              "stickyTop": -1051.09375,
+              "stickyBottom": 1774.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": -123.09375,
+                  "right": 681.03125,
+                  "bottom": -85.09375,
+                  "w": 141,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": -123.09375,
+                  "right": 887.03125,
+                  "bottom": -85.09375,
+                  "w": 171,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": -123.09375,
+                  "right": 1051.03125,
+                  "bottom": -85.09375,
+                  "w": 129,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                }
+              ],
+              "targetY": 4158.53,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            }
+          ]
+        },
+        {
+          "category": "animation-video",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4347,
+              "height": 2826,
+              "stickyTop": -1239.09375,
+              "stickyBottom": 1586.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": -311.09375,
+                  "right": 681.03125,
+                  "bottom": -273.09375,
+                  "w": 141,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": -311.09375,
+                  "right": 887.03125,
+                  "bottom": -273.09375,
+                  "w": 171,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": -311.09375,
+                  "right": 1051.03125,
+                  "bottom": -273.09375,
+                  "w": 129,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                }
+              ],
+              "targetY": 4346.66,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4448,
+              "height": 2826,
+              "stickyTop": -1340.09375,
+              "stickyBottom": 1485.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": -412.09375,
+                  "right": 681.03125,
+                  "bottom": -374.09375,
+                  "w": 141,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": -412.09375,
+                  "right": 887.03125,
+                  "bottom": -374.09375,
+                  "w": 171,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": -412.09375,
+                  "right": 1051.03125,
+                  "bottom": -374.09375,
+                  "w": 129,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                }
+              ],
+              "targetY": 4447.96,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            }
+          ]
+        },
+        {
+          "category": "games-experiences",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4636,
+              "height": 2826,
+              "stickyTop": -1528.09375,
+              "stickyBottom": 1297.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": -600.09375,
+                  "right": 681.03125,
+                  "bottom": -562.09375,
+                  "w": 141,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": -600.09375,
+                  "right": 887.03125,
+                  "bottom": -562.09375,
+                  "w": 171,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": -600.09375,
+                  "right": 1051.03125,
+                  "bottom": -562.09375,
+                  "w": 129,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                }
+              ],
+              "targetY": 4636.09,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4737,
+              "height": 2826,
+              "stickyTop": -1629.09375,
+              "stickyBottom": 1196.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": -701.09375,
+                  "right": 681.03125,
+                  "bottom": -663.09375,
+                  "w": 141,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": -701.09375,
+                  "right": 887.03125,
+                  "bottom": -663.09375,
+                  "w": 171,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": -701.09375,
+                  "right": 1051.03125,
+                  "bottom": -663.09375,
+                  "w": 129,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                }
+              ],
+              "targetY": 4737.39,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            }
+          ]
+        },
+        {
+          "category": "ai-automation",
+          "samples": [
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 4926,
+              "height": 2826,
+              "stickyTop": -1818.09375,
+              "stickyBottom": 1007.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": -890.09375,
+                  "right": 681.03125,
+                  "bottom": -852.09375,
+                  "w": 141,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": -890.09375,
+                  "right": 887.03125,
+                  "bottom": -852.09375,
+                  "w": 171,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": -890.09375,
+                  "right": 1051.03125,
+                  "bottom": -852.09375,
+                  "w": 129,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                }
+              ],
+              "targetY": 4925.52,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            },
+            {
+              "viewport": [
+                1280,
+                800
+              ],
+              "y": 5027,
+              "height": 2826,
+              "stickyTop": -1919.09375,
+              "stickyBottom": 906.90625,
+              "cssTop": {
+                "notNumeric": "nan"
+              },
+              "position": "static",
+              "active": "branding-design",
+              "live": "01 / 07 \u00b7 Branding & design",
+              "oneCopy": 7,
+              "oneBody": 1,
+              "expanded": [
+                "true",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false",
+                "false"
+              ],
+              "actions": [
+                {
+                  "href": "/services/branding-design/",
+                  "x": 540.03125,
+                  "y": -991.09375,
+                  "right": 681.03125,
+                  "bottom": -953.09375,
+                  "w": 141,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/pricing/?category=branding-design#packages",
+                  "x": 716.03125,
+                  "y": -991.09375,
+                  "right": 887.03125,
+                  "bottom": -953.09375,
+                  "w": 171,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                },
+                {
+                  "href": "/contact/?service=branding-design#project-brief",
+                  "x": 922.03125,
+                  "y": -991.09375,
+                  "right": 1051.03125,
+                  "bottom": -953.09375,
+                  "w": 129,
+                  "h": 38,
+                  "hit": false,
+                  "hitTag": null,
+                  "hitClass": null
+                }
+              ],
+              "targetY": 5026.82,
+              "widths": [
+                722,
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "allAssertions": false
+            }
+          ]
+        }
+      ],
+      "images": [
+        "home-sticky-1.jpg",
+        "home-sticky-7.jpg"
+      ],
+      "status": "fail",
+      "ended": "2026-11-28T07:37:13.201130+00:00"
+    },
+    {
+      "case": "studio-atlas",
+      "checks": {
+        "viewport-engine-ready": {
+          "pass": false,
+          "observed": {
+            "mode": "globe",
+            "canvasCount": 0,
+            "ready": "false"
+          }
+        },
+        "canvas-render-and-pin-controls": {
+          "pass": false,
+          "observed": "No initialized canvas. Poster/SVG labels are not an engine."
+        }
+      },
+      "started": "2026-11-28T07:37:13.215171+00:00",
+      "documents": [
+        {
+          "path": "/locations/",
+          "status": 200,
+          "sha256": "331f4cc1ae2ec1f6e7df8e1210da58a256b68caa9af6a7f715f1b1deda4f2440"
+        }
+      ],
+      "webgl2Capability": {
+        "kind": "webgl2",
+        "draws": 0,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "images": [
+        "studio-atlas-uninitialized.jpg"
+      ],
+      "status": "fail",
+      "ended": "2026-11-28T07:37:21.084070+00:00"
+    },
+    {
+      "case": "launcher",
+      "checks": {
+        "home-launcher-first-action": {
+          "pass": false,
+          "observed": {
+            "buttons": 0,
+            "message": "No operable assistant launcher"
+          }
+        },
+        "inner-launcher-first-action": {
+          "pass": false,
+          "observed": {
+            "buttons": 0,
+            "message": "No operable assistant launcher"
+          }
+        }
+      },
+      "started": "2026-11-28T07:37:21.095278+00:00",
+      "documents": [
+        {
+          "path": "/",
+          "status": 200,
+          "sha256": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410"
+        },
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+        }
+      ],
+      "images": [
+        "home-assistant-absent.jpg",
+        "inner-assistant-absent.jpg"
+      ],
+      "status": "fail",
+      "ended": "2026-11-28T07:37:27.506710+00:00"
+    },
+    {
+      "case": "letters",
+      "checks": {
+        "scroll-activates-letter-roll": {
+          "pass": false,
+          "observed": {
+            "before": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "rolled": "false"
+          }
+        }
+      },
+      "started": "2026-11-28T07:37:59.833328+00:00",
+      "documents": [
+        {
+          "path": "/about/",
+          "status": 200,
+          "sha256": "80aba3d97556389eba460c7e6aa980629cd18ee90a8bf50741f63b2ce1988493"
+        }
+      ],
+      "wasOffscreen": true,
+      "status": "fail",
+      "ended": "2026-11-28T07:38:01.711165+00:00"
+    },
+    {
+      "case": "pricing",
+      "checks": {
+        "pricing-select-and-compare": {
+          "pass": true,
+          "observed": {
+            "query": {
+              "category": [
+                "websites-ecommerce"
+              ],
+              "service": [
+                "website-design"
+              ]
+            },
+            "scopeRows": [
+              11,
+              14
+            ],
+            "tiers": [
+              "Focused",
+              "Complete",
+              "Connected"
+            ]
+          }
+        },
+        "selected-tier-reaches-contact": {
+          "pass": true,
+          "observed": {
+            "path": "/contact/",
+            "status": 200,
+            "sha256": "dfef5222122dd4010e3ac6650138a9550fdc1755978c080867de93bca1d1736a"
+          }
+        }
+      },
+      "started": "2026-11-28T07:38:01.723700+00:00",
+      "documents": [
+        {
+          "path": "/pricing/",
+          "status": 200,
+          "sha256": "3dccac3a92e13278379832b335e08fd8a9911dd5407bf1f97dcd87bb65c9dbfb"
+        },
+        {
+          "path": "/contact/",
+          "status": 200,
+          "sha256": "dfef5222122dd4010e3ac6650138a9550fdc1755978c080867de93bca1d1736a"
+        }
+      ],
+      "status": "pass",
+      "ended": "2026-11-28T07:38:02.862148+00:00"
+    },
+    {
+      "case": "services-index",
+      "checks": {},
+      "started": "2026-11-28T07:38:02.874731+00:00",
+      "documents": [
+        {
+          "path": "/services/",
+          "status": 200,
+          "sha256": "11c2541b58865081a705ddc1664ddf7eea88bbde5ee3c0ce997ccae21462f98d"
+        }
+      ],
+      "error": "Locator expected to have attribute 'animation-video'\nActual value: branding-design \nCall log:\n  - Expect \"to_have_attribute\" with timeout 2600ms\n  - waiting for locator(\".service-scroll-sequence\")\n    9 \u00d7 locator resolved to <div class=\"service-scroll-sequence \" data-active-service=\"branding-design\">\u2026</div>\n      - unexpected value \"branding-design\"\n\nAria snapshot:\n- article:\n  - button \"01 Branding & design\" [expanded]\n  - link \"Explore Branding & design\":\n    - /url: /services/branding-design/\n- article:\n  - button \"02 Websites & e-commerce\"\n- article:\n  - button \"03 Web & mobile apps\"\n- article:\n  - button \"04 Digital marketing\"\n- article:\n  - button \"05 Animation & video\"\n- article:\n  - button \"06 Games & experiences\"\n- article:\n  - button \"07 AI & automation\"\n- region \"Branding & design\":\n  - heading \"Branding & design\" [level=3]\n  - paragraph: Build a consistent identity across every customer touchpoint. Our branding and graphic design services connect your logo, brand guidelines, packaging and merchandise into a visual system people can recognise.\n  - heading \"Identity & direction\" [level=4]\n  - list\n  - heading \"Packaging & ",
+      "where": "\n  File \"C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\visitor-qa\\oracle.py\", line 25, in run\n    try:fn(self)\n        ^^^^^^^^\n  File \"C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\visitor-qa\\probes_families.py\", line 28, in services\n    p=v.go('/services/');s=p.locator('.service-scroll-sequence');rail=s.locator('.service-rail').nth(4);rail.press('Enter');expect(s).to_have_attribute('data-active-service','animation-video');v.check('service-index-manual-gallery',not s.evaluate(\"e=>e.classList.contains('is-scroll-sequence')\") and rail.get_attribute('aria-expanded')=='true',s.get_attribute('data-active-service'));lst=p.locator('.service-bento-link');n=lst.count();box=p.get_by_role('searchbox',name='Find a service');box.fill('WhatsApp');expect(lst).to_have_count(2);wh=[a for a in lst.evaluate_all('a=>a.map(x=>x.getAttribute(\"href\"))')];box.fill('zzzz-not-real');expect(p.locator('.catalog-empty')).to_be_visible();box.fill('');p.locator('.catalog-family-filters button').nth(5).click();v.check('catalog-search-filter-empty',n==85 and lst.count()==14,{'before':n,'WhatsApp':wh,'afterFilter':lst.count(),'live':p.locator('.catalog-result-count').inner_text()});v.shot('services-filter')\n                    ",
+      "images": [
+        "services-index-failure.jpg"
+      ],
+      "status": "fail",
+      "ended": "2026-11-28T07:38:07.745939+00:00"
+    },
+    {
+      "case": "resources-article",
+      "checks": {},
+      "started": "2026-11-28T07:38:08.904502+00:00",
+      "documents": [
+        {
+          "path": "/resources/",
+          "status": 200,
+          "sha256": "56ddf32574993705925fede6d467992c35c4cc0abb8aa63fb166bf7916644600"
+        }
+      ],
+      "error": "Locator expected to have attribute 'true'\nActual value: false \nCall log:\n  - Expect \"to_have_attribute\" with timeout 2600ms\n  - waiting for locator(\"h1 .animated-words\").first\n    9 \u00d7 locator resolved to <span data-rolled=\"false\" class=\"word-group animated-words\">\u2026</span>\n      - unexpected value \"false\"\n\nAria snapshot:\n- text: Good ideas.",
+      "where": "\n  File \"C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\visitor-qa\\oracle.py\", line 25, in run\n    try:fn(self)\n        ^^^^^^^^\n  File \"C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\motion-release\\visitor-qa\\probes_families.py\", line 76, in resources\n    p=v.go('/resources/');title=p.locator('h1 .animated-words').first;expect(title).to_have_attribute('data-rolled','true');article='/resources/sports-club-website-redesign/';link=p.locator('main a[href=\"'+article+'\"]').first;d=native_nav(v,link,article);v.check('resources-directory-animated-title-and-article-nav',True,d);read=p.locator('.reading-progress');p.wait_for_timeout(180);a=matrix(read);target=p.locator('.resource-reading a[download]');center(target);p.wait_for_timeout(300);b=matrix(read);dl=download(v,target);v.check('editorial-article-reading-progress-and-new-xlsx',b[0]>a[0]+.05 and dl['matchesSealedFile'] and dl['filename'].endswith('.xlsx'),{'before':a,'after':b,'download':dl});v.shot('sports-article-workbook')\n                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Asus\\AppData\\Local\\hermes\\hermes-agent\\venv\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line ",
+      "images": [
+        "resources-article-failure.jpg"
+      ],
+      "status": "fail",
+      "ended": "2026-11-28T07:38:13.348951+00:00"
+    }
+  ],
+  "requested": [
+    "hero",
+    "hover",
+    "triggers",
+    "sticky",
+    "studio-atlas",
+    "launcher",
+    "letters",
+    "pricing",
+    "services-index",
+    "resources-article"
+  ],
+  "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+  },
+  "locks": [
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:36:40.397+00:00",
+        "maxWaitSeconds": 75,
+        "acquired": "2026-11-28T07:36:40.397+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T07:37:01.526+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:37:01.873+00:00",
+        "maxWaitSeconds": 75,
+        "acquired": "2026-11-28T07:37:01.873+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T07:37:27.695+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:37:28.018+00:00",
+        "maxWaitSeconds": 75,
+        "acquired": "2026-11-28T07:37:59.238+00:00",
+        "waitSeconds": 31.219,
+        "released": "2026-11-28T07:38:07.949+00:00"
+      }
+    },
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T07:38:08.274+00:00",
+        "maxWaitSeconds": 75,
+        "acquired": "2026-11-28T07:38:08.274+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T07:38:13.598+00:00"
+      }
+    }
+  ],
+  "allowedMethods": {
+    "GET": 160
+  },
+  "netEndpoints": [
+    {
+      "target": 4871,
+      "sink": 7478,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 11
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:7478']",
+          "events": 41
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:7478",
+          "events": 41
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4871']",
+          "events": 17
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4871",
+          "events": 17
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4871",
+          "events": 17
+        }
+      ]
+    },
+    {
+      "target": 4871,
+      "sink": 16074,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 12
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:16074']",
+          "events": 40
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:16074",
+          "events": 40
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4871']",
+          "events": 19
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4871",
+          "events": 19
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4871",
+          "events": 19
+        }
+      ]
+    },
+    {
+      "target": 4871,
+      "sink": 46499,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 6
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:46499']",
+          "events": 32
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:46499",
+          "events": 32
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4871']",
+          "events": 15
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4871",
+          "events": 15
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4871",
+          "events": 15
+        }
+      ]
+    },
+    {
+      "target": 4871,
+      "sink": 7788,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 3
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:7788']",
+          "events": 11
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:7788",
+          "events": 11
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:4871']",
+          "events": 5
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:4871",
+          "events": 5
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:4871",
+          "events": 5
+        }
+      ]
+    }
+  ],
+  "chromiumRouteProbes": [
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 134,
+          "params": {
+            "source_dependency": {
+              "id": 133,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 134,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 134,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 134,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 134,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 148,
+          "params": {
+            "source_dependency": {
+              "id": 147,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 148,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 148,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 148,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 148,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 155,
+          "params": {
+            "source_dependency": {
+              "id": 154,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 155,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 155,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 155,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 155,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 169,
+          "params": {
+            "source_dependency": {
+              "id": 168,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 169,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 169,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 169,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 169,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 268,
+          "params": {
+            "source_dependency": {
+              "id": 267,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 268,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 268,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 268,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 268,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 282,
+          "params": {
+            "source_dependency": {
+              "id": 281,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 282,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 282,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 282,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 282,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 308,
+          "params": {
+            "source_dependency": {
+              "id": 307,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 308,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 308,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 308,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 308,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 327,
+          "params": {
+            "source_dependency": {
+              "id": 326,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 327,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 327,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 327,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 327,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 418,
+          "params": {
+            "source_dependency": {
+              "id": 417,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 418,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 418,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 418,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 418,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 501,
+          "params": {
+            "source_dependency": {
+              "id": 500,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 501,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 501,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 501,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 501,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 134,
+          "params": {
+            "source_dependency": {
+              "id": 133,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 134,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 134,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 134,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 134,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 166,
+          "params": {
+            "source_dependency": {
+              "id": 165,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 166,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 166,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 166,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 166,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 187,
+          "params": {
+            "source_dependency": {
+              "id": 186,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 187,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 187,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 187,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 187,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 201,
+          "params": {
+            "source_dependency": {
+              "id": 200,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 201,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 201,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 201,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 201,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 208,
+          "params": {
+            "source_dependency": {
+              "id": 207,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 208,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 208,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 208,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 208,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 262,
+          "params": {
+            "source_dependency": {
+              "id": 261,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 262,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 262,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 262,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 262,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 313,
+          "params": {
+            "source_dependency": {
+              "id": 312,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 313,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 313,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 313,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 313,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 413,
+          "params": {
+            "source_dependency": {
+              "id": 412,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 413,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 413,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 413,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 413,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 421,
+          "params": {
+            "source_dependency": {
+              "id": 420,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 421,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 421,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 421,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 421,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 461,
+          "params": {
+            "source_dependency": {
+              "id": 460,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 461,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 461,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 461,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 461,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 501,
+          "params": {
+            "source_dependency": {
+              "id": 500,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 501,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 501,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 501,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 501,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 118,
+          "params": {
+            "source_dependency": {
+              "id": 117,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 118,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 118,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 118,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 118,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 159,
+          "params": {
+            "source_dependency": {
+              "id": 158,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 159,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 159,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 159,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 159,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 317,
+          "params": {
+            "source_dependency": {
+              "id": 316,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 317,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 317,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 317,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 317,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 420,
+          "params": {
+            "source_dependency": {
+              "id": 419,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 420,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 420,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 420,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 420,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 434,
+          "params": {
+            "source_dependency": {
+              "id": 433,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 434,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 434,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 434,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 434,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    },
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 112,
+          "params": {
+            "source_dependency": {
+              "id": 111,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 112,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 112,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 112,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 112,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 119,
+          "params": {
+            "source_dependency": {
+              "id": 118,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 119,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 119,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 119,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 119,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    }
+  ],
+  "socketAudit": [
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:4871",
+        "127.0.0.1:7478"
+      ],
+      "expectedVisitorPort": 4871,
+      "closedProxyPort": 7478,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 11,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:16074",
+        "127.0.0.1:4871"
+      ],
+      "expectedVisitorPort": 4871,
+      "closedProxyPort": 16074,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 12,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:46499",
+        "127.0.0.1:4871"
+      ],
+      "expectedVisitorPort": 4871,
+      "closedProxyPort": 46499,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 6,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    },
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:4871",
+        "127.0.0.1:7788"
+      ],
+      "expectedVisitorPort": 4871,
+      "closedProxyPort": 7788,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 3,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+  ],
+  "end": {
+    "at": "2026-11-28T07:38:13.888584+00:00",
+    "origin": "http://127.0.0.1:4871",
+    "identity": {
+      "sourceRevision": "162a9163f7181f2ea6a29932fec8a533fda6e2de",
+      "buildId": "ee0fa7a8d2dd91c23850164f792c9f8e9758ce33cd40991f9155dba3950cf57a",
+      "reviewId": "656fd9cc-ab91-42aa-98fb-dfa07f65c707",
+      "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+    },
+    "listener": {
+      "address": "http://127.0.0.1:4871",
+      "pid": 43516,
+      "createdEpoch": 1795847051.263172,
+      "image": "workerd.exe",
+      "provenLauncherPids": [
+        16836,
+        46632
+      ],
+      "mountedRoot": "site/.astro-local/656fd9cc-ab91-42aa-98fb-dfa07f65c707/package"
+    },
+    "matchedBytesSHA256": {
+      "/": "9d42aa991605c732ed45b8fa8b44e9a5519c9b33e89eafc436f46ba8de185410",
+      "/resources/sports-club-website-redesign/": "b14bb2598ad73fe62abc91e4425eb629a7fc7e79f3f047d981fea84fc3dfae7f",
+      "/assets/ContactIsland.D7T0yBMu.js": "7575e0b2a86b232ff59e73c16d51e757430570f59a7391ea0a06d515b03b0f85",
+      "/assets/client.DnHyQILH.js": "9929a635d32df8fb05cee24b055058e7d099e7a1a3b5284502be7d5be6982acc",
+      "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "guardPassed": true,
+  "completed": true,
+  "allChecksPass": false
+}

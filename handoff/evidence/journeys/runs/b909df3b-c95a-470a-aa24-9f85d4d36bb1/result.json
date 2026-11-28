@@ -1,0 +1,156 @@
+{
+  "started": "2026-11-28T03:44:14.733838+00:00",
+  "base": "http://127.0.0.1:4870",
+  "source": "C:\\Users\\Asus\\.codex\\worktrees\\nasyrtech-city-services\\Brand Website",
+  "worker": "C:\\Users\\Asus\\.codex\\worktrees\\nasyrtech-city-services\\Brand Website\\dist\\server\\index.js",
+  "uuid": "b909df3b-c95a-470a-aa24-9f85d4d36bb1",
+  "cases": [
+    {
+      "case": "conversion",
+      "status": "fail",
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:30980/service-areas/toronto/\nCall log:\n  - navigating to \"http://127.0.0.1:30980/service-areas/toronto/\", waiting until \"domcontentloaded\"\n",
+      "exception": "Error",
+      "url": "blank",
+      "screenshot": "conversion.png",
+      "seconds": 1.73
+    },
+    {
+      "case": "intro-motion",
+      "status": "fail",
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:30980/\nCall log:\n  - navigating to \"http://127.0.0.1:30980/\", waiting until \"domcontentloaded\"\n",
+      "exception": "Error",
+      "url": "blank",
+      "screenshot": "intro-motion.png",
+      "seconds": 0.16
+    },
+    {
+      "case": "mobile-seven-panels",
+      "status": "fail",
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:30980/\nCall log:\n  - navigating to \"http://127.0.0.1:30980/\", waiting until \"domcontentloaded\"\n",
+      "exception": "Error",
+      "url": "blank",
+      "screenshot": "mobile-seven-panels.png",
+      "seconds": 0.16
+    },
+    {
+      "case": "desktop-sticky",
+      "status": "fail",
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:30980/\nCall log:\n  - navigating to \"http://127.0.0.1:30980/\", waiting until \"domcontentloaded\"\n",
+      "exception": "Error",
+      "url": "blank",
+      "screenshot": "desktop-sticky.png",
+      "seconds": 0.14
+    },
+    {
+      "case": "menu-focus-disclosures",
+      "status": "fail",
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:30980/about/\nCall log:\n  - navigating to \"http://127.0.0.1:30980/about/\", waiting until \"domcontentloaded\"\n",
+      "exception": "Error",
+      "url": "blank",
+      "screenshot": "menu-focus-disclosures.png",
+      "seconds": 0.14
+    },
+    {
+      "case": "pricing-keyboard",
+      "status": "fail",
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:30980/pricing/\nCall log:\n  - navigating to \"http://127.0.0.1:30980/pricing/\", waiting until \"domcontentloaded\"\n",
+      "exception": "Error",
+      "url": "blank",
+      "screenshot": "pricing-keyboard.png",
+      "seconds": 0.17
+    },
+    {
+      "case": "catalog-portfolio-filters",
+      "status": "fail",
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:30980/services/\nCall log:\n  - navigating to \"http://127.0.0.1:30980/services/\", waiting until \"domcontentloaded\"\n",
+      "exception": "Error",
+      "url": "blank",
+      "screenshot": "catalog-portfolio-filters.png",
+      "seconds": 0.14
+    },
+    {
+      "case": "case-media",
+      "status": "fail",
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:30980/case-studies/cdrc/\nCall log:\n  - navigating to \"http://127.0.0.1:30980/case-studies/cdrc/\", waiting until \"domcontentloaded\"\n",
+      "exception": "Error",
+      "url": "blank",
+      "screenshot": "case-media.png",
+      "seconds": 0.16
+    },
+    {
+      "case": "maps",
+      "status": "fail",
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:30980/locations/#dubai\nCall log:\n  - navigating to \"http://127.0.0.1:30980/locations/#dubai\", waiting until \"domcontentloaded\"\n",
+      "exception": "Error",
+      "url": "blank",
+      "screenshot": "maps.png",
+      "seconds": 0.17
+    },
+    {
+      "case": "worksheet",
+      "status": "fail",
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:30980/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin&market=toronto#time-savings\nCall log:\n  - navigating to \"http://127.0.0.1:30980/services/workflow-automation/?utm_campaign=first-workflow&utm_medium=organic_social&utm_source=linkedin&market=toronto#time-savings\", waiting until \"domcontentloaded\"\n",
+      "exception": "Error",
+      "url": "blank",
+      "screenshot": "worksheet.png",
+      "seconds": 0.19
+    },
+    {
+      "case": "assistant",
+      "status": "fail",
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:30980/about/\nCall log:\n  - navigating to \"http://127.0.0.1:30980/about/\", waiting until \"domcontentloaded\"\n",
+      "exception": "Error",
+      "url": "blank",
+      "screenshot": "assistant.png",
+      "seconds": 0.17
+    },
+    {
+      "case": "consent",
+      "status": "fail",
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:30980/privacy-policy/#analytics\nCall log:\n  - navigating to \"http://127.0.0.1:30980/privacy-policy/#analytics\", waiting until \"domcontentloaded\"\n",
+      "exception": "Error",
+      "url": "blank",
+      "screenshot": "consent.png",
+      "seconds": 0.19
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "blockedExternalBrowser": [],
+  "tracing": false,
+  "gateway": {
+    "ready": true,
+    "origin": "http://127.0.0.1:30980",
+    "uuid": "b909df3b-c95a-470a-aa24-9f85d4d36bb1",
+    "email": "nt-qa-b909df3b-c95a-470a-aa24-9f85d4d36bb1@example.invalid",
+    "workerHash": "1f2c05f693d2e23f5c5ffdc972c147e3189160b0c84a055d62a858012234501e",
+    "migrations": [
+      "0000_heavy_agent_zero.sql",
+      "0001_melodic_zarda.sql",
+      "0002_useful_moon_knight.sql",
+      "0003_fresh_madame_masque.sql",
+      "0004_nappy_spencer_smythe.sql",
+      "0005_slimy_smasher.sql",
+      "0006_strange_yellow_claw.sql",
+      "0007_lead_qualification.sql",
+      "0008_lead_service_attribution.sql",
+      "0009_lead_campaign_source.sql",
+      "0010_site_daily_counts.sql"
+    ]
+  },
+  "browser": "151.0.7922.34",
+  "database": {
+    "finished": true,
+    "rows": [],
+    "scopedRowCount": 0,
+    "leadAttempts": 0,
+    "api": [],
+    "siteCounts": [],
+    "blocked": [],
+    "externalWorkerAttempts": []
+  },
+  "gatewayExit": 0,
+  "scopedD1Verified": false,
+  "ok": false,
+  "ended": "2026-11-28T03:44:21.394495+00:00"
+}

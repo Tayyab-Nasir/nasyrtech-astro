@@ -1,0 +1,76 @@
+✖ real boot, launcher and worksheet survive rejected analytics-choice.ts (317.8692ms)
+✖ real boot, launcher and worksheet survive rejected SiteAnalytics.tsx (210.9011ms)
+✔ saved Off does not evaluate the measurement sender (300.8527ms)
+✔ GPC does not evaluate the measurement sender (260.7209ms)
+✔ DNT does not evaluate the measurement sender (234.3267ms)
+✔ original: failed local opt-out on privacy followed by a fresh document (262.196ms)
+✔ candidate: failed local opt-out on privacy followed by a fresh document (338.4236ms)
+✔ original: visible worksheet counts original events once; rejected POST never replays (110.525ms)
+✔ candidate: visible worksheet counts original events once; rejected POST never replays (261.3314ms)
+✔ original: allowed worksheet preserves all four event bodies, once per event (109.3943ms)
+✔ candidate: allowed worksheet preserves all four event bodies, once per event (263.969ms)
+✔ after an endpoint refusal, later worksheet actions do not probe that transport again (246.9938ms)
+✔ privacy: rejected optional code cannot change the native shell or parser controls (254.4499ms)
+✔ terms: rejected optional code cannot change the native shell or parser controls (220.2759ms)
+✔ 404: rejected optional code cannot change the native shell or parser controls (225.0253ms)
+✔ storage changes can start measurement once; an Off already in storage wins before its event is delivered (284.7516ms)
+✔ if both storage writes fail, the veto is document-only and stale On is not claimed to be erased (146.1858ms)
+✔ the actual boot, launcher and island static import closures exclude both optional modules (37.1934ms)
+✔ entry: rejecting ./surface-react restores all original native service destinations (316.0559ms)
+✔ entry: rejecting ../../ServicesGallery restores all original native service destinations (166.4169ms)
+✔ entry: missing assistant (./surface-react) offers a retry without wiping an edited form (91.6425ms)
+✔ entry: missing assistant (../../AssistantLauncher) offers a retry without wiping an edited form (69.3906ms)
+✔ entry: unmatched Vite preload error stays visible without an automatic reload (draft=false) (38.7343ms)
+✔ entry: unmatched Vite preload error stays visible without an automatic reload (draft=true) (47.2044ms)
+✔ an unrelated preload still reports during a refused counts import (optional first=true) (36.5061ms)
+✔ an unrelated preload still reports during a refused counts import (optional first=false) (38.2641ms)
+✔ entry: an ordinary Flat map button leaves ArrowDown, Home and End to the browser while its atlas leaf is held (183.2497ms)
+✔ an enabled rotation control replays only its real arrow and Home shortcuts exactly once (77.529ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 26
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9991.7858
+
+✖ failing tests:
+
+test at tests\astro\motion_assistant_optional_counts.test.mjs:60:66
+✖ real boot, launcher and worksheet survive rejected analytics-choice.ts (317.8692ms)
+  AssertionError [ERR_ASSERTION]: optional refusal must not cover the launcher
+  + actual - expected
+  
+  + HTMLElement {}
+  - null
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/fix-preload-owned/candidate/tests/astro/motion_assistant_optional_counts.test.mjs:66:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: {},
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\astro\motion_assistant_optional_counts.test.mjs:60:66
+✖ real boot, launcher and worksheet survive rejected SiteAnalytics.tsx (210.9011ms)
+  AssertionError [ERR_ASSERTION]: optional refusal must not cover the launcher
+  + actual - expected
+  
+  + HTMLElement {}
+  - null
+  
+      at TestContext.<anonymous> (file:///C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/fix-preload-owned/candidate/tests/astro/motion_assistant_optional_counts.test.mjs:66:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: {},
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,39 @@
+service core:user:: Uncaught Error: internal error; reference = mlg9ol80nv41m5e8t283i1fd
+MiniflareCoreError [ERR_RUNTIME_FAILURE]: The Workers runtime failed to start. There was likely a problem with the workerd binary or your configuration.
+Runtime stderr:
+{"timestamp":"1795837414805","level":"error","source":"src/workerd/server/server\\entry.rs:169","message":"service core:user:: Uncaught Error: internal error; reference = mlg9ol80nv41m5e8t283i1fd","context_depth":0}
+    at StartupLogBuffer.handleStartupFailure (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:117236:13)
+    at Runtime.updateConfig (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:117316:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async #assembleAndUpdateConfigInternal (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:138299:30)
+    at async #assembleAndUpdateConfig (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:138222:7)
+    at async C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:137128:7
+    at async Mutex.runWith (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:80712:16)
+    at async #waitForReady (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:138434:5)
+    at async _Miniflare._getProxyClient (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:138749:5)
+    at async #getProxy (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:138814:25) {
+  code: 'ERR_RUNTIME_FAILURE',
+  cause: undefined
+}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+MiniflareCoreError [ERR_RUNTIME_FAILURE]: The Workers runtime failed to start. There was likely a problem with the workerd binary or your configuration.
+Runtime stderr:
+{"timestamp":"1795837414805","level":"error","source":"src/workerd/server/server\\entry.rs:169","message":"service core:user:: Uncaught Error: internal error; reference = mlg9ol80nv41m5e8t283i1fd","context_depth":0}
+    at StartupLogBuffer.handleStartupFailure (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:117236:13)
+    at Runtime.updateConfig (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:117316:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async #assembleAndUpdateConfigInternal (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:138299:30)
+    at async #assembleAndUpdateConfig (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:138222:7)
+    at async C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:137128:7
+    at async Mutex.runWith (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:80712:16)
+    at async #waitForReady (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:138434:5)
+    at async _Miniflare._getProxyClient (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:138749:5)
+    at async #getProxy (C:\Users\Asus\.codex\worktrees\nasyrtech-city-services\Brand Website\node_modules\miniflare\dist\src\index.js:138814:25) {
+  code: 'ERR_RUNTIME_FAILURE',
+  cause: undefined
+}
+
+Node.js v24.18.0

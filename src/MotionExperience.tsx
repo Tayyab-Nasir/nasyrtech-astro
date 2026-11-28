@@ -1,4 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { PageActive, SiteScroll, usePageActive } from './astro/runtime/contexts';
+export { usePageActive, useSiteScroll } from './astro/runtime/contexts';
 import type { PropsWithChildren, ReactNode } from "react";
 import type { HTMLMotionProps } from "framer-motion";
 import {
@@ -17,31 +19,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import HeroFilm from "./HeroFilm";
 
-const MotionEnabled = createContext(true);
-export const useSiteMotion = () => useContext(MotionEnabled);
-const PageActive = createContext(true);
-export const usePageActive = () => useContext(PageActive);
-const SiteScroll = createContext<(top: number) => void>(top => { if (typeof window !== 'undefined') window.scrollTo({ top, behavior: 'instant' }); });
-export const useSiteScroll = () => useContext(SiteScroll);
-const preferenceKey = "nasyrtech-motion";
-
-export function initialMotion() {
-  if (typeof window === "undefined") return false;
-  try {
-    const saved = localStorage.getItem(preferenceKey);
-    if (saved !== null) return saved === "on";
-  } catch {
-    /* Storage is optional. */
-  }
-  return !matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-export function rememberMotion(enabled: boolean) {
-  try {
-    localStorage.setItem(preferenceKey, enabled ? "on" : "off");
-  } catch {
-    /* Private browsing may block storage. */
-  }
-}
+import { MotionEnabled, useSiteMotion } from './astro/MotionPreference';
+import { RollLetters } from './astro/WordMotion';
+export { AnimatedWords } from './astro/WordMotion';
+export { initialMotion, rememberMotion, useSiteMotion } from './astro/MotionPreference';
 
 export function MotionExperience({
   enabled,
@@ -91,38 +72,8 @@ export function MotionExperience({
   );
 }
 
-function RollLetters({ text, singleVisibleRow = false }: { text: string; singleVisibleRow?: boolean }) {
-  const enabled = useSiteMotion();
-  let position = 0;
-  return <><span className="sr-only">{text}</span><span aria-hidden="true">{text.split(" ").map((word, wi, words) => {
-    const start = position;
-    position += word.length + 1;
-    return <span className="roll-word" key={wi}>{[...word].map((letter, i) => {
-      const delay=enabled?Math.min(.24, Math.abs(start+i-(text.length-1)/2)*.018):0;
-      return <span className="roll-window" key={i}><span className={`roll-glyph ${singleVisibleRow?'single-row':''}`} style={{transitionDelay:`${delay}s`}}><span>{letter}</span><span>{letter}</span></span></span>;
-    })}{wi < words.length-1 ? " " : ""}</span>;
-  })}</span></>;
-}
-
 export function RollingLink({ children, end, ...props }: Omit<HTMLMotionProps<"a">, "children"> & {children:string;end?:ReactNode}) {
   return <m.a {...props} className={`roll-link ${props.className||""}`}><span className="word-group"><RollLetters text={children}/></span>{end}</m.a>;
-}
-
-export function AnimatedWords({ text, play = true, singleVisibleRow = false }: { text: string; play?: boolean; singleVisibleRow?: boolean }) {
-  const enabled = useSiteMotion();
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { margin: "0px 0px -8% 0px" });
-  const [rolled,setRolled]=useState(false),frame=useRef(0),secondFrame=useRef(0);
-  const roll = () => {
-    if(!enabled||!play)return;
-    setRolled(false);cancelAnimationFrame(frame.current);cancelAnimationFrame(secondFrame.current);
-    frame.current=requestAnimationFrame(()=>{secondFrame.current=requestAnimationFrame(()=>setRolled(true));});
-  };
-  useEffect(() => {
-    setRolled(inView&&enabled&&play);
-  }, [inView, enabled, play, text]);
-  useEffect(()=>()=>{cancelAnimationFrame(frame.current);cancelAnimationFrame(secondFrame.current);},[]);
-  return <span className="word-group animated-words" ref={ref} data-rolled={rolled&&enabled} onPointerEnter={roll}><RollLetters text={text} singleVisibleRow={singleVisibleRow}/></span>;
 }
 
 const heroWords = ["matter", "inspire", "connect", "perform"];

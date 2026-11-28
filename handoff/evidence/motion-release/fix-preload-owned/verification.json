@@ -1,0 +1,19 @@
+{
+  "revision": "be024942aa141f687fb58a009dd363ff05c3a5de",
+  "node": "v24.18.0",
+  "patch": "NT-ASTRO-1128.diff",
+  "sha256": "31ada141e6bbccba330b3731c397eb11bd4712412b602fd90d3e80fdb657fde6",
+  "redExit": 1,
+  "greenExit": 0,
+  "typescriptNoEmitExit": 0,
+  "broadSuppressionControlExit": 1,
+  "gitApplyCheckExit": 0,
+  "sourceStatusPorcelain": "",
+  "scratchAppliedBytesEqualTestedFiles": true,
+  "inputs": [
+    "src/astro/runtime/assistant.ts",
+    "src/astro/runtime/surface-recovery.ts",
+    "tests/astro/motion_assistant_optional_counts.test.mjs",
+    "tests/astro/surface_recovery.test.mjs"
+  ]
+}

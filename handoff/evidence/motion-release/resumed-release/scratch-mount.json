@@ -1,0 +1,45 @@
+{
+  "scope": "scratch mount only; not UI approval or benchmark",
+  "revision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+  "gitTree": "c66dba337d22f400206a6f6e806382918d185345",
+  "parent": "5aabe04b8847ee32ad968f18c78eb1d0e5940217",
+  "buildId": "9db46498b1cf20c1b8fb6ff7db4ccc45c1f44a932dd0aa8eb61f39f6781c7b5f",
+  "reviewId": "799f330c-8764-44cc-bcf3-32e3fe89ae25",
+  "origin": "http://127.0.0.1:52986",
+  "package": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\799f330c-8764-44cc-bcf3-32e3fe89ae25\\package",
+  "homeSha256": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+  "buildReceiptSha256": "e90a2b9087bb4c5d2b9e81a629a14d8f57a19b406dd8a614192e29e82b048c52",
+  "reviewReceiptSha256": "5cc6b904b003efcd9c6057abcf3630663f11a3392878ed40abb5ea7543110126",
+  "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+  "workerdPid": 32556,
+  "clientTree": {
+    "count": 949,
+    "sha256": "b51e0d8e8f6195aca9b84806e4b4884c418e58806972569d1d17734671874bde"
+  },
+  "caseLeaves": {
+    "renderer": [
+      "surface-react.OWKVYGbA.js",
+      "cdb4a8adba4f98e27bcb11484b1bdfced4913e9492aae7bfcc4bf340f2838852"
+    ],
+    "gallery": [
+      "ServicesGallery.D6AKwxXf.js",
+      "f1394f26a2b4f5dcd062b3f9427acc7c3a48e1dd145eb52937372d82e46fd161"
+    ],
+    "atlas": [
+      "inner-area-atlas.CiWAuiIu.js",
+      "7baa22d239ac214e9245e028fa673d8584988dbf11643f97949e5d85883da590"
+    ],
+    "assistant": [
+      "AssistantLauncher.C3xz1Rfh.js",
+      "649b949aa4006f14020226ef20a4e8351cd3fdf3771e608897b0676f0e73ab1e"
+    ],
+    "reader": [
+      "analytics-choice.z_NPeNQQ.js",
+      "20cef887a46a9a0425be7282564a7e4ea58349ba82c9b1994d1d0a329badba1d"
+    ],
+    "sender": [
+      "SiteAnalytics.CbMQUqRK.js",
+      "6cdf0d1cd3b76668dcdaa4b1b3f86c472bd2474fa38adcc91e84bb9f31e21cc8"
+    ]
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "mode": "original visitor cases; independent fixed static GET; one byte-served browser document; no benchmark",
+  "scope": "one canonical only",
+  "requested": [
+    "path:/services/api-integrations/"
+  ],
+  "role": "scratch",
+  "package": {
+    "sourceRevision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+    "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+    "reviewId": "10f6be22-7fc7-4d84-ba74-5d46a57af855",
+    "clientTree": {
+      "count": 949,
+      "sha256": "8997ddc040c2e2154744b3bff7001813c542e96046fe1fa8f854b3cb8cf7e6ff"
+    },
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+    "migrations": {
+      "count": 11,
+      "sha256": "40cc82016b743f2d8c6a633b24dea1619162f2df95eeb976cea3c52c2406ba4b"
+    },
+    "wranglerSha256": "cfb3ba180964af57dddd4791d60b08d7526d6b7232167a28f1dfc73e69469461",
+    "cleanBuild": true,
+    "sourceWorkerSha256FromReceipt": "835c47f0352e1f2f169546478254f2e204b27b4611be896174745c17d67fbfe0",
+    "reviewReceiptSha256": "ba343236a4feb4e34f972cea1da26a4a2c72525b6cb8702db4f2c8c17409b9b2",
+    "buildReceiptSha256": "c3cbf4d1547f1cdb0a37e9f1a3fec21732ac18fda645dba9daede15a3833cf8f",
+    "role": "final"
+  },
+  "cases": [
+    {
+      "case": "path:/services/api-integrations/",
+      "checks": {
+        "method-selects-one-real-description": {
+          "pass": true,
+          "observed": {
+            "method": "Test the flow with interactive screens and refine the first-release scope."
+          }
+        },
+        "directory-restores-offerings": {
+          "pass": true,
+          "observed": 11
+        }
+      },
+      "started": "2026-11-28T12:56:03.294762+00:00",
+      "documentTransportEvents": [
+        {
+          "path": "/services/api-integrations/",
+          "status": 200,
+          "transport": "package-bytes",
+          "sha256": "1c4af17e06495ec449c4106baa92fa50b01cbd3e2ee7adf04888f032be94897c"
+        }
+      ],
+      "documents": [
+        {
+          "path": "/services/api-integrations/",
+          "status": 200,
+          "sha256": "1c4af17e06495ec449c4106baa92fa50b01cbd3e2ee7adf04888f032be94897c"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "verifiedByteDelivery": {
+        "path": "/services/api-integrations/",
+        "sha256": "1c4af17e06495ec449c4106baa92fa50b01cbd3e2ee7adf04888f032be94897c",
+        "source": "one-shot route.fulfill; NOT a browser network response"
+      },
+      "primaryPath": "/services/api-integrations/",
+      "status": "pass",
+      "ended": "2026-11-28T12:56:04.298036+00:00"
+    }
+  ],
+  "guardPassed": false,
+  "completed": false,
+  "allChecksPass": false,
+  "start": {
+    "at": "2026-11-28T12:56:02.232188+00:00",
+    "origin": "http://127.0.0.1:52987",
+    "identity": {
+      "sourceRevision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+      "buildId": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+      "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce"
+    },
+    "listener": {
+      "pid": 16828,
+      "created": 1795870252.2200024,
+      "mountedRoot": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\10f6be22-7fc7-4d84-ba74-5d46a57af855\\package",
+      "address": "http://127.0.0.1:52987"
+    },
+    "matchedBytesSHA256": {
+      "/": "d418dd0425cd4d4604e838494ed13c1719ebf10cd91de4a27eda58c85914701b",
+      "/resources/sports-club-website-redesign/": "8cdd1d32dd2a0dc170c53de9cf30791c6b7f4e09516f48e1990930d6a67b5ef1",
+      "/assets/ContactIsland.BmYVwMZN.js": "d4789736102a7640fd780cfbb551883165ae174b2d1e0ad9f3908fc94a4fe05e",
+      "/assets/Site.astro_astro_type_script_index_0_lang.C-wn5GIz.js": "cb7685264116db55c3dad26cb285dd8f838378e4a38c1374b09ceba39b646a58",
+      "/assets/client.DbS_d84l.js": "a698c35d5b159b58cac1928fa78e56cfc7dfc7027801dcae9a3e44c6e17aa719",
+      "/assets/common-DCHmJTcb.css": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "/assets/inner-B0a_8M0r.css": "9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c"
+    },
+    "migrations": {
+      "0000_heavy_agent_zero.sql": "2f59b775ee568bf6f11f12e8b157114516ffd9cdb2cf08359e1a4589b7598cb5",
+      "0001_melodic_zarda.sql": "faaacb61d6108c294201dfd61fdf4329b0d19e0e63add016200c4b4d53b6db2c",
+      "0002_useful_moon_knight.sql": "c2adfca0a6affe10b01b131e770579a8119a4b453d4f7adeb43c38638c7f7a81",
+      "0003_fresh_madame_masque.sql": "302797658d503fbfa8e02e696b17c5ddbe28bad366c2646bf252b0405350a292",
+      "0004_nappy_spencer_smythe.sql": "ce84b4e4454641a2990f97b7101f0151af6fbe9c20c889541baf3e97626ac453",
+      "0005_slimy_smasher.sql": "94fea4b6c815c975e50b298c9a4537733603de7af3bc3d937af27f422b96b129",
+      "0006_strange_yellow_claw.sql": "99088a8ccd1462a728462f216d8cacaed408e313ee6332ca856b4325c7fc13e6",
+      "0007_lead_qualification.sql": "97958c1003b75a4c184483afd1fa84c295e30076e2acadd34159e45077abc1f4",
+      "0008_lead_service_attribution.sql": "391fc5ee66c30f2b473f579d0446d0213761c52b44ead51551000ea6c2bff2cd",
+      "0009_lead_campaign_source.sql": "3762f9dfb0961ec9a9e0503e1c9d364f11a34c5586c8d703d1288c1f173e84f9",
+      "0010_site_daily_counts.sql": "46c042f1850e3644000e2cc9507f887d3d10ca4834d4d61f062d830ccd0fab25"
+    }
+  },
+  "staticDocumentReceipt": {
+    "origin": "http://127.0.0.1:52987",
+    "revision": "048d12980ee8e27a6464d7ff27761f911294d46f",
+    "identity": "459d6acdbbcbbe07970eb115c1d200e87c613a09a615148f56784586a3faf3b3",
+    "method": "GET",
+    "path": "/services/api-integrations/",
+    "at": "2026-11-28T12:56:02.462143+00:00",
+    "listenerBefore": {
+      "origin": "http://127.0.0.1:52987",
+      "pid": 16828,
+      "createdEpoch": 1795870252.2200024,
+      "image": "workerd.exe",
+      "verifiedLauncherPids": [
+        39388,
+        15748
+      ],
+      "mountedPackage": "motion-integration/.astro-local/10f6be22-7fc7-4d84-ba74-5d46a57af855/package"
+    },
+    "listenerAfter": {
+      "origin": "http://127.0.0.1:52987",
+      "pid": 16828,
+      "createdEpoch": 1795870252.2200024,
+      "image": "workerd.exe",
+      "verifiedLauncherPids": [
+        39388,
+        15748
+      ],
+      "mountedPackage": "motion-integration/.astro-local/10f6be22-7fc7-4d84-ba74-5d46a57af855/package"
+    },
+    "wire": {
+      "status": 200,
+      "location": null,
+      "mime": "text/html",
+      "relevantHeaders": {},
+      "bytes": 144797,
+      "bodySha256": "1c4af17e06495ec449c4106baa92fa50b01cbd3e2ee7adf04888f032be94897c"
+    }
+  },
+  "browserExecutable": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "sha256": "c1d2873147c9a28809e7883b13cbd140356920d50602d857e19c687e020e7373",
+    "requiredVersion": "158.0.8127.88"
+  },
+  "locks": [
+    {
+      "browserLock": {
+        "file": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\evidence\\astra-r2\\browser-lab.lock",
+        "offset": 0,
+        "length": 1,
+        "waitStarted": "2026-11-28T12:56:02.709+00:00",
+        "maxWaitSeconds": 80,
+        "acquired": "2026-11-28T12:56:02.709+00:00",
+        "waitSeconds": 0.0,
+        "released": "2026-11-28T12:56:10.427+00:00"
+      }
+    }
+  ],
+  "allowedMethods": {
+    "GET": 60
+  },
+  "blocked": {
+    "GET /assets/analytics-choice.z_NPeNQQ.js [script]": 1
+  },
+  "netEndpoints": [
+    {
+      "target": 52987,
+      "sink": 30557,
+      "events": [
+        {
+          "type": "UDP_CONNECT",
+          "key": "address",
+          "address": "[2001:4860:4860::8888]:443",
+          "events": 2
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:30557']",
+          "events": 11
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:30557",
+          "events": 11
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "address_list",
+          "address": "['127.0.0.1:52987']",
+          "events": 6
+        },
+        {
+          "type": "TCP_CONNECT_ATTEMPT",
+          "key": "address",
+          "address": "127.0.0.1:52987",
+          "events": 6
+        },
+        {
+          "type": "TCP_CONNECT",
+          "key": "remote_address",
+          "address": "127.0.0.1:52987",
+          "events": 6
+        }
+      ]
+    }
+  ],
+  "chromiumRouteProbes": [
+    {
+      "sources": [
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "source_dependency": {
+              "id": 13,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 14,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 14,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 14,
+          "params": {}
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 1,
+          "id": 335,
+          "params": {
+            "source_dependency": {
+              "id": 334,
+              "type": 49
+            }
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 1,
+          "id": 335,
+          "params": {
+            "address": "[2001:4860:4860::8888]:443"
+          }
+        },
+        {
+          "type": "UDP_CONNECT",
+          "phase": 2,
+          "id": 335,
+          "params": {}
+        },
+        {
+          "type": "UDP_LOCAL_ADDRESS",
+          "phase": 0,
+          "id": 335,
+          "params": {
+            "localAddressAssigned": true
+          }
+        },
+        {
+          "type": "SOCKET_ALIVE",
+          "phase": 2,
+          "id": 335,
+          "params": {}
+        }
+      ],
+      "udpTrafficEvents": []
+    }
+  ],
+  "socketAudit": [
+    {
+      "ipSocketAttemptEndpoints": [
+        "127.0.0.1:30557",
+        "127.0.0.1:52987"
+      ],
+      "expectedVisitorPort": 52987,
+      "closedProxyPort": 30557,
+      "browserIPv6LocalRouteLookupsWithoutDatagrams": 2,
+      "scope": "HTTP/TCP and transferred datagrams; OS IPv6 source-address selection reported separately"
+    }
+  ]
+}

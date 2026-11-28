@@ -1,0 +1,43 @@
+{
+  "method": "Read and hash published package bytes only; no config imported, commands executed from siblings, server, HTTP, copy, database, restore or rollback switch. Historical evidence identifies candidates, not acceptance.",
+  "packages": [
+    {
+      "role": "previous Astro candidate",
+      "package": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\f48ee881-6cb1-4f43-affa-2f45883a6c74\\package",
+      "sourceRevision": "5aabe04b8847ee32ad968f18c78eb1d0e5940217",
+      "receiptSha256": "d22ed7be85fcf379f47b9faf8878857b0c36fed61e992057834c25d6ab02f690",
+      "verifiedBuildId": "d6e0cc299eb70cf7e0ff837c2388e09b3bed57aeeb50021d3af31267f09b7aa8",
+      "artifact": {
+        "clientTree": {
+          "count": 949,
+          "sha256": "7baeb00b7a8694541738dce72486b72a2ee1f982a29718f259a426caa60e4a2e"
+        },
+        "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+        "migrations": {
+          "count": 11,
+          "sha256": "40cc82016b743f2d8c6a633b24dea1619162f2df95eeb976cea3c52c2406ba4b"
+        },
+        "wranglerSha256": "cfb3ba180964af57dddd4791d60b08d7526d6b7232167a28f1dfc73e69469461"
+      }
+    },
+    {
+      "role": "current Astro candidate",
+      "package": "C:\\Users\\Asus\\NasyrTech\\Astro-Migration\\motion-integration\\.astro-local\\799f330c-8764-44cc-bcf3-32e3fe89ae25\\package",
+      "sourceRevision": "6725852be1d5f5a761d16ecd5f57b5129a60dfad",
+      "receiptSha256": "e90a2b9087bb4c5d2b9e81a629a14d8f57a19b406dd8a614192e29e82b048c52",
+      "verifiedBuildId": "9db46498b1cf20c1b8fb6ff7db4ccc45c1f44a932dd0aa8eb61f39f6781c7b5f",
+      "artifact": {
+        "clientTree": {
+          "count": 949,
+          "sha256": "b51e0d8e8f6195aca9b84806e4b4884c418e58806972569d1d17734671874bde"
+        },
+        "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+        "migrations": {
+          "count": 11,
+          "sha256": "40cc82016b743f2d8c6a633b24dea1619162f2df95eeb976cea3c52c2406ba4b"
+        },
+        "wranglerSha256": "cfb3ba180964af57dddd4791d60b08d7526d6b7232167a28f1dfc73e69469461"
+      }
+    }
+  ]
+}

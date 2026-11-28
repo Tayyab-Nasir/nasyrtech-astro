@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "tsc -b && tsc -p tsconfig.server.json && vite build && node scripts/prerender.mjs && node scripts/verify-release-secrets.mjs",
-    "preview": "vite preview --host 127.0.0.1",
+    "dev": "npm run build && npm run preview",
+    "build": "tsc -b && tsc -p tsconfig.server.json && node scripts/astro/build.mjs",
+    "preview": "node scripts/astro/preview.mjs",
+    "test:astro": "python -B tests/astro/built_site.py && node --test tests/astro/preview-preflight.test.mjs",
     "verify:seo": "node scripts/verify-seo.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "verify:release": "node scripts/verify-release-secrets.mjs",
@@ -30,6 +31,7 @@
     "three": "^0.180.0"
   },
   "devDependencies": {
+    "@astrojs/react": "5.0.7",
     "@cloudflare/vite-plugin": "^1.65.0",
     "@cloudflare/workers-types": "^5.20261028.1",
     "@remotion/cli": "^4.0.530",
@@ -39,8 +41,10 @@
     "@types/react-dom": "^19.1.0",
     "@types/three": "^0.180.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "astro": "6.4.6",
     "drizzle-kit": "0.31.10",
     "drizzle-orm": "0.45.2",
+    "esbuild": "0.28.2",
     "google-auth-library": "^11.3.2",
     "miniflare": "5.20261019.2-beta",
     "remotion": "^4.0.530",

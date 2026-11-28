@@ -1,0 +1,12 @@
+[astro] `markdown.gfm` and `markdown.smartypants` are deprecated. Move them onto your processor instead (e.g. `unified({ gfm: false, smartypants: false })`). Will be removed in a future major.
+<anonymous_script>:30
+const $$metadata = (0, import_server.createMetadata)("measure.astro", { modules: [], hydratedComponents: [], clientOnlyComponents: [], hydrationDirectives: /* @__PURE__ */ new Set([]), hoisted: [] });
+                                                    ^
+
+TypeError: (0 , import_server.createMetadata) is not a function
+    at eval (eval at run (file:///C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/resumed-release/integration-r2/r3-pricing-work/mini/measure.mjs:2:75), <anonymous>:30:53)
+    at run (file:///C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/resumed-release/integration-r2/r3-pricing-work/mini/measure.mjs:2:119)
+    at file:///C:/Users/Asus/NasyrTech/Astro-Migration/evidence/motion-release/resumed-release/integration-r2/r3-pricing-work/mini/measure.mjs:3:492
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v26.12.1

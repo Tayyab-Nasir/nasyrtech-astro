@@ -1,0 +1,1079 @@
+{
+  "method": "Most recent complete, socket-audited case per target/name. Superseded cases remain in their original receipts. Visual-* passes mean capture only. Not a performance or release gate.",
+  "receipts": [
+    {
+      "role": "interim",
+      "file": "runs/interim-visitor-f555905b/result.json",
+      "start": "2026-11-28T07:36:40.130653+00:00",
+      "cases": 10,
+      "statusCounts": {
+        "fail": 9,
+        "pass": 1
+      },
+      "GETs": 160,
+      "apiForwarded": 0,
+      "blockedBeforeNetwork": {},
+      "auditedBatches": 4,
+      "browserVersion": "158.0.8127.88"
+    },
+    {
+      "role": "interim",
+      "file": "runs/interim-visitor-eaf48971/result.json",
+      "start": "2026-11-28T07:40:47.869923+00:00",
+      "cases": 3,
+      "statusCounts": {
+        "pass": 3
+      },
+      "GETs": 60,
+      "apiForwarded": 0,
+      "blockedBeforeNetwork": {},
+      "auditedBatches": 1,
+      "browserVersion": "158.0.8127.88"
+    },
+    {
+      "role": "reference",
+      "file": "runs/reference-visitor-39b4cc1f/result.json",
+      "start": "2026-11-28T07:25:15.565063+00:00",
+      "cases": 11,
+      "statusCounts": {
+        "pass": 10,
+        "fail": 1
+      },
+      "GETs": 294,
+      "apiForwarded": 0,
+      "blockedBeforeNetwork": {
+        "GET /api/assistant/config [fetch]": 7,
+        "POST /api/site-count [fetch]": 13
+      },
+      "auditedBatches": 4,
+      "browserVersion": "158.0.8127.88"
+    },
+    {
+      "role": "reference",
+      "file": "runs/reference-visitor-ca45ceb2/result.json",
+      "start": "2026-11-28T07:29:53.670443+00:00",
+      "cases": 1,
+      "statusCounts": {
+        "pass": 1
+      },
+      "GETs": 38,
+      "apiForwarded": 0,
+      "blockedBeforeNetwork": {
+        "GET /api/assistant/config [fetch]": 3,
+        "POST /api/site-count [fetch]": 2
+      },
+      "auditedBatches": 1,
+      "browserVersion": "158.0.8127.88"
+    },
+    {
+      "role": "reference",
+      "file": "runs/reference-visitor-38e15c42/result.json",
+      "start": "2026-11-28T07:34:16.177389+00:00",
+      "cases": 20,
+      "statusCounts": {
+        "pass": 19,
+        "fail": 1
+      },
+      "GETs": 524,
+      "apiForwarded": 0,
+      "blockedBeforeNetwork": {
+        "GET /api/assistant/config [fetch]": 2,
+        "POST /api/site-count [fetch]": 22,
+        "GET <foreign origin> [document]": 1
+      },
+      "auditedBatches": 7,
+      "browserVersion": "158.0.8127.88"
+    },
+    {
+      "role": "reference",
+      "file": "runs/reference-visitor-ab89ba58/result.json",
+      "start": "2026-11-28T07:40:47.077370+00:00",
+      "cases": 20,
+      "statusCounts": {
+        "fail": 2,
+        "pass": 18
+      },
+      "GETs": 649,
+      "apiForwarded": 0,
+      "blockedBeforeNetwork": {
+        "POST /api/site-count [fetch]": 26,
+        "GET /api/assistant/config [fetch]": 6
+      },
+      "auditedBatches": 7,
+      "browserVersion": "158.0.8127.88"
+    },
+    {
+      "role": "reference",
+      "file": "runs/reference-visitor-decf7b99/result.json",
+      "start": "2026-11-28T07:44:34.575831+00:00",
+      "cases": 2,
+      "statusCounts": {
+        "pass": 2
+      },
+      "GETs": 82,
+      "apiForwarded": 0,
+      "blockedBeforeNetwork": {
+        "POST /api/site-count [fetch]": 3
+      },
+      "auditedBatches": 1,
+      "browserVersion": "158.0.8127.88"
+    },
+    {
+      "role": "reference",
+      "file": "runs/reference-visitor-61f9f25e/result.json",
+      "start": "2026-11-28T07:47:13.384585+00:00",
+      "cases": 3,
+      "statusCounts": {
+        "fail": 1,
+        "pass": 2
+      },
+      "GETs": 123,
+      "apiForwarded": 0,
+      "blockedBeforeNetwork": {
+        "POST /api/site-count [fetch]": 5,
+        "GET /api/assistant/config [fetch]": 3
+      },
+      "auditedBatches": 1,
+      "browserVersion": "158.0.8127.88"
+    }
+  ],
+  "excludedRuns": [
+    {
+      "path": "runs/interim-visitor-2911b725/result.json",
+      "reason": "Browser lab lock still held; no browser launched"
+    },
+    {
+      "path": "runs/interim-visitor-45d579c8/result.json",
+      "reason": "Browser lab lock still held; no browser launched"
+    },
+    {
+      "path": "runs/reference-visitor-28051dba/result.json",
+      "reason": "Browser lab lock still held; no browser launched"
+    },
+    {
+      "path": "runs/reference-visitor-7f106a5c/result.json",
+      "reason": "out-of-scope socket endpoint in NetLog"
+    },
+    {
+      "path": "runs/reference-visitor-f30644eb/result.json",
+      "reason": "Browser lab lock still held; no browser launched"
+    }
+  ],
+  "latest": {
+    "interim": {
+      "hero": {
+        "case": "hero",
+        "status": "fail",
+        "receipt": "runs/interim-visitor-f555905b/result.json",
+        "checks": {
+          "first-visit-dialog-inert-focused": "fail",
+          "entry-releases-page": "fail",
+          "hero-lineY": "fail",
+          "hero-rot": "fail",
+          "hero-captionY": "fail",
+          "hero-underline": "fail",
+          "typewriter-new-complete-word": "fail",
+          "ambient-video-clock-advances": "fail"
+        },
+        "documents": [
+          "/"
+        ],
+        "pageErrors": []
+      },
+      "hover": {
+        "case": "hover",
+        "status": "fail",
+        "receipt": "runs/interim-visitor-f555905b/result.json",
+        "checks": {
+          "physics-cta-pointer-position": "fail",
+          "rolling-nav-glyph-translates": "fail",
+          "study-hover-magnetic-pixels": "fail",
+          "card-keyboard-focus-reveals": "fail"
+        },
+        "documents": [
+          "/"
+        ],
+        "pageErrors": []
+      },
+      "triggers": {
+        "case": "triggers",
+        "status": "fail",
+        "receipt": "runs/interim-visitor-f555905b/result.json",
+        "checks": {
+          "manifesto-scroll-scrub-and-reverse": "fail",
+          "reading-progress-tracks-scroll": "fail",
+          "intersection-reveal-translates-and-settles": "fail"
+        },
+        "documents": [
+          "/about/",
+          "/about/"
+        ],
+        "pageErrors": []
+      },
+      "sticky": {
+        "case": "sticky",
+        "status": "fail",
+        "receipt": "runs/interim-visitor-f555905b/result.json",
+        "checks": {
+          "sticky-enabled": "fail",
+          "sticky-branding-design": "fail",
+          "sticky-websites-ecommerce": "fail",
+          "sticky-apps-products": "fail",
+          "sticky-marketing-growth": "fail",
+          "sticky-animation-video": "fail",
+          "sticky-games-experiences": "fail",
+          "sticky-ai-automation": "fail",
+          "rail-keyboard-jump": "fail",
+          "physical-cta-click-opens-correct-service": "fail"
+        },
+        "documents": [
+          "/"
+        ],
+        "pageErrors": []
+      },
+      "studio-atlas": {
+        "case": "studio-atlas",
+        "status": "fail",
+        "receipt": "runs/interim-visitor-f555905b/result.json",
+        "checks": {
+          "viewport-engine-ready": "fail",
+          "canvas-render-and-pin-controls": "fail"
+        },
+        "documents": [
+          "/locations/"
+        ],
+        "pageErrors": []
+      },
+      "launcher": {
+        "case": "launcher",
+        "status": "fail",
+        "receipt": "runs/interim-visitor-f555905b/result.json",
+        "checks": {
+          "home-launcher-first-action": "fail",
+          "inner-launcher-first-action": "fail"
+        },
+        "documents": [
+          "/",
+          "/about/"
+        ],
+        "pageErrors": []
+      },
+      "letters": {
+        "case": "letters",
+        "status": "fail",
+        "receipt": "runs/interim-visitor-f555905b/result.json",
+        "checks": {
+          "scroll-activates-letter-roll": "fail"
+        },
+        "documents": [
+          "/about/"
+        ],
+        "pageErrors": []
+      },
+      "pricing": {
+        "case": "pricing",
+        "status": "pass",
+        "receipt": "runs/interim-visitor-f555905b/result.json",
+        "checks": {
+          "pricing-select-and-compare": "pass",
+          "selected-tier-reaches-contact": "pass"
+        },
+        "documents": [
+          "/pricing/",
+          "/contact/"
+        ],
+        "pageErrors": []
+      },
+      "services-index": {
+        "case": "services-index",
+        "status": "fail",
+        "receipt": "runs/interim-visitor-f555905b/result.json",
+        "checks": {},
+        "documents": [
+          "/services/"
+        ],
+        "pageErrors": []
+      },
+      "resources-article": {
+        "case": "resources-article",
+        "status": "fail",
+        "receipt": "runs/interim-visitor-f555905b/result.json",
+        "checks": {},
+        "documents": [
+          "/resources/"
+        ],
+        "pageErrors": []
+      },
+      "visual-390": {
+        "case": "visual-390",
+        "status": "pass",
+        "receipt": "runs/interim-visitor-eaf48971/result.json",
+        "checks": {
+          "diagnostic-images-captured-not-visual-parity": "pass"
+        },
+        "documents": [
+          "/",
+          "/about/"
+        ],
+        "pageErrors": []
+      },
+      "visual-768": {
+        "case": "visual-768",
+        "status": "pass",
+        "receipt": "runs/interim-visitor-eaf48971/result.json",
+        "checks": {
+          "diagnostic-images-captured-not-visual-parity": "pass"
+        },
+        "documents": [
+          "/",
+          "/about/"
+        ],
+        "pageErrors": []
+      },
+      "visual-1440": {
+        "case": "visual-1440",
+        "status": "pass",
+        "receipt": "runs/interim-visitor-eaf48971/result.json",
+        "checks": {
+          "diagnostic-images-captured-not-visual-parity": "pass"
+        },
+        "documents": [
+          "/",
+          "/about/"
+        ],
+        "pageErrors": []
+      }
+    },
+    "reference": {
+      "hero": {
+        "case": "hero",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+        "checks": {
+          "first-visit-dialog-inert-focused": "pass",
+          "entry-releases-page": "pass",
+          "hero-lineY": "pass",
+          "hero-rot": "pass",
+          "hero-captionY": "pass",
+          "hero-underline": "pass",
+          "typewriter-new-complete-word": "pass",
+          "ambient-video-clock-advances": "pass"
+        },
+        "documents": [
+          "/"
+        ],
+        "pageErrors": []
+      },
+      "hover": {
+        "case": "hover",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+        "checks": {
+          "physics-cta-pointer-position": "pass",
+          "rolling-nav-glyph-translates": "pass",
+          "study-hover-magnetic-pixels": "pass",
+          "card-keyboard-focus-reveals": "pass"
+        },
+        "documents": [
+          "/"
+        ],
+        "pageErrors": []
+      },
+      "triggers": {
+        "case": "triggers",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+        "checks": {
+          "manifesto-scroll-scrub-and-reverse": "pass",
+          "reading-progress-tracks-scroll": "pass",
+          "intersection-reveal-translates-and-settles": "pass"
+        },
+        "documents": [
+          "/about/",
+          "/about/"
+        ],
+        "pageErrors": []
+      },
+      "sticky": {
+        "case": "sticky",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+        "checks": {
+          "sticky-enabled": "pass",
+          "sticky-branding-design": "pass",
+          "sticky-websites-ecommerce": "pass",
+          "sticky-apps-products": "pass",
+          "sticky-marketing-growth": "pass",
+          "sticky-animation-video": "pass",
+          "sticky-games-experiences": "pass",
+          "sticky-ai-automation": "pass",
+          "rail-keyboard-jump": "pass",
+          "physical-cta-click-opens-correct-service": "pass"
+        },
+        "documents": [
+          "/",
+          "/services/apps-products/"
+        ],
+        "pageErrors": []
+      },
+      "brand": {
+        "case": "brand",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+        "checks": {
+          "three-logo-render-and-control": "pass"
+        },
+        "documents": [
+          "/about/"
+        ],
+        "pageErrors": []
+      },
+      "studio-atlas": {
+        "case": "studio-atlas",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+        "checks": {
+          "viewport-engine-ready": "pass",
+          "three-globe-draw-keyboard-and-drag": "pass",
+          "fabric-painted-pixels-change-with-city": "pass",
+          "map-physical-address-link": "pass"
+        },
+        "documents": [
+          "/locations/"
+        ],
+        "pageErrors": []
+      },
+      "world-atlas": {
+        "case": "world-atlas",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+        "checks": {
+          "viewport-engine-ready": "pass",
+          "three-globe-draw-keyboard-and-drag": "pass",
+          "city-directory-reset-restores-focus": "pass",
+          "fabric-painted-pixels-change-with-city": "pass"
+        },
+        "documents": [
+          "/service-areas/"
+        ],
+        "pageErrors": []
+      },
+      "no-webgl-atlas": {
+        "case": "no-webgl-atlas",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+        "checks": {
+          "viewport-engine-ready": "pass",
+          "explicit-globe-fallback": "pass",
+          "fabric-painted-pixels-change-with-city": "pass",
+          "map-physical-address-link": "pass"
+        },
+        "documents": [
+          "/locations/"
+        ],
+        "pageErrors": []
+      },
+      "reduced-mobile": {
+        "case": "reduced-mobile",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+        "checks": {
+          "reduced-motion-no-intro-no-sticky": "pass",
+          "seven-mobile-key-choices": "pass",
+          "user-enables-motion-under-os-reduce": "pass",
+          "footer-toggle-persists-and-syncs": "pass"
+        },
+        "documents": [
+          "/"
+        ],
+        "pageErrors": []
+      },
+      "launcher": {
+        "case": "launcher",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-61f9f25e/result.json",
+        "checks": {
+          "home-launcher-first-action": "pass",
+          "home-minimize-escape-return-focus": "pass",
+          "inner-launcher-first-action": "pass",
+          "inner-minimize-escape-return-focus": "pass"
+        },
+        "documents": [
+          "/",
+          "/about/"
+        ],
+        "pageErrors": []
+      },
+      "letters": {
+        "case": "letters",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-39b4cc1f/result.json",
+        "checks": {
+          "scroll-activates-letter-roll": "pass"
+        },
+        "documents": [
+          "/about/"
+        ],
+        "pageErrors": []
+      },
+      "ticker-signature-replay": {
+        "case": "ticker-signature-replay",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "two-ticker-lanes-move-oppositely": "pass",
+          "signature-draws-on-scroll": "pass",
+          "footer-film-playback": "pass",
+          "intro-focus-loop": "pass",
+          "footer-replay-escape-returns-focus": "pass"
+        },
+        "documents": [
+          "/"
+        ],
+        "pageErrors": []
+      },
+      "about-menu-process": {
+        "case": "about-menu-process",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "mobile-menu-first-action-escape": "pass",
+          "process-card-expands-geometry": "pass",
+          "menu-native-navigation": "pass"
+        },
+        "documents": [
+          "/about/",
+          "/locations/"
+        ],
+        "pageErrors": []
+      },
+      "services-index": {
+        "case": "services-index",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "service-index-manual-gallery": "pass",
+          "catalog-search-filter-empty": "pass"
+        },
+        "documents": [
+          "/services/"
+        ],
+        "pageErrors": []
+      },
+      "service-family": {
+        "case": "service-family",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "service-use-case-updates-copy": "pass",
+          "service-method-switch": "pass",
+          "specific-faq-open-closes-previous": "pass"
+        },
+        "documents": [
+          "/services/websites-ecommerce/"
+        ],
+        "pageErrors": []
+      },
+      "specialty-worksheet": {
+        "case": "specialty-worksheet",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "service-use-case-updates-copy": "pass",
+          "service-method-switch": "pass",
+          "specific-faq-open-closes-previous": "pass",
+          "live-worksheet-valid-invalid-add-remove": "pass"
+        },
+        "documents": [
+          "/services/workflow-automation/"
+        ],
+        "pageErrors": []
+      },
+      "offering-family": {
+        "case": "offering-family",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "scope-card-lifts-on-hover": "pass",
+          "offering-method-native-key-action": "pass",
+          "offering-scoped-directory": "pass",
+          "native-catalog-faq": "pass",
+          "website-redesign-downloads": "pass"
+        },
+        "documents": [
+          "/services/website-design/"
+        ],
+        "pageErrors": []
+      },
+      "game-brief": {
+        "case": "game-brief",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "footbridge-details-creates-disposes-native-player": "pass"
+        },
+        "documents": [
+          "/services/game-ui-ux/"
+        ],
+        "pageErrors": []
+      },
+      "pricing": {
+        "case": "pricing",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "pricing-select-and-compare": "pass",
+          "selected-tier-reaches-contact": "pass"
+        },
+        "documents": [
+          "/pricing/",
+          "/contact/"
+        ],
+        "pageErrors": []
+      },
+      "contact": {
+        "case": "contact",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "contact-package-and-city-reselection": "pass",
+          "contact-faq-keyboard-switch": "pass",
+          "privacy-checkbox-starts-unchecked": "pass"
+        },
+        "documents": [
+          "/contact/"
+        ],
+        "pageErrors": []
+      },
+      "portfolio": {
+        "case": "portfolio",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "portfolio-filter-live-count": "pass",
+          "portfolio-tilt-and-pixel-arm": "pass"
+        },
+        "documents": [
+          "/portfolio/"
+        ],
+        "pageErrors": []
+      },
+      "case-index": {
+        "case": "case-index",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "case-index-key-focus-arms-pixels": "pass",
+          "case-index-real-target": "pass"
+        },
+        "documents": [
+          "/case-studies/",
+          "/case-studies/tesla-cybertruck/"
+        ],
+        "pageErrors": []
+      },
+      "case-media": {
+        "case": "case-media",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "cdrc-image-live-opt-in-local-walkthrough": "pass",
+          "hd-plays-and-4k-selected": "pass"
+        },
+        "documents": [
+          "/case-studies/cdrc/"
+        ],
+        "pageErrors": []
+      },
+      "case-film-gate": {
+        "case": "case-film-gate",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "explicit-film-embed-init-close-no-provider-traffic": "pass"
+        },
+        "documents": [
+          "/case-studies/animation-philips/"
+        ],
+        "pageErrors": []
+      },
+      "case-workflows": {
+        "case": "case-workflows",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "/case-studies/whatsapp-workflow/-stage-and-replay": "pass",
+          "/case-studies/email-outreach/-stage-and-replay": "pass"
+        },
+        "documents": [
+          "/case-studies/whatsapp-workflow/",
+          "/case-studies/email-outreach/"
+        ],
+        "pageErrors": []
+      },
+      "case-concept": {
+        "case": "case-concept",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-decf7b99/result.json",
+        "checks": {
+          "concept-wordmark-opacity-reveals-on-entry": "pass",
+          "concept-film-in-view-advances": "pass"
+        },
+        "documents": [
+          "/case-studies/vora/"
+        ],
+        "pageErrors": []
+      },
+      "markets": {
+        "case": "markets",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "vancouver-project-preview-arms-pixels": "pass",
+          "vancouver-market-brief-native-scope": "pass",
+          "toronto-project-preview-arms-pixels": "pass",
+          "toronto-market-brief-native-scope": "pass",
+          "toronto-reconciliation-inline-player-on-first-gesture": "pass"
+        },
+        "documents": [
+          "/service-areas/vancouver/",
+          "/service-areas/toronto/"
+        ],
+        "pageErrors": []
+      },
+      "legal": {
+        "case": "legal",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "terms-toc-moves-to-real-section": "pass",
+          "analytics-control-persists": "pass",
+          "count-setting-is-reversible": "pass"
+        },
+        "documents": [
+          "/privacy-policy/",
+          "/terms-and-conditions/",
+          "/privacy-policy/"
+        ],
+        "pageErrors": []
+      },
+      "resources-article": {
+        "case": "resources-article",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "resources-directory-animated-title-and-article-nav": "pass",
+          "editorial-article-reading-progress-and-new-xlsx": "pass"
+        },
+        "documents": [
+          "/resources/",
+          "/resources/sports-club-website-redesign/"
+        ],
+        "pageErrors": []
+      },
+      "location-ticker": {
+        "case": "location-ticker",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "location-ticker-gsap-scrub": "pass"
+        },
+        "documents": [
+          "/locations/"
+        ],
+        "pageErrors": []
+      },
+      "not-found": {
+        "case": "not-found",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-38e15c42/result.json",
+        "checks": {
+          "real-404-animated-heading-and-recovery": "pass"
+        },
+        "documents": [
+          "/visitor-qa-not-a-real-page/",
+          "/services/"
+        ],
+        "pageErrors": []
+      },
+      "case-cover-gallery": {
+        "case": "case-cover-gallery",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-61f9f25e/result.json",
+        "checks": {
+          "/case-studies/pulse/-source-preserved-or-parallax": "pass",
+          "narrative-next-case-key-focus": "pass",
+          "/case-studies/boddle/-source-preserved-or-parallax": "pass",
+          "completed-gallery-native-game-brief-link": "pass"
+        },
+        "documents": [
+          "/case-studies/pulse/",
+          "/case-studies/relay/",
+          "/case-studies/boddle/",
+          "/services/game-ui-ux/"
+        ],
+        "pageErrors": []
+      },
+      "specialty-cover-films": {
+        "case": "specialty-cover-films",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "/services/motion-graphics/-compact-ambient-films-respond": "pass",
+          "/services/motion-graphics/-motion-collection-key-focus": "pass",
+          "/services/3d-product-animation/-compact-ambient-films-respond": "pass",
+          "/services/3d-product-animation/-motion-collection-key-focus": "pass"
+        },
+        "documents": [
+          "/services/motion-graphics/",
+          "/services/3d-product-animation/"
+        ],
+        "pageErrors": []
+      },
+      "market-offering-first-link": {
+        "case": "market-offering-first-link",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "actual-offering-link-carries-inbound-market-after-settle": "pass",
+          "actual-settled-pricing-destination-market": "pass"
+        },
+        "documents": [
+          "/service-areas/toronto/",
+          "/services/website-design/",
+          "/pricing/"
+        ],
+        "pageErrors": []
+      },
+      "visual-390": {
+        "case": "visual-390",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "diagnostic-images-captured-not-visual-parity": "pass"
+        },
+        "documents": [
+          "/",
+          "/about/"
+        ],
+        "pageErrors": []
+      },
+      "visual-768": {
+        "case": "visual-768",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "diagnostic-images-captured-not-visual-parity": "pass"
+        },
+        "documents": [
+          "/",
+          "/about/"
+        ],
+        "pageErrors": []
+      },
+      "visual-1440": {
+        "case": "visual-1440",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "diagnostic-images-captured-not-visual-parity": "pass"
+        },
+        "documents": [
+          "/",
+          "/about/"
+        ],
+        "pageErrors": []
+      },
+      "path:/resources/regional-launch-checklist/": {
+        "case": "path:/resources/regional-launch-checklist/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "article-reading-progress-and-published-downloads": "pass",
+          "article-native-breadcrumb": "pass"
+        },
+        "documents": [
+          "/resources/regional-launch-checklist/",
+          "/resources/"
+        ],
+        "pageErrors": []
+      },
+      "path:/resources/game-hud-handoff/": {
+        "case": "path:/resources/game-hud-handoff/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "article-reading-progress-and-published-downloads": "pass",
+          "article-native-breadcrumb": "pass"
+        },
+        "documents": [
+          "/resources/game-hud-handoff/",
+          "/resources/"
+        ],
+        "pageErrors": []
+      },
+      "path:/resources/gtm-engineering-sales-sequences/": {
+        "case": "path:/resources/gtm-engineering-sales-sequences/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "article-reading-progress-and-published-downloads": "pass",
+          "article-native-breadcrumb": "pass"
+        },
+        "documents": [
+          "/resources/gtm-engineering-sales-sequences/",
+          "/resources/"
+        ],
+        "pageErrors": []
+      },
+      "path:/resources/website-redesign-handover/": {
+        "case": "path:/resources/website-redesign-handover/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "article-reading-progress-and-published-downloads": "pass",
+          "article-native-breadcrumb": "pass"
+        },
+        "documents": [
+          "/resources/website-redesign-handover/",
+          "/resources/"
+        ],
+        "pageErrors": []
+      },
+      "path:/resources/tourism-website-redesign/": {
+        "case": "path:/resources/tourism-website-redesign/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "article-reading-progress-and-published-downloads": "pass",
+          "article-native-breadcrumb": "pass"
+        },
+        "documents": [
+          "/resources/tourism-website-redesign/",
+          "/resources/"
+        ],
+        "pageErrors": []
+      },
+      "path:/resources/sports-club-website-redesign/": {
+        "case": "path:/resources/sports-club-website-redesign/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "article-reading-progress-and-published-downloads": "pass",
+          "article-native-breadcrumb": "pass"
+        },
+        "documents": [
+          "/resources/sports-club-website-redesign/",
+          "/resources/"
+        ],
+        "pageErrors": []
+      },
+      "path:/resources/website-enquiry-handoff/": {
+        "case": "path:/resources/website-enquiry-handoff/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "article-reading-progress-and-published-downloads": "pass",
+          "article-native-breadcrumb": "pass"
+        },
+        "documents": [
+          "/resources/website-enquiry-handoff/",
+          "/resources/"
+        ],
+        "pageErrors": []
+      },
+      "path:/resources/choose-first-workflow-automation/": {
+        "case": "path:/resources/choose-first-workflow-automation/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "article-reading-progress-and-published-downloads": "pass",
+          "article-native-breadcrumb": "pass"
+        },
+        "documents": [
+          "/resources/choose-first-workflow-automation/",
+          "/resources/"
+        ],
+        "pageErrors": []
+      },
+      "path:/resources/animated-explainer-brief/": {
+        "case": "path:/resources/animated-explainer-brief/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "article-reading-progress-and-published-downloads": "pass",
+          "article-native-breadcrumb": "pass"
+        },
+        "documents": [
+          "/resources/animated-explainer-brief/",
+          "/resources/"
+        ],
+        "pageErrors": []
+      },
+      "path:/services/brand-identity/": {
+        "case": "path:/services/brand-identity/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "method-selects-one-real-description": "pass",
+          "directory-restores-offerings": "pass"
+        },
+        "documents": [
+          "/services/brand-identity/"
+        ],
+        "pageErrors": []
+      },
+      "path:/case-studies/forme/": {
+        "case": "path:/case-studies/forme/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "case-focused-preview-and-live-link": "pass"
+        },
+        "documents": [
+          "/case-studies/forme/",
+          "/case-studies/play-shift/"
+        ],
+        "pageErrors": []
+      },
+      "path:/services/animation-video/": {
+        "case": "path:/services/animation-video/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "method-selects-one-real-description": "pass",
+          "use-case-content-follows-key": "pass"
+        },
+        "documents": [
+          "/services/animation-video/"
+        ],
+        "pageErrors": []
+      },
+      "path:/service-areas/austin/": {
+        "case": "path:/service-areas/austin/",
+        "status": "pass",
+        "receipt": "runs/reference-visitor-ab89ba58/result.json",
+        "checks": {
+          "city-focus-disclosure-and-attributed-link": "pass"
+        },
+        "documents": [
+          "/service-areas/austin/"
+        ],
+        "pageErrors": []
+      },
+      "no-webgl-brand": {
+        "case": "no-webgl-brand",
+        "status": "fail",
+        "receipt": "runs/reference-visitor-61f9f25e/result.json",
+        "checks": {
+          "three-scene-unavailable-visible-logo-fallback-only": "pass",
+          "no-unexpected-console-errors": "fail"
+        },
+        "documents": [
+          "/about/"
+        ],
+        "pageErrors": []
+      }
+    }
+  }
+}
