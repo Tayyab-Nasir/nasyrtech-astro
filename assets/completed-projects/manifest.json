@@ -1,0 +1,178 @@
+[
+  {
+    "name": "cybertruck",
+    "source": "https://tesla-3d.framer.website/",
+    "origin": "Actual live website screenshot, including the rendered 3D vehicle and interface.",
+    "original": "assets/completed-projects/cybertruck.jpg",
+    "sourceWidth": 1265,
+    "sourceHeight": 712,
+    "captured": "2026-10-06",
+    "delivery": "Responsive WebP resized only at or below the actual source width; no upscale or generated replacement.",
+    "widths": [
+      640,
+      1265
+    ],
+    "outputs": [
+      "public/images/projects/cybertruck-640.webp",
+      "public/images/projects/cybertruck-1265.webp"
+    ]
+  },
+  {
+    "name": "cybertruck-scroll",
+    "source": "https://tesla-3d.framer.website/",
+    "origin": "Actual live website screenshot of the scroll-driven 3D vehicle scene.",
+    "original": "assets/completed-projects/cybertruck-scroll.jpg",
+    "sourceWidth": 1265,
+    "sourceHeight": 712,
+    "captured": "2026-10-06",
+    "delivery": "Responsive WebP resized only at or below the actual source width; no upscale or generated replacement.",
+    "widths": [
+      640,
+      1265
+    ],
+    "outputs": [
+      "public/images/projects/cybertruck-scroll-640.webp",
+      "public/images/projects/cybertruck-scroll-1265.webp"
+    ]
+  },
+  {
+    "name": "cybertruck-detail",
+    "url": "https://framerusercontent.com/images/zjzoZr2B5RUxl2GgShgazzRvyT8.webp?width=2752&height=1536",
+    "source": "https://tesla-3d.framer.website/",
+    "origin": "Vehicle imagery used in the completed independent Cybertruck showcase. Tesla imagery does not imply a Tesla commission.",
+    "original": "assets/completed-projects/cybertruck-detail.webp",
+    "sourceWidth": 2752,
+    "sourceHeight": 1536,
+    "captured": "2026-10-06",
+    "delivery": "Responsive WebP resized only at or below the actual source width; no upscale or generated replacement.",
+    "widths": [
+      640,
+      1440,
+      2560,
+      2752
+    ],
+    "outputs": [
+      "public/images/projects/cybertruck-detail-640.webp",
+      "public/images/projects/cybertruck-detail-1440.webp",
+      "public/images/projects/cybertruck-detail-2560.webp",
+      "public/images/projects/cybertruck-detail-2752.webp"
+    ]
+  },
+  {
+    "name": "cdrc",
+    "source": "https://cdrc-design-studio.netlify.app/",
+    "origin": "Actual CDRC homepage screenshot with the live identity and editorial hero.",
+    "original": "assets/completed-projects/cdrc.jpg",
+    "sourceWidth": 1265,
+    "sourceHeight": 712,
+    "captured": "2026-10-06",
+    "delivery": "Responsive WebP resized only at or below the actual source width; no upscale or generated replacement.",
+    "widths": [
+      640,
+      1265
+    ],
+    "outputs": [
+      "public/images/projects/cdrc-640.webp",
+      "public/images/projects/cdrc-1265.webp"
+    ]
+  },
+  {
+    "name": "cdrc-work",
+    "source": "https://cdrc-design-studio.netlify.app/",
+    "origin": "Actual CDRC selected-projects website screenshot. Architectural work belongs to the CDRC portfolio.",
+    "original": "assets/completed-projects/cdrc-work.jpg",
+    "sourceWidth": 1265,
+    "sourceHeight": 712,
+    "captured": "2026-10-06",
+    "delivery": "Responsive WebP resized only at or below the actual source width; no upscale or generated replacement.",
+    "widths": [
+      640,
+      1265
+    ],
+    "outputs": [
+      "public/images/projects/cdrc-work-640.webp",
+      "public/images/projects/cdrc-work-1265.webp"
+    ]
+  },
+  {
+    "name": "cdrc-identity",
+    "url": "https://cdrc-design-studio.netlify.app/images/logo.png",
+    "source": "https://cdrc-design-studio.netlify.app/",
+    "origin": "Existing CDRC identity artwork used in the completed branding and website presentation.",
+    "original": "assets/completed-projects/cdrc-identity.png",
+    "sourceWidth": 400,
+    "sourceHeight": 188,
+    "captured": "2026-10-06",
+    "delivery": "Responsive WebP resized only at or below the actual source width; no upscale or generated replacement.",
+    "widths": [
+      400
+    ],
+    "outputs": [
+      "public/images/projects/cdrc-identity-400.webp"
+    ]
+  },
+  {
+    "name": "cdrc-interior",
+    "url": "https://cdrc-design-studio.netlify.app/images/pic7.jpg",
+    "source": "https://cdrc-design-studio.netlify.app/",
+    "origin": "Architecture/interior photograph presented on the CDRC website; not a NasyrTech architectural project.",
+    "original": "assets/completed-projects/cdrc-interior.jpg",
+    "sourceWidth": 1500,
+    "sourceHeight": 1000,
+    "captured": "2026-10-06",
+    "delivery": "Responsive WebP resized only at or below the actual source width; no upscale or generated replacement.",
+    "widths": [
+      640,
+      1440,
+      1500
+    ],
+    "outputs": [
+      "public/images/projects/cdrc-interior-640.webp",
+      "public/images/projects/cdrc-interior-1440.webp",
+      "public/images/projects/cdrc-interior-1500.webp"
+    ]
+  },
+  {
+    "name": "cdrc-film",
+    "url": "https://cdrc-design-studio.netlify.app/images/cdrc-interior-stock-poster.jpg",
+    "source": "https://cdrc-design-studio.netlify.app/",
+    "origin": "Poster from the actual CDRC website film, combining supplied architecture footage and CDRC logo animation.",
+    "original": "assets/completed-projects/cdrc-film.jpg",
+    "sourceWidth": 3840,
+    "sourceHeight": 2160,
+    "captured": "2026-10-06",
+    "delivery": "Responsive WebP resized only at or below the actual source width; no upscale or generated replacement.",
+    "widths": [
+      640,
+      1440,
+      2560,
+      3840
+    ],
+    "outputs": [
+      "public/images/projects/cdrc-film-640.webp",
+      "public/images/projects/cdrc-film-1440.webp",
+      "public/images/projects/cdrc-film-2560.webp",
+      "public/images/projects/cdrc-film-3840.webp"
+    ]
+  },
+  {
+    "name": "cybertruck-film",
+    "source": "https://framerusercontent.com/assets/UnwwwuGXuGo2LLjTkNNwyzkRT0.mp4",
+    "origin": "Frame from the native 1080p vehicle footage used on the completed Cybertruck website.",
+    "original": "assets/completed-projects/cybertruck-film.jpg",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "captured": "2026-10-06",
+    "delivery": "Responsive WebP resized only at or below the actual source width; no upscale or generated replacement.",
+    "widths": [
+      640,
+      1440,
+      1920
+    ],
+    "outputs": [
+      "public/images/projects/cybertruck-film-640.webp",
+      "public/images/projects/cybertruck-film-1440.webp",
+      "public/images/projects/cybertruck-film-1920.webp"
+    ]
+  }
+]

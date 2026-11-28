@@ -1,0 +1,66 @@
+/* Sculpt the supplied mark itself; no bounding frame or decorative wire box. */
+.brand-object{position:relative;flex-shrink:0;max-width:100%}
+.brand-object.is-lockup{width:420px}
+.brand-object.is-symbol{width:168px;margin-bottom:24px}
+.brand-object-control{position:relative;display:block;width:100%;height:210px;padding:0;border:0;background:transparent;color:var(--accent);cursor:grab;touch-action:pan-y;isolation:isolate}
+.is-symbol .brand-object-control{height:158px}
+.brand-object-control:active{cursor:grabbing}
+.brand-object-control:disabled{cursor:default}
+.brand-object-control:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:18px}
+.brand-object-canvas{position:absolute;inset:0;pointer-events:none}
+.brand-object-canvas>div{width:100%;height:100%}
+.brand-object-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:1;transition:opacity .18s}
+.brand-object-control[data-ready="true"] .brand-object-fallback{opacity:0}
+.brand-object-fallback .brand-logo{gap:16px}
+.brand-object-fallback .brand-symbol{width:74px;height:74px}
+.brand-object-fallback .brand-lettering{width:270px;height:auto}
+.is-symbol .brand-object-fallback .brand-symbol-only{width:116px;height:116px}
+.is-symbol .brand-object-fallback .brand-symbol{width:100%;height:100%}
+.brand-object-shadow{position:absolute;width:70%;height:16%;left:15%;bottom:10%;border-radius:50%;background:radial-gradient(ellipse,#2447ff20,transparent 70%);filter:blur(8px);pointer-events:none}
+.brand-object-hint{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;line-height:1.5;color:var(--muted);margin-top:3px}
+.brand-tap-hint{display:none}
+.brand-signature .brand-object{margin-right:auto}
+.brand-signature p{max-width:18ch}
+.brand-signature>a{flex-shrink:0;min-height:44px}
+
+/* The pinned image fills the remaining viewport after the active copy is measured. */
+.services .service-gallery{height:clamp(600px,62svh,760px)}
+.is-scroll-sequence .service-gallery{height:var(--service-gallery-height,clamp(280px,48svh,620px))}
+.services{padding-bottom:64px}
+
+/* An asymmetric, image-led service index, with the complete catalog in each panel. */
+.offering-directory:has(.service-bento-grid) .section-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:46px}
+.offering-directory:has(.service-bento-grid) .section-intro p{font-size:16px;line-height:1.65;margin:0;max-width:350px}
+.service-bento-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;gap:28px}
+.service-bento-card{grid-column:span 6;border:1px solid var(--line);min-width:0;overflow:hidden;background:var(--paper)}
+.bento-family-0,.bento-family-3,.bento-family-5{grid-column:span 7}
+.bento-family-1,.bento-family-2,.bento-family-4{grid-column:span 5}
+.bento-family-6{grid-column:1/-1}
+.service-bento-art{position:relative;display:block;height:clamp(230px,22vw,340px);overflow:hidden;background:var(--night);isolation:isolate}
+.service-bento-art>img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.015);transition:transform 1s var(--ease)}
+.service-bento-number{position:absolute;top:22px;left:24px;color:white;font-size:11px;letter-spacing:.04em;padding:8px 10px;background:#0c122a99;backdrop-filter:blur(12px)}
+.service-bento-icon{position:absolute;right:24px;bottom:20px;display:grid;place-items:center;width:58px;height:58px;color:white;border:1px solid #ffffff80;border-radius:50%;background:#0c122a55;backdrop-filter:blur(16px);transition:transform .6s var(--ease)}
+.service-bento-content{padding:28px 28px 20px}
+.service-bento-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.service-bento-heading h3{font-size:clamp(28px,2.7vw,40px);font-weight:500;letter-spacing:-.035em;line-height:1.12;margin:0}
+.service-bento-overview{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:50%;color:var(--accent);transition:background .2s,color .2s,transform .3s}
+.service-bento-content>p{font-size:15px;line-height:1.65;color:var(--muted);margin:14px 0 26px}
+.service-bento-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.service-bento-link{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 14px;border:1px solid var(--line);font-size:13px;line-height:1.45;transition:background .2s,border-color .2s,color .2s}
+.service-bento-link>.word-group{min-width:0}
+.service-bento-link>svg{flex:none;color:var(--accent);transition:transform .3s var(--ease)}
+.service-bento-link:focus-visible,.service-bento-link:hover{background:#2447ff08;border-color:#2447ff66;color:var(--accent-control)}
+.service-bento-link:focus-visible>svg,.service-bento-link:hover>svg{transform:translate(2px,-2px)}
+.service-bento-count{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.service-bento-count>span{font-size:20px;color:var(--accent)}
+.bento-family-6{display:grid;grid-template-columns:.85fr 1.15fr}
+.bento-family-6 .service-bento-art{height:100%;min-height:440px}
+.bento-family-6 .service-bento-content{padding:32px}
+@media(hover:hover){.service-bento-art:hover>img{transform:scale(1.06)}.service-bento-art:hover .service-bento-icon{transform:rotate(45deg)}.service-bento-overview:hover{background:var(--accent);color:white;transform:rotate(45deg)}}
+@media(max-width:1100px){.service-bento-grid{gap:20px}.service-bento-card{grid-column:span 6}.bento-family-6{grid-column:1/-1}.service-bento-content{padding:23px}.service-bento-link{font-size:12px;padding:11px;gap:8px}.brand-signature{gap:25px}.brand-object.is-lockup{width:370px}.brand-object-fallback .brand-lettering{width:240px}}
+@media(max-width:999px){.services .service-gallery{height:clamp(280px,46vw,440px)}.services{padding-bottom:48px}.offering-directory:has(.service-bento-grid) .section-intro{align-items:flex-start;flex-direction:column;gap:24px}.bento-family-6{display:block}.bento-family-6 .service-bento-art{min-height:0;height:300px}.bento-family-6 .service-bento-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.service-bento-grid{grid-template-columns:minmax(0,1fr);gap:26px}.service-bento-card{grid-column:1/-1}.service-bento-art{height:clamp(240px,52vw,350px)}.bento-family-6 .service-bento-art{height:clamp(240px,52vw,350px)}.service-bento-heading h3{font-size:30px}.service-bento-content,.bento-family-6 .service-bento-content{padding:24px 20px 20px}.service-bento-link{font-size:13px;min-height:60px}.bento-family-6 .service-bento-links{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-object.is-lockup{width:min(420px,100%)}.brand-object-control{height:200px}.brand-signature p{max-width:none}.brand-signature .brand-object{margin-right:0}}
+@media(max-width:430px){.service-bento-links,.bento-family-6 .service-bento-links{grid-template-columns:1fr}.service-bento-link{min-height:52px;font-size:14px;padding:12px 14px}.brand-object-fallback .brand-lettering{width:220px}.brand-object-fallback .brand-symbol{width:60px;height:60px}.brand-object-fallback .brand-logo{gap:12px}.brand-object.is-symbol{width:150px}.is-symbol .brand-object-control{height:145px}.brand-object-hint{font-size:10px}}
+@media(hover:none){.brand-drag-hint{display:none}.brand-tap-hint{display:inline}}
+[data-motion="off"] .service-bento-art>img,[data-motion="off"] .service-bento-icon,[data-motion="off"] .service-bento-overview,[data-motion="off"] .service-bento-link>svg{transform:none!important;transition:none}
+@media(prefers-reduced-motion:reduce){.service-bento-art>img,.service-bento-icon,.service-bento-overview,.service-bento-link>svg{transform:none!important;transition:none}.brand-object-fallback{transition:none}}

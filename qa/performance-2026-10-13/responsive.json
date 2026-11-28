@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "service": "branding-design",
+      "bottom": 693.7750358581543,
+      "fits": true
+    },
+    {
+      "service": "websites-ecommerce",
+      "bottom": 717.5000114440918,
+      "fits": true
+    },
+    {
+      "service": "apps-products",
+      "bottom": 719.7999992370605,
+      "fits": true
+    },
+    {
+      "service": "marketing-growth",
+      "bottom": 703.7999992370605,
+      "fits": true
+    },
+    {
+      "service": "animation-video",
+      "bottom": 703.7999992370605,
+      "fits": true
+    },
+    {
+      "service": "games-experiences",
+      "bottom": 673.7999992370605,
+      "fits": true
+    },
+    {
+      "service": "ai-automation",
+      "bottom": 703.7999992370605,
+      "fits": true
+    }
+  ],
+  "saver": {
+    "videoSource": null,
+    "poster": true,
+    "videoRequests": 0
+  }
+}

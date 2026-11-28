@@ -1,0 +1,65 @@
+[
+  {
+    "file": "cdrc-homepage-walkthrough.mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": "24/1",
+    "duration": "17.500000",
+    "bytes": 1771314,
+    "decode": "passed"
+  },
+  {
+    "file": "cybertruck-homepage-walkthrough.mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": "24/1",
+    "duration": "23.250000",
+    "bytes": 2416940,
+    "decode": "passed"
+  },
+  {
+    "file": "email-outreach-hd.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "duration": "15.000000",
+    "bytes": 2224424,
+    "decode": "passed"
+  },
+  {
+    "file": "fastestvpn-homepage-walkthrough.mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": "24/1",
+    "duration": "17.750000",
+    "bytes": 2254433,
+    "decode": "passed"
+  },
+  {
+    "file": "whatsapp-workflow-4k.mp4",
+    "width": 3840,
+    "height": 2160,
+    "fps": "30/1",
+    "duration": "15.000000",
+    "bytes": 1301191,
+    "decode": "passed"
+  },
+  {
+    "file": "whatsapp-workflow-hd.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "duration": "15.000000",
+    "bytes": 644952,
+    "decode": "passed"
+  },
+  {
+    "file": "zoox-homepage-walkthrough.mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": "24/1",
+    "duration": "13.250000",
+    "bytes": 1540555,
+    "decode": "passed"
+  }
+]

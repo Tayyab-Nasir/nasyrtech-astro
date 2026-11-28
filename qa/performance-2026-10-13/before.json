@@ -1,0 +1,42 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "cpuThrottle": 4,
+  "cacheDisabled": true,
+  "introExcluded": true,
+  "navigation": [
+    {
+      "ttfb": 238.5,
+      "dcl": 4471.900000095367
+    }
+  ],
+  "longTasks": [
+    1020,
+    367,
+    1119,
+    121,
+    191,
+    94,
+    50,
+    66,
+    69
+  ],
+  "longTaskTotal": 3097,
+  "cls": 0,
+  "shifts": [],
+  "firstH1Preserved": false,
+  "domNodes": 5562,
+  "pixelCells": 1056,
+  "video": {
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260428_193507_4286c423-2fd9-4efd-92bd-91a939453fc1.mp4",
+    "width": 3828
+  },
+  "resourceBytes": 1696260,
+  "scriptBytes": 849092,
+  "overflow": false,
+  "menuResponseMs": 1219,
+  "transferredBytes": 11526242,
+  "failures": []
+}

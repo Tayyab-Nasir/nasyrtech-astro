@@ -1,0 +1,1 @@
+ALTER TABLE `assistant_notifications` ADD `kind` text DEFAULT 'meeting' NOT NULL;

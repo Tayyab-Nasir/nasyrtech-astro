@@ -1,0 +1,46 @@
+REGIONAL LAUNCH BRIEF
+
+Duplicate the market section for every launch market. Fill in the primary journey first. Use sample data when testing.
+
+Project:
+Launch date and time zone:
+Launch decision owner:
+Primary buyer action:
+What must happen after that action:
+
+MARKET
+Country or service region:
+Audience and language:
+Product or service availability:
+Price, currency or quotation process:
+Primary claim and proof source:
+Approved restrictions or exclusions:
+Page URL and alternate versions:
+Campaign placement and destination URL:
+Demo scene that supports the claim:
+Captions, transcript and language reviewer:
+Primary action and destination:
+Receiving owner:
+Fallback owner or route:
+What counts as a qualified enquiry:
+Who approves the local offer:
+Who approves the local copy and demo:
+
+BEFORE LAUNCH
+[ ] Campaign preview opens the intended URL on mobile.
+[ ] Page and demo describe the same offer and supported claims.
+[ ] Visitor can choose a different language or market if needed.
+[ ] Search metadata and variant links reflect the published pages.
+[ ] A marked test reached the correct owner, or completed the configured test checkout or onboarding path.
+[ ] The owner confirmed the next step.
+[ ] Reporting records source and market where available and counts qualified enquiries separately.
+[ ] Owner approved the launch.
+
+AFTER LAUNCH
+Review date:
+Search impressions and clicks:
+Campaign visits:
+Qualified enquiries:
+Most common blocker:
+Action, owner and date:
+

@@ -1,0 +1,1 @@
+ALTER TABLE `assistant_leads` ADD `preferred_at` integer;

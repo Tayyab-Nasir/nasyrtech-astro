@@ -1,0 +1,63 @@
+Toronto finance software explainer
+Editable production brief
+
+Start with one decision a viewer needs to understand. Replace the sample with
+fictional figures and your product's approved terms.
+
+Audience and use
+Who will watch? ________________________________________________
+What should they understand or do after watching? _______________
+Where will it play (product demo, landing page, sales deck)? ____
+Aspect ratio, languages and accessible formats needed: __________
+
+Scene 1 — Show the two records
+In the four-second example, the ledger shows CAD 1,250 and the bank shows
+CAD 1,215. Use the same fictional transaction reference in both records.
+Your currency, amounts, transaction date and reference: _________
+Approved labels for the two records: ____________________________
+
+Scene 2 — Reveal the difference
+At about 1.2 seconds, a short tone accompanies the CAD 35 difference.
+The cause is unknown. Keep the exception open while it is investigated.
+Your calculation and on-screen status: __________________________
+Caption or visual cue that conveys the change without sound: _____
+
+Scene 3 — Plan what the reviewer does next
+This is the proposed continuation. The four-second film ends at the
+difference. For this sample, the reconciliation analyst matches the
+reference and date on the remittance advice to the bank statement
+and ledger entry. The finance controller can clear the exception once
+the evidence accounts for the full CAD 35.
+Source document or screen the reviewer opens: ____________________
+Reference, date or line item they compare: _______________________
+Who reviews and who has authority to clear the exception? ________
+What evidence permits clearance? What happens if it is missing? __
+
+Production handoff
+Provide fictional or redacted screens and approved sample amounts.
+List the labels, pronunciation and accessibility cues to preserve.
+Name the person who checks the workflow and signs off the storyboard.
+Screens supplied: _______________________________________________
+Product reviewer and script approver: ____________________________
+Delivery format, intended duration and viewer's next step: _______
+
+Toronto buyer guide (canonical page)
+https://www.nasyrtech.com/service-areas/toronto/
+Worked example and film
+https://www.nasyrtech.com/service-areas/toronto/#reconciliation-example
+Toronto animation section
+https://www.nasyrtech.com/service-areas/toronto/#animation
+Animated explainer service for a Toronto project
+https://www.nasyrtech.com/services/animated-explainer-videos/?market=toronto
+Compare animation packages for this service
+https://www.nasyrtech.com/pricing/?category=animation-video&service=animated-explainer-videos&market=toronto#packages
+Send an enquiry with Toronto and the animation service selected
+https://www.nasyrtech.com/contact/?service=animation-video&offering=animated-explainer-videos&market=toronto#project-brief
+
+Image credit
+The film and poster use a crop of Toronto Skyline from Snake Island,
+September 11 2026 (01), by Dillan Payne.
+https://commons.wikimedia.org/wiki/File:Toronto_Skyline_from_Snake_Island,_September_11_2026_(01).jpg
+The cropped photograph retains the CC BY-SA 4.0 license.
+https://creativecommons.org/licenses/by-sa/4.0/
+The NasyrTech name and logo are separate trademarks.

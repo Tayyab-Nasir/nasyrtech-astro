@@ -1,0 +1,27 @@
+.counts-settings {
+  color: var(--ink, #171717);
+  font-family: inherit;
+  line-height: 1.45;
+}
+.counts-settings strong { font-weight: 650; font-size: 1rem; }
+.counts-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.counts-actions button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #9499a8;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  background: #fff;
+  color: #121a32;
+  cursor: pointer;
+}
+.counts-actions button:hover, .counts-actions button:focus-visible, .counts-actions button[aria-pressed="true"] {
+  border-color: #2038ce;
+  color: #1529ad;
+  background: #eef0ff;
+}
+.counts-actions button:focus-visible { outline: 2px solid #2447ff; outline-offset: 3px; }
+.counts-settings p { margin: 0 0 10px; }
+.legal-body .counts-settings { margin-block: 1.35rem; border-inline-start: 2px solid var(--accent); padding-inline-start: 1rem; }
+.legal-body .counts-settings p { margin-bottom: .65rem; }

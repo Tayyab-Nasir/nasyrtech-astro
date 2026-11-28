@@ -1,0 +1,16 @@
+/* Compositor text rolls: no per-letter JavaScript animation subscriptions. */
+.roll-glyph{transition:transform .65s cubic-bezier(.22,1,.36,1);transform:translateY(0)}
+.animated-words[data-rolled="true"] .roll-glyph,.roll-link:hover .roll-glyph,.roll-link:focus-visible .roll-glyph{transform:translateY(-50%)}
+[data-motion="off"] .roll-glyph{transform:none!important;transition:none!important}
+.pixel-effect:not(.is-armed) .pixel-reveal i{opacity:0!important;transform:scale(.15)!important}
+.project-parallax img{will-change:auto}
+.creative-ticker[data-active="false"] .ticker-track{animation-play-state:paused}
+.ambient-film{position:relative;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.ambient-film>img,.ambient-film>video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:inherit}
+.ambient-film>video{opacity:0;transition:opacity .35s}
+.ambient-film[data-playing="true"]>video{opacity:1}
+.footer-film-card>.ambient-film{position:absolute;inset:0}
+.hero-film.ambient-film{position:absolute;inset:0}
+@media(max-width:1024px){.hero-film.ambient-film{object-position:65% center}}
+@media(hover:none){.interactive-cursor{display:none}}
+@media(prefers-reduced-motion:reduce){.ambient-film>video{transition:none}}

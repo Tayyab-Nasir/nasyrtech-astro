@@ -1,0 +1,119 @@
+{
+  "project": "NasyrTech catalog additional photography",
+  "created_date": "2026-09-29",
+  "processing": "Real stock photos downloaded from their original image URLs with no requested resize. All source widths verified >=3840 pixels. Pillow performed only proportional resizing and WebP encoding; no upscaling, retouching or compositing. Source attribution and processing provenance embedded as XMP in every WebP. Originals were processed in memory; the existing original archive was not changed.",
+  "assets": [
+    {
+      "service": "AI & automation",
+      "slug": "ai-automation",
+      "source_page": "https://unsplash.com/photos/blue-circuit-board-jXd2FSvcRr8",
+      "source_image_url": "https://images.unsplash.com/photo-1562408590-e32931084e23",
+      "photographer": "Umberto",
+      "photographer_url": "https://unsplash.com/@umby",
+      "alt": "Close-up of a computer circuit board with microchips and electronic components lit in blue and amber.",
+      "object_position": "52% 48%",
+      "composition": "Dense circuit board texture with large chips across the center; the blue-lit center and right side provide the main technical detail.",
+      "original_dimensions": {
+        "width": 3895,
+        "height": 2597
+      },
+      "original_bytes": 2237177,
+      "original_sha256": "8e574c3a4a1782f30e5c01ee30365cb81548ba6bf33aed7d4b11d82a7799428a",
+      "license": {
+        "name": "Unsplash License",
+        "url": "https://unsplash.com/license",
+        "commercial_use": true,
+        "attribution_required": false,
+        "credit": "Photo by Umberto on Unsplash",
+        "verified_date": "2026-09-29",
+        "verification": "Source photo page explicitly states Free to use under the Unsplash License. Unsplash license page allows free commercial use."
+      },
+      "optimized": [
+        {
+          "filename": "ai-automation-720.webp",
+          "width": 720,
+          "height": 480,
+          "bytes": 97666,
+          "metadata": "Embedded XMP with source, photographer, license and processing provenance"
+        },
+        {
+          "filename": "ai-automation-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 287858,
+          "metadata": "Embedded XMP with source, photographer, license and processing provenance"
+        },
+        {
+          "filename": "ai-automation-2560.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 711538,
+          "metadata": "Embedded XMP with source, photographer, license and processing provenance"
+        },
+        {
+          "filename": "ai-automation-3840.webp",
+          "width": 3840,
+          "height": 2560,
+          "bytes": 1320226,
+          "metadata": "Embedded XMP with source, photographer, license and processing provenance"
+        }
+      ]
+    },
+    {
+      "service": "Animation & video",
+      "slug": "animation-video",
+      "source_page": "https://unsplash.com/photos/professional-cinema-camera-with-large-lens-attached-LGpeV86XyGM",
+      "source_image_url": "https://images.unsplash.com/photo-1762028895833-59a751ccf89e",
+      "photographer": "Hossein Nasr",
+      "photographer_url": "https://unsplash.com/@nasrphotos",
+      "alt": "Professional cinema camera with a large lens mounted on a production rig.",
+      "object_position": "43% 50%",
+      "composition": "Cinema camera and lens occupy the central horizontal band, with softly blurred studio surroundings and no visible display content.",
+      "original_dimensions": {
+        "width": 6000,
+        "height": 4000
+      },
+      "original_bytes": 2975282,
+      "original_sha256": "c3030c11c1ce4d99732d04f279efb4362e6277cd496bd12f757a6e55c3eaf779",
+      "license": {
+        "name": "Unsplash License",
+        "url": "https://unsplash.com/license",
+        "commercial_use": true,
+        "attribution_required": false,
+        "credit": "Photo by Hossein Nasr on Unsplash",
+        "verified_date": "2026-09-29",
+        "verification": "Source photo page explicitly states Free to use under the Unsplash License. Unsplash license page allows free commercial use."
+      },
+      "optimized": [
+        {
+          "filename": "animation-video-720.webp",
+          "width": 720,
+          "height": 480,
+          "bytes": 30218,
+          "metadata": "Embedded XMP with source, photographer, license and processing provenance"
+        },
+        {
+          "filename": "animation-video-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 81738,
+          "metadata": "Embedded XMP with source, photographer, license and processing provenance"
+        },
+        {
+          "filename": "animation-video-2560.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 200278,
+          "metadata": "Embedded XMP with source, photographer, license and processing provenance"
+        },
+        {
+          "filename": "animation-video-3840.webp",
+          "width": 3840,
+          "height": 2560,
+          "bytes": 445986,
+          "metadata": "Embedded XMP with source, photographer, license and processing provenance"
+        }
+      ]
+    }
+  ]
+}

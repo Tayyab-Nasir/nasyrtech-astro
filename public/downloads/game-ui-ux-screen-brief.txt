@@ -1,0 +1,77 @@
+NasyrTech | Game UI/UX screen brief
+Editable plain text
+
+Start with one decision the player must make. Replace the worked example
+with your game's screen names, real save rules and intended input.
+
+WORKED EXAMPLE
+
+An original screen for a fictional puzzle game. A player pauses just beyond
+the Footbridge checkpoint. Two stars collected since the last save are at risk.
+
+Screen title
+Leave this level?
+
+Screen message with two unsaved stars
+You'll restart at Footbridge. The two stars you collected after that
+checkpoint won't carry over.
+
+Screen message with zero unsaved stars
+You'll restart at Footbridge.
+
+Keep playing
+Return to the exact paused spot. The two newly collected stars stay with
+the player. Keyboard focus starts on this choice. Escape also resumes play.
+
+Leave level
+Return to the map. When the player next enters the level, restore the
+Footbridge checkpoint and the star count recorded there.
+
+DESIGN AND IMPLEMENTATION HANDOFF
+
+The designer supplies the two screen states, exact strings, initial focus
+and destinations. The game team supplies the last confirmed checkpoint,
+unsaved star count and save status. Agree how to word singular and plural
+counts. Agree what the screen should say if a save is pending or has failed.
+
+Review fixture
+At Footbridge the game saved 3 stars. The player now has 5. Choose Keep
+playing to resume at the paused spot with 5. Choose Leave level and
+re-enter to restore Footbridge with 3. Repeat with 3 saved and 3 held.
+The same checkpoint is restored and the message omits the star-loss warning.
+
+YOUR SCREEN
+
+Game, target platform, primary input and smallest supported display:
+____________________________________________________________________
+What just happened? What single decision is the player making?
+____________________________________________________________________
+What facts does the game already know? Who owns the rules behind them?
+____________________________________________________________________
+Title and exact message in the usual state:
+____________________________________________________________________
+Changed state, when it appears and its revised wording:
+____________________________________________________________________
+Primary choice and its result:
+____________________________________________________________________
+Other choice and its result:
+____________________________________________________________________
+Initial focus, Back/Escape behavior and where control returns:
+____________________________________________________________________
+What changes if the saved state is unavailable or out of date?
+____________________________________________________________________
+Test values, action, expected destination and expected retained progress:
+____________________________________________________________________
+Figma frames or existing references; icons or assets required:
+____________________________________________________________________
+Game design approver, engineering owner and target review date:
+____________________________________________________________________
+
+PROJECT LINKS
+
+Game UI/UX service and worked example
+https://www.nasyrtech.com/services/game-ui-ux/#game-interface-brief
+Compare Game UI/UX packages
+https://www.nasyrtech.com/pricing/?category=games-experiences&service=game-ui-ux#packages
+Start a Game UI/UX project enquiry
+https://www.nasyrtech.com/contact/?service=games-experiences&offering=game-ui-ux#project-brief

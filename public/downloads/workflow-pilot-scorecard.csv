@@ -1,0 +1,5 @@
+Workflow,Trigger,Frequency (0-2),Consistency (0-2),Ownership (0-2),Review (0-2),Access (0-2),Total (0-10),Decision,Named owner role,Human review step,Fallback,Metric,Baseline value,Pilot value
+Route quote requests,Email tagged quote request,2,2,2,2,2,10,Pilot,Estimator,Confirm scope and ownership before reply,Assign manually in shared inbox,Minutes until assigned,,
+Send final prices,Draft estimate completed,2,1,2,0,1,6,Keep sending manual,Estimator,Approve quote and send from existing system,Send approved quote manually,Quotes reviewed before sending,,
+Send overdue reminders,Open quote reaches follow-up date,1,2,1,2,2,8,Assign a backup owner first,Account lead,Review reminder before sending,Use calendar task for manual follow-up,Share followed up by agreed date,,
+,,,,,,,,,,,,,,

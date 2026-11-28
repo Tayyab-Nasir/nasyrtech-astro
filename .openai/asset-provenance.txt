@@ -1,0 +1,61 @@
+Mode: built-in image_gen, one original generation per asset; no variations or retries.
+
+ASSET 1
+Use case: product-mockup
+Asset type: premium agency portfolio campaign photograph, landscape 3:2.
+Primary request: Editorial studio branding mockup for the fictional audio brand VORA.
+Scene/backdrop: vivid hot-pink seamless backdrop and surface.
+Subject: sculptural matte black over-ear headphones with rich material detail beside vivid pink product packaging bearing only the simple clean typography "VORA".
+Style/medium: sharp premium photoreal studio product photography.
+Composition/framing: landscape 3:2, assertive close composition, products fill the frame, beautifully balanced three-dimensional arrangement.
+Lighting/mood: hard studio lighting with bold crisp shadows, polished premium art direction.
+Text (verbatim): "VORA"
+Constraints: original product and packaging design. No interface, no website mockup, no browser frame, no added slogans, no watermark.
+
+ASSET 2
+Use case: product-mockup
+Asset type: premium agency portfolio campaign photograph, landscape 3:2.
+Primary request: Skincare branding campaign for fictional brand FORME.
+Scene/backdrop: clean neutral gray studio surface and background.
+Subject: neutral silver and chalk-white skincare packaging with small precise black typography "FORME", composed with reflective chrome spheres.
+Style/medium: sharp premium photoreal studio product photography.
+Composition/framing: landscape 3:2, sculptural packaging arrangement filling the frame with considered overlap and depth.
+Lighting/mood: dramatic directional sunlight, crisp architectural shadows and luminous metal reflections.
+Color palette: silver, chalk white, gray, black typography.
+Text (verbatim): "FORME"
+Constraints: original packaging design. No interface, no website mockup, no browser frame, no watermark, no long text.
+
+ASSET 3
+Use case: ads-marketing
+Asset type: premium agency portfolio art-direction campaign image, landscape 3:2.
+Primary request: Abstract art-direction campaign for fictional brand PLAY/SHIFT.
+Scene/backdrop: saturated cobalt-blue environment, surface and backdrop.
+Subject: glossy cobalt-blue and lime-green tactile geometric objects with one sculptural game-controller-inspired object; premium playful design objects in a bold still life.
+Style/medium: sharp premium photoreal campaign photography with realistic glossy material and reflections.
+Composition/framing: landscape 3:2, tactile sculptural composition fills the frame.
+Lighting/mood: dramatic gallery lighting with clear highlights, shadows and depth.
+Color palette: vivid cobalt blue and electric lime green.
+Text (verbatim): if any branding is visible, only "PLAY/SHIFT" in small clean typography.
+Constraints: original objects. No interface, no screens, no website mockup, no browser frame, no watermark.
+
+Mode: built-in image_gen edit, one edit only.
+Source: C:/Users/Asus/Documents/ChatGPT/nasyrtech-assets/vora-audio.png
+Output: C:/Users/Asus/Documents/ChatGPT/nasyrtech-assets/vora-audio-blue.png
+
+Use case: precise-object-edit
+Asset type: premium product campaign photo palette update.
+Input image: the provided VORA image is the exact edit target.
+Primary request: Replace ALL hot-pink and magenta colors in the image with rich electric/cobalt blue, with luminous azure highlights consistent with blue light strands against a dark hero background.
+Edit scope: recolor the entire backdrop, floor/studio surfaces, and VORA packaging from pink/magenta to saturated cobalt/electric blue. Recolor any pink reflected light on the headphones and rock into subtle blue reflected light.
+Preserve exactly: the landscape 3:2 composition and framing; the black over-ear headphones and their placement, proportions, fine leather texture and product details; the packaging shape, location, original clean black "VORA" branding and typography; the dark rock; all object geometry; convincing hard studio lighting and sharp premium photographic quality.
+Constraints: single faithful palette edit of the supplied image. No new objects, no layout or branding changes. Keep the headphones black. No pink, magenta, or purple anywhere. Preserve crisp shadows and natural blue studio reflections.
+
+Hero background replacement (2026-09-29): User supplied exact remote MP4 https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260428_193507_4286c423-2fd9-4efd-92bd-91a939453fc1.mp4 in the RIVR reference prompt. Used remotely, not downloaded or localized. No matching poster supplied; the paused video decodes its own first frame.
+
+BRAND ARTWORK (2026-09-29)
+Original supplied by user: C:/Users/Asus/Downloads/ChatGPT Image Sep 29, 2026, 06_16_54 AM.png
+Published unchanged as public/images/nasyrtech-logo.png. Used in logo introduction and in-house identity concept.
+Small placements use the supplied native alpha with an SVG flood color for white or royal-blue ink. No redrawn logo is shipped.
+
+SCROLL PATH (2026-09-29)
+Source: user-supplied Skiper 19 React component attachment. Author credit: @gurvinder-singh02; inspiration comgio.ai; Skiper UI link https://skiper-ui.com/ included visibly in footer. The supplied free-version license permits use/modification with attribution. Exact supplied path preserved in src/signaturePath.ts; stroke changed to #2447ff and viewport expanded to include its tail.

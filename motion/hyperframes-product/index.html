@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>VORA / Product motion study</title>
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:Archivo;src:url('archivo.woff2') format('woff2');font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;background:#0b1026;color:#fcfcfa;font-family:Archivo,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.clip{position:absolute;inset:0}.photo{position:absolute;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,11,34,.65),transparent 60%)}
+.title{position:absolute;left:170px;top:100px;width:2000px;font-size:250px;letter-spacing:-.04em;line-height:1.05;margin:0;font-weight:550}
+.caption{position:absolute;left:185px;bottom:180px;font-size:60px;line-height:1.4;width:1900px}
+.signature{position:absolute;bottom:70px;left:185px;font-size:30px;letter-spacing:2px}
+.tiles{position:absolute;inset:0}.tile{position:absolute;width:321px;height:271px;background:#2447ff}
+.last{position:absolute;inset:0;background:#2447ff;display:flex;align-items:center;padding:180px}
+.last h2{font-size:270px;line-height:1.03;letter-spacing:-.04em;margin:0;font-weight:550;max-width:2600px}
+.last p{font-size:58px;margin-top:85px}.line{position:absolute;bottom:0;left:0;width:100%;height:12px;background:#fcfcfa;transform-origin:left}
+</style></head><body><div id="root" data-composition-id="vora-film" data-width="3840" data-height="2160" data-duration="8" data-fps="30">
+<section id="product-scene" class="clip" data-start="0" data-duration="8"><img class="photo" src="vora.webp" alt="VORA audio campaign concept"><div class="shade"></div><h1 class="title">VORA.</h1><div class="caption">Every detail.<br>A little louder.</div><div class="signature">NASYRTECH / ORIGINAL PRODUCT CONCEPT</div><div class="last" data-layout-allow-overflow><div><h2>Form. Feeling.<br>Focus.</h2><p>Product stories, made to move.</p></div></div><div class="tiles"></div><div class="line"></div></section>
+</div><script>
+const tiles=document.querySelector('.tiles');for(let i=0;i<96;i++){const el=document.createElement('i');el.className='tile';el.style.left=(i%12)*320+'px';el.style.top=Math.floor(i/12)*270+'px';tiles.appendChild(el)}
+const tl=gsap.timeline({paused:true});
+tl.fromTo('.photo',{scale:1.18,x:140},{scale:1.03,x:0,duration:6.2,ease:'power1.out'},0);
+tl.fromTo('.tile',{scale:1},{scale:0,duration:.45,stagger:(i)=>(Math.floor(i/12)+i%12)*.018,ease:'power3.out'},0);
+tl.fromTo('.title',{y:90,opacity:0},{y:0,opacity:1,duration:.75,ease:'power3.out'},.45);
+tl.fromTo('.caption',{y:60,opacity:0},{y:0,opacity:1,duration:.7,ease:'power3.out'},1.1);
+tl.to('.title,.caption,.signature',{opacity:0,duration:.2},5.7);
+tl.fromTo('.last',{x:3840},{x:0,duration:.75,ease:'power3.inOut'},5.7);
+tl.fromTo('.last h2',{y:100,opacity:0},{y:0,opacity:1,duration:.6,ease:'power3.out'},6.2);
+tl.fromTo('.line',{scaleX:0},{scaleX:1,duration:8,ease:'none'},0);
+window.__timelines=window.__timelines||{};window.__timelines['vora-film']=tl;
+</script></body></html>

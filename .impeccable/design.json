@@ -1,0 +1,889 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-30T01:36:32.233Z",
+  "title": "Design System: NasyrTech",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Royal Blue",
+        "tonalRamp": [
+          "oklch(15% 0.26 267)",
+          "oklch(26% 0.26 267)",
+          "oklch(37% 0.26 267)",
+          "oklch(49% 0.26 267)",
+          "oklch(61% 0.26 267)",
+          "oklch(73% 0.26 267)",
+          "oklch(85% 0.26 267)",
+          "oklch(95% 0.26 267)"
+        ]
+      },
+      "accent-control": {
+        "role": "primary",
+        "displayName": "Royal Control Blue",
+        "tonalRamp": [
+          "oklch(15% 0.26 267)",
+          "oklch(26% 0.26 267)",
+          "oklch(37% 0.26 267)",
+          "oklch(49% 0.26 267)",
+          "oklch(61% 0.26 267)",
+          "oklch(73% 0.26 267)",
+          "oklch(85% 0.26 267)",
+          "oklch(95% 0.26 267)"
+        ]
+      },
+      "accent-light": {
+        "role": "primary",
+        "displayName": "Film Blue",
+        "tonalRamp": [
+          "oklch(15% 0.095 267)",
+          "oklch(26% 0.095 267)",
+          "oklch(37% 0.095 267)",
+          "oklch(49% 0.095 267)",
+          "oklch(61% 0.095 267)",
+          "oklch(73% 0.095 267)",
+          "oklch(85% 0.095 267)",
+          "oklch(95% 0.095 267)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.003 106)",
+          "oklch(26% 0.003 106)",
+          "oklch(37% 0.003 106)",
+          "oklch(49% 0.003 106)",
+          "oklch(61% 0.003 106)",
+          "oklch(73% 0.003 106)",
+          "oklch(85% 0.003 106)",
+          "oklch(95% 0.003 106)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(37% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(73% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "tonalRamp": [
+          "oklch(15% 0.007 106)",
+          "oklch(26% 0.007 106)",
+          "oklch(37% 0.007 106)",
+          "oklch(49% 0.007 106)",
+          "oklch(61% 0.007 106)",
+          "oklch(73% 0.007 106)",
+          "oklch(85% 0.007 106)",
+          "oklch(95% 0.007 106)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "oklch(15% 0.007 106)",
+          "oklch(26% 0.007 106)",
+          "oklch(37% 0.007 106)",
+          "oklch(49% 0.007 106)",
+          "oklch(61% 0.007 106)",
+          "oklch(73% 0.007 106)",
+          "oklch(85% 0.007 106)",
+          "oklch(95% 0.007 106)"
+        ]
+      },
+      "soft-ink": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "tonalRamp": [
+          "oklch(15% 0.007 106)",
+          "oklch(26% 0.007 106)",
+          "oklch(37% 0.007 106)",
+          "oklch(49% 0.007 106)",
+          "oklch(61% 0.007 106)",
+          "oklch(73% 0.007 106)",
+          "oklch(85% 0.007 106)",
+          "oklch(95% 0.007 106)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(37% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(73% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "film-background": {
+        "role": "neutral",
+        "displayName": "Film Background",
+        "tonalRamp": [
+          "oklch(15% 0.017 262)",
+          "oklch(26% 0.017 262)",
+          "oklch(37% 0.017 262)",
+          "oklch(49% 0.017 262)",
+          "oklch(61% 0.017 262)",
+          "oklch(73% 0.017 262)",
+          "oklch(85% 0.017 262)",
+          "oklch(95% 0.017 262)"
+        ]
+      },
+      "process-background": {
+        "role": "neutral",
+        "displayName": "Process Paper",
+        "tonalRamp": [
+          "oklch(15% 0.005 106)",
+          "oklch(26% 0.005 106)",
+          "oklch(37% 0.005 106)",
+          "oklch(49% 0.005 106)",
+          "oklch(61% 0.005 106)",
+          "oklch(73% 0.005 106)",
+          "oklch(85% 0.005 106)",
+          "oklch(95% 0.005 106)"
+        ]
+      },
+      "royal-dark": {
+        "role": "primary",
+        "displayName": "Deep Royal",
+        "tonalRamp": [
+          "oklch(15% 0.24 268)",
+          "oklch(26% 0.24 268)",
+          "oklch(37% 0.24 268)",
+          "oklch(49% 0.24 268)",
+          "oklch(61% 0.24 268)",
+          "oklch(73% 0.24 268)",
+          "oklch(85% 0.24 268)",
+          "oklch(95% 0.24 268)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "tonalRamp": [
+          "oklch(15% 0.046 270)",
+          "oklch(26% 0.046 270)",
+          "oklch(37% 0.046 270)",
+          "oklch(49% 0.046 270)",
+          "oklch(61% 0.046 270)",
+          "oklch(73% 0.046 270)",
+          "oklch(85% 0.046 270)",
+          "oklch(95% 0.046 270)"
+        ]
+      },
+      "service-media": {
+        "role": "neutral",
+        "displayName": "Service Night",
+        "tonalRamp": [
+          "oklch(15% 0.0314 267.0)",
+          "oklch(26% 0.0314 267.0)",
+          "oklch(37% 0.0314 267.0)",
+          "oklch(49% 0.0314 267.0)",
+          "oklch(61% 0.0314 267.0)",
+          "oklch(73% 0.0314 267.0)",
+          "oklch(85% 0.0314 267.0)",
+          "oklch(95% 0.0314 267.0)"
+        ]
+      },
+      "service-caption": {
+        "role": "neutral",
+        "displayName": "Caption White",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.9)",
+          "oklch(26% 0.0000 89.9)",
+          "oklch(37% 0.0000 89.9)",
+          "oklch(49% 0.0000 89.9)",
+          "oklch(61% 0.0000 89.9)",
+          "oklch(73% 0.0000 89.9)",
+          "oklch(85% 0.0000 89.9)",
+          "oklch(95% 0.0000 89.9)"
+        ]
+      },
+      "process-border": {
+        "role": "neutral",
+        "displayName": "Process Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0085 271.3)",
+          "oklch(26% 0.0085 271.3)",
+          "oklch(37% 0.0085 271.3)",
+          "oklch(49% 0.0085 271.3)",
+          "oklch(61% 0.0085 271.3)",
+          "oklch(73% 0.0085 271.3)",
+          "oklch(85% 0.0085 271.3)",
+          "oklch(95% 0.0085 271.3)"
+        ]
+      },
+      "footer-film": {
+        "role": "primary",
+        "displayName": "Film Fallback Blue",
+        "tonalRamp": [
+          "oklch(15% 0.2596 265.2)",
+          "oklch(26% 0.2596 265.2)",
+          "oklch(37% 0.2596 265.2)",
+          "oklch(49% 0.2596 265.2)",
+          "oklch(61% 0.2596 265.2)",
+          "oklch(73% 0.2596 265.2)",
+          "oklch(85% 0.2596 265.2)",
+          "oklch(95% 0.2596 265.2)"
+        ]
+      },
+      "footer-panel": {
+        "role": "neutral",
+        "displayName": "Footer Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0054 275.0)",
+          "oklch(26% 0.0054 275.0)",
+          "oklch(37% 0.0054 275.0)",
+          "oklch(49% 0.0054 275.0)",
+          "oklch(61% 0.0054 275.0)",
+          "oklch(73% 0.0054 275.0)",
+          "oklch(85% 0.0054 275.0)",
+          "oklch(95% 0.0054 275.0)"
+        ]
+      },
+      "footer-link": {
+        "role": "neutral",
+        "displayName": "Footer Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0228 264.2)",
+          "oklch(26% 0.0228 264.2)",
+          "oklch(37% 0.0228 264.2)",
+          "oklch(49% 0.0228 264.2)",
+          "oklch(61% 0.0228 264.2)",
+          "oklch(73% 0.0228 264.2)",
+          "oklch(85% 0.0228 264.2)",
+          "oklch(95% 0.0228 264.2)"
+        ]
+      },
+      "footer-script": {
+        "role": "neutral",
+        "displayName": "Footer Script",
+        "tonalRamp": [
+          "oklch(15% 0.0184 266.2)",
+          "oklch(26% 0.0184 266.2)",
+          "oklch(37% 0.0184 266.2)",
+          "oklch(49% 0.0184 266.2)",
+          "oklch(61% 0.0184 266.2)",
+          "oklch(73% 0.0184 266.2)",
+          "oklch(85% 0.0184 266.2)",
+          "oklch(95% 0.0184 266.2)"
+        ]
+      },
+      "faq-answer": {
+        "role": "neutral",
+        "displayName": "FAQ Answer",
+        "tonalRamp": [
+          "oklch(15% 0.004 106)",
+          "oklch(26% 0.004 106)",
+          "oklch(37% 0.004 106)",
+          "oklch(49% 0.004 106)",
+          "oklch(61% 0.004 106)",
+          "oklch(73% 0.004 106)",
+          "oklch(85% 0.004 106)",
+          "oklch(95% 0.004 106)"
+        ]
+      },
+      "social-border": {
+        "role": "neutral",
+        "displayName": "Social Border",
+        "tonalRamp": [
+          "oklch(15% 0.018 273)",
+          "oklch(26% 0.018 273)",
+          "oklch(37% 0.018 273)",
+          "oklch(49% 0.018 273)",
+          "oklch(61% 0.018 273)",
+          "oklch(73% 0.018 273)",
+          "oklch(85% 0.018 273)",
+          "oklch(95% 0.018 273)"
+        ]
+      },
+      "social-note": {
+        "role": "neutral",
+        "displayName": "Social Note",
+        "tonalRamp": [
+          "oklch(15% 0.025 267)",
+          "oklch(26% 0.025 267)",
+          "oklch(37% 0.025 267)",
+          "oklch(49% 0.025 267)",
+          "oklch(61% 0.025 267)",
+          "oklch(73% 0.025 267)",
+          "oklch(85% 0.025 267)",
+          "oklch(95% 0.025 267)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Cinematic Display",
+        "purpose": "The current film hero, with responsive size overrides."
+      },
+      "headline": {
+        "displayName": "Editorial Headline",
+        "purpose": "Section headings; larger statement and inquiry variants retain the same family and tracking."
+      },
+      "title": {
+        "displayName": "Study Title",
+        "purpose": "Medium-weight Archivo inside the white inset information plate; 28px on phones."
+      },
+      "body": {
+        "displayName": "Reading Copy",
+        "purpose": "Longer service and studio explanations."
+      },
+      "label": {
+        "displayName": "Compact Label",
+        "purpose": "Field labels and supporting metadata."
+      },
+      "ticker": {
+        "displayName": "Opposing Ticker",
+        "purpose": "Large uppercase solid and royal-outlined display lanes."
+      },
+      "capability": {
+        "displayName": "Capability Display",
+        "purpose": "Medium-weight display headings inside the dark capability slider."
+      },
+      "handwritten": {
+        "displayName": "Handwritten Footer Accent",
+        "purpose": "Locally bundled Caveat Variable for the film invitation, footer navigation headings and cube annotation; Archivo remains the main family."
+      },
+      "menu-link": {
+        "displayName": "Large Rolling Menu",
+        "purpose": "Shared desktop and mobile dialog navigation; existing character rolls remain unchanged."
+      },
+      "faq-headline": {
+        "displayName": "FAQ Headline",
+        "purpose": "FAQ introduction; at 760px becomes clamp(36px, 8.7vw, 54px)."
+      },
+      "faq-question": {
+        "displayName": "FAQ Question",
+        "purpose": "Nine native accordion questions; answers use 16px type and 1.75 line height."
+      },
+      "service-group": {
+        "displayName": "Service Group",
+        "purpose": "Royal-blue headings for the three purpose-led groups of deliverables within every service category."
+      },
+      "inner-display": {
+        "displayName": "Inner Page Display",
+        "purpose": "Index and detail page headings; below 520px use clamp(40px, 10.6vw, 55px)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cinematic-glass",
+        "value": "0 -2px 20px #ffe0b01f, 0 0 34px #a8ccfc14, inset 0 1px #fffbf273",
+        "purpose": "Warm and cool reflected light on the film action."
+      },
+      {
+        "name": "film-title",
+        "value": "0 2px 4px #0008, 0 8px 35px #0008",
+        "purpose": "Layered text shadow separating fully opaque display words from the film beneath a localized dark veil."
+      },
+      {
+        "name": "cinematic-hover",
+        "value": "0 10px 45px #2447ff40, inset 0 1px #ffffff60",
+        "purpose": "Royal-blue glow under the lifted and scaled cinematic action."
+      },
+      {
+        "name": "process-hover",
+        "value": "0 20px 40px -25px #17339066",
+        "purpose": "Soft blue depth on process-card hover or focus, with border #2447ff80; an explicit user-pinned exception to flat editorial containers."
+      },
+      {
+        "name": "footer-cube",
+        "value": "inset 1px 2px 2px #ffffff85, inset -4px -5px 0 #1634d2, 0 12px 20px -8px #2447ff55",
+        "purpose": "Dimensional blue carrier for the exact supplied white logo symbol; gradient linear-gradient(135deg,#5b78ff,#2447ff 55%,#1532d8)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Shared transform and underline easing."
+      },
+      {
+        "name": "hero-entrance",
+        "value": "GSAP; y: 38px; rotation: 2deg; duration: 1.1s; stagger: 0.12s; power3.out",
+        "purpose": "Opaque hero-word entrance; transforms clear when complete."
+      },
+      {
+        "name": "hero-support",
+        "value": "GSAP; y: 24px; duration: 1.2s; power3.out",
+        "purpose": "Opaque supporting-copy entrance."
+      },
+      {
+        "name": "hero-underline",
+        "value": "GSAP; scaleX: 0 to 1; duration: 1.2s; delay: 0.4s; expo.out",
+        "purpose": "Light-blue underline draws from the left."
+      },
+      {
+        "name": "typewriter",
+        "value": "matter → inspire → connect → perform; delete: 65ms/character; type: 115ms/character; empty pause: 280ms; full-word hold: 1900ms",
+        "purpose": "Repeating hero text reserves the longest word's width; offscreen or motion-off resets to matter, and hidden tabs suspend changes."
+      },
+      {
+        "name": "character-roll",
+        "value": "Framer Motion; duplicated character rows; y: 0% to -50%; 0.65s; ease [.22,1,.36,1]; delay min(.24, abs(index-(length-1)/2)*.018)s; window: 1.13em",
+        "purpose": "Fully opaque center-staggered section-heading rolls on viewport entry (bottom margin -8%) and pointer entry; real navigation anchors roll on hover and keyboard focus. Visual rows are aria-hidden with one accessible string. Motion-off uses y:0 and duration:0."
+      },
+      {
+        "name": "supporting-entrance",
+        "value": "GSAP; y: 38px; duration: 1s; power3.out; IntersectionObserver bottom margin: -8%; once",
+        "purpose": "Supporting paragraphs and principles enter without fades."
+      },
+      {
+        "name": "studio-color",
+        "value": "GSAP ScrollTrigger; #8190ad to #151515; stagger: 0.1; start: top 78%; end: bottom 45%; scrub: 0.4",
+        "purpose": "Scroll-linked emphasis within the studio statement."
+      },
+      {
+        "name": "hero-depth",
+        "value": "Framer Motion; y: 0 to 220px; scale: 1.04 to 1.2; offsets: start start / end start",
+        "purpose": "Responsive film parallax; motion-off sets y to 0 and scale to 1."
+      },
+      {
+        "name": "cursor",
+        "value": "Framer Motion spring; stiffness: 480; damping: 35; ring: 34px / active: 68px; state transition: 0.18s",
+        "purpose": "Actual fine-pointer movement activates contextual labels or a bold 24px Phosphor ArrowUpRight SVG; touch input is ignored and exit/blur hides it."
+      },
+      {
+        "name": "tickers",
+        "value": "CSS linear infinite; forward: 26s; reverse: 32s; at 650px: 18s / 22s; translation: -25%",
+        "purpose": "Opposing solid and outlined lanes, paused on hover or global motion-off."
+      },
+      {
+        "name": "capability-transition",
+        "value": "Framer Motion; enter x: direction × 100%; exit x: direction × -100%; opacity: 1 throughout; duration: 0.65s; ease: [0.22, 1, 0.36, 1]",
+        "purpose": "Full-width horizontal slide changes; global motion-off makes selection immediate."
+      },
+      {
+        "name": "capability-art",
+        "value": "Framer Motion; scale: 1.16 to 1; duration: 1.4s",
+        "purpose": "Image settles into each selected capability."
+      },
+      {
+        "name": "capability-selection",
+        "value": "Framer Motion spring; stiffness: 380; damping: 35",
+        "purpose": "Shared active underline moves between direct-selection buttons."
+      },
+      {
+        "name": "capability-autoplay",
+        "value": "3000ms shared requestAnimationFrame clock; progress: elapsed / 3000; countdown: ceil((3000 - elapsed) / 1000); viewport amount: 0.3",
+        "purpose": "Manual selection resets elapsed time, progress and countdown. Explicit pause, global motion-off, focus inside slide content, hidden tabs and offscreen position suspend elapsed time; hover alone does not pause."
+      },
+      {
+        "name": "smooth-wheel",
+        "value": "Lenis; lerp: 0.09; smoothWheel: true; anchors: true; GSAP ticker → raf; scroll → ScrollTrigger.update",
+        "purpose": "Smooth wheel input, native touch and native-scroll areas; open dialogs stop smoothing."
+      },
+      {
+        "name": "motion-preference",
+        "value": "localStorage key: nasyrtech-motion; values: on / off; first-visit fallback: system prefers-reduced-motion",
+        "purpose": "Explicit persisted selection overrides the system. MotionConfig and CSS follow the same state; optional storage failure does not block the page."
+      },
+      {
+        "name": "control",
+        "value": "0.2–0.4s; cinematic action: translateY(-4px) scale(1.04)",
+        "purpose": "Tactile control and caption hover responses; service selection uses its own spring."
+      },
+      {
+        "name": "capability-drag",
+        "value": "Distance threshold: 45px or velocity: 250px/s; dragElastic: 0.12 enabled / 0 paused",
+        "purpose": "Dragging, direct selection and unmodified arrow keys choose slides and restart the shared clock."
+      },
+      {
+        "name": "brand-intro",
+        "value": "2600ms animated hold / 1000ms static; exit: -100% y over 0.7s, ease [0.76, 0, 0.24, 1]; reduced exit: opacity 0 over 0.1s",
+        "purpose": "Runs on every page load; immediate skip, Escape and footer replay. Uses the original native-alpha logo and restores focus."
+      },
+      {
+        "name": "brand-reveal",
+        "value": "CSS; clip inset(0 100% 0 0) to inset(0); y: 20px to 0; scale: 0.93 to 1; blur: 6px to 0; 1.8s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Logo introduction reveal without a derived artwork file."
+      },
+      {
+        "name": "brand-light-sweep",
+        "value": "CSS; translateX(-100%) to translateX(100%); duration: 1.7s; delay: 0.65s; ease-in-out",
+        "purpose": "A light sweep crosses the original intro artwork."
+      },
+      {
+        "name": "brand-orbits",
+        "value": "CSS; rotate: 0 to 360deg; 5s linear infinite",
+        "purpose": "Fine orbit lines support the logo introduction while motion is enabled."
+      },
+      {
+        "name": "brand-breathe",
+        "value": "CSS; perspective: 450px; rotateY: -7deg to 7deg; scale: 0.98 to 1.025; 4.8s ease-in-out infinite",
+        "purpose": "Animated symbol-only marks breathe only while visible and motion-enabled."
+      },
+      {
+        "name": "study-entrance",
+        "value": "Framer Motion; y: 35px to 0; duration: 0.7s; index delay: 0.07s; viewport once, amount: 0.12; ease: [.22,1,.36,1]",
+        "purpose": "Four sharp concept tiles enter without changing the information plate's visibility."
+      },
+      {
+        "name": "study-pixels",
+        "value": "96 cells / 12 columns × 8 rows; scale: 0 to 1; opacity: 0 to 1; 0.25s cubic-bezier(.22,1,.36,1); enter delay: (row+col) × 0.018s; leave delay: ((8-row)+(12-col)) × 0.012s",
+        "purpose": "Shared homepage and inner-page diagonal reveal on linked media, capability panels and directories. Hover-capable pointers and keyboard focus expose the decorative invitation; motion-off removes delay and transition. Activation follows the native page link."
+      },
+      {
+        "name": "study-image",
+        "value": "scale: 1 to 1.045; 1s cubic-bezier(.22,1,.36,1)",
+        "purpose": "A small local image scale accompanies the pixel overlay; it replaces the former portfolio-image parallax."
+      },
+      {
+        "name": "study-magnets",
+        "value": "Six squares; springs: stiffness 80, damping 18, mass 0.6; x amplitude: 12 + index × 3px; y amplitude: 15 + index × 2px",
+        "purpose": "Normalized non-touch pointer movement offsets royal-blue squares; pointer exit returns them to center."
+      },
+      {
+        "name": "study-floaters",
+        "value": "Scroll displacement: -(80 + index × 30)px; spring stiffness 40, damping 20; bob: -10px and rotate 90deg; duration: 3 + index × 0.4s",
+        "purpose": "Small blue squares frame the portfolio heading. Bobbing pauses when the section is offscreen or page motion is off."
+      },
+      {
+        "name": "capabilities-marquee",
+        "value": "CSS; translateX(-50%); 28s linear infinite",
+        "purpose": "Agency-service labels and SVG icons pause on hover, offscreen and global motion-off; they are not client marks."
+      },
+      {
+        "name": "signature-draw",
+        "value": "Framer Motion; offsets: start 85% / end 65%; pathLength: 0 to 1; spring stiffness 80, damping 24",
+        "purpose": "Exact supplied Skiper 19 path over a permanent 0.08-opacity guide; royal-blue 20-unit round stroke, viewBox 0 0 1278 2700. Motion-off displays the complete path."
+      },
+      {
+        "name": "service-expansion",
+        "value": "Framer Motion spring; stiffness:115; damping:25; selected flexGrow:1; others:0; hover intent:100ms; mobile image rows:0fr to 1fr over .65s",
+        "purpose": "Seven Skiper35-inspired panels select by non-touch hover, focus or click; below 760px they become accordion rows. Motion-off makes selection immediate. Inactive media is inert; complete details and brief preselection remain available."
+      },
+      {
+        "name": "service-photo",
+        "value": "Image scale:1.12 to 1 over 1.2s var(--ease); caption y:18px to 0 over .5s and opacity:0 to 1 over .25s; selected delay:.18s",
+        "purpose": "Responsive sourced photography uses local 720,1440,2560,3840px variants. Mobile image height:320px, then 280px at 500px. Cinema-camera and circuit-board source families use genuine 6000×4000px and 3895×2597px originals, documented in catalog-image-sources.json and provenance sidecars; the other five families remain."
+      },
+      {
+        "name": "process-tilt",
+        "value": "Framer Motion springs; stiffness:180; damping:22; normalized pointer × 8deg; maximum ±4deg per axis; perspective:1000px; grid perspective:1500px",
+        "purpose": "Non-touch pointer tilt on the four stage cards; pointer exit recenters. Motion-off removes tilt."
+      },
+      {
+        "name": "process-diagrams",
+        "value": "CSS infinite; radar:6s linear; pulse:3s ease-in-out; composition:4.5s ease-in-out with index × .12s delay; stack:4s ease-in-out, -12px lift; orbit:7s linear",
+        "purpose": "Discover scan, Create composition, Build stack and Evolve orbit animate only when the card is at least 25% in view and site motion is enabled; diagrams are decorative."
+      },
+      {
+        "name": "process-detail",
+        "value": "Framer Motion; height:0 to auto; opacity:0 to 1; .35s; ease [.22,1,.36,1]",
+        "purpose": "Native stage buttons toggle additional detail; hidden detail is inert and aria-hidden. Motion-off uses duration:0."
+      },
+      {
+        "name": "footer-cube",
+        "value": "CSS .65s var(--ease); rest:perspective(450px) rotateX(12deg) rotateY(-20deg) rotateZ(-10deg); hover/focus:rotateX(-10deg) rotateY(25deg) rotateZ(9deg) translateY(-7px)",
+        "purpose": "Actual white logo symbol on the blue cube; activation opens a random existing concept-study dialog. Motion-off removes transition time."
+      },
+      {
+        "name": "footer-film",
+        "value": "Load once within 300px of viewport; muted loop playsInline; play only when visible, enabled and document active",
+        "purpose": "Exact supplied remote blue film has no overlay or tint. White action plate remains opaque; blue handwritten invitation and ink CTA keep stable contrast. Pause exposes the decoded frame, with #143bea loading fallback."
+      },
+      {
+        "name": "control-spring",
+        "value": "Framer Motion; x:clamp(-9px, pointerOffsetX*.16, 9px); y:clamp(-7px, pointerOffsetY*.2, 7px); stiffness:260; damping:16; mass:.55; press scale:.94, stiffness:360, damping:19",
+        "purpose": "Mouse attraction and press feedback for CTA/social controls. Exit/cancel/blur recenter; motion-off jumps translation to zero and removes press scaling. Rolling navigation stays unchanged."
+      },
+      {
+        "name": "faq-expansion",
+        "value": "grid-template-rows:0fr to 1fr; .35s cubic-bezier(.16,1,.3,1); plus:0 to 45deg over .25s",
+        "purpose": "Nine questions, including AI automation, first initially open; native controls expose state, closed answer regions are inert and aria-hidden. Motion-off is immediate; FAQPage derives from the same visible copy."
+      },
+      {
+        "name": "portfolio-card-tilt",
+        "value": "Framer Motion springs; stiffness:150; damping:22; mouse pointer maximum rotateY:±3.5deg, rotateX:±2.5deg; perspective:1100px",
+        "purpose": "Linked portfolio and service-related media cards recenter on pointer departure; motion-off renders zero rotation. Captions and concept attribution remain outside the media."
+      },
+      {
+        "name": "portfolio-card-reveal",
+        "value": "Viewport clip inset(0 0 12% 0) to inset(0); .85s ease [.22,1,.36,1]; once, viewport amount:.16; hover/focus image scale:1.055 over .8s var(--ease)",
+        "purpose": "Shared portfolio card entrance and artwork response. Hover or keyboard focus uses the shared 96-cell diagonal invitation; motion-off removes the transition. Captions and concept attribution remain outside the media."
+      },
+      {
+        "name": "service-capability-link",
+        "value": "Framer Motion hover y:-8px; spring stiffness:160, damping:18",
+        "purpose": "Native capability links with light-weight contextual SVG icons lead to a specialty or a service-preselected brief. The shared pixel invitation follows that destination. Shared focus styling preserves the keyboard affordance; site motion-off removes spring lift."
+      },
+      {
+        "name": "service-application-selection",
+        "value": "Framer Motion detail y:25px to 0; .45s ease [.22,1,.36,1]",
+        "purpose": "Pressed-state application buttons select a visible heading and explanation on the Night field; motion-off removes the entrance."
+      },
+      {
+        "name": "service-process-rail",
+        "value": "Framer Motion scrollYProgress; offsets:start 80% / end 50%; scaleX:0 to 1; transform-origin:left",
+        "purpose": "A two-pixel rail accompanies always-visible process copy; site motion-off displays the complete rail."
+      },
+      {
+        "name": "local-motion-study",
+        "value": "Muted loop with poster; visible amount:.2; HD default; visitor-selected 4K",
+        "purpose": "Shared studio, product and licensed material players load only while visible. Play only when site motion is enabled, the player is visible, the document is active and the visitor has not paused it. HD is the default and 4K is opt-in. Failed media shows artwork and an explanation; licensed material footage is visibly credited beside its player."
+      },
+      {
+        "name": "shared-pixel-invitation",
+        "value": "Copy opacity:0 to 1 over .2s; y:16px to 0 over .35s var(--ease); enter delay:.14s; full invitation clamp(25px,3.2vw,48px), compact clamp(22px,2.3vw,34px)",
+        "purpose": "Paper text and a pale-blue SVG arrow sit above the existing 12-by-8 dark cell grid. Decorative overlay does not intercept input. Hover is limited to hover-capable pointers; keyboard focus receives the same visual state. Motion-off removes transitions and delays."
+      },
+      {
+        "name": "scroll-artwork",
+        "value": "Framer Motion useScroll offsets:start end / end start; y:-5% to 5%; scale:1.12; disabled y:0 and scale:1",
+        "purpose": "Bounded image depth inside sharp, overflow-hidden media frames across About and Contact. Captions and standalone brand artwork remain readable outside the moving crop."
+      },
+      {
+        "name": "service-scope-icon",
+        "value": "CSS view timeline; entry 0% to entry 90%; rotate:-35deg to 0; scale:.75 to 1; .8s var(--ease)",
+        "purpose": "Royal-blue contextual SVG icons accompany deliverable text. Site motion-off disables the entry animation; icons stay decorative and text stays available."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "process-phone",
+        "value": "500px"
+      },
+      {
+        "name": "mobile",
+        "value": "520px"
+      },
+      {
+        "name": "studies-phone",
+        "value": "600px"
+      },
+      {
+        "name": "reel-mobile",
+        "value": "650px"
+      },
+      {
+        "name": "service-accordion",
+        "value": "760px"
+      },
+      {
+        "name": "tablet",
+        "value": "800px"
+      },
+      {
+        "name": "footer-stacked",
+        "value": "860px"
+      },
+      {
+        "name": "reel-compact",
+        "value": "900px"
+      },
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "interactive-compact",
+        "value": "1150px"
+      },
+      {
+        "name": "container-cap",
+        "value": "1700px"
+      },
+      {
+        "name": "faq-stacked",
+        "value": "760px"
+      },
+      {
+        "name": "faq-compact",
+        "value": "1000px"
+      },
+      {
+        "name": "service-details",
+        "value": "1000px"
+      },
+      {
+        "name": "inner-compact",
+        "value": "1050px"
+      },
+      {
+        "name": "service-method-single",
+        "value": "420px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Pill",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "Primary editorial action with an outward arrow and contrast-safe blue hover.",
+      "html": "<button class=\"ds-solid\">Create my project brief <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></button>",
+      "css": ".ds-solid{display:inline-flex;align-items:center;justify-content:center;gap:24px;border:1px solid var(--ink,#151515);border-radius:50px;padding:17px 24px;min-height:52px;font-family:\"Archivo Variable\", sans-serif;font-size:14px;cursor:pointer;transition:background .25s,color .25s;background:var(--ink,#151515);color:#fff}.ds-solid:hover{background:var(--accent-control,#2447ff);border-color:var(--accent-control,#2447ff);color:#fff}.ds-solid:focus-visible{outline:3px solid var(--accent,#2447ff);outline-offset:5px}.ds-solid svg{transition:transform .3s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-solid:hover svg{transform:translate(3px,-3px)}"
+    },
+    {
+      "name": "Outlined Pill",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary editorial action with the same shape and state language as the solid pill.",
+      "html": "<button class=\"ds-outline\">More about the studio <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></button>",
+      "css": ".ds-outline{display:inline-flex;align-items:center;justify-content:center;gap:24px;border:1px solid var(--ink,#151515);border-radius:50px;padding:17px 24px;min-height:52px;font-family:\"Archivo Variable\", sans-serif;font-size:14px;cursor:pointer;transition:background .25s,color .25s;background:transparent;color:var(--ink,#151515)}.ds-outline:hover{background:var(--accent-control,#2447ff);border-color:var(--accent-control,#2447ff);color:#fff}.ds-outline:focus-visible{outline:3px solid var(--accent,#2447ff);outline-offset:5px}.ds-outline svg{transition:transform .3s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-outline:hover svg{transform:translate(3px,-3px)}"
+    },
+    {
+      "name": "Cinematic Glass Pill",
+      "kind": "button",
+      "refersTo": "button-cinematic",
+      "description": "The film action has warm/cool reflected light, a masked border and a solid reduced-transparency fallback.",
+      "html": "<div class=\"ds-film-context\"><button class=\"ds-film-action\">Make something great <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></button></div>",
+      "css": ".ds-film-context{background:#03060c;padding:40px}.ds-film-action{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:26px;padding:19px 30px;min-height:58px;border:0;border-radius:999px;color:#fff;font-family:\"Archivo Variable\", sans-serif;font-size:16px;cursor:pointer;background:linear-gradient(180deg,#060c1600 45%,#060c1647),linear-gradient(90deg,#ffe2b22b,#b0ceee08 55%,#96c4f417),linear-gradient(90deg,#ffffff3d,#ffffff0a);backdrop-filter:blur(24px) saturate(.55);box-shadow:0 -2px 20px #ffe0b01f,0 0 34px #a8ccfc14,inset 0 1px #fffbf273;transition:transform .35s var(--ease,cubic-bezier(.16,1,.3,1)),background .3s,box-shadow .3s}.ds-film-action:before{content:\"\";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(180deg,#fffcf6db,#fffcf633 45%,transparent 78%),linear-gradient(90deg,#ffe4b6d9,#e2e6ea08 32%,#d6e2f005 62%,#bae0f7db);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}.ds-film-action:hover{background:#1532d8e6;transform:translateY(-4px) scale(1.04);box-shadow:0 10px 45px #2447ff40,inset 0 1px #ffffff60}.ds-film-action:focus-visible{outline:3px solid var(--accent,#2447ff);outline-offset:5px}.ds-film-action svg{transition:transform .3s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-film-action:hover svg{transform:translate(3px,-3px)}@media(prefers-reduced-transparency:reduce){.ds-film-action{background:#202630;backdrop-filter:none}}[data-motion=\"off\"] .ds-film-action,[data-motion=\"off\"] .ds-film-action svg{transition:none}"
+    },
+    {
+      "name": "Underlined Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Visible labels and a single rule; focus adds a blue edge.",
+      "html": "<label class=\"ds-field\">Your name<input class=\"ds-field-input\" autocomplete=\"name\" placeholder=\"Alex Morgan\" /></label>",
+      "css": ".ds-field{display:block;color:var(--ink,#151515);font-family:\"Archivo Variable\", sans-serif;font-size:13px;max-width:420px}.ds-field-input{display:block;width:100%;font:inherit;font-size:16px;background:transparent;border:0;border-bottom:1px solid #b7b7b2;border-radius:0;padding:16px 0;color:var(--ink,#151515);caret-color:var(--accent,#2447ff);transition:border-color .25s}.ds-field-input::placeholder{color:#757570;opacity:1}.ds-field-input:focus,.ds-field-input:focus-visible{outline:0;border-bottom-color:var(--accent,#2447ff);box-shadow:0 1px 0 var(--accent,#2447ff)}"
+    },
+    {
+      "name": "Selectable Choice",
+      "kind": "chip",
+      "refersTo": "choice",
+      "description": "A native checkbox with a visible selected pill and keyboard focus; the inquiry offers all seven service categories.",
+      "html": "<label class=\"ds-choice\"><input class=\"ds-choice-input\" type=\"checkbox\" /><span class=\"ds-choice-label\">Branding<svg class=\"ds-choice-plus\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg><svg class=\"ds-choice-check\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"m5 12 4 4L19 6\"/></svg></span></label>",
+      "css": ".ds-choice{position:relative;display:inline-block;font-family:\"Archivo Variable\", sans-serif;color:var(--ink,#151515)}.ds-choice-input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.ds-choice-label{border:1px solid #c4c4bf;border-radius:40px;padding:10px 14px;min-height:40px;display:flex;align-items:center;gap:11px;font-size:12px;transition:background .2s,color .2s,border-color .2s}.ds-choice:hover .ds-choice-label{border-color:var(--ink,#151515)}.ds-choice-input:checked+.ds-choice-label{background:var(--ink,#151515);color:#fff;border-color:var(--ink,#151515)}.ds-choice-input:focus-visible+.ds-choice-label{outline:3px solid var(--accent,#2447ff);outline-offset:3px}.ds-choice-check{display:none}.ds-choice-input:checked+.ds-choice-label .ds-choice-check{display:block}.ds-choice-input:checked+.ds-choice-label .ds-choice-plus{display:none}@media(max-width:520px){.ds-choice-label{padding:12px 13px;min-height:44px;gap:8px}}"
+    },
+    {
+      "name": "Film Navigation",
+      "kind": "nav",
+      "description": "White film links retain their underline and roll duplicated characters outward from the center on hover and keyboard focus; the contact action keeps its glass treatment. An always-visible desktop/mobile trigger opens the shared paper menu with large ruled links. The inner header is an in-flow paper navigation with royal-blue branding, dark text and active-page emphasis. Native links connect indexes, details, related services and calls to action. Portfolio filters the existing concept grid by discipline. Service project links preselect their category on Contact. Contact preserves the local brief download and FAQ; nothing is sent or stored. Project details use pages, while privacy and navigation retain dialogs.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Preview navigation\"><a class=\"ds-nav-link ds-roll\" href=\"/about/\"><span class=\"ds-roll-accessible\">The studio</span><span aria-hidden=\"true\"><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.081s\"><span>T</span><span>T</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.063s\"><span>h</span><span>h</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.045s\"><span>e</span><span>e</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.027s\"><span>&nbsp;</span><span>&nbsp;</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.009s\"><span>s</span><span>s</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.009s\"><span>t</span><span>t</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.027s\"><span>u</span><span>u</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.045s\"><span>d</span><span>d</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.063s\"><span>i</span><span>i</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.081s\"><span>o</span><span>o</span></span></span></span></a><a class=\"ds-nav-link ds-roll\" href=\"/portfolio/\"><span class=\"ds-roll-accessible\">Our work</span><span aria-hidden=\"true\"><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.063s\"><span>O</span><span>O</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.045s\"><span>u</span><span>u</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.027s\"><span>r</span><span>r</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.009s\"><span>&nbsp;</span><span>&nbsp;</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.009s\"><span>w</span><span>w</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.027s\"><span>o</span><span>o</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.045s\"><span>r</span><span>r</span></span></span><span class=\"ds-roll-window\"><span class=\"ds-roll-glyph\" style=\"transition-delay:0.063s\"><span>k</span><span>k</span></span></span></span></a><a class=\"ds-nav-contact\" href=\"/contact/\"><span class=\"ds-dot\"></span>Let's talk <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></a></nav><nav class=\"ds-inner-nav\" aria-label=\"Inner navigation preview\"><a href=\"/\">NasyrTech</a><a href=\"/about/\">The studio</a><a href=\"/services/\">Services</a><a href=\"/portfolio/\">Portfolio</a><a href=\"/case-studies/\">Case studies</a><a href=\"/contact/\">Let’s talk</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:32px;background:#03060c;color:#fff;padding:24px;font-family:\"Archivo Variable\", sans-serif;font-size:14px}.ds-nav a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.ds-nav-link{position:relative}.ds-nav-link:after{content:\"\";position:absolute;bottom:-5px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-nav-link:hover:after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:3px solid var(--accent,#2447ff);outline-offset:5px}.ds-nav-contact{gap:10px;padding:12px 19px;border:1px solid #ffffff55;border-radius:50px;background:#ffffff08;backdrop-filter:blur(12px)}.ds-nav-contact svg{transition:transform .3s}.ds-nav-contact:hover svg{transform:translate(3px,-3px)}.ds-dot{background:var(--accent-light,#a9beff);width:7px;height:7px;border-radius:50%}@media(prefers-reduced-transparency:reduce){.ds-nav-contact{background:#161b24;backdrop-filter:none}}.ds-roll-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.ds-roll-window{display:inline-block;overflow:hidden;height:1.13em;vertical-align:bottom}.ds-roll-glyph{display:block;line-height:1.13;transition:transform .65s cubic-bezier(.22,1,.36,1)}.ds-roll-glyph>span{display:block;height:1.13em}.ds-roll:hover .ds-roll-glyph,.ds-roll:focus-visible .ds-roll-glyph{transform:translateY(-50%)}:host-context([data-motion=\"off\"]) .ds-roll-glyph{transform:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){:host-context(:not([data-motion=\"on\"])) .ds-roll-glyph{transition:none}} .ds-inner-nav{display:flex;flex-wrap:wrap;gap:24px;padding:24px;background:#fcfcfa;color:#151515;border-bottom:1px solid #deded9}.ds-inner-nav a{color:inherit;text-decoration:none}.ds-inner-nav a:first-child{color:#2447ff}"
+    },
+    {
+      "name": "Concept Study Tile",
+      "kind": "card",
+      "refersTo": "study-card",
+      "description": "The in-house identity tile uses generated NasyrTech stationery artwork, a 96-cell hover/focus reveal, a visible white information plate and royal-blue squares. The exact standalone brand logo remains separately preserved.",
+      "html": "<a href=\"/case-studies/vora/\" class=\"ds-study\" aria-label=\"Explore NasyrTech concept study\"><img class=\"ds-study-art\" src=\"/images/generated/nasyrtech-stationery-1440.webp\" alt=\"NasyrTech in-house stationery concept\" width=\"3840\" height=\"2160\"/><span class=\"ds-pixels\" aria-hidden=\"true\"><i style=\"left:0%;top:0%;--ds-in-delay:0s;--ds-out-delay:0.24s\"></i><i style=\"left:8.333333333333334%;top:0%;--ds-in-delay:0.018s;--ds-out-delay:0.228s\"></i><i style=\"left:16.666666666666668%;top:0%;--ds-in-delay:0.036s;--ds-out-delay:0.216s\"></i><i style=\"left:25%;top:0%;--ds-in-delay:0.05399999999999999s;--ds-out-delay:0.20400000000000001s\"></i><i style=\"left:33.333333333333336%;top:0%;--ds-in-delay:0.072s;--ds-out-delay:0.192s\"></i><i style=\"left:41.666666666666664%;top:0%;--ds-in-delay:0.09s;--ds-out-delay:0.18s\"></i><i style=\"left:50%;top:0%;--ds-in-delay:0.10799999999999998s;--ds-out-delay:0.168s\"></i><i style=\"left:58.333333333333336%;top:0%;--ds-in-delay:0.126s;--ds-out-delay:0.156s\"></i><i style=\"left:66.66666666666667%;top:0%;--ds-in-delay:0.144s;--ds-out-delay:0.14400000000000002s\"></i><i style=\"left:75%;top:0%;--ds-in-delay:0.16199999999999998s;--ds-out-delay:0.132s\"></i><i style=\"left:83.33333333333333%;top:0%;--ds-in-delay:0.18s;--ds-out-delay:0.12s\"></i><i style=\"left:91.66666666666667%;top:0%;--ds-in-delay:0.19799999999999998s;--ds-out-delay:0.108s\"></i><i style=\"left:0%;top:12.5%;--ds-in-delay:0.018s;--ds-out-delay:0.228s\"></i><i style=\"left:8.333333333333334%;top:12.5%;--ds-in-delay:0.036s;--ds-out-delay:0.216s\"></i><i style=\"left:16.666666666666668%;top:12.5%;--ds-in-delay:0.05399999999999999s;--ds-out-delay:0.20400000000000001s\"></i><i style=\"left:25%;top:12.5%;--ds-in-delay:0.072s;--ds-out-delay:0.192s\"></i><i style=\"left:33.333333333333336%;top:12.5%;--ds-in-delay:0.09s;--ds-out-delay:0.18s\"></i><i style=\"left:41.666666666666664%;top:12.5%;--ds-in-delay:0.10799999999999998s;--ds-out-delay:0.168s\"></i><i style=\"left:50%;top:12.5%;--ds-in-delay:0.126s;--ds-out-delay:0.156s\"></i><i style=\"left:58.333333333333336%;top:12.5%;--ds-in-delay:0.144s;--ds-out-delay:0.14400000000000002s\"></i><i style=\"left:66.66666666666667%;top:12.5%;--ds-in-delay:0.16199999999999998s;--ds-out-delay:0.132s\"></i><i style=\"left:75%;top:12.5%;--ds-in-delay:0.18s;--ds-out-delay:0.12s\"></i><i style=\"left:83.33333333333333%;top:12.5%;--ds-in-delay:0.19799999999999998s;--ds-out-delay:0.108s\"></i><i style=\"left:91.66666666666667%;top:12.5%;--ds-in-delay:0.21599999999999997s;--ds-out-delay:0.096s\"></i><i style=\"left:0%;top:25%;--ds-in-delay:0.036s;--ds-out-delay:0.216s\"></i><i style=\"left:8.333333333333334%;top:25%;--ds-in-delay:0.05399999999999999s;--ds-out-delay:0.20400000000000001s\"></i><i style=\"left:16.666666666666668%;top:25%;--ds-in-delay:0.072s;--ds-out-delay:0.192s\"></i><i style=\"left:25%;top:25%;--ds-in-delay:0.09s;--ds-out-delay:0.18s\"></i><i style=\"left:33.333333333333336%;top:25%;--ds-in-delay:0.10799999999999998s;--ds-out-delay:0.168s\"></i><i style=\"left:41.666666666666664%;top:25%;--ds-in-delay:0.126s;--ds-out-delay:0.156s\"></i><i style=\"left:50%;top:25%;--ds-in-delay:0.144s;--ds-out-delay:0.14400000000000002s\"></i><i style=\"left:58.333333333333336%;top:25%;--ds-in-delay:0.16199999999999998s;--ds-out-delay:0.132s\"></i><i style=\"left:66.66666666666667%;top:25%;--ds-in-delay:0.18s;--ds-out-delay:0.12s\"></i><i style=\"left:75%;top:25%;--ds-in-delay:0.19799999999999998s;--ds-out-delay:0.108s\"></i><i style=\"left:83.33333333333333%;top:25%;--ds-in-delay:0.21599999999999997s;--ds-out-delay:0.096s\"></i><i style=\"left:91.66666666666667%;top:25%;--ds-in-delay:0.23399999999999999s;--ds-out-delay:0.084s\"></i><i style=\"left:0%;top:37.5%;--ds-in-delay:0.05399999999999999s;--ds-out-delay:0.20400000000000001s\"></i><i style=\"left:8.333333333333334%;top:37.5%;--ds-in-delay:0.072s;--ds-out-delay:0.192s\"></i><i style=\"left:16.666666666666668%;top:37.5%;--ds-in-delay:0.09s;--ds-out-delay:0.18s\"></i><i style=\"left:25%;top:37.5%;--ds-in-delay:0.10799999999999998s;--ds-out-delay:0.168s\"></i><i style=\"left:33.333333333333336%;top:37.5%;--ds-in-delay:0.126s;--ds-out-delay:0.156s\"></i><i style=\"left:41.666666666666664%;top:37.5%;--ds-in-delay:0.144s;--ds-out-delay:0.14400000000000002s\"></i><i style=\"left:50%;top:37.5%;--ds-in-delay:0.16199999999999998s;--ds-out-delay:0.132s\"></i><i style=\"left:58.333333333333336%;top:37.5%;--ds-in-delay:0.18s;--ds-out-delay:0.12s\"></i><i style=\"left:66.66666666666667%;top:37.5%;--ds-in-delay:0.19799999999999998s;--ds-out-delay:0.108s\"></i><i style=\"left:75%;top:37.5%;--ds-in-delay:0.21599999999999997s;--ds-out-delay:0.096s\"></i><i style=\"left:83.33333333333333%;top:37.5%;--ds-in-delay:0.23399999999999999s;--ds-out-delay:0.084s\"></i><i style=\"left:91.66666666666667%;top:37.5%;--ds-in-delay:0.252s;--ds-out-delay:0.07200000000000001s\"></i><i style=\"left:0%;top:50%;--ds-in-delay:0.072s;--ds-out-delay:0.192s\"></i><i style=\"left:8.333333333333334%;top:50%;--ds-in-delay:0.09s;--ds-out-delay:0.18s\"></i><i style=\"left:16.666666666666668%;top:50%;--ds-in-delay:0.10799999999999998s;--ds-out-delay:0.168s\"></i><i style=\"left:25%;top:50%;--ds-in-delay:0.126s;--ds-out-delay:0.156s\"></i><i style=\"left:33.333333333333336%;top:50%;--ds-in-delay:0.144s;--ds-out-delay:0.14400000000000002s\"></i><i style=\"left:41.666666666666664%;top:50%;--ds-in-delay:0.16199999999999998s;--ds-out-delay:0.132s\"></i><i style=\"left:50%;top:50%;--ds-in-delay:0.18s;--ds-out-delay:0.12s\"></i><i style=\"left:58.333333333333336%;top:50%;--ds-in-delay:0.19799999999999998s;--ds-out-delay:0.108s\"></i><i style=\"left:66.66666666666667%;top:50%;--ds-in-delay:0.21599999999999997s;--ds-out-delay:0.096s\"></i><i style=\"left:75%;top:50%;--ds-in-delay:0.23399999999999999s;--ds-out-delay:0.084s\"></i><i style=\"left:83.33333333333333%;top:50%;--ds-in-delay:0.252s;--ds-out-delay:0.07200000000000001s\"></i><i style=\"left:91.66666666666667%;top:50%;--ds-in-delay:0.26999999999999996s;--ds-out-delay:0.06s\"></i><i style=\"left:0%;top:62.5%;--ds-in-delay:0.09s;--ds-out-delay:0.18s\"></i><i style=\"left:8.333333333333334%;top:62.5%;--ds-in-delay:0.10799999999999998s;--ds-out-delay:0.168s\"></i><i style=\"left:16.666666666666668%;top:62.5%;--ds-in-delay:0.126s;--ds-out-delay:0.156s\"></i><i style=\"left:25%;top:62.5%;--ds-in-delay:0.144s;--ds-out-delay:0.14400000000000002s\"></i><i style=\"left:33.333333333333336%;top:62.5%;--ds-in-delay:0.16199999999999998s;--ds-out-delay:0.132s\"></i><i style=\"left:41.666666666666664%;top:62.5%;--ds-in-delay:0.18s;--ds-out-delay:0.12s\"></i><i style=\"left:50%;top:62.5%;--ds-in-delay:0.19799999999999998s;--ds-out-delay:0.108s\"></i><i style=\"left:58.333333333333336%;top:62.5%;--ds-in-delay:0.21599999999999997s;--ds-out-delay:0.096s\"></i><i style=\"left:66.66666666666667%;top:62.5%;--ds-in-delay:0.23399999999999999s;--ds-out-delay:0.084s\"></i><i style=\"left:75%;top:62.5%;--ds-in-delay:0.252s;--ds-out-delay:0.07200000000000001s\"></i><i style=\"left:83.33333333333333%;top:62.5%;--ds-in-delay:0.26999999999999996s;--ds-out-delay:0.06s\"></i><i style=\"left:91.66666666666667%;top:62.5%;--ds-in-delay:0.288s;--ds-out-delay:0.048s\"></i><i style=\"left:0%;top:75%;--ds-in-delay:0.10799999999999998s;--ds-out-delay:0.168s\"></i><i style=\"left:8.333333333333334%;top:75%;--ds-in-delay:0.126s;--ds-out-delay:0.156s\"></i><i style=\"left:16.666666666666668%;top:75%;--ds-in-delay:0.144s;--ds-out-delay:0.14400000000000002s\"></i><i style=\"left:25%;top:75%;--ds-in-delay:0.16199999999999998s;--ds-out-delay:0.132s\"></i><i style=\"left:33.333333333333336%;top:75%;--ds-in-delay:0.18s;--ds-out-delay:0.12s\"></i><i style=\"left:41.666666666666664%;top:75%;--ds-in-delay:0.19799999999999998s;--ds-out-delay:0.108s\"></i><i style=\"left:50%;top:75%;--ds-in-delay:0.21599999999999997s;--ds-out-delay:0.096s\"></i><i style=\"left:58.333333333333336%;top:75%;--ds-in-delay:0.23399999999999999s;--ds-out-delay:0.084s\"></i><i style=\"left:66.66666666666667%;top:75%;--ds-in-delay:0.252s;--ds-out-delay:0.07200000000000001s\"></i><i style=\"left:75%;top:75%;--ds-in-delay:0.26999999999999996s;--ds-out-delay:0.06s\"></i><i style=\"left:83.33333333333333%;top:75%;--ds-in-delay:0.288s;--ds-out-delay:0.048s\"></i><i style=\"left:91.66666666666667%;top:75%;--ds-in-delay:0.306s;--ds-out-delay:0.036000000000000004s\"></i><i style=\"left:0%;top:87.5%;--ds-in-delay:0.126s;--ds-out-delay:0.156s\"></i><i style=\"left:8.333333333333334%;top:87.5%;--ds-in-delay:0.144s;--ds-out-delay:0.14400000000000002s\"></i><i style=\"left:16.666666666666668%;top:87.5%;--ds-in-delay:0.16199999999999998s;--ds-out-delay:0.132s\"></i><i style=\"left:25%;top:87.5%;--ds-in-delay:0.18s;--ds-out-delay:0.12s\"></i><i style=\"left:33.333333333333336%;top:87.5%;--ds-in-delay:0.19799999999999998s;--ds-out-delay:0.108s\"></i><i style=\"left:41.666666666666664%;top:87.5%;--ds-in-delay:0.21599999999999997s;--ds-out-delay:0.096s\"></i><i style=\"left:50%;top:87.5%;--ds-in-delay:0.23399999999999999s;--ds-out-delay:0.084s\"></i><i style=\"left:58.333333333333336%;top:87.5%;--ds-in-delay:0.252s;--ds-out-delay:0.07200000000000001s\"></i><i style=\"left:66.66666666666667%;top:87.5%;--ds-in-delay:0.26999999999999996s;--ds-out-delay:0.06s\"></i><i style=\"left:75%;top:87.5%;--ds-in-delay:0.288s;--ds-out-delay:0.048s\"></i><i style=\"left:83.33333333333333%;top:87.5%;--ds-in-delay:0.306s;--ds-out-delay:0.036000000000000004s\"></i><i style=\"left:91.66666666666667%;top:87.5%;--ds-in-delay:0.32399999999999995s;--ds-out-delay:0.024s\"></i></span><span class=\"ds-study-open\" aria-hidden=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 256 256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"><path d=\"M128 48v160M48 128h160\"/></svg></span><span class=\"ds-study-reveal\" aria-hidden=\"true\">Explore the<br/>concept.<svg width=\"38\" height=\"38\" viewBox=\"0 0 256 256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M64 192 192 64M64 64h128v128\"/></svg></span><span class=\"ds-study-magnets\" aria-hidden=\"true\"><i style=\"left:5%;top:25%;width:14px;height:14px\"></i><i style=\"left:10%;top:40%;width:9px;height:9px\"></i><i style=\"left:4%;top:54%;width:6px;height:6px\"></i><i style=\"left:84%;top:57%;width:13px;height:13px\"></i><i style=\"left:90%;top:72%;width:8px;height:8px\"></i><i style=\"left:79%;top:79%;width:5px;height:5px\"></i></span><span class=\"ds-study-info\"><span class=\"ds-study-title\">NasyrTech</span><span class=\"ds-study-category\">In-house identity<span>2026</span></span></span></a>",
+      "css": ".ds-study{position:relative;overflow:hidden;aspect-ratio:4/3;display:block;width:100%;padding:0;text-align:left;background:#090c17;border:0;color:var(--ink,#151515);font-family:\"Archivo Variable\",sans-serif;isolation:isolate;cursor:pointer}.ds-study-art{width:100%;height:100%;object-fit:cover;padding:0;background:#03050a;transition:transform 1s cubic-bezier(.22,1,.36,1)}.ds-study:hover .ds-study-art,.ds-study:focus-visible .ds-study-art{transform:scale(1.045)}.ds-pixels{position:absolute;inset:0;z-index:1;pointer-events:none}.ds-pixels i{position:absolute;width:calc(100% / 12 + .5px);height:calc(100% / 8 + .5px);background:#050b22e8;transform:scale(0);opacity:0;transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .25s;transition-delay:var(--ds-out-delay);transform-origin:center}.ds-study:hover .ds-pixels i,.ds-study:focus-visible .ds-pixels i{transform:scale(1);opacity:1;transition-delay:var(--ds-in-delay)}.ds-study-open{position:absolute;right:18px;top:18px;width:34px;height:34px;border:1px solid #ffffff70;color:#fff;display:grid;place-items:center;z-index:3;background:#0003;transition:background .3s,transform .4s}.ds-study:hover .ds-study-open,.ds-study:focus-visible .ds-study-open{background:var(--royal,#2447ff);transform:rotate(90deg)}.ds-study-info{position:absolute;bottom:0;left:0;max-width:85%;background:#fff;padding:14px 21px 16px;z-index:3}.ds-study-title{display:block;font-size:clamp(26px,2.6vw,39px);font-weight:500;letter-spacing:-.03em;line-height:1.12}.ds-study-category{display:flex;gap:25px;margin-top:9px;font-size:12px;color:var(--muted,#62625e);line-height:1.4}.ds-study-category>span{color:var(--ink,#151515)}.ds-study-reveal{position:absolute;top:22%;left:17%;z-index:2;font-size:clamp(28px,3.4vw,48px);line-height:1.1;letter-spacing:-.03em;color:#fff;opacity:0;transform:translateY(14px);transition:opacity .3s .13s,transform .5s .13s;pointer-events:none}.ds-study-reveal svg{display:block;margin-top:18px;color:var(--accent-light,#a9beff)}.ds-study:hover .ds-study-reveal,.ds-study:focus-visible .ds-study-reveal{opacity:1;transform:translateY(0)}.ds-study-magnets{position:absolute;inset:0;z-index:2;pointer-events:none}.ds-study-magnets i{position:absolute;background:var(--royal,#2447ff);opacity:0;transition:opacity .3s}.ds-study:hover .ds-study-magnets i,.ds-study:focus-visible .ds-study-magnets i{opacity:1}.ds-study:focus-visible{outline:3px solid var(--accent,#2447ff);outline-offset:5px}[data-motion=\"off\"] .ds-study *{transition-duration:0s!important;transition-delay:0s!important}@media(max-width:600px){.ds-study-info{padding:12px 14px;max-width:90%}.ds-study-title{font-size:28px}.ds-study-category{font-size:10px;gap:15px}.ds-study-reveal{font-size:33px;top:20%}}"
+    },
+    {
+      "name": "Supplied Brand Lockup",
+      "kind": "custom",
+      "description": "Original native-alpha PNG geometry with SourceAlpha ink treatment: royal symbol with white lettering on dark, and royal throughout on light.",
+      "html": "<div class=\"ds-brand-dark\"><span class=\"ds-brand\" role=\"img\" aria-label=\"NasyrTech\"><svg class=\"ds-brand-symbol\" viewBox=\"488 145 560 525\" aria-hidden=\"true\"><defs><filter id=\"ds-brand-dark-symbol\" color-interpolation-filters=\"sRGB\"><feFlood flood-color=\"#2447ff\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter></defs><image href=\"/images/nasyrtech-logo.png\" width=\"1536\" height=\"1024\" filter=\"url(#ds-brand-dark-symbol)\"/></svg><svg class=\"ds-brand-lettering\" viewBox=\"65 677 1410 265\" aria-hidden=\"true\"><defs><filter id=\"ds-brand-dark-lettering\" color-interpolation-filters=\"sRGB\"><feFlood flood-color=\"#fff\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter></defs><image href=\"/images/nasyrtech-logo.png\" width=\"1536\" height=\"1024\" filter=\"url(#ds-brand-dark-lettering)\"/></svg></span></div><div class=\"ds-brand-light\"><span class=\"ds-brand\" role=\"img\" aria-label=\"NasyrTech\"><svg class=\"ds-brand-symbol\" viewBox=\"488 145 560 525\" aria-hidden=\"true\"><defs><filter id=\"ds-brand-light-symbol\" color-interpolation-filters=\"sRGB\"><feFlood flood-color=\"#2447ff\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter></defs><image href=\"/images/nasyrtech-logo.png\" width=\"1536\" height=\"1024\" filter=\"url(#ds-brand-light-symbol)\"/></svg><svg class=\"ds-brand-lettering\" viewBox=\"65 677 1410 265\" aria-hidden=\"true\"><defs><filter id=\"ds-brand-light-lettering\" color-interpolation-filters=\"sRGB\"><feFlood flood-color=\"#2447ff\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter></defs><image href=\"/images/nasyrtech-logo.png\" width=\"1536\" height=\"1024\" filter=\"url(#ds-brand-light-lettering)\"/></svg></span></div>",
+      "css": ".ds-brand{display:inline-flex;align-items:center;gap:10px;line-height:1;isolation:isolate;flex-shrink:0}.ds-brand svg{display:block;overflow:hidden;flex-shrink:0}.ds-brand-symbol{width:48px;height:48px}.ds-brand-lettering{width:178px;height:36px}.ds-brand-dark{padding:24px;background:#040610}.ds-brand-light{padding:24px;background:var(--paper,#fcfcfa)}@media(max-width:800px){.ds-brand{gap:6px}.ds-brand-symbol{width:34px;height:36px}.ds-brand-lettering{width:124px;height:29px}}",
+      "refersTo": "brand-symbol"
+    },
+    {
+      "name": "Capability Controls",
+      "kind": "custom",
+      "refersTo": "reel-arrow",
+      "description": "Direct selection, a shared three-second progress/countdown display, explicit pause and circular previous/next controls.",
+      "html": "<div class=\"ds-reel\"><div class=\"ds-reel-tabs\" role=\"group\" aria-label=\"Choose a capability\"><button class=\"ds-reel-tab\" aria-pressed=\"true\">Brand<span class=\"ds-reel-line\"></span></button><button class=\"ds-reel-tab\" aria-pressed=\"false\">Digital</button><button class=\"ds-reel-tab\" aria-pressed=\"false\">Motion &amp; play</button></div><div class=\"ds-reel-controls\"><div class=\"ds-reel-progress\" aria-hidden=\"true\"><span class=\"ds-reel-current\"><i></i></span><span></span><span></span></div><span class=\"ds-reel-timer\" aria-hidden=\"true\">3s<span> / 3s</span></span><button class=\"ds-reel-play\" aria-label=\"Pause slider autoplay\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 256 256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\" aria-hidden=\"true\"><path d=\"M80 48v160M176 48v160\"/></svg></button><button class=\"ds-reel-arrow\" aria-label=\"Previous capability\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 256 256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M216 128H40m72-72-72 72 72 72\"/></svg></button><button class=\"ds-reel-arrow\" aria-label=\"Next capability\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 256 256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M40 128h176m-72-72 72 72-72 72\"/></svg></button></div></div>",
+      "css": ".ds-reel{font-family:\"Archivo Variable\",sans-serif;color:var(--ink,#151515)}.ds-reel-tabs{display:flex;border-bottom:1px solid var(--line,#deded9);gap:40px;margin-bottom:24px}.ds-reel-tab{position:relative;padding:17px 0;font:inherit;font-size:16px;color:var(--muted,#62625e);background:none;border:0;cursor:pointer}.ds-reel-tab[aria-pressed=\"true\"]{color:var(--royal,#2447ff)}.ds-reel-line{position:absolute;height:3px;background:var(--royal,#2447ff);left:0;right:0;bottom:-1px}.ds-reel-controls{display:flex;align-items:center;gap:10px;padding-top:22px}.ds-reel-progress{display:flex;gap:6px;margin-right:auto}.ds-reel-progress span{width:45px;height:3px;background:var(--line,#deded9);transition:background .3s}.ds-reel-progress .ds-reel-current{background:var(--royal,#2447ff)}.ds-reel-arrow{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line,#deded9);border-radius:50%;background:transparent;color:inherit;cursor:pointer;transition:background .25s,color .25s,transform .25s}.ds-reel-arrow:hover{background:var(--royal,#2447ff);color:#fff;transform:translateY(-2px)}.ds-reel-tab:focus-visible,.ds-reel-arrow:focus-visible{outline:3px solid var(--accent,#2447ff);outline-offset:5px}@media(max-width:650px){.ds-reel-tabs{gap:24px}.ds-reel-tab{font-size:14px}}.ds-reel-progress span{position:relative;overflow:hidden}.ds-reel-progress .ds-reel-current{background:var(--line,#deded9)}.ds-reel-progress i{display:block;width:100%;height:100%;background:var(--royal,#2447ff);transform:scaleX(0);transform-origin:left}.ds-reel-timer{font-size:13px;font-variant-numeric:tabular-nums;min-width:78px;color:var(--ink,#151515)}.ds-reel-timer>span{color:var(--muted,#62625e)}.ds-reel-play{width:48px;height:48px;display:grid;place-items:center;border:1px solid transparent;border-radius:50%;background:transparent;color:inherit;cursor:pointer;margin-right:12px;transition:background .25s,color .25s,transform .25s}.ds-reel-play:hover{background:var(--royal,#2447ff);color:#fff;transform:translateY(-2px)}.ds-reel-play:focus-visible{outline:3px solid var(--accent,#2447ff);outline-offset:5px}@media(max-width:600px){.ds-reel-progress span{width:30px}.ds-reel-timer{font-size:12px;min-width:67px}.ds-reel-play{margin-right:0}.ds-reel-controls{gap:6px}}"
+    },
+    {
+      "name": "Sideways Service Gallery",
+      "kind": "custom",
+      "refersTo": "service-rail",
+      "description": "Seven photographic rails expand on hover or focus, with three purpose-led groups of deliverables in each category and 80 offerings overall. The app preserves all detail sections in the document, shows the selected one after enhancement, uses tap/focus accordion state below 760px, and preselects the chosen inquiry category. Actions read Plan a project, or Plan a smarter workflow for AI. Initial homepage HTML includes all seven descriptions and 80 offerings, nine FAQ entries and an Organization OfferCatalog; dedicated service routes accompany this extension while preserving owner-private access. This preview demonstrates the same material, grouped layout and focus treatment.",
+      "html": "<div class=\"ds-services\"><div class=\"ds-service-gallery\"><article class=\"ds-service-panel\"><button class=\"ds-service-rail\" type=\"button\"><span>01</span><span class=\"ds-service-title\">Branding &amp; design</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16\"/></svg></button><div class=\"ds-service-media\"><img src=\"/images/services/branding-design-1440.webp\" alt=\"Pastel design stationery, silver paper clips and a planner arranged on a white studio surface.\" style=\"object-position:60% 62%\"/><span class=\"ds-service-caption\">A brand that feels unmistakably yours.</span></div></article><article class=\"ds-service-panel\"><button class=\"ds-service-rail\" type=\"button\"><span>02</span><span class=\"ds-service-title\">Websites &amp; e-commerce</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16\"/></svg></button><div class=\"ds-service-media\"><img src=\"/images/services/websites-ecommerce-1440.webp\" alt=\"Minimal desktop workstation with a widescreen display, white keyboard and silver accessories.\" style=\"object-position:48% 48%\"/><span class=\"ds-service-caption\">From first visit to confident checkout.</span></div></article><article class=\"ds-service-panel\"><button class=\"ds-service-rail\" type=\"button\"><span>03</span><span class=\"ds-service-title\">Web &amp; mobile apps</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16\"/></svg></button><div class=\"ds-service-media\"><img src=\"/images/services/apps-products-1440.webp\" alt=\"Close view of a hand holding a slim silver smartphone against a dark background.\" style=\"object-position:49% 48%\"/><span class=\"ds-service-caption\">Useful ideas. Intuitive products.</span></div></article><article class=\"ds-service-panel\"><button class=\"ds-service-rail\" type=\"button\"><span>04</span><span class=\"ds-service-title\">Digital marketing</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16\"/></svg></button><div class=\"ds-service-media\"><img src=\"/images/services/marketing-growth-1440.webp\" alt=\"Large outdoor campaign billboard in a clean silver frame against a pale sky.\" style=\"object-position:55% 46%\"/><span class=\"ds-service-caption\">Reach the right people. Give them a reason.</span></div></article><article class=\"ds-service-panel\"><button class=\"ds-service-rail\" type=\"button\"><span>05</span><span class=\"ds-service-title\">Animation &amp; video</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16\"/></svg></button><div class=\"ds-service-media\"><img src=\"/images/services/animation-video-1440.webp\" alt=\"Professional cinema camera with a large lens mounted on a production rig.\" style=\"object-position:43% 50%\"/><span class=\"ds-service-caption\">Complex ideas, made easy to feel.</span></div></article><article class=\"ds-service-panel\"><button class=\"ds-service-rail\" type=\"button\"><span>06</span><span class=\"ds-service-title\">Games &amp; experiences</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16\"/></svg></button><div class=\"ds-service-media\"><img src=\"/images/services/games-experiences-1440.webp\" alt=\"Silver game controller with illuminated cyan rings around both analog sticks.\" style=\"object-position:48% 40%\"/><span class=\"ds-service-caption\">Build worlds people want to play in.</span></div></article><article class=\"ds-service-panel\"><button class=\"ds-service-rail\" type=\"button\"><span>07</span><span class=\"ds-service-title\">AI &amp; automation</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16\"/></svg></button><div class=\"ds-service-media\"><img src=\"/images/services/ai-automation-1440.webp\" alt=\"Close-up of a computer circuit board with microchips and electronic components lit in blue and amber.\" style=\"object-position:52% 48%\"/><span class=\"ds-service-caption\">Less repetitive work. More room to grow.</span></div></article></div><div class=\"ds-service-detail\"><div><h3>Branding &amp; design</h3><p>Build a consistent identity across every customer touchpoint. Our branding and graphic design services connect your logo, brand guidelines, packaging and merchandise into a visual system people can recognise.</p></div><div><div class=\"ds-service-deliverables\"><div><h4>Identity &amp; direction</h4><ul><li>Brand strategy &amp; positioning</li><li>Brand identity design</li><li>Logo design</li><li>Brand guidelines</li></ul></div><div><h4>Packaging &amp; print</h4><ul><li>Packaging design</li><li>Print collateral &amp; stationery</li><li>Brochures &amp; promotional materials</li></ul></div><div><h4>Brand in the world</h4><ul><li>Merchandise design</li><li>Social media brand assets</li><li>Art direction</li></ul></div></div><a href=\"/contact/\">Plan a project <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></a></div></div></div>",
+      "css": ".ds-services{font-family:\"Archivo Variable\",sans-serif;color:var(--ink,#151515)}.ds-service-gallery{display:flex;height:400px;overflow:hidden;border-block:1px solid var(--line,#deded9)}.ds-service-panel{display:flex;flex:0 0 56px;min-width:56px;overflow:hidden;border-right:1px solid var(--line,#deded9);transition:flex-grow .65s cubic-bezier(.22,1,.36,1)}.ds-service-panel:first-child,.ds-service-panel:hover,.ds-service-panel:focus-within{flex-grow:1}.ds-service-gallery:has(.ds-service-panel:not(:first-child):hover) .ds-service-panel:first-child,.ds-service-gallery:has(.ds-service-panel:not(:first-child):focus-within) .ds-service-panel:first-child{flex-grow:0}.ds-service-rail{width:56px;flex:0 0 56px;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:22px 0;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer}.ds-service-rail>span:first-child{font-size:12px}.ds-service-title{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:21px}.ds-service-rail:hover,.ds-service-rail:focus{background:var(--accent,#2447ff);color:white}.ds-service-rail:focus-visible{outline:3px solid var(--accent,#2447ff);outline-offset:-5px}.ds-service-media{position:relative;flex:1;min-width:0;overflow:hidden;background:#111726}.ds-service-media img{width:100%;height:100%;object-fit:cover;max-width:none}.ds-service-caption{position:absolute;bottom:16px;left:16px;right:16px;min-width:200px;background:#ffffffef;padding:18px 22px;font-size:20px}.ds-service-detail{display:grid;grid-template-columns:.85fr 1.4fr;gap:6%;min-height:310px;padding-top:34px}.ds-service-detail h3{font-size:28px;font-weight:500;letter-spacing:-.025em;margin:12px 0}.ds-service-detail p{font-size:16px;line-height:1.7;color:var(--muted,#62625e)}.ds-service-deliverables{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.ds-service-deliverables h4{font-size:14px;font-weight:600;color:var(--accent-control,#2447ff);margin:0 0 12px;line-height:1.4}.ds-service-deliverables ul{list-style:none;margin:0;padding:0}.ds-service-deliverables li{font-size:13px;color:var(--muted,#62625e);line-height:1.6;margin:0 0 8px}.ds-service-detail a{display:inline-flex;align-items:center;gap:14px;margin-top:24px;padding-bottom:7px;border-bottom:1px solid var(--accent,#2447ff);color:var(--accent,#2447ff);text-decoration:none;min-height:38px}.ds-service-detail a:focus-visible{outline:3px solid var(--accent,#2447ff);outline-offset:5px}@media(max-width:1000px){.ds-service-detail{grid-template-columns:1fr;gap:26px}.ds-service-deliverables{gap:30px}}@media(max-width:760px){.ds-service-gallery{flex-direction:column;height:auto}.ds-service-panel{display:block;flex:auto}.ds-service-rail{width:100%;height:72px;flex-direction:row;padding:0 18px;gap:18px}.ds-service-title{writing-mode:horizontal-tb;transform:none;font-size:20px}.ds-service-media{display:none;height:320px}.ds-service-panel:first-child .ds-service-media,.ds-service-panel:hover .ds-service-media,.ds-service-panel:focus-within .ds-service-media{display:block}.ds-service-detail{grid-template-columns:1fr}.ds-service-caption{font-size:17px;min-width:0}}:host-context([data-motion=\"off\"]) .ds-service-panel{transition:none}@media(max-width:500px){.ds-service-deliverables{grid-template-columns:1fr 1fr;gap:22px 18px}.ds-service-detail{padding-top:26px}}"
+    },
+    {
+      "name": "Dimensional Process Card",
+      "kind": "card",
+      "refersTo": "process-card",
+      "description": "Discover represents the four rounded stage instruments. Native details makes this self-contained preview expandable; the app uses a button, inert detail, pointer spring tilt and in-view diagram animation.",
+      "html": "<details class=\"ds-process\"><summary><span class=\"ds-process-top\"><span>01</span><span>Explore <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></span></span><span class=\"ds-process-art\" aria-hidden=\"true\"><i class=\"ds-process-ring ds-process-ring-a\"></i><i class=\"ds-process-ring ds-process-ring-b\"></i><i class=\"ds-process-ring ds-process-ring-c\"></i><i class=\"ds-process-scan\"></i><i class=\"ds-process-point\"></i></span><span class=\"ds-process-title\">Discover</span><span class=\"ds-process-copy\">We listen, ask the right questions, and find what makes your brand matter.</span></summary><p>A shared understanding of the challenge, the audience, and the direction.</p></details>",
+      "css": ".ds-process{max-width:320px;background:var(--paper,#fcfcfa);border:1px solid #d7d9df;border-radius:16px;overflow:hidden;font-family:\"Archivo Variable\",sans-serif;color:var(--ink,#151515);transition:box-shadow .3s,transform .3s}.ds-process:hover,.ds-process:focus-within{box-shadow:0 20px 40px -25px #17339066;border-color:#2447ff80}.ds-process summary{display:block;list-style:none;padding:24px;cursor:pointer}.ds-process summary::-webkit-details-marker{display:none}.ds-process summary:focus-visible{outline:3px solid var(--accent,#2447ff);outline-offset:-5px;border-radius:16px}.ds-process-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted,#62625e)}.ds-process-top>span:last-child{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--accent,#2447ff)}.ds-process-top svg{transition:transform .3s}.ds-process[open] .ds-process-top svg{transform:rotate(90deg)}.ds-process-art{display:block;position:relative;height:165px;margin-top:12px;overflow:hidden}.ds-process-ring{border:1px solid #2447ff45;border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.ds-process-ring-a{width:146px;height:146px}.ds-process-ring-b{width:96px;height:96px}.ds-process-ring-c{width:44px;height:44px;background:#2447ff10}.ds-process-scan{position:absolute;left:50%;top:50%;width:74px;height:1px;background:var(--accent,#2447ff);transform-origin:left center;animation:ds-radar 6s linear infinite paused}.ds-process:hover .ds-process-scan,.ds-process:focus-within .ds-process-scan{animation-play-state:running}.ds-process-point{position:absolute;top:23%;left:35%;width:9px;height:9px;background:var(--accent,#2447ff);border:2px solid var(--paper,#fcfcfa);border-radius:50%;box-shadow:0 0 0 5px #2447ff15}.ds-process-title{display:block;font-size:29px;font-weight:500;letter-spacing:-.03em;margin:18px 0 10px}.ds-process-copy{display:block;color:var(--muted,#62625e);font-size:15px;line-height:1.65}.ds-process>p{margin:0 24px;padding:18px 0 24px;border-top:1px solid var(--line,#deded9);font-size:14px;line-height:1.65;color:var(--accent,#2447ff)}@keyframes ds-radar{to{transform:rotate(360deg)}}:host-context([data-motion=\"off\"]) .ds-process *{animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){.ds-process-scan{animation:none}}"
+    },
+    {
+      "name": "Paired Studio Footer",
+      "kind": "custom",
+      "refersTo": "footer-action-plate",
+      "description": "Pinned rounded film/navigation pair, exact unfiltered video, Caveat accents and original-logo cube/watermark. The opaque white action plate uses royal handwriting and ink CTA copy. App handlers supply random-study, replay, privacy and motion controls. The app adds circular LinkedIn, Facebook and Instagram buttons with spring feedback and a polite coming-soon status until profile URLs are supplied.",
+      "html": "<footer class=\"ds-footer\"><div class=\"ds-footer-panels\"><div class=\"ds-footer-film\"><video src=\"https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260503_104800_bc43ae09-f494-43e3-97d7-2f8c1692cfd7.mp4\" muted loop playsinline preload=\"metadata\" aria-hidden=\"true\" tabindex=\"-1\"></video><div class=\"ds-footer-film-content\"><a href=\"#top\" class=\"ds-footer-brand\" aria-label=\"NasyrTech home\"><svg class=\"ds-footer-symbol\" viewBox=\"488 145 560 525\" aria-hidden=\"true\"><defs><filter id=\"ds-footer-film-symbol\" color-interpolation-filters=\"sRGB\"><feFlood flood-color=\"#ffffff\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter></defs><image href=\"/images/nasyrtech-logo.png\" width=\"1536\" height=\"1024\" filter=\"url(#ds-footer-film-symbol)\"/></svg><svg class=\"ds-footer-lettering\" viewBox=\"65 677 1410 265\" aria-hidden=\"true\"><defs><filter id=\"ds-footer-film-lettering\" color-interpolation-filters=\"sRGB\"><feFlood flood-color=\"#ffffff\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter></defs><image href=\"/images/nasyrtech-logo.png\" width=\"1536\" height=\"1024\" filter=\"url(#ds-footer-film-lettering)\"/></svg></a><h2>Good people.<br/>Bold ideas.<br/>Great work.</h2><div class=\"ds-footer-plate\"><span class=\"ds-footer-handwritten\">Let’s make it happen.</span><a href=\"/contact/\">Start a project <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></a></div></div></div><div class=\"ds-footer-navigation\"><button type=\"button\" class=\"ds-footer-lucky\" aria-label=\"Feeling lucky? Explore a concept study\"><span class=\"ds-footer-handwritten\">Feeling lucky?</span><span class=\"ds-footer-cube\"><svg class=\"ds-footer-symbol\" viewBox=\"488 145 560 525\" aria-hidden=\"true\"><defs><filter id=\"ds-footer-cube-symbol\" color-interpolation-filters=\"sRGB\"><feFlood flood-color=\"#ffffff\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter></defs><image href=\"/images/nasyrtech-logo.png\" width=\"1536\" height=\"1024\" filter=\"url(#ds-footer-cube-symbol)\"/></svg></span></button><div class=\"ds-footer-columns\"><nav aria-label=\"Explore NasyrTech preview\"><h3 class=\"ds-footer-handwritten\">Explore</h3><a href=\"/about/\">The studio</a><a href=\"/portfolio/\">Our work</a><a href=\"/services/\">What we do</a><a href=\"/about/#process\">Our process</a><a href=\"/contact/#faq\">FAQs</a></nav><nav aria-label=\"Studio actions preview\"><h3 class=\"ds-footer-handwritten\">Make a connection</h3><a href=\"/contact/\">Start a project</a><button type=\"button\">Replay intro</button><button type=\"button\">Pause motion</button><button type=\"button\">Your privacy</button><a href=\"#top\">Back to top</a></nav></div><a class=\"ds-footer-brief\" href=\"/contact/\"><span>Your next big idea starts here.</span><span>Let’s talk <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></span></a><div class=\"ds-footer-legal\"><span>NasyrTech</span><a href=\"https://skiper-ui.com\">Motion inspiration: Skiper UI</a></div></div></div><div class=\"ds-footer-watermark\" aria-hidden=\"true\"><svg class=\"ds-footer-lettering\" viewBox=\"65 677 1410 265\" aria-hidden=\"true\"><defs><filter id=\"ds-footer-watermark-lettering\" color-interpolation-filters=\"sRGB\"><feFlood flood-color=\"#2447ff\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter></defs><image href=\"/images/nasyrtech-logo.png\" width=\"1536\" height=\"1024\" filter=\"url(#ds-footer-watermark-lettering)\"/></svg></div></footer>",
+      "css": ".ds-footer{font-family:\"Archivo Variable\",sans-serif;background:var(--paper,#fcfcfa);padding:45px 20px 0;color:var(--ink,#151515);overflow:hidden}.ds-footer a{color:inherit;text-decoration:none}.ds-footer button{font:inherit;border:0;background:none;cursor:pointer}.ds-footer a:focus-visible,.ds-footer button:focus-visible{outline:3px solid var(--accent,#2447ff);outline-offset:5px}.ds-footer-panels{display:grid;grid-template-columns:320px 1fr;gap:16px;max-width:1350px;margin:auto;position:relative;z-index:1}.ds-footer-film{position:relative;border-radius:28px;min-height:450px;background:#143bea;overflow:hidden;color:white}.ds-footer-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ds-footer-film-content{position:relative;z-index:1;padding:32px;min-height:450px;display:flex;flex-direction:column;align-items:flex-start}.ds-footer-brand{display:flex;align-items:center;gap:10px}.ds-footer-symbol{width:43px;height:43px}.ds-footer-lettering{width:178px;height:36px}.ds-footer-film h2{font-size:36px;font-weight:500;line-height:1.09;letter-spacing:-.035em;margin:40px 0;text-shadow:0 1px 8px #07268d45}.ds-footer-plate{margin-top:auto;align-self:stretch;background:white;color:var(--ink,#151515);padding:15px 18px 8px;border-radius:18px}.ds-footer-handwritten{font-family:\"Caveat Variable\",cursive;font-weight:500;letter-spacing:0}.ds-footer-plate>.ds-footer-handwritten{font-size:26px;display:block;transform:rotate(-4deg);transform-origin:left bottom;margin-bottom:12px;color:var(--accent,#2447ff)}.ds-footer-plate>a{display:flex;align-items:center;justify-content:space-between;padding-top:4px;border-top:1px solid var(--line,#deded9);font-size:15px;min-height:44px}.ds-footer-plate>a:hover svg{transform:translate(3px,-3px)}.ds-footer-navigation{background:#f0f1f5;border-radius:28px;padding:40px;position:relative;display:flex;flex-direction:column}.ds-footer-columns{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-right:50px}.ds-footer-columns nav{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.ds-footer-columns h3{font-size:27px;color:#646974;margin:0 0 13px;transform:rotate(-3deg);white-space:nowrap}.ds-footer-columns a,.ds-footer-columns button{font-size:14px;min-height:33px;display:inline-flex;align-items:center;padding:0;color:#303642;text-align:left}.ds-footer-columns a:hover,.ds-footer-columns button:hover{color:var(--accent,#2447ff)}.ds-footer-lucky{position:absolute;right:24px;top:-40px;padding:0;width:112px;display:flex;flex-direction:column;align-items:center;gap:8px}.ds-footer-lucky>.ds-footer-handwritten{font-size:23px;transform:rotate(8deg);color:#626775;white-space:nowrap}.ds-footer-cube{width:86px;height:86px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#5b78ff,#2447ff 55%,#1532d8);box-shadow:inset 1px 2px 2px #ffffff85,inset -4px -5px 0 #1634d2,0 12px 20px -8px #2447ff55;transform:perspective(450px) rotateX(12deg) rotateY(-20deg) rotateZ(-10deg);transition:transform .65s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-footer-cube .ds-footer-symbol{width:54px;height:54px}.ds-footer-lucky:hover .ds-footer-cube,.ds-footer-lucky:focus-visible .ds-footer-cube{transform:perspective(450px) rotateX(-10deg) rotateY(25deg) rotateZ(9deg) translateY(-7px)}.ds-footer-brief{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 20px;background:white;border-radius:100px;font-size:13px;margin-top:auto;min-height:55px}.ds-footer-brief>span:last-child{background:var(--ink,#151515);color:white;border-radius:100px;padding:12px 17px;display:flex;align-items:center;gap:10px;white-space:nowrap}.ds-footer-brief:hover>span:last-child{background:var(--accent,#2447ff)}.ds-footer-legal{display:flex;justify-content:space-between;gap:20px;font-size:11px;color:#666b75;margin-top:24px}.ds-footer-watermark{width:100%;opacity:.055;margin-top:-16px;pointer-events:none}.ds-footer-watermark .ds-footer-lettering{width:100%;height:auto}:host-context([data-motion=\"off\"]) .ds-footer-cube{transition:none}@media(max-width:860px){.ds-footer-panels{grid-template-columns:1fr}.ds-footer-film,.ds-footer-film-content{min-height:350px}.ds-footer-navigation{margin-top:35px;min-height:420px}.ds-footer-plate{max-width:320px}.ds-footer-watermark{margin-top:10px}}@media(max-width:500px){.ds-footer-navigation{padding:30px 22px;min-height:470px}.ds-footer-columns{gap:20px;padding-right:0;margin-top:45px}.ds-footer-columns h3{font-size:24px}.ds-footer-columns a,.ds-footer-columns button{font-size:13px}.ds-footer-brief{border-radius:18px;padding:10px;flex-direction:column;gap:12px;align-items:stretch;margin-top:26px;text-align:center}.ds-footer-brief>span:last-child{justify-content:center;border-radius:12px}.ds-footer-cube{width:72px;height:72px;border-radius:18px}}"
+    },
+    {
+      "name": "Service Capability Link",
+      "kind": "card",
+      "refersTo": "service-capability-primary",
+      "description": "Shared service-family and specialty capability link with a contextual SVG discipline icon, blue lead material and the shared 96-cell invitation. The native link leads to its relevant specialty or a service-preselected brief; the application supplies spring lift and rolling heading text.",
+      "html": "<a class=\"ds-service-capability\" href=\"/services/ui-ux-design/\" aria-label=\"Explore UI/UX & product design\"><svg class=\"ds-capability-icon\" viewBox=\"0 0 256 256\" width=\"54\" height=\"54\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M176,18H80A22,22,0,0,0,58,40V216a22,22,0,0,0,22,22h96a22,22,0,0,0,22-22V40A22,22,0,0,0,176,18ZM70,62H186V194H70ZM80,30h96a10,10,0,0,1,10,10V50H70V40A10,10,0,0,1,80,30Zm96,196H80a10,10,0,0,1-10-10V206H186v10A10,10,0,0,1,176,226Z\"/></svg><h3>UI/UX &amp; product design</h3><p>User journeys, information architecture, wireframes and interactive prototypes make the product concrete. Interface components create consistency as features grow.</p><span class=\"ds-capability-arrow\"><svg viewBox=\"0 0 256 256\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M64 192 192 64M64 64h128v128\"/></svg></span><span class=\"ds-capability-effect\" aria-hidden=\"true\"><span class=\"ds-capability-pixels\"><i style=\"left:0%;top:0%;--ds-pixel-in:0.000s;--ds-pixel-out:0.240s\"></i><i style=\"left:8.333333333333334%;top:0%;--ds-pixel-in:0.018s;--ds-pixel-out:0.228s\"></i><i style=\"left:16.666666666666668%;top:0%;--ds-pixel-in:0.036s;--ds-pixel-out:0.216s\"></i><i style=\"left:25%;top:0%;--ds-pixel-in:0.054s;--ds-pixel-out:0.204s\"></i><i style=\"left:33.333333333333336%;top:0%;--ds-pixel-in:0.072s;--ds-pixel-out:0.192s\"></i><i style=\"left:41.666666666666664%;top:0%;--ds-pixel-in:0.090s;--ds-pixel-out:0.180s\"></i><i style=\"left:50%;top:0%;--ds-pixel-in:0.108s;--ds-pixel-out:0.168s\"></i><i style=\"left:58.333333333333336%;top:0%;--ds-pixel-in:0.126s;--ds-pixel-out:0.156s\"></i><i style=\"left:66.66666666666667%;top:0%;--ds-pixel-in:0.144s;--ds-pixel-out:0.144s\"></i><i style=\"left:75%;top:0%;--ds-pixel-in:0.162s;--ds-pixel-out:0.132s\"></i><i style=\"left:83.33333333333333%;top:0%;--ds-pixel-in:0.180s;--ds-pixel-out:0.120s\"></i><i style=\"left:91.66666666666667%;top:0%;--ds-pixel-in:0.198s;--ds-pixel-out:0.108s\"></i><i style=\"left:0%;top:12.5%;--ds-pixel-in:0.018s;--ds-pixel-out:0.228s\"></i><i style=\"left:8.333333333333334%;top:12.5%;--ds-pixel-in:0.036s;--ds-pixel-out:0.216s\"></i><i style=\"left:16.666666666666668%;top:12.5%;--ds-pixel-in:0.054s;--ds-pixel-out:0.204s\"></i><i style=\"left:25%;top:12.5%;--ds-pixel-in:0.072s;--ds-pixel-out:0.192s\"></i><i style=\"left:33.333333333333336%;top:12.5%;--ds-pixel-in:0.090s;--ds-pixel-out:0.180s\"></i><i style=\"left:41.666666666666664%;top:12.5%;--ds-pixel-in:0.108s;--ds-pixel-out:0.168s\"></i><i style=\"left:50%;top:12.5%;--ds-pixel-in:0.126s;--ds-pixel-out:0.156s\"></i><i style=\"left:58.333333333333336%;top:12.5%;--ds-pixel-in:0.144s;--ds-pixel-out:0.144s\"></i><i style=\"left:66.66666666666667%;top:12.5%;--ds-pixel-in:0.162s;--ds-pixel-out:0.132s\"></i><i style=\"left:75%;top:12.5%;--ds-pixel-in:0.180s;--ds-pixel-out:0.120s\"></i><i style=\"left:83.33333333333333%;top:12.5%;--ds-pixel-in:0.198s;--ds-pixel-out:0.108s\"></i><i style=\"left:91.66666666666667%;top:12.5%;--ds-pixel-in:0.216s;--ds-pixel-out:0.096s\"></i><i style=\"left:0%;top:25%;--ds-pixel-in:0.036s;--ds-pixel-out:0.216s\"></i><i style=\"left:8.333333333333334%;top:25%;--ds-pixel-in:0.054s;--ds-pixel-out:0.204s\"></i><i style=\"left:16.666666666666668%;top:25%;--ds-pixel-in:0.072s;--ds-pixel-out:0.192s\"></i><i style=\"left:25%;top:25%;--ds-pixel-in:0.090s;--ds-pixel-out:0.180s\"></i><i style=\"left:33.333333333333336%;top:25%;--ds-pixel-in:0.108s;--ds-pixel-out:0.168s\"></i><i style=\"left:41.666666666666664%;top:25%;--ds-pixel-in:0.126s;--ds-pixel-out:0.156s\"></i><i style=\"left:50%;top:25%;--ds-pixel-in:0.144s;--ds-pixel-out:0.144s\"></i><i style=\"left:58.333333333333336%;top:25%;--ds-pixel-in:0.162s;--ds-pixel-out:0.132s\"></i><i style=\"left:66.66666666666667%;top:25%;--ds-pixel-in:0.180s;--ds-pixel-out:0.120s\"></i><i style=\"left:75%;top:25%;--ds-pixel-in:0.198s;--ds-pixel-out:0.108s\"></i><i style=\"left:83.33333333333333%;top:25%;--ds-pixel-in:0.216s;--ds-pixel-out:0.096s\"></i><i style=\"left:91.66666666666667%;top:25%;--ds-pixel-in:0.234s;--ds-pixel-out:0.084s\"></i><i style=\"left:0%;top:37.5%;--ds-pixel-in:0.054s;--ds-pixel-out:0.204s\"></i><i style=\"left:8.333333333333334%;top:37.5%;--ds-pixel-in:0.072s;--ds-pixel-out:0.192s\"></i><i style=\"left:16.666666666666668%;top:37.5%;--ds-pixel-in:0.090s;--ds-pixel-out:0.180s\"></i><i style=\"left:25%;top:37.5%;--ds-pixel-in:0.108s;--ds-pixel-out:0.168s\"></i><i style=\"left:33.333333333333336%;top:37.5%;--ds-pixel-in:0.126s;--ds-pixel-out:0.156s\"></i><i style=\"left:41.666666666666664%;top:37.5%;--ds-pixel-in:0.144s;--ds-pixel-out:0.144s\"></i><i style=\"left:50%;top:37.5%;--ds-pixel-in:0.162s;--ds-pixel-out:0.132s\"></i><i style=\"left:58.333333333333336%;top:37.5%;--ds-pixel-in:0.180s;--ds-pixel-out:0.120s\"></i><i style=\"left:66.66666666666667%;top:37.5%;--ds-pixel-in:0.198s;--ds-pixel-out:0.108s\"></i><i style=\"left:75%;top:37.5%;--ds-pixel-in:0.216s;--ds-pixel-out:0.096s\"></i><i style=\"left:83.33333333333333%;top:37.5%;--ds-pixel-in:0.234s;--ds-pixel-out:0.084s\"></i><i style=\"left:91.66666666666667%;top:37.5%;--ds-pixel-in:0.252s;--ds-pixel-out:0.072s\"></i><i style=\"left:0%;top:50%;--ds-pixel-in:0.072s;--ds-pixel-out:0.192s\"></i><i style=\"left:8.333333333333334%;top:50%;--ds-pixel-in:0.090s;--ds-pixel-out:0.180s\"></i><i style=\"left:16.666666666666668%;top:50%;--ds-pixel-in:0.108s;--ds-pixel-out:0.168s\"></i><i style=\"left:25%;top:50%;--ds-pixel-in:0.126s;--ds-pixel-out:0.156s\"></i><i style=\"left:33.333333333333336%;top:50%;--ds-pixel-in:0.144s;--ds-pixel-out:0.144s\"></i><i style=\"left:41.666666666666664%;top:50%;--ds-pixel-in:0.162s;--ds-pixel-out:0.132s\"></i><i style=\"left:50%;top:50%;--ds-pixel-in:0.180s;--ds-pixel-out:0.120s\"></i><i style=\"left:58.333333333333336%;top:50%;--ds-pixel-in:0.198s;--ds-pixel-out:0.108s\"></i><i style=\"left:66.66666666666667%;top:50%;--ds-pixel-in:0.216s;--ds-pixel-out:0.096s\"></i><i style=\"left:75%;top:50%;--ds-pixel-in:0.234s;--ds-pixel-out:0.084s\"></i><i style=\"left:83.33333333333333%;top:50%;--ds-pixel-in:0.252s;--ds-pixel-out:0.072s\"></i><i style=\"left:91.66666666666667%;top:50%;--ds-pixel-in:0.270s;--ds-pixel-out:0.060s\"></i><i style=\"left:0%;top:62.5%;--ds-pixel-in:0.090s;--ds-pixel-out:0.180s\"></i><i style=\"left:8.333333333333334%;top:62.5%;--ds-pixel-in:0.108s;--ds-pixel-out:0.168s\"></i><i style=\"left:16.666666666666668%;top:62.5%;--ds-pixel-in:0.126s;--ds-pixel-out:0.156s\"></i><i style=\"left:25%;top:62.5%;--ds-pixel-in:0.144s;--ds-pixel-out:0.144s\"></i><i style=\"left:33.333333333333336%;top:62.5%;--ds-pixel-in:0.162s;--ds-pixel-out:0.132s\"></i><i style=\"left:41.666666666666664%;top:62.5%;--ds-pixel-in:0.180s;--ds-pixel-out:0.120s\"></i><i style=\"left:50%;top:62.5%;--ds-pixel-in:0.198s;--ds-pixel-out:0.108s\"></i><i style=\"left:58.333333333333336%;top:62.5%;--ds-pixel-in:0.216s;--ds-pixel-out:0.096s\"></i><i style=\"left:66.66666666666667%;top:62.5%;--ds-pixel-in:0.234s;--ds-pixel-out:0.084s\"></i><i style=\"left:75%;top:62.5%;--ds-pixel-in:0.252s;--ds-pixel-out:0.072s\"></i><i style=\"left:83.33333333333333%;top:62.5%;--ds-pixel-in:0.270s;--ds-pixel-out:0.060s\"></i><i style=\"left:91.66666666666667%;top:62.5%;--ds-pixel-in:0.288s;--ds-pixel-out:0.048s\"></i><i style=\"left:0%;top:75%;--ds-pixel-in:0.108s;--ds-pixel-out:0.168s\"></i><i style=\"left:8.333333333333334%;top:75%;--ds-pixel-in:0.126s;--ds-pixel-out:0.156s\"></i><i style=\"left:16.666666666666668%;top:75%;--ds-pixel-in:0.144s;--ds-pixel-out:0.144s\"></i><i style=\"left:25%;top:75%;--ds-pixel-in:0.162s;--ds-pixel-out:0.132s\"></i><i style=\"left:33.333333333333336%;top:75%;--ds-pixel-in:0.180s;--ds-pixel-out:0.120s\"></i><i style=\"left:41.666666666666664%;top:75%;--ds-pixel-in:0.198s;--ds-pixel-out:0.108s\"></i><i style=\"left:50%;top:75%;--ds-pixel-in:0.216s;--ds-pixel-out:0.096s\"></i><i style=\"left:58.333333333333336%;top:75%;--ds-pixel-in:0.234s;--ds-pixel-out:0.084s\"></i><i style=\"left:66.66666666666667%;top:75%;--ds-pixel-in:0.252s;--ds-pixel-out:0.072s\"></i><i style=\"left:75%;top:75%;--ds-pixel-in:0.270s;--ds-pixel-out:0.060s\"></i><i style=\"left:83.33333333333333%;top:75%;--ds-pixel-in:0.288s;--ds-pixel-out:0.048s\"></i><i style=\"left:91.66666666666667%;top:75%;--ds-pixel-in:0.306s;--ds-pixel-out:0.036s\"></i><i style=\"left:0%;top:87.5%;--ds-pixel-in:0.126s;--ds-pixel-out:0.156s\"></i><i style=\"left:8.333333333333334%;top:87.5%;--ds-pixel-in:0.144s;--ds-pixel-out:0.144s\"></i><i style=\"left:16.666666666666668%;top:87.5%;--ds-pixel-in:0.162s;--ds-pixel-out:0.132s\"></i><i style=\"left:25%;top:87.5%;--ds-pixel-in:0.180s;--ds-pixel-out:0.120s\"></i><i style=\"left:33.333333333333336%;top:87.5%;--ds-pixel-in:0.198s;--ds-pixel-out:0.108s\"></i><i style=\"left:41.666666666666664%;top:87.5%;--ds-pixel-in:0.216s;--ds-pixel-out:0.096s\"></i><i style=\"left:50%;top:87.5%;--ds-pixel-in:0.234s;--ds-pixel-out:0.084s\"></i><i style=\"left:58.333333333333336%;top:87.5%;--ds-pixel-in:0.252s;--ds-pixel-out:0.072s\"></i><i style=\"left:66.66666666666667%;top:87.5%;--ds-pixel-in:0.270s;--ds-pixel-out:0.060s\"></i><i style=\"left:75%;top:87.5%;--ds-pixel-in:0.288s;--ds-pixel-out:0.048s\"></i><i style=\"left:83.33333333333333%;top:87.5%;--ds-pixel-in:0.306s;--ds-pixel-out:0.036s\"></i><i style=\"left:91.66666666666667%;top:87.5%;--ds-pixel-in:0.324s;--ds-pixel-out:0.024s\"></i></span><span class=\"ds-capability-invitation\">Find your direction.<svg viewBox=\"0 0 256 256\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M64 192 192 64M64 64h128v128\"/></svg></span></span></a>",
+      "css": ".ds-service-capability{position:relative;display:block;background:var(--accent,#2447ff);color:var(--paper,#fcfcfa);padding:34px;min-height:430px;border-radius:14px;overflow:hidden;text-decoration:none;font-family:\"Archivo Variable\",sans-serif;transition:transform .35s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-service-capability h3{font-size:clamp(25px,2.5vw,38px);line-height:1.13;letter-spacing:-.03em;margin:35px 0 23px;font-weight:500}.ds-service-capability p{font-size:16px;line-height:1.7;margin:0 0 30px}.ds-capability-arrow{position:absolute;right:28px;bottom:24px}.ds-capability-arrow svg{width:29px;height:29px}.ds-capability-icon{display:block;margin-bottom:20px}.ds-service-capability:hover{transform:translateY(-8px)}.ds-service-capability:focus-visible{outline:3px solid var(--accent,#2447ff);outline-offset:5px}.ds-capability-effect{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;border-radius:inherit}.ds-capability-pixels{position:absolute;inset:0;z-index:1}.ds-capability-pixels i{position:absolute;width:calc(100% / 12 + .5px);height:calc(100% / 8 + .5px);background:#050b22e8;transform:scale(0);opacity:0;transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .25s;transition-delay:var(--ds-pixel-out);transform-origin:center}.ds-capability-invitation{position:absolute;left:24px;right:24px;top:50%;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--paper,#fcfcfa);font-size:clamp(22px,2.3vw,34px);font-weight:500;line-height:1.1;letter-spacing:-.03em;opacity:0;transform:translateY(calc(-50% + 16px));transition:opacity .2s,transform .35s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-capability-invitation svg{flex:none;color:var(--accent-light,#a9beff)}.ds-service-capability:focus-visible .ds-capability-pixels i{transform:scale(1);opacity:1;transition-delay:var(--ds-pixel-in)}.ds-service-capability:focus-visible .ds-capability-invitation{opacity:1;transform:translateY(-50%);transition-delay:.14s}@media(hover:hover){.ds-service-capability:hover .ds-capability-pixels i{transform:scale(1);opacity:1;transition-delay:var(--ds-pixel-in)}.ds-service-capability:hover .ds-capability-invitation{opacity:1;transform:translateY(-50%);transition-delay:.14s}}:host-context([data-motion=\"off\"]) .ds-service-capability,:host-context([data-motion=\"off\"]) .ds-service-capability *{transition:none!important;transition-delay:0s!important}:host-context([data-motion=\"off\"]) .ds-service-capability:hover{transform:none}@media(prefers-reduced-motion:reduce){:host-context(html:not([data-motion=\"on\"])) .ds-service-capability,:host-context(html:not([data-motion=\"on\"])) .ds-service-capability *{transition:none!important;transition-delay:0s!important}:host-context(html:not([data-motion=\"on\"])) .ds-service-capability:hover{transform:none}}@media(max-width:760px){.ds-service-capability{min-height:0;padding:30px}.ds-service-capability h3{font-size:30px;margin-top:23px}.ds-capability-invitation{font-size:23px}.ds-capability-invitation svg{width:27px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cinematic Editorial",
+    "overview": "NasyrTech combines a spacious white, black and royal-blue agency identity with a dark, immersive film surface. The supplied circuit-N logo and custom lettering anchor the identity; oversized Archivo type, sharp photographic crops and open editorial layouts carry it across both environments. The user-selected Buzz direction remains visible in scale, editorial layout and movement, with the subsequently requested blue palette; the supplied cinematic hero adds a distinct material treatment without changing the type family or scrollable page.\n\nMotion gives the page a continuous rhythm: fully opaque character rolls, a repeating type-and-delete hero, scroll depth, opposing tickers and a draggable capability reel. A logo introduction on every load, diagonal pixel reveals and the supplied scroll-drawn path extend this same visual world. The user-pinned extension adds sideways photographic services, four dimensional process cards and paired rounded footer cards with Caveat accents and an actual-logo cube. The hero film creates atmosphere while navigation and content remain usable with motion paused. A remembered visitor choice controls the experience; the first visit respects the system's reduced-motion preference.",
+    "keyCharacteristics": [
+      "Large neutral grotesk typography with compact heading tracking.",
+      "Paper, ink and royal-blue accents with restrained rules and photographic depth.",
+      "Sharp media, pill controls and a limited glass treatment over motion.",
+      "Four equal portfolio tiles, sharp white information plates and a clear mobile sequence.",
+      "Sideways service photography, rounded process instruments and an unfiltered blue footer film with a solid action plate.",
+      "Pointer-aware feedback, explicit motion controls, keyboard states and static media fallbacks."
+    ],
+    "rules": [
+      {
+        "name": "The Blue Roles Rule",
+        "body": "Use royal blue consistently across identity, typography and controls; reserve deep royal for darker action states and pale blues for highlights on dark or blue fields.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heading Floor Rule",
+        "body": "Heading tracking never tightens beyond -0.04em. Large scale supplies the force; letter collisions do not.",
+        "section": "typography"
+      },
+      {
+        "name": "The Media Depth Rule",
+        "body": "Keep editorial content flat by default. Reserve glass and reflected light for media contexts, and keep the user-pinned dimensional exceptions specific to the four process cards and footer brand cube.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Source Artwork Rule",
+        "body": "Preserve the supplied logo's native alpha and exact geometry. Color variants may change its ink, never its lettering or silhouette.",
+        "section": "components"
+      },
+      {
+        "name": "The Motion Choice Rule",
+        "body": "On a first visit, use the system motion preference. Persist explicit on/off selection under `nasyrtech-motion` and let it override later system settings across JavaScript and CSS; storage failure must not block the page. Pause disables continuous animation and smoothing while keeping manual slider controls, content and native scrolling usable. Pause offscreen and hidden-tab media. Form entries are never stored.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** carry the same Archivo family, heading rhythm and blue identity across light and cinematic surfaces.",
+      "**Do** reuse the supplied logo artwork, exact scroll-path geometry and visible concept-study attribution.",
+      "**Do** use the shared royal blue for small white content on filled interactive controls.",
+      "**Do** keep metadata after headings and distinguish concept work from commissioned work.",
+      "**Do** preserve visible focus, media fallbacks, responsive reading order and the visitor's remembered motion choice.",
+      "**Do** describe the inquiry action as a local brief download while no receiving email is configured.",
+      "**Do** keep the service gallery usable through focus and tap, with complete service detail and inquiry preselection.",
+      "**Do** preserve the pinned footer film without an overlay and keep its action copy on the opaque white plate."
+    ],
+    "donts": [
+      "**Don't** tighten heading tracking below -0.04em.",
+      "**Don't** add decorative eyebrows or evidence-like badges to compensate for weak hierarchy.",
+      "**Don't** apply the cinematic glass treatment or shadows to every editorial container.",
+      "**Don't** fade hero words, editorial character rolls or capability-slide content; use movement for those transitions.",
+      "**Don't** make essential copy depend on animation, WebGL, video playback or hover.",
+      "**Don't** let system reduced-motion CSS suppress a visitor's explicit Enable motion choice.",
+      "**Don't** introduce client, award or submission-success claims unsupported by the product.",
+      "**Don't** rebuild the supplied logo from a font or replace its original geometry."
+    ]
+  }
+}

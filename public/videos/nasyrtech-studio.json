@@ -1,0 +1,14 @@
+{
+  "name": "studio",
+  "tool": "Remotion 4.0.530",
+  "seconds": 12,
+  "source": "motion/remotion/index.tsx",
+  "original": true,
+  "width": 3840,
+  "height": 2160,
+  "fps": 30,
+  "delivery": [
+    "hd",
+    "4k"
+  ]
+}

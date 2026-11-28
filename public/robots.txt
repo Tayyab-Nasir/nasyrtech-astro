@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /assistant-inbox
+Sitemap: https://www.nasyrtech.com/sitemap.xml
+Sitemap: https://www.nasyrtech.com/service-areas-sitemap.xml
+Sitemap: https://www.nasyrtech.com/services-sitemap.xml

@@ -1,0 +1,12 @@
+/assistant-inbox/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/downloads/website-redesign-brief.txt
+  Content-Disposition: attachment; filename="website-redesign-brief.txt"
+
+/downloads/website-redesign-url-map.csv
+  Content-Disposition: attachment; filename="website-redesign-url-map.csv"

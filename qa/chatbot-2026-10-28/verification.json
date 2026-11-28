@@ -1,0 +1,28 @@
+{
+  "status": "superseded_by_continuation_verification",
+  "superseded_by": "continuation-verification.json",
+  "date": "2026-10-28",
+  "live_site": {"version": 23, "source_commit": "5830f1f3e1dd5df5e154e0e10dc357d66eec5074", "audience": "public", "changed": false},
+  "build": "pass",
+  "typescript": "pass_client_and_server",
+  "lint": "not_configured_in_existing_project",
+  "backend_tests": {"passed": 17, "failed": 0, "source_line_coverage_percent": 96.59, "source_branch_coverage_percent": 85.48, "source_function_coverage_percent": 96.30},
+  "site_regression": {"documents": 123, "internal_links": 6039, "offering_pages": 85, "usd_plans": 255, "status": "pass"},
+  "security": {"production_dependency_advisories": 0, "browser_bundle_secret_references": 0, "development_dependency_advisories": 19, "development_dependencies_shipped_in_worker": false},
+  "browser": {
+    "desktop": {"viewport": [1440, 1000], "provider": "synthetic_browser_fixture", "package_selection": "pass", "specialist_routing": "developer", "minimize_during_reply": "pass", "unread_badge_and_popup": "pass", "escape_key": "pass", "page_errors": 0},
+    "mobile": [
+      {"viewport": [320, 844], "touch": true, "reduced_motion": true, "panel_bounds": [14,32,292,730], "request_save_and_removal": "pass_real_local_D1", "escape_key": "pass", "assistant_requests_before_open": 0, "page_errors": 0},
+      {"viewport": [390, 844], "touch": true, "reduced_motion": true, "panel_bounds": [14,32,362.4,730], "request_save_and_removal": "pass_real_local_D1", "escape_key": "pass", "assistant_requests_before_open": 0, "page_errors": 0}
+    ]
+  },
+  "pending": [
+    "OpenAI secure picker has launched; confirmed key name and creation target have not returned",
+    "Confirm local destination after picker response; create/decrypt key using the installed skill",
+    "Configure server-only hosted OPENAI_API_KEY and separate admin-access secret",
+    "Verify real OpenAI replies and failure behavior; local fixtures do not prove live AI",
+    "Publish through native Sites and verify hosted API, D1, asset routing and public audience",
+    "Save finished release to GitHub, Obsidian and authorized memory backup",
+    "Owner email and owner-side Google Calendar/Meet configuration are deliberately deferred by the user"
+  ]
+}

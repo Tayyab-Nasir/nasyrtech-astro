@@ -1,0 +1,53 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "cpuThrottle": 4,
+  "cacheDisabled": true,
+  "introExcluded": true,
+  "navigation": [
+    {
+      "ttfb": 12.799999952316284,
+      "dcl": 1121.5
+    }
+  ],
+  "longTasks": [
+    57,
+    340,
+    211,
+    65,
+    234,
+    127,
+    232,
+    88,
+    85,
+    73,
+    52,
+    79,
+    69
+  ],
+  "longTaskTotal": 1712,
+  "cls": 0.00005184512300513186,
+  "shifts": [
+    {
+      "value": 0.00005184512300513186,
+      "nodes": [
+        "hero-motion"
+      ]
+    }
+  ],
+  "firstH1Preserved": true,
+  "domNodes": 4898,
+  "pixelCells": 384,
+  "video": {
+    "url": "http://127.0.0.1:4173/videos/ambient/hero-mobile.mp4",
+    "width": 1280
+  },
+  "resourceBytes": 1278876,
+  "scriptBytes": 752787,
+  "overflow": false,
+  "menuResponseMs": 761,
+  "transferredBytes": 1274630,
+  "failures": []
+}

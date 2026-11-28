@@ -1,0 +1,350 @@
+{
+  "project": "NasyrTech services gallery",
+  "asset_root": "C:\\Users\\Asus\\Documents\\ChatGPT\\nasyrtech-service-assets",
+  "created_date": "2026-09-29",
+  "processing": "Original files preserved. Responsive assets are resized and WebP encoded only; no compositing, generative editing or upscaling. All selected source originals exceed 3840 pixels on the long edge.",
+  "assets": [
+    {
+      "service": "Branding & design",
+      "slug": "branding-design",
+      "original_file": "branding-original.jpg",
+      "source_page": "https://unsplash.com/photos/desk-supplies-arranged-neatly-on-a-white-surface-HE8VF8SaFgg",
+      "source_image_url": "https://images.unsplash.com/photo-1764818959134-fcf516773c39",
+      "photographer": "Jess Bailey",
+      "photographer_url": "https://unsplash.com/@jessbaileydesigns",
+      "alt": "Pastel design stationery, silver paper clips and a planner arranged on a white studio surface.",
+      "composition": "Flat lay with mint and silver details framing open white space. For the narrow panel, center at 60% 62%; expanded panel can show the full arrangement.",
+      "object_position": "60% 62%",
+      "original_dimensions": {
+        "width": 4416,
+        "height": 2944
+      },
+      "original_bytes": 722810,
+      "original_sha256": "4ab52c1544b1645aa61e63d4fa8901d2039543e8a8db3cf84c674ae8097c39ee",
+      "license": {
+        "name": "Unsplash License",
+        "url": "https://unsplash.com/license",
+        "commercial_use": true,
+        "attribution_required": false,
+        "credit": "Photo by Jess Bailey on Unsplash",
+        "verified_date": "2026-09-29",
+        "verification": "Source photo page explicitly states Free to use under the Unsplash License."
+      },
+      "optimized": [
+        {
+          "filename": "branding-design-720.webp",
+          "width": 720,
+          "height": 480,
+          "long_edge": 720,
+          "bytes": 15288
+        },
+        {
+          "filename": "branding-design-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "long_edge": 1440,
+          "bytes": 39570
+        },
+        {
+          "filename": "branding-design-2560.webp",
+          "width": 2560,
+          "height": 1707,
+          "long_edge": 2560,
+          "bytes": 85752
+        },
+        {
+          "filename": "branding-design-3840.webp",
+          "width": 3840,
+          "height": 2560,
+          "long_edge": 3840,
+          "bytes": 158102
+        }
+      ]
+    },
+    {
+      "service": "Websites & e-commerce",
+      "slug": "websites-ecommerce",
+      "original_file": "websites-alternative-original.jpg",
+      "source_page": "https://unsplash.com/photos/a-computer-monitor-sitting-on-top-of-a-white-desk-gVpXbCGG6jI",
+      "source_image_url": "https://images.unsplash.com/photo-1639413665566-2f75adf7b7ca",
+      "photographer": "Teddy GR",
+      "photographer_url": "https://unsplash.com/@teddygr",
+      "alt": "Minimal desktop workstation with a widescreen display, white keyboard and silver accessories.",
+      "composition": "Monitor is centered above a pale desk. Keep the screen and stand centered at 48% 48%; expanded panel reveals the keyboard and studio objects.",
+      "object_position": "48% 48%",
+      "original_dimensions": {
+        "width": 5343,
+        "height": 3562
+      },
+      "original_bytes": 1082644,
+      "original_sha256": "ad0a07f661a584da0612a15bebbc7806b12d0bfe8d039f2bb83a216272f46f78",
+      "license": {
+        "name": "Unsplash License",
+        "url": "https://unsplash.com/license",
+        "commercial_use": true,
+        "attribution_required": false,
+        "credit": "Photo by Teddy GR on Unsplash",
+        "verified_date": "2026-09-29",
+        "verification": "Source photo page explicitly states Free to use under the Unsplash License."
+      },
+      "optimized": [
+        {
+          "filename": "websites-ecommerce-720.webp",
+          "width": 720,
+          "height": 480,
+          "long_edge": 720,
+          "bytes": 18044
+        },
+        {
+          "filename": "websites-ecommerce-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "long_edge": 1440,
+          "bytes": 44966
+        },
+        {
+          "filename": "websites-ecommerce-2560.webp",
+          "width": 2560,
+          "height": 1707,
+          "long_edge": 2560,
+          "bytes": 104262
+        },
+        {
+          "filename": "websites-ecommerce-3840.webp",
+          "width": 3840,
+          "height": 2560,
+          "long_edge": 3840,
+          "bytes": 215326
+        }
+      ]
+    },
+    {
+      "service": "Apps & products",
+      "slug": "apps-products",
+      "original_file": "apps-product-original.jpg",
+      "source_page": "https://unsplash.com/photos/a-person-holding-a-white-device-in-their-hand-jEtcnGqeZkE",
+      "source_image_url": "https://images.unsplash.com/photo-1726900303449-29d016b186ca",
+      "photographer": "Sam Grozyan",
+      "photographer_url": "https://unsplash.com/@ijeunes",
+      "alt": "Close view of a hand holding a slim silver smartphone against a dark background.",
+      "composition": "Phone cuts diagonally through the center, with a dark right-side background. Keep the silver edge centered at 49% 48%; avoid cropping off the upper corner.",
+      "object_position": "49% 48%",
+      "original_dimensions": {
+        "width": 5581,
+        "height": 3721
+      },
+      "original_bytes": 3022220,
+      "original_sha256": "71d8ec8d5f4cb65e5ec4ef6d50ef5297a10c045712e6e880d5a77cc426e22a6a",
+      "license": {
+        "name": "Unsplash License",
+        "url": "https://unsplash.com/license",
+        "commercial_use": true,
+        "attribution_required": false,
+        "credit": "Photo by Sam Grozyan on Unsplash",
+        "verified_date": "2026-09-29",
+        "verification": "Source photo page explicitly states Free to use under the Unsplash License."
+      },
+      "optimized": [
+        {
+          "filename": "apps-products-720.webp",
+          "width": 720,
+          "height": 480,
+          "long_edge": 720,
+          "bytes": 12596
+        },
+        {
+          "filename": "apps-products-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "long_edge": 1440,
+          "bytes": 32500
+        },
+        {
+          "filename": "apps-products-2560.webp",
+          "width": 2560,
+          "height": 1707,
+          "long_edge": 2560,
+          "bytes": 87882
+        },
+        {
+          "filename": "apps-products-3840.webp",
+          "width": 3840,
+          "height": 2560,
+          "long_edge": 3840,
+          "bytes": 497562
+        }
+      ]
+    },
+    {
+      "service": "Marketing & growth",
+      "slug": "marketing-growth",
+      "original_file": "marketing-original.jpg",
+      "source_page": "https://unsplash.com/photos/rectangular-blank-billboard-Dnkr_lmdKi8",
+      "source_image_url": "https://images.unsplash.com/photo-1513757378314-e46255f6ed16",
+      "photographer": "Kate Trysh",
+      "photographer_url": "https://unsplash.com/@katetrysh",
+      "alt": "Large outdoor campaign billboard in a clean silver frame against a pale sky.",
+      "composition": "Tall advertising structure fills the center-right of the photograph. Center at 55% 46% for narrow and expanded states to keep the billboard readable.",
+      "object_position": "55% 46%",
+      "original_dimensions": {
+        "width": 5500,
+        "height": 3667
+      },
+      "original_bytes": 1202178,
+      "original_sha256": "cc80d6abea74d5917483fb766f9284824b7154343bb7e6e82ea6343036483313",
+      "license": {
+        "name": "Unsplash License",
+        "url": "https://unsplash.com/license",
+        "commercial_use": true,
+        "attribution_required": false,
+        "credit": "Photo by Kate Trysh on Unsplash",
+        "verified_date": "2026-09-29",
+        "verification": "Source photo page explicitly states Free to use under the Unsplash License."
+      },
+      "optimized": [
+        {
+          "filename": "marketing-growth-720.webp",
+          "width": 720,
+          "height": 480,
+          "long_edge": 720,
+          "bytes": 27262
+        },
+        {
+          "filename": "marketing-growth-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "long_edge": 1440,
+          "bytes": 78274
+        },
+        {
+          "filename": "marketing-growth-2560.webp",
+          "width": 2560,
+          "height": 1707,
+          "long_edge": 2560,
+          "bytes": 168370
+        },
+        {
+          "filename": "marketing-growth-3840.webp",
+          "width": 3840,
+          "height": 2560,
+          "long_edge": 3840,
+          "bytes": 268592
+        }
+      ]
+    },
+    {
+      "service": "Animation & motion",
+      "slug": "animation-motion",
+      "original_file": "motion-alternative-original.jpg",
+      "source_page": "https://unsplash.com/photos/abstract-blue-light-streaks-in-dark-space-VICyxJaVu7g",
+      "source_image_url": "https://images.unsplash.com/photo-1768666608394-92dcd36a490f",
+      "photographer": "Alan Jiang",
+      "photographer_url": "https://unsplash.com/@alan_j",
+      "alt": "Blue light trails sweep across a dark curved tunnel in a long-exposure photograph.",
+      "composition": "Dark image with a cyan light stroke and sweeping tunnel geometry. Focus at 42% 48% so the light stroke stays visible in the collapsed panel.",
+      "object_position": "42% 48%",
+      "original_dimensions": {
+        "width": 7566,
+        "height": 5044
+      },
+      "original_bytes": 2956405,
+      "original_sha256": "17cac809dbc06287f987da98a6ff7a5a73985598057c3eb5874d375c7d576ae3",
+      "license": {
+        "name": "Unsplash License",
+        "url": "https://unsplash.com/license",
+        "commercial_use": true,
+        "attribution_required": false,
+        "credit": "Photo by Alan Jiang on Unsplash",
+        "verified_date": "2026-09-29",
+        "verification": "Source photo page explicitly states Free to use under the Unsplash License."
+      },
+      "optimized": [
+        {
+          "filename": "animation-motion-720.webp",
+          "width": 720,
+          "height": 480,
+          "long_edge": 720,
+          "bytes": 6942
+        },
+        {
+          "filename": "animation-motion-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "long_edge": 1440,
+          "bytes": 19520
+        },
+        {
+          "filename": "animation-motion-2560.webp",
+          "width": 2560,
+          "height": 1707,
+          "long_edge": 2560,
+          "bytes": 49038
+        },
+        {
+          "filename": "animation-motion-3840.webp",
+          "width": 3840,
+          "height": 2560,
+          "long_edge": 3840,
+          "bytes": 102634
+        }
+      ]
+    },
+    {
+      "service": "Games & experiences",
+      "slug": "games-experiences",
+      "original_file": "games-original.jpg",
+      "source_page": "https://unsplash.com/photos/a-grey-video-game-controller-with-glowing-blue-analog-sticks-PeNDsBCVYA8",
+      "source_image_url": "https://images.unsplash.com/photo-1781887609399-5514245d9d27",
+      "photographer": "Alex de Koning",
+      "photographer_url": "https://unsplash.com/@dekoningalex",
+      "alt": "Silver game controller with illuminated cyan rings around both analog sticks.",
+      "composition": "Controller photographed diagonally at close range. Focus at 48% 40% to retain the cyan controls when collapsed; expand to reveal the full controller face.",
+      "object_position": "48% 40%",
+      "original_dimensions": {
+        "width": 6240,
+        "height": 4160
+      },
+      "original_bytes": 4371407,
+      "original_sha256": "fdeec530a9c4b8f615af1184cbf47559fd5cf751e1d3955d7d267b4aa3e371b1",
+      "license": {
+        "name": "Unsplash License",
+        "url": "https://unsplash.com/license",
+        "commercial_use": true,
+        "attribution_required": false,
+        "credit": "Photo by Alex de Koning on Unsplash",
+        "verified_date": "2026-09-29",
+        "verification": "Source photo page explicitly states Free to use under the Unsplash License."
+      },
+      "optimized": [
+        {
+          "filename": "games-experiences-720.webp",
+          "width": 720,
+          "height": 480,
+          "long_edge": 720,
+          "bytes": 18980
+        },
+        {
+          "filename": "games-experiences-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "long_edge": 1440,
+          "bytes": 69560
+        },
+        {
+          "filename": "games-experiences-2560.webp",
+          "width": 2560,
+          "height": 1707,
+          "long_edge": 2560,
+          "bytes": 467632
+        },
+        {
+          "filename": "games-experiences-3840.webp",
+          "width": 3840,
+          "height": 2560,
+          "long_edge": 3840,
+          "bytes": 1096926
+        }
+      ]
+    }
+  ]
+}

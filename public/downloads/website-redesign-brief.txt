@@ -1,0 +1,52 @@
+WEBSITE REDESIGN BRIEF
+NasyrTech
+
+Project city and time zone:
+Current website:
+Preferred launch window:
+
+1. VISITOR TASKS
+Name the groups who use the site and the three things they need to do most.
+For each task, record its starting page, the steps to complete it, and how
+you can verify success. For example, a rental enquiry ends when the visitor
+receives a confirmation and the booking team can see the request.
+
+Task / Starting page / What success looks like
+1.
+2.
+3.
+
+2. CONTENT AND URLS
+List the pages and downloads people already visit, link to or bookmark.
+Use search reports and the existing sitemap to find priority addresses.
+For each one, record whether it stays, moves to a relevant replacement,
+or is retired. Use the editable URL map for the expected response, the
+person responsible and the check they should run after launch.
+
+Pages or files that must be available on launch day:
+Content owner and approver:
+Current CMS, forms and integrations:
+Required changes to the CMS or editing workflow:
+
+3. LAUNCH ACCEPTANCE
+Record the person who will verify each item and where they will save proof.
+
+[ ] Complete each priority visitor task on a phone and a desktop.
+[ ] Check keyboard access, visible focus, field labels and form errors.
+[ ] Submit a test enquiry and verify it reaches the intended inbox or queue.
+[ ] Test mapped URLs and update internal links and the sitemap.
+[ ] Have an editor publish and reverse a test change in the CMS.
+[ ] Confirm the rollback decision, person responsible and recovery steps.
+
+Acceptance owner and evidence location:
+First post-launch review date:
+Search and enquiry signals to review:
+
+Project planning and enquiry
+https://www.nasyrtech.com/services/website-design/#website-redesign-brief
+
+References
+Google Search Central, site moves with URL changes
+https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+W3C WAI, first accessibility checks
+https://www.w3.org/WAI/test-evaluate/preliminary/

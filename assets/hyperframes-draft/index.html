@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080">
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:Archivo;src:url('assets/archivo.woff2') format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#0b1026}
+#root{width:1920px;height:1080px;position:relative;color:#fcfcfa;font-family:Archivo,sans-serif;background:#0b1026}
+.scene{position:absolute;inset:0;width:1920px;height:1080px}
+.edge{position:absolute;left:100px;right:100px;top:62px;display:flex;justify-content:space-between;font-size:23px;letter-spacing:.07em;color:#b6bfe0}
+.brand{color:#fcfcfa;font-weight:650}.line-rule{position:absolute;left:100px;right:100px;top:115px;height:1px;background:#485273}
+.headline{position:absolute;left:100px;top:174px;width:930px}
+.hf-catalog-line-by-line-slide{display:grid;gap:12px;overflow:hidden;font-size:126px;letter-spacing:-.045em;line-height:1;font-weight:700}
+.hf-catalog-line-by-line-slide span{display:block;transform:translate(var(--hf-line-x,0px),var(--hf-line-y,0px));filter:blur(var(--hf-line-blur,0px));will-change:transform,opacity}
+.headline p{font-size:31px;color:#b6bfe0;line-height:1.45;margin-top:35px;width:820px;font-weight:350}
+.sample{position:absolute;right:100px;top:180px;width:570px;height:385px;background:#fcfcfa;color:#161616;border-radius:16px;padding:38px}
+.sample .label{font-size:21px;letter-spacing:.09em;color:#596279;margin-bottom:28px}.sample h2{font-size:35px;letter-spacing:-.025em;line-height:1.17;margin-bottom:26px}
+.sample p{font-size:26px;line-height:1.5;color:#4d5260}.approval{font-size:21px!important;color:#2447ff!important;margin-top:25px;font-weight:650}
+.flow{position:absolute;left:100px;right:100px;top:655px;display:flex;gap:28px}
+.node{height:235px;flex:1;border:1px solid #647197;border-radius:12px;padding:28px;position:relative;background:#151d38}
+.node .number{font-size:21px;color:#b6bfe0}.node h3{font-size:31px;font-weight:550;line-height:1.15;margin-top:35px;letter-spacing:-.025em}.node p{font-size:21px;color:#b6bfe0;margin-top:16px;line-height:1.25}
+.node::after{content:'→';position:absolute;right:-23px;top:100px;color:#a3b1dd;font-size:28px}.node:last-child::after{content:''}
+.connectors{position:absolute;left:100px;top:615px;width:1720px;height:22px}.connectors path{fill:none;stroke:#7890ff;stroke-width:4}
+.footer{position:absolute;bottom:66px;left:100px;right:100px;display:flex;align-items:end;justify-content:space-between}.closing{font-size:31px;font-weight:550;letter-spacing:-.02em}.notice{font-size:21px;color:#b6bfe0;max-width:620px;line-height:1.3;text-align:right}
+.progress{position:absolute;bottom:0;left:0;width:1920px;height:7px;background:#2447ff;transform-origin:left center}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1920" data-height="1080">
+<div class="scene clip" data-start="0" data-duration="15" data-track-index="0">
+ <div class="edge"><span class="brand">NASYRTECH</span><span>OUTREACH WORKFLOW / ORIGINAL CONCEPT</span></div><div class="line-rule"></div>
+ <div class="headline"><div class="hf-catalog-line-by-line-slide"><span>A better email.</span><span>Before it’s sent.</span></div><p>Useful context becomes a considered draft.<br>A person approves the next step.</p></div>
+ <div class="sample"><div class="label">SAMPLE DRAFT / SYNTHETIC CONTEXT</div><h2>A clearer path from your homepage to an enquiry.</h2><p>One relevant observation.<br>One useful next step.<br>A message worth reviewing.</p><p class="approval">Human approval before sending.</p></div>
+ <svg class="connectors" viewBox="0 0 1720 22"><path d="M0 11H1720"/></svg>
+ <div class="flow">
+  <div class="node" id="n0"><span class="number">01</span><h3>Relevant<br>context</h3><p>Synthetic business brief</p></div>
+  <div class="node" id="n1"><span class="number">02</span><h3>Prepare<br>a draft</h3><p>Specific and useful</p></div>
+  <div class="node" id="n2"><span class="number">03</span><h3>Human<br>approval</h3><p>Review tone & relevance</p></div>
+  <div class="node" id="n3"><span class="number">04</span><h3>Simulated<br>schedule</h3><p>No real email is sent</p></div>
+  <div class="node" id="n4"><span class="number">05</span><h3>Reply<br>& handoff</h3><p>Keep the next task clear</p></div>
+ </div>
+ <div class="footer"><span class="closing">People decide. Systems connect.</span><span class="notice">Original concept demonstration. Sample data.<br>No campaign runs or live connections.</span></div>
+ <div class="progress"></div>
+</div></div>
+<script>
+document.fonts.ready.then(()=>{
+ const tl=gsap.timeline({paused:true});
+ // Adapted installed catalog primitive: line-by-line-slide.
+ tl.fromTo('.hf-catalog-line-by-line-slide span',{opacity:0,'--hf-line-x':'-36px','--hf-line-y':'18px','--hf-line-blur':'6px'},{opacity:1,'--hf-line-x':'0px','--hf-line-y':'0px','--hf-line-blur':'0px',duration:.34,stagger:.08,ease:'power3.out'},.12);
+ tl.fromTo('.headline p',{y:24,opacity:0},{y:0,opacity:1,duration:.6,ease:'power3.out'},.45);
+ tl.fromTo('.sample',{y:65,rotation:2,opacity:0},{y:0,rotation:0,opacity:1,duration:.7,ease:'power3.out'},1);
+ document.querySelectorAll('.node').forEach((node,i)=>{
+  tl.set(node,{opacity:1,y:65},1.2+i*.11);
+  tl.to(node,{y:0,duration:.32,ease:'power4.out'},1.2+i*.11);
+  tl.fromTo(node,{backgroundColor:'#151d38',borderColor:'#647197'},{backgroundColor:'#2447ff',borderColor:'#2447ff',duration:.3,ease:'power2.out',immediateRender:false},2.3+i*2.05);
+ });
+ const path=document.querySelector('.connectors path'),length=path.getTotalLength();
+ path.style.strokeDasharray=String(length);path.style.strokeDashoffset=String(length);
+ tl.fromTo(path,{strokeDashoffset:length},{strokeDashoffset:0,duration:8.2,ease:'none'},2.3);
+ tl.fromTo('.approval',{opacity:0,y:12},{opacity:1,y:0,duration:.35,ease:'power3.out'},6.4);
+ tl.fromTo('.closing',{opacity:0,y:24},{opacity:1,y:0,duration:.6,ease:'power3.out'},11.5);
+ tl.fromTo('.progress',{scaleX:0},{scaleX:1,duration:15,ease:'none'},0);
+ window.__timelines=window.__timelines||{};window.__timelines['main']=tl;
+});
+</script></body></html>

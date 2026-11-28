@@ -1,0 +1,12 @@
+{
+  "origin": "Original NasyrTech kinetic typography composition",
+  "generator": "scripts/create-showcase-media.cjs",
+  "master": "3840x2160",
+  "fps": 24,
+  "seconds": 4,
+  "audio": false,
+  "delivery": [
+    "4k",
+    "hd"
+  ]
+}

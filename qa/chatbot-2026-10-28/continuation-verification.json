@@ -1,0 +1,514 @@
+{
+  "status": "work_in_progress_not_deployed",
+  "base_site": {
+    "version": 23,
+    "audience": "public",
+    "commit": "5830f1f3e1dd5df5e154e0e10dc357d66eec5074"
+  },
+  "tests": {
+    "passed": 132,
+    "failed": 0,
+    "backend_line_coverage_percent": 99.45,
+    "backend_branch_coverage_percent": 90.14,
+    "backend_function_coverage_percent": 96.70,
+    "lint": "not configured in package scripts"
+  },
+  "openrouter_live": {
+    "environment": "direct local server provider test with a synthetic website redesign enquiry",
+    "model_route": "openrouter/free with zero price ceilings and provider data-collection filter",
+    "http_status": 200,
+    "ai_reply": true,
+    "matching_published_website_plans": 3,
+    "backup_key_status": "OpenRouter rejected the additional key with HTTP 401; disabled in local .env",
+    "backup_retry": "synthetically verified, free-only and bounded; keys on the same account share quota",
+    "real_fallback_exercise": "A synthetic enquiry received 401 from the rejected key and 200 from the working primary when temporarily used as the fallback",
+    "local_browser": "Vite Worker served a real AI reply and all three published website packages; provider disclosure remains in the website footer privacy information",
+    "hosted_ai_verified": false,
+    "credential": "stored locally in ignored .env; rotate before production because it was shared in chat"
+  },
+  "groq_live": {
+    "environment": "direct local server provider test with synthetic website redesign enquiries",
+    "model": "openai/gpt-oss-20b",
+    "owner_confirmed_plan": "Groq Free",
+    "http_status": 200,
+    "matching_published_website_plans": 3,
+    "cross_provider_fallback": "OpenRouter 401 followed by a Groq 200 for a synthetic enquiry",
+    "hosted_ai_verified": false,
+    "credential": "stored in ignored local .env; rotate before production because it was shared in chat"
+  },
+  "catalog": {
+    "service_pages_checked": 85,
+    "published_plans": 255,
+    "comparison_source": "site catalog",
+    "website_price_match": [
+      1499,
+      2499,
+      4999
+    ],
+    "checks": [
+      "specific request overrides unrelated page",
+      "follow-up uses most recent topic",
+      "ambiguous apps or videos prompt clarification",
+      "unrelated model-selected package suppressed",
+      "service-specific titles checked across catalog"
+    ]
+  },
+  "site_regression": {
+    "public_documents": 123,
+    "internal_links": 6039,
+    "status": "passed",
+    "private_inbox": "noindex and omitted from public sitemap"
+  },
+  "browser_checks": {
+    "timezone_and_chat_presentation": {
+      "privacy_popup_removed_from_chat": true,
+      "default_zone_label": "My device's time zone",
+      "regional_choices": "US, Canada, UK, Australia, Gulf and other time zones",
+      "synthetic_booking_zone": "America/New_York",
+      "synthetic_booking_preserved_selected_instant": true,
+      "daylight_saving_repeated_hour_disambiguated_by_offset": true,
+      "real_meetings_or_emails": 0
+    },
+    "intake_gate": {
+      "disabled_configuration": "local Worker shows that project and meeting requests are not connected and links to a brief kept by the visitor; no contact form is shown",
+      "enabled_configuration": "production-built Worker with synthetic calendar and explicit intake flag shows the first-name, last-name, email, and phone form",
+      "live_intake_configured": false
+    },
+    "booking_resume": {
+      "environment": "production-built local Worker, isolated D1, synthetic Google Calendar; all external traffic blocked",
+      "pending_booking_survives_reload": true,
+      "minimized_ready_notification": true,
+      "restored_status_and_meet_link_visible": true,
+      "synthetic_calendar_writes": 1,
+      "real_meetings_or_emails": 0
+    },
+    "full_package_comparison": {
+      "widths": [1440, 390],
+      "provider": "production-built local Worker with synthetic AI responses; no real provider calls",
+      "all_three_plans_show_catalog_scope_and_inclusions": true,
+      "timing_revisions_and_exclusions_visible": true,
+      "selection_carries_to_correct_service_and_specialist": true,
+      "selected_plan_preserved_on_return_to_conversation": true,
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "project_enquiry_email": {
+      "widths": [1440, 390],
+      "provider": "production-built local Worker with intercepted synthetic Gmail responses; no real mail sent",
+      "email_opt_in_initially_unchecked": true,
+      "mode_change_resets_email_opt_in": true,
+      "visitor_and_studio_notifications_accepted_by_synthetic_provider": true,
+      "declined_email_produces_no_send": true,
+      "receipt_does_not_claim_delivery": true,
+      "horizontal_overflow": false
+    },
+    "owner_pending_notification_recovery": {
+      "widths": [1440, 390],
+      "provider": "production-built local Worker with intercepted synthetic Gmail responses; no real mail sent",
+      "one_pending_notification_sent_per_action": true,
+      "uncertain_notifications_have_no_send_button": true,
+      "provider_acceptance_not_described_as_delivery": true,
+      "horizontal_overflow": false
+    },
+    "manual_meeting_request_email": {
+      "widths": [1440, 390],
+      "provider": "production-built local Worker with intercepted synthetic Gmail responses; no real mail sent",
+      "works_without_calendar": true,
+      "email_opt_in_initially_unchecked": true,
+      "request_and_email_describe_time_as_unconfirmed": true,
+      "visitor_and_studio_notifications_accepted_by_synthetic_provider": true,
+      "declined_email_produces_no_send": true,
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "page_context_privacy": {
+      "widths": [1440, 390],
+      "provider": "production-built local Worker with intercepted synthetic OpenAI responses",
+      "valid_service_context_preserved": true,
+      "campaign_and_token_parameters_excluded_from_browser_request": true,
+      "matching_website_package_visible": true,
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "ai_sales_handoff": {
+      "widths": [1440, 390],
+      "provider": "production-built local Worker with intercepted synthetic OpenAI responses; no external provider calls",
+      "multi_turn_website_redesign": true,
+      "published_package_comparison": true,
+      "invented_price_and_scope_not_rendered": true,
+      "meeting_action_preserved": true,
+      "website_service_and_developer_carried_to_form": true,
+      "horizontal_overflow": false,
+      "page_errors": 0,
+      "real_enquiries_submitted": 0
+    },
+    "assistant_comparison": {
+      "widths": [
+        1440,
+        390
+      ],
+      "provider": "synthetic response fixture",
+      "matching_live_local_pricing_page": true
+    },
+    "unconfigured_ai_guide": {
+      "widths": [
+        1440,
+        390,
+        320
+      ],
+      "provider": "actual local worker; no AI or network fixture",
+      "website_package": "Custom website design & development",
+      "prices_usd": [
+        1499,
+        2499,
+        4999
+      ],
+      "specialist": "developer",
+      "meeting": "request only",
+      "privacy_disclosure": "passed",
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "meeting_request": {
+      "width": 390,
+      "provider": "actual local D1",
+      "saved_and_removed": true,
+      "reports_confirmation_only_after_actual_confirmation": true
+    },
+    "connected_booking_fixture": {
+      "width": 390,
+      "calendar": "synthetic responses; no real Google calls",
+      "lead_storage": "actual local D1",
+      "selected_instant_saved": true,
+      "pending_and_ready_meet_states": "passed",
+      "uncertain_write_not_replayed": true,
+      "request_deleted": true
+    },
+    "unconnected_request_regression": {
+      "widths": [
+        1440,
+        320
+      ],
+      "provider": "actual local D1",
+      "calendar_disabled": true,
+      "saved_and_removed": true,
+      "no_false_confirmation": true
+    },
+    "booking_inbox_fixture": {
+      "widths": [
+        1440,
+        320
+      ],
+      "identity": "synthetic fixture",
+      "confirmed_and_review_states": "passed",
+      "utc_instant_displayed": true,
+      "unsafe_links_rendered": false
+    },
+    "owner_booking_recovery_fixture": {
+      "widths": [
+        1440,
+        320,
+        390
+      ],
+      "identity": "synthetic fixture",
+      "calendar": "synthetic responses",
+      "orphan_booking_visible": true,
+      "uncertain_read_does_not_retry_write": true,
+      "calendar_unconnected_disables_check": true,
+      "horizontal_overflow": false
+    },
+    "owner_notification_review_fixture": {
+      "widths": [
+        1440,
+        390,
+        320
+      ],
+      "identity": "synthetic fixture",
+      "pending_or_uncertain_states_visible": true,
+      "provider_acceptance_not_delivery": true,
+      "no_automatic_resend": true,
+      "orphan_notice_visible": true,
+      "unsafe_links_rendered": false,
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "connected_notification_consent_fixture": {
+      "widths": [
+        390,
+        320
+      ],
+      "calendar_and_email": "synthetic responses only",
+      "explicit_consent_visible": true,
+      "in_flight_removal_disclosed": true,
+      "delivery_not_claimed": true,
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "cancelled_booking_fixture": {
+      "widths": [
+        390,
+        320
+      ],
+      "calendar": "synthetic responses only",
+      "neutral_status_and_removal_explanation": true,
+      "no_false_confirmed_meeting": true,
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "handoff_and_accessibility_fixture": {
+      "widths": [
+        390,
+        320
+      ],
+      "provider": "synthetic responses only",
+      "project_and_meeting_handoffs_distinct": true,
+      "new_conversation_clears_previous_selection_and_form": true,
+      "cancelled_booking_screen_reader_status_correct": true,
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "enquiry_retry_recovery": {
+      "widths": [
+        390,
+        320
+      ],
+      "storage": "actual local D1 with synthetic enquiries and interrupted response",
+      "earlier_reference_shown": true,
+      "changed_request_requires_explicit_new_request": true,
+      "form_details_preserved": true,
+      "recovery_action_focused_and_visible": true,
+      "focus_returns_to_submit": "verified separately using synthetic response",
+      "both_test_enquiries_removed": true,
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "catalog_routing_local": {
+      "widths": [
+        390,
+        320
+      ],
+      "provider": "actual local guide; no OpenAI call",
+      "packaging_and_ai_avatar_topics": true,
+      "followup_retains_latest_service": true,
+      "ambiguous_app_and_video_prompt_clarification": true,
+      "both_web_and_mobile_packages": true,
+      "explainer_suggestion_routes_correctly": true,
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "restored_handoff_local": {
+      "widths": [
+        1440,
+        390,
+        320
+      ],
+      "provider": "actual local guide; no OpenAI call",
+      "navigation_preserves_service_and_specialist": true,
+      "ambiguous_new_topic_clears_old_selection": true,
+      "no_card_ai_response": "separately verified with synthetic responses at 390 and 320",
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "conversation_retention": {
+      "widths": [
+        1440,
+        390,
+        320
+      ],
+      "provider": "actual local worker; synthetic chat history",
+      "navigation_does_not_extend_expiry": true,
+      "expired_storage_removed_without_opening_panel": true,
+      "future_timestamp_rejected": true,
+      "expiry_timer_works_while_panel_closed": true,
+      "new_message_renews_window": true,
+      "new_conversation_removes_storage": true,
+      "website_redesign_guide_handoff": "website design and developer selected",
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "shared_faq_answers": {
+      "widths": [
+        1440,
+        390,
+        320
+      ],
+      "provider": "actual local guide; no OpenAI call",
+      "questions": [
+        "design process",
+        "starting a project",
+        "markets"
+      ],
+      "answers_from_site_faqs": true,
+      "automation_request_still_routes_to_automation": true,
+      "project_handoff_visible": true,
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "unavailable_booking_retry": {
+      "widths": [
+        1440,
+        390,
+        320
+      ],
+      "provider": "synthetic calendar and enquiry responses",
+      "previous_request_remains_visible": true,
+      "details_preserved": true,
+      "fresh_consent_required": true,
+      "new_reference_and_idempotency_key": true,
+      "no_automatic_resend": true,
+      "uncertain_or_in_progress_outcomes_cannot_retry": true,
+      "actual_database_gateway": "separate in-memory SQLite API test with synthetic calendar",
+      "horizontal_overflow": false,
+      "page_errors": 0,
+      "final_button_style_preview": "passed at 390 pixels; 44px touch target"
+    },
+    "local_guide_and_enquiry_recheck": {
+      "width": 390,
+      "provider": "actual local worker and D1",
+      "guide_and_catalog_prices_visible": true,
+      "synthetic_enquiry_saved_and_removed": true,
+      "email_disconnected_disclosed": true,
+      "prior_local_test_rate_limit_exhausted": "passed using a fresh synthetic test IP; limit not bypassed in code",
+      "page_errors": 0
+    },
+    "inbox": {
+      "widths": [
+        1440,
+        320,
+        390
+      ],
+      "identity": "synthetic fixture for signed-in states",
+      "anonymous_request": "actual local worker rejects it",
+      "pagination": "passed",
+      "user_content_rendered_as_text": "passed",
+      "javascript_links_and_injected_images": 0
+    },
+    "separate_calendar_and_email_consent": {
+      "widths": [1440, 390, 320],
+      "provider": "synthetic Calendar, Gmail and lead responses only",
+      "calendar_consent_required": true,
+      "email_consent_optional_and_initially_unchecked": true,
+      "email_consent_payload_matches_visitor_choice": true,
+      "email_option_hidden_when_disconnected": true,
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "automatic_booking_status": {
+      "widths": [390, 1440],
+      "provider": "synthetic responses only",
+      "pending_to_ready_minimized_popup": true,
+      "uncertain_outcome_remains_unconfirmed": true,
+      "at_most_two_automatic_status_checks": true,
+      "manual_status_check_remains_available": true,
+      "calendar_write_not_replayed": true,
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    "unread_popup_and_keyboard": "passed",
+    "page_errors": 0,
+    "provider_outage_fallback": {
+      "widths": [
+        1440,
+        390,
+        320
+      ],
+      "provider": "synthetic response fixtures",
+      "guide_notice_and_labels": true,
+      "privacy_disclosure": true,
+      "ai_recovery": true,
+      "horizontal_overflow": false,
+      "page_errors": 0,
+      "footer_state_rechecked_at": 390
+    },
+    "motion_hook_order": {
+      "provider": "local dev",
+      "pause_and_resume": "passed",
+      "assistant_launcher_available": true,
+      "react_hook_order_errors": 0
+    }
+  },
+  "security": {
+    "production_dependency_advisories": 0,
+    "development_dependency_audit": "19 findings (8 moderate, 11 high) in the development toolchain; no fix was applied",
+    "identity_headers_on_hosted_site": "not verified",
+    "client_bundle_secret_references": 0,
+    "local_env_release_guard": "blocks local env files in build output; tested with synthetic fixtures",
+    "env_probe": "isolated inline Worker loads synthetic dotenv in dev, not preview; marker absent from fixture build"
+  },
+  "calendar_groundwork": {
+    "status": "Owner OAuth refresh adapter wired behind explicit opt-in and complete configuration; unconfigured and not hosted",
+    "checks": [
+      "business hours and notice",
+      "time zones and daylight-saving transitions",
+      "free-busy failure handling",
+      "atomic overlapping-booking exclusion across independent SQLite connections",
+      "removal or expiry during availability lookup prevents a calendar write",
+      "stable event and conference IDs",
+      "service and specialist in invitation subject",
+      "pending or failed Meet links",
+      "owner-only review of unknown outcomes including removed enquiries",
+      "bounded cleanup of old settled bookings",
+      "fixed Google endpoints with redirects rejected",
+      "credentials kept server-side and token cached only within one request",
+      "unconfigured calendars and malformed or revoked grants fail closed",
+      "Production-built Worker runs in local workerd with synthetic Google responses and real local D1",
+      "bounded background read-only checks resolve pending or uncertain bookings without repeating the calendar write",
+      "duplicate background pollers use an atomic lease and removed enquiries stop further provider reads",
+      "local owner OAuth helper uses PKCE and verifies signed account identity and granted scopes with synthetic Google transport",
+      "credential output is Git-ignored, exclusive and rejects a symlinked runtime directory; no real grant acquired"
+    ],
+    "provider": "Synthetic Google OAuth and Calendar responses only; no live Google credentials",
+    "real_events_created": 0,
+    "real_notifications_sent": 0
+  },
+  "email_groundwork": {
+    "status": "optional Gmail transport for project enquiries, unreserved meeting requests or confirmed bookings, behind owner opt-in and visitor consent; not configured or verified with a real account",
+    "checks": [
+      "confirmed-booking notices require a consented upcoming meeting and Meet link",
+      "unreserved meeting requests can queue separate acknowledgement and studio notice with email consent; neither message claims a booking",
+      "request and notification records commit together; a booked-slot request does not queue request acknowledgements",
+      "one notice per role",
+      "atomic send claim",
+      "traffic-triggered recovery handles at most two older pending notices per leased pass and skips uncertain outcomes",
+      "uncertain or in-progress sends are not automatically replayed",
+      "visitor and studio receive separate messages",
+      "pending sends cancelled on enquiry deletion",
+      "owner-only review and bounded retention",
+      "provider acceptance is not delivery",
+      "separate Calendar and optional email consent saved and checked before sends",
+      "migration leaves earlier enquiries without new consent",
+      "fresh local D1 migrations applied through 0006; existing notices retain meeting type",
+      "fixed OAuth and Gmail endpoints reject redirects",
+      "local workerd follow-up resolved a pending Meet link after the response, accepted two synthetic consented notices and sent none without email consent"
+    ],
+    "provider": "synthetic only",
+    "real_emails_sent": 0
+  },
+  "remaining": [
+    "Rotate the OpenRouter and Groq keys that were shared in chat, configure replacements as Site runtime secrets, and verify real hosted provider responses, limits and errors.",
+    "Verify Sites strips forged identity headers and denies unauthorized users before enabling the owner inbox.",
+    "Configure the Site-specific owner ID, or use the authenticated Sites database viewer for submitted enquiries.",
+    "Owner email and business Google Calendar details are deferred. Calendar and optional Gmail adapters remain disabled until real authorization, canonical calendars, business hours, manual recovery and hosted verification are complete. Decide whether extra emails would duplicate Google invitations. Background follow-up is best effort, not a durable scheduled job.",
+    "Publish and validate the exact final version, then update GitHub master, the Obsidian release backup and memory."
+  ],
+  "credit_promo_check": {
+    "eligible": false,
+    "reason": "program_unavailable",
+    "linked": false
+  },
+  "worker_runtime_recheck": {
+    "runtime": "Production-built Worker in local workerd, with an isolated D1 database",
+    "outbound": "All external traffic intercepted; only synthetic provider responses",
+    "pending_meet_reconciled_after_response": true,
+    "calendar_write_count_per_booking": 1,
+    "consented_notice_acceptances": 2,
+    "unconsented_notices": 0,
+    "provider_redirect_not_followed": true,
+    "synthetic_ai_multi_turn_catalog_and_meeting_handoff": true,
+    "page_context_restricted_to_known_routes_and_valid_service": true,
+    "synthetic_ai_quota_fallback_and_recovery": true,
+    "traffic_triggered_pending_notification_recovery": true,
+    "google_worker_redirect_compatibility_fix": "Manual redirects; non-success responses fail closed",
+    "hosted_provider_verification": false
+  }
+}

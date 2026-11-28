@@ -1,0 +1,242 @@
+[
+  {
+    "name": "vora",
+    "prompt": "Generate one finished 4K landscape image, ideally 3840 x 2160, for the VORA concept case study on NasyrTech, a premium creative agency. Use case: product-mockup. Photoreal luxury audio campaign: a single meticulously crafted black over-ear headphone with brushed aluminum detailing, standing beside sculptural royal-blue packaging with the exact small wordmark 'VORA'. Cobalt #2447ff lacquered plinth, dark navy seamless studio, hard beautiful rim lighting, restrained soft shadow, tactile leather and precise material textures. Product is large and visually commanding, editorial asymmetry, front three-quarter angle, composition works as a wide website image crop. Realistic industrial design, premium commercial photography, crisp detail, no collage, no UI, no watermarks, no other logos, no extra text. Output a single image with opaque background.",
+    "source": "assets/generated/vora.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/vora-720.webp",
+      "public/images/generated/vora-1440.webp",
+      "public/images/generated/vora-2560.webp",
+      "public/images/generated/vora-3840.webp"
+    ]
+  },
+  {
+    "name": "forme",
+    "prompt": "Use case: product-mockup. Create one original 4K landscape image, ideally 3840x2160, for a premium skincare concept brand FORME. Large silver aluminum skincare bottles and chalk-white cream jar, subtly printed exact 'FORME' wordmark in black, on a sculpted white travertine slab with shallow water caustics. A folded royal-blue silk strip catches light at the edge. Refined tactile product campaign, matte paper packaging, brushed metal, macro-quality surface detail, sophisticated soft daylight plus sharp shadow, pale warm gray background, contemporary art direction. A close, commanding three-quarter composition, no collage, no website interface, no extra text, no existing brands, no watermark.",
+    "source": "assets/generated/forme.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/forme-720.webp",
+      "public/images/generated/forme-1440.webp",
+      "public/images/generated/forme-2560.webp",
+      "public/images/generated/forme-3840.webp"
+    ]
+  },
+  {
+    "name": "play",
+    "prompt": "Use case: stylized-concept. Create a finished 4K landscape premium 3D game campaign image ideally 3840x2160 for original concept PLAY/SHIFT. An original chunky cobalt-blue handheld game console with black analog controls and a small luminous geometric racing world on its screen, suspended among two chrome rings and one acid-lime translucent cube above a deep royal-blue architectural set. Dramatic cinematic rim light, convincing roughness, premium industrial design, bold asymmetric composition, playfulness with impeccable realism. Large main subject, space and sharp shadows, original hardware no resemblance to recognizable brand product, no words, no logos, no watermark, no collage.",
+    "source": "assets/generated/play.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/play-720.webp",
+      "public/images/generated/play-1440.webp",
+      "public/images/generated/play-2560.webp",
+      "public/images/generated/play-3840.webp"
+    ]
+  },
+  {
+    "name": "orbit",
+    "prompt": "Use case: ui-mockup. Create one photorealistic 4K landscape studio campaign ideally 3840x2160 for ORBIT, an original premium outdoor and everyday essentials e-commerce concept. A beautifully thin aluminum laptop in front three-quarter view, screen showing an elegant large visual shopping website with exact brand ORBIT, a large sand-colored technical backpack product photograph, spare black sans-serif labels and royal-blue action accents. A real sculptural sand backpack and blue reusable bottle beside the laptop, all arranged on a limestone architectural plinth. Warm off-white studio and crisp editorial sunlight. The screen is highly legible, product photography dominates, minimal small text. Tactile premium materials, no collage, no existing brands, no watermark.",
+    "source": "assets/generated/orbit.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/orbit-720.webp",
+      "public/images/generated/orbit-1440.webp",
+      "public/images/generated/orbit-2560.webp",
+      "public/images/generated/orbit-3840.webp"
+    ]
+  },
+  {
+    "name": "pulse",
+    "prompt": "Use case: ui-mockup. One polished 4K landscape image ideally 3840x2160 for PULSE original wellness mobile app concept. Three elegant slim graphite smartphones in a staggered physically plausible studio arrangement on pale gray stone; screens have a coherent refined blue-and-white wellness app UI, large simple exact title PULSE, a daily activity circular visualization, a route map, and a calm daily plan. Restrained large labels, avoid paragraphs or tiny text. In the foreground a neatly coiled cobalt exercise band and smooth aluminum water bottle. Cool light, sharp materials, beautiful soft shadows and subtle reflections, photorealistic premium product advertising, high end editorial framing, no other brands, no watermark, no collage.",
+    "source": "assets/generated/pulse.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/pulse-720.webp",
+      "public/images/generated/pulse-1440.webp",
+      "public/images/generated/pulse-2560.webp",
+      "public/images/generated/pulse-3840.webp"
+    ]
+  },
+  {
+    "name": "relay",
+    "prompt": "Use case: stylized-concept. A single premium 4K landscape visual ideally3840x2160 for RELAY original business AI automation concept. A luminous glass cube core suspended at the center of a finely engineered dark silver modular network, fiber optic royal blue connections carrying small points of light between glass document panels and compact server modules. A physical sculptural visualization of connected knowledge and automated workflows, dark navy architectural studio, tasteful cyan edge highlights, exquisite refraction and realistic metal, cinematic macro photography feeling. Crisp high-detail foreground, restrained depth of field. No humanoid robot, no brain, no floating generic dashboards, no logos, no text, no watermark.",
+    "source": "assets/generated/relay.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/relay-720.webp",
+      "public/images/generated/relay-1440.webp",
+      "public/images/generated/relay-2560.webp",
+      "public/images/generated/relay-3840.webp"
+    ]
+  },
+  {
+    "name": "signal",
+    "prompt": "Use case: ads-marketing. Create one exceptional 4K landscape image ideally3840x2160 for SIGNAL an original launch campaign concept. Editorial outdoor advertising photography in a refined modern city plaza at blue hour, an enormous freestanding royal-blue campaign billboard with bold white exact typography 'SIGNAL' and smaller exact line 'Make yourself heard.' A cobalt architectural wave sculpture projects from the billboard frame, and a matching vertical poster stands beside it. One realistic passerby in understated coat adds scale, face not prominent. Wet stone subtle reflections, cinematic soft light, impeccably composed brand activation, vibrant blue subject against charcoal architecture, no other advertising, no client logos, no watermark.",
+    "source": "assets/generated/signal.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/signal-720.webp",
+      "public/images/generated/signal-1440.webp",
+      "public/images/generated/signal-2560.webp",
+      "public/images/generated/signal-3840.webp"
+    ]
+  },
+  {
+    "name": "lumen",
+    "prompt": "Use case: ui-mockup. A polished 4K landscape image ideally3840x2160 for LUMEN an original SaaS project planning product. A large desktop display and thin tablet on a monolithic off-white desk, the screen showing the exact brand 'LUMEN' with a coherent spacious SaaS workspace: restrained project columns, a blue timeline, a few useful task cards and avatars, sparse black typography, royal blue highlights. A single elegant sculptural chrome desk lamp echoes the product name, cinematic softbox lighting, pale blue and white architectural backdrop, realistically rendered premium screen reflections but legible interface, beautifully balanced editorial three-quarter framing. No watermarks, no other brands, no fabricated business results, no collage.",
+    "source": "assets/generated/lumen.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/lumen-720.webp",
+      "public/images/generated/lumen-1440.webp",
+      "public/images/generated/lumen-2560.webp",
+      "public/images/generated/lumen-3840.webp"
+    ]
+  },
+  {
+    "name": "kinetic",
+    "prompt": "Use case: stylized-concept. One cinematic 4K landscape image ideally3840x2160 as the cover for an original motion design study called MAKE IT MOVE. Exquisite dimensional royal-blue ribbons and a large sculptural metallic letter M occupy a dark navy stage, graphic energy and controlled sweeping curves, strong asymmetrical camera angle, brushed aluminum and glossy cobalt ceramic contrasting with matte blue architecture. A premium motion design studio frame, dramatic directional lighting, true material depth, abundant fine detail, no generic glowing blob, no interface, no words beyond the single sculptural M, no watermark.",
+    "source": "assets/generated/kinetic.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/kinetic-720.webp",
+      "public/images/generated/kinetic-1440.webp",
+      "public/images/generated/kinetic-2560.webp",
+      "public/images/generated/kinetic-3840.webp"
+    ]
+  },
+  {
+    "name": "brandkit",
+    "prompt": "Use case: product-mockup. Generate one original 4K landscape photograph ideally3840x2160 for NasyrTech creative agency brand applications. Art-directed top-down arrangement of premium royal-blue unbranded stationery: cobalt textured folder, off-white blank business cards, silver embossed blank card, neatly folded dark navy fabric tote, blue pencil and a small chrome binder clip on warm white paper. One crisp letterpress blind embossed geometric circuit pattern, but no words and no existing brand logos. Generous calm composition, tactile macro texture, beautifully raking daylight and soft sculptural shadow, editorial identity design photography, no collage, no watermark. Keep card surfaces blank so the real supplied logo can be placed separately in the website.",
+    "source": "assets/generated/brandkit.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/brandkit-720.webp",
+      "public/images/generated/brandkit-1440.webp",
+      "public/images/generated/brandkit-2560.webp",
+      "public/images/generated/brandkit-3840.webp"
+    ]
+  },
+  {
+    "name": "animation",
+    "prompt": "Use case: photorealistic-natural. A premium art-directed 4K landscape image ideally3840x2160 for a digital agency animation and explainer-video service. Close view of an animator's beautiful real desk: a pen display showing a polished cobalt-blue 3D product scene and a few clean storyboard frames, physical storyboard sheets with purposeful black character linework, blue pencil and a small white clay model, dark silver workstation. No people visible. Daylight mixed with cool screen glow, rich detailed paper texture, coherent professional animation-production environment, authentic tools, tasteful royal-blue accents. Screen imagery dominates, no tiny paragraphs, no brand logos, no watermarks, no generic stock-business handshake.",
+    "source": "assets/generated/animation.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/animation-720.webp",
+      "public/images/generated/animation-1440.webp",
+      "public/images/generated/animation-2560.webp",
+      "public/images/generated/animation-3840.webp"
+    ]
+  },
+  {
+    "name": "studio",
+    "prompt": "Use case: photorealistic-natural. Create one art-directed 4K landscape image ideally3840x2160 illustrating a creative digital studio, explicitly a conceptual workspace rather than a photograph of a real company's office. Long light-oak creative worktable with a sleek blue-screen desktop workstation, carefully arranged brand color swatches in royal blue, neutral material samples, design books, a graphite tablet, a small abstract chrome sculpture. Soft northern daylight through a large architectural window, concrete walls, tactile linen and warm off-white surfaces, calm cinematic editorial photography with rich natural texture. Empty space without people, no office logos, no words, no watermark, no staged corporate clichés.",
+    "source": "assets/generated/studio.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/studio-720.webp",
+      "public/images/generated/studio-1440.webp",
+      "public/images/generated/studio-2560.webp",
+      "public/images/generated/studio-3840.webp"
+    ]
+  },
+  {
+    "name": "nasyrtech-stationery",
+    "prompt": "Create a single finished 4K landscape commercial brand photograph, ideally 3840x2160, using the attached NasyrTech logo as the authoritative identity reference. Preserve the distinct circuit-inspired N mark and angular custom NasyrTech wordmark. The exact brand spelling is NasyrTech. Translate its blue to vivid royal blue #2447ff and use white or navy for contrast. No luminous glow on printed branding. Scene: an exceptionally crafted agency stationery collection, thick textured business cards, royal-blue presentation folder, white letterhead, dark navy notebook and silver embossed envelope, arranged with editorial asymmetry on pale limestone. The supplied mark and exact NasyrTech name visibly and correctly printed on the prominent folder, notebook and business card. Large tactile paper edges, precise embossed/foil print, crisp natural raking daylight, expensive art direction, subtle shadows, no stock-photo clutter, no people, no fake contact details, no other brands, no extra slogans, no watermark. Wide website crop, a single coherent photoreal scene not a multi-panel collage. Opaque background.",
+    "source": "assets/generated/nasyrtech-stationery.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/nasyrtech-stationery-720.webp",
+      "public/images/generated/nasyrtech-stationery-1440.webp",
+      "public/images/generated/nasyrtech-stationery-2560.webp",
+      "public/images/generated/nasyrtech-stationery-3840.webp"
+    ]
+  },
+  {
+    "name": "nasyrtech-merch",
+    "prompt": "Generate a polished 4K landscape brand merchandise campaign photograph, ideally 3840x2160, for NasyrTech using the attached logo. Keep the circuit N icon and recognizable custom angular NasyrTech wordmark faithful to the reference. Exact text: NasyrTech. Remove the reference's glow when applying the logo as printed or embroidered ink. Premium royal blue #2447ff, white, navy and brushed metal. Scene: navy heavyweight cotton tee with the supplied white NasyrTech wordmark and circuit N on chest, blue structured tote with a white logo, matte insulated silver bottle with the blue circuit mark, and blue embroidered cap. Beautiful dimensional folds and real textile weave, arranged as a premium apparel campaign on a dark architectural plinth, royal-blue side lighting and clean white softbox highlights. Products large, sophisticated editorial composition, no extra text or other brands, no people, no watermark. One coherent landscape scene, not collage, opaque background.",
+    "source": "assets/generated/nasyrtech-merch.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/nasyrtech-merch-720.webp",
+      "public/images/generated/nasyrtech-merch-1440.webp",
+      "public/images/generated/nasyrtech-merch-2560.webp",
+      "public/images/generated/nasyrtech-merch-3840.webp"
+    ]
+  },
+  {
+    "name": "nasyrtech-packaging",
+    "prompt": "Create one luxury photoreal 4K landscape brand packaging image, ideally 3840x2160, for the creative technology agency NasyrTech, applying the attached existing brand logo. Preserve the circuit-inspired N and angular NasyrTech wordmark from the reference. The exact spelling NasyrTech must appear beautifully on the largest box. Color scheme vivid royal blue #2447ff, deep navy, white and chrome. A royal-blue rigid welcome-kit box with silver NasyrTech foil stamp, partially open with crisp white tissue paper, a navy embossed notebook, a flat blue welcome card with the circuit N and exact NasyrTech lettering, and a minimal brushed-metal pen. No fake addresses, no other words or logos. Shot on a clean pale stone surface with architectural natural light and intricate material realism, visible paper grain and premium finishing, balanced asymmetry, eye-level three-quarter angle, crisp professional art direction. Use physical printing, not glowing graphics. Single coherent image, no collage, no watermark, opaque background.",
+    "source": "assets/generated/nasyrtech-packaging.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/nasyrtech-packaging-720.webp",
+      "public/images/generated/nasyrtech-packaging-1440.webp",
+      "public/images/generated/nasyrtech-packaging-2560.webp",
+      "public/images/generated/nasyrtech-packaging-3840.webp"
+    ]
+  },
+  {
+    "name": "nasyrtech-studio",
+    "prompt": "Create a single finished cinematic 4K landscape architectural brand-application photograph, ideally 3840x2160, using the attached NasyrTech logo as the exact identity reference. This is a conceptual creative studio, not an existing office. The circuit-shaped N logo and the exact custom NasyrTech wordmark are the focal point, rendered as dimensional brushed aluminum and vivid royal-blue #2447ff letters on a pale limewash feature wall. Keep the geometry and spelling faithful to the attached mark, no generic replacement logo. Below: a minimal travertine reception desk with small branded royal-blue stationery, a navy sculptural chair, polished concrete floor, subtle overhead linear light. Beautiful editorial architectural photography, restrained royal-blue glass partition, precise materials, daylight and soft shadow, no people, no other brands, no fake awards, no watermark. Wide 16:9 website composition, the logo large and readable without bloom. Opaque background.",
+    "source": "assets/generated/nasyrtech-studio.png",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "generator": "ChatGPT built-in image generator; model selector unavailable",
+    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
+    "outputs": [
+      "public/images/generated/nasyrtech-studio-720.webp",
+      "public/images/generated/nasyrtech-studio-1440.webp",
+      "public/images/generated/nasyrtech-studio-2560.webp",
+      "public/images/generated/nasyrtech-studio-3840.webp"
+    ]
+  }
+]

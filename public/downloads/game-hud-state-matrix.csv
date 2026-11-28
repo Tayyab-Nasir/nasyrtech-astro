@@ -1,0 +1,6 @@
+State,Entry event,Exit event,Visible feedback,Touch action,Controller action,Acceptance check,Owner
+Out of range,Marker unavailable,Marker in range,Move closer to scan,Move with touch controls,Move with assigned binding,Moving into range updates the HUD to Ready,Gameplay and UI
+Ready,Marker in range,Scan requested or player out of range,Scan marker,Tap Scan,Use current Scan binding,One fresh action starts one scan,Gameplay and UI
+Scanning,Scan begins,Complete or cancel or out of range,Progress and cancel prompt,Tap Cancel,Use current Cancel binding,Switching inputs preserves progress and updates the cancel prompt,Gameplay and UI
+Complete,Scan completes before interruption,Confirmation cleared,Route revealed,Open map,Open map with assigned binding,Clearing confirmation preserves the route on the map,Gameplay and UI
+Interrupted,Player leaves range during scan,Marker in range or attempt cleared,Scan stopped. Move closer.,Move with touch controls,Move with assigned binding,Returning to range restores Ready and waits for a fresh action,Gameplay and UI

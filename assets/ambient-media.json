@@ -1,0 +1,67 @@
+{
+  "prepared": "2026-10-13",
+  "note": "Same supplied footage, resized and compressed for delivery. Original source URLs retained.",
+  "sources": [
+    {
+      "name": "hero",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260428_193507_4286c423-2fd9-4efd-92bd-91a939453fc1.mp4",
+      "bytes": 10911314,
+      "sha256": "2111b6505c514b7251bb9077204959fafb02224e5911f67920366074e19a1f23"
+    },
+    {
+      "name": "footer",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260503_104800_bc43ae09-f494-43e3-97d7-2f8c1692cfd7.mp4",
+      "bytes": 3734799,
+      "sha256": "b3b33a6e27dfcc09904dd89bce008009318faaca678acfef7a1edb8a4f2441d5"
+    }
+  ],
+  "delivery": [
+    {
+      "file": "public/videos/ambient/hero-mobile.mp4",
+      "bytes": 550626,
+      "width": 1280,
+      "fps": 24,
+      "codec": "H.264",
+      "crf": 27
+    },
+    {
+      "file": "public/videos/ambient/hero-desktop.mp4",
+      "bytes": 1117544,
+      "width": 1920,
+      "fps": 24,
+      "codec": "H.264",
+      "crf": 26
+    },
+    {
+      "file": "public/images/ambient/hero-poster.webp",
+      "bytes": 70480,
+      "note": "Actual first frame of supplied footage"
+    },
+    {
+      "file": "public/videos/ambient/footer-mobile.mp4",
+      "bytes": 116177,
+      "width": 640,
+      "fps": 24,
+      "codec": "H.264",
+      "crf": 27
+    },
+    {
+      "file": "public/videos/ambient/footer-desktop.mp4",
+      "bytes": 281750,
+      "width": 960,
+      "fps": 24,
+      "codec": "H.264",
+      "crf": 26
+    },
+    {
+      "file": "public/images/ambient/footer-poster.webp",
+      "bytes": 6594,
+      "note": "Actual first frame of supplied footage"
+    },
+    {
+      "file": "public/images/nasyrtech-logo-ui.webp",
+      "bytes": 130228,
+      "note": "Original alpha-preserving logo resized for UI, lossless WebP encoding"
+    }
+  ]
+}

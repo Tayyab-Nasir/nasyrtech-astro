@@ -1,0 +1,4 @@
+Row type,Current URL,Decision,Destination URL,Expected HTTP status,Visitor task,Launch check,Owner,Result
+Example,https://www.nasyrtech.com/contact/,Keep,https://www.nasyrtech.com/contact/,200,Send a project enquiry,Open the page and verify that a test enquiry reaches the intended owner,,
+Example,https://www.nasyrtech.com/services/explainer-videos-toronto/,Redirect,https://www.nasyrtech.com/service-areas/toronto/#animation,308,Find the Toronto animation service,Open the old URL and verify it reaches the animation section in one redirect,,
+Your page,,,,,,,,

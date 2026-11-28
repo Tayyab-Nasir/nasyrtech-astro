@@ -1,0 +1,1 @@
+CREATE INDEX `assistant_leads_created` ON `assistant_leads` (`created_at`,`id`);

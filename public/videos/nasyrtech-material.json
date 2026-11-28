@@ -1,0 +1,15 @@
+{
+  "name": "material",
+  "tool": "FFmpeg excerpt",
+  "seconds": 12,
+  "source": "https://mixkit.co/free-stock-video/ink-swirling-in-blue-tones-underwater-229/",
+  "license": "https://mixkit.co/license/#videoFree",
+  "original": false,
+  "width": 3840,
+  "height": 2160,
+  "fps": 30,
+  "delivery": [
+    "hd",
+    "4k"
+  ]
+}

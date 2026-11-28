@@ -1,0 +1,72 @@
+/* One pixel language connects the homepage and every linked inner-page card. */
+.pixel-target{position:relative}
+.pixel-effect{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;border-radius:inherit}
+.pixel-effect .pixel-reveal i{transition-delay:var(--pixel-out)}
+.pixel-effect-copy{position:absolute;left:12%;right:12%;top:50%;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--paper);font-size:clamp(25px,3.2vw,48px);font-weight:500;line-height:1.1;letter-spacing:-.03em;opacity:0;transform:translateY(calc(-50% + 16px));transition:opacity .2s,transform .35s var(--ease)}
+.pixel-effect-copy>svg{flex:none;color:var(--accent-light)}
+.pixel-target:focus-visible .pixel-reveal i{transform:scale(1);opacity:1;transition-delay:var(--pixel-in)}
+.pixel-target:focus-visible .pixel-effect-copy{opacity:1;transform:translateY(-50%);transition-delay:.14s}
+@media(hover:hover){
+ .pixel-target:hover .pixel-reveal i{transform:scale(1);opacity:1;transition-delay:var(--pixel-in)}
+ .pixel-target:hover .pixel-effect-copy{opacity:1;transform:translateY(-50%);transition-delay:.14s}
+}
+.pixel-effect.is-compact .pixel-effect-copy{left:24px;right:24px;font-size:clamp(22px,2.3vw,34px)}
+.portfolio-view{z-index:4}
+.case-index-image,.next-case-media{display:block;position:relative;overflow:hidden}
+.case-index-image img,.next-case-media>img{width:100%;height:100%;object-fit:cover;display:block}
+.next-case-media{aspect-ratio:1.5}
+.next-case-media>img{aspect-ratio:auto}
+.inner-shell .directory-row,.inner-shell .specialist-link{overflow:hidden}
+.inner-shell .directory-row .pixel-effect-copy,.inner-shell .specialist-link .pixel-effect-copy{font-size:22px}
+.capability-icon{display:block;margin-bottom:20px}
+.method-number{display:flex;align-items:center;justify-content:space-between}
+.scope-group{position:relative;padding-left:45px}
+.scope-group>svg{position:absolute;left:0;top:31px;color:var(--accent)}
+.scroll-artwork{position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--night)}
+.scroll-artwork>div,.scroll-artwork img{width:100%;height:100%;object-fit:cover;display:block}
+.studio-visual{padding-top:0;padding-bottom:50px}
+.brand-world{padding-top:60px}
+.brand-world .section-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:55px}
+.brand-world .section-intro>p{font-size:16px;line-height:1.7;margin:0;color:var(--muted)}
+.brand-world-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px}
+.brand-world-grid figure{margin:0}
+.brand-world-grid figure:nth-child(2){padding-top:120px}
+.brand-world-grid .scroll-artwork{aspect-ratio:16/9}
+.brand-world-grid figcaption{padding-top:24px}
+.brand-world-grid h3{font-size:clamp(27px,2.5vw,38px);font-weight:450;letter-spacing:-.03em;margin:14px 0;line-height:1.15}
+.brand-world-grid figcaption>p{font-size:16px;line-height:1.7;max-width:48ch;color:var(--muted);margin:0}
+.brand-signature{display:flex;align-items:center;justify-content:space-between;gap:35px;margin-top:65px;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.brand-signature .brand-lettering{width:180px}
+.brand-signature p{font-size:20px;letter-spacing:-.02em}
+.brand-signature>a{display:flex;align-items:center;gap:16px;font-size:14px}
+.visual-caption{color:var(--muted);font-size:12px;line-height:1.6;margin:16px 0 0}
+.studio-brand-art{height:100%;min-height:510px;aspect-ratio:auto}
+.art-brand-stamp{position:absolute;left:6%;bottom:7%;z-index:1;background:var(--paper);padding:18px 24px;max-width:80%}
+.art-brand-stamp .brand-lettering{width:180px;height:auto}
+.art-brand-stamp .brand-symbol{width:38px;height:38px}
+.contact-art{padding-top:0;padding-bottom:0}
+.contact-art .scroll-artwork{aspect-ratio:2.4}
+.service-media-clip{display:block;position:relative}
+.study-card[data-project="NasyrTech"]>img{object-fit:cover;padding:0}
+.inner-shell .scope-group>svg{animation:icon-arrive .8s var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 90%}
+@keyframes icon-arrive{from{transform:rotate(-35deg) scale(.75)}to{transform:rotate(0) scale(1)}}
+@media(max-width:760px){
+ .pixel-effect-copy{font-size:29px}.pixel-effect-copy>svg{width:27px}
+ .pixel-effect.is-compact .pixel-effect-copy{font-size:23px}
+ .next-case-media{grid-row:2;grid-column:1/-1}
+ .studio-brand-art{min-height:380px}
+ .art-brand-stamp .brand-lettering{width:145px}
+ .art-brand-stamp{padding:13px 17px}
+ .contact-art .scroll-artwork{aspect-ratio:1.4}
+ .scope-group{padding-left:40px}
+ .brand-world .section-intro{display:block;margin-bottom:32px}
+ .brand-world .section-intro>p{margin-top:25px}
+ .brand-world-grid{grid-template-columns:1fr;gap:40px}
+ .brand-world-grid figure:nth-child(2){padding-top:0}
+ .brand-world-grid .scroll-artwork{aspect-ratio:16/9}
+ .brand-signature{align-items:flex-start;flex-direction:column;gap:18px;margin-top:40px}
+ .brand-signature p{margin:0}
+}
+[data-motion="off"] .pixel-effect *{transition:none!important;transition-delay:0s!important}
+[data-motion="off"] .scope-group>svg{animation:none}
+@media(prefers-reduced-motion:reduce){[data-motion="off"] .pixel-effect *{transition:none!important;transition-delay:0s!important}[data-motion="off"] .scope-group>svg{animation:none}}

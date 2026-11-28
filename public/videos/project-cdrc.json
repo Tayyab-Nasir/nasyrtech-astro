@@ -1,0 +1,15 @@
+{
+  "name": "cdrc",
+  "source": "https://cdrc-design-studio.netlify.app/videos/cdrc-interior-stock-4k.mp4",
+  "sourcePage": "https://cdrc-design-studio.netlify.app/",
+  "seconds": 24.36,
+  "sourceDimensions": "3840x2160",
+  "fps": 25,
+  "origin": "Actual CDRC website hero film: user-supplied architecture clips with CDRC logo animation. The website/branding scope does not claim original photography of the architecture.",
+  "delivery": [
+    "hd",
+    "4k"
+  ],
+  "captured": "2026-10-06",
+  "audioOnSite": false
+}

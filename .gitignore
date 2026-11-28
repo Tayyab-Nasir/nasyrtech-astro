@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.sites-runtime/
+.env*
+.dev.vars*
+.wrangler/
+.playwright-mcp/
+*.tsbuildinfo
+*.zip
+.impeccable/cache/
+.impeccable/review/
+motion/**/.hyperframes/

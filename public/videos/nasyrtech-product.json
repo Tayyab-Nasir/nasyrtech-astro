@@ -1,0 +1,14 @@
+{
+  "name": "product",
+  "tool": "Hyperframes 0.8.61 + GSAP",
+  "seconds": 8,
+  "source": "motion/hyperframes-product/index.html",
+  "original": true,
+  "width": 3840,
+  "height": 2160,
+  "fps": 30,
+  "delivery": [
+    "hd",
+    "4k"
+  ]
+}
