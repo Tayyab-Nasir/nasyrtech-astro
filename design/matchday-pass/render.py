@@ -27,7 +27,7 @@ PUBLIC = LAB / 'public'
 STANDS = ('north', 'east', 'west')
 SEATS = ('b11', 'b12', 'b14', 'c12', 'c13', 'c14', 'p01')
 FLIGHT_SIZES = {'wide': (1600,900), 'tall': (720,1520)}
-FLIGHT_FRAMES, FLIGHT_FPS = 252, 30
+FLIGHT_FRAMES, FLIGHT_FPS = 504, 60
 
 def inspect_flight(page, movie, orientation):
     width,height=FLIGHT_SIZES[orientation]
@@ -66,7 +66,7 @@ def inspect_flight(page, movie, orientation):
 
 def render_flight(page, art, orientation):
     width, height = FLIGHT_SIZES[orientation]
-    rate, buffer = ('12M','6M') if orientation=='wide' else ('8M','4M')
+    rate, buffer = ('18M','9M') if orientation=='wide' else ('12M','6M')
     target = art / f'walkout-{orientation}.mp4'
     with tempfile.TemporaryDirectory(prefix='harbour-flight-',dir=art) as temporary:
         movie = Path(temporary) / target.name
@@ -74,7 +74,7 @@ def render_flight(page, art, orientation):
                    '-f','image2pipe','-framerate',str(FLIGHT_FPS),'-c:v','mjpeg','-i','pipe:0',
                    '-vf','scale=in_range=full:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p',
                    '-an','-c:v','libx264','-preset','medium','-threads','4','-crf','22','-maxrate',rate,'-bufsize',buffer,
-                   '-pix_fmt','yuv420p','-profile:v','high','-level:v','4.1','-g','5','-keyint_min','5',
+                   '-pix_fmt','yuv420p','-profile:v','high','-level:v','4.2','-g','5','-keyint_min','5',
                    '-sc_threshold','0','-bf','0','-movflags','+faststart','-map_metadata','-1',
                    '-color_range','tv','-color_primaries','bt709','-colorspace','bt709','-color_trc','bt709',str(movie)]
         with subprocess.Popen(command,stdin=subprocess.PIPE) as encoder:
@@ -95,7 +95,7 @@ def render_flight(page, art, orientation):
         info = json.loads(probe.stdout)['streams'][0]
         if (int(info['nb_frames']),info['width'],info['height'],info['has_b_frames']) != (FLIGHT_FRAMES,width,height,0):
             raise RuntimeError(f'Unexpected flight encoding: {info}')
-        if info['pix_fmt']!='yuv420p' or info['r_frame_rate']!='30/1':
+        if info['pix_fmt']!='yuv420p' or info['r_frame_rate']!=f'{FLIGHT_FPS}/1':
             raise RuntimeError(f'Unexpected flight pixel format or frame rate: {info}')
         inspect_flight(page,movie,orientation)
         os.replace(movie,target)

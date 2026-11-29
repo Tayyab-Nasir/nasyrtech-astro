@@ -100,7 +100,7 @@ def sample(page):
       const frame=window.__walkoutPresented;
       return v && r && frame && frame.time!==null && v.readyState>=2 && v.paused && !v.seeking &&
         performance.now()-frame.at>150 && Math.abs(frame.time-v.currentTime)<.061 &&
-        Math.abs(v.currentTime-(1/60+Number(r.dataset.progress)*(v.duration-1/30)))<.021;
+        Math.abs(v.currentTime-(1/120+Number(r.dataset.progress)*(v.duration-1/60)))<.021;
     }""",
         timeout=15000,
     )

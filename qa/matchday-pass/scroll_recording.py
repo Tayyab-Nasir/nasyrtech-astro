@@ -49,11 +49,11 @@ def encoded_films(review):
             )
             (stream,) = metadata["streams"]
             assert stream["codec_name"] == "h264" and stream["pix_fmt"] == "yuv420p", stream
-            assert [stream["width"], stream["height"]] == size and stream["avg_frame_rate"] == "30/1", stream
+            assert [stream["width"], stream["height"]] == size and stream["avg_frame_rate"] == "60/1", stream
             frames = metadata["frames"]
-            assert len(frames) == int(stream["nb_frames"]) == 252, stream
+            assert len(frames) == int(stream["nb_frames"]) == 504, stream
             timecodes = [float(frame["best_effort_timestamp_time"]) for frame in frames]
-            assert all(abs(b - a - 1 / 30) < 0.00002 for a, b in zip(timecodes, timecodes[1:])), timecodes
+            assert all(abs(b - a - 1 / 60) < 0.00002 for a, b in zip(timecodes, timecodes[1:])), timecodes
             keys = [i for i, frame in enumerate(frames) if frame["key_frame"]]
             key_gap = max(b - a for a, b in zip(keys, keys[1:] + [len(frames)]))
             # Generate a signature and pixel difference for every sequentially decoded source frame.
@@ -82,8 +82,8 @@ def encoded_films(review):
                     delta = ImageChops.difference(previous, picture)
                     consecutive.append(round(statistics.mean(ImageStat.Stat(delta).mean), 3))
                 previous = picture
-            per_quarter = [len(set(signatures[i : i + 63])) for i in range(0, len(frames), 63)]
-            assert min(per_quarter) >= 57, (orientation, per_quarter)
+            per_quarter = [len(set(signatures[i : i + 126])) for i in range(0, len(frames), 126)]
+            assert min(per_quarter) >= 110, (orientation, per_quarter)
             assert all(statistics.median(consecutive[i : i + 21]) > 0.18 for i in range(0, 231, 21)), (
                 consecutive
             )
@@ -97,7 +97,7 @@ def encoded_films(review):
                 "size": size,
                 "seconds": float(stream["duration"]),
                 "frames": len(frames),
-                "fps": 30,
+                "fps": 60,
                 "keyframes": len(keys),
                 "longestKeyIntervalFrames": key_gap,
                 "fastStart": fast_start,

@@ -29,7 +29,7 @@ Open [the tunnel walkthrough](http://127.0.0.1:4871/labs/matchday-pass/) or [go 
 
 The opening view is inside the west tunnel. Scroll or swipe forward to pass the tunnel walls, come out at halfway, sweep across the turf and rise over the centre spot. Scrolling back retraces the shot. At the overhead view the stadium accepts block and seat selections. The keyboard-accessible **Skip to content** link reaches the map directly. When the system requests reduced motion, the camera follows the user's scroll directly without the eased movement or animated seat transitions. The `?motion=still` URL uses still views, and `?motion=full` explicitly enables the eased camera transitions.
 
-The original 8.4-second camera shot has 252 frames. Landscape and portrait each use a native camera composition. FFmpeg encodes a keyframe every five frames. A single-shot adaptation of Scroll World’s scrub engine loads the selected film into a seekable blob, coalesces seeks and eases the film and HUD together. Pointer gestures can unlock the mobile decoder. Both films and the interactive model share the flight path and final camera pose. [Scroll World source at the installed revision](https://github.com/oso95/scroll-world/tree/71cc36d3bb150248ae36a2c552f9cbf88802a79c) · [MIT license](../labs/matchday-pass/public/licenses/scroll-world.txt)
+The 8.4-second camera shot uses 504 model-rendered frames at 60 frames per second. Landscape and portrait each use a native camera composition. FFmpeg encodes a keyframe every five frames for faster seeking. A single-shot adaptation of Scroll World’s scrub engine loads the selected film into a seekable blob, coalesces seeks and eases the film and HUD together. Pointer gestures can unlock the mobile decoder. Both films and the interactive model share the flight path and final camera pose. [Scroll World source at the installed revision](https://github.com/oso95/scroll-world/tree/71cc36d3bb150248ae36a2c552f9cbf88802a79c) · [MIT license](../labs/matchday-pass/public/licenses/scroll-world.txt)
 
 The header and footer use the circuit symbol and lettering from the [NasyrTech master artwork](../public/images/nasyrtech-logo.png), cropped to the same bounds as the main site lockup. The browser tab uses that same circuit symbol.
 
@@ -64,9 +64,15 @@ To render the two camera films locally, put FFmpeg and FFprobe on PATH and run t
 uv run --with playwright --with pillow design/matchday-pass/render.py --flight
 ```
 
+## Scroll smoothness checkpoint, 29 November 2026
+
+The camera films were re-rendered from the same model at 60 fps, and seeking now starts in the camera's animation frame. In a controlled 70-wheel-input Chrome 158 run on the same computer, the desktop viewport presented 242 distinct frames, up from 198; phone viewport emulation presented 258, up from 201. The 90th-percentile gap between presented frames fell from 50.0 to 41.7 ms on desktop and from 49.9 to 41.6 ms in phone emulation. [Before](../qa/matchday-pass/smooth-scroll-before.json) · [After](../qa/matchday-pass/smooth-scroll-after.json). These are local measurements with wheel input, not a promise of a particular frame rate on a physical phone. The higher-frame-rate files are larger and can take longer to download.
+
+The revised build passed [14 booking, scroll, media and accessibility checks](../qa/matchday-pass/smooth-scroll-demo-results.json) and [seven 3D stadium checks](../qa/matchday-pass/smooth-scroll-immersive-results.json), including touch emulation, reverse scrolling, reduced motion and the film-to-model transition.
+
 ## Astro integration checkpoint, 29 November 2026
 
-The Astro build produced 180 host pages and 74 demo pages. The built-site and preview-preflight checks passed, as did SEO, release inspection, all 201 assistant unit tests and the synthetic-provider workerd integration. Chrome 158 passed [seven stadium checks](../qa/matchday-pass/astro-immersive-results.json) and [13 booking and media checks](../qa/matchday-pass/astro-demo-results.json). The latter included axe 4.14.0 scans on desktop and emulated-phone states with no reported violations; the report identifies incomplete rules that require human review. Phone tests use emulation, not a physical device. The demo's HTTP response and document both instruct search engines not to index it.
+The Astro build produced 180 host pages and 74 demo pages. The built-site and preview-preflight checks passed, as did SEO, release inspection, all 201 assistant unit tests and the synthetic-provider workerd integration. Chrome 158 passed [seven stadium checks](../qa/matchday-pass/astro-immersive-results.json) and [13 booking and media checks](../qa/matchday-pass/astro-demo-results.json). The latter included axe 4.14.0 scans on desktop and emulated-phone states with no reported violations; the report identifies incomplete rules that require human review. Phone tests use emulation, not a physical device. The demo documents carry noindex metadata. The local preview also sends a noindex HTTP header; the public hosting layer did not emit that header when checked.
 
 ## Barcelona variation review checkpoint, 29 November 2026
 

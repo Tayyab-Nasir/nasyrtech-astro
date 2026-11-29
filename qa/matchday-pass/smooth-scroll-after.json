@@ -1,0 +1,25 @@
+{
+  "chrome": "158.0.8127.88",
+  "journeys": [
+    {
+      "viewport": "desktop",
+      "requestedProgress": 0.97,
+      "presentedDistinctFrames": 242,
+      "elapsedMs": 5208,
+      "medianPresentationIntervalMs": 16.7,
+      "p90PresentationIntervalMs": 41.7,
+      "largestMediaJumpMs": 83.3,
+      "p90MediaJumpMs": 66.7
+    },
+    {
+      "viewport": "phone",
+      "requestedProgress": 0.97,
+      "presentedDistinctFrames": 258,
+      "elapsedMs": 5241,
+      "medianPresentationIntervalMs": 16.7,
+      "p90PresentationIntervalMs": 41.6,
+      "largestMediaJumpMs": 83.3,
+      "p90MediaJumpMs": 50.0
+    }
+  ]
+}

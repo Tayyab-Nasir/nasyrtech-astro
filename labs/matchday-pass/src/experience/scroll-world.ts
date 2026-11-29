@@ -43,9 +43,9 @@ export function connectScrollFilm(video: HTMLVideoElement, onPaint: (painted: bo
     if (!enabled || video.seeking || video.readyState < video.HAVE_METADATA || !Number.isFinite(video.duration)) return;
     // Frame centres give both endpoints a decodable sample. While one seek runs,
     // scroll may change target many times. 'seeked' consumes only the latest.
-    const halfFrame = 1 / 60;
+    const halfFrame = 1 / 120;
     const time = halfFrame + target * Math.max(0, video.duration - 2 * halfFrame);
-    const epsilon = coarse.matches ? .014 : .008;
+    const epsilon = coarse.matches ? .008 : .004;
     if (Math.abs(video.currentTime - time) > epsilon) video.currentTime = time;
   }
 
@@ -115,6 +115,12 @@ export function connectScrollFilm(video: HTMLVideoElement, onPaint: (painted: bo
     target = Math.min(1, Math.max(0, progress));
     enabled = fullMotion && inTunnel;
     if (!fullMotion && source) release();
-    if (enabled) { load(); schedule(); }
+    if (enabled) {
+      load();
+      // The camera already advances in an animation frame. Seeking here avoids
+      // adding another frame of latency; in-flight seeks still coalesce below.
+      if (pendingFrame) cancelAnimationFrame(pendingFrame);
+      seek();
+    }
   };
 }

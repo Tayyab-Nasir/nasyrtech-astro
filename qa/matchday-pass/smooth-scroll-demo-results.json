@@ -1,0 +1,1029 @@
+{
+  "testedAtUTC": "2026-11-29T10:53:03.630116+00:00",
+  "base": "http://127.0.0.1:52984",
+  "playwright": "1.58.0",
+  "chromium": "158.0.8127.88",
+  "browserChannel": "chrome",
+  "suite": "demo",
+  "checks": [
+    {
+      "name": "Desktop map, sold-out, change, restricted view and entry",
+      "status": "passed",
+      "evidence": {
+        "viewport": "1440x900",
+        "selected": [
+          "B12",
+          "B14"
+        ],
+        "allInEUR": [
+          28,
+          22
+        ],
+        "unavailable": "B13",
+        "restricted": "B14, safety rail",
+        "confirmation": "North Stand / N12 / B / 14 / N2",
+        "localGETs": 93,
+        "externalRequests": 0
+      },
+      "seconds": 5.64
+    },
+    {
+      "name": "Keyboard-only phone wheelchair and companion journey",
+      "status": "passed",
+      "evidence": {
+        "viewport": "390x844",
+        "reducedMotion": true,
+        "pointerActions": 0,
+        "wheelchairSeat": "P01",
+        "companionSeat": "P02",
+        "optionalCompanionEUR": 0,
+        "pairedAllInEUR": 28,
+        "confirmationURL": "/labs/matchday-pass/pass/north/p01-pair/",
+        "soloAfterBack": "/labs/matchday-pass/pass/north/p01/",
+        "localGETs": 81,
+        "externalRequests": 0
+      },
+      "seconds": 6.36
+    },
+    {
+      "name": "320px reflow, change stand and three distinct sightlines",
+      "status": "passed",
+      "evidence": {
+        "viewport": "320x844",
+        "standPricesEUR": {
+          "north": 28,
+          "east": 36,
+          "west": 32
+        },
+        "distinctSightlineImageSHA256": {
+          "north": "cd03c7c17002c2d91eb10c5b19dd3726319b198ab68a8bfa477e0b710575a67c",
+          "east": "c4d85cb594b7eaa256a20980004778ac64c52300cc8aea66be587d158d0878d1",
+          "west": "8348aee2e2e943f5267ea06358fe99bda8ca80cea9ebf69239beb68a68e93542"
+        }
+      },
+      "seconds": 4.24
+    },
+    {
+      "name": "Scroll film follows the wheel, holds and reverses its decoded frames",
+      "status": "passed",
+      "evidence": {
+        "input": "native Chromium mouse wheel",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "film": {
+          "decoderSource": "blob:",
+          "size": [
+            1600,
+            900
+          ],
+          "seconds": 8.4,
+          "paused": true,
+          "autoplay": false,
+          "controls": false,
+          "ready": 4
+        },
+        "requestedSource": "/labs/matchday-pass/art/walkout-wide.mp4",
+        "travelPixels": 4500,
+        "forward": [
+          {
+            "progress": 0,
+            "chapter": "tunnel",
+            "scrollY": 0,
+            "decodedSeconds": 0,
+            "currentSeconds": 0.008,
+            "presentedFrame": 1,
+            "decodedPixelHash": "bfd326c1",
+            "viewportPixelHash": "555d0fce8a1a1ea8"
+          },
+          {
+            "progress": 0.06,
+            "chapter": "tunnel",
+            "scrollY": 270,
+            "decodedSeconds": 0.5,
+            "currentSeconds": 0.511,
+            "presentedFrame": 13,
+            "decodedPixelHash": "9e0bcdc0",
+            "viewportPixelHash": "a4bb65b2d5ccda11"
+          },
+          {
+            "progress": 0.12,
+            "chapter": "tunnel",
+            "scrollY": 540,
+            "decodedSeconds": 1,
+            "currentSeconds": 1.014,
+            "presentedFrame": 31,
+            "decodedPixelHash": "cc53b8cb",
+            "viewportPixelHash": "1e01655b8ef8dfef"
+          },
+          {
+            "progress": 0.18,
+            "chapter": "tunnel",
+            "scrollY": 810,
+            "decodedSeconds": 1.517,
+            "currentSeconds": 1.517,
+            "presentedFrame": 49,
+            "decodedPixelHash": "ff5e051c",
+            "viewportPixelHash": "37e0b4e3f5c525b6"
+          },
+          {
+            "progress": 0.24,
+            "chapter": "tunnel",
+            "scrollY": 1080,
+            "decodedSeconds": 2.017,
+            "currentSeconds": 2.02,
+            "presentedFrame": 68,
+            "decodedPixelHash": "3896e824",
+            "viewportPixelHash": "57e7e67cb5db95ff"
+          },
+          {
+            "progress": 0.3,
+            "chapter": "tunnel",
+            "scrollY": 1350,
+            "decodedSeconds": 2.517,
+            "currentSeconds": 2.523,
+            "presentedFrame": 89,
+            "decodedPixelHash": "ae277c22",
+            "viewportPixelHash": "dd42ca34ae34b14c"
+          },
+          {
+            "progress": 0.36,
+            "chapter": "tunnel",
+            "scrollY": 1620,
+            "decodedSeconds": 3.017,
+            "currentSeconds": 3.026,
+            "presentedFrame": 110,
+            "decodedPixelHash": "e0062f7a",
+            "viewportPixelHash": "074ca29e5087bd14"
+          },
+          {
+            "progress": 0.43,
+            "chapter": "pitchside",
+            "scrollY": 1935,
+            "decodedSeconds": 3.6,
+            "currentSeconds": 3.613,
+            "presentedFrame": 132,
+            "decodedPixelHash": "3bb9ca4a",
+            "viewportPixelHash": "fd44ed8f46af3474"
+          },
+          {
+            "progress": 0.49,
+            "chapter": "pitchside",
+            "scrollY": 2205,
+            "decodedSeconds": 4.1,
+            "currentSeconds": 4.116,
+            "presentedFrame": 152,
+            "decodedPixelHash": "0638b3d8",
+            "viewportPixelHash": "c3c07c618ee3cfed"
+          },
+          {
+            "progress": 0.56,
+            "chapter": "rise",
+            "scrollY": 2520,
+            "decodedSeconds": 4.7,
+            "currentSeconds": 4.703,
+            "presentedFrame": 174,
+            "decodedPixelHash": "22eaf340",
+            "viewportPixelHash": "edd22816b9a2280d"
+          },
+          {
+            "progress": 0.63,
+            "chapter": "rise",
+            "scrollY": 2835,
+            "decodedSeconds": 5.283,
+            "currentSeconds": 5.29,
+            "presentedFrame": 195,
+            "decodedPixelHash": "dc5da860",
+            "viewportPixelHash": "c7893f8b2924900e"
+          },
+          {
+            "progress": 0.7,
+            "chapter": "rise",
+            "scrollY": 3150,
+            "decodedSeconds": 5.867,
+            "currentSeconds": 5.877,
+            "presentedFrame": 215,
+            "decodedPixelHash": "10dd9186",
+            "viewportPixelHash": "aa0e9dc9784bb5d1"
+          },
+          {
+            "progress": 0.77,
+            "chapter": "rise",
+            "scrollY": 3465,
+            "decodedSeconds": 6.45,
+            "currentSeconds": 6.463,
+            "presentedFrame": 234,
+            "decodedPixelHash": "04537ace",
+            "viewportPixelHash": "abb55f00a18dcf04"
+          },
+          {
+            "progress": 0.84,
+            "chapter": "rise",
+            "scrollY": 3780,
+            "decodedSeconds": 7.05,
+            "currentSeconds": 7.05,
+            "presentedFrame": 256,
+            "decodedPixelHash": "a863e4d3",
+            "viewportPixelHash": "ee7704e4a04af298"
+          },
+          {
+            "progress": 0.9,
+            "chapter": "rise",
+            "scrollY": 4050,
+            "decodedSeconds": 7.55,
+            "currentSeconds": 7.553,
+            "presentedFrame": 276,
+            "decodedPixelHash": "fc0d3794",
+            "viewportPixelHash": "48326a92bb7a8c06"
+          },
+          {
+            "progress": 0.96,
+            "chapter": "rise",
+            "scrollY": 4320,
+            "decodedSeconds": 8.05,
+            "currentSeconds": 8.056,
+            "presentedFrame": 289,
+            "decodedPixelHash": "a5a5f009",
+            "viewportPixelHash": "ba62a5bc9e30388d"
+          }
+        ],
+        "consecutiveVisibleChanges": [
+          {
+            "changedPercent": 61.31,
+            "meanRGBDelta": 27.23
+          },
+          {
+            "changedPercent": 62.46,
+            "meanRGBDelta": 25.19
+          },
+          {
+            "changedPercent": 65.4,
+            "meanRGBDelta": 23.37
+          },
+          {
+            "changedPercent": 39.78,
+            "meanRGBDelta": 10.64
+          },
+          {
+            "changedPercent": 24.94,
+            "meanRGBDelta": 7.0
+          },
+          {
+            "changedPercent": 27.07,
+            "meanRGBDelta": 7.78
+          },
+          {
+            "changedPercent": 32.83,
+            "meanRGBDelta": 9.51
+          },
+          {
+            "changedPercent": 78.65,
+            "meanRGBDelta": 21.61
+          },
+          {
+            "changedPercent": 52.95,
+            "meanRGBDelta": 15.12
+          },
+          {
+            "changedPercent": 95.6,
+            "meanRGBDelta": 33.13
+          },
+          {
+            "changedPercent": 31.99,
+            "meanRGBDelta": 8.92
+          },
+          {
+            "changedPercent": 32.39,
+            "meanRGBDelta": 8.27
+          },
+          {
+            "changedPercent": 49.85,
+            "meanRGBDelta": 11.77
+          },
+          {
+            "changedPercent": 66.03,
+            "meanRGBDelta": 15.24
+          },
+          {
+            "changedPercent": 69.74,
+            "meanRGBDelta": 14.72
+          }
+        ],
+        "lastPercentToInteractiveMapPixelChange": {
+          "changedPercent": 4.11,
+          "meanRGBDelta": 2.74
+        },
+        "reverseTo": {
+          "progress": 0.3,
+          "chapter": "tunnel",
+          "scrollY": 1350,
+          "decodedSeconds": 2.517,
+          "currentSeconds": 2.523,
+          "presentedFrame": 379,
+          "decodedPixelHash": "ae277c22",
+          "viewportPixelHash": "dd42ca34ae34b14c"
+        },
+        "reverseVisibleChange": {
+          "changedPercent": 0.0,
+          "meanRGBDelta": 0.0
+        },
+        "heldMilliseconds": 900,
+        "visibleFilmTimestampsOnSingleLargeWheel": [
+          2.65,
+          2.7,
+          2.833,
+          2.883,
+          2.983,
+          3.067,
+          3.2,
+          3.3,
+          3.383,
+          3.483,
+          3.667,
+          3.717,
+          3.85,
+          3.9,
+          4.033,
+          4.133,
+          4.183,
+          4.267,
+          4.367,
+          4.45,
+          4.55,
+          4.633,
+          4.733,
+          4.867,
+          4.967,
+          5.05,
+          5.15,
+          5.233,
+          5.333,
+          5.417,
+          5.467,
+          5.6,
+          5.75,
+          5.833,
+          5.933,
+          6.15,
+          6.2,
+          6.25,
+          6.433,
+          6.483,
+          6.533,
+          6.617,
+          6.717,
+          6.85,
+          6.933,
+          7.033,
+          7.167,
+          7.217,
+          7.35,
+          7.45,
+          7.533,
+          7.683,
+          7.717,
+          7.817,
+          7.917,
+          8,
+          8.1,
+          8.217
+        ],
+        "explicitSkipMilliseconds": 6,
+        "visibleMapEye": [
+          -50.0,
+          373.0541,
+          1.0
+        ],
+        "nativeKeyboardScrollAndSkip": true,
+        "mapReleasesDocument": true,
+        "directSeatAfterSkip": "N12/B14"
+      },
+      "seconds": 32.0
+    },
+    {
+      "name": "Portrait scroll film and seat booking on touch without WebGL",
+      "status": "passed",
+      "evidence": {
+        "input": "native touch swipes",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "WebGL": "disabled on every canvas",
+        "motionPreference": "OS reduce, explicit full motion URL",
+        "film": {
+          "decoderSource": "blob:",
+          "size": [
+            720,
+            1520
+          ],
+          "seconds": 8.4,
+          "paused": true,
+          "autoplay": false,
+          "controls": false,
+          "ready": 4
+        },
+        "requestedSource": "/labs/matchday-pass/art/walkout-tall.mp4",
+        "samples": [
+          {
+            "progress": 0,
+            "chapter": "tunnel",
+            "scrollY": 0,
+            "decodedSeconds": 0,
+            "currentSeconds": 0.008,
+            "presentedFrame": 1,
+            "decodedPixelHash": "0951870c",
+            "viewportPixelHash": "c3bb7a8828fc2712"
+          },
+          {
+            "progress": 0.16,
+            "chapter": "tunnel",
+            "scrollY": 567,
+            "decodedSeconds": 1.333,
+            "currentSeconds": 1.349,
+            "presentedFrame": 53,
+            "decodedPixelHash": "6d7203ec",
+            "viewportPixelHash": "f0cee20499991bcd"
+          },
+          {
+            "progress": 0.32,
+            "chapter": "tunnel",
+            "scrollY": 1134,
+            "decodedSeconds": 2.683,
+            "currentSeconds": 2.683,
+            "presentedFrame": 112,
+            "decodedPixelHash": "9e167a4e",
+            "viewportPixelHash": "656d1904c63335dc"
+          },
+          {
+            "progress": 0.46,
+            "chapter": "pitchside",
+            "scrollY": 1631,
+            "decodedSeconds": 3.85,
+            "currentSeconds": 3.865,
+            "presentedFrame": 169,
+            "decodedPixelHash": "bcc2ebcb",
+            "viewportPixelHash": "fe14cddf375a265a"
+          },
+          {
+            "progress": 0.66,
+            "chapter": "rise",
+            "scrollY": 2339,
+            "decodedSeconds": 5.533,
+            "currentSeconds": 5.54,
+            "presentedFrame": 230,
+            "decodedPixelHash": "47e9c3d0",
+            "viewportPixelHash": "602bc99e6c6c1699"
+          },
+          {
+            "progress": 0.84,
+            "chapter": "rise",
+            "scrollY": 2978,
+            "decodedSeconds": 7.05,
+            "currentSeconds": 7.051,
+            "presentedFrame": 286,
+            "decodedPixelHash": "101b52c9",
+            "viewportPixelHash": "c4065619bdd8f7d3"
+          },
+          {
+            "progress": 0.32,
+            "chapter": "tunnel",
+            "scrollY": 1134,
+            "decodedSeconds": 2.683,
+            "currentSeconds": 2.69,
+            "presentedFrame": 451,
+            "decodedPixelHash": "9e167a4e",
+            "viewportPixelHash": "656d1904c63335dc"
+          }
+        ],
+        "visibleChanges": [
+          {
+            "changedPercent": 70.82,
+            "meanRGBDelta": 39.1
+          },
+          {
+            "changedPercent": 63.97,
+            "meanRGBDelta": 22.31
+          },
+          {
+            "changedPercent": 62.76,
+            "meanRGBDelta": 18.24
+          },
+          {
+            "changedPercent": 88.88,
+            "meanRGBDelta": 31.41
+          },
+          {
+            "changedPercent": 70.9,
+            "meanRGBDelta": 19.79
+          },
+          {
+            "changedPercent": 90.87,
+            "meanRGBDelta": 29.78
+          }
+        ],
+        "confirmation": "W04 · B14 · W3 · €26"
+      },
+      "seconds": 17.09
+    },
+    {
+      "name": "Landscape scroll film and seat booking without WebGL",
+      "status": "passed",
+      "evidence": {
+        "input": "native mouse wheel",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "WebGL": "disabled on every canvas",
+        "motionPreference": "no preference",
+        "film": {
+          "decoderSource": "blob:",
+          "size": [
+            1600,
+            900
+          ],
+          "seconds": 8.4,
+          "paused": true,
+          "autoplay": false,
+          "controls": false,
+          "ready": 4
+        },
+        "requestedSource": "/labs/matchday-pass/art/walkout-wide.mp4",
+        "samples": [
+          {
+            "progress": 0,
+            "chapter": "tunnel",
+            "scrollY": 0,
+            "decodedSeconds": 0,
+            "currentSeconds": 0.008,
+            "presentedFrame": 1,
+            "decodedPixelHash": "bfd326c1",
+            "viewportPixelHash": "555d0fce8a1a1ea8"
+          },
+          {
+            "progress": 0.16,
+            "chapter": "tunnel",
+            "scrollY": 720,
+            "decodedSeconds": 1.333,
+            "currentSeconds": 1.35,
+            "presentedFrame": 25,
+            "decodedPixelHash": "f0b760ce",
+            "viewportPixelHash": "ab57cdc12c2567e8"
+          },
+          {
+            "progress": 0.32,
+            "chapter": "tunnel",
+            "scrollY": 1440,
+            "decodedSeconds": 2.683,
+            "currentSeconds": 2.691,
+            "presentedFrame": 55,
+            "decodedPixelHash": "4d358f1c",
+            "viewportPixelHash": "449a1904d1395b12"
+          },
+          {
+            "progress": 0.46,
+            "chapter": "pitchside",
+            "scrollY": 2070,
+            "decodedSeconds": 3.85,
+            "currentSeconds": 3.865,
+            "presentedFrame": 83,
+            "decodedPixelHash": "689f95a9",
+            "viewportPixelHash": "033cbd7487c60697"
+          },
+          {
+            "progress": 0.66,
+            "chapter": "rise",
+            "scrollY": 2970,
+            "decodedSeconds": 5.533,
+            "currentSeconds": 5.541,
+            "presentedFrame": 115,
+            "decodedPixelHash": "f6f50f84",
+            "viewportPixelHash": "cc0959093423c3e0"
+          },
+          {
+            "progress": 0.84,
+            "chapter": "rise",
+            "scrollY": 3780,
+            "decodedSeconds": 7.05,
+            "currentSeconds": 7.05,
+            "presentedFrame": 145,
+            "decodedPixelHash": "a863e4d3",
+            "viewportPixelHash": "ee7704e4a04af298"
+          },
+          {
+            "progress": 0.32,
+            "chapter": "tunnel",
+            "scrollY": 1440,
+            "decodedSeconds": 2.683,
+            "currentSeconds": 2.691,
+            "presentedFrame": 206,
+            "decodedPixelHash": "4d358f1c",
+            "viewportPixelHash": "449a1904d1395b12"
+          }
+        ],
+        "visibleChanges": [
+          {
+            "changedPercent": 84.81,
+            "meanRGBDelta": 48.25
+          },
+          {
+            "changedPercent": 60.17,
+            "meanRGBDelta": 17.62
+          },
+          {
+            "changedPercent": 69.19,
+            "meanRGBDelta": 18.83
+          },
+          {
+            "changedPercent": 86.1,
+            "meanRGBDelta": 29.46
+          },
+          {
+            "changedPercent": 48.97,
+            "meanRGBDelta": 11.58
+          },
+          {
+            "changedPercent": 85.02,
+            "meanRGBDelta": 27.7
+          }
+        ],
+        "confirmation": "W04 · B14 · W3 · €26"
+      },
+      "seconds": 10.47
+    },
+    {
+      "name": "Reduced motion, scroll film and explicit URL preferences",
+      "status": "passed",
+      "evidence": {
+        "OSPreference": "reduce",
+        "defaultMotion": "direct scroll with eased transitions disabled",
+        "checkedQueryValues": [
+          "full",
+          "still"
+        ],
+        "openingFilm": {
+          "progress": 0,
+          "chapter": "tunnel",
+          "scrollY": 0,
+          "decodedSeconds": 0,
+          "currentSeconds": 0.008,
+          "presentedFrame": 1,
+          "decodedPixelHash": "bfd326c1",
+          "viewportPixelHash": "555d0fce8a1a1ea8"
+        },
+        "scrolledFilmAt24Percent": {
+          "progress": 0.24,
+          "chapter": "tunnel",
+          "scrollY": 1080,
+          "decodedSeconds": 2.017,
+          "currentSeconds": 2.02,
+          "presentedFrame": 2,
+          "decodedPixelHash": "3896e824",
+          "viewportPixelHash": "57e7e67cb5db95ff"
+        },
+        "distinctMovingCameraPositionsIntoStandAndSeat": [
+          65,
+          66
+        ],
+        "motionParameterSurvivedSeatPricing": true
+      },
+      "seconds": 15.78
+    },
+    {
+      "name": "Live geographic camera fallback when film requests fail",
+      "status": "passed",
+      "evidence": {
+        "rejectedMovie": [
+          "/labs/matchday-pass/art/walkout-wide.mp4"
+        ],
+        "fallback": "live shared stadium",
+        "opening": {
+          "eye": [
+            -51.5,
+            1.58,
+            0.0
+          ],
+          "forward": [
+            1.0,
+            0.0055,
+            0.0
+          ]
+        },
+        "westTouchline": {
+          "eye": [
+            -35.5586,
+            1.6503,
+            0.0014
+          ],
+          "forward": [
+            0.9993,
+            0.0374,
+            -0.0003
+          ]
+        },
+        "lowLateralPitchPass": {
+          "eye": [
+            -14.9792,
+            2.9433,
+            8.5208
+          ],
+          "forward": [
+            0.8841,
+            0.0833,
+            -0.4598
+          ]
+        },
+        "directlyAboveCentreCircle": {
+          "eye": [
+            0.0664,
+            20.4126,
+            -0.0911
+          ],
+          "forward": [
+            -0.0057,
+            -1.0,
+            0.003
+          ]
+        },
+        "risingEye": [
+          -0.1081,
+          51.941,
+          0.0022
+        ],
+        "overheadEye": [
+          -50.0,
+          373.0541,
+          1.0
+        ],
+        "horizontalHalfFOVDegrees": 37.97,
+        "goalBearingsDegrees": [
+          -55.87,
+          55.91
+        ],
+        "visibleChangeOpeningToExit": {
+          "changedPercent": 92.64,
+          "meanRGBDelta": 52.57
+        }
+      },
+      "seconds": 7.34
+    },
+    {
+      "name": "Encoded landscape and portrait flight frame continuity",
+      "status": "passed",
+      "evidence": {
+        "wide": {
+          "source": "/labs/matchday-pass/art/walkout-wide.mp4",
+          "bytes": 16143054,
+          "SHA256": "11f3d64e02f359cb504e267ff7e6827d374734f6cd327495dbe1b5315f30bcfb",
+          "codec": "h264",
+          "size": [
+            1600,
+            900
+          ],
+          "seconds": 8.4,
+          "frames": 504,
+          "fps": 60,
+          "keyframes": 101,
+          "longestKeyIntervalFrames": 5,
+          "fastStart": true,
+          "distinctDecodedFrameCount": 504,
+          "distinctFramesInEachQuarter": [
+            126,
+            126,
+            126,
+            126
+          ],
+          "medianConsecutivePixelDelta": 1.873,
+          "maximumConsecutivePixelDelta": 7.584
+        },
+        "tall": {
+          "source": "/labs/matchday-pass/art/walkout-tall.mp4",
+          "bytes": 10676745,
+          "SHA256": "981f3e835084c10dab53723a5f23791287680a066ccae55ee5fc95519a3c77f8",
+          "codec": "h264",
+          "size": [
+            720,
+            1520
+          ],
+          "seconds": 8.4,
+          "frames": 504,
+          "fps": 60,
+          "keyframes": 101,
+          "longestKeyIntervalFrames": 5,
+          "fastStart": true,
+          "distinctDecodedFrameCount": 493,
+          "distinctFramesInEachQuarter": [
+            126,
+            126,
+            126,
+            115
+          ],
+          "medianConsecutivePixelDelta": 2.552,
+          "maximumConsecutivePixelDelta": 12.687
+        }
+      },
+      "seconds": 6.77
+    },
+    {
+      "name": "Mobile booking with every stadium image unavailable",
+      "status": "passed",
+      "evidence": {
+        "blockedArt": [
+          "/labs/matchday-pass/art/sightlines/north-b12.webp",
+          "/labs/matchday-pass/art/tunnel-phone.webp",
+          "/labs/matchday-pass/art/walkout-tall.mp4",
+          "/labs/matchday-pass/materials/concrete-color.webp",
+          "/labs/matchday-pass/materials/concrete-normal.webp",
+          "/labs/matchday-pass/materials/concrete-rough.webp",
+          "/labs/matchday-pass/materials/roof-color.webp",
+          "/labs/matchday-pass/materials/roof-normal.webp",
+          "/labs/matchday-pass/materials/roof-orm.webp",
+          "/labs/matchday-pass/materials/stadium-light.hdr",
+          "/labs/matchday-pass/materials/turf-color.webp",
+          "/labs/matchday-pass/materials/turf-normal.webp",
+          "/labs/matchday-pass/materials/turf-rough.webp"
+        ],
+        "confirmation": "/labs/matchday-pass/pass/north/b12/"
+      },
+      "seconds": 1.98
+    },
+    {
+      "name": "No-JavaScript booking and entry links",
+      "status": "passed",
+      "evidence": {
+        "javascript": false,
+        "restrictedNorthEUR": 22,
+        "pairedEastEUR": 36,
+        "staticConfirmations": [
+          "North N12 / B14 / N2",
+          "East E08 / P01 + P02 / E1"
+        ]
+      },
+      "seconds": 1.94
+    },
+    {
+      "name": "All selectable prices, confirmations and unavailable seat URLs",
+      "status": "passed",
+      "evidence": {
+        "pricedViewAndConfirmationPages": 48,
+        "soldOutOrCompanionOnlyRoutesReturning404": 27,
+        "distinctSeatSightlineImages": 21
+      },
+      "seconds": 2.11
+    },
+    {
+      "name": "Record a continuous native wheel journey in Chrome",
+      "status": "passed",
+      "evidence": {
+        "file": "qa/matchday-pass/smooth-scroll-captures/scroll-preview.mp4",
+        "viewport": [
+          1280,
+          720
+        ],
+        "capture": "Chrome compositor, CDP Page.startScreencast",
+        "input": "154 native wheel events, forward/reverse/forward, ending on hovered N12",
+        "observedFilmLandmarks": [
+          {
+            "direction": "forward",
+            "progress": 0.82,
+            "decodedSeconds": 6.867
+          },
+          {
+            "direction": "reverse",
+            "progress": 0.64,
+            "decodedSeconds": 5.367
+          }
+        ],
+        "deliveredCompositorFrames": 727,
+        "distinctPresentationTimes": 727,
+        "encodedFrames": 363,
+        "fps": 25,
+        "seconds": 14.52,
+        "bytes": 3223584
+      },
+      "seconds": 20.36
+    },
+    {
+      "name": "Automated WCAG A/AA rules on desktop and mobile demo states",
+      "status": "passed",
+      "evidence": {
+        "desktop /": {
+          "version": "4.14.0",
+          "violations": [],
+          "manualReview": [
+            "color-contrast"
+          ]
+        },
+        "desktop stands/": {
+          "version": "4.14.0",
+          "violations": [],
+          "manualReview": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        },
+        "desktop seats/north/": {
+          "version": "4.14.0",
+          "violations": [],
+          "manualReview": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        "desktop view/north/b14/": {
+          "version": "4.14.0",
+          "violations": [],
+          "manualReview": [
+            "color-contrast"
+          ]
+        },
+        "desktop view/north/p01/": {
+          "version": "4.14.0",
+          "violations": [],
+          "manualReview": [
+            "color-contrast"
+          ]
+        },
+        "desktop pass/north/p01-pair/": {
+          "version": "4.14.0",
+          "violations": [],
+          "manualReview": [
+            "color-contrast"
+          ]
+        },
+        "phone /": {
+          "version": "4.14.0",
+          "violations": [],
+          "manualReview": [
+            "color-contrast"
+          ]
+        },
+        "phone stands/": {
+          "version": "4.14.0",
+          "violations": [],
+          "manualReview": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        },
+        "phone seats/north/": {
+          "version": "4.14.0",
+          "violations": [],
+          "manualReview": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        "phone view/north/b14/": {
+          "version": "4.14.0",
+          "violations": [],
+          "manualReview": [
+            "color-contrast"
+          ]
+        },
+        "phone view/north/p01/": {
+          "version": "4.14.0",
+          "violations": [],
+          "manualReview": [
+            "color-contrast"
+          ]
+        },
+        "phone pass/north/p01-pair/": {
+          "version": "4.14.0",
+          "violations": [],
+          "manualReview": [
+            "color-contrast"
+          ]
+        }
+      },
+      "seconds": 7.11
+    }
+  ],
+  "browserCaptures": [
+    {
+      "file": "qa/matchday-pass/smooth-scroll-captures/09-west-players-tunnel.webp",
+      "size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "qa/matchday-pass/smooth-scroll-captures/10-exit-facing-east-touchline.webp",
+      "size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "qa/matchday-pass/smooth-scroll-captures/11-rising-above-the-pitch.webp",
+      "size": [
+        1440,
+        900
+      ]
+    }
+  ],
+  "passed": 14,
+  "failed": 0
+}

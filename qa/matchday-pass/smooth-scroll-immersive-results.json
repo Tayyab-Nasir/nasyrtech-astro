@@ -1,0 +1,428 @@
+{
+  "testedAtUTC": "2026-11-29T10:55:31.293036+00:00",
+  "base": "http://127.0.0.1:52984",
+  "playwright": "1.58.0",
+  "chromium": "158.0.8127.88",
+  "browserChannel": "chrome",
+  "suite": "immersive",
+  "checks": [
+    {
+      "name": "Every physical home seat and all nine unavailable places match the venue map",
+      "status": "passed",
+      "evidence": {
+        "bookableModelEyeCoordinatesMetres": {
+          "N12/B11": [
+            3.48,
+            8.68,
+            -68.12
+          ],
+          "N12/B12": [
+            4.0,
+            8.68,
+            -68.12
+          ],
+          "N12/B14": [
+            5.04,
+            8.68,
+            -68.12
+          ],
+          "N12/C12": [
+            4.0,
+            9.23,
+            -69.02
+          ],
+          "N12/C13": [
+            4.52,
+            9.23,
+            -69.02
+          ],
+          "N12/C14": [
+            5.04,
+            9.23,
+            -69.02
+          ],
+          "N12/P01": [
+            7.12,
+            8.56,
+            -68.57
+          ],
+          "E08/B11": [
+            50.12,
+            8.68,
+            -3.72
+          ],
+          "E08/B12": [
+            50.12,
+            8.68,
+            -3.2
+          ],
+          "E08/B14": [
+            50.12,
+            8.68,
+            -2.16
+          ],
+          "E08/C12": [
+            51.02,
+            9.23,
+            -3.2
+          ],
+          "E08/C13": [
+            51.02,
+            9.23,
+            -2.68
+          ],
+          "E08/C14": [
+            51.02,
+            9.23,
+            -2.16
+          ],
+          "E08/P01": [
+            50.57,
+            8.56,
+            -0.08
+          ],
+          "W04/B11": [
+            -50.12,
+            8.68,
+            3.72
+          ],
+          "W04/B12": [
+            -50.12,
+            8.68,
+            3.2
+          ],
+          "W04/B14": [
+            -50.12,
+            8.68,
+            2.16
+          ],
+          "W04/C12": [
+            -51.02,
+            9.23,
+            3.2
+          ],
+          "W04/C13": [
+            -51.02,
+            9.23,
+            2.68
+          ],
+          "W04/C14": [
+            -51.02,
+            9.23,
+            2.16
+          ],
+          "W04/P01": [
+            -50.57,
+            8.56,
+            0.08
+          ]
+        },
+        "maximumMapErrorMetres": 0.0,
+        "unavailableOrCompanionOnlyPlaceClicks": [
+          "N12/B13",
+          "N12/C11",
+          "N12/P02",
+          "E08/B13",
+          "E08/C11",
+          "E08/P02",
+          "W04/B13",
+          "W04/C11",
+          "W04/P02"
+        ],
+        "nearbyUnreleasedSeatInspections": {
+          "N12": "N12 · Row B · Seat 10\nNOT RELEASED FOR THIS FIXTURE",
+          "E08": "E08 · Row B · Seat 10\nNOT RELEASED FOR THIS FIXTURE",
+          "W04": "W04 · Row B · Seat 10\nNOT RELEASED FOR THIS FIXTURE"
+        }
+      },
+      "seconds": 11.84
+    },
+    {
+      "name": "Rendered compartment perimeters, availability and hover prices on three stands",
+      "status": "passed",
+      "evidence": {
+        "N12": {
+          "raycastAt": [
+            498.65,
+            469.44
+          ],
+          "tooltip": "North Stand · N12\n7 AVAILABLE · FROM €22",
+          "sampledPoints": 44,
+          "goldPerimeterPercentBefore": 0.0,
+          "goldPerimeterPercentAfter": 100.0,
+          "lighting": {
+            "centrePitchLuminanceRatio": 0.548,
+            "hoveredSectionLuminanceRatio": 1.606,
+            "hoveredSectionDetailStandardDeviation": 45.23,
+            "unobstructedSectionPixels": 1748
+          }
+        },
+        "E08": {
+          "raycastAt": [
+            703.69,
+            307.1
+          ],
+          "tooltip": "East Stand · E08\n7 AVAILABLE · FROM €30",
+          "sampledPoints": 48,
+          "goldPerimeterPercentBefore": 0.0,
+          "goldPerimeterPercentAfter": 100.0,
+          "lighting": {
+            "centrePitchLuminanceRatio": 0.548,
+            "hoveredSectionLuminanceRatio": 1.595,
+            "hoveredSectionDetailStandardDeviation": 44.82,
+            "unobstructedSectionPixels": 2346
+          }
+        },
+        "W04": {
+          "raycastAt": [
+            702.49,
+            650.76
+          ],
+          "tooltip": "West Stand · W04\n7 AVAILABLE · FROM €26",
+          "sampledPoints": 47,
+          "goldPerimeterPercentBefore": 0.0,
+          "goldPerimeterPercentAfter": 100.0,
+          "lighting": {
+            "centrePitchLuminanceRatio": 0.548,
+            "hoveredSectionLuminanceRatio": 1.527,
+            "hoveredSectionDetailStandardDeviation": 42.51,
+            "unobstructedSectionPixels": 2264
+          }
+        }
+      },
+      "seconds": 4.03
+    },
+    {
+      "name": "Model raycast, seated 360° drag, scroll, restricted seat and booking",
+      "status": "passed",
+      "evidence": {
+        "viewport": "1440x900",
+        "webgl": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth": true,
+          "size": [
+            1440,
+            900
+          ]
+        },
+        "observedGLCalls": {
+          "draws": 56851,
+          "triangles": 675368676,
+          "largestInstanceBatch": 3990
+        },
+        "overviewEye": [
+          -50.0,
+          373.0541,
+          1.0
+        ],
+        "approachEye": [
+          -46.3077,
+          347.4993,
+          0.9262
+        ],
+        "scrollFrameChange": {
+          "changedPercent": 95.39,
+          "meanRGBDelta": 23.07
+        },
+        "sectionZoom": {
+          "changedPercent": 92.78,
+          "meanRGBDelta": 31.7
+        },
+        "sectionHit": [
+          482.05,
+          470.89
+        ],
+        "B14Hit": [
+          652.87,
+          620.28
+        ],
+        "B14": {
+          "eye": [
+            5.04,
+            8.68,
+            -68.12
+          ],
+          "forward": [
+            -0.0733,
+            -0.1152,
+            0.9906
+          ]
+        },
+        "B12": {
+          "eye": [
+            4.0,
+            8.68,
+            -68.12
+          ],
+          "forward": [
+            -0.0582,
+            -0.1153,
+            0.9916
+          ]
+        },
+        "seatEyeSeparationMetres": 1.04,
+        "adjacentSeatFrameChange": {
+          "changedPercent": 12.28,
+          "meanRGBDelta": 3.54
+        },
+        "panorama": {
+          "mouseHorizontalDegrees": 360.0,
+          "pitchDegrees": {
+            "roof": 89.0,
+            "floor": -89.0
+          },
+          "cameraEyeStayedWithinMetres": 0.08,
+          "forwardAndReverseDot": -0.973,
+          "fieldComparedTo": {
+            "rear": {
+              "changedPercent": 98.38,
+              "meanRGBDelta": 50.31
+            },
+            "roof": {
+              "changedPercent": 99.99,
+              "meanRGBDelta": 94.52
+            },
+            "floor": {
+              "changedPercent": 98.88,
+              "meanRGBDelta": 44.79
+            }
+          },
+          "resetVsOriginal": {
+            "changedPercent": 0.0,
+            "meanRGBDelta": 0.0
+          },
+          "keyboardAngleChanges": [
+            10.0,
+            10.0
+          ]
+        },
+        "allInEUR": [
+          22,
+          28
+        ],
+        "gate": "N2",
+        "unavailableSeatClickStayedInBank": "B13",
+        "requestsToExternalHosts": 0
+      },
+      "seconds": 13.52
+    },
+    {
+      "name": "Touch model selection, look around and wheelchair companion entry",
+      "status": "passed",
+      "evidence": {
+        "viewport": "390x844 touch",
+        "nativeSwipeDecodedSeconds": {
+          "tunnel": 1.833,
+          "pitchside": 3.933,
+          "rise": 6.117
+        },
+        "unobscuredNorthBlockOnPhone": {
+          "label": "+N12",
+          "reachable": true,
+          "visibleTitleOverlapPx": 0
+        },
+        "separateWestTouchTargets": {
+          "bank": "W04",
+          "playersTunnelSize": [
+            44,
+            44
+          ]
+        },
+        "sectionHit": [
+          263.74,
+          437.09
+        ],
+        "platformHit": [
+          283.92,
+          542.38
+        ],
+        "eastPlatformPose": {
+          "eye": [
+            50.57,
+            8.56,
+            -0.08
+          ],
+          "forward": [
+            -0.9883,
+            -0.1524,
+            0.0016
+          ]
+        },
+        "realTouchYawAndPitchDegrees": [
+          -33.91,
+          -21.23
+        ],
+        "freshAndPostDragBookSteps": [
+          1,
+          1
+        ],
+        "stationaryPostDragTapChecks": {
+          "minimumWaitsMs": [
+            80,
+            180,
+            350
+          ],
+          "fingerDwellMs": 70,
+          "stepsEach": 1
+        },
+        "movingFingerOnBookKeptSightline": true,
+        "frameChange": {
+          "changedPercent": 99.35,
+          "meanRGBDelta": 47.98
+        },
+        "pairedTotalEUR": 36,
+        "gate": "E1"
+      },
+      "seconds": 27.67
+    },
+    {
+      "name": "Direct deep link activates the mapped West Stand 3D seat camera",
+      "status": "passed",
+      "evidence": {
+        "directView": "view/west/c13/",
+        "renderedWestPose": {
+          "eye": [
+            -51.02,
+            9.23,
+            2.68
+          ],
+          "forward": [
+            0.9852,
+            -0.1636,
+            -0.0517
+          ]
+        },
+        "yawChange": -17.849999999999994
+      },
+      "seconds": 3.11
+    },
+    {
+      "name": "Keyboard stadium lists and checkout with WebGL unavailable",
+      "status": "passed",
+      "evidence": {
+        "viewport": "390x844",
+        "pointerActions": 0,
+        "WebGL": "unavailable",
+        "reducedMotion": true,
+        "soldOutAndCompanionOnlyDisabled": true,
+        "allInEUR": 32
+      },
+      "seconds": 0.97
+    },
+    {
+      "name": "Reduced motion, browser Back/Forward, reload and return",
+      "status": "passed",
+      "evidence": {
+        "checkoutRestored": "ground/west/b14/checkout",
+        "confirmationAfterReload": "ground/west/b14/pass",
+        "stableReducedMotionOverview": true,
+        "allInEUR": 26
+      },
+      "seconds": 4.98
+    }
+  ],
+  "browserCaptures": [],
+  "passed": 7,
+  "failed": 0
+}

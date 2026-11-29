@@ -32,6 +32,8 @@ The media check decodes every frame of both served MP4s with FFmpeg and verifies
 
 With Chromium's reduced-motion preference, the plain URL follows scroll directly and turns off eased seat transitions. The checks also exercise the still-view URL and confirm that an explicit full-motion URL animates the 3D stand and seat transitions. The narrow touch test opens `?motion=full` with the OS preference set to reduce.
 
+To compare scroll presentation, run `uv run --script qa/matchday-pass/scroll-smoothness.py --base http://127.0.0.1:4871 --end 0.97`. It sends 70 wheel inputs and measures distinct video frames presented by Chrome on desktop and an emulated phone viewport. Compare runs on the same machine; the phone measurement uses wheel input and does not replace a physical touch-device test. The saved before-and-after results cover the 60 fps revision.
+
 Camera coordinates in the report are metres east, metres above the playing surface and metres south of the centre spot, in that order. The test converts the venue plan’s north-positive survey coordinates before comparing them with every rendered seat. The tunnel report records the north goal to the left and the south goal to the right of its forward axis.
 
 The JSON records engine versions, observed geometry draws, camera positions, field-of-view measurements, local screenshots and individual outcomes. Phone checks use Chromium touch emulation. Accessibility results cover the reported rules and states. Incomplete automated rules remain visible in the report for manual review.
