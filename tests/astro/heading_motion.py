@@ -1,6 +1,7 @@
 """Observe the services title's actual first-visit glyph animation in Chrome."""
 import argparse
 import json
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from review_browser_support import CHROME_ARGS, ROOT
@@ -28,7 +29,7 @@ def main(chrome,output):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=chrome,args=CHROME_ARGS)
         for width,height in ((390,844),(768,1024),(1440,900)):
-            for role,port in [('original',4873),('astro',4871)]:
+            for role,port in [('original',int(os.environ.get('REFERENCE_PORT','4873'))),('astro',int(os.environ.get('ASTRO_PORT','4871')))]:
                 ctx = browser.new_context(viewport={'width':width,'height':height},
                                           is_mobile=width<1000,has_touch=width<1000,reduced_motion='no-preference')
                 ctx.add_init_script(FRAMES)

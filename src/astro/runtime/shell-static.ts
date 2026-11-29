@@ -86,6 +86,7 @@ export function installType(root: HTMLElement) {
     on = next; stop?.(); stop = undefined;
     if (!on) return;
     const adjusted = new Set<HTMLElement>(), rolled = new Set<HTMLElement>(), animated = new Set<HTMLElement>();
+    const frames = new Map<HTMLElement, number>();
     const hasDelays = (el: HTMLElement) => {
       if (isStatic(el) && !adjusted.has(el)) { adjusted.add(el); stagger(el, true); }
     };
