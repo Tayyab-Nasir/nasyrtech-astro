@@ -45,6 +45,15 @@ for (const slug of ['toronto', 'vancouver', 'new-york', 'sheridan', 'san-francis
 }
 const torontoPath = '/services/explainer-videos-toronto/';
 const pageHtml = new Map(await Promise.all(routes.map(async route => [route.path, await readDocument(`dist/client${route.path}index.html`)])));
+const astroVersion = JSON.parse(await readFile("node_modules/astro/package.json", "utf8")).version;
+const generator = `<meta name="generator" content="Astro v${astroVersion}">`;
+for (const [path, document] of pageHtml) {
+  assert.equal(document.split(generator).length - 1, 1, `${path}: Astro generator metadata`);
+  assert(!/<script\b[^>]*(?:id="__NEXT_DATA__"|src="[^"]*\/_next\/static\/)/i.test(document), `${path}: unexpected Next.js script`);
+}
+const notFound = await readDocument("dist/client/404.html");
+assert.equal(notFound.split(generator).length - 1, 1, "404: Astro generator metadata");
+console.log(`Astro ${astroVersion} generator verified on all public pages and the 404.`);
 const tourismGuide = pageHtml.get('/resources/tourism-website-redesign/');
 assert(pageHtml.get('/resources/')?.includes('href="/resources/tourism-website-redesign/"') && tourismGuide?.includes('/images/resources/tourism-website.webp') && tourismGuide.includes('"@type":"Article"') && tourismGuide.includes('imaginary destination'), 'Tourism guide must be linked, illustrated and expose article metadata.');
 await access('dist/client/images/resources/tourism-website.webp');
