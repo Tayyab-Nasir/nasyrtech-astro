@@ -21,6 +21,23 @@ The cover kept its exact layout box at all four sizes. The phone and tablet sele
 
 ![Original and optimized workflow automation cover at 412 CSS pixels](workflow-cover.webp)
 
+## Paired mobile measurements
+
+Each cell shows the previous Astro build followed by the optimized build. Values are medians of five cold local visits to each version. Both versions used the same Worker-first preview and normal motion. Requests to external hosts were blocked. [All visits, ranges and lab settings](performance.json)
+
+| Page | Total transferred (KiB) | Initial JS (KiB) | LCP (s) | CLS | Total blocking time (ms) |
+|---|---:|---:|---:|---:|---:|
+| Home | 1400.4 → 1342.5 | 379.6 → 379.6 | 3.20 → 3.65 | 0.0118 → 0.0118 | 2,302 → 3,292 |
+| Workflow automation | 475.2 → 326.5 | 31.2 → 31.2 | 3.38 → 3.55 | 0.0714 → 0.0714 | 1,282 → 1,206 |
+| Pricing | 461.3 → 403.4 | 208.5 → 208.5 | 2.12 → 2.12 | 0.0714 → 0.0714 | 702 → 521 |
+| Contact | 422.1 → 364.2 | 42.2 → 42.2 | 2.31 → 2.28 | 0.0000 → 0.0000 | 664 → 834 |
+| CDRC case study | 612.4 → 554.5 | 158.1 → 158.1 | 3.19 → 3.26 | 0.0714 → 0.0714 | 851 → 833 |
+| Toronto service area | 274.5 → 216.6 | 26.5 → 26.5 | 2.82 → 3.03 | 0.0714 → 0.0714 | 175 → 260 |
+
+The WebGL intro rendered on 5 of five home visits on the previous build and 5 of five on the optimized build. The harness recorded 0 incomplete traces. External traffic and search rankings were outside this measurement.
+
+The homepage’s median LCP and blocking time were higher in this follow-up, despite the smaller transfer. The two homepage samples have wide timing ranges, including an 8.25-second blocking-time visit in the previous build and a 5.57-second visit in the optimized build. Host scheduling varied during collection. Collection resumed between visits after interruptions, and one Chrome trace failed before the last valid result was collected. That failed navigation is excluded because Lighthouse returned no usable trace. The 60 completed visits remain in the report. The data supports the transfer-size savings and does not establish a consistent loading-time improvement for this follow-up.
+
 ## Search and copy
 
 Astro writes the content and search metadata into each page’s HTML during the build. A crawler can follow links and read the service, package and project information on its first request. The previous site already prerendered HTML. The improvement in this pass is the more accurate service hierarchy and the smaller visual assets. Search Console impressions, clicks and organic enquiries would measure the effect of an approved release on actual visitors. [Astro rendering](https://docs.astro.build/en/basics/rendering-modes/) · [Google’s JavaScript SEO guidance](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)

@@ -8,7 +8,7 @@ All 178 canonical pages and the 404 render through Astro 6.4.6. The homepage, se
 
 The enquiry form fetches options for the selected offering. The worksheet handles edits, downloads and transfer to the form with native browser controls. The 3D opening keeps its original geometry, materials and camera and uses a 68,658-byte lossless copy of the studio lighting. The scroll driver requests frames during smooth scrolling, and below-fold titles create their animated letters as they enter view.
 
-The review branch is `codex/astro-v94-delivery`. Application source is `62cac962f4dba74eae9eb7d820f45c10d2f38cc9`. The packaged client, Worker, configuration and migrations have build fingerprint `ea286b7236328011166f42f4d7b31fd96a1d7696b250c039656fad3cb955b819`. Production cutover awaits founder approval.
+The updated site is on GitHub’s default branch, `main`. The first migration review used application source `62cac962f4dba74eae9eb7d820f45c10d2f38cc9` and package fingerprint `ea286b7236328011166f42f4d7b31fd96a1d7696b250c039656fad3cb955b819`. The November 29 follow-up is documented above. Production cutover awaits founder approval.
 
 ## Production source
 

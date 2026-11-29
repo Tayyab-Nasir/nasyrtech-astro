@@ -1,6 +1,6 @@
 # NasyrTech — Astro edition
 
-Open the [v94 migration review](docs/ASTRO-DELIVERY.md) for the isolated preview, test receipts, visual comparisons, measurements and rollback procedure.
+The updated Astro site is on `main`. [Open the preview](http://127.0.0.1:4871/), [read the AI source guide](public/llms.txt), or review the [speed and search findings](qa/astro-search/README.md). The [v94 migration review](docs/ASTRO-DELIVERY.md) includes the visual comparisons, test receipts and rollback procedure.
 
 This is the independent Astro migration of NasyrTech. Astro builds all 178 canonical pages and the 404 from native route templates. Small browser modules provide the original introduction, scroll and pointer interactions, maps, and studio assistant. The original Worker and D1 schema serve the enquiry and assistant APIs. The live website is not deployed from this checkout.
 

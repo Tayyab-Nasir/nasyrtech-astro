@@ -1,6 +1,6 @@
 # NasyrTech Astro — start here, Codex
 
-Codex continued this handoff on `codex/astro-v94-delivery`. The [delivery review](docs/ASTRO-DELIVERY.md) records the current implementation, preview and results. The following notes describe the earlier Hermes checkpoint.
+The updated Astro site is on the repository’s default branch, `main`. The [delivery review](docs/ASTRO-DELIVERY.md) records the implementation and preview. The [speed and search review](qa/astro-search/README.md) covers the follow-up. The notes below describe the earlier Hermes checkpoint.
 
 **Work in progress. Hermes development stopped at the founder’s request on November 28, 2026. Codex is the next implementation owner. This handoff is not a deployment or sign-off.**
 
