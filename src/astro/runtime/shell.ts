@@ -129,6 +129,10 @@ function installIntro(root: HTMLElement) {
     // download a React renderer for the intro unless they actually replay it.
     const slot = document.createElement('span');
     root.before(slot); pendingSlot = slot; registered = true;
+    // The visible opening needs these on its first frame. Read them alongside
+    // the modal renderer, preserving the existing five-second opening and skip.
+    void import('../../BrandDepthScene').catch(() => {});
+    void import('../../brand-light-map').then(m => m.readStudioRoom()).catch(() => {});
     enhance(slot, async () => {
       try {
         // enhance() keeps static content on renderer rejection. This slot is

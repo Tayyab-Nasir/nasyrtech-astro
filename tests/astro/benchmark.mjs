@@ -28,7 +28,7 @@ for (const [role, origin] of Object.entries(origins)) {
   const config = await (await fetch(origin + '/api/assistant/config')).json();
   assert(config.leadCapture && !config.calendarConnected && !config.emailConnected && !config.aiAvailable);
 }
-const protocol = 'mobile-foreground-devtools-4x-normal-motion-9s-v1';
+const protocol = 'mobile-foreground-devtools-4x-normal-motion-9s-v3';
 const report = {protocol, homeSHA256:hashes, routes, runs:[]};
 try {
   const saved = JSON.parse(await readFile(output,'utf8'));
@@ -53,6 +53,19 @@ for (let round=1; round<=5; round++) {
         const [page] = await browser.pages();
         await page.bringToFront();
         await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
+        if(route==='home') await page.evaluateOnNewDocument(()=>{
+          const observer=new MutationObserver(entries=>{
+            for (const {target} of entries) {
+              if (!(target instanceof Element && target.matches('.brand-intro .brand-object-control[data-ready="true"]'))) continue;
+              const canvas=target.querySelector('.brand-object-canvas canvas');
+              if (canvas?.width && canvas.height) {
+                window.__depthPainted={atMs:Math.round(performance.now()),width:canvas.width,height:canvas.height};
+                observer.disconnect(); break;
+              }
+            }
+          });
+          observer.observe(document,{subtree:true,attributes:true,attributeFilter:['data-ready']});
+        });
         const {lhr} = await lighthouse(url, {port:chrome.port, logLevel:'error', output:'json',
           onlyAudits:auditIds, formFactor:'mobile', throttlingMethod:'devtools',
           pauseAfterLoadMs:9000, pauseAfterFcpMs:9000, maxWaitForLoad:45000}, undefined, page);
@@ -64,7 +77,8 @@ for (let round=1; round<=5; round++) {
         assert(doc?.statusCode === 200 && scripts.length && scripts.every(r => r.url.startsWith(origins[role] + '/')));
         const visit = await page.evaluate(() => ({visible:document.visibilityState,
           motion:document.querySelector('[data-motion]')?.getAttribute('data-motion'),
-          intro:sessionStorage.getItem('nasyrtech-intro-3d-seen')}));
+          intro:sessionStorage.getItem('nasyrtech-intro-3d-seen'),depthReady:!!window.__depthPainted,
+          firstScene:window.__depthPainted||null}));
         assert(visit.visible==='visible' && visit.motion==='on', JSON.stringify(visit));
         if (route === 'home') assert(visit.intro==='true' && scripts.some(r => r.url.includes('BrandDepthScene')) &&
           scripts.some(r => r.url.includes('three.module')), 'First-visit 3D capture incomplete: '+JSON.stringify(
@@ -80,6 +94,8 @@ for (let round=1; round<=5; round++) {
         report.afterLoadMs = lhr.configSettings.pauseAfterLoadMs;
         const row = {round,role,route,jsBytes:scripts.reduce((n,r)=>n+r.transferSize,0),
           htmlBytes:doc.transferSize, scriptCount:scripts.length,visit,...metrics, warnings:lhr.runWarnings};
+        row.documentAndJsBytes=row.htmlBytes+row.jsBytes;
+        row.totalBytes=entries.reduce((n,r)=>n+(r.transferSize||0),0);
         report.runs.push(row);
         await writeFile(output+'.tmp', JSON.stringify(report,null,2)+'\n');
         await rename(output+'.tmp', output);
@@ -97,7 +113,7 @@ for (const route of Object.keys(routes)) {
     const rows = report.runs.filter(row => row.route===route && row.role===role);
     assert.deepEqual(rows.map(row=>row.round).sort(),[1,2,3,4,5]);
     report.summary[route][role] = Object.fromEntries(
-      ['jsBytes','htmlBytes','lcpMs','cls','tbtMs'].map(key => {
+      ['jsBytes','htmlBytes','documentAndJsBytes','totalBytes','lcpMs','cls','tbtMs'].map(key => {
         const sorted = rows.map(row=>row[key]).sort((a,b)=>a-b);
         return [key,{median:sorted[2],min:sorted[0],max:sorted[4]}];
       }));

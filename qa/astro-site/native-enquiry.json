@@ -1,0 +1,16 @@
+{
+  "package": "Focused",
+  "offering": "brand-strategy",
+  "priceUSD": 499,
+  "requiredFields": true,
+  "consent": true,
+  "requestedCatalogFiles": [
+    "brand-strategy.json"
+  ],
+  "transport": "intercepted locally",
+  "databaseWrites": 0,
+  "retryUsedSameIdempotencyKey": true,
+  "changedPayloadWasBlocked": true,
+  "receiptRendered": true,
+  "browserErrors": []
+}

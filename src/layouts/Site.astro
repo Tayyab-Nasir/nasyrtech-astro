@@ -24,6 +24,7 @@ const nativeLinks = needsProjectLinkContext(page.path) ? `/assets/${(await conte
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" as="font" href={archivo} type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" />
     <meta name="theme-color" content="#fcfcfa" />
     <title>{head.title}</title>
@@ -38,7 +39,6 @@ const nativeLinks = needsProjectLinkContext(page.path) ? `/assets/${(await conte
     {head.schemas.map(schema => <script type="application/ld+json" is:inline set:html={jsonLD(schema)} />)}
     <link rel="stylesheet" href={baseCSS} />
     {page.kind !== 'home' && <link rel="stylesheet" href={innerCSS} />}
-    <link rel="preload" as="font" href={archivo} type="font/woff2" crossorigin />
     {nativeLinks && <script is:inline data-project-link-context src={nativeLinks}></script>}
     {earlyControls && <script is:inline set:html={earlyControls} />}
     {earlyWorksheet && <script is:inline set:html={earlyWorksheet} />}

@@ -1,0 +1,1429 @@
+{
+  "origin": "https://www.nasyrtech.com",
+  "pages": [
+    {
+      "path": "/",
+      "http": 200,
+      "sha256": "97f4dab2858c9488971c363bcc4e7a8fa137f40eba43d9dfa676688f5aa0c4e9",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/about/",
+      "http": 200,
+      "sha256": "3d14474caaa9d34d370e4ad0017d83be45381e07d35f552c3d0115ac484d96c6",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/",
+      "http": 200,
+      "sha256": "87934a50cc47802f1e5618dc2545d6835cc417db171d4cc5aa05cf9f0bd7c911",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/pricing/",
+      "http": 200,
+      "sha256": "85bb520101484c489014bc59d63c36db29ca3b06854a95617f14dd6f6b38b629",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/portfolio/",
+      "http": 200,
+      "sha256": "7b8f7225787fabb2629ec1b6f6214eff2e761deb5a88240ffe609d2bee03f547",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/",
+      "http": 200,
+      "sha256": "9c9353b2a487ff46e13284f8cc2297733372fac000cb6506d6f1240182ea1812",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/contact/",
+      "http": 200,
+      "sha256": "4acdea95de13062b95c32a292782ef29ca0ed9c737a3357c358916031fed865b",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/privacy-policy/",
+      "http": 200,
+      "sha256": "aa8e04cc7b2be0ad46d211f442128e00b68404e6eee7afad5433a89d1118ec5d",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/terms-and-conditions/",
+      "http": 200,
+      "sha256": "3177bbd659f7a2d8293fc75b851eb529bf7880ac4a804e26863e543f8681692a",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/locations/",
+      "http": 200,
+      "sha256": "cf8a8cede8ff270fad8662b35f6e6a829762704fe135058fd0d377a776daa249",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/",
+      "http": 200,
+      "sha256": "2483736a822eaa259e2117c66f7192bc452dd2ea1514a4ff057687000fde7ebd",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/resources/",
+      "http": 200,
+      "sha256": "67c92b6f5ca4dfb192b6e8a3cc6bcc2ade1d8045118121e62de00fa4bf731e65",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/resources/regional-launch-checklist/",
+      "http": 200,
+      "sha256": "6db2b3f5d4ac905ddf1d1d520c78c8a137a6f3ff1d9759470a0d66e36f6432de",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/resources/game-hud-handoff/",
+      "http": 200,
+      "sha256": "8875f019b0fe316d8a49a73e960c66795ecf83714b0a6955b1f74f6436a3724f",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/resources/gtm-engineering-sales-sequences/",
+      "http": 200,
+      "sha256": "9d723c579b91c0e00e51eb5d3bb45c9332d0225e4049e5f476a13515728574aa",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/resources/website-redesign-handover/",
+      "http": 200,
+      "sha256": "7f3d02c8c5cdcf87b346497a66ecbd0155add3b92f8b861097912061771b375a",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/resources/tourism-website-redesign/",
+      "http": 200,
+      "sha256": "112be2c4ae1b734d8207c84bbc984c91d138109120c6d82af577b063e7640ddc",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/resources/sports-club-website-redesign/",
+      "http": 200,
+      "sha256": "8423d23e2397930ceb66ad4c7212a5a252a04de3e50325653b999f3ea2e842f1",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/resources/website-enquiry-handoff/",
+      "http": 200,
+      "sha256": "411f912020c38b792fe229f0c68a1e9a9023035710e11032615f9501d075d747",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/resources/choose-first-workflow-automation/",
+      "http": 200,
+      "sha256": "f2389dafd6fb80a8c7764cd21eb9ed4c7b75101019c57b207637699b43904f58",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/resources/animated-explainer-brief/",
+      "http": 200,
+      "sha256": "7bbee2aed0e8f9f48365777089225c16b456ba9be38a095dc3d29db163754e16",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/toronto/",
+      "http": 200,
+      "sha256": "178cabe5e73fc09f8d0cc20cd460e77c236f6fed546bfe84427d842ab231a547",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/vancouver/",
+      "http": 200,
+      "sha256": "732ad09447547467e5ef0e4e86ea5330a9dca96cb5d5b9b379e6db6151bbde5e",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/austin/",
+      "http": 200,
+      "sha256": "12a98425385565e2efa337af3631d6d7ddba20f354ae66ca39c2d105afb8294c",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/boston/",
+      "http": 200,
+      "sha256": "11e0885a3925428468782f8277d83ed68fa21ae9237930de52370230fe345478",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/chicago/",
+      "http": 200,
+      "sha256": "20a36e6d9944eb97db8dd418316a4671d9ee595500a3acc9ffabb06bf68de0f6",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/dallas/",
+      "http": 200,
+      "sha256": "b2e08eecd9c9a05d951dcdfa63cde1958448b529528d711d75df2c011ac3919c",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/denver/",
+      "http": 200,
+      "sha256": "744fe08bb14d2a97f4b81f4dcbb2a046327f67ad024085451afdeb1bc7d378c4",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/houston/",
+      "http": 200,
+      "sha256": "e1182e8e4773ecfaaff9d59f160298782053d718dfc93ae125ae130944ed75c5",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/los-angeles/",
+      "http": 200,
+      "sha256": "8387dbb370867e14e510085e8c13cd572379bc13ce15f61e22f27a959d831a19",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/miami/",
+      "http": 200,
+      "sha256": "5c708b5e5f68242d25ccd8529652dfb5cc55b51263e3e9b0c47cd83f9cdd6460",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/new-york/",
+      "http": 200,
+      "sha256": "095006eb7aca2bebd4368cafc2b9f1cab387a7dd8aa9826301378874e3f105b7",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/san-francisco/",
+      "http": 200,
+      "sha256": "501f4700fa58dc74186eb83da6e0f1fc90f876c6e44a72bfd07d371d8bedd891",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/seattle/",
+      "http": 200,
+      "sha256": "45bce8a889e5d494179193542c09f966d9e403333f755ecfc97085aebeea85ba",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/sheridan/",
+      "http": 200,
+      "sha256": "cfb06e384ee6106d0474f8ac9e7778c898773f01716beeede0538fdca12f4452",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/washington-dc/",
+      "http": 200,
+      "sha256": "b2cf4a36aea88d7f1f3ce124ee4c3a281b4a5b43c6fc0e43868b3599f33a79b4",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/london/",
+      "http": 200,
+      "sha256": "b47d5d3879079bf1a6be90c927ea2dd574f4c2653c952ad817eb6cce1763f604",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/dubai/",
+      "http": 200,
+      "sha256": "9006ab0b900358e7d9818cd4899825ace189eb67c1b232aff4c6b710a7cb19ee",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/sydney/",
+      "http": 200,
+      "sha256": "842e96b1d7c2a61015a2c656863c2a625a43d044a08efc7881929b62cc2445a8",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/montreal/",
+      "http": 200,
+      "sha256": "7fda81fc38171917e2087929fffdceaa694e4b3ff6173645e5d794a6df6d9fe0",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/calgary/",
+      "http": 200,
+      "sha256": "6a5668e158388346832cc127cedf3067c4c674ab67aab3b1ff5a687a1df650af",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/ottawa/",
+      "http": 200,
+      "sha256": "698f86d9d095401108e09da0e550bdb82dff8ac18cfa3c65f666824ada430145",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/manchester/",
+      "http": 200,
+      "sha256": "c8737888575cc5dfba5ccdb0b6e8b7d522d01fb723d92f95574e1f92a05f4532",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/birmingham/",
+      "http": 200,
+      "sha256": "20be35c1b2af6941f12ecdd1b395906a50d8a52c97f415cdd562a6e77f115ff5",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/edinburgh/",
+      "http": 200,
+      "sha256": "9e10ed2b71ee5041f40b3cd0812a951c2515fbd48aea768612d9e0aac37e9c1b",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/melbourne/",
+      "http": 200,
+      "sha256": "d367edabdbf7ed8fe606aa4538bf30fec19e9c30c9124007fd0cdfc67ffab183",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/brisbane/",
+      "http": 200,
+      "sha256": "a5c3b826c1b21e823c8f88c6e364ebe992ff3616b1ba0b8a0b7d47ee083a774f",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/perth/",
+      "http": 200,
+      "sha256": "c4f5f6d186b310ee7241e35865185603e190b335c16647e5d0c57f0fce7b8787",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/riyadh/",
+      "http": 200,
+      "sha256": "a6e2926a4545d2c617225fc96b9c1b8a0dd36b6c7c26fcdf3891f90c20b10426",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/jeddah/",
+      "http": 200,
+      "sha256": "577db6c61bf272af99a90a63aea35519f4f8430ded9f80d086707f18df4173eb",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/doha/",
+      "http": 200,
+      "sha256": "d082b2a201783212ba6c1400f605363aef399ec61c799007e802a64300292b42",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/kuwait-city/",
+      "http": 200,
+      "sha256": "2c4baa6e19a05ac0f50f3520b7897a24f4ecf82c3427dc499711dbd97613a52a",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/manama/",
+      "http": 200,
+      "sha256": "0d3c68d0e0d9adba7b515530891bd67bea23a9f3ceed81c03432f4ab78df0cfa",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/muscat/",
+      "http": 200,
+      "sha256": "15c2dbccc0eaad5b399c39a208d3b8e277eda9edcb35c72df759b6c5cbecff9f",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/abu-dhabi/",
+      "http": 200,
+      "sha256": "eb6c6292ac1f6b6a31c4eaf62cff32aa747a21dca818e9b999188b31503c3601",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/singapore/",
+      "http": 200,
+      "sha256": "ca18da5094a1e466471945852434d96e317d74269c575554a5ff394576a482d0",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/kuala-lumpur/",
+      "http": 200,
+      "sha256": "36627dffdc0b2f3628460aa6f0bc57ff401a86c7a2d3f38363e13d38b3b3a334",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/george-town/",
+      "http": 200,
+      "sha256": "243eb8824235da2816d3e8fc24fbbdca9e7c6031fe622f1beb4caa8c249c3a74",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/jakarta/",
+      "http": 200,
+      "sha256": "c9ce16bee8091b2c76c75aa6aca3a4a0b5e6b5244040da80afdc2aabc52dc59c",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/manila/",
+      "http": 200,
+      "sha256": "29fdbe99a725107bfcebf44044c2de1386f2268d6f743489495189ebffb9e696",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/bangkok/",
+      "http": 200,
+      "sha256": "a86e1e5b77ae5b7a1115285b4cc8dc3c716f2cd9993c5743b29ef5e76983ad18",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/service-areas/ho-chi-minh-city/",
+      "http": 200,
+      "sha256": "8b6a78a612f09d06713851543aa284fb6d34eca3b811bdbdeb3f2aee09b66302",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/branding-design/",
+      "http": 200,
+      "sha256": "6787be51d2b6043778b1bc152894485d06b8853c680aa3b19785c7da6a70ad87",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/websites-ecommerce/",
+      "http": 200,
+      "sha256": "1cd05c977f700ebc975acbf3915155ed46b4935c59a15ec5805cd02c3775b0f5",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/apps-products/",
+      "http": 200,
+      "sha256": "916cc42f54ba62eeff02c141a67babc47f35c365f51088c5f6df55c2db6a9942",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/marketing-growth/",
+      "http": 200,
+      "sha256": "870231c0191f17f5a5110249f5fddf2f5615d5918b3d64916bb98c610a3739ea",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/animation-video/",
+      "http": 200,
+      "sha256": "239b275419b8cfc682f6b0fe925807a6c01a7807e2d37baf6574c585253bb025",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/games-experiences/",
+      "http": 200,
+      "sha256": "4a17b8624ce42ed22486cd0b4e2b05c3edacd0c1ef4aaaf922f53a7748c0e548",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ai-automation/",
+      "http": 200,
+      "sha256": "0511f3c03d0b78c3e815c0e203e3c7e7eb8af68a69dfe1b951720adbc7ca5e02",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ui-ux-design/",
+      "http": 200,
+      "sha256": "4b7c7656d2d7ece689cb5d0fe9050cfa003f34e13edb1237282e73fe83f80b78",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/mobile-app-development/",
+      "http": 200,
+      "sha256": "0f54b507e284f5a7a9eeafb037a08c80697cc80b6b29a776eae9470c79b3cfed",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/social-media-marketing/",
+      "http": 200,
+      "sha256": "12d97b708ad67b3924a9fea49e1778fa944fb54d72cc37b07e670f82451acac1",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/custom-ai-solutions/",
+      "http": 200,
+      "sha256": "b2eaa775a9713b7f3e5e9d0b709b07727173d9b0fc7ec419d20a5a244b0820f9",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/generative-ai-development/",
+      "http": 200,
+      "sha256": "8394346157eac51a92202e9c5b914ab72e662572ca45bf71dce702926f3d58fd",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ai-chatbots-voice-agents/",
+      "http": 200,
+      "sha256": "b577be83f49a94c4ae3177b3d7a76945381224b53e654640b64ec79ec25dbb03",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/workflow-automation/",
+      "http": 200,
+      "sha256": "0b7fe5b1958bd959e3644c38711a8189729477caab11ddb5e85bc5bbb27cbdd8",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/animated-explainer-videos/",
+      "http": 200,
+      "sha256": "bee17be26f667d1b105808f5f6af9eba3cfe5155763e0b9db4d06ea7ff737973",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/whiteboard-animation/",
+      "http": 200,
+      "sha256": "94bde8033800a37b540428ed9b499c963b7defedd2aa8e4a3ce7143355997907",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/3d-product-animation/",
+      "http": 200,
+      "sha256": "0bd7618d7480827e382f0332c39d08304c694bb842a740ebd1cb62db874e31e0",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/animated-commercials/",
+      "http": 200,
+      "sha256": "a31a1a75dd36bb372a278c4397d808913e0369b89c1c284ce384b207abe47e80",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/motion-graphics/",
+      "http": 200,
+      "sha256": "252f8cb38e41589431ba18f9356bd3d0087605fe648f60308e9e53a018cb587e",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/brand-strategy/",
+      "http": 200,
+      "sha256": "bce39e52e9fac38308523f2a162fc0b4142c6e7077bceba76b15cf1779770f9a",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/brand-identity/",
+      "http": 200,
+      "sha256": "fccc87fc3cdd9c4fb6e455a43cb920aea1319ff588e45fc4e5fff0ae505ff21f",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/logo-design/",
+      "http": 200,
+      "sha256": "b1718353e9b9f898d769679a686cdf14b239527ced1aa4020a9e28fccb69968a",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/brand-guidelines/",
+      "http": 200,
+      "sha256": "7d699b4660a213b5ed0b015487b1d3dd1cc45d66cd6ed5c5f675c282c343ae02",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/packaging-design/",
+      "http": 200,
+      "sha256": "92366d8822a47b0fccd4afcfc2ae415d912051528e46bf845f2787059a7763d1",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/print-stationery/",
+      "http": 200,
+      "sha256": "0e7fef9623340116c8f8ab227b43967d157393179b5ef57324710b61cffd78bc",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/brochure-design/",
+      "http": 200,
+      "sha256": "84d4f6f3635cd69d7d82e867b773f91a708efdd9c08952123d14e87159092c9f",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/merchandise-design/",
+      "http": 200,
+      "sha256": "13eb9006624780d31539861db54c7b1df435906d82e7ca2f3b9ac793b0d9e2d2",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/social-media-brand-assets/",
+      "http": 200,
+      "sha256": "a9cf8dbaa9a12c614721676f16be0ab075b22a575c750fa9dd062069852079dd",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/art-direction/",
+      "http": 200,
+      "sha256": "dc0a09a6e9d477209f51b8f1d2b47b202b3116e354ea087f77bb175c4f4f935b",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/website-design/",
+      "http": 200,
+      "sha256": "bf5d611cbca58d2afed2d859ce0717597635c1a53acce16db4735ef8cfbd05c2",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/landing-page-design/",
+      "http": 200,
+      "sha256": "4dae9a94b6ace63accd70ae948b36bc4e16292a2ecbdf6877c0517068b75996a",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/wordpress-webflow/",
+      "http": 200,
+      "sha256": "feb64e0bf4d5de4cc8392013a84c96d9088aa3f6a2b07d14cb10091c0d28707a",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/shopify-development/",
+      "http": 200,
+      "sha256": "dfea39f0f62c173c3755de4b8dc16b3a3e9037038700121a32bb2cedecf22418",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/walmart-store-design/",
+      "http": 200,
+      "sha256": "8a9e15aac52a452382fa09549a7d1c0d76c5fad3aa63181685a379bd9fb878da",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ebay-store-design/",
+      "http": 200,
+      "sha256": "5e85ab9c29e14f227d64b9566faaea94ce6a07d8fb15bf61e2b095c208ee664f",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ecommerce-product-pages/",
+      "http": 200,
+      "sha256": "678c015ec48f4ce15ad3dfaf50f4ee9387bde91323bc208dcbe32a154173947e",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/content-management/",
+      "http": 200,
+      "sha256": "5e73c43151a6c2e2314f3214279fa538b5cdb19d4ca42168fc32939d648535ec",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/website-performance/",
+      "http": 200,
+      "sha256": "0442c17c4fa5c47bbd44c9bf4dfa59f0cf82f49e9578ace4d01f380124a3f105",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/technical-seo/",
+      "http": 200,
+      "sha256": "249f55f33a53920ef07f8c202b8d486d268823293441f478040327e85f566cb4",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/store-integrations/",
+      "http": 200,
+      "sha256": "794cc72381d16cc7920b1d7a9a689e3026e0ecfabb254e45985489c9acc025fb",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/product-discovery/",
+      "http": 200,
+      "sha256": "7b375fde8c1f767ac0da0aaac6d089c56592272b4a896f1d7f3f86dac4915089",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/interactive-prototypes/",
+      "http": 200,
+      "sha256": "a8ff135ed5e73aa34c39d1bc3042e113c437311821073a8fab907ab08a4ca8d9",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/design-systems/",
+      "http": 200,
+      "sha256": "9a0b1395cdc8314d329da0a13bc0b02ab34d39c005c4908c6fb877d5b494b3ec",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/web-app-development/",
+      "http": 200,
+      "sha256": "9dd75cb2f59d99073617d7ca049ca9c4b2e0cba772c69143bf64abeaaf158084",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ios-android-apps/",
+      "http": 200,
+      "sha256": "bdeed9d3b7aed75e0b768fb83177d0acf8fe95bee7d02d0c2c7cc27882849e93",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/saas-development/",
+      "http": 200,
+      "sha256": "e9369e6720f3a979b218f8dcfc5699857afbf3df501854a9d5c6a885edae11b2",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/api-integrations/",
+      "http": 200,
+      "sha256": "43e3ba61ba38521d309c1566a264333a6a7ba94fa2d9d0058e5bef5f4c993868",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/dashboard-development/",
+      "http": 200,
+      "sha256": "ed4f6d93c63057f584da611de6b135185d19b4bd82fb25b5200c2476152470de",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/app-testing/",
+      "http": 200,
+      "sha256": "16a33016932265bbc6e516514bac21385cd263f45803ed119b6221ccd638e40a",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/flutter-app-development/",
+      "http": 200,
+      "sha256": "500154c5c0bec5d9eec7caa52bf0483486879457c99fb1fe33a22bd9aa6de01c",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/seo/",
+      "http": 200,
+      "sha256": "c292e2a3a475c8889d9c8e5fcff170359c62baed189ac65596c5eed5f0540bde",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/social-media-management/",
+      "http": 200,
+      "sha256": "637b5f740db045c2c5e2f3b3df0dd7de291c0b03132e8a708f2ff9ca7f7a9215",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/content-strategy/",
+      "http": 200,
+      "sha256": "5fa4a8e46f27921fcdf531ad4bafbcf97f1204dfded1d7c24054f57188b4008c",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/google-ads-ppc/",
+      "http": 200,
+      "sha256": "f563ee6c2fd6ed2026b7f0f2b92fa44ff3826417683ea261a1f634860bed9ce5",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/paid-social/",
+      "http": 200,
+      "sha256": "e0b5b9b20ce73429694facd862a970274ecd1feafd36e098bf8212bea32123d0",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ad-creative/",
+      "http": 200,
+      "sha256": "93e9e3ef73883b409078a307c84a113719e3c2ae07d8516645727642b1793a3c",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/campaign-optimization/",
+      "http": 200,
+      "sha256": "de0814455b720297616aefc0e608327b423bde687151be713e06aea17b5dbdf3",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/email-marketing/",
+      "http": 200,
+      "sha256": "3d79c6d111c35b289ecdbde96a846413e1d8a32fbb6d0fbe33844b744e91738b",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/cold-outreach/",
+      "http": 200,
+      "sha256": "0e9b0a8ea608c532923c7bb874d2b68181e5b0a9124217c49b3dcbe3604eb5ed",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/go-to-market/",
+      "http": 200,
+      "sha256": "506a66b403c915d974fe8680c055ef202832ba1a85bed147f98f29d3a7a5eba1",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/lead-generation/",
+      "http": 200,
+      "sha256": "9d40cdffb546f395f08d6753c8ae46a1013f94af0df1698d680dfe83ffbd44fb",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/conversion-optimization/",
+      "http": 200,
+      "sha256": "83162ca581f3900f3a84944c3e6f0400a1a2a26c5b8fd6a7a8df5aaa90426d83",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/2d-animation/",
+      "http": 200,
+      "sha256": "7b11dd2fdcd2f4e512a2b943d6c21688ebc3f617186fa4c4ff8cc99846d35a92",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/whiteboard-explainer-videos/",
+      "http": 200,
+      "sha256": "536c8a910b99bc9b5b0c9d4db5641a52ed284110cec4db051ee50d35cca9f86d",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/3d-explainer-videos/",
+      "http": 200,
+      "sha256": "45de6e6250230f920b695da308999eb731c483da628c10badace1e0401315aa1",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/saas-product-videos/",
+      "http": 200,
+      "sha256": "5767fcd11c907e028c85894acf3b34aca46ef6961690a30f37e3da6dd40ad7b6",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/product-demo-videos/",
+      "http": 200,
+      "sha256": "67a415db088642b0592db162e48b42a331fac16ac46a82820888e4e92a53694d",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/promotional-videos/",
+      "http": 200,
+      "sha256": "82f29b5760dd9dd8619c4202c20cb643b735d6cf90fc1729bb919d25487fd826",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ugc-ad-creative/",
+      "http": 200,
+      "sha256": "6fceca2a5a3714158e1fc575b12da1c740c4b1fa7bca8625487eae2025b0ccc6",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ai-avatar-videos/",
+      "http": 200,
+      "sha256": "ee007a7b0cf93be10e1cdcbf7c5596088775bf3f0ca16d2a838041d37f59d9f2",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/social-video-ads/",
+      "http": 200,
+      "sha256": "9d362626c7687e7f9a84517a4b9817041e1a100e761a78a5d9e338387fc95416",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/game-concepts/",
+      "http": 200,
+      "sha256": "c71e9a77913641492b5fe059fb9799957d73c669a3c4bf11ca82a84b7cc7cb7b",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/gameplay-design/",
+      "http": 200,
+      "sha256": "e18dc03695cf5de4eb649e3e9e5946c0c55aafbb054846fe1b5c60ce79235122",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/game-ui-ux/",
+      "http": 200,
+      "sha256": "62fe4005ce7c227b733c71d6917d43c9839dadf99a44c9f62b483d0c791b88f2",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/game-prototypes/",
+      "http": 200,
+      "sha256": "c6b6c17326afd647e8b3cf34010bf0922ae93e6514b2ea4645d5d61e2a8c989d",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/game-development/",
+      "http": 200,
+      "sha256": "c57fe680d7df06d25507000372a3e1083882cb320f2c5adf756eb9f3e4a9dd2d",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/browser-games/",
+      "http": 200,
+      "sha256": "1fd3130236533a8b4d75eda1df5ddb2a460e333e25a19d45b9f9f067eada24e8",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/mobile-games/",
+      "http": 200,
+      "sha256": "5193c496d4304bf94de5099fea4872fad9b844692fba439a4171baed27c54e91",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/game-testing/",
+      "http": 200,
+      "sha256": "f704244773227fc8882ca073f952f6fc99a73fcba159c2a4b2fcd1079383fe32",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/playable-brand-experiences/",
+      "http": 200,
+      "sha256": "8dcd646d3e151974f6598beb78e220bcee83355a523f921d1fe733325984cf08",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/webgl-threejs/",
+      "http": 200,
+      "sha256": "afe73ea45cd6c82ec5f172ea26d91b754291a502c1c20b2e0f13fb389e284ed9",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/gamification/",
+      "http": 200,
+      "sha256": "b99cea74eac0666536a6b0d92e589583155aab34e634017b4f7b54a2dc66480c",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ai-chatbots/",
+      "http": 200,
+      "sha256": "dda62517fdf4d20645c1e1ac7429c013ea5deb403a384e8f78e4814dce085e80",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ai-voice-agents/",
+      "http": 200,
+      "sha256": "ac660d60c292462c7bc1287006b751b27813aed9e6fd7b90ac110ef8cdda7d55",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ai-assistants/",
+      "http": 200,
+      "sha256": "f6501b7db5701dcad3beeb5682258432e662778fdbd981fbf57f3c45d7f60c95",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/business-process-automation/",
+      "http": 200,
+      "sha256": "6341eebf8dc9d5f60bb01af6dbbf710ae03822be4bfa52de57082996c10346b4",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/whatsapp-automation/",
+      "http": 200,
+      "sha256": "de197c86ea731b2ab3199231d925c5a8fea65d97f8ac9c554a4cf189f5940c02",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/whatsapp-bots/",
+      "http": 200,
+      "sha256": "76e2e96b18bd39c43e7f33c8fe4ff0417420b8389f24b7274e76bb873413e432",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/inventory-automation/",
+      "http": 200,
+      "sha256": "579dc2de6a7939d3c37258701dfa09aa2cd5bfab3fbfa10843a5e752c13e9cb8",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/ecommerce-automation/",
+      "http": 200,
+      "sha256": "4f7dbf643e9fb776863b195cb82ecce92865d6ebffc2b062879a1e658ee5db14",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/customer-support-workflows/",
+      "http": 200,
+      "sha256": "4c11f2d28f25ba2c53d69f635a690ac05ec5718d0115617b7618ff322c0f373d",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/services/data-synchronization/",
+      "http": 200,
+      "sha256": "41a5501d3bf52990cd25af30cb2c54ff29a3487743bfdf50548d66da1bca788f",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/vora/",
+      "http": 200,
+      "sha256": "52039cf4aa5f707019570dfdefc32ea6a81a9ca4ce5b29c30a0ef225822443c2",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/forme/",
+      "http": 200,
+      "sha256": "017e5f9c4dfe91761f034295fe8baf4a7751f9fc6ac86837701890068f6c6afd",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/play-shift/",
+      "http": 200,
+      "sha256": "39f8f61a4399dac248f401e536c2f38ea6feabf737cf9bd0947bd7e0ac433bd9",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/nasyrtech/",
+      "http": 200,
+      "sha256": "e3cd4de0d3615a39ed673d2c266bd0652b24d7bda51c974a63b8ed75a415df53",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/orbit/",
+      "http": 200,
+      "sha256": "646468fc592a8f51ef082cdd372a53135d506e89c8a9fa2f37b53197784f9a95",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/pulse/",
+      "http": 200,
+      "sha256": "4a1299bfe8759967aecd0f5cd7a74469f0431e8154e4c17ff4d314013405e1a4",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/relay/",
+      "http": 200,
+      "sha256": "2cf8eb363aac5dc86745f2df6d853478764d5a3352d3e9afc7502d4af4b3c71a",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/signal/",
+      "http": 200,
+      "sha256": "737ea10af9e51f741885c88a81f9bc8e6f94d30789301d18848c5f4b3af58076",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/lumen/",
+      "http": 200,
+      "sha256": "87516b70adac7eec711e0b4bdc698180f9de6753ccdea240650406e18a73db38",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/kinetic/",
+      "http": 200,
+      "sha256": "43f7456c73445b77867ef740238b29bf66fe3c424764b36222b824138286b087",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/tesla-cybertruck/",
+      "http": 200,
+      "sha256": "57a8f5b68a47e5303b2f1894e3487e60a908bab8cfd9261c7c10bd81100df5a3",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/cdrc/",
+      "http": 200,
+      "sha256": "6b5844db328a97120162a7b8e20b14f78ab7dd54fdab04d86d6d664a32aa4653",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/fastestvpn/",
+      "http": 200,
+      "sha256": "4612812b269bda32b634c518b12ea781da36fe0b0f16bfaef710504ae7b64c0b",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/zoox/",
+      "http": 200,
+      "sha256": "1c53c6bd672829554a5ce29e5d3be67a1a241580741fe6223d0421bbe59fb59c",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/boddle/",
+      "http": 200,
+      "sha256": "06cdc9e3fe34c257f64c964c93f2a5e76c94bae380e03c6eb591ef02ed1861ee",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/cobra-kai/",
+      "http": 200,
+      "sha256": "3f67753c639beb2a1610795720fa6397ace282c89356c71b5529381105bb80d5",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/whatsapp-workflow/",
+      "http": 200,
+      "sha256": "c11ca9a7f6d1ea88fc9190926fa6e73d2400f91c5f4d06df6ebcfd77cf924ba1",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/email-outreach/",
+      "http": 200,
+      "sha256": "2fced9dc70ebcc86ab34593ed100589f9a7fb312b0733b7d4c54b659a4b4cc83",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/animation-cashopera/",
+      "http": 200,
+      "sha256": "b3bd7c1369c957a9877d2421fc5c7466efe2f1607697dadcf95507a1755add51",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/animation-petlea/",
+      "http": 200,
+      "sha256": "a16834c8db8b47b040ef3bd704d24753872876cc995056cb4cc0c086b274327c",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/animation-philips/",
+      "http": 200,
+      "sha256": "45c834827d27243a15ed59699d65c506128ffb8d89213a302965eac11ec62859",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/animation-quality-homes/",
+      "http": 200,
+      "sha256": "5103e8c9ebf3e0cd994bfcd99520a4f7f51f46e66ed5a1e4fa32e52619e2ac4c",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/animation-mediaone/",
+      "http": 200,
+      "sha256": "dcd9c68322c404cfd04c6703babf78e22445f33058280811f2af9b73f2f1113c",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    },
+    {
+      "path": "/case-studies/animation-straightsource/",
+      "http": 200,
+      "sha256": "55ad25e60b7a77b1407c0af0b66881d5073d83ecb57d8d8716192d1a5eb833d8",
+      "identicalBytes": false,
+      "contentMatch": true,
+      "extraEdgeScriptBytes": 1114
+    }
+  ]
+}

@@ -19,7 +19,7 @@ export default function InteractiveBrand({ symbolOnly = false, presentation = 's
   const x = useMotionValue(0), y = useMotionValue(0);
   const [foreground, setForeground] = useState(true), [ready, setReady] = useState(false), [replay, setReplay] = useState(0);
   const onReady = useCallback(() => { setReady(true); reportReady?.(); }, [reportReady]), onFail = useCallback(() => setReady(false), []);
-  const showScene = enabled && visible && foreground;
+  const showScene = enabled && (presentation === 'intro' || visible) && foreground;
   useEffect(()=>{if(!showScene)setReady(false);},[showScene]);
   useEffect(() => {
     const sync = () => setForeground(!document.hidden);

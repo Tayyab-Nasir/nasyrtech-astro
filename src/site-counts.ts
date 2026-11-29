@@ -29,10 +29,27 @@ export function installSiteCounts(page: string) {
     } catch { refusedTransport.add(doc); } // No retry, alternate transport or endpoint.
   }
   const opened = () => count('page_open');
+  const worksheet = page === worksheetPath ? doc.querySelector<HTMLElement>('[data-worksheet-native]') : null;
+  const worksheetVisible = () => {
+    if (!worksheet || browserChoice() !== 'on') return;
+    const bounds = worksheet.getBoundingClientRect();
+    if (bounds.height && bounds.top < innerHeight && bounds.bottom > 0) void count('worksheet_open');
+  };
+  const worksheetAction = (event: MouseEvent) => {
+    const action = event.target instanceof Element && event.target.closest('.worksheet-actions button,.worksheet-actions a');
+    if (action && worksheet?.contains(action) && !event.defaultPrevented)
+      void count(action.matches('button') ? 'worksheet_download' : 'worksheet_brief_start');
+  };
+  const visibility = worksheet && new IntersectionObserver(worksheetVisible);
+  if (worksheet) {
+    visibility?.observe(worksheet);
+    doc.addEventListener('click', worksheetAction, true);
+    doc.addEventListener('visibilitychange', worksheetVisible);
+  }
   const restore = () => {
     const choice = browserChoice();
     publishSiteCounts({choice, choose: storeChoice, count});
-    if (choice === 'on') opened();
+    if (choice === 'on') { opened(); worksheetVisible(); }
   };
   window.addEventListener('pageshow', restore);
   window.addEventListener('storage', restore);
@@ -45,6 +62,9 @@ export function installSiteCounts(page: string) {
     window.removeEventListener('storage', restore);
     window.removeEventListener(choiceEvent, restore);
     document.removeEventListener('visibilitychange', opened);
+    visibility?.disconnect();
+    doc.removeEventListener('click', worksheetAction, true);
+    doc.removeEventListener('visibilitychange', worksheetVisible);
     publishSiteCounts(null);
   };
 }

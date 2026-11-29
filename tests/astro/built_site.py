@@ -127,7 +127,7 @@ class BuiltSite(unittest.TestCase):
 
     def test_static_readability_and_island_ownership(self):
         self.assertTrue((CLIENT/'index.html').is_file(), 'Missing built home document')
-        for route in ['/', '/service-areas/toronto/', '/services/website-design/', '/pricing/', '/contact/', '/resources/tourism-website-redesign/', SPORTS_PATH, '/case-studies/boddle/']:
+        for route in ['/', '/service-areas/toronto/', '/services/website-design/', '/services/workflow-automation/', '/pricing/', '/contact/', '/resources/tourism-website-redesign/', SPORTS_PATH, '/case-studies/boddle/']:
             with self.subTest(route=route):
                 d = doc(route)
                 self.assertEqual(len(d.attrs('h1')), 1)
@@ -142,7 +142,9 @@ class BuiltSite(unittest.TestCase):
                 self.assertEqual(len(d.islands), expected, route)
                 if expected:
                     ids = {a.get('id') for _,a in d.islands[0][2]}
-                    self.assertIn('packages' if route=='/pricing/' else 'project-brief', ids)
+                    self.assertIn('packages', ids)
+                if route=='/services/workflow-automation/':
+                    self.assertTrue(any(a.get('id')=='time-savings' and 'data-worksheet-native' in a for a in d.attrs('section')))
                 for a in d.attrs('link'):
                     if a.get('rel') in ('stylesheet','modulepreload'):
                         self.assertTrue((CLIENT/a['href'].lstrip('/')).is_file(),a)

@@ -50,7 +50,7 @@ export default function BrandDepthScene({x,y,progress,replay,symbolOnly,presenta
       letters=new Mesh(geometry(brandContours.lettering,4.9,.92,.12),[face,edge]);
       letters.position.set(.75,-.015,0);group.add(letters);
     }
-    let frame=0,last=performance.now(),alive=true,ready=false;
+    let frame=0,last=performance.now(),alive=true,ready=false,painted=false;
     let timeline:gsap.core.Timeline|undefined,environment:{dispose:()=>void}|undefined;
     const invalidate=()=>{if(alive&&ready&&!frame)frame=requestAnimationFrame(paint);};
     function paint(now:number){
@@ -62,6 +62,7 @@ export default function BrandDepthScene({x,y,progress,replay,symbolOnly,presenta
         if(Math.abs(group.rotation.x-tx)+Math.abs(group.rotation.y-ty)+Math.abs(group.rotation.z-tz)>.001)invalidate();
       }
       renderer.render(scene,camera);
+      if(!painted){painted=true;onReady();}
     }
     function resize(){
       const w=surface.clientWidth,h=surface.clientHeight;if(!w||!h)return;
@@ -82,7 +83,7 @@ export default function BrandDepthScene({x,y,progress,replay,symbolOnly,presenta
       environment=result;scene.environment=result.texture;
       await renderer.compileAsync(scene,camera);
       if(!alive)return;
-      ready=true;turn(requested);invalidate();onReady();
+      ready=true;turn(requested);invalidate();
     }).catch(()=>{if(alive)setFailed(true);});
     return ()=>{
       alive=false;spin.current=null;cancelAnimationFrame(frame);timeline?.kill();observer.disconnect();remove.forEach(off=>off());

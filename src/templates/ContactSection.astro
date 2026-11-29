@@ -15,11 +15,11 @@ const Heading=standalone?"h1":"h2";
           >
             <div class="contact-heading">
               <Heading id="contact-heading">
-                <AnimatedWords text="Have a good idea?" />
+                <AnimatedWords text="Have a good idea?" eager={standalone} />
                 <br />
-                <AnimatedWords text="Let’s make it" />{" "}
+                <AnimatedWords text="Let’s make it" eager={standalone} />{" "}
                 <span>
-                  <AnimatedWords text="great." />
+                  <AnimatedWords text="great." eager={standalone} />
                 </span>
               </Heading>
               <ArrowUpRight className="contact-arrow" weight="light" />

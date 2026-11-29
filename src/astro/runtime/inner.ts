@@ -87,9 +87,9 @@ export function installInner(): void {
     bind(main,'[data-inner-capability]',() => import('./inner-capability').then(m=>m.default),el=>JSON.parse(el.dataset.innerCapability!));
     own(main,'.use-case-stage',installUseCase);
     own(main,'.specific-faq',specificFaq);
-    // Production: the worksheet is a real, in-place hydrated Astro island. A
-    // build-only/standalone component fixture may still supply bare source HTML.
-    if (!main.querySelector('astro-island #time-savings')) bind(main,'#time-savings.workflow-worksheet',() => import('../../WorkflowWorksheet').then(m=>m.WorkflowWorksheet),el=>({contact:el.dataset.innerContact!}),location.hash==='#time-savings'?'now':'near');
+    // The published worksheet owns its parser-time controls throughout the visit.
+    // Older standalone component fixtures can still supply an unbound editor.
+    bind(main,'#time-savings.workflow-worksheet:not([data-worksheet-native])',() => import('../../WorkflowWorksheet').then(m=>m.WorkflowWorksheet),el=>({contact:el.dataset.innerContact!}),location.hash==='#time-savings'?'now':'near');
   }
   if (kind === 'offering') {
     bind(main,'.game-brief-watch',() => import('./inner-game-watch').then(m=>m.default),el=>({initialOpen:(el as HTMLDetailsElement).open}));

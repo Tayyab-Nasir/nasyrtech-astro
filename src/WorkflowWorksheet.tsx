@@ -10,7 +10,7 @@ import './workflow-worksheet.css';
 // Ship only canonical slugs to the early link, not the entire market copy/catalog.
 const marketSlugs = markets.map(m => m.slug).join(' ');
 
-export function WorkflowWorksheet({ contact }: { contact:string }) {
+export function WorkflowWorksheet({ contact, native = false }: { contact:string; native?:boolean }) {
   const worksheet = useRef<HTMLElement>(null);
   const {choice, count} = useSiteCounts();
   const [{tasks,active}, setRows] = useState(initialWorksheetRows);
@@ -62,7 +62,7 @@ export function WorkflowWorksheet({ contact }: { contact:string }) {
     count('worksheet_download');
   }
 
-  return <section ref={worksheet} className="section workflow-worksheet" data-inner-contact={contact} data-worksheet-markets={marketSlugs} id="time-savings" aria-labelledby="worksheet-title">
+  return <section ref={worksheet} className="section workflow-worksheet" data-worksheet-native={native || undefined} data-inner-contact={contact} data-worksheet-markets={marketSlugs} id="time-savings" aria-labelledby="worksheet-title">
     <div className="worksheet-heading"><h2 id="worksheet-title"><AnimatedWords text="What should you automate first?"/></h2>
       <p>Compare the time your team spends on up to three workflows. Allow for the people who review routine cases and fix exceptions.</p></div>
     <div className="worksheet-board">

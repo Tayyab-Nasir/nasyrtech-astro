@@ -9,12 +9,7 @@ const watched = `${revealSelector}, .hero-line, .hero-caption p, .hero-underline
 
 /** App's own timings, selectors and scrub, re-bound if a section adopts new DOM. */
 export function startTimelines(root: HTMLElement, lenis: Lenis) {
-  // A visitor may already be wheeling while this optional chunk arrives.
-  // Preserve Lenis's millisecond clock as its RAF hands off to GSAP's ticker.
-  const clockOffset = performance.now() - gsap.ticker.time * 1000;
-  const frame = (seconds: number) => lenis.raf(clockOffset + seconds * 1000);
   const offScroll = lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add(frame);
   const home = document.body.dataset.pageKind === 'home' || (!document.body.dataset.pageKind && location.pathname === '/');
   let live = true, scheduled = 0, refresh = 0;
   let heroNodes: Element[] = [], manifestoNodes: Element[] = [];
@@ -67,7 +62,8 @@ export function startTimelines(root: HTMLElement, lenis: Lenis) {
   // nodes, not the detached SSR headline. Typewriter text ticks never rescan.
   const containsTarget = (n: Node) => n instanceof Element && (n.matches(watched) || !!n.querySelector(watched));
   const changes = new MutationObserver(records => {
-    if (!scheduled && records.some(r => [...r.addedNodes, ...r.removedNodes].some(containsTarget))) scheduled = requestAnimationFrame(scan);
+    if (!scheduled && records.some(r => !(r.target instanceof Element && r.target.closest('.word-group'))
+      && [...r.addedNodes, ...r.removedNodes].some(containsTarget))) scheduled = requestAnimationFrame(scan);
   });
   changes.observe(root, { childList: true, subtree: true });
   const sizes = new ResizeObserver(queueRefresh);
@@ -78,6 +74,6 @@ export function startTimelines(root: HTMLElement, lenis: Lenis) {
     cancelAnimationFrame(scheduled); cancelAnimationFrame(refresh);
     changes.disconnect(); sizes.disconnect(); observer.disconnect();
     hero?.revert(); manifesto?.revert(); reveals.forEach(ctx => ctx?.revert());
-    gsap.ticker.remove(frame); offScroll();
+    offScroll();
   };
 }

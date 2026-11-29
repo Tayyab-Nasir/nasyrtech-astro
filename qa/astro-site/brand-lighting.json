@@ -1,0 +1,11 @@
+{
+  "width": 384,
+  "height": 512,
+  "source": "Three.js RoomEnvironment, PMREM fromScene(.04,.1,100,{size:128})",
+  "neutralTexels": 196608,
+  "rgbChannelDifferences": 0,
+  "decodedHalfFloatDifferences": 0,
+  "linearChannelSHA256": "73417e6aa017b7a5662274306cefac9f7990dd55277363b890a00d98b6f6b2be",
+  "assetSHA256": "67bf6086c20c84fdc0d6ddff3f26e81c146cb3782410337a4510fe5d04388dad",
+  "bytes": 68658
+}

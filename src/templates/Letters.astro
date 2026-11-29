@@ -1,6 +1,6 @@
 ---
-interface Props { text:string; singleVisibleRow?:boolean }
-const {text,singleVisibleRow=false}=Astro.props;
+interface Props { text:string; singleVisibleRow?:boolean; eager?:boolean }
+const {text,singleVisibleRow=false,eager=false}=Astro.props;
 const words=text.split(' ');
 ---
-<span class="sr-only">{text}</span><span aria-hidden="true" data-roll-text={singleVisibleRow ? 'single' : 'double'}>{words.map((word,i)=><span class="roll-word"><span class="roll-window roll-rest">{word}</span>{i !== words.length - 1?' ':''}</span>)}</span>
+<span class="sr-only">{text}</span><span aria-hidden="true" data-roll-text={singleVisibleRow ? 'single' : 'double'}>{words.map((word,i)=><span class="roll-word">{eager ? [...word].map(letter=><span class="roll-window"><span class:list={['roll-glyph', {'single-row':singleVisibleRow}]}><span>{letter}</span><span>{letter}</span></span></span>) : <span class="roll-window roll-rest">{word}</span>}{i !== words.length - 1?' ':''}</span>)}</span>

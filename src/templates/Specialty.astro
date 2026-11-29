@@ -1,6 +1,6 @@
 ---
 import AnimatedWords from "./Words.astro";
-import WorksheetIsland from "../astro/WorksheetIsland";
+import { WorkflowWorksheet } from "../WorkflowWorksheet";
 import { ArrowUpRight, Check } from "@phosphor-icons/react";
 import { services } from "../content";
 import { contactPath } from "../routes";
@@ -15,7 +15,7 @@ const item=specialties[index],parent=services[item.parent];
 const offering=offerings.find(entry=>entry.slug===item.slug);
 const enquiry=offering?offeringContact(offering):contactPath(parent.id);
 ---
-<section class="section specialty-hero"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href={projectLink("/services/")}>Services</a><span>/</span><a href={projectLink(`/services/${parent.id}/`)}>{parent.title}</a><span>/</span><span aria-current="page">{item.title}</span></nav><h1><AnimatedWords text={item.title}/><span class="blue-word">.</span></h1><div class="service-hero-grid"><p class="inner-lede">{item.intro}</p><a href={projectLink(enquiry)} class="pill-button dark">Plan a project <ArrowUpRight size={20}/></a></div><div class="specialty-cover">{item.slug==='motion-graphics'?<MotionFilm compact/>:item.slug==='3d-product-animation'?<MotionFilm compact film="product"/>:<ProjectImage index={item.project} eager wide/>}</div></section>
-    {item.slug === 'workflow-automation' && <WorksheetIsland contact={enquiry} client:visible/>}
+<section class="section specialty-hero"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href={projectLink("/services/")}>Services</a><span>/</span><a href={projectLink(`/services/${parent.id}/`)}>{parent.title}</a><span>/</span><span aria-current="page">{item.title}</span></nav><h1><AnimatedWords text={item.title} eager/><span class="blue-word">.</span></h1><div class="service-hero-grid"><p class="inner-lede">{item.intro}</p><a href={projectLink(enquiry)} class="pill-button dark">Plan a project <ArrowUpRight size={20}/></a></div><div class="specialty-cover">{item.slug==='motion-graphics'?<MotionFilm compact/>:item.slug==='3d-product-animation'?<MotionFilm compact film="product"/>:<ProjectImage index={item.project} eager wide/>}</div></section>
+    {item.slug === 'workflow-automation' && <WorkflowWorksheet contact={enquiry} native/>}
     <section class="section specialty-focus"><div><h2><AnimatedWords text={item.first}/><br/><span class="soft-word"><AnimatedWords text={item.second}/></span></h2><p>{item.detail}</p>{item.slug === 'workflow-automation' && <a class="text-link" href="/resources/choose-first-workflow-automation/">Choose your first workflow automation <ArrowUpRight size={18} aria-hidden="true"/></a>}</div><ul>{item.focus.map(t=><li><Check size={20}/><span>{t}</span></li>)}</ul></section>
     <ServiceExperience index={item.parent} slug={item.slug}/><section class="section page-invitation"><h2><AnimatedWords text="Ready to begin?"/><br/><span class="soft-word"><AnimatedWords text="Let’s shape the idea."/></span></h2><a class="pill-button dark" href={projectLink(enquiry)}>Create your project brief <ArrowUpRight size={20}/></a></section>

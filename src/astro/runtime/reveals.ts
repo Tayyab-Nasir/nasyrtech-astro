@@ -13,8 +13,12 @@ export function startReveals(root:HTMLElement) {
   function watch(el:Element){if(!observed.has(el)){observed.add(el);observer.observe(el);}}
   root.querySelectorAll(targets).forEach(watch);
   const changes=new MutationObserver(records=>{
-    for(const {addedNodes} of records)for(const el of addedNodes)if(el instanceof Element && el.childElementCount){
-      if(el.matches(targets))watch(el);el.querySelectorAll(targets).forEach(watch);
+    for(const {addedNodes,target} of records){
+      if(target instanceof Element && target.closest('.word-group'))continue;
+      for(const el of addedNodes)if(el instanceof Element){
+        if(el.matches(targets))watch(el);
+        if(el.childElementCount)el.querySelectorAll(targets).forEach(watch);
+      }
     }
   });
   changes.observe(root,{subtree:true,childList:true});

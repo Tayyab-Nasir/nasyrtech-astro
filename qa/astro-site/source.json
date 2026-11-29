@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-11-29T05:39:54.2377799+05:00",
+  "deploymentStatus": "succeeded",
+  "website": "https://www.nasyrtech.com/",
+  "sitesVersion": 94,
+  "sitesSource": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+  "sitesTree": "aa19a711a5ab14a130700342360126bb138d6398",
+  "productionDeployment": "appgdep_6b0a5b7f1bec8191b8d59f91cd98a225",
+  "referencePackage": "71342642cb8070fcd05d68758d01ce10afdc200da5a51488e48fbe4d34553ab5",
+  "baselineTreeInMigrationHistory": "de16b7c6084f23182a86060dbf8ffdb44ebd8f7e",
+  "founderCheckout": "5830f1f3e1dd5df5e154e0e10dc357d66eec5074",
+  "founderStatusEntries": 36,
+  "hermesHandoff": "aa4a34a686b6de22a25f2af9b61799ff735aab41",
+  "approvedFramework": "React 19, Vite 7, custom prerender, Cloudflare Worker and D1",
+  "productionHTMLStatus": 200,
+  "productionHomeMatchesSealedBytes": false,
+  "publicResponses": [
+    {
+      "path": "/sitemap.xml",
+      "http": 200,
+      "sha256": "f80aa8b9ff613b3f55118c7ebf2297beb38ae8e8416f88702262282ccc86fe35",
+      "matchesV94": true
+    },
+    {
+      "path": "/service-areas-sitemap.xml",
+      "http": 200,
+      "sha256": "7222ff7126f3137311c67ff14814061666e8e4c6b98548aaa33bcc72cba33416",
+      "matchesV94": true
+    },
+    {
+      "path": "/services-sitemap.xml",
+      "http": 200,
+      "sha256": "04780c6b3b0c5710460e6bef3802f7227885da61f8b6648b796e4b1f60f60eea",
+      "matchesV94": true
+    },
+    {
+      "path": "/robots.txt",
+      "http": 200,
+      "sha256": "32e5dd6d2770e1fb565f667f8dd5422e01e1ea613129452f326e82e480d6fe68",
+      "matchesV94": true
+    },
+    {
+      "path": "/assets/index-MktSy_r5.js",
+      "http": 200,
+      "sha256": "9a7916461e0c7b8e602aec05bbd1ea3dc781425039f34abc9df927098125aa9b",
+      "matchesV94": true
+    },
+    {
+      "path": "/assets/index-DCHmJTcb.css",
+      "http": 200,
+      "sha256": "c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3",
+      "matchesV94": true
+    }
+  ],
+  "canonicalCount": 178,
+  "addedSinceBrief": "/resources/sports-club-website-redesign/"
+}
