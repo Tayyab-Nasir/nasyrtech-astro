@@ -1,0 +1,61 @@
+---
+import '../styles.css';
+import { fixture, pages, pagePath, seatLabel, url } from '../fixture';
+import type { Page } from '../fixture';
+import Brand from '../components/Brand.astro';
+import Fixture from '../components/Fixture.astro';
+import StandPicker from '../components/StandPicker.astro';
+import SeatPicker from '../components/SeatPicker.astro';
+import PitchView from '../components/PitchView.astro';
+import Pass from '../components/Pass.astro';
+import Icon from '../components/Icon.astro';
+
+export function getStaticPaths() {
+  return pages().map(page => ({ params: { path: pagePath(page) }, props: page }));
+}
+type Props = Page;
+const { screen, stand, selected, paired = false } = Astro.props;
+const labels = { fixture: 'Fixture', stands: 'Stand', seats: 'Seat', view: 'Pitch view', pass: 'Pass' };
+const stageName = labels[screen];
+const pageTitle = screen === 'fixture'
+  ? fixture.home + ' v ' + fixture.away
+  : [stageName, stand?.name, selected && seatLabel(selected), paired && 'With companion'].filter(Boolean).join(' · ');
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="robots" content="noindex, nofollow, noarchive"/>
+    <meta name="theme-color" content="#111813"/>
+    <meta name="description" content="Explore a simulated FC Barcelona v Real Madrid fixture, compare stadium seats and create a demo pass. An independent concept by NasyrTech."/>
+    <link rel="icon" href={url('nasyrtech-icon.png')} type="image/png" sizes="128x128"/>
+    <title>{pageTitle} | Matchday Pass</title>
+  </head>
+  <body>
+    <a class="skip-content" href="#main">Skip to content</a>
+    <header class="mast"><div class="wrap mast-inner">
+      <div class="home-brand">
+        <a class="brand-link" href="https://www.nasyrtech.com/" aria-label="NasyrTech home"><Brand/></a>
+        <a class="product-name" href={url()} aria-label="Matchday Pass fixture">Matchday <b>Pass</b></a>
+      </div>
+      <span class="mast-rule"></span>
+      {screen === 'fixture' && <span class="mast-fixture"><span>{fixture.home} <i>v</i> {fixture.away}</span> <b>·</b> <time datetime={fixture.dateTime}>{fixture.kickOff}</time> <b>·</b> <span>Concept</span></span>}
+    </div></header>
+    <main id="main">
+      {screen !== 'fixture' && <nav class="journey" aria-label="Booking progress"><ol class="wrap">
+        {Object.entries(labels).map(([step, name]) => <li class:list={{ past: Object.keys(labels).indexOf(step) < Object.keys(labels).indexOf(screen) }} aria-current={screen === step ? 'step' : undefined}>{name}</li>)}
+      </ol></nav>}
+      {screen === 'fixture' && <Fixture/>}
+      {screen === 'stands' && <StandPicker/>}
+      {screen === 'seats' && stand && <SeatPicker stand={stand} selected={selected}/>}
+      {screen === 'view' && stand && selected && <PitchView stand={stand} selected={selected} paired={paired}/>}
+      {screen === 'pass' && stand && selected && <Pass stand={stand} selected={selected} paired={paired}/>}
+    </main>
+    <footer class="foot"><div class="wrap foot-inner"><p class="foot-brand"><Brand/><span>Matchday Pass</span></p><p>Independent concept. No club affiliation; fixture and tickets are simulated.</p><nav aria-label="Project links">
+      <a href="/case-studies/matchday-pass/">Design case study <Icon name="out" size={13}/></a>
+      <a href="/resources/football-ticketing-website-design/">Club ticketing checklist <Icon name="out" size={13}/></a>
+      <a href="/contact/">Discuss your ticketing project <Icon name="out" size={13}/></a>
+    </nav></div></footer>
+  </body>
+</html>

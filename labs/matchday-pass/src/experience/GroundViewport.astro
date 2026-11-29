@@ -1,0 +1,42 @@
+---
+import { allIn, currency, labels, seatLabel, seats, seatsUrl, selectable, stands, url } from '../fixture';
+import './ground.css';
+---
+<div class="ground-view" data-ground-viewport data-renderer="poster" data-scene="tunnel" data-flight="settled" data-film="fallback">
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset={url('art/tunnel-phone.webp')}/>
+    <img class="venue-poster" src={url('art/tunnel.webp')} width="1600" height="900"
+      alt="Inside the West Stand players’ tunnel, looking out across the halfway line." fetchpriority="high" data-model-poster/>
+  </picture>
+  <div class="venue-render" data-venue-stage></div>
+  <video class="walk-film" data-walk-film muted playsinline preload="none" disablepictureinpicture
+    aria-hidden="true" tabindex="-1" data-wide={url('art/walkout-wide.mp4')} data-tall={url('art/walkout-tall.mp4')}></video>
+  <svg class="section-scrim" width="100%" height="100%" aria-hidden="true">
+    <path data-block-scrim fill="#061013" fill-rule="evenodd" fill-opacity=".52"/>
+    <path data-block-trace fill="none" stroke-width="2.25" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <div class="venue-pins" aria-label="Available stadium blocks" data-section-pins hidden>
+    {stands.map(s => <a class="field-pin" href={seatsUrl(s)} data-stand-hit={s.id}
+      aria-label={s.name+', block '+s.block+', from '+currency(s.price-6)+' all-in'}>
+      <i aria-hidden="true">+</i>{s.block}
+    </a>)}
+    <button class="tunnel-portal" type="button" data-walk-map aria-label="Return to the players’ tunnel at halfway in the West Stand">
+      <svg width="17" height="16" viewBox="0 0 18 16" fill="none" aria-hidden="true"><path d="M2 14V6l3-3h8l3 3v8M6 13l3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Players’ tunnel · West halfway</span>
+    </button>
+  </div>
+  <div class="venue-pins chair-pins" aria-label="Seats in this block" data-chair-pins hidden>
+    {seats.map(s => <button class="physical-hit" type="button" data-seat-hit={s.id} data-seat-state={s.state}
+      disabled={!selectable(s)} aria-label={s.id.toUpperCase()+', '+seatLabel(s)+', '+labels[s.state]+', '+currency(allIn(stands[0],s))}>
+      <span>{s.id.toUpperCase()}</span>
+    </button>)}
+  </div>
+  <div class="look-tools" data-look-tools hidden>
+    <span class="look-hint"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><path d="M3 12c0-2.8 4-5 9-5s9 2.2 9 5-4 5-9 5c-1.8 0-3.6-.3-5.1-.9M3 15v-4l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag to look around</span>
+    <button type="button" data-reset-look aria-label="Reset view towards the pitch"><span aria-hidden="true">⟲</span> Reset view</button>
+  </div>
+  <div class="map-tip" data-ground-tip role="status" hidden><b></b><small></small></div>
+</div>
+<script>
+  import './viewport';
+</script>

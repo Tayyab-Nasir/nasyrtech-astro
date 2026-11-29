@@ -12,6 +12,8 @@ import { projectPath, servicePath } from "../routes";
 import { offeringContact, offeringPath, offerings } from "../service-offerings";
 import { ImageStage, projectServices, conceptNotes } from "../ProjectSections";
 import { linkFromPage } from "../astro/page-links";
+import { MatchdayCaseEvidence } from '../MatchdayPass';
+import { matchdayCasePath, ticketingEnquiry } from '../matchday-content';
 const projectLink = linkFromPage(Astro.url.pathname);
 interface Props { index:number }
 const {index} = Astro.props;
@@ -21,14 +23,15 @@ const gameInterface = project.slug === 'boddle' ? offerings.find(item => item.sl
 ---
 <section class="section case-page-hero">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href={projectLink("/case-studies/")}>Case studies</a><span>/</span><span aria-current="page">{project.name}</span></nav>
-      <div class="case-title-row"><h1><AnimatedWords text={project.name}/></h1><p>{project.description}</p></div>
+      <div class:list={['case-title-row', {'case-editorial-title':project.headline}]}><h1>{project.headline || <AnimatedWords text={project.name}/>}</h1><p>{project.description}</p></div>
       <div class="case-meta"><span>{project.type}</span><span>{projectAttribution(index)}</span>{project.year&&<span>{project.year}</span>}</div>
       {project.liveUrl&&<div class="case-live-link"><a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="text-link">Explore the live website <ArrowUpRight size={22}/><span class="sr-only"> (opens in a new tab)</span></a><span>{new URL(project.liveUrl).hostname}</span></div>}
+      {project.demoPath&&<div class="case-live-link"><a href={project.demoPath} class="text-link">Try Live Demo <ArrowUpRight size={22} aria-hidden="true"/></a></div>}
     </section>
-    {project.websiteMedia||project.embedVideoId?<ProjectMedia project={project}/>:<div class="case-cover"><ImageStage src={project.image} alt={project.alt} srcSet={artSrcSet(projectArt[index])} preserveFrame={completed||Boolean(project.workflow)} eager/></div>}
+    {project.websiteMedia||project.embedVideoId?<ProjectMedia project={project}/>:<div class="case-cover"><ImageStage src={project.image} alt={project.alt} srcSet={artSrcSet(projectArt[index])} preserveFrame={completed||Boolean(project.workflow||project.demoPath)} eager/></div>}
     <section class="section case-narrative"><aside><h2><AnimatedWords text="The brief."/></h2><p>{project.brief || (index===3?"Our own identity, brought into the digital experience.":"An independent exploration of what a brand could become.")}</p><div class="case-tags">{project.tags.map(tag=><span>{tag}</span>)}</div></aside><div><p class="case-lead">{project.body[0]}</p><p>{notes.challenge}</p><h2><AnimatedWords text="The direction."/></h2><p>{project.body[1]}</p><h2><AnimatedWords text={completed?"The delivery.":"The application."}/></h2><p>{notes.application}</p><p class="case-disclosure">{project.body[2]}</p></div></section>
     <ConceptIdentity index={index}/>
-    {project.workflow&&<WorkflowConcept kind={project.workflow}/>}
+    {projectPath(index)===matchdayCasePath ? <MatchdayCaseEvidence/> : project.workflow&&<WorkflowConcept kind={project.workflow}/>}
     {project.gallery && <section class="section completed-project-gallery" aria-labelledby="project-gallery-title">
       <div class="section-intro">
         <h2 id="project-gallery-title"><AnimatedWords text="The work."/><br/><span class="soft-word"><AnimatedWords text="In focus."/></span></h2>
@@ -48,7 +51,9 @@ const gameInterface = project.slug === 'boddle' ? offerings.find(item => item.sl
     {(index===0||index===2||index===9)&&<section class="case-extra-media" aria-label="Original concept motion showcase"><MotionFilm film={index===0?"product":"studio"}/></section>}
     <section class="section case-takeaway"><Asterisk size={54} weight="bold" aria-hidden="true"/><h2><AnimatedWords text={notes.takeaway!}/></h2></section>
     <section class="section case-service-links"><h2><AnimatedWords text="Connect the disciplines."/></h2><div>{(project.related||projectServices[index]).map(i=><a class="directory-row pixel-target" href={projectLink(servicePath(services[i].id))}><h3>{services[i].title}</h3><ArrowUpRight size={24}/><PixelReveal compact label="Explore this service."/></a>)}</div></section>
-    {gameInterface
+    {projectPath(index)===matchdayCasePath
+      ? <ProjectInvitation title="Planning a ticketing website" second="for your club?" href={ticketingEnquiry} label="Discuss your ticketing project"/>
+      : gameInterface
       ? <ProjectInvitation title="Have a game interface" second="in mind?" href={offeringContact(gameInterface)} label="Brief a game interface"/>
       : <ProjectInvitation title="A direction for your brand." second="A place to begin."/>}
     <a class="next-case section pixel-target" href={projectLink(projectPath(next))}><div><h2><AnimatedWords text={projects[next].name}/></h2><span>Explore the next project</span><p>{projects[next].description}</p></div><span class="next-case-media"><ProjectImage index={next}/><PixelReveal compact label={projects[next].status==='completed'?'Explore the project.':'Explore the concept.'}/></span><ArrowUpRight size={42}/></a>

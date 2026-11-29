@@ -1,0 +1,21 @@
+---
+type Name = 'arrow' | 'back' | 'out' | 'pin' | 'clock' | 'date' | 'play' | 'check' | 'access' | 'eye' | 'gate' | 'close' | 'compass' | 'ticket';
+interface Props { name: Name; size?: number; }
+const { name, size = 20 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === 'arrow' && <path d="M4 12h15m-6-6 6 6-6 6"/>}
+  {name === 'back' && <path d="M20 12H5m6 6-6-6 6-6"/>}
+  {name === 'out' && <path d="M6 18 18 6M6 6h12v12"/>}
+  {name === 'pin' && <><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></>}
+  {name === 'clock' && <><circle cx="12" cy="12" r="8.5"/><path d="M12 6.7V12l3.8 2.3"/></>}
+  {name === 'date' && <><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5m9-5v5M4 10.5h16m-12 4h2m4 0h2"/></>}
+  {name === 'play' && <path d="m8 5 10 7-10 7z"/>}
+  {name === 'check' && <path d="m4.5 12.5 5 5 10-11"/>}
+  {name === 'access' && <><circle cx="10" cy="4" r="1.8"/><path d="m10 8 1 5h6l3 6m-9.5-9H16M6.5 11A6 6 0 1 0 15 18"/></>}
+  {name === 'eye' && <><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></>}
+  {name === 'gate' && <><path d="M4 20V5l16-2v17M3 20h18M8 19V9m4 10V8m4 11V7"/></>}
+  {name === 'close' && <path d="m6 6 12 12M18 6 6 18"/>}
+  {name === 'compass' && <><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2 5.6-5.6 2 2-5.6z"/></>}
+  {name === 'ticket' && <><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M15 7v2m0 3v1m0 3v1"/></>}
+</svg>

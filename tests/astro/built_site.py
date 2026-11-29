@@ -15,6 +15,7 @@ ORIGIN = 'https://www.nasyrtech.com'
 # against the 92e3337 original build and its byte-matching live sitemap.
 PUBLIC_PATHS = Path(__file__).with_name('publication-2026-11-28.txt').read_text(encoding='ascii').splitlines()
 SPORTS_PATH = '/resources/sports-club-website-redesign/'
+MATCHDAY_PATHS = {'/case-studies/matchday-pass/', '/resources/football-ticketing-website-design/'}
 
 
 class Document(HTMLParser):
@@ -63,7 +64,8 @@ class BuiltSite(unittest.TestCase):
         pages = json.loads(manifest.read_text(encoding='utf8'))
         paths = [p['path'] for p in pages]
         self.assertEqual(len(set(PUBLIC_PATHS)), 178)
-        self.assertEqual(paths, PUBLIC_PATHS)
+        self.assertEqual([p for p in paths if p not in MATCHDAY_PATHS], PUBLIC_PATHS)
+        self.assertEqual(set(paths) - set(PUBLIC_PATHS), MATCHDAY_PATHS)
         self.assertEqual(len(paths), len(set(paths)))
         self.assertNotIn('/404/', paths)
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
@@ -98,7 +100,9 @@ class BuiltSite(unittest.TestCase):
                     text=' '.join(data.split())
                     if text:self.tokens.append(['text',text])
             self.assertEqual(len(fragments),1)
-            article=Content();article.feed(fragments[0].decode())
+            crosslink = b'<p>If you also sell match tickets, follow a fixture change through seat selection and the entry confirmation. Our <a href="/resources/football-ticketing-website-design/">football ticketing website checklist for clubs</a> covers seat maps, full prices and gate directions.</p>'
+            self.assertEqual(fragments[0].count(crosslink), 1)
+            article=Content();article.feed(fragments[0].replace(crosslink, b'').decode())
             encoded=json.dumps(article.tokens,ensure_ascii=False,separators=(',',':')).encode()
             self.assertEqual(hashlib.sha256(encoded).hexdigest(),'1688e20d7f8620edf0899210d68b228eaed4aafae6ac68fe0ecbef4a929e7541')
             d = Document(route)
@@ -111,7 +115,7 @@ class BuiltSite(unittest.TestCase):
             entities = [json.loads(s).get('mainEntity') for a,s,head in d.scripts if head and a.get('type')=='application/ld+json']
             self.assertEqual([e for e in entities if isinstance(e,dict) and e.get('@type')=='Article'], [{
                 '@type':'Article','headline':headline,'description':'Plan a sports club website redesign around registration, schedules, sponsor pages, accessible forms and a CMS your volunteers can manage.',
-                'image':ORIGIN+image,'datePublished':'2026-11-28','dateModified':'2026-11-28',
+                'image':ORIGIN+image,'datePublished':'2026-11-28','dateModified':'2026-11-29',
                 'author':{'@id':ORIGIN+'/#organization'},'publisher':{'@id':ORIGIN+'/#organization'},'mainEntityOfPage':ORIGIN+SPORTS_PATH,
             }])
         for asset, size, digest in [(image,83378,'3a8bac074195401977f86c738c8cc64f93a5b22525972b4316883106586295ab'),
@@ -123,7 +127,23 @@ class BuiltSite(unittest.TestCase):
         with self.subTest('article sitemap date'):
             # This XML is our generated local artifact, not an external upload.
             urls = ET.parse(CLIENT/'sitemap.xml').findall('{*}url')
-            self.assertEqual([u.findtext('{*}lastmod') for u in urls if u.findtext('{*}loc')==ORIGIN+SPORTS_PATH], ['2026-11-28'])
+            self.assertEqual([u.findtext('{*}lastmod') for u in urls if u.findtext('{*}loc')==ORIGIN+SPORTS_PATH], ['2026-11-29'])
+
+    def test_matchday_portfolio_and_demo(self):
+        portfolio = doc('/portfolio/')
+        links = [a.get('href') for a in portfolio.attrs('a')]
+        self.assertEqual(links.count('/case-studies/matchday-pass/'), 1)
+        self.assertEqual(links.count('/labs/matchday-pass/'), 1)
+        self.assertTrue(any(a.get('id') == 'matchday-pass' for a in portfolio.attrs('article')))
+        self.assertTrue((CLIENT/'images/matchday-pass/fixture.webp').is_file())
+        case = doc('/case-studies/matchday-pass/')
+        self.assertTrue(any(a.get('href') == '/labs/matchday-pass/' for a in case.attrs('a')))
+        self.assertIn('concept', ' '.join(case.data).lower())
+        demo = doc('/labs/matchday-pass/')
+        self.assertTrue(any(a.get('name') == 'robots' and 'noindex' in a.get('content','') for a in demo.attrs('meta')))
+        self.assertTrue((CLIENT/'labs/matchday-pass/view/north/b12/index.html').is_file())
+        self.assertTrue((CLIENT/'labs/matchday-pass/pass/west/p01-pair/index.html').is_file())
+        self.assertNotIn('/labs/matchday-pass/', (CLIENT/'sitemap.xml').read_text(encoding='utf8'))
 
     def test_static_readability_and_island_ownership(self):
         self.assertTrue((CLIENT/'index.html').is_file(), 'Missing built home document')
@@ -229,7 +249,22 @@ class BuiltSite(unittest.TestCase):
         compact=b'.roll-rest{line-height:1.13;font-kerning:none;font-variant-ligatures:none}'
         additions = face + compact + b'\n'
         self.assertTrue(common.endswith(additions))
-        self.assertEqual([hashlib.sha256(data).hexdigest() for data in (common.removesuffix(additions)+b'\n',inner)],expect)
+        matchday = (b'.portfolio-demo-card{min-width:0}'
+                    b'.portfolio-demo-card .portfolio-caption>span{justify-self:start;border:1px solid var(--line);border-radius:2rem;padding:.35rem .65rem;color:var(--ink)}'
+                    b'.portfolio-demo-card>.text-link{display:inline-flex;gap:.5rem;align-items:center;min-height:44px;margin-top:.45rem}')
+        editorial = (b'.case-editorial-title{display:block}.case-editorial-title h1{max-width:20ch}'
+                     b'.case-editorial-title>p{max-width:48ch;margin-top:1.5rem}')
+        evidence = (b'.matchday-evidence .completed-gallery-grid figure:first-child{grid-column:auto}'
+                    b'.matchday-evidence .completed-gallery-grid img{display:block;width:100%;height:auto}'
+                    b'.matchday-evidence .completed-gallery-grid a{display:block}'
+                    b'.matchday-evidence figcaption .text-link{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-top:.3rem}'
+                    b'.matchday-evidence .section-intro>p{max-width:38ch}'
+                    b'.matchday-evidence .matchday-test-note{margin-top:clamp(2.5rem,6vw,6rem)}')
+        original = common.removesuffix(additions)
+        for addition in (matchday, editorial, evidence):
+            self.assertEqual(original.count(addition), 1)
+            original = original.replace(addition, b'')
+        self.assertEqual([hashlib.sha256(data).hexdigest() for data in (original+b'\n',inner)],expect)
 
     def test_not_found(self):
         self.assertTrue((CLIENT/'404.html').is_file(), 'Missing standalone 404.html')

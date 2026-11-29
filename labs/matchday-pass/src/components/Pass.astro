@@ -1,0 +1,45 @@
+---
+import { accessNote, allIn, currency, fixture, passUrl, railNote, url } from '../fixture';
+import type { Seat, Stand } from '../fixture';
+import { sightlinePath } from '../experience/ground';
+import Icon from './Icon.astro';
+interface Props { stand: Stand; selected: Seat; paired: boolean }
+const { stand, selected, paired } = Astro.props;
+const wheelchair = selected.state === 'wheelchair';
+---
+<div class="wrap stage pass-stage">
+  <a class="back-link" href={passUrl('view',stand,selected,paired)}><Icon name="back" size={16}/>Back to pitch view</a>
+  <div class="stage-heading"><div><p class="overline"><Icon name="check" size={17}/>Mock confirmation</p><h1>Demo pass confirmed</h1></div>
+    <p>Your fictional seat and entry details are below. This demonstration pass gives no stadium admission.</p></div>
+  <div class="pass-layout">
+    <article class="issued-ticket" aria-label="Confirmed demo pass">
+      <div class="issued-cover">
+        <img src={sightlinePath(stand.id, selected.id)} width="1600" height="900" alt=""/>
+        <div class="issued-ink">
+          <span class="overline"><Icon name="ticket" size={17}/>Matchday Pass</span>
+          <h2>{fixture.home} <i>v</i><br/>{fixture.away}</h2>
+          <small>{fixture.ground} · {fixture.shortDate} · {fixture.kickOff}</small>
+        </div>
+      </div>
+      <div class="issued-body">
+        <dl class="entry-grid">
+          <div><dt>Stand</dt><dd>{stand.name}</dd></div>
+          <div><dt>Block</dt><dd>{stand.block}</dd></div>
+          <div><dt>Row</dt><dd>{selected.row}</dd></div>
+          <div><dt>{wheelchair ? 'Wheelchair space' : 'Seat'}</dt><dd>{selected.number}</dd></div>
+          {paired && <div><dt>Companion seat</dt><dd>P02</dd></div>}
+          <div><dt>Gate</dt><dd>{stand.gate}</dd></div>
+        </dl>
+        <div class="issued-total"><span>All-in demo total</span><strong>{currency(allIn(stand, selected))}</strong></div>
+      </div>
+    </article>
+    <div class="pass-entry">
+      <div class="gate-stamp" aria-hidden="true"><Icon name="gate" size={31}/></div>
+      <p class="overline">Matchday entry</p><h2>Gate {stand.gate}</h2>
+      <p>{accessNote(stand, selected)}</p>
+      {paired && <p>Companion seat P02 is next to wheelchair space P01 on the same platform.</p>}
+      {selected.state === 'restricted' && <p><strong>Restricted view.</strong> {railNote}</p>}
+      <a class="text-link" href={url()}>Return to fixture <Icon name="arrow" size={17}/></a>
+    </div>
+  </div>
+</div>

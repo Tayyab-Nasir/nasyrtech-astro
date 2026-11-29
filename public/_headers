@@ -5,6 +5,9 @@
   X-Frame-Options: DENY
   X-Robots-Tag: noindex, nofollow, noarchive
 
+/labs/matchday-pass/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
 /downloads/website-redesign-brief.txt
   Content-Disposition: attachment; filename="website-redesign-brief.txt"
 

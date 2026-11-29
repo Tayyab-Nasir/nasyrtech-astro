@@ -1,0 +1,32 @@
+---
+import { fixture, stands, currency, discount, seatsUrl, url } from '../fixture';
+import Icon from './Icon.astro';
+import GroundViewport from '../experience/GroundViewport.astro';
+import BookingHud from './BookingHud.astro';
+import '../ground-hud.css';
+---
+<div id="walkout" data-ground-runway data-chapter="tunnel">
+  <span id="ground" class="map-landmark" aria-hidden="true"></span>
+  <section class="ground-shell" data-immersive-stage data-mode="overview" aria-labelledby="fixture-heading">
+    <GroundViewport/>
+    <BookingHud/>
+    <div class="journey-progress" aria-hidden="true"></div>
+  </section>
+</div>
+<section class="fixture-facts" id="fixture-details" aria-label="Fixture details">
+  <div class="wrap facts-row">
+    <div class="fact"><Icon name="date"/><div><span>Sample match date</span><strong>{fixture.shortDate}</strong></div></div>
+    <div class="fact"><Icon name="clock"/><div><span>Kick-off</span><strong><time datetime={fixture.dateTime}>{fixture.kickOff}</time></strong></div></div>
+    <div class="fact"><Icon name="ticket"/><div><span>All-in demo tickets</span><strong>From {currency(Math.min(...stands.map(s => s.price)) - discount)}</strong></div></div>
+    <div class="fact"><Icon name="access"/><div><span>Accessible seating</span><strong>Wheelchair + companion</strong></div></div>
+  </div>
+</section>
+<section class="ground-guide wrap" aria-labelledby="guide-title">
+  <div class="section-heading"><h2 id="guide-title">Stand guide</h2><a class="text-link" href={url('stands/')}>See ground map <Icon name="arrow" size={17}/></a></div>
+  <div class="guide-list">{stands.map(stand =>
+    <a class="guide-item" data-stand-shortcut={stand.id} href={seatsUrl(stand)}>
+      <span class={'bearing ' + stand.id} aria-hidden="true">↑</span>
+      <div><h3>{stand.name}</h3><p>{stand.view} · Gate {stand.gate}</p></div>
+      <Icon name="out" size={16}/>
+    </a>)}</div>
+</section>

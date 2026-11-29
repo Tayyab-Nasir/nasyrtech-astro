@@ -11,6 +11,12 @@ await rm(join(server,'local-preview.json'),{force:true});
 process.env.ASTRO_TELEMETRY_DISABLED = '1';
 const { build } = await import('astro');
 await build({ root }); // The actual Astro static renderer, not a replacement Vite entry.
+// The football demo is a standalone Astro site with its own base path. Build it
+// from the same locked Astro/Three dependencies and include it in this package.
+const matchdayRoot=resolve(root,'labs/matchday-pass');
+await build({root:matchdayRoot});
+await mkdir(join(client,'labs'),{recursive:true});
+await cp(join(matchdayRoot,'dist'),join(client,'labs/matchday-pass'),{recursive:true});
 await rm(server, {recursive:true,force:true});
 await mkdir(join(server,'drizzle'), {recursive:true});
 const source = 'worker/index.ts';

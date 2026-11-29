@@ -1,0 +1,22 @@
+The Camp Nou-inspired stadium was built for Matchday Pass as an independent
+concept. Stadium geometry, fixture, section assignments, viewing positions,
+signage and seat inventory are simulated.
+
+Surface photography and reflection lighting are from Poly Haven under CC0.
+The files are served locally. The HDRI lights materials in the 3D scene.
+
+Concrete Floor Worn 001 — photography by Dimitrios Savva, processed by Rico Cilliers
+https://polyhaven.com/a/concrete_floor_worn_001
+
+Corrugated Iron — photography by Dimitrios Savva, processed by Jenelle van Heerden
+https://polyhaven.com/a/corrugated_iron
+
+Grass Ground — Charlotte Baglioni
+https://polyhaven.com/a/grass_ground
+
+Stadium 01 — Sergej Majboroda
+https://polyhaven.com/a/stadium_01
+
+Asset license
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/

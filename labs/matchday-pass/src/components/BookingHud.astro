@@ -1,0 +1,97 @@
+---
+import { currency, discount, fee, fixture, labels, seats, selectable, stands, url } from '../fixture';
+import Icon from './Icon.astro';
+---
+<div class="ground-hud" data-ground-hud>
+  <div class="fixture-id">
+    <p class="overline"><span class="fixture-dash"></span>Concept fixture <b>/</b> {fixture.ground}</p>
+    <h1 class="match-title" id="fixture-heading"><span>{fixture.home}</span>{' '}<span class="away-line"><i>v</i> {fixture.away}</span></h1>
+    <p class="kickoff-id"><time datetime={fixture.dateTime}>{fixture.shortDate} <b>·</b> {fixture.kickOff}</time></p>
+  </div>
+  <div class="walk-intro">
+    <p class="walk-venue">{fixture.ground} <span>·</span> 12 December 2026 <span>·</span> Concept</p>
+    <p class="walk-lead">Take your <em>seat.</em></p>
+    <p class="walk-teams">{fixture.home} v {fixture.away} <span>·</span> {fixture.kickOff}</p>
+  </div>
+  <p class="walk-cue"><span class="walk-cue-line" aria-hidden="true"></span><span data-walk-instruction>Scroll through the players’ tunnel</span></p>
+  <div class="explore-dock" data-explore-dock>
+    <p class="scene-hint">Select a block to see its seats.</p>
+    <div class="explore-actions">
+      <a class="btn primary" href={url('stands/')} data-open-stands aria-controls="stand-choices">Choose a stand <Icon name="arrow"/></a>
+    </div>
+  </div>
+  <div class="stage-utilities">
+    <a href="#fixture-details">Fixture details ↓</a>
+  </div>
+  <div class="bank-bar" data-bank-bar hidden>
+    <button type="button" class="ground-back" data-all-stands><Icon name="back" size={15}/>All sections</button>
+    <div class="bank-place"><h2 data-bank-title></h2><p class="bank-sign" data-bank-meta></p></div>
+    <span class="bank-key"><i aria-hidden="true"></i>Available seats</span>
+    <button class="bank-list-trigger" type="button" data-open-seats aria-controls="bank-seat-list">Seat list <Icon name="arrow" size={17}/></button>
+  </div>
+  <div class="angle-dock" aria-label="Seat sightline" data-sightline-dock hidden>
+    <button class="ground-back" type="button" data-other-seats><Icon name="back" size={15}/>Other seats</button>
+    <div class="angle-place"><span data-dock-stand></span><strong data-angle-label></strong><small data-dock-state></small></div>
+    <div class="angle-price"><strong data-dock-total></strong><small>All-in EUR</small></div>
+    <button class="btn primary" type="button" data-book-seat>Book this seat <Icon name="arrow" size={17}/></button>
+  </div>
+  <p class="visually-hidden" data-hud-status aria-live="polite" aria-atomic="true"></p>
+  <section class="hud-panel hud-menu" data-hud-stand-list id="stand-choices" role="dialog" aria-modal="false" aria-labelledby="stands-hud-title" hidden>
+    <button type="button" class="panel-close" aria-label="Close stand list" data-close-list><Icon name="close" size={17}/></button>
+    <p class="overline"><Icon name="compass" size={15}/>{fixture.ground} · Concept</p><h2 id="stands-hud-title" tabindex="-1">Choose a stand</h2>
+    <div class="hud-stand-list">{stands.map(stand => <button type="button" data-hud-stand={stand.id}>
+      <span class="stand-block-id">{stand.block}</span><span><b>{stand.name}</b><small>{stand.view} · From {currency(stand.price - discount)} all-in</small></span><Icon name="arrow" size={16}/>
+    </button>)}</div>
+  </section>
+  <section class="hud-panel hud-menu bank-seat-list" data-hud-seat-list id="bank-seat-list" role="dialog" aria-modal="false" aria-labelledby="seats-hud-title" hidden>
+    <button type="button" class="panel-close" aria-label="Close seat list" data-close-list><Icon name="close" size={17}/></button>
+    <p class="overline" data-seat-list-location></p><h2 id="seats-hud-title" tabindex="-1">Seat list</h2>
+    <p class="menu-price-note">Prices include the booking fee.</p>
+    <div class="hud-seat-list">{seats.map(s => <button type="button" data-hud-seat={s.id} class={s.state} disabled={!selectable(s)}>
+      <b>{s.row}{s.number}</b><span>{s.state === 'companion' ? 'Companion · with P01' : labels[s.state]}</span><strong data-list-price></strong>
+    </button>)}</div>
+  </section>
+  <aside class="hud-panel seat-drawer" data-booking-drawer role="dialog" aria-modal="false" aria-labelledby="drawer-title" hidden>
+    <button type="button" class="panel-close" aria-label="Close seat details" data-close-seat><Icon name="close" size={17}/></button>
+    <p class="overline" data-drawer-location></p><h2 id="drawer-title" tabindex="-1" data-drawer-title></h2>
+    <div class="drawer-preview">
+      <div class="drawer-thumb"><img data-view-thumb width="250" height="155" alt=""/></div>
+      <p><strong data-view-label></strong><span data-view-note></span></p>
+    </div>
+    <div class="drawer-advice" data-advice>
+      <strong>Seat recommendation</strong><p data-advice-copy></p><button type="button" class="inline-action" data-alternate></button>
+    </div>
+    <label class="hud-pair" data-hud-pair-field hidden><input type="checkbox" data-hud-pair/><span>Add adjacent companion seat P02<small>Ticket and booking fee · {currency(0)}</small></span></label>
+    <dl class="hud-prices">
+      <div><dt data-base-label>Seat ticket</dt><dd data-base-price></dd></div>
+      <div><dt>Booking fee</dt><dd>{currency(fee)}</dd></div>
+      <div data-pair-price hidden><dt>Companion P02, fee included</dt><dd>{currency(0)}</dd></div>
+      <div class="hud-total"><dt>All-in demo total</dt><dd data-hud-total></dd></div>
+    </dl>
+    <button type="button" class="btn primary wide" data-hud-checkout>Review demo pass <Icon name="arrow"/></button>
+    <button type="button" class="inline-action" data-hud-change>Change seat</button>
+  </aside>
+  <section class="hud-panel hud-checkout" data-hud-review role="dialog" aria-modal="false" aria-labelledby="review-hud-title" hidden>
+    <button type="button" class="panel-close" aria-label="Back to seat details" data-back-price><Icon name="back" size={17}/></button>
+    <p class="overline"><Icon name="ticket" size={15}/>Demo checkout</p><h2 id="review-hud-title" tabindex="-1">Review your pass</h2>
+    <div class="checkout-view"><img data-review-image width="470" height="240" alt=""/></div>
+    <p class="checkout-location" data-review-location></p><p class="checkout-note" data-review-sightline></p>
+    <p class="checkout-note" data-review-entry></p><p class="checkout-note" data-review-pair hidden></p>
+    <dl class="hud-prices"><div><dt>Ticket and booking fee</dt><dd data-review-math></dd></div><div class="hud-total"><dt>All-in demo total</dt><dd data-review-total></dd></div></dl>
+    <button type="button" class="btn primary wide" data-hud-confirm>Confirm demo pass <Icon name="check"/></button>
+    <p class="checkout-fine">Fictional booking. No payment required.</p>
+  </section>
+  <section class="hud-panel hud-receipt" data-hud-confirmation role="dialog" aria-modal="false" aria-labelledby="pass-hud-title" hidden>
+    <button type="button" class="panel-close" aria-label="Close confirmation" data-finish><Icon name="close" size={17}/></button>
+    <p class="overline"><Icon name="check" size={17}/>Mock confirmation</p><h2 id="pass-hud-title" tabindex="-1">Demo pass confirmed</h2>
+    <p class="receipt-fixture">{fixture.home} v {fixture.away}<small>{fixture.shortDate} · {fixture.kickOff}</small></p>
+    <dl class="receipt-fields"><div><dt>Stand</dt><dd data-pass-stand></dd></div><div><dt>Block</dt><dd data-pass-block></dd></div><div><dt>Row</dt><dd data-pass-row></dd></div><div><dt data-pass-seat-label>Seat</dt><dd data-pass-number></dd></div><div><dt>Gate</dt><dd data-pass-gate></dd></div><div data-pass-pair hidden><dt>Companion seat</dt><dd>P02</dd></div></dl>
+    <div class="receipt-access"><strong>Matchday entry</strong><p data-pass-entry></p><p data-pass-note></p></div>
+    <div class="receipt-total"><span>All-in demo total</span><b data-pass-total></b></div>
+    <p class="checkout-fine">This fictional pass gives no stadium admission.</p>
+    <button type="button" class="btn wide" data-finish>Return to stadium <Icon name="arrow"/></button>
+  </section>
+</div>
+<script>
+  import '../hud';
+</script>

@@ -1,0 +1,96 @@
+.ground-view {
+  position:absolute; inset:0; isolation:isolate; overflow:hidden;
+  background:#0b1516; color:#f4f3e9;
+}
+.venue-poster,.venue-render,.venue-pins {position:absolute; inset:0; display:block; width:100%; height:100%;}
+.venue-poster {object-fit:cover; object-position:center;}
+.walk-film {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none;}
+.ground-view[data-scene="tunnel"][data-film="visible"] .walk-film {opacity:var(--film-opacity,1);}
+.ground-view[data-scene="overview"] .venue-poster {object-fit:contain;}
+.ground-view[data-renderer="webgl"] .venue-poster {visibility:hidden;}
+.venue-render canvas {
+  display:block; width:100%; height:100%; outline-offset:-4px; touch-action:pan-y pinch-zoom;
+}
+.section-scrim {position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0; transition:opacity .13s ease-out;}
+.ground-view[data-hover-zone] .section-scrim {opacity:1;}
+[data-camera-mode="view"] canvas {touch-action:none;}
+[data-camera-mode="view"] canvas {cursor:grab;}
+[data-camera-mode="view"] canvas:active {cursor:grabbing;}
+[data-cursor="select"] canvas {cursor:pointer;}
+[data-cursor="inspect"] canvas {cursor:help;}
+.venue-pins {pointer-events:none;}
+.field-pin,.tunnel-portal,.physical-hit {
+  position:absolute; left:var(--px); top:var(--py); transform:translate(-50%,-50%);
+  font-family:var(--sans); line-height:1; border-radius:3px;
+}
+.field-pin,.tunnel-portal {
+  pointer-events:auto; display:flex; align-items:center; justify-content:center; color:#f6f6e8;
+  border:1px solid #c4d7a285; background:#10231eee; box-shadow:0 2px 8px #09171380;
+}
+.field-pin {gap:5px; padding:5px 7px 5px 4px; text-decoration:none; font-size:11px; font-weight:750; letter-spacing:.05em;}
+.field-pin i {display:grid; place-items:center; width:15px; height:15px; background:#caff82; color:#17231c; font:700 15px/1 var(--sans);}
+.field-pin:is(:hover,:focus-visible),.field-pin.is-lit {border-color:#f6d184; color:#ffecca;}
+.tunnel-portal {width:25px; height:21px; padding:0; color:#ebd7a4; border-color:#bfaa72; cursor:pointer;}
+.tunnel-portal span {position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%); padding:6px 8px; white-space:nowrap; border-radius:3px; border:1px solid #ad9769; background:#17201c; font-size:10px; opacity:0; pointer-events:none;}
+.tunnel-portal:is(:hover,:focus-visible) span {opacity:1;}
+.physical-hit {
+  width:24px; height:24px; margin:0; padding:0; border:0; color:white; background:transparent;
+  pointer-events:none;
+}
+.physical-hit span {position:absolute; top:100%; left:50%; transform:translateX(-50%); padding:4px 5px; background:#17201b; border:1px solid #d4e7b4; font-weight:730; font-size:10px; opacity:0;}
+.physical-hit:focus-visible {outline:2px solid #edffbf;}
+.physical-hit:focus-visible span {opacity:1;}
+.map-tip {
+  position:absolute; z-index:3; pointer-events:none; transform:translate(-50%,-100%);
+  padding:9px 12px; border:1px solid #8d9b85aa; border-radius:5px; box-shadow:0 4px 18px #0007;
+  background:#0e1817ed; color:#fff; white-space:nowrap; font-family:var(--sans);
+}
+.map-tip b,.map-tip small {display:block;}
+.map-tip b {font-size:13px; line-height:1.25;}
+.map-tip small {margin-top:4px; color:#e6cb86; font-size:10px; line-height:1.15; font-weight:650; text-transform:uppercase; letter-spacing:.055em;}
+.look-tools {
+  position:absolute; z-index:2; top:clamp(14px,2.5vh,25px); right:clamp(15px,3.5vw,50px);
+  display:flex; align-items:center; gap:11px; border:1px solid #98a08a75;
+  background:#111b18dc; color:#f4f5ed; border-radius:20px; padding:2px 8px 2px 11px;
+  font:560 11px/1.2 var(--sans); box-shadow:0 3px 14px #0003;
+}
+.look-hint {display:inline-flex; align-items:center; gap:6px;}
+.ground-view .look-tools {inset:auto auto auto clamp(14px,3.2vw,48px); top:calc(var(--mast-height,64px) + 5px);}
+.look-tools button,.launch-look {
+  margin:0; padding:6px 8px; border:0; background:none; color:#e0efce; font:650 11px/1.2 var(--sans);
+}
+.look-tools button {border-left:1px solid #687463; cursor:pointer;}
+.look-tools button span {font-size:16px; vertical-align:middle;}
+.look-tools button:focus-visible,.launch-look:focus-visible {outline:2px solid var(--signal); outline-offset:1px;}
+.ground-shell:is([data-mode="seat"],[data-mode="checkout"],[data-mode="pass"]) .look-tools,
+.ground-shell[data-panel="stands"] .venue-pins,.ground-shell[data-panel="seats"] .venue-pins {visibility:hidden;}
+.direct-view .look-tools {top:10px; right:10px;}
+.launch-look {position:absolute; bottom:12px; left:12px; z-index:1; display:flex; align-items:center; gap:7px; padding:10px 14px; border:1px solid #d7dbbfaa; border-radius:16px; background:#101915db; color:#f9ffeb; cursor:pointer;}
+.direct-view[data-renderer="webgl"] .view-coordinate,.direct-view[data-renderer="webgl"] .view-tag {display:none;}
+.direct-view .model-issue {position:absolute; bottom:12px; left:12px; max-width:85%; padding:7px 10px; background:#141d18e8; color:white; font-size:.75rem;}
+@media(max-width:600px) {
+  .field-pin {font-size:10px; gap:3px;}
+  .look-tools {gap:4px; right:11px; top:12px;}
+  .look-hint {gap:3px;}
+}
+@media(pointer:coarse),(max-width:680px) {
+  .look-tools button,.launch-look {min-width:44px; min-height:44px; touch-action:manipulation;}
+  .ground-view .look-tools {top:calc(var(--mast-height,60px) + 43px);}
+  .tunnel-portal {
+    left:calc(var(--px) + 42px); width:44px; height:44px;
+    background:transparent; border:none; box-shadow:none; touch-action:manipulation;
+  }
+  .tunnel-portal svg {
+    position:relative; z-index:1; box-sizing:content-box; padding:3px 5px;
+    border:1px solid #bfaa72; border-radius:3px; background:#12211cee;
+  }
+  .tunnel-portal::before {
+    content:''; position:absolute; top:50%; right:50%; width:42px; height:1.5px;
+    pointer-events:none; background:#e6d4a1; box-shadow:0 0 2px #132016;
+  }
+}
+@media(max-aspect-ratio:4/5) and (pointer:coarse),(max-aspect-ratio:4/5) and (max-width:680px) {
+  .tunnel-portal {left:var(--px); top:calc(var(--py) + 42px);}
+  .tunnel-portal::before {top:auto; right:50%; bottom:50%; width:1.5px; height:42px;}
+}
+@media(prefers-reduced-motion:reduce) {.section-scrim {transition:none;}}

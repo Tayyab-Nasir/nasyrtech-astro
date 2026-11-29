@@ -1,0 +1,70 @@
+---
+import { accessNote, allIn, currency, fee, fixture, passUrl, railNote, seatLabel, seatsUrl } from '../fixture';
+import { sightlinePath } from '../experience/ground';
+import '../experience/ground.css';
+import type { Seat, Stand } from '../fixture';
+import Icon from './Icon.astro';
+interface Props { stand: Stand; selected: Seat; paired: boolean }
+const { stand, selected, paired } = Astro.props;
+const wheelchair = selected.state === 'wheelchair';
+const restricted = selected.state === 'restricted';
+const total = allIn(stand, selected);
+---
+<div class="wrap stage review-stage">
+  <a class="back-link" href={seatsUrl(stand, selected)}><Icon name="back" size={16}/>Change seat</a>
+  <div class="stage-heading"><div><p class="overline"><span class="fixture-dash"></span>{stand.name} <b>/</b> Block {stand.block}</p><h1>Your pitch view</h1></div>
+    <p>Check your sightline, entrance and all-in price before confirming the demo pass.</p></div>
+  <div class="review-layout">
+    <section class="view-column" aria-label="Pitch-view preview">
+      <figure class="view-figure">
+        <div class="view-frame direct-view" data-direct-view data-stand={stand.id} data-seat={selected.id} data-renderer="poster">
+          <img src={sightlinePath(stand.id, selected.id)} width="1400" height="800" alt={'Simulated pitch view from ' + stand.name + ', ' + seatLabel(selected) + '. ' + stand.caption + (restricted ? ' A rail crosses the foreground.' : '')}/>
+          <div class="view-tag"><Icon name="eye" size={16}/>{restricted ? 'Restricted view' : 'Seat view'}</div>
+          <div class="view-coordinate"><span class="focus-bracket"></span>{stand.block} <b>/</b> {selected.row}{selected.number}</div>
+          <div class="venue-render" data-direct-stage></div>
+          <button type="button" class="launch-look" data-launch-view hidden><Icon name="eye" size={16}/>Explore 360° view</button>
+          <div class="look-tools" data-look-tools hidden><span class="look-hint">Drag to look around</span><button type="button" data-reset-look>Reset view</button></div>
+          <p class="model-issue" data-model-status role="status" hidden></p>
+        </div>
+        <figcaption><b>Simulated sightline from {stand.block}, {seatLabel(selected)}.</b> {stand.caption}</figcaption>
+      </figure>
+      {restricted && <p class="restriction-note"><Icon name="eye"/><span><b>Restricted view</b>{railNote}</span></p>}
+      <div class="entry-note"><Icon name="gate"/><div><h2>Matchday entry</h2><p>{accessNote(stand, selected)}</p></div></div>
+    </section>
+    <aside class="review-ticket" aria-label="Demo pass summary">
+      <div class="stub-head"><span class="overline"><Icon name="ticket" size={16}/>Demo pass</span><strong class="ticket-fixture">{fixture.home} <i>v</i> {fixture.away}</strong><small>{fixture.shortDate} · {fixture.kickOff}</small></div>
+      <div class="stub-body">
+        <h2>{stand.name}</h2><p class="ticket-seat">Block {stand.block} <b>/</b> {seatLabel(selected)}</p>
+        {wheelchair && <div class="companion-pick">
+          <label data-pair-field hidden><input type="checkbox" checked={paired} data-pair
+            data-solo-view={passUrl('view',stand,selected)} data-pair-view={passUrl('view',stand,selected,true)}
+            data-solo-pass={passUrl('pass',stand,selected)} data-pair-pass={passUrl('pass',stand,selected,true)}/>
+            <span>Add adjacent companion seat P02<small>Companion ticket and fee · {currency(0)}</small></span></label>
+          <noscript><a class="text-link" href={passUrl('view',stand,selected,!paired)}>{paired ? 'Remove adjacent companion seat P02' : 'Add adjacent companion seat P02 · ' + currency(0)}</a></noscript>
+        </div>}
+        <dl class="price-lines"><div><dt>{wheelchair ? 'Wheelchair space' : 'Seat ticket'}</dt><dd>{currency(total - fee)}</dd></div>
+          <div><dt>Booking fee</dt><dd>{currency(fee)}</dd></div>
+          {wheelchair && <div data-companion-line hidden={!paired}><dt>Companion P02, fee included</dt><dd>{currency(0)}</dd></div>}
+          <div class="total"><dt>All-in demo total</dt><dd>{currency(total)}</dd></div>
+        </dl>
+        <a class="btn primary confirm-link" data-confirm href={passUrl('pass', stand, selected, paired)}>Confirm demo pass <Icon name="arrow"/></a>
+        <p class="ticket-fine">Fictional booking. No payment required.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+  import '../experience/direct-view';
+  const toggle = document.querySelector<HTMLInputElement>('[data-pair]');
+  if (toggle) {
+    const field = document.querySelector<HTMLElement>('[data-pair-field]')!;
+    const line = document.querySelector<HTMLElement>('[data-companion-line]')!;
+    const confirm = document.querySelector<HTMLAnchorElement>('[data-confirm]')!;
+    field.hidden = false;
+    toggle.addEventListener('change', () => {
+      line.hidden = !toggle.checked;
+      confirm.href = (toggle.checked ? toggle.dataset.pairPass : toggle.dataset.soloPass)!;
+      history.replaceState(null, '', (toggle.checked ? toggle.dataset.pairView : toggle.dataset.soloView)!);
+    });
+  }
+</script>

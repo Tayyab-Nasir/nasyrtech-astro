@@ -42,6 +42,9 @@
 .portfolio-caption h2{font-size:clamp(28px,2.7vw,42px);font-weight:500;line-height:1.1;margin:0}
 .portfolio-caption p{grid-column:1;margin:12px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
 .portfolio-caption>span{grid-row:1;grid-column:2;align-self:center;font-size:11px;color:var(--muted)}
+.portfolio-demo-card{min-width:0}
+.portfolio-demo-card .portfolio-caption>span{justify-self:start;border:1px solid var(--line);border-radius:2rem;padding:.35rem .65rem;color:var(--ink)}
+.portfolio-demo-card>.text-link{display:inline-flex;gap:.5rem;align-items:center;min-height:44px;margin-top:.45rem}
 .service-story-intro{display:grid;grid-template-columns:1.1fr .8fr;gap:10vw;align-items:end;margin-bottom:60px}
 .service-story-intro h2{max-width:850px}.service-story-intro p{margin:0;font-size:18px;line-height:1.7;color:var(--muted)}
 .capability-panels{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;align-items:start}

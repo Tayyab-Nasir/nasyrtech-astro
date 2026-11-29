@@ -65,7 +65,9 @@ export const projects: Project[] = [
   ...expansionProjects,
 ].map((project,index):Project=>({...project,status:'status' in project?project.status:index===3?'in-house':'concept',image:artSrc(projectArt[index]),alt:artworkAlt[projectArt[index]] || project.alt}));
 export const projectAttribution = (index:number) => projects[index].attribution || (projects[index].status==='in-house'?'In-house identity':'Original concept');
-export const projectOrder = () => projects.map((_,index)=>index).sort((a,b)=>Number(projects[b].status==='completed')-Number(projects[a].status==='completed'));
+export const projectOrder = () => projects.map((_,index)=>index).sort((a,b)=>
+  Number(projects[b].status==='completed')-Number(projects[a].status==='completed') ||
+  Number(projects[b].slug==='matchday-pass')-Number(projects[a].slug==='matchday-pass'));
 export const services = [
   {
     "id": "branding-design",

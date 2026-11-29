@@ -1,0 +1,91 @@
+---
+import { seats, labels, accessNote, allIn, currency, passUrl, railNote, seatLabel, seatsUrl, selectable, url } from '../fixture';
+import type { Seat, Stand } from '../fixture';
+import Icon from './Icon.astro';
+interface Props { stand: Stand; selected?: Seat }
+const { stand, selected } = Astro.props;
+const seatA11y = (s: Seat) => [seatLabel(s), labels[s.state], s.state === 'sold' ? '' : currency(allIn(stand,s)) + ' all-in'].filter(Boolean).join(', ');
+const detail = (s: Seat) => s.state === 'restricted' ? railNote : s.state === 'wheelchair' ? 'Level platform. Adjacent P02 is optional.' : 'Clear stand view. ' + accessNote(stand,s);
+const choice = (s: Seat) => ({
+  'data-seat': s.id,
+  'data-kind': s.state,
+  'aria-current': selected?.id === s.id ? 'true' : undefined,
+});
+---
+<div class="wrap stage seats-stage">
+  <a class="back-link" href={url('stands/')}><Icon name="back" size={16}/>Change stand</a>
+  <div class="stage-heading"><div><p class="overline"><span class="fixture-dash"></span>{stand.name} <b>/</b> Block {stand.block}</p><h1>Choose your seat</h1></div>
+    <p>Use the map or choose from the seat list. Check the sightline before you confirm.</p></div>
+  <div class="seat-layout">
+    <section class="seat-map map-surface" aria-label="Seat map" id="seat-map">
+      <div class="plate-heading"><span><Icon name="compass" size={17}/>Seat map</span><small>Block {stand.block}</small></div>
+      <a class="mobile-skip" href="#seat-list">Go to seat list <Icon name="arrow" size={14}/></a>
+      <div class="row-diagram">
+        <div class="pitch-edge"><span></span>Pitch side<span></span></div>
+        {['B', 'C', 'P'].map(row => <div class={'diagram-row ' + (row === 'P' ? 'platform' : '')}>
+          <span class="row-tag"><small>Row</small>{row}</span>
+          <div class="row-chairs">
+            {seats.filter(s => s.row === row).map(s => selectable(s)
+              ? <a class={'chair ' + s.state} href={seatsUrl(stand, s)} aria-label={seatA11y(s)} {...choice(s)}>
+                  {s.state === 'wheelchair' && <Icon name="access" size={17}/>}<span>{s.number}</span>
+                </a>
+              : <button class={'chair ' + s.state} type="button" disabled aria-label={seatA11y(s)} {...choice(s)}><span>{s.number}</span></button>)}
+          </div>
+        </div>)}
+      </div>
+      <div class="seat-legend" aria-label="Map legend">
+        <span><i class="key-symbol available"></i>Available</span>
+        <span><i class="key-symbol selected"></i>Selected</span>
+        <span><i class="key-symbol sold"></i>Sold out</span>
+        <span><i class="key-symbol restricted"></i>Restricted view</span>
+        <span><Icon name="access" size={15}/>Wheelchair space</span>
+        <span><i class="key-symbol companion"></i>Companion</span>
+      </div>
+    </section>
+    <section class="seat-list" id="seat-list" aria-label="Seat list">
+      <div class="list-heading"><h2>Seat list</h2><small>All-in EUR</small></div>
+      <ul>{seats.map(s => <li>
+        {selectable(s)
+          ? <a class={'list-seat ' + s.state} {...choice(s)} href={seatsUrl(stand,s)} data-view={passUrl('view', stand,s)} data-title={seatLabel(s)} data-cost={currency(allIn(stand,s))} data-detail={detail(s)}>
+              <span class="pick-ring"></span><strong>{s.row}{s.number}</strong><span class="seat-state">{labels[s.state]}</span><b>{currency(allIn(stand,s))}</b><span class="visually-hidden">{seatLabel(s)}</span>
+            </a>
+          : <button type="button" disabled class={'list-seat ' + s.state} {...choice(s)}>
+              <span class="pick-ring"></span><strong>{s.row}{s.number}</strong><span class="seat-state">{s.state === 'companion' ? 'Companion · with P01' : labels[s.state]}</span><b>{s.state === 'companion' ? currency(0) : '—'}</b><span class="visually-hidden">{seatLabel(s)}</span>
+            </button>}
+      </li>)}</ul>
+    </section>
+    <aside class="selection-strip" aria-label="Selected seat">
+      <div aria-live="polite" aria-atomic="true">
+        <span class="overline">Your selection</span>
+        <div class="selected-label"><strong data-choice-title>{selected ? seatLabel(selected) : 'Choose an available seat'}</strong> <b data-choice-cost>{selected ? currency(allIn(stand,selected)) : ''}</b></div>
+        <small data-choice-detail>{selected ? detail(selected) : 'The map and list show the same seats.'}</small>
+      </div>
+      <a class="btn primary" data-choice-view href={selected ? passUrl('view',stand,selected) : undefined} hidden={!selected}>Preview pitch view <Icon name="arrow"/></a>
+    </aside>
+  </div>
+</div>
+<script>
+  const stage = document.querySelector('.seats-stage');
+  if (stage) {
+    const seats = [...stage.querySelectorAll<HTMLAnchorElement>('a[data-seat]')];
+    const view = stage.querySelector<HTMLAnchorElement>('[data-choice-view]')!;
+    stage.addEventListener('click', event => {
+      if (!(event instanceof MouseEvent) || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-seat]') : null;
+      if (!link) return;
+      const chosen = seats.find(s => s.dataset.seat === link.dataset.seat && s.dataset.view);
+      if (!chosen) return;
+      event.preventDefault();
+      seats.forEach(s => {
+        if (s.dataset.seat === chosen.dataset.seat) s.setAttribute('aria-current', 'true');
+        else s.removeAttribute('aria-current');
+      });
+      stage.querySelector('[data-choice-title]')!.textContent = chosen.dataset.title!;
+      stage.querySelector('[data-choice-cost]')!.textContent = chosen.dataset.cost!;
+      stage.querySelector('[data-choice-detail]')!.textContent = chosen.dataset.detail!;
+      view.href = chosen.dataset.view!;
+      view.hidden = false;
+      history.replaceState(null, '', chosen.href);
+    });
+  }
+</script>

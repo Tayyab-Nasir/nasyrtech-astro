@@ -1,7 +1,11 @@
 import { completedMedia } from './completed-media';
 import { expansionMedia } from './expansion-media';
 import { addedCompletedProjects, expansionProjects } from './project-expansion';
-const sourceMedia={...completedMedia,...expansionMedia};
+import { matchdayProject } from './matchday-content';
+const sourceMedia: Record<string, { width:number; height:number; widths:number[]; src?:string }> = {
+  ...completedMedia,...expansionMedia,
+  'matchday-fixture': {width:1440,height:810,widths:[1440],src:matchdayProject.image},
+};
 export const isSourceArt=(name:string)=>Boolean(sourceMedia[name]);
 export const projectArt = ['vora','forme','play','nasyrtech-stationery','orbit','pulse','relay','signal','lumen','kinetic','cybertruck-web','cdrc-web',...addedCompletedProjects.map(p=>p.art!),...expansionProjects.map(p=>p.art!)];
 export const serviceArt = ['brandkit','orbit','pulse','signal','animation','play','relay'];
@@ -35,6 +39,7 @@ export const artworkAlt: Record<string,string> = {
 export const artSrc = (name: string, width = 1440) => {
   const media = sourceMedia[name];
   if (!media) return `/images/generated/${name}-${width}.webp`;
+  if (media.src) return media.src;
   const delivery = media.widths.find(w=>w>=width) || media.width;
   return `/images/projects/${name}-${delivery}.webp`;
 };

@@ -3,7 +3,7 @@ export type CompletedProject = {
   slug: string; name: string; description: string; type: string; image: string; alt: string;
   tags: string[]; body: string[]; challenge: string; application: string; takeaway: string;
   related: number[]; categories: string[]; status: 'completed'; attribution: string;
-  liveUrl?: string; brief: string; gallery?: { art: string; title: string; copy: string; identity?: boolean }[];
+  liveUrl?: string; demoPath?: string; headline?: string; brief: string; gallery?: { art: string; title: string; copy: string; identity?: boolean }[];
   film?: 'tesla' | 'cdrc'; filmCaption?: string;
   art?: string; year?: string; sourceUrl?: string; embedVideoId?: string; workflow?: 'whatsapp' | 'email';
   websiteMedia?: { walkthrough:string; fullImage:string; captured:string };

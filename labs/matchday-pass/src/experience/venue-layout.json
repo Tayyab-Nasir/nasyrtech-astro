@@ -1,0 +1,23 @@
+{
+  "units": "metres",
+  "axis": { "x": "east", "y": "up", "z": "north", "origin": "centre spot at grass level" },
+  "walkout": { "pitchside": 0.43, "ascent": 0.53 },
+  "pitch": { "width": 68, "length": 105, "centreCircleRadius": 9.15 },
+  "goals": { "north": [0, 0, 52.5], "south": [0, 0, -52.5], "width": 7.32, "height": 2.44 },
+  "tunnel": {
+    "mouth": [-39, 0, 0], "clearWidth": 5.35, "clearHeight": 3.45,
+    "startEye": [-51.5, 1.58, 0], "exitEye": [-35.6, 1.65, 0], "forward": [1, 0, 0], "verticalFov": 52
+  },
+  "stands": {
+    "north": { "block": "N12", "gate": "N2", "eye": [4.0, 8.68, 68.12], "forward": [0, 0, -1] },
+    "east": { "block": "E08", "gate": "E1", "eye": [50.12, 8.68, 3.2], "forward": [-1, 0, 0] },
+    "west": { "block": "W04", "gate": "W3", "eye": [-50.12, 8.68, -3.2], "forward": [1, 0, 0] }
+  },
+  "seatOffsetAxes": ["right when facing the pitch", "height", "toward the pitch"],
+  "seatOffsets": {
+    "b11": [-0.52, 0, 0], "b12": [0, 0, 0], "b13": [0.52, 0, 0], "b14": [1.04, 0, 0],
+    "c11": [-0.52, 0.55, -0.90], "c12": [0, 0.55, -0.90], "c13": [0.52, 0.55, -0.90], "c14": [1.04, 0.55, -0.90],
+    "p01": [3.12, -0.12, -0.45], "p02": [4.12, -0.12, -0.45]
+  },
+  "dockCranes": [[-69, 0, -155], [-113, 0, -162], [57, 0, -176], [104, 0, -160]]
+}
