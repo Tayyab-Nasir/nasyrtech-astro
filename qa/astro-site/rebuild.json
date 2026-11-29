@@ -1,0 +1,39 @@
+{
+  "command": "npm run build",
+  "cleanAppSource": "62cac962f4dba74eae9eb7d820f45c10d2f38cc9",
+  "cleanRebuildSource": "e8b1fc74f4528999c9a93bf13e1f7863f5743062",
+  "sharedLockedDependencyInstallation": true,
+  "sameFingerprint": true,
+  "buildId": "ea286b7236328011166f42f4d7b31fd96a1d7696b250c039656fad3cb955b819",
+  "sourceSha256": "835c47f0352e1f2f169546478254f2e204b27b4611be896174745c17d67fbfe0",
+  "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+  "clientTree": {
+    "count": 1012,
+    "sha256": "cea6cfed35b7f9d78983425897311400b01f7239d905e644356b98f0d354e0d7"
+  },
+  "migrations": {
+    "count": 11,
+    "sha256": "40cc82016b743f2d8c6a633b24dea1619162f2df95eeb976cea3c52c2406ba4b"
+  },
+  "wranglerSha256": "cfb3ba180964af57dddd4791d60b08d7526d6b7232167a28f1dfc73e69469461",
+  "versions": {
+    "astro": "6.4.6",
+    "@astrojs/react": "5.0.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "vite": "7.3.7",
+    "esbuild": "0.28.2",
+    "wrangler": "4.154.0",
+    "miniflare": "5.20261019.2-beta"
+  },
+  "node": "v24.18.0",
+  "runningPreview": "http://127.0.0.1:4871",
+  "runningDocumentHashes": {
+    "/": "ce5acc7387c1a1c70575a483b246724a072d4704e80a6ab2dd945f905ab96463",
+    "/pricing/": "2f7692a59ecd4f4ca2f6cacd98b1de57a57aaeafa5d2ce7d5b64113d2572a4a7",
+    "/contact/": "69ec59b50588911bd811c70ab00293f9749000cb552c09ade618fb2dd7e34ea4"
+  },
+  "releaseArchive": "nasyrtech-astro-ea286b723632.tar.gz",
+  "releaseArchiveBytes": 169447607,
+  "releaseArchiveSHA256": "2adc6a7db417c804e74fe7ad5d3f1d1cfaa5700e3e74b25ffbe123a7176a0f86"
+}
