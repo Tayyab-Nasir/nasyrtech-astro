@@ -1,0 +1,26 @@
+{
+  "measuredBuild": "16f47883baefef313a8e6b50167d899814bdd787a387629a6d14b31fc56763d7",
+  "reviewedBuild": "3f856b0674618624205583df54b570c67ae741edaf6d5380fd11bfb3f4cd9b85",
+  "cleanSource": "2f9a19084df822611f85013773f7287b26866ebc",
+  "sourceDirtyAtBuild": false,
+  "node": "v24.18.0",
+  "clientFiles": {
+    "performanceCandidate": 1019,
+    "final": 1020,
+    "byteIdentical": 1019,
+    "added": [
+      "llms.txt"
+    ]
+  },
+  "reviewedClientTree": {
+    "count": 1020,
+    "sha256": "2168a87b5af6e8323a77875afeda0a8c171c64dfc3e07fd735e754a75d66fb10"
+  },
+  "llmsSha256": "7c85b7537d24afe7a67f9f45d7be15cfb38b93a669ef161044fcc159e3d0afc1",
+  "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+  "migrations": {
+    "count": 11,
+    "sha256": "40cc82016b743f2d8c6a633b24dea1619162f2df95eeb976cea3c52c2406ba4b"
+  },
+  "wranglerSha256": "cfb3ba180964af57dddd4791d60b08d7526d6b7232167a28f1dfc73e69469461"
+}

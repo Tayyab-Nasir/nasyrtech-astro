@@ -2,7 +2,9 @@
 
 November 29, 2026 · [Astro preview](http://127.0.0.1:4871/) · [Copy proposals](../../handoff/editorial/search-copy-review-2026-11-29.md)
 
-This review compares the first delivered Astro build, Git revision `4d5e5ce`, with the follow-up on the same branch. Both versions use the same Cloudflare Worker, D1 schema, design assets, prices and visible copy. The original migration comparison against production Sites v94 is in the [migration report](../astro-site/PERFORMANCE.md).
+This review compares the first delivered Astro build, Git revision `4d5e5ce`, with the follow-up now on `main`. Both versions use the same Cloudflare Worker, D1 schema, design assets, prices and visible copy. The original migration comparison against production Sites v94 is in the [migration report](../astro-site/PERFORMANCE.md).
+
+The current preview uses clean source `2f9a190` and includes the [AI reading guide](http://127.0.0.1:4871/llms.txt). All 1,019 client files used for the performance measurements are byte-identical to the final preview, with the guide added as the 1,020th file. The guide returns HTTP 200 for GET and HEAD, and all 26 of its local target paths returned HTTP 200. The original isolated Focused enquiry remains the only lead. [Build comparison](build.json) · [Guide checks](llms.json) · [Preview and lead recheck](preview.json)
 
 ## Changes a visitor receives
 

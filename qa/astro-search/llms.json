@@ -1,0 +1,114 @@
+{
+  "previewUrl": "http://127.0.0.1:4871/llms.txt",
+  "getStatus": 200,
+  "headStatus": 200,
+  "contentType": "text/plain",
+  "bytes": 2892,
+  "sha256": "7c85b7537d24afe7a67f9f45d7be15cfb38b93a669ef161044fcc159e3d0afc1",
+  "targets": [
+    {
+      "path": "/services/",
+      "status": 200
+    },
+    {
+      "path": "/pricing/",
+      "status": 200
+    },
+    {
+      "path": "/services/branding-design/",
+      "status": 200
+    },
+    {
+      "path": "/services/websites-ecommerce/",
+      "status": 200
+    },
+    {
+      "path": "/services/apps-products/",
+      "status": 200
+    },
+    {
+      "path": "/services/marketing-growth/",
+      "status": 200
+    },
+    {
+      "path": "/services/animation-video/",
+      "status": 200
+    },
+    {
+      "path": "/services/games-experiences/",
+      "status": 200
+    },
+    {
+      "path": "/services/ai-automation/",
+      "status": 200
+    },
+    {
+      "path": "/services/brand-strategy/",
+      "status": 200
+    },
+    {
+      "path": "/services/workflow-automation/",
+      "status": 200
+    },
+    {
+      "path": "/portfolio/",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/cdrc/",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/nasyrtech/",
+      "status": 200
+    },
+    {
+      "path": "/case-studies/vora/",
+      "status": 200
+    },
+    {
+      "path": "/resources/",
+      "status": 200
+    },
+    {
+      "path": "/resources/sports-club-website-redesign/",
+      "status": 200
+    },
+    {
+      "path": "/resources/choose-first-workflow-automation/",
+      "status": 200
+    },
+    {
+      "path": "/resources/website-enquiry-handoff/",
+      "status": 200
+    },
+    {
+      "path": "/downloads/website-redesign-brief.txt",
+      "status": 200
+    },
+    {
+      "path": "/about/",
+      "status": 200
+    },
+    {
+      "path": "/locations/",
+      "status": 200
+    },
+    {
+      "path": "/service-areas/",
+      "status": 200
+    },
+    {
+      "path": "/contact/",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    }
+  ]
+}
