@@ -1,12 +1,12 @@
 {
   "origin": "http://127.0.0.1:4871",
-  "buildId": "15100a6e0a6890e2b7b0675559e48958a57816409e2fed416b69819844f0facf",
-  "sourceRevision": "943c22315b0e8bc3d5251faee4168fe1bf975d93",
-  "review": "995ad36a-7325-43b3-bccf-acaddc94e321",
+  "buildId": "55a32f47eefd4c1dbfbd96e2d17f78582ffe861ca6cf4e0485859f59ad37596c",
+  "sourceRevision": "2c59c9dbbbf08a7c34fe77bfd6419df6a85abe4e",
+  "review": "ea2ce49a-8f39-4c51-b914-3393ff20c21e",
   "servedDocumentsSHA256": {
-    "/": "e69a16182f90f485210aade8fcd21d3b8c26aaa85d911f3d265774d72eb8c49e",
-    "/pricing/": "e32e74ded7f65739024bf307ad08ad5551955c882299f392cb97950c72a4675d",
-    "/contact/": "ba0e4669bbd610d43d92028abb27e99cef084c71436206367898735c4eca280f"
+    "/": "44b32f0b867c0324c93a82d6b7b44bbb38dfa23a4096caba363b749cd4fa6e2a",
+    "/pricing/": "ce82ebdcc2bb19203ecf396eba64081816e64a661f8b35b3424ecaee8b2a7d41",
+    "/contact/": "ef996d7d8cdf9dfc4e2d41831b32b7a0ec489222a768b705156764c7e1c9c6bc"
   },
   "focusedLink": "/contact/?service=branding-design&offering=brand-strategy&package=Focused#project-brief",
   "priceUSD": 499,

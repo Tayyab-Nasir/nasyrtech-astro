@@ -52,6 +52,7 @@ export default function BrandDepthScene({x,y,progress,replay,symbolOnly,presenta
     }
     let frame=0,last=performance.now(),alive=true,ready=false,painted=false;
     let timeline:gsap.core.Timeline|undefined,environment:{dispose:()=>void}|undefined;
+    let compiling: Promise<unknown> | undefined;
     const invalidate=()=>{if(alive&&ready&&!frame)frame=requestAnimationFrame(paint);};
     function paint(now:number){
       frame=0;const dt=Math.min(.1,(now-last)/1000);last=now;
@@ -80,14 +81,22 @@ export default function BrandDepthScene({x,y,progress,replay,symbolOnly,presenta
     let requested=0;spin.current=count=>{requested=count;turn(count);};
     void import('./brand-environment').then(async({studioEnvironment})=>{
       const result=await studioEnvironment(renderer,()=>!alive);if(!result)return;
+      if(!alive){result.dispose();return;}
       environment=result;scene.environment=result.texture;
-      await renderer.compileAsync(scene,camera);
+      compiling=renderer.compileAsync(scene,camera);
+      await compiling;
+      compiling=undefined;
       if(!alive)return;
       ready=true;turn(requested);invalidate();
     }).catch(()=>{if(alive)setFailed(true);});
     return ()=>{
       alive=false;spin.current=null;cancelAnimationFrame(frame);timeline?.kill();observer.disconnect();remove.forEach(off=>off());
-      environment?.dispose();symbol.geometry.dispose();letters?.geometry.dispose();face.dispose();edge.dispose();renderer.dispose();renderer.forceContextLoss();
+      const release=()=>{
+        environment?.dispose();symbol.geometry.dispose();letters?.geometry.dispose();face.dispose();edge.dispose();renderer.dispose();renderer.forceContextLoss();
+      };
+      // Three polls each material's program after compileAsync returns. A skip
+      // may remove this canvas in that interval; keep its GPU handles until the poll settles.
+      if(compiling)void compiling.then(release,release);else release();
     };
   },[x,y,progress,symbolOnly,presentation,onReady]);
   useEffect(()=>spin.current?.(replay),[replay]);

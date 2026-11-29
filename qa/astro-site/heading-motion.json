@@ -8,8 +8,8 @@
       "delay": "0.099s",
       "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
     },
-    "sampledIntermediatePositions": 12,
-    "firstSettledMs": 1866
+    "sampledIntermediatePositions": 7,
+    "firstSettledMs": 2002
   },
   {
     "role": "astro",
@@ -20,32 +20,32 @@
       "delay": "0.099s",
       "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
     },
-    "sampledIntermediatePositions": 43,
-    "firstSettledMs": 1055
-  },
-  {
-    "role": "original",
-    "width": 768,
-    "geometry": 144,
-    "css": {
-      "duration": "0.65s",
-      "delay": "0.099s",
-      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
-    },
-    "sampledIntermediatePositions": 6,
-    "firstSettledMs": 1771
-  },
-  {
-    "role": "astro",
-    "width": 768,
-    "geometry": 144,
-    "css": {
-      "duration": "0.65s",
-      "delay": "0.099s",
-      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
-    },
     "sampledIntermediatePositions": 39,
-    "firstSettledMs": 845
+    "firstSettledMs": 927
+  },
+  {
+    "role": "original",
+    "width": 768,
+    "geometry": 144,
+    "css": {
+      "duration": "0.65s",
+      "delay": "0.099s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "sampledIntermediatePositions": 4,
+    "firstSettledMs": 1968
+  },
+  {
+    "role": "astro",
+    "width": 768,
+    "geometry": 144,
+    "css": {
+      "duration": "0.65s",
+      "delay": "0.099s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "sampledIntermediatePositions": 41,
+    "firstSettledMs": 915
   },
   {
     "role": "original",
@@ -56,8 +56,8 @@
       "delay": "0.099s",
       "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
     },
-    "sampledIntermediatePositions": 5,
-    "firstSettledMs": 1534
+    "sampledIntermediatePositions": 4,
+    "firstSettledMs": 2603
   },
   {
     "role": "astro",
@@ -68,7 +68,7 @@
       "delay": "0.099s",
       "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
     },
-    "sampledIntermediatePositions": 42,
-    "firstSettledMs": 953
+    "sampledIntermediatePositions": 43,
+    "firstSettledMs": 1004
   }
 ]

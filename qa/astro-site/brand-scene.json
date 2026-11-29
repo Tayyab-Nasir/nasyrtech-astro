@@ -4,7 +4,7 @@
       371,
       210
     ],
-    "keyboardTurnFractionOver16": 0.0979078
+    "keyboardTurnFractionOver16": 0.0978308
   },
   "astro": {
     "canvasSize": [
@@ -22,15 +22,10 @@
       371,
       210
     ],
-    "changedPixels": 225,
-    "pixelsOver16": 79,
-    "fractionOver16": 0.001014,
-    "meanAbsRGB": 0.0312,
-    "boundsOver16": [
-      52,
-      70,
-      341,
-      132
-    ]
+    "changedPixels": 3,
+    "pixelsOver16": 0,
+    "fractionOver16": 0.0,
+    "meanAbsRGB": 0.0001,
+    "boundsOver16": null
   }
 }
