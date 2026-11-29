@@ -1,0 +1,50 @@
+# NasyrTech
+
+> NasyrTech is a creative digital agency working in branding, web and app development, marketing, animation, games and workflow automation.
+
+## Services and pricing
+
+The pricing page lists USD prices, deliverables, billing periods and review rounds for each service. Choosing a package starts a project enquiry.
+
+- [Service directory](https://www.nasyrtech.com/services/)
+- [Package prices and deliverables](https://www.nasyrtech.com/pricing/)
+- [Branding and design](https://www.nasyrtech.com/services/branding-design/)
+- [Websites and e-commerce](https://www.nasyrtech.com/services/websites-ecommerce/)
+- [Apps and digital products](https://www.nasyrtech.com/services/apps-products/)
+- [Digital marketing and growth](https://www.nasyrtech.com/services/marketing-growth/)
+- [Animation and video](https://www.nasyrtech.com/services/animation-video/)
+- [Games and interactive experiences](https://www.nasyrtech.com/services/games-experiences/)
+- [AI and automation](https://www.nasyrtech.com/services/ai-automation/)
+- [Brand strategy and positioning packages](https://www.nasyrtech.com/services/brand-strategy/)
+- [Workflow automation and time savings calculator](https://www.nasyrtech.com/services/workflow-automation/)
+
+## Portfolio and case studies
+
+Project pages identify the delivered scope and distinguish commissioned work, the studio’s own identity and original concept studies.
+
+- [Portfolio](https://www.nasyrtech.com/portfolio/)
+- [Case study directory](https://www.nasyrtech.com/case-studies/)
+- [Canadian Design Resource Center, completed branding and website project](https://www.nasyrtech.com/case-studies/cdrc/)
+- [NasyrTech, in-house identity](https://www.nasyrtech.com/case-studies/nasyrtech/)
+- [VORA, original brand identity concept](https://www.nasyrtech.com/case-studies/vora/)
+
+## Practical guides
+
+- [Resources and project guides](https://www.nasyrtech.com/resources/)
+- [Sports club website redesign checklist](https://www.nasyrtech.com/resources/sports-club-website-redesign/)
+- [How to choose a first workflow to automate](https://www.nasyrtech.com/resources/choose-first-workflow-automation/)
+- [How to follow a website enquiry from form to owner](https://www.nasyrtech.com/resources/website-enquiry-handoff/)
+- [Editable website redesign brief, plain text](https://www.nasyrtech.com/downloads/website-redesign-brief.txt)
+
+## Studio and service areas
+
+The studio directory gives the addresses in Toronto, Sheridan, Brooklyn and Dubai. The service-area directory describes the cities NasyrTech serves.
+
+- [About NasyrTech](https://www.nasyrtech.com/about/)
+- [Studio locations and addresses](https://www.nasyrtech.com/locations/)
+- [City service areas](https://www.nasyrtech.com/service-areas/)
+- [Contact and project enquiries](https://www.nasyrtech.com/contact/)
+
+## Optional
+
+- [Complete public URL sitemap](https://www.nasyrtech.com/sitemap.xml)

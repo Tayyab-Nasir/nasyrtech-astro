@@ -443,6 +443,24 @@ assert.equal(sitemap.split('<loc>'+base+'/service-areas/</loc>').length, 2);
 assert(serviceAreaPage.includes('property="og:image" content="'+base+'/images/markets/service-areas-globe.webp"'));
 console.log(`Service areas verified: ${marketRoutes.length} city guides, reciprocal service links, city-preserving enquiries and packages, social previews and breadcrumbs.`);
 const robots = await readFile('dist/client/robots.txt', 'utf8');
+const assistantGuide = await readFile('dist/client/llms.txt', 'utf8');
+assert(assistantGuide.startsWith('# NasyrTech\n\n> '));
+const guidePaths = new Set();
+for (const line of assistantGuide.split('\n').filter(line => line.startsWith('- '))) {
+  const link = line.match(/^- \[[^\]]+\]\(([^)\s]+)\)$/);
+  assert(link, `Invalid Markdown link in llms.txt: ${line}`);
+  const url = new URL(link[1]);
+  assert.equal(url.origin, base);
+  assert.equal(url.href, base + url.pathname);
+  assert(!guidePaths.has(url.pathname), `Repeated llms.txt destination: ${url.pathname}`);
+  guidePaths.add(url.pathname);
+  if (!pageHtml.has(url.pathname)) {
+    assert(['/downloads/website-redesign-brief.txt','/sitemap.xml'].includes(url.pathname), `Unpublished llms.txt destination: ${url.pathname}`);
+    await access('dist/client' + url.pathname);
+  }
+}
+for (const path of ['/services/','/pricing/','/case-studies/','/resources/','/locations/','/service-areas/','/contact/']) assert(guidePaths.has(path));
+console.log(`llms.txt verified with ${guidePaths.size} public destinations.`);
 assert(robots.includes(`Sitemap: ${base}/sitemap.xml`));
 assert(robots.includes(`Sitemap: ${base}/services-sitemap.xml`));
 assert(robots.includes('Disallow: /api/') && robots.includes('Disallow: /assistant-inbox'));
