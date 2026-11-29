@@ -1,5 +1,7 @@
 # NasyrTech Astro delivery
 
+The November 29 [speed and search review](../qa/astro-search/README.md) covers the latest preview, its comparison with the first Astro build and the [six proposed copy edits](../handoff/editorial/search-copy-review-2026-11-29.md). The migration evidence below records the original v94 comparison.
+
 [Open the review site](http://127.0.0.1:4871/) · [Choose a branding package](http://127.0.0.1:4871/pricing/?category=branding-design#packages) · [Compare screenshots](../qa/astro-site/visuals/index.html) · [Read the performance results](../qa/astro-site/PERFORMANCE.md)
 
 All 178 canonical pages and the 404 render through Astro 6.4.6. The homepage, services and offerings, pricing, portfolio, case studies, locations, regional pages, resources, contact and legal pages share the native [site layout](../src/layouts/Site.astro). The [route templates](../src/templates/) generate readable HTML at build time. Client code enhances the pricing selector, media, maps, assistant and other individual controls. The existing Worker handles requests, forms, private inbox, analytics and D1.

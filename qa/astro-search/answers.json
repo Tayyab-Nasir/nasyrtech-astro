@@ -1,0 +1,116 @@
+{
+  "productionV94": {
+    "counts": {
+      "canonicalPages": 178,
+      "pagesWithFAQMarkup": 96,
+      "questionAnswerEntriesIncludingRepeats": 499,
+      "studioAddressNodes": 4,
+      "articlesWithDateAndPublisher": 9,
+      "pagesWithCityServiceArea": 41,
+      "serviceDetailsWithThreeNumericUSDOffers": 85
+    },
+    "caseLabels": {
+      "Concept study": 11,
+      "In-house identity": 1,
+      "Completed": 12
+    },
+    "example": {
+      "/services/brand-strategy/": {
+        "offers": [
+          [
+            "Brand strategy & positioning — Focused",
+            499,
+            "USD"
+          ],
+          [
+            "Brand strategy & positioning — Complete",
+            999,
+            "USD"
+          ],
+          [
+            "Brand strategy & positioning — Connected",
+            1799,
+            "USD"
+          ]
+        ],
+        "firstQuestion": "What does brand strategy & positioning include?"
+      }
+    }
+  },
+  "previousAstro": {
+    "counts": {
+      "canonicalPages": 178,
+      "pagesWithFAQMarkup": 96,
+      "questionAnswerEntriesIncludingRepeats": 499,
+      "studioAddressNodes": 4,
+      "articlesWithDateAndPublisher": 9,
+      "pagesWithCityServiceArea": 41,
+      "serviceDetailsWithThreeNumericUSDOffers": 85
+    },
+    "caseLabels": {
+      "Concept study": 11,
+      "In-house identity": 1,
+      "Completed": 12
+    },
+    "example": {
+      "/services/brand-strategy/": {
+        "offers": [
+          [
+            "Brand strategy & positioning — Focused",
+            499,
+            "USD"
+          ],
+          [
+            "Brand strategy & positioning — Complete",
+            999,
+            "USD"
+          ],
+          [
+            "Brand strategy & positioning — Connected",
+            1799,
+            "USD"
+          ]
+        ],
+        "firstQuestion": "What does brand strategy & positioning include?"
+      }
+    }
+  },
+  "optimizedAstro": {
+    "counts": {
+      "canonicalPages": 178,
+      "pagesWithFAQMarkup": 96,
+      "questionAnswerEntriesIncludingRepeats": 499,
+      "studioAddressNodes": 4,
+      "articlesWithDateAndPublisher": 9,
+      "pagesWithCityServiceArea": 41,
+      "serviceDetailsWithThreeNumericUSDOffers": 85
+    },
+    "caseLabels": {
+      "Concept study": 11,
+      "In-house identity": 1,
+      "Completed": 12
+    },
+    "example": {
+      "/services/brand-strategy/": {
+        "offers": [
+          [
+            "Brand strategy & positioning — Focused",
+            499,
+            "USD"
+          ],
+          [
+            "Brand strategy & positioning — Complete",
+            999,
+            "USD"
+          ],
+          [
+            "Brand strategy & positioning — Connected",
+            1799,
+            "USD"
+          ]
+        ],
+        "firstQuestion": "What does brand strategy & positioning include?"
+      }
+    }
+  }
+}

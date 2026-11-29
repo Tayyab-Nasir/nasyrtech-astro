@@ -1,0 +1,1897 @@
+{
+  "canonicalCount": 178,
+  "routes": {
+    "/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 173,
+      "formattingWhitespace": [
+        "copy",
+        "body_text",
+        "visible_copy",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/about/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 259,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/pricing/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/portfolio/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 72,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 72,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/contact/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 62,
+      "formattingWhitespace": [
+        "copy",
+        "body_text",
+        "visible_copy",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/privacy-policy/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 65,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/terms-and-conditions/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 64,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/locations/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 112,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/resources/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 58,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/resources/regional-launch-checklist/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 57,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/resources/game-hud-handoff/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 55,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/resources/gtm-engineering-sales-sequences/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 51,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/resources/website-redesign-handover/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 55,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/resources/tourism-website-redesign/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/resources/sports-club-website-redesign/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 55,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/resources/website-enquiry-handoff/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/resources/choose-first-workflow-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 54,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/resources/animated-explainer-brief/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 51,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/toronto/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 77,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/vancouver/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/austin/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/boston/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/chicago/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/dallas/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/denver/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/houston/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/los-angeles/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/miami/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/new-york/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/san-francisco/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/seattle/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/sheridan/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/washington-dc/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/london/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/dubai/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/sydney/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/montreal/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/calgary/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/ottawa/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/manchester/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/birmingham/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/edinburgh/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/melbourne/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/brisbane/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/perth/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/riyadh/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/jeddah/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/doha/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/kuwait-city/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/manama/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/muscat/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/abu-dhabi/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/singapore/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/kuala-lumpur/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/george-town/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/jakarta/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/manila/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/bangkok/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/service-areas/ho-chi-minh-city/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "body_text",
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/branding-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/websites-ecommerce/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 115,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/apps-products/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 73,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/marketing-growth/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 116,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/animation-video/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 126,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/games-experiences/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 71,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ai-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 119,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ui-ux-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 61,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/mobile-app-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 59,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/social-media-marketing/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 58,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/custom-ai-solutions/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 61,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/generative-ai-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 61,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ai-chatbots-voice-agents/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 61,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/workflow-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 64,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/animated-explainer-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 74,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/whiteboard-animation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/3d-product-animation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 80,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/animated-commercials/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/motion-graphics/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 82,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/brand-strategy/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/brand-identity/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/logo-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/brand-guidelines/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/packaging-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/print-stationery/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/brochure-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/merchandise-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/social-media-brand-assets/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/art-direction/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 66,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/website-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 89,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/landing-page-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 74,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/wordpress-webflow/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 75,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/shopify-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 71,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/walmart-store-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 68,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ebay-store-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 68,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ecommerce-product-pages/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 81,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/content-management/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 75,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/website-performance/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 68,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/technical-seo/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 68,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/store-integrations/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 68,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/product-discovery/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/interactive-prototypes/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/design-systems/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/web-app-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ios-android-apps/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/saas-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/api-integrations/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/dashboard-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/app-testing/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/flutter-app-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/seo/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 78,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/social-media-management/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/content-strategy/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 82,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/google-ads-ppc/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 73,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/paid-social/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 73,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ad-creative/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/campaign-optimization/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/email-marketing/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 83,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/cold-outreach/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/go-to-market/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 71,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/lead-generation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 69,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/conversion-optimization/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 72,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/2d-animation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 79,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/whiteboard-explainer-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/3d-explainer-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/saas-product-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 73,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/product-demo-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 74,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/promotional-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 72,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ugc-ad-creative/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ai-avatar-videos/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/social-video-ads/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 72,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/game-concepts/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/gameplay-design/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/game-ui-ux/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 71,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/game-prototypes/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/game-development/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/browser-games/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/mobile-games/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/game-testing/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/playable-brand-experiences/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/webgl-threejs/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/gamification/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 67,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ai-chatbots/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ai-voice-agents/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ai-assistants/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/business-process-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 96,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/whatsapp-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/whatsapp-bots/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 70,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/inventory-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 75,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/ecommerce-automation/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 74,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/customer-support-workflows/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 74,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/services/data-synchronization/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 77,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/vora/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/forme/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/play-shift/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 54,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/nasyrtech/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 54,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/orbit/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/pulse/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/relay/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/signal/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 54,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/lumen/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/kinetic/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/tesla-cybertruck/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 56,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/cdrc/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 56,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/fastestvpn/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 56,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/zoox/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 56,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/boddle/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 55,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/cobra-kai/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 55,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/whatsapp-workflow/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/email-outreach/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 53,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/animation-cashopera/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/animation-petlea/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/animation-philips/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/animation-quality-homes/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/animation-mediaone/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/case-studies/animation-straightsource/": {
+      "status": 200,
+      "fields": 25,
+      "differences": [],
+      "links": 52,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    },
+    "/__astro-build-probe-not-found__/": {
+      "status": 404,
+      "fields": 25,
+      "differences": [],
+      "links": 49,
+      "formattingWhitespace": [
+        "verbatim_body_text"
+      ],
+      "identicalPrintedRuns": true
+    }
+  },
+  "errors": [],
+  "matchingDocumentFields": {
+    "title": 179,
+    "meta": 179,
+    "canonical": 179,
+    "head_links": 179,
+    "jsonld": 179,
+    "headings": 179,
+    "links": 179,
+    "labels": 179,
+    "hidden_copy": 179,
+    "screen_reader_copy": 179,
+    "media": 179,
+    "crops": 179,
+    "controls": 179,
+    "targets": 179,
+    "noscript": 179,
+    "resources": 179,
+    "landmarks": 179,
+    "lang": 179,
+    "copy": 179,
+    "body_text": 179,
+    "visible_copy": 179,
+    "verbatim_body_text": 179,
+    "animated_words": 179,
+    "visible_headings": 179,
+    "credit_labels": 179
+  },
+  "verifiedMarkupChanges": {
+    "service breadcrumb": 85,
+    "responsive specialty image and preload": 10
+  },
+  "anchorTargets": 617,
+  "inheritedNonStaticFragments": [],
+  "protectedFiles": 575,
+  "httpResources": [
+    "48f61ad783d99f29ee7efa50e1f3d201.txt",
+    "archivo-license.txt",
+    "robots.txt",
+    "route-manifest.json",
+    "service-areas-sitemap.xml",
+    "services-sitemap.xml",
+    "sitemap.xml",
+    "downloads/game-hud-state-matrix.csv",
+    "downloads/game-ui-ux-screen-brief.txt",
+    "downloads/regional-launch-brief.txt",
+    "downloads/sports-club-website-one-program-test.xlsx",
+    "downloads/toronto-reconciliation-production-brief.txt",
+    "downloads/website-redesign-brief.txt",
+    "downloads/website-redesign-url-map.csv",
+    "downloads/workflow-pilot-scorecard.csv"
+  ],
+  "redirectChecksPerBuild": 398,
+  "notFoundChecksPerBuild": 9,
+  "internalLinks": 12360
+}
