@@ -221,9 +221,15 @@ class BuiltSite(unittest.TestCase):
                   '9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c']
         urls = [a['href'] for a in doc('/pricing/').attrs('link') if a.get('rel')=='stylesheet']
         common,inner=[(CLIENT/u.lstrip('/')).read_bytes() for u in urls]
+        [footer] = (CLIENT/'assets').glob('caveat-footer-*.woff2')
+        self.assertEqual(hashlib.sha256(footer.read_bytes()).hexdigest(), '02950347200f839b3b0f19a712e06423817fe5e70f6894bedf0c0099622044f8')
+        face = (f'@font-face{{font-family:Caveat Variable;font-style:normal;font-weight:400 700;font-display:swap;'
+                f'src:url(/assets/{footer.name}) format("woff2");unicode-range:U+0020,U+002E,U+0045,U+004C-004D,'
+                'U+0061,U+0063,U+0065,U+0068-0069,U+006B-0070,U+0072-0074,U+0078,U+2019}').encode()
         compact=b'.roll-rest{line-height:1.13;font-kerning:none;font-variant-ligatures:none}'
-        self.assertTrue(common.endswith(compact+b'\n'))
-        self.assertEqual([hashlib.sha256(data).hexdigest() for data in (common[:-len(compact)-1]+b'\n',inner)],expect)
+        additions = face + compact + b'\n'
+        self.assertTrue(common.endswith(additions))
+        self.assertEqual([hashlib.sha256(data).hexdigest() for data in (common.removesuffix(additions)+b'\n',inner)],expect)
 
     def test_not_found(self):
         self.assertTrue((CLIENT/'404.html').is_file(), 'Missing standalone 404.html')

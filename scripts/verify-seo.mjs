@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import { runnerImport } from "vite";
+import { parseFragment } from "parse5";
 import { checkInitialCaseCss } from "./check-initial-case-css.mjs";
 
 async function readDocument(file) {
@@ -281,6 +282,7 @@ await access('dist/client/assistant-inbox/inbox.css');
 console.log('Private inbox excluded from the sitemap and marked noindex.');
 
 // SEO identity and hierarchy regression coverage, November 2026.
+const serviceDetailPaths = new Set(routes.filter(route => ['offering','specialty'].includes(route.kind)).map(route => route.path));
 for (const [path, document] of pageHtml) {
   const schemas = [...document.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
   const org = schemas.find(item => item['@type'] === 'Organization');
@@ -296,6 +298,17 @@ for (const [path, document] of pageHtml) {
       assert(pageHtml.has(new URL(crumb.item).pathname), `${path}: existing breadcrumb route`);
     });
     assert.equal(crumbs.itemListElement.at(-1).item, base + path);
+    if (serviceDetailPaths.has(path)) {
+      const nav = document.match(/<nav\b[^>]*aria-label="Breadcrumb"[^>]*>([\s\S]*?)<\/nav>/i);
+      assert(nav, `${path}: breadcrumb navigation`);
+      const trail = parseFragment(nav[1]).childNodes.filter(node => node.tagName === 'a' ||
+        node.attrs?.some(attr => attr.name === 'aria-current' && attr.value === 'page'));
+      const expected = trail.map(node => ({
+        name: node.childNodes.map(child => child.value).join('').trim(),
+        item: base + (node.attrs.find(attr => attr.name === 'href')?.value ?? path),
+      }));
+      assert.deepEqual(crumbs.itemListElement.map(({name,item}) => ({name,item})), expected, `${path}: breadcrumb names and destinations must match the visible trail`);
+    }
   }
 }
 const placeNodes = studioPage => [...studioPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));

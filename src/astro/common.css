@@ -19,4 +19,15 @@
 @import "../brand-intro.css";
 @import "../performance.css";
 
+/* The four handwritten footer labels share these glyphs. Other characters
+   still use the original Caveat faces registered above. */
+@font-face {
+  font-family: "Caveat Variable";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./caveat-footer.woff2") format("woff2");
+  unicode-range: U+0020, U+002E, U+0045, U+004C-004D, U+0061, U+0063, U+0065, U+0068-0069, U+006B-0070, U+0072-0074, U+0078, U+2019;
+}
+
 .roll-rest { line-height:1.13; font-kerning:none; font-variant-ligatures:none; }

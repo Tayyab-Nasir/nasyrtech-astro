@@ -6,6 +6,7 @@ import json
 import re
 import os
 import sys
+from xml.etree import ElementTree
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -13,6 +14,7 @@ from urllib.parse import urljoin, urlsplit
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'handoff/evidence/astra-r2/parity'))
 from parity import extract, norm
+from representations import ld_semantics
 from native_document import animation_model, printed_runs
 
 PORTS = tuple(int(os.environ.get(key,port)) for key,port in [('REFERENCE_PORT',4873),('ASTRO_PORT',4871)])
@@ -32,10 +34,44 @@ def read(port, target, method='GET'):
         connection.close()
 
 
-def compare(reference, output):
+def search_expectations(path, kind, original_html, expected, actual):
+    """Derive the two intended markup changes from the original visible UI."""
+    if kind not in ('offering', 'specialty'):
+        return []
+    fragment = re.search(r'<nav\b[^>]*aria-label="Breadcrumb"[^>]*>.*?</nav>', original_html, re.S).group()
+    trail = [element for element in ElementTree.fromstring(fragment)
+             if element.tag == 'a' or element.get('aria-current') == 'page']
+    breadcrumb = next(node for node in expected['jsonld'] if node.get('@type') == 'BreadcrumbList')
+    breadcrumb['itemListElement'] = [
+        {'@type':'ListItem', 'position':i, 'name':''.join(element.itertext()).strip(), 'item':HOST + element.get('href', path)}
+        for i, element in enumerate(trail, 1)]
+    expected['jsonld'] = ld_semantics(expected['jsonld'])
+    changes = ['service breadcrumb']
+    for i, media in enumerate(expected['media']):
+        if media['tag'] != 'img' or not any(c.get('class') == 'specialty-cover' for c in media.get('context', [])):
+            continue
+        attrs = media['attrs']
+        original = attrs['srcset']
+        name = Path(attrs['src']).stem.removesuffix('-1440')
+        srcset = actual['media'][i]['attrs']['srcset']
+        assert srcset.startswith(original + ', '), (path, 'original image candidates')
+        extra = srcset.removeprefix(original + ', ')
+        assert re.fullmatch(r'/assets/' + re.escape(name) + r'-[\w-]+\.webp 960w', extra), (path, extra)
+        assert (ROOT/'dist/client'/extra.split()[0][1:]).is_file()
+        sizes = '(max-width: 520px) calc((100vw - 44px) * 80 / 63), (max-width: 760px) calc((100vw - 48px) * 80 / 63), (max-width: 800px) calc(100vw - 48px), (min-width: 1700px) 1564px, 92vw'
+        attrs.update(srcset=srcset, sizes=sizes)
+        preload = next(r for r in expected['resources'] if r.get('imagesrcset') == original)
+        preload.update(imagesrcset=srcset, imagesizes=sizes)
+        changes.append('responsive specialty image and preload')
+    return changes
+
+
+def compare(reference, output, search_tuning=False):
     routes = (ROOT/'tests/astro/publication-2026-11-28.txt').read_text().splitlines()
     report = {'canonicalCount':len(routes), 'routes':{}, 'errors':[]}
     passed, issues = Counter(), report['errors']
+    changes = Counter()
+    kinds = {r['path']:r['kind'] for r in json.loads((reference/'route-manifest.json').read_bytes())}
     refs, targets = set(), {}
     for path in routes + ['/__astro-build-probe-not-found__/']:
         status = 200 if path in routes else 404
@@ -43,6 +79,8 @@ def compare(reference, output):
         if any(row[0] != status for row in docs): issues.append([path,'HTTP status'])
         old,new = [animation_model(doc[2].decode('utf-8')) for doc in docs]
         a,b = extract(old),extract(new)
+        intentional = search_expectations(path, kinds.get(path), old, a, b) if search_tuning else []
+        changes.update(intentional)
         # Astro and JSX indent at different element boundaries. Preserve complete
         # headings, links, form labels and the actual words inside each text run.
         same_runs = printed_runs(old)==printed_runs(new)
@@ -65,6 +103,9 @@ def compare(reference, output):
             u = urlsplit(urljoin(HOST + path, link['attrs']['href']))
             if u.netloc == 'www.nasyrtech.com': refs.add((u.path,u.fragment))
     report['matchingDocumentFields'] = dict(passed)
+    if search_tuning:
+        assert changes == {'service breadcrumb':85, 'responsive specialty image and preload':10}, changes
+        report['verifiedMarkupChanges'] = dict(changes)
     report['anchorTargets'] = sum(bool(f) for p,f in refs)
     report['inheritedNonStaticFragments'] = sorted(f'{p}#{f}' for p,f in refs if f and p in targets and f not in targets[p])
     # Compare all original public files except generated document and JS/CSS entrypoints.
@@ -114,5 +155,6 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('reference', type=Path, help='Verified original dist/client directory')
     p.add_argument('--output', type=Path, default=ROOT / '.astro-evidence/routes.json')
+    p.add_argument('--search-tuning', action='store_true', help='Check the reviewed service breadcrumbs and responsive specialty covers')
     options = p.parse_args()
-    compare(options.reference, options.output)
+    compare(options.reference, options.output, options.search_tuning)

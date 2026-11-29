@@ -1,7 +1,7 @@
 // Build-only publication model. Astro owns writing the documents; no old dist,
 // Vite page template, fetch, git history or rebuild timestamp is an input.
 import { services } from '../src/content.ts';
-import { pages, origin } from '../src/routes.ts';
+import { pages, origin, servicePath } from '../src/routes.ts';
 import { offerings, offeringLink } from '../src/service-offerings.ts';
 import { plansFor } from '../src/pricing-data.ts';
 import { specialties } from '../src/showcase-content.ts';
@@ -84,13 +84,18 @@ export function headFor(page) {
   const { hasOfferCatalog, ...organizationIdentity } = organization;
   const additional = page.kind === "home" ? [website] : page.kind === "not-found" ? [] : [organizationIdentity];
   if (page.kind !== "home" && page.kind !== "not-found") {
-    const crumbs = [{name: "Home", path: "/"}];
+    const detail = page.kind === 'specialty' ? specialties[page.index] : page.kind === 'offering' ? offerings[page.index] : undefined;
+    const crumbs = page.kind === 'specialty' ? [] : [{name: "Home", path: "/"}];
     if (page.path.startsWith("/services/") && page.path !== "/services/") crumbs.push({name: "Services", path: "/services/"});
+    if (detail) {
+      const family = services[detail.parent];
+      crumbs.push({name: family.title, path: servicePath(family.id)});
+    }
     if (page.kind === "case") crumbs.push({name: "Case studies", path: "/case-studies/"});
     if (page.kind === "resource-article") crumbs.push({name: "Resources", path: "/resources/"});
     if (market) crumbs.push({name: 'Service areas', path: '/service-areas/'});
     const directoryNames = {locations: "Locations", "service-areas": "Service areas"};
-    const name = market?.city ?? directoryNames[page.kind] ?? page.title.split(" | ")[0];
+    const name = detail?.title ?? market?.city ?? directoryNames[page.kind] ?? page.title.split(" | ")[0];
     crumbs.push({name, path: page.path});
     additional.push({"@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((crumb, index) => ({"@type": "ListItem", position: index + 1, name: crumb.name, item: origin + crumb.path}))});
   }

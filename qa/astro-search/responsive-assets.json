@@ -1,0 +1,406 @@
+[
+  {
+    "width": 390,
+    "deviceScale": 2,
+    "before": {
+      "image": "/images/generated/relay-1440.webp",
+      "imageBytes": 226316,
+      "pixels": [
+        1440,
+        810
+      ],
+      "box": {
+        "x": 22,
+        "y": 557.015625,
+        "width": 346,
+        "height": 247.140625
+      },
+      "font": "/assets/caveat-latin-wght-normal-C1hSzPvX.woff2",
+      "fontBytes": 74932,
+      "glyphs": [
+        {
+          "text": "Let’s make it happen.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 187,
+          "digest": "983564dfb42f71656b9d746c4fca26295743d1d5e900135d1c5997424eb1cfd1"
+        },
+        {
+          "text": "Let’s connect.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 108,
+          "digest": "747305d79f1c70384ce457979f8be594393523ab317563861759ae4258920133"
+        },
+        {
+          "text": "Explore",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 60,
+          "digest": "74d77890dbca5365265005dc61379fde30acc31401775536a85b2506e5cca680"
+        },
+        {
+          "text": "Make a connection",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 158,
+          "digest": "89b027b3f758f252c225e4745b511c7cc65a6aae1d22419c789f9f62f29a97e6"
+        },
+        {
+          "text": "Q",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 13,
+          "digest": "906c25e7fccc977bc8ea317dce715d52b4286d09ae7b91c1c309a6b8ad1ca4b6"
+        }
+      ]
+    },
+    "after": {
+      "image": "/assets/relay-C5bmLuxz_1qmp89.webp",
+      "imageBytes": 133202,
+      "pixels": [
+        960,
+        540
+      ],
+      "box": {
+        "x": 22,
+        "y": 557.015625,
+        "width": 346,
+        "height": 247.140625
+      },
+      "font": "/assets/caveat-footer-GIporRkh.woff2",
+      "fontBytes": 15496,
+      "glyphs": [
+        {
+          "text": "Let’s make it happen.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 187,
+          "digest": "983564dfb42f71656b9d746c4fca26295743d1d5e900135d1c5997424eb1cfd1"
+        },
+        {
+          "text": "Let’s connect.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 108,
+          "digest": "747305d79f1c70384ce457979f8be594393523ab317563861759ae4258920133"
+        },
+        {
+          "text": "Explore",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 60,
+          "digest": "74d77890dbca5365265005dc61379fde30acc31401775536a85b2506e5cca680"
+        },
+        {
+          "text": "Make a connection",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 158,
+          "digest": "89b027b3f758f252c225e4745b511c7cc65a6aae1d22419c789f9f62f29a97e6"
+        },
+        {
+          "text": "Q",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 13,
+          "digest": "906c25e7fccc977bc8ea317dce715d52b4286d09ae7b91c1c309a6b8ad1ca4b6"
+        }
+      ]
+    },
+    "meanAbsoluteChannelDifference": 4.055103642240041
+  },
+  {
+    "width": 412,
+    "deviceScale": 1.75,
+    "before": {
+      "image": "/images/generated/relay-1440.webp",
+      "imageBytes": 226316,
+      "pixels": [
+        1440,
+        810
+      ],
+      "box": {
+        "x": 22,
+        "y": 483.9375,
+        "width": 368,
+        "height": 262.84375
+      },
+      "font": "/assets/caveat-latin-wght-normal-C1hSzPvX.woff2",
+      "fontBytes": 74932,
+      "glyphs": [
+        {
+          "text": "Let’s make it happen.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 187,
+          "digest": "983564dfb42f71656b9d746c4fca26295743d1d5e900135d1c5997424eb1cfd1"
+        },
+        {
+          "text": "Let’s connect.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 108,
+          "digest": "747305d79f1c70384ce457979f8be594393523ab317563861759ae4258920133"
+        },
+        {
+          "text": "Explore",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 60,
+          "digest": "74d77890dbca5365265005dc61379fde30acc31401775536a85b2506e5cca680"
+        },
+        {
+          "text": "Make a connection",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 158,
+          "digest": "89b027b3f758f252c225e4745b511c7cc65a6aae1d22419c789f9f62f29a97e6"
+        },
+        {
+          "text": "Q",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 13,
+          "digest": "906c25e7fccc977bc8ea317dce715d52b4286d09ae7b91c1c309a6b8ad1ca4b6"
+        }
+      ]
+    },
+    "after": {
+      "image": "/assets/relay-C5bmLuxz_1qmp89.webp",
+      "imageBytes": 133202,
+      "pixels": [
+        960,
+        540
+      ],
+      "box": {
+        "x": 22,
+        "y": 483.9375,
+        "width": 368,
+        "height": 262.84375
+      },
+      "font": "/assets/caveat-footer-GIporRkh.woff2",
+      "fontBytes": 15496,
+      "glyphs": [
+        {
+          "text": "Let’s make it happen.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 187,
+          "digest": "983564dfb42f71656b9d746c4fca26295743d1d5e900135d1c5997424eb1cfd1"
+        },
+        {
+          "text": "Let’s connect.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 108,
+          "digest": "747305d79f1c70384ce457979f8be594393523ab317563861759ae4258920133"
+        },
+        {
+          "text": "Explore",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 60,
+          "digest": "74d77890dbca5365265005dc61379fde30acc31401775536a85b2506e5cca680"
+        },
+        {
+          "text": "Make a connection",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 158,
+          "digest": "89b027b3f758f252c225e4745b511c7cc65a6aae1d22419c789f9f62f29a97e6"
+        },
+        {
+          "text": "Q",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 13,
+          "digest": "906c25e7fccc977bc8ea317dce715d52b4286d09ae7b91c1c309a6b8ad1ca4b6"
+        }
+      ]
+    },
+    "meanAbsoluteChannelDifference": 4.097208498023716
+  },
+  {
+    "width": 768,
+    "deviceScale": 2,
+    "before": {
+      "image": "/images/generated/relay-2560.webp",
+      "imageBytes": 503348,
+      "pixels": [
+        2560,
+        1440
+      ],
+      "box": {
+        "x": 24,
+        "y": 507.265625,
+        "width": 720,
+        "height": 351.21875
+      },
+      "font": "/assets/caveat-latin-wght-normal-C1hSzPvX.woff2",
+      "fontBytes": 74932,
+      "glyphs": [
+        {
+          "text": "Let’s make it happen.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 187,
+          "digest": "983564dfb42f71656b9d746c4fca26295743d1d5e900135d1c5997424eb1cfd1"
+        },
+        {
+          "text": "Let’s connect.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 108,
+          "digest": "747305d79f1c70384ce457979f8be594393523ab317563861759ae4258920133"
+        },
+        {
+          "text": "Explore",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 67,
+          "digest": "3e8d2b8ba52b27fc1a509648463b51061de0b78146c1ce0cfcbe2133dcf016fd"
+        },
+        {
+          "text": "Make a connection",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 176,
+          "digest": "c4c96e6787d5ba14c8ea44c460bf9c2e83ff42435c10e6c35f7c72dbd0544d32"
+        },
+        {
+          "text": "Q",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 13,
+          "digest": "906c25e7fccc977bc8ea317dce715d52b4286d09ae7b91c1c309a6b8ad1ca4b6"
+        }
+      ]
+    },
+    "after": {
+      "image": "/images/generated/relay-1440.webp",
+      "imageBytes": 226316,
+      "pixels": [
+        1440,
+        810
+      ],
+      "box": {
+        "x": 24,
+        "y": 507.265625,
+        "width": 720,
+        "height": 351.21875
+      },
+      "font": "/assets/caveat-footer-GIporRkh.woff2",
+      "fontBytes": 15496,
+      "glyphs": [
+        {
+          "text": "Let’s make it happen.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 187,
+          "digest": "983564dfb42f71656b9d746c4fca26295743d1d5e900135d1c5997424eb1cfd1"
+        },
+        {
+          "text": "Let’s connect.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 108,
+          "digest": "747305d79f1c70384ce457979f8be594393523ab317563861759ae4258920133"
+        },
+        {
+          "text": "Explore",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 67,
+          "digest": "3e8d2b8ba52b27fc1a509648463b51061de0b78146c1ce0cfcbe2133dcf016fd"
+        },
+        {
+          "text": "Make a connection",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 176,
+          "digest": "c4c96e6787d5ba14c8ea44c460bf9c2e83ff42435c10e6c35f7c72dbd0544d32"
+        },
+        {
+          "text": "Q",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 13,
+          "digest": "906c25e7fccc977bc8ea317dce715d52b4286d09ae7b91c1c309a6b8ad1ca4b6"
+        }
+      ]
+    },
+    "meanAbsoluteChannelDifference": 4.067429503367003
+  },
+  {
+    "width": 1440,
+    "deviceScale": 1,
+    "before": {
+      "image": "/images/generated/relay-1440.webp",
+      "imageBytes": 226316,
+      "pixels": [
+        1440,
+        810
+      ],
+      "box": {
+        "x": 57.59375,
+        "y": 579.265625,
+        "width": 1324.8125,
+        "height": 646.25
+      },
+      "font": "/assets/caveat-latin-wght-normal-C1hSzPvX.woff2",
+      "fontBytes": 74932,
+      "glyphs": [
+        {
+          "text": "Let’s make it happen.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 187,
+          "digest": "983564dfb42f71656b9d746c4fca26295743d1d5e900135d1c5997424eb1cfd1"
+        },
+        {
+          "text": "Let’s connect.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 108,
+          "digest": "747305d79f1c70384ce457979f8be594393523ab317563861759ae4258920133"
+        },
+        {
+          "text": "Explore",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 67,
+          "digest": "3e8d2b8ba52b27fc1a509648463b51061de0b78146c1ce0cfcbe2133dcf016fd"
+        },
+        {
+          "text": "Make a connection",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 176,
+          "digest": "c4c96e6787d5ba14c8ea44c460bf9c2e83ff42435c10e6c35f7c72dbd0544d32"
+        },
+        {
+          "text": "Q",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 13,
+          "digest": "906c25e7fccc977bc8ea317dce715d52b4286d09ae7b91c1c309a6b8ad1ca4b6"
+        }
+      ]
+    },
+    "after": {
+      "image": "/images/generated/relay-1440.webp",
+      "imageBytes": 226316,
+      "pixels": [
+        1440,
+        810
+      ],
+      "box": {
+        "x": 57.59375,
+        "y": 579.265625,
+        "width": 1324.8125,
+        "height": 646.25
+      },
+      "font": "/assets/caveat-footer-GIporRkh.woff2",
+      "fontBytes": 15496,
+      "glyphs": [
+        {
+          "text": "Let’s make it happen.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 187,
+          "digest": "983564dfb42f71656b9d746c4fca26295743d1d5e900135d1c5997424eb1cfd1"
+        },
+        {
+          "text": "Let’s connect.",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 108,
+          "digest": "747305d79f1c70384ce457979f8be594393523ab317563861759ae4258920133"
+        },
+        {
+          "text": "Explore",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 67,
+          "digest": "3e8d2b8ba52b27fc1a509648463b51061de0b78146c1ce0cfcbe2133dcf016fd"
+        },
+        {
+          "text": "Make a connection",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 176,
+          "digest": "c4c96e6787d5ba14c8ea44c460bf9c2e83ff42435c10e6c35f7c72dbd0544d32"
+        },
+        {
+          "text": "Q",
+          "face": "\"Caveat Variable\", cursive",
+          "width": 13,
+          "digest": "906c25e7fccc977bc8ea317dce715d52b4286d09ae7b91c1c309a6b8ad1ca4b6"
+        }
+      ]
+    },
+    "meanAbsoluteChannelDifference": 0.0
+  }
+]

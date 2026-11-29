@@ -7,7 +7,7 @@ import { join } from 'node:path';
 const unix = new Set([
   'downloads/game-ui-ux-screen-brief.txt','downloads/toronto-reconciliation-production-brief.txt',
   'downloads/website-redesign-brief.txt','downloads/website-redesign-url-map.csv',
-  'videos/game-ui-ux-footbridge.vtt','videos/toronto-reconciliation.vtt',
+  'videos/game-ui-ux-footbridge.vtt','videos/toronto-reconciliation.vtt','licenses/caveat-ofl.txt',
 ]);
 const dos = new Set([
   '_headers','archivo-license.txt','downloads/regional-launch-brief.txt','licenses/vengeance-ui.txt','robots.txt',
