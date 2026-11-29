@@ -1,0 +1,1479 @@
+{
+  "blockedExternalBrowser": [],
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "path": "/about/",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "sourcePath": "/api/assistant/slots",
+      "case": "offline-booking"
+    },
+    {
+      "path": "/about/",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "sourcePath": "/api/assistant/book",
+      "case": "offline-booking"
+    },
+    {
+      "path": "/about/",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "sourcePath": "/api/assistant/booking-status",
+      "case": "offline-booking"
+    }
+  ],
+  "cases": [
+    {
+      "case": "intro-motion",
+      "testId": "ASTRA-R2-02-651f7761",
+      "status": "pass",
+      "detail": "Fresh, reload, replay, focus loop, escape, remembered pause.",
+      "seconds": 4.84
+    },
+    {
+      "case": "mobile-seven-panels",
+      "testId": "ASTRA-R2-03-651f7761",
+      "status": "pass",
+      "detail": {
+        "branding-design": [
+          "/services/branding-design/",
+          "/pricing/?category=branding-design#packages",
+          "/contact/?service=branding-design#project-brief"
+        ],
+        "websites-ecommerce": [
+          "/services/websites-ecommerce/",
+          "/pricing/?category=websites-ecommerce#packages",
+          "/contact/?service=websites-ecommerce#project-brief"
+        ],
+        "apps-products": [
+          "/services/apps-products/",
+          "/pricing/?category=apps-products#packages",
+          "/contact/?service=apps-products#project-brief"
+        ],
+        "marketing-growth": [
+          "/services/marketing-growth/",
+          "/pricing/?category=marketing-growth#packages",
+          "/contact/?service=marketing-growth#project-brief"
+        ],
+        "animation-video": [
+          "/services/animation-video/",
+          "/pricing/?category=animation-video#packages",
+          "/contact/?service=animation-video#project-brief"
+        ],
+        "games-experiences": [
+          "/services/games-experiences/",
+          "/pricing/?category=games-experiences#packages",
+          "/contact/?service=games-experiences#project-brief"
+        ],
+        "ai-automation": [
+          "/services/ai-automation/",
+          "/pricing/?category=ai-automation#packages",
+          "/contact/?service=ai-automation#project-brief"
+        ]
+      },
+      "seconds": 1.39
+    },
+    {
+      "case": "desktop-sticky",
+      "testId": "ASTRA-R2-04-651f7761",
+      "status": "pass",
+      "detail": {
+        "viewport": "1280x800",
+        "samples": 14,
+        "actionBottomMax": 772.19,
+        "directRail": {
+          "active": "apps-products",
+          "actualY": 3845,
+          "targetY": 3845.049107142857,
+          "focused": true
+        },
+        "breakpoints": [
+          {
+            "width": 999,
+            "height": 800,
+            "enabled": false,
+            "position": "static"
+          },
+          {
+            "width": 1000,
+            "height": 649,
+            "enabled": false,
+            "position": "static"
+          },
+          {
+            "width": 1000,
+            "height": 650,
+            "enabled": true,
+            "position": "sticky"
+          }
+        ],
+        "details": "sticky-geometry.json"
+      },
+      "seconds": 9.06
+    },
+    {
+      "case": "keyboard-reduced",
+      "testId": "ASTRA-R2-05-651f7761",
+      "status": "pass",
+      "detail": {
+        "skipHash": "#main",
+        "activeOnSkip": "",
+        "firstMainTab": "<a class=\"location-inline\" href=\"/locations/\">addresses in Toronto, Sheridan, Brooklyn and Dubai</a>",
+        "desktopReduce": "off; unpinned; intro expired automatically"
+      },
+      "seconds": 1.41
+    },
+    {
+      "case": "menu-focus-disclosures",
+      "testId": "ASTRA-R2-06-651f7761",
+      "status": "pass",
+      "detail": "Native modal, close focus, navigation, URL fragments, keyboard disclosures.",
+      "seconds": 1.97
+    },
+    {
+      "case": "pricing-keyboard",
+      "testId": "ASTRA-R2-07-651f7761",
+      "status": "pass",
+      "detail": [
+        "brand-strategy",
+        "website-design",
+        "product-discovery",
+        "seo",
+        "2d-animation",
+        "game-concepts",
+        "custom-ai-solutions"
+      ],
+      "seconds": 0.95
+    },
+    {
+      "case": "catalog-portfolio-filters",
+      "testId": "ASTRA-R2-08-651f7761",
+      "status": "pass",
+      "detail": {
+        "offerings": 85,
+        "whatsapp": 2,
+        "animation": 14,
+        "portfolioAll": 24,
+        "motionCards": 10
+      },
+      "seconds": 1.11
+    },
+    {
+      "case": "case-media",
+      "testId": "ASTRA-R2-09-651f7761",
+      "status": "pass",
+      "detail": "Local walkthrough decoded; closed. HD advanced, paused and 4K selected. No live-site/Vimeo load.",
+      "seconds": 1.19
+    },
+    {
+      "case": "maps",
+      "testId": "ASTRA-R2-10-651f7761",
+      "status": "pass",
+      "detail": {
+        "globeArrowChangedGeometry": true,
+        "flatMapPin": true,
+        "address": "brooklyn",
+        "market": "dubai"
+      },
+      "seconds": 1.84
+    },
+    {
+      "case": "worksheet",
+      "testId": "ASTRA-R2-11-651f7761",
+      "status": "pass",
+      "detail": {
+        "download": "nasyrtech-workflow-worksheet.txt",
+        "source": "linkedin",
+        "worksheet": "f5bf0782-976f-42c1-aa46-e1e317a6a161",
+        "noSubmit": true
+      },
+      "seconds": 1.36
+    },
+    {
+      "case": "assistant",
+      "testId": "ASTRA-R2-12-651f7761",
+      "status": "pass",
+      "detail": "Real offline guide chat \u2192 form \u2192 back \u2192 Escape, focus returned; never submitted or booked.",
+      "seconds": 1.59
+    },
+    {
+      "case": "consent",
+      "testId": "ASTRA-R2-13-651f7761",
+      "status": "pass",
+      "detail": {
+        "offPersists": true,
+        "optInStatus": 204,
+        "globalPrivacyControl": "no counts",
+        "doNotTrack": "no counts"
+      },
+      "seconds": 2.55
+    },
+    {
+      "case": "offline-booking",
+      "testId": "ASTRA-R2-14-651f7761",
+      "status": "pass",
+      "detail": {
+        "capabilities": {
+          "leadCapture": true,
+          "calendarConnected": false,
+          "emailConnected": false,
+          "aiAvailable": false,
+          "schedulingSpecialists": []
+        },
+        "probes": [
+          {
+            "route": "slots",
+            "status": 503,
+            "error": "calendar_unavailable"
+          },
+          {
+            "route": "book",
+            "status": 503,
+            "error": "calendar_unavailable"
+          },
+          {
+            "route": "booking-status",
+            "status": 503,
+            "error": "calendar_unavailable"
+          }
+        ],
+        "UI": "manual preference only; no submission, no Book control"
+      },
+      "seconds": 1.11
+    },
+    {
+      "case": "first native quotes",
+      "status": "pass",
+      "detail": [
+        {
+          "package": "Focused",
+          "link": "/contact/?service=branding-design&offering=brand-strategy&package=Focused#project-brief",
+          "nativeFocusSurvived": true
+        },
+        {
+          "package": "Complete",
+          "link": "/contact/?service=websites-ecommerce&offering=website-design&package=Complete&market=toronto#project-brief",
+          "nativeFocusSurvived": true
+        }
+      ]
+    },
+    {
+      "case": "first worksheet documents",
+      "status": "pass",
+      "detail": [
+        {
+          "gesture": "Control+click",
+          "firstDocument": 200,
+          "sha256": "71a250aeb4565383aace83706261a8351deb5604028cf283a9ef61286de6b818",
+          "navigationReceipt": "c54c2017-6b2e-4b72-b25d-5d0b25dc826f",
+          "bytes": 77180,
+          "draftPreserved": true
+        },
+        {
+          "gesture": "middle-click",
+          "firstDocument": 200,
+          "sha256": "71a250aeb4565383aace83706261a8351deb5604028cf283a9ef61286de6b818",
+          "navigationReceipt": "a7d64596-9616-45fc-a38e-befba07739d5",
+          "bytes": 77180,
+          "draftPreserved": true
+        }
+      ]
+    },
+    {
+      "case": "orbit entry and keyboard",
+      "status": "pass",
+      "detail": [
+        {
+          "port": 4873,
+          "width": 390,
+          "ringClockAdvances": [
+            758,
+            758,
+            758
+          ],
+          "keyboardReselect": true
+        },
+        {
+          "port": 53250,
+          "width": 390,
+          "ringClockAdvances": [
+            708,
+            708,
+            708
+          ],
+          "keyboardReselect": true
+        },
+        {
+          "port": 4873,
+          "width": 768,
+          "ringClockAdvances": [
+            833,
+            833,
+            833
+          ],
+          "keyboardReselect": true
+        },
+        {
+          "port": 53250,
+          "width": 768,
+          "ringClockAdvances": [
+            692,
+            692,
+            692
+          ],
+          "keyboardReselect": true
+        },
+        {
+          "port": 4873,
+          "width": 1440,
+          "ringClockAdvances": [
+            800,
+            800,
+            800
+          ],
+          "keyboardReselect": true
+        },
+        {
+          "port": 53250,
+          "width": 1440,
+          "ringClockAdvances": [
+            692,
+            692,
+            692
+          ],
+          "keyboardReselect": true
+        }
+      ]
+    },
+    {
+      "case": "home paint and pointer",
+      "status": "pass",
+      "detail": [
+        {
+          "port": 4873,
+          "retainedCaption": true,
+          "keyboardMotion": true,
+          "hoverWordRoll": true,
+          "cursorActiveOnLink": true,
+          "magnetTransforms": [
+            "matrix(1, 0, 0, 1, -9.06598, -3.9301)",
+            "matrix(1, 0, 0, 1, -5.19179, -2.29774)"
+          ]
+        },
+        {
+          "port": 53250,
+          "retainedCaption": true,
+          "keyboardMotion": true,
+          "hoverWordRoll": true,
+          "cursorActiveOnLink": true,
+          "magnetTransforms": [
+            "matrix(1.03994, 0, 0, 1.03994, 0, -3.99444)",
+            "matrix(1.04, 0, 0, 1.04, 0, -4)"
+          ]
+        }
+      ]
+    }
+  ],
+  "stickyEvidence": {
+    "entry": "real keyboard skip; wrapper no longer inert",
+    "panels": [
+      {
+        "expected": "branding-design",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 3204,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "branding-design",
+            "live": "01 / 07 \u00b7 Branding & design",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "true",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/branding-design/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=branding-design#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=branding-design#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 3203.91,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 3324,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "branding-design",
+            "live": "01 / 07 \u00b7 Branding & design",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "true",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/branding-design/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=branding-design#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=branding-design#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 3323.91,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      },
+      {
+        "expected": "websites-ecommerce",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 3547,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 771.875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "websites-ecommerce",
+            "live": "02 / 07 \u00b7 Websites & e-commerce",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "true",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/websites-ecommerce/",
+                "x": 468.0625,
+                "y": 733.875,
+                "right": 587.0625,
+                "bottom": 771.875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=websites-ecommerce#packages",
+                "x": 611.0625,
+                "y": 733.875,
+                "right": 752.0625,
+                "bottom": 771.875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=websites-ecommerce#project-brief",
+                "x": 776.0625,
+                "y": 733.875,
+                "right": 884.0625,
+                "bottom": 771.875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 3546.76,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 3667,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 771.875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "websites-ecommerce",
+            "live": "02 / 07 \u00b7 Websites & e-commerce",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "true",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/websites-ecommerce/",
+                "x": 468.0625,
+                "y": 733.875,
+                "right": 587.0625,
+                "bottom": 771.875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=websites-ecommerce#packages",
+                "x": 611.0625,
+                "y": 733.875,
+                "right": 752.0625,
+                "bottom": 771.875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=websites-ecommerce#project-brief",
+                "x": 776.0625,
+                "y": 733.875,
+                "right": 884.0625,
+                "bottom": 771.875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 3666.76,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      },
+      {
+        "expected": "apps-products",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 3890,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "apps-products",
+            "live": "03 / 07 \u00b7 Web & mobile apps",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "true",
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/apps-products/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=apps-products#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=apps-products#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 3889.62,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 4010,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "apps-products",
+            "live": "03 / 07 \u00b7 Web & mobile apps",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "true",
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/apps-products/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=apps-products#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=apps-products#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 4009.62,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      },
+      {
+        "expected": "marketing-growth",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 4232,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "marketing-growth",
+            "live": "04 / 07 \u00b7 Digital marketing",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/marketing-growth/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=marketing-growth#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=marketing-growth#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 4232.48,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 4352,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "marketing-growth",
+            "live": "04 / 07 \u00b7 Digital marketing",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/marketing-growth/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=marketing-growth#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=marketing-growth#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 4352.48,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      },
+      {
+        "expected": "animation-video",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 4575,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "animation-video",
+            "live": "05 / 07 \u00b7 Animation & video",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "false",
+              "true",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/animation-video/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=animation-video#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=animation-video#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 4575.33,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 4695,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "animation-video",
+            "live": "05 / 07 \u00b7 Animation & video",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "false",
+              "true",
+              "false",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/animation-video/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=animation-video#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=animation-video#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 4695.33,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      },
+      {
+        "expected": "games-experiences",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 4918,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "games-experiences",
+            "live": "06 / 07 \u00b7 Games & experiences",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/games-experiences/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=games-experiences#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=games-experiences#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 4918.19,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 5038,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "games-experiences",
+            "live": "06 / 07 \u00b7 Games & experiences",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            "actions": [
+              {
+                "href": "/services/games-experiences/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=games-experiences#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=games-experiences#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 5038.19,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      },
+      {
+        "expected": "ai-automation",
+        "samples": [
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 5261,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "ai-automation",
+            "live": "07 / 07 \u00b7 AI & automation",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "actions": [
+              {
+                "href": "/services/ai-automation/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=ai-automation#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=ai-automation#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 5261.05,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          },
+          {
+            "viewport": [
+              1280,
+              800
+            ],
+            "y": 5381,
+            "height": 3200,
+            "stickyTop": 16,
+            "stickyBottom": 772.1875,
+            "cssTop": 16,
+            "position": "sticky",
+            "active": "ai-automation",
+            "live": "07 / 07 \u00b7 AI & automation",
+            "oneCopy": 1,
+            "oneBody": 1,
+            "expanded": [
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "actions": [
+              {
+                "href": "/services/ai-automation/",
+                "x": 468.0625,
+                "y": 734.1875,
+                "right": 587.0625,
+                "bottom": 772.1875,
+                "w": 119,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/pricing/?category=ai-automation#packages",
+                "x": 611.0625,
+                "y": 734.1875,
+                "right": 752.0625,
+                "bottom": 772.1875,
+                "w": 141,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              },
+              {
+                "href": "/contact/?service=ai-automation#project-brief",
+                "x": 776.0625,
+                "y": 734.1875,
+                "right": 884.0625,
+                "bottom": 772.1875,
+                "w": 108,
+                "h": 38,
+                "hit": true,
+                "hitTag": "A",
+                "hitClass": "text-link"
+              }
+            ],
+            "targetY": 5381.05,
+            "checks": {
+              "physicalScroll": true,
+              "pinned": true,
+              "selected": true,
+              "singleActive": true,
+              "liveStatus": true,
+              "threeCTA": true,
+              "insideViewport": true,
+              "unobscuredCenters": true
+            }
+          }
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "width": 999,
+        "height": 800,
+        "enabled": false,
+        "position": "static"
+      },
+      {
+        "width": 1000,
+        "height": 649,
+        "enabled": false,
+        "position": "static"
+      },
+      {
+        "width": 1000,
+        "height": 650,
+        "enabled": true,
+        "position": "sticky"
+      }
+    ],
+    "directRail": {
+      "active": "apps-products",
+      "actualY": 3845,
+      "targetY": 3845.049107142857,
+      "focused": true
+    },
+    "discrepancies": []
+  }
+}

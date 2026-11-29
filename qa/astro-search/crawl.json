@@ -1,0 +1,1634 @@
+{
+  "javascript": false,
+  "canonicalPages": 178,
+  "agentsAllowedByPublishedRobots": [
+    "Googlebot",
+    "bingbot",
+    "OAI-SearchBot",
+    "GPTBot",
+    "PerplexityBot"
+  ],
+  "privateRoutesExcluded": true,
+  "threeSitemaps": [
+    "https://www.nasyrtech.com/sitemap.xml",
+    "https://www.nasyrtech.com/service-areas-sitemap.xml",
+    "https://www.nasyrtech.com/services-sitemap.xml"
+  ],
+  "distinctTitles": 178,
+  "distinctDescriptions": 178,
+  "repeatedH1s": {
+    "Interactive prototypes.": [
+      "/services/interactive-prototypes/",
+      "/services/game-prototypes/"
+    ]
+  },
+  "visibleLinkDepths": {
+    "0": 1,
+    "1": 103,
+    "2": 74
+  },
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "NasyrTech | Branding, Web Development & AI Automation",
+      "description": "NasyrTech connects branding, website and app development, animation, digital marketing and AI automation. Explore our services and plan your next project.",
+      "h1": "Big ideas. Built to matter, inspire, connect and perform.",
+      "mainLinks": 126,
+      "clickDepth": 0
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "title": "About NasyrTech | A Creative & Technology Studio",
+      "description": "Meet NasyrTech: a creative digital agency connecting brand design, development, motion, marketing and AI. Discover our approach to thoughtful digital work.",
+      "h1": "Independent minds. Shared ambition.",
+      "mainLinks": 6,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/",
+      "status": 200,
+      "title": "Design, Development & AI Services | NasyrTech",
+      "description": "Explore NasyrTech services: branding, websites, e-commerce, apps, digital marketing, animation, games and AI automation. Find the right direction for your project.",
+      "h1": "Big picture. Every little detail.",
+      "mainLinks": 212,
+      "clickDepth": 1
+    },
+    {
+      "path": "/pricing/",
+      "status": 200,
+      "title": "Service Pricing & Packages | NasyrTech",
+      "description": "Compare USD prices and package inclusions for branding, websites, apps, SEO, social media, animation, games and AI automation. One-time projects and monthly plans.",
+      "h1": "The right scope. A clear price.",
+      "mainLinks": 6,
+      "clickDepth": 1
+    },
+    {
+      "path": "/portfolio/",
+      "status": 200,
+      "title": "Web, Apps, Games & Animation Portfolio | NasyrTech",
+      "description": "Explore NasyrTech work: Cybertruck 3D, CDRC, FastestVPN, Zoox, Boddle, Cobra Kai and published animation films, alongside original AI workflow concepts.",
+      "h1": "Ideas in action. Possibilities on show.",
+      "mainLinks": 25,
+      "clickDepth": 1
+    },
+    {
+      "path": "/case-studies/",
+      "status": 200,
+      "title": "Digital, AI & Animation Case Studies | NasyrTech",
+      "description": "See website walkthroughs, mobile app visuals, game projects and animation work. Explore NasyrTech project contributions and original AI automation concepts.",
+      "h1": "Behind the work. Inside the thinking.",
+      "mainLinks": 25,
+      "clickDepth": 1
+    },
+    {
+      "path": "/contact/",
+      "status": 200,
+      "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+      "description": "Contact NasyrTech for project enquiries. Find our U.S., Canadian and GCC headquarters and all listed addresses in Toronto, Sheridan, Brooklyn and Dubai.",
+      "h1": "Have a good idea? Let’s make it great.",
+      "mainLinks": 15,
+      "clickDepth": 1
+    },
+    {
+      "path": "/privacy-policy/",
+      "status": 200,
+      "title": "Privacy Policy | NasyrTech",
+      "description": "Learn how NasyrTech handles enquiries, assistant conversations, cookies and personal information, and how to contact us with privacy requests.",
+      "h1": "Privacy Policy.",
+      "mainLinks": 18,
+      "clickDepth": 1
+    },
+    {
+      "path": "/terms-and-conditions/",
+      "status": 200,
+      "title": "Terms and Conditions | NasyrTech",
+      "description": "Read NasyrTech's website and project terms, including packages, revisions, payments, deliverables, cancellations and refund requests.",
+      "h1": "Terms and Conditions.",
+      "mainLinks": 17,
+      "clickDepth": 1
+    },
+    {
+      "path": "/locations/",
+      "status": 200,
+      "title": "Toronto, Sheridan, Brooklyn & Dubai Locations | NasyrTech",
+      "description": "NasyrTech’s regional headquarters are in Brooklyn (U.S.), Toronto (Canada) and Dubai (GCC). Find those addresses and our additional U.S. address in Sheridan, Wyoming.",
+      "h1": "Studio locations.",
+      "mainLinks": 23,
+      "clickDepth": 1
+    },
+    {
+      "path": "/service-areas/",
+      "status": 200,
+      "title": "Digital Agency Service Areas & City Guides | NasyrTech",
+      "description": "Explore NasyrTech’s web design, workflow automation, marketing and animation services by city, with local project briefs and clear pricing.",
+      "h1": "Services by city.",
+      "mainLinks": 65,
+      "clickDepth": 1
+    },
+    {
+      "path": "/resources/",
+      "status": 200,
+      "title": "Business Guides & Resources | NasyrTech",
+      "description": "Explore practical guides, project briefs and tools for websites, automation and digital work from NasyrTech.",
+      "h1": "Good ideas. Put to work.",
+      "mainLinks": 11,
+      "clickDepth": 1
+    },
+    {
+      "path": "/resources/regional-launch-checklist/",
+      "status": 200,
+      "title": "Product Launch Checklist for Regional Markets | NasyrTech",
+      "description": "Use this product launch checklist and editable brief to plan localized pages, product demos and lead routing. Test each market before sending traffic.",
+      "h1": "Product launch checklist for regional markets",
+      "mainLinks": 10,
+      "clickDepth": 2
+    },
+    {
+      "path": "/resources/game-hud-handoff/",
+      "status": 200,
+      "title": "Game HUD Design Handoff Checklist | NasyrTech",
+      "description": "Plan a game HUD for touch and controller. Use the editable state matrix to document prompts, feedback, input switching and acceptance checks.",
+      "h1": "Game HUD design handoff checklist",
+      "mainLinks": 8,
+      "clickDepth": 2
+    },
+    {
+      "path": "/resources/gtm-engineering-sales-sequences/",
+      "status": 200,
+      "title": "GTM Engineering for CRM and Sales Sequences | NasyrTech",
+      "description": "Test how CRM deal stages affect queued sales emails. Learn where GTM engineering can prevent duplicate outreach and help reps handle exceptions.",
+      "h1": "What does a GTM engineer do after a buyer says yes?",
+      "mainLinks": 4,
+      "clickDepth": 2
+    },
+    {
+      "path": "/resources/website-redesign-handover/",
+      "status": 200,
+      "title": "Website Redesign Handover Checklist | NasyrTech",
+      "description": "Plan your website redesign launch with a checklist for redirects, enquiry delivery, account ownership and handover. Download an editable brief and URL map.",
+      "h1": "Website redesign handover checklist",
+      "mainLinks": 8,
+      "clickDepth": 2
+    },
+    {
+      "path": "/resources/tourism-website-redesign/",
+      "status": 200,
+      "title": "Tourism Website Redesign: Event to Itinerary | NasyrTech",
+      "description": "Plan a tourism website around event discovery, visitor itineraries, accessible pages and measurable partner referrals.",
+      "h1": "Tourism website redesign: from event discovery to a useful trip plan",
+      "mainLinks": 6,
+      "clickDepth": 2
+    },
+    {
+      "path": "/resources/sports-club-website-redesign/",
+      "status": 200,
+      "title": "Sports Club Website Redesign Checklist | NasyrTech",
+      "description": "Plan a sports club website redesign around registration, schedules, sponsor pages, accessible forms and a CMS your volunteers can manage.",
+      "h1": "Sports club website redesign checklist",
+      "mainLinks": 8,
+      "clickDepth": 2
+    },
+    {
+      "path": "/resources/website-enquiry-handoff/",
+      "status": 200,
+      "title": "How to Prevent Missed Website Enquiries | NasyrTech",
+      "description": "Test your website enquiry process, assign follow-up ownership and identify missed handoffs with this practical guide.",
+      "h1": "How to stop website enquiries falling between the cracks.",
+      "mainLinks": 6,
+      "clickDepth": 2
+    },
+    {
+      "path": "/resources/choose-first-workflow-automation/",
+      "status": 200,
+      "title": "Which Workflow Should You Automate First? | NasyrTech",
+      "description": "Compare repetitive tasks using frequency, exceptions, ownership and review risk, then choose a small workflow automation pilot.",
+      "h1": "Which workflow should a small business automate first?",
+      "mainLinks": 7,
+      "clickDepth": 2
+    },
+    {
+      "path": "/resources/animated-explainer-brief/",
+      "status": 200,
+      "title": "Animated Explainer Video Brief Template | NasyrTech",
+      "description": "Plan your animated explainer with a practical brief covering audience, message, deliverables, reviews, usage rights and timing.",
+      "h1": "Plan an animated explainer that gets to the point.",
+      "mainLinks": 4,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/toronto/",
+      "status": 200,
+      "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+      "description": "Bring a financial product to market in Toronto with a clear website, automated demo enquiries, buyer guides and an animated explainer.",
+      "h1": "Digital services in Toronto.",
+      "mainLinks": 30,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/vancouver/",
+      "status": 200,
+      "title": "Vancouver Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help producers find the right work in a Vancouver VFX reel. Explore portfolio websites, bid intake, search campaigns and animation for production teams.",
+      "h1": "Digital services in Vancouver.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/austin/",
+      "status": 200,
+      "title": "Austin Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Plan a hardware launch in Austin with a product website, evaluation-kit requests, technical marketing and animation that shows the board in use.",
+      "h1": "Digital services in Austin.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/boston/",
+      "status": 200,
+      "title": "Boston Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Give lab buyers a way to evaluate an instrument. Explore websites, demo routing, marketing and product animation for Boston research suppliers.",
+      "h1": "Digital services in Boston.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/chicago/",
+      "status": 200,
+      "title": "Chicago Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help wholesale buyers evaluate a Chicago food line with a trade website, sample-request workflow, marketing materials and animated product guides.",
+      "h1": "Digital services in Chicago.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/dallas/",
+      "status": 200,
+      "title": "Dallas Showroom Web Design & Product Animation | NasyrTech",
+      "description": "Turn a Dallas showroom visit into a fixture specification with a searchable website, sample follow-up, trade marketing and product animation.",
+      "h1": "Digital services in Dallas.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/denver/",
+      "status": 200,
+      "title": "Denver Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help outdoor shoppers choose gear in Denver. Compare store design, product enquiry automation, search marketing and animated fit demonstrations.",
+      "h1": "Digital services in Denver.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/houston/",
+      "status": 200,
+      "title": "Houston Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help a shipper request a project cargo quote in Houston with a freight website, enquiry routing, search campaigns and animated handling diagrams.",
+      "h1": "Digital services in Houston.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/los-angeles/",
+      "status": 200,
+      "title": "Los Angeles Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Connect a Los Angeles production reel to a working booking enquiry with web design, producer handoffs, campaign copy and animated reel titles.",
+      "h1": "Digital services in Los Angeles.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/miami/",
+      "status": 200,
+      "title": "Miami Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Make flower orders easier to confirm in Miami with an availability page, substitution approvals, seasonal marketing and short animated product guides.",
+      "h1": "Digital services in Miami.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/new-york/",
+      "status": 200,
+      "title": "New York City Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help architects specify a Brooklyn-made piece. Explore New York City websites, sample-request automation, search marketing and 3D product animation.",
+      "h1": "Digital services in New York City.",
+      "mainLinks": 23,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/san-francisco/",
+      "status": 200,
+      "title": "San Francisco Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Support software evaluations in San Francisco with a technical product website, demo handoffs, buyer-focused marketing and an animated product tour.",
+      "h1": "Digital services in San Francisco.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/seattle/",
+      "status": 200,
+      "title": "Seattle Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Give vessel operators a clearer repair estimate in Seattle. Scope service websites, work request routing, search marketing and maintenance animation.",
+      "h1": "Digital services in Seattle.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/sheridan/",
+      "status": 200,
+      "title": "Sheridan Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Scope a Sheridan maker’s storefront, custom-order workflow, search marketing and fit videos around the details a buyer needs before commissioning a piece.",
+      "h1": "Digital services in Sheridan.",
+      "mainLinks": 23,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/washington-dc/",
+      "status": 200,
+      "title": "Washington, DC Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Plan a Washington, DC association event with a registration website, attendee workflows, delegate marketing and a short animated programme guide.",
+      "h1": "Digital services in Washington, DC.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/london/",
+      "status": 200,
+      "title": "London Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help a merchant evaluate a payment product in London. Plan a demo website, enquiry routing, buyer content and a short animation of a refund.",
+      "h1": "Digital services in London.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/dubai/",
+      "status": 200,
+      "title": "Dubai Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Carry a Dubai trade-show conversation into a sample request with a buyer website, enquiry automation, exhibitor marketing and product animation.",
+      "h1": "Digital services in Dubai.",
+      "mainLinks": 23,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/sydney/",
+      "status": 200,
+      "title": "Sydney Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help overseas delegates plan a Sydney workshop. Scope the registration website, attendee handoffs, conference marketing and animated arrival guides.",
+      "h1": "Digital services in Sydney.",
+      "mainLinks": 23,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/montreal/",
+      "status": 200,
+      "title": "Montréal Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Prepare a Montréal game studio’s publisher pitch with a playable demo page, access requests, a press kit and a trailer cut from the current build.",
+      "h1": "Digital services in Montréal.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/calgary/",
+      "status": 200,
+      "title": "Calgary Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help crews scout a Calgary filming location with photo-led web pages, viewing requests, location marketing and an animated guide to the space.",
+      "h1": "Digital services in Calgary.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/ottawa/",
+      "status": 200,
+      "title": "Ottawa Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help Ottawa photonics buyers scope a pilot fabrication run with a capabilities website, engineering enquiries, technical content and process animation.",
+      "h1": "Digital services in Ottawa.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/manchester/",
+      "status": 200,
+      "title": "Manchester Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help Manchester textile buyers brief a fabric test with a lab services website, sample intake, practical testing guides and explanatory animation.",
+      "h1": "Digital services in Manchester.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/birmingham/",
+      "status": 200,
+      "title": "Birmingham Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help a Birmingham jeweller explain heirloom remodelling with a portfolio website, design approvals, search content and scaled digital previews.",
+      "h1": "Digital services in Birmingham.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/edinburgh/",
+      "status": 200,
+      "title": "Edinburgh Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Plan an Edinburgh performance listing with clear access information, box-office updates, audience emails and a captioned venue guide.",
+      "h1": "Digital services in Edinburgh.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/melbourne/",
+      "status": 200,
+      "title": "Melbourne Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help Melbourne cafés choose a wholesale coffee with tasting pages, sample-request workflows, buyer emails and short brew demonstrations.",
+      "h1": "Digital services in Melbourne.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/brisbane/",
+      "status": 200,
+      "title": "Brisbane Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help Brisbane educators plan a school excursion with programme pages, group booking requests, teacher resources and an illustrated arrival guide.",
+      "h1": "Digital services in Brisbane.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/perth/",
+      "status": 200,
+      "title": "Perth Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help Perth technology suppliers scope a field trial with a demonstration website, enquiry routing, buyer materials and animation of the test scenario.",
+      "h1": "Digital services in Perth.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/riyadh/",
+      "status": 200,
+      "title": "Riyadh Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help publishers explore a Riyadh rights catalog. Plan the website, translation rights enquiries, buyer emails and animated book previews with NasyrTech.",
+      "h1": "Digital services in Riyadh.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/jeddah/",
+      "status": 200,
+      "title": "Jeddah Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Build a Jeddah walking tour page with clear routes, group enquiries, local search and a meeting-point animation. Plan the work with NasyrTech.",
+      "h1": "Digital services in Jeddah.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/doha/",
+      "status": 200,
+      "title": "Doha Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help Doha galleries present design objects to curators. Explore exhibition websites, loan enquiries, buyer email and 3D animation with NasyrTech.",
+      "h1": "Digital services in Doha.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/kuwait-city/",
+      "status": 200,
+      "title": "Kuwait City Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Plan a Kuwait City workshop website with clear class levels, a waitlist, course emails and an animated preview of what students can make.",
+      "h1": "Digital services in Kuwait City.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/manama/",
+      "status": 200,
+      "title": "Manama Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Give Manama jewellery buyers a way to compare pieces and request a viewing. Plan product pages, appointment routing, marketing and product animation.",
+      "h1": "Digital services in Manama.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/muscat/",
+      "status": 200,
+      "title": "Muscat Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help group organisers choose a Muscat performance. Scope an event website, box office routing, school email and an animated arrival guide.",
+      "h1": "Digital services in Muscat.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/abu-dhabi/",
+      "status": 200,
+      "title": "Abu Dhabi Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Plan an Abu Dhabi experience website with gift options, voucher enquiries, search campaigns and an animated preview of the visit.",
+      "h1": "Digital services in Abu Dhabi.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/singapore/",
+      "status": 200,
+      "title": "Singapore Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help Singapore aerospace buyers ask about a component exchange. Scope a parts website, inventory enquiries, search marketing and an animated process guide.",
+      "h1": "Digital services in Singapore.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/kuala-lumpur/",
+      "status": 200,
+      "title": "Kuala Lumpur Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Connect a Kuala Lumpur runway collection to a shoppable lookbook. Plan store design, preorder handling, launch marketing and motion for each look.",
+      "h1": "Digital services in Kuala Lumpur.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/george-town/",
+      "status": 200,
+      "title": "George Town Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help visitors choose a room in George Town, Penang. Scope a guesthouse website, booking enquiries, travel search content and an animated floor guide.",
+      "h1": "Digital services in George Town.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/jakarta/",
+      "status": 200,
+      "title": "Jakarta Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help Jakarta craft buyers quote a custom gift order. Explore catalog websites, approval routing, campaign pages and animated packaging previews.",
+      "h1": "Digital services in Jakarta.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/manila/",
+      "status": 200,
+      "title": "Manila Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Scope a Manila support pilot with a clear service website, enquiry routing, buyer guides and a process explainer for the team commissioning the work.",
+      "h1": "Digital services in Manila.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/bangkok/",
+      "status": 200,
+      "title": "Bangkok Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Help Bangkok packaging buyers arrange a machine trial. Plan equipment pages, sample intake, industrial search campaigns and a product demonstration.",
+      "h1": "Digital services in Bangkok.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/service-areas/ho-chi-minh-city/",
+      "status": 200,
+      "title": "Ho Chi Minh City Web Design, Automation, Marketing & Animation | NasyrTech",
+      "description": "Build a fabric sourcing website for Ho Chi Minh City buyers with swatch tracking, collection emails and product films that show how each fabric moves.",
+      "h1": "Digital services in Ho Chi Minh City.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/services/branding-design/",
+      "status": 200,
+      "title": "Branding & design Services | NasyrTech",
+      "description": "Build a consistent identity across every customer touchpoint. Our branding and graphic design services connect your logo, brand guidelines, packaging and merchandise into a visual system people can recognise.",
+      "h1": "Branding & design.",
+      "mainLinks": 23,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/websites-ecommerce/",
+      "status": 200,
+      "title": "Websites & e-commerce Services | NasyrTech",
+      "description": "Bring your business online with website design and development built around clear journeys, responsive layouts and useful content. We design Shopify stores and support Walmart and eBay storefronts with consistent branding and product presentation.",
+      "h1": "Websites & e-commerce.",
+      "mainLinks": 68,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/apps-products/",
+      "status": 200,
+      "title": "Web & mobile apps Services | NasyrTech",
+      "description": "Turn a business idea into a web application or mobile app that is clear to use and ready for real workflows. Our app design and development services connect product planning, UX, interface design, integrations and testing.",
+      "h1": "Web & mobile apps.",
+      "mainLinks": 26,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/marketing-growth/",
+      "status": 200,
+      "title": "Digital marketing Services | NasyrTech",
+      "description": "Connect your brand with the people looking for it. Our digital marketing services bring together SEO, social media, paid advertising, email and lead generation around a clear go-to-market strategy and measurable campaign goals.",
+      "h1": "Digital marketing.",
+      "mainLinks": 69,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/animation-video/",
+      "status": 200,
+      "title": "Animation & video Services | NasyrTech",
+      "description": "Show how a product works, explain a service or give a campaign a distinct visual voice. Our animation and video production services span 2D explainers, 3D product animation, motion graphics, SaaS product videos and advertising creative.",
+      "h1": "Animation & video.",
+      "mainLinks": 79,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/games-experiences/",
+      "status": 200,
+      "title": "Games & experiences Services | NasyrTech",
+      "description": "Create interactive experiences that invite participation. Our game design and development services connect gameplay, visual direction, prototyping and production for browser games, mobile games and playable brand experiences.",
+      "h1": "Games & experiences.",
+      "mainLinks": 24,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/ai-automation/",
+      "status": 200,
+      "title": "AI & automation Services | NasyrTech",
+      "description": "Connect enquiries, inventory and reporting with custom workflows, AI chatbots and voice agents. Use the free worksheet to choose your first automation.",
+      "h1": "AI & automation.",
+      "mainLinks": 72,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/ui-ux-design/",
+      "status": 200,
+      "title": "UI/UX design | NasyrTech",
+      "description": "User experience and interface design for websites, apps and SaaS products. We turn complex requirements into clear journeys, clickable prototypes and reusable design systems.",
+      "h1": "UI/UX design.",
+      "mainLinks": 14,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/mobile-app-development/",
+      "status": 200,
+      "title": "Mobile app development | NasyrTech",
+      "description": "Mobile app design and development for iOS, Android and cross-platform products. Plan a practical first release, connect the right systems and create a touch experience that feels natural.",
+      "h1": "Mobile app development.",
+      "mainLinks": 12,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/social-media-marketing/",
+      "status": 200,
+      "title": "Social media marketing | NasyrTech",
+      "description": "Social media strategy, content creation, community management and paid social campaigns. Build a recognizable presence with a clear message and a publishing rhythm your team can sustain.",
+      "h1": "Social media marketing.",
+      "mainLinks": 11,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/custom-ai-solutions/",
+      "status": 200,
+      "title": "Custom AI solutions | NasyrTech",
+      "description": "Custom AI development shaped around your business workflow, data and systems. Move from an identified use case to a tested prototype and a controlled implementation.",
+      "h1": "Custom AI solutions.",
+      "mainLinks": 14,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/generative-ai-development/",
+      "status": 200,
+      "title": "Generative AI development | NasyrTech",
+      "description": "Generative AI applications for knowledge retrieval, content assistance and connected business workflows. Bring approved data into useful experiences with clear evaluation and review boundaries.",
+      "h1": "Generative AI development.",
+      "mainLinks": 14,
+      "clickDepth": 2
+    },
+    {
+      "path": "/services/ai-chatbots-voice-agents/",
+      "status": 200,
+      "title": "AI chatbots & voice agents | NasyrTech",
+      "description": "Website chatbots, WhatsApp assistants and AI voice agents for approved customer and operational workflows. Connect conversations to useful actions with clear human handoff.",
+      "h1": "AI chatbots & voice agents.",
+      "mainLinks": 14,
+      "clickDepth": 2
+    },
+    {
+      "path": "/services/workflow-automation/",
+      "status": 200,
+      "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+      "description": "Compare up to three workflows, estimate weekly time saved and see when setup pays back. Plan a workflow automation pilot with NasyrTech.",
+      "h1": "Workflow automation.",
+      "mainLinks": 17,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/animated-explainer-videos/",
+      "status": 200,
+      "title": "Animated explainer videos | NasyrTech",
+      "description": "2D and 3D explainer video production for products, services and SaaS. Shape the message through script, storyboard, visual direction, animation and channel-ready delivery.",
+      "h1": "Animated explainer videos.",
+      "mainLinks": 27,
+      "clickDepth": 2
+    },
+    {
+      "path": "/services/whiteboard-animation/",
+      "status": 200,
+      "title": "Whiteboard animation | NasyrTech",
+      "description": "Whiteboard explainer videos that build a message one step at a time. Useful for education, onboarding and services that benefit from a clear visual explanation.",
+      "h1": "Whiteboard animation.",
+      "mainLinks": 22,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/3d-product-animation/",
+      "status": 200,
+      "title": "3D product animation | NasyrTech",
+      "description": "3D product animation for launch films, e-commerce and product explainers. Show form, materials and functionality through considered lighting, camera movement and visual storytelling.",
+      "h1": "3D product animation.",
+      "mainLinks": 33,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/animated-commercials/",
+      "status": 200,
+      "title": "Animated commercials | NasyrTech",
+      "description": "Animated commercial production for product launches, paid campaigns and brand awareness. Connect creative strategy with animation that fits the placement and the audience.",
+      "h1": "Animated commercials.",
+      "mainLinks": 22,
+      "clickDepth": 2
+    },
+    {
+      "path": "/services/motion-graphics/",
+      "status": 200,
+      "title": "Motion graphics | NasyrTech",
+      "description": "Motion graphic design for brands, products and campaigns. Kinetic typography, logo animation, interface motion and visual explainers turn an identity into a moving language.",
+      "h1": "Motion graphics.",
+      "mainLinks": 35,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/brand-strategy/",
+      "status": 200,
+      "title": "Brand strategy & positioning Services | NasyrTech",
+      "description": "Give your business a clear place in the market. We connect audience needs, competitive context and your strengths into positioning your team can use.",
+      "h1": "Brand strategy & positioning.",
+      "mainLinks": 19,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/brand-identity/",
+      "status": 200,
+      "title": "Brand identity design Services | NasyrTech",
+      "description": "Build a recognizable visual identity across your customer touchpoints. Logo, typography, color and graphic language work together as a flexible system.",
+      "h1": "Brand identity design.",
+      "mainLinks": 19,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/logo-design/",
+      "status": 200,
+      "title": "Logo design Services | NasyrTech",
+      "description": "A distinctive mark starts with a strong idea. We explore, refine and prepare a custom logo that remains clear from a small screen to a printed sign.",
+      "h1": "Logo design.",
+      "mainLinks": 19,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/brand-guidelines/",
+      "status": 200,
+      "title": "Brand guidelines Services | NasyrTech",
+      "description": "Make consistency easier for everyone using your brand. Practical guidelines explain the identity, with clear examples for design, content and everyday applications.",
+      "h1": "Brand guidelines.",
+      "mainLinks": 19,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/packaging-design/",
+      "status": 200,
+      "title": "Packaging design Services | NasyrTech",
+      "description": "Make the product experience feel considered before the first use. We shape packaging around your identity, product information, materials and agreed production requirements.",
+      "h1": "Packaging design.",
+      "mainLinks": 19,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/print-stationery/",
+      "status": 200,
+      "title": "Print collateral & stationery Services | NasyrTech",
+      "description": "Carry your identity into the details people hold. Business cards, letterheads and presentation materials share a clear visual system and production-ready artwork.",
+      "h1": "Print collateral & stationery.",
+      "mainLinks": 19,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/brochure-design/",
+      "status": 200,
+      "title": "Brochures & promotional materials Services | NasyrTech",
+      "description": "Give your offer a clear, tangible story. We structure brochures, flyers and presentation pieces around the information your audience needs to take the next step.",
+      "h1": "Brochures & promotional materials.",
+      "mainLinks": 19,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/merchandise-design/",
+      "status": 200,
+      "title": "Merchandise design Services | NasyrTech",
+      "description": "Put the brand into everyday life. Apparel, accessories and promotional merchandise use a consistent identity, with artwork prepared for the chosen production method.",
+      "h1": "Merchandise design.",
+      "mainLinks": 19,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/social-media-brand-assets/",
+      "status": 200,
+      "title": "Social media brand assets Services | NasyrTech",
+      "description": "Give your social channels a recognizable starting point. Profile assets and adaptable post templates keep your identity consistent across platforms and formats.",
+      "h1": "Social media brand assets.",
+      "mainLinks": 19,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/art-direction/",
+      "status": 200,
+      "title": "Art direction Services | NasyrTech",
+      "description": "Set a visual direction that carries the idea across every asset. Composition, lighting, imagery and typography form a coherent language for a brand or campaign.",
+      "h1": "Art direction.",
+      "mainLinks": 19,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/website-design/",
+      "status": 200,
+      "title": "Custom Website Design & Development | NasyrTech",
+      "description": "Plan a custom website or redesign. Download the editable project brief and URL map, and compare NasyrTech’s design and development packages.",
+      "h1": "Custom website design & development.",
+      "mainLinks": 42,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/landing-page-design/",
+      "status": 200,
+      "title": "Landing pages Services | NasyrTech",
+      "description": "Give each campaign a focused destination. We align the opening message, offer, proof and call to action with the intent behind your search or social traffic.",
+      "h1": "Landing pages.",
+      "mainLinks": 27,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/wordpress-webflow/",
+      "status": 200,
+      "title": "WordPress & Webflow websites Services | NasyrTech",
+      "description": "Give your team a website it can manage. We plan the content structure, design the experience and build an editing workflow around the platform suited to your needs.",
+      "h1": "WordPress & Webflow websites.",
+      "mainLinks": 28,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/shopify-development/",
+      "status": 200,
+      "title": "Shopify store design & development Services | NasyrTech",
+      "description": "Turn your product collection into a clear shopping experience. Shopify design and development connect product discovery, brand presentation and a usable path to checkout.",
+      "h1": "Shopify store design & development.",
+      "mainLinks": 24,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/walmart-store-design/",
+      "status": 200,
+      "title": "Walmart storefront & listing design Services | NasyrTech",
+      "description": "Present your products clearly within Walmart Marketplace. We develop consistent listing content and product visuals around the platform tools available to your seller account.",
+      "h1": "Walmart storefront & listing design.",
+      "mainLinks": 21,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/ebay-store-design/",
+      "status": 200,
+      "title": "eBay store design & setup Services | NasyrTech",
+      "description": "Give your eBay store a consistent presentation. We organize store categories, listing content and brand assets so customers can understand the offer and explore the collection.",
+      "h1": "eBay store design & setup.",
+      "mainLinks": 21,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/ecommerce-product-pages/",
+      "status": 200,
+      "title": "E-commerce product-page design Services | NasyrTech",
+      "description": "Help customers make an informed choice. Product pages connect useful imagery, specifications, variants and purchase information in a responsive layout.",
+      "h1": "E-commerce product-page design.",
+      "mainLinks": 34,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/content-management/",
+      "status": 200,
+      "title": "Content management Services | NasyrTech",
+      "description": "Keep website content organized and editable. We define content types, reusable templates and practical publishing workflows for the people maintaining your site.",
+      "h1": "Content management.",
+      "mainLinks": 28,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/website-performance/",
+      "status": 200,
+      "title": "Website performance optimization Services | NasyrTech",
+      "description": "Find the work slowing your website down. We review real page behavior, prioritize useful improvements and measure the effect on the agreed pages and devices.",
+      "h1": "Website performance optimization.",
+      "mainLinks": 21,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/technical-seo/",
+      "status": 200,
+      "title": "Technical SEO foundations Services | NasyrTech",
+      "description": "Give search engines a clear path through your website. Technical SEO connects readable page structure, indexability, internal links and the metadata needed to understand your content.",
+      "h1": "Technical SEO foundations.",
+      "mainLinks": 21,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/store-integrations/",
+      "status": 200,
+      "title": "Store integrations Services | NasyrTech",
+      "description": "Connect your store with the systems supporting the business. We map the data, configure supported integrations and test the handoffs between commerce and operations.",
+      "h1": "Store integrations.",
+      "mainLinks": 21,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/product-discovery/",
+      "status": 200,
+      "title": "Product discovery & UX design Services | NasyrTech",
+      "description": "Turn an idea into a useful first release. Discovery connects user needs, business goals and practical constraints before the team commits to a detailed product build.",
+      "h1": "Product discovery & UX design.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/interactive-prototypes/",
+      "status": 200,
+      "title": "Interactive prototypes Services | NasyrTech",
+      "description": "Make the product idea tangible before development. Clickable prototypes let your team explore navigation, interactions and key decisions in a reviewable experience.",
+      "h1": "Interactive prototypes.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/design-systems/",
+      "status": 200,
+      "title": "UI design & design systems Services | NasyrTech",
+      "description": "Create interfaces that feel connected as the product grows. Reusable components, design tokens and interaction rules give designers and developers a shared foundation.",
+      "h1": "UI design & design systems.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/web-app-development/",
+      "status": 200,
+      "title": "Web app design & development Services | NasyrTech",
+      "description": "Build a web application around the work people need to do. We connect product UX, responsive interfaces, business logic and integrations into a usable browser experience.",
+      "h1": "Web app design & development.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/ios-android-apps/",
+      "status": 200,
+      "title": "iOS & Android applications Services | NasyrTech",
+      "description": "Plan the right experience for both mobile platforms. We consider device behavior, permissions and release requirements alongside the core product features.",
+      "h1": "iOS & Android applications.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/saas-development/",
+      "status": 200,
+      "title": "SaaS product development Services | NasyrTech",
+      "description": "Build a service people can use and your team can operate. SaaS planning connects onboarding, accounts, access, billing workflows and the core product experience.",
+      "h1": "SaaS product development.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/api-integrations/",
+      "status": 200,
+      "title": "API integrations Services | NasyrTech",
+      "description": "Make your applications work together. We map supported endpoints, authentication and data rules so each integration has a clear purpose and a manageable failure path.",
+      "h1": "API integrations.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/dashboard-development/",
+      "status": 200,
+      "title": "Dashboards & business tools Services | NasyrTech",
+      "description": "Turn operational information into useful decisions. Dashboards and internal tools organize data, permissions and everyday actions around the people using them.",
+      "h1": "Dashboards & business tools.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/app-testing/",
+      "status": 200,
+      "title": "App testing & quality assurance Services | NasyrTech",
+      "description": "Find problems in the journeys that matter. We plan and run app checks around agreed devices, integrations, interface states and acceptance criteria.",
+      "h1": "App testing & quality assurance.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/flutter-app-development/",
+      "status": 200,
+      "title": "Flutter app development Services | NasyrTech",
+      "description": "Create a consistent iOS and Android experience with a shared Flutter codebase where it suits the product. We connect custom interfaces, business logic and supported integrations.",
+      "h1": "Flutter app development.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/seo/",
+      "status": 200,
+      "title": "Search engine optimization (SEO) Services | NasyrTech",
+      "description": "Help the right people find useful answers on your website. SEO connects search intent, technical foundations and content around a realistic plan for organic visibility.",
+      "h1": "Search engine optimization (SEO).",
+      "mainLinks": 31,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/social-media-management/",
+      "status": 200,
+      "title": "Social media management Services | NasyrTech",
+      "description": "Keep your social presence consistent and manageable. We organize content, approvals and community workflows around your brand voice and the agreed platforms.",
+      "h1": "Social media management.",
+      "mainLinks": 22,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/content-strategy/",
+      "status": 200,
+      "title": "Content strategy Services | NasyrTech",
+      "description": "Give each piece of content a job. We connect audience questions, search intent and your business message into a useful editorial plan for the right channels.",
+      "h1": "Content strategy.",
+      "mainLinks": 35,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/google-ads-ppc/",
+      "status": 200,
+      "title": "Google Ads (formerly AdWords) Services | NasyrTech",
+      "description": "Connect paid search with a relevant landing experience. Google Ads and PPC planning bring keywords, ads, conversion measurement and budget decisions into one campaign framework.",
+      "h1": "Google Ads (formerly AdWords).",
+      "mainLinks": 26,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/paid-social/",
+      "status": 200,
+      "title": "Paid social media campaigns Services | NasyrTech",
+      "description": "Bring your offer to a relevant audience through paid social. We plan the creative, targeting, placements and measurement around your campaign objectives and approved media budget.",
+      "h1": "Paid social media campaigns.",
+      "mainLinks": 26,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/ad-creative/",
+      "status": 200,
+      "title": "Ad creative & campaign planning Services | NasyrTech",
+      "description": "Give your campaign a clear idea people can recognize quickly. We develop the message, visual direction and creative variants around the intended channels and offer.",
+      "h1": "Ad creative & campaign planning.",
+      "mainLinks": 22,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/campaign-optimization/",
+      "status": 200,
+      "title": "Campaign reporting & optimization Services | NasyrTech",
+      "description": "Make campaign decisions from useful evidence. Reporting connects spend, traffic and agreed conversion events with clear priorities for the next round of improvements.",
+      "h1": "Campaign reporting & optimization.",
+      "mainLinks": 22,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/email-marketing/",
+      "status": 200,
+      "title": "Email marketing Services | NasyrTech",
+      "description": "Create useful email journeys around the people already engaging with your business. We connect content, segmentation and lifecycle messages with appropriate permissions and clear next actions.",
+      "h1": "Email marketing.",
+      "mainLinks": 36,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/cold-outreach/",
+      "status": 200,
+      "title": "Cold outreach campaigns Services | NasyrTech",
+      "description": "Start relevant business conversations with a considered outreach process. We plan audience fit, message quality, review and follow-up around appropriate contact permissions.",
+      "h1": "Cold outreach campaigns.",
+      "mainLinks": 22,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/go-to-market/",
+      "status": 200,
+      "title": "Go-to-Market Strategy & Launch Planning | NasyrTech",
+      "description": "Plan your product launch with NasyrTech. Define target audiences, positioning, channels, campaign briefs and how your team will measure results.",
+      "h1": "Go-to-market strategy.",
+      "mainLinks": 24,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/lead-generation/",
+      "status": 200,
+      "title": "Lead Generation Services | NasyrTech",
+      "description": "Build a clear path from discovery to a qualified conversation. Lead generation connects your offer, campaign destinations and follow-up workflow around useful qualification criteria.",
+      "h1": "Lead generation.",
+      "mainLinks": 22,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/conversion-optimization/",
+      "status": 200,
+      "title": "Conversion optimization Services | NasyrTech",
+      "description": "Improve the steps between a visit and a useful action. We review real journeys, identify friction and plan testable changes to the message, interface and offer.",
+      "h1": "Conversion optimization.",
+      "mainLinks": 25,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/2d-animation/",
+      "status": 200,
+      "title": "2D animation Services | NasyrTech",
+      "description": "Bring a story to life through illustration and movement. We connect the message, character or graphic style and scene timing into a coherent 2D animation.",
+      "h1": "2D animation.",
+      "mainLinks": 32,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/whiteboard-explainer-videos/",
+      "status": 200,
+      "title": "2D whiteboard explainer videos Services | NasyrTech",
+      "description": "Make a process or service easy to follow. A whiteboard explainer introduces the problem, builds the explanation through drawing and closes with one useful next step.",
+      "h1": "2D whiteboard explainer videos.",
+      "mainLinks": 23,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/3d-explainer-videos/",
+      "status": 200,
+      "title": "3D explainer videos Services | NasyrTech",
+      "description": "Give complex ideas a tangible setting. 3D explainers use models, environments and controlled camera movement to show relationships and processes with depth.",
+      "h1": "3D explainer videos.",
+      "mainLinks": 23,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/saas-product-videos/",
+      "status": 200,
+      "title": "SaaS product videos Services | NasyrTech",
+      "description": "Make your software easier to understand before the first login. A SaaS video connects the user problem with the product interface and a clear demonstration of its value.",
+      "h1": "SaaS product videos.",
+      "mainLinks": 26,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/product-demo-videos/",
+      "status": 200,
+      "title": "Product demonstrations Services | NasyrTech",
+      "description": "Show what the product does through a clear sequence. Demonstration videos focus on the important use cases, interactions and details the audience needs to see.",
+      "h1": "Product demonstrations.",
+      "mainLinks": 27,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/promotional-videos/",
+      "status": 200,
+      "title": "Promotional videos Services | NasyrTech",
+      "description": "Give your launch or campaign a clear visual story. Promotional videos connect a focused opening, brand message and next action in formats suited to the placement.",
+      "h1": "Promotional videos.",
+      "mainLinks": 25,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/ugc-ad-creative/",
+      "status": 200,
+      "title": "UGC ad creative Services | NasyrTech",
+      "description": "Create ads with a relatable, direct presentation. We plan the hook, demonstration and message, with creator-style production matched to your brand and approved claims.",
+      "h1": "UGC ad creative.",
+      "mainLinks": 23,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/ai-avatar-videos/",
+      "status": 200,
+      "title": "AI avatar videos Services | NasyrTech",
+      "description": "Turn approved scripts into consistent presenter-led content. We plan the visual style, voice, pronunciation and review process around the intended language and audience.",
+      "h1": "AI avatar videos.",
+      "mainLinks": 23,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/social-video-ads/",
+      "status": 200,
+      "title": "Social media video ads Services | NasyrTech",
+      "description": "Make the opening count in a fast-moving feed. Social video ads connect a focused hook, clear offer and visible action in the aspect ratios your placements need.",
+      "h1": "Social media video ads.",
+      "mainLinks": 25,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/game-concepts/",
+      "status": 200,
+      "title": "Game concepts & mechanics Services | NasyrTech",
+      "description": "Find the core idea that makes a game worth playing. We define the audience, rules and play loop before expanding the world or production scope.",
+      "h1": "Game concepts & mechanics.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/gameplay-design/",
+      "status": 200,
+      "title": "Gameplay design Services | NasyrTech",
+      "description": "Shape the decisions, feedback and progression that make play feel clear. Gameplay design connects rules, challenge and reward around a coherent player experience.",
+      "h1": "Gameplay design.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/game-ui-ux/",
+      "status": 200,
+      "title": "Game UI/UX Design Services | NasyrTech",
+      "description": "Design game menus, HUDs and feedback around what the player needs to do next. Get editable Figma files and interface assets for your development team.",
+      "h1": "Game UI/UX.",
+      "mainLinks": 24,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/game-prototypes/",
+      "status": 200,
+      "title": "Game Prototypes & Interactive Testing | NasyrTech",
+      "description": "Test the play before scaling production. A focused game prototype makes the core mechanics, controls and feedback tangible enough to evaluate and refine.",
+      "h1": "Interactive prototypes.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/game-development/",
+      "status": 200,
+      "title": "2D & 3D game development Services | NasyrTech",
+      "description": "Connect gameplay, art and technology into a playable product. We plan the target platform, performance budget and production stages around the scope of your game.",
+      "h1": "2D & 3D game development.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/browser-games/",
+      "status": 200,
+      "title": "Browser games Services | NasyrTech",
+      "description": "Give people a game they can enter from a link. Browser-game development connects responsive controls, optimized assets and clear loading behavior across agreed browsers.",
+      "h1": "Browser games.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/mobile-games/",
+      "status": 200,
+      "title": "Mobile games Services | NasyrTech",
+      "description": "Build play around touch, screen size and everyday interruptions. Mobile-game development connects the core loop, interface and device performance into a practical release.",
+      "h1": "Mobile games.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/game-testing/",
+      "status": 200,
+      "title": "Game testing Services | NasyrTech",
+      "description": "Find the issues that interrupt play. Testing reviews the agreed mechanics, controls, progression and device behavior against clear acceptance criteria.",
+      "h1": "Game testing.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/playable-brand-experiences/",
+      "status": 200,
+      "title": "Playable brand experiences Services | NasyrTech",
+      "description": "Invite the audience to participate in your campaign. We translate a brand idea into a short playable experience with a clear interaction and useful next action.",
+      "h1": "Playable brand experiences.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/webgl-threejs/",
+      "status": 200,
+      "title": "WebGL & Three.js experiences Services | NasyrTech",
+      "description": "Let visitors explore a product or idea through real-time interaction. We connect 3D scenes, camera motion and responsive controls with a clear fallback and performance plan.",
+      "h1": "WebGL & Three.js experiences.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/gamification/",
+      "status": 200,
+      "title": "Gamification Services | NasyrTech",
+      "description": "Make progress visible in a useful workflow. Gamification connects feedback, goals and rewards with the behavior your product is designed to support.",
+      "h1": "Gamification.",
+      "mainLinks": 20,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/ai-chatbots/",
+      "status": 200,
+      "title": "AI chatbots Services | NasyrTech",
+      "description": "Connect customer questions with useful answers from approved knowledge. AI chatbot development plans conversation flows, retrieval and human handoff before connecting business tools.",
+      "h1": "AI chatbots.",
+      "mainLinks": 23,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/ai-voice-agents/",
+      "status": 200,
+      "title": "AI voice agents Services | NasyrTech",
+      "description": "Give voice conversations a clear purpose and next step. We plan intent, approved knowledge, call flows and human escalation around supported telephony and account requirements.",
+      "h1": "AI voice agents.",
+      "mainLinks": 23,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/ai-assistants/",
+      "status": 200,
+      "title": "AI assistants & tool integrations Services | NasyrTech",
+      "description": "Bring useful knowledge and approved actions into one assistant experience. We connect the task, data access and tools with clear permissions and review points.",
+      "h1": "AI assistants & tool integrations.",
+      "mainLinks": 23,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/business-process-automation/",
+      "status": 200,
+      "title": "Business process automation Services | NasyrTech",
+      "description": "Reduce repeated handoffs between your business tools. We map the process, define the source of truth and build reliable connections with visible ownership and recovery paths.",
+      "h1": "Business process automation.",
+      "mainLinks": 49,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/whatsapp-automation/",
+      "status": 200,
+      "title": "WhatsApp automation Services | NasyrTech",
+      "description": "Connect business conversations with the next useful action. WhatsApp automation maps messages, templates, approvals and CRM handoffs around supported platform permissions.",
+      "h1": "WhatsApp automation.",
+      "mainLinks": 23,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/whatsapp-bots/",
+      "status": 200,
+      "title": "WhatsApp bots Services | NasyrTech",
+      "description": "Give customers a guided way to ask questions and move forward. WhatsApp bots connect approved answers, structured conversation flows and visible access to a person.",
+      "h1": "WhatsApp bots.",
+      "mainLinks": 23,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/inventory-automation/",
+      "status": 200,
+      "title": "Inventory automation Services | NasyrTech",
+      "description": "Keep stock information connected across the tools your team uses. We map inventory events, update rules and exception handling around the agreed source of truth.",
+      "h1": "Inventory automation.",
+      "mainLinks": 28,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/ecommerce-automation/",
+      "status": 200,
+      "title": "E-commerce automation Services | NasyrTech",
+      "description": "Connect the events around each order with useful follow-through. E-commerce automation brings stock, fulfillment, customer updates and reporting into manageable workflows.",
+      "h1": "E-commerce automation.",
+      "mainLinks": 27,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/customer-support-workflows/",
+      "status": 200,
+      "title": "Order & customer-support workflows Services | NasyrTech",
+      "description": "Keep a customer request connected to its order and next action. We map support routing, status updates and escalation across the systems handling the conversation.",
+      "h1": "Order & customer-support workflows.",
+      "mainLinks": 27,
+      "clickDepth": 1
+    },
+    {
+      "path": "/services/data-synchronization/",
+      "status": 200,
+      "title": "Data synchronization & integrations Services | NasyrTech",
+      "description": "Give connected systems a consistent view of the data. We define mappings, ownership and update rules before implementing and validating supported integrations.",
+      "h1": "Data synchronization & integrations.",
+      "mainLinks": 30,
+      "clickDepth": 1
+    },
+    {
+      "path": "/case-studies/vora/",
+      "status": 200,
+      "title": "VORA — Brand identity & art direction | NasyrTech",
+      "description": "Turning up the volume on a new identity. Explore the brief, creative direction and applications behind this original NasyrTech concept study.",
+      "h1": "VORA",
+      "mainLinks": 6,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/forme/",
+      "status": 200,
+      "title": "FORME — Branding & digital direction | NasyrTech",
+      "description": "A quieter kind of confidence. Explore the brief, creative direction and applications behind this original NasyrTech concept study.",
+      "h1": "FORME",
+      "mainLinks": 6,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/play-shift/",
+      "status": 200,
+      "title": "PLAY/SHIFT — Campaign & interactive direction | NasyrTech",
+      "description": "Serious about the power of play. Explore the brief, creative direction and applications behind this original NasyrTech concept study.",
+      "h1": "PLAY/SHIFT",
+      "mainLinks": 7,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/nasyrtech/",
+      "status": 200,
+      "title": "NasyrTech — Identity & motion system | NasyrTech",
+      "description": "Our identity, brought to life. Explore the brief, creative direction and applications behind this original NasyrTech concept study.",
+      "h1": "NasyrTech",
+      "mainLinks": 7,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/orbit/",
+      "status": 200,
+      "title": "ORBIT — E-commerce & web design | NasyrTech",
+      "description": "An everyday store with an uncommon point of view. Explore the brief, creative direction and applications behind this original NasyrTech concept study.",
+      "h1": "ORBIT",
+      "mainLinks": 6,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/pulse/",
+      "status": 200,
+      "title": "PULSE — Mobile app & product design | NasyrTech",
+      "description": "Small moments. A stronger everyday rhythm. Explore the brief, creative direction and applications behind this original NasyrTech concept study.",
+      "h1": "PULSE",
+      "mainLinks": 5,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/relay/",
+      "status": 200,
+      "title": "RELAY — AI assistant & workflow concept | NasyrTech",
+      "description": "Useful answers. Connected knowledge. Explore the brief, creative direction and applications behind this original NasyrTech concept study.",
+      "h1": "RELAY",
+      "mainLinks": 6,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/signal/",
+      "status": 200,
+      "title": "SIGNAL — Social campaign & creative direction | NasyrTech",
+      "description": "A campaign system made to get noticed. Explore the brief, creative direction and applications behind this original NasyrTech concept study.",
+      "h1": "SIGNAL",
+      "mainLinks": 7,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/lumen/",
+      "status": 200,
+      "title": "LUMEN — SaaS interface & UX direction | NasyrTech",
+      "description": "More clarity. Less busywork. Explore the brief, creative direction and applications behind this original NasyrTech concept study.",
+      "h1": "LUMEN",
+      "mainLinks": 6,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/kinetic/",
+      "status": 200,
+      "title": "MAKE IT MOVE — Kinetic typography & motion design | NasyrTech",
+      "description": "Our words. A little more momentum. Explore the brief, creative direction and applications behind this original NasyrTech concept study.",
+      "h1": "MAKE IT MOVE",
+      "mainLinks": 6,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/tesla-cybertruck/",
+      "status": 200,
+      "title": "Cybertruck 3D — Website design, development & 3D motion | NasyrTech",
+      "description": "Cybertruck 3D: Website design, development & 3D motion. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.",
+      "h1": "Cybertruck 3D",
+      "mainLinks": 9,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/cdrc/",
+      "status": 200,
+      "title": "CDRC — Branding, website design, development & SEO | NasyrTech",
+      "description": "CDRC: Branding, website design, development & SEO. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.",
+      "h1": "CDRC",
+      "mainLinks": 9,
+      "clickDepth": 1
+    },
+    {
+      "path": "/case-studies/fastestvpn/",
+      "status": 200,
+      "title": "FastestVPN — Website, app & UI/UX project | NasyrTech",
+      "description": "FastestVPN: Website, app & UI/UX project. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.",
+      "h1": "FastestVPN",
+      "mainLinks": 9,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/zoox/",
+      "status": 200,
+      "title": "Zoox — Website, rider app & UI/UX project | NasyrTech",
+      "description": "Zoox: Website, rider app & UI/UX project. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.",
+      "h1": "Zoox",
+      "mainLinks": 9,
+      "clickDepth": 1
+    },
+    {
+      "path": "/case-studies/boddle/",
+      "status": 200,
+      "title": "Boddle — Educational Game Case Study | NasyrTech",
+      "description": "Boddle: Educational game & interactive experience. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.",
+      "h1": "Boddle",
+      "mainLinks": 8,
+      "clickDepth": 1
+    },
+    {
+      "path": "/case-studies/cobra-kai/",
+      "status": 200,
+      "title": "Cobra Kai — Browser game & interactive campaign | NasyrTech",
+      "description": "Cobra Kai: Browser game & interactive campaign. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.",
+      "h1": "Cobra Kai",
+      "mainLinks": 8,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/whatsapp-workflow/",
+      "status": 200,
+      "title": "WhatsApp workflow — AI conversation & workflow automation concept | NasyrTech",
+      "description": "From the first message to a useful next step. Explore the brief, creative direction and applications behind this original NasyrTech concept study.",
+      "h1": "WhatsApp workflow",
+      "mainLinks": 6,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/email-outreach/",
+      "status": 200,
+      "title": "Email outreach — AI-assisted outreach automation concept | NasyrTech",
+      "description": "Relevant context. A considered conversation. Explore the brief, creative direction and applications behind this original NasyrTech concept study.",
+      "h1": "Email outreach",
+      "mainLinks": 6,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/animation-cashopera/",
+      "status": 200,
+      "title": "Cashopera — 2D explainer animation | NasyrTech",
+      "description": "Cashopera: 2D explainer animation. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.",
+      "h1": "Cashopera",
+      "mainLinks": 5,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/animation-petlea/",
+      "status": 200,
+      "title": "Petlea — 2D explainer animation | NasyrTech",
+      "description": "Petlea: 2D explainer animation. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.",
+      "h1": "Petlea",
+      "mainLinks": 5,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/animation-philips/",
+      "status": 200,
+      "title": "Philips — 2D explainer animation | NasyrTech",
+      "description": "Philips: 2D explainer animation. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.",
+      "h1": "Philips",
+      "mainLinks": 5,
+      "clickDepth": 1
+    },
+    {
+      "path": "/case-studies/animation-quality-homes/",
+      "status": 200,
+      "title": "Quality Homes — 3D explainer animation | NasyrTech",
+      "description": "Quality Homes: 3D explainer animation. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.",
+      "h1": "Quality Homes",
+      "mainLinks": 5,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/animation-mediaone/",
+      "status": 200,
+      "title": "MediaOne — Whiteboard explainer animation | NasyrTech",
+      "description": "MediaOne: Whiteboard explainer animation. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.",
+      "h1": "MediaOne",
+      "mainLinks": 5,
+      "clickDepth": 2
+    },
+    {
+      "path": "/case-studies/animation-straightsource/",
+      "status": 200,
+      "title": "StraightSource — Motion graphics explainer | NasyrTech",
+      "description": "StraightSource: Motion graphics explainer. Explore NasyrTech's project contribution, actual published visuals, approach and delivered scope.",
+      "h1": "StraightSource",
+      "mainLinks": 5,
+      "clickDepth": 2
+    }
+  ]
+}

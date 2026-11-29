@@ -42,6 +42,8 @@ The homepage’s median LCP and blocking time were higher in this follow-up, des
 
 Astro writes the content and search metadata into each page’s HTML during the build. A crawler can follow links and read the service, package and project information on its first request. The previous site already prerendered HTML. The improvement in this pass is the more accurate service hierarchy and the smaller visual assets. Search Console impressions, clicks and organic enquiries would measure the effect of an approved release on actual visitors. [Astro rendering](https://docs.astro.build/en/basics/rendering-modes/) · [Google’s JavaScript SEO guidance](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
 
+A browser crawl with JavaScript disabled confirmed a visible H1, a canonical URL, a unique title and a unique description on all 178 pages. The 103 first-level and 74 second-level pages were reachable from visible links. [Crawl results](crawl.json)
+
 The workflow calculator, downloadable website brief and sports-club checklist give buyers specific answers. Two different services use “Interactive prototypes” as their H1. Thirty-nine city titles repeat the same four services, and twelve completed-project descriptions share a closing sentence. The studio’s own identity page also describes itself as a concept in its search description. The [founder review](../../handoff/editorial/search-copy-review-2026-11-29.md) contains proposed text for six fields. Google can choose snippets from the visible page according to the query. [Google’s snippet guidance](https://developers.google.com/search/docs/appearance/snippet)
 
 ## Conventional search, answer engines and local discovery
@@ -62,6 +64,8 @@ Google applies its ordinary indexing and snippet requirements to AI Overviews an
 ## Reproduce the checks
 
 The [paired Lighthouse test](../../tests/astro/benchmark.mjs) uses five cold mobile visits per route per build, the approved first-visit 3D intro, a foreground Chrome tab, a 4× CPU slowdown and a 15-second observation after load. Set `REFERENCE_PORT` to the previous Astro review and `ASTRO_PORT` to the optimized review. The original and Astro keys in this run’s JSON mean previous Astro and optimized Astro respectively. The [no-JavaScript crawl](../../tests/astro/crawl_preview.py) reads the optimized preview. The [v94 comparison](../../tests/astro/compare_workers.py) accepts `--search-tuning` to check the two specific markup changes against the original visible navigation and art candidates.
+
+The follow-up preview passed all 17 browser journeys. The offline scheduling checks intentionally return three 503 responses, which are recorded in the browser console. No page errors occurred. [Journey results](journeys.json)
 
 The footer font came from `@fontsource-variable/caveat` in the locked dependencies. FontTools 4.60.1 with Brotli 1.2.1 generated the subset once. The site builds it as a normal versioned asset. Its original license is [included](../../public/licenses/caveat-ofl.txt).
 
