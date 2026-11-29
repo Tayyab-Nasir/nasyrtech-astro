@@ -96,8 +96,21 @@ export function installType(root: HTMLElement) {
     const words = new IntersectionObserver(entries => entries.forEach(entry => {
       const group = entry.target as HTMLElement;
       if (!isStatic(group)) return;
+      cancelAnimationFrame(frames.get(group) ?? 0);
+      frames.delete(group);
       if (entry.isIntersecting) {
-        hasDelays(group); group.dataset.rolled = 'true'; rolled.add(group);
+        const fresh = !!group.querySelector('.roll-rest');
+        hasDelays(group);
+        const roll = () => {
+          frames.delete(group);
+          if (on && group.isConnected && isStatic(group)) {
+            group.dataset.rolled = 'true';
+            rolled.add(group);
+          }
+        };
+        // The new glyphs need an unrolled frame for the original CSS transition.
+        if (fresh) frames.set(group, requestAnimationFrame(() => frames.set(group, requestAnimationFrame(roll))));
+        else roll();
       } else if (rolled.delete(group)) group.dataset.rolled = 'false';
     }), { rootMargin: '0px 0px -8% 0px' });
     const brands = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -114,7 +127,6 @@ export function installType(root: HTMLElement) {
     const events = new AbortController();
     // onPointerEnter in AnimatedWords restarts the transition on two distinct
     // frames. Delegation keeps static cards and long legal documents lightweight.
-    const frames = new Map<HTMLElement, number>();
     root.addEventListener('pointerover', event => {
       const group = event.target instanceof Element ? event.target.closest<HTMLElement>('.word-group') : null;
       if (!group || !isStatic(group) || (event.relatedTarget instanceof Node && group.contains(event.relatedTarget))) return;
