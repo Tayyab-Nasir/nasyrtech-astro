@@ -13,7 +13,7 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const key='nasyrtech-optional-counts', worksheet='/services/workflow-automation/';
 const fragments=JSON.parse(await readFile(path.join(root,'tests/astro/motion_assistant_fragments.json'),'utf8'));
 const harness={name:'fail-optional-module-at-load',setup(b){
-  b.onLoad({filter:/[/\\](?:SiteAnalytics\.tsx|analytics-choice\.ts)$/},async({path:file})=>({
+  b.onLoad({filter:/[/\\](?:site-counts\.ts|analytics-choice\.ts)$/},async({path:file})=>({
     loader:file.endsWith('tsx')?'tsx':'ts',resolveDir:path.dirname(file),
     contents:`globalThis.checkOptional(${JSON.stringify(path.basename(file))});\n`+await readFile(file,'utf8')
   }));
@@ -50,7 +50,7 @@ function realm(t,{source=candidate,deny=[],saved,signal,pathname=worksheet,kind=
   w.eval(source);if(privacy)w.eval(parser);
   return {w,d,api:w.fixture,q:s=>d.querySelector(s),seen,refused,downloads:()=>downloads,requests,counts:()=>requests.filter(([u])=>u==='/api/site-count').map(([,i])=>JSON.parse(i.body))};
 }
-for(const blocked of ['analytics-choice.ts','SiteAnalytics.tsx'])test('real boot, launcher and worksheet survive rejected '+blocked,async t=>{
+for(const blocked of ['analytics-choice.ts','site-counts.ts'])test('real boot, launcher and worksheet survive rejected '+blocked,async t=>{
   const f=realm(t,{deny:[blocked],saved:'on'});
   await assert.doesNotReject(()=>f.api.boot(),'optional refusal prevented site entry');
   await until(()=>f.q('.nt-launcher'),'optional refusal prevented the real launcher');
@@ -106,7 +106,7 @@ test('after an endpoint refusal, later worksheet actions do not probe that trans
   assert.deepEqual(f.counts().map(x=>x.event),['page_open']);assert.equal(f.downloads(),1);
 });
 for(const [name,kind,pathname] of [['privacy','privacy','/privacy-policy/index.html'],['terms','terms','/terms-and-conditions/index.html'],['404','not-found','/missing/']])test(name+': rejected optional code cannot change the native shell or parser controls',async t=>{
-  const f=realm(t,{kind,pathname,privacy:kind==='privacy',deny:['analytics-choice.ts','SiteAnalytics.tsx']});
+  const f=realm(t,{kind,pathname,privacy:kind==='privacy',deny:['analytics-choice.ts','site-counts.ts']});
   if(kind==='privacy'){f.q('.counts-actions button:last-child').click();assert.equal(f.q('[role="status"]').textContent,'Usage counts Off for this browser.');}
   await f.api.boot();await until(()=>f.q('.nt-launcher'),'legal or 404 launcher missing');assert.deepEqual(f.seen,[]);assert.deepEqual(f.counts(),[]);
 });
@@ -126,6 +126,6 @@ test('the actual boot, launcher and island static import closures exclude both o
   for(const root of ['src/astro/runtime/boot.ts','src/AssistantLauncher.tsx','src/astro/WorksheetIsland.tsx','src/WorkflowWorksheet.tsx']){
     const walked=new Set();function visit(id){if(walked.has(id))return;walked.add(id);for(const dep of inputGraph[id]?.imports??[]){if(!dep.external&&dep.kind!=='dynamic-import')visit(dep.path);}}
     assert.ok(inputGraph[root],root);visit(root);assert.ok(walked.size>1);
-    assert.deepEqual([...walked].filter(k=>k==='src/SiteAnalytics.tsx'||k==='src/analytics-choice.ts'||k==='shared/site-analytics.ts'),[],root);
+    assert.deepEqual([...walked].filter(k=>k==='src/site-counts.ts'||k==='src/SiteAnalytics.tsx'||k==='src/analytics-choice.ts'||k==='shared/site-analytics.ts'),[],root);
   }
 });

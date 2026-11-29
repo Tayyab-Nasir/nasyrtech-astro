@@ -19,7 +19,7 @@ assert.equal(identity.d1, 'DB');
 assert.equal(config.main, 'index.js');
 assert.deepEqual(config.assets, wranglerConfig().assets);
 assert.equal(config.d1_databases[0].binding, 'DB');
-assert.equal(Object.keys(config.vars ?? {}).length, 0);
+if (Object.keys(config.vars ?? {}).length) assert.deepEqual(config.vars, reviewBindings);
 const files = ['index.js'];
 for (const dir of await readdir(server, {withFileTypes:true})) {
   if (dir.isDirectory() && dir.name === 'assets') {

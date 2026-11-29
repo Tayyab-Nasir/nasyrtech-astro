@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import {startReveals} from './reveals';
 import { setScrollDriver } from './state';
 
 export const revealSelector = '.about-bottom p, .principles, .section-intro p, .contact-copy p, .inner-lede, .case-narrative p';
@@ -20,13 +21,14 @@ export function startEngine(root: HTMLElement) {
   frame = requestAnimationFrame(tick);
   // A legal/static document without a reveal does not need GSAP/ScrollTrigger.
   // Where App actually choreographs an element, share its ticker with Lenis.
-  if (root.querySelector(`${revealSelector}, .hero-line, .manifesto`)) {
+  if (root.querySelector('.hero-line, .manifesto')) {
     void import('./shell-timeline').then(({ startTimelines }) => {
       if (!running) return;
       stopTimeline = startTimelines(root, lenis);
       cancelAnimationFrame(frame);
     }).catch(error => console.warn('Scroll animation unavailable; native content is still visible.', error));
   }
+  if (!root.querySelector('.hero-line, .manifesto')) stopTimeline=startReveals(root);
   return () => {
     running = false;
     cancelAnimationFrame(frame); stopTimeline?.(); dialogs.disconnect();

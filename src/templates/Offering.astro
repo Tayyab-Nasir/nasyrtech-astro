@@ -1,0 +1,49 @@
+---
+import AnimatedWords from "./Words.astro";
+import { buyerQuestions } from "../buyer-questions";
+import { ServiceMarketExamples } from "../ServiceMarketExamples";
+import { ArrowUpRight } from "@phosphor-icons/react";
+import { services } from "../content";
+import { ScrollArtwork, serviceArt } from "../VisualMedia";
+import { PortfolioCard, ServiceProcess } from "../ShowcaseExperience";
+import { serviceStories } from "../showcase-content";
+import { servicePath } from "../routes";
+import { offerings, offeringContact, pricingPath } from "../service-offerings";
+import { plansFor, priceSummary } from "../pricing-data";
+import { GameInterfaceBrief } from "../GameInterfaceBrief";
+import { WebsiteRedesignBrief, websiteRedesignBriefPath } from "../WebsiteRedesignBrief";
+import { icons, projectsByFamily, startingPoints, gameInterfaceStory, Questions, OfferingDirectory } from "../CatalogSections";
+import { linkFromPage } from "../astro/page-links";
+const projectLink = linkFromPage(Astro.url.pathname);
+interface Props { index:number }
+const {index} = Astro.props;
+const item=offerings[index],family=services[item.parent],Icon=icons[item.parent];
+const isGameInterface = item.slug === 'game-ui-ux';
+const isWebsiteDesign = item.slug === 'website-design';
+const story = isGameInterface ? gameInterfaceStory : serviceStories[item.parent];
+
+const servicePlans=plansFor(item);
+const focused = servicePlans[0];
+const faqs=[{title:`What does ${item.title.toLowerCase()} include?`,copy:`${item.intro} The scope can include ${item.scope.map(s=>s.toLowerCase()).join(', ')}. Each package lists its deliverable limits and review stages.`},{title:'What do you need from us to start?',copy:isGameInterface ? gameInterfaceStory.startingPoint : startingPoints[item.parent]},{title:'How is the project priced?',copy:`${item.title} packages are ${servicePlans.map(plan=>`${plan.name}: ${priceSummary(plan)}`).join('; ')}. Compare the package limits, included deliverables and review rounds on our pricing page. ${focused.note}`},...(buyerQuestions[item.slug] ?? []),...(isGameInterface ? gameInterfaceStory.faqs : story.faqs.slice(1,3))];
+---
+<section class="section offering-hero"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href={projectLink("/services/")}>Services</a><span>/</span><a href={projectLink(servicePath(family.id))}>{family.title}</a><span>/</span><span aria-current="page">{item.title}</span></nav><div class="offering-eyebrow"><Icon size={22}/><span>{family.title} / NasyrTech</span></div><h1><AnimatedWords text={item.title}/><span class="blue-word">.</span></h1><div class="offering-hero-bottom"><p class="inner-lede">{item.intro}</p><div><a class="pill-button dark" href={projectLink(offeringContact(item))}>Plan this project <ArrowUpRight size={20}/></a><a class="text-link" href={projectLink(pricingPath(family.id,item.slug))}>Explore packages <ArrowUpRight size={19}/></a></div></div><div class="offering-visual"><ScrollArtwork name={serviceArt[item.parent]}/><span>{family.preview}</span></div></section>
+    <section class="section offering-scope">
+      <div>
+        <span class="catalog-kicker">The deliverables</span>
+        <h2><AnimatedWords text="A focused brief."/><br/><span class="soft-word"><AnimatedWords text="A useful outcome."/></span></h2>
+        <p>{story.intro}</p>
+        {isWebsiteDesign && <a class="text-link redesign-brief-related" href="#website-redesign-brief">Get the website redesign brief <ArrowUpRight size={19} aria-hidden="true"/></a>}
+        {item.slug === 'go-to-market' && <a class="text-link redesign-brief-related" href="/resources/regional-launch-checklist/">Get the product launch checklist <ArrowUpRight size={19} aria-hidden="true"/></a>}
+        {item.slug === 'go-to-market' && <a class="text-link redesign-brief-related" href="/resources/gtm-engineering-sales-sequences/">How GTM engineering connects your CRM and sales sequences <ArrowUpRight size={19} aria-hidden="true"/></a>}
+        {item.slug === 'wordpress-webflow' && <a class="text-link redesign-brief-related" href={projectLink(websiteRedesignBriefPath)}>Plan your redesign and URL migration <ArrowUpRight size={19} aria-hidden="true"/></a>}
+      </div>
+      <div class="offering-scope-grid">{item.scope.map((scope,i)=><div><span>0{i+1}<Icon size={26} weight="light"/></span><h3><AnimatedWords text={scope}/></h3></div>)}</div>
+    </section>
+    {isGameInterface && <GameInterfaceBrief item={item}/>}
+    {isWebsiteDesign && <WebsiteRedesignBrief item={item}/>}
+    <ServiceProcess story={story}/>
+    <section class="section offering-work"><div class="section-intro"><h2><AnimatedWords text="See the thinking."/><br/><span class="soft-word"><AnimatedWords text="Explore the work."/></span></h2><p>Relevant projects from the NasyrTech portfolio.<br/>Each case study brings the approach into focus.</p></div><div class="portfolio-exhibition-grid">{projectsByFamily[item.parent].map(project=><PortfolioCard index={project}/>)}</div></section>
+    <section class="section offering-package-callout"><Icon size={45} weight="light"/><div><h2><AnimatedWords text="The right scope for you."/></h2>{isGameInterface ? <p>{focused.name} covers {focused.summary.toLowerCase()} for {priceSummary(focused)}, with editable Figma files and export assets. The estimated delivery window is {focused.delivery}.</p> : <p>Packages from {priceSummary(focused)}. Compare the deliverables, production stages and review rounds, then choose your next move.</p>}</div><a href={projectLink(pricingPath(family.id,item.slug))} class="pill-button">Compare packages <ArrowUpRight size={20}/></a></section>
+    <ServiceMarketExamples family={family.id} offering={item.slug}/>
+    <Questions items={faqs} label={`About ${item.title.toLowerCase()}, the scope and where to start.`}/><OfferingDirectory parent={item.parent}/>
+    <section class="section page-invitation"><h2><AnimatedWords text="Your next move."/><br/><span class="soft-word"><AnimatedWords text="Let’s shape it."/></span></h2><a href={projectLink(offeringContact(item))} class="pill-button dark">Start with your brief <ArrowUpRight size={20}/></a></section>

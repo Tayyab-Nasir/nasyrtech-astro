@@ -1,9 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+/// <reference types="vite/client" />
+import { useContext, useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
-import { useSiteMotion } from './MotionPreference';
+import { HydratedWords, useSiteMotion } from './MotionPreference';
 
 export function RollLetters({ text, singleVisibleRow = false }: { text: string; singleVisibleRow?: boolean }) {
   const enabled = useSiteMotion();
+  // Static sections keep their words and line boxes. The shared observer builds
+  // individual animated letters only for a heading about to move.
+  const inIsland=useContext(HydratedWords);
+  if (import.meta.env?.SSR && !inIsland) {
+    const words=text.split(' ');
+    return <><span className="sr-only">{text}</span><span aria-hidden="true" data-roll-text={singleVisibleRow?'single':'double'}>{words.map((word,i)=><span className="roll-word" key={i}><span className="roll-window roll-rest">{word}</span>{i<words.length-1?' ':''}</span>)}</span></>;
+  }
   let position = 0;
   return <><span className="sr-only">{text}</span><span aria-hidden="true">{text.split(" ").map((word, wi, words) => {
     const start = position;

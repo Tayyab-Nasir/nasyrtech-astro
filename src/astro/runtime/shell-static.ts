@@ -23,8 +23,8 @@ export function installProgress(root: HTMLElement) {
 }
 
 /** The poster, video, sizes and all footer links are already the original SSR. */
-export function installFooterFilm(root: HTMLElement) {
-  const film = root.querySelector<HTMLElement>('.footer-film-card > .ambient-film');
+export function installFooterFilm(root: HTMLElement, name:'hero'|'footer'='footer') {
+  const film = root.querySelector<HTMLElement>(name==='hero'?'.hero-parallax > .ambient-film':'.footer-film-card > .ambient-film');
   const video = film?.querySelector('video');
   if (!film || !video) return;
   let visible = false, failed = false, running = false;
@@ -36,7 +36,7 @@ export function installFooterFilm(root: HTMLElement) {
     if (play === running) return;
     running = play;
     if (!play) { video.pause(); return; }
-    if (!video.hasAttribute('src')) video.src = `/videos/ambient/footer-${matchMedia('(max-width: 800px)').matches ? 'mobile' : 'desktop'}.mp4`;
+    if (!video.hasAttribute('src')) video.src = `/videos/ambient/${name}-${matchMedia('(max-width: 800px)').matches ? 'mobile' : 'desktop'}.mp4`;
     void video.play().catch(() => { /* Autoplay restrictions keep the original poster. */ });
   };
   video.addEventListener('playing', () => { film.dataset.playing = 'true'; });
@@ -49,20 +49,30 @@ export function installFooterFilm(root: HTMLElement) {
   subscribe(sync); document.addEventListener('visibilitychange', sync);
 }
 
-// RollLetters renders semantic text plus two already complete rows. Only set
-// its compositor delay, not the letters/content. Skip all React-owned surfaces.
 function stagger(group: HTMLElement, enabled: boolean) {
   const text = group.querySelector(':scope > .sr-only')?.textContent;
-  if (!text) return;
-  let start = 0;
+  const rows = group.querySelector<HTMLElement>(':scope > [aria-hidden]');
+  if (!text || !rows) return;
   const words = text.split(' ');
-  group.querySelectorAll<HTMLElement>(':scope > [aria-hidden] > .roll-word').forEach((row, wi) => {
-    row.querySelectorAll<HTMLElement>('.roll-glyph').forEach((glyph, i) => {
-      const delay = enabled ? Math.min(.24, Math.abs(start + i - (text.length - 1) / 2) * .018) : 0;
-      glyph.style.transitionDelay = `${delay}s`;
-    });
-    start += (words[wi]?.length ?? 0) + 1;
-  });
+  let start = 0;
+  for (const [wi,row] of [...rows.children].entries()) {
+    const word=words[wi] ?? '';
+    const delay=(i:number)=>enabled?Math.min(.24,Math.abs(start+i-(text.length-1)/2)*.018):0;
+    const rest=row.querySelector('.roll-rest');
+    if(rest && enabled){
+      const letters=document.createDocumentFragment();
+      for(const [i,letter] of [...word].entries()){
+        const frame=document.createElement('span'),glyph=document.createElement('span'),first=document.createElement('span');
+        frame.className='roll-window';glyph.className=rows.dataset.rollText==='single'?'roll-glyph single-row':'roll-glyph';
+        glyph.style.transitionDelay=delay(i)+'s';first.textContent=letter;
+        glyph.append(first, first.cloneNode(true));frame.append(glyph);letters.append(frame);
+      }
+      rest.replaceWith(letters);
+    }else{
+      row.querySelectorAll<HTMLElement>('.roll-glyph').forEach((glyph,i)=>{glyph.style.transitionDelay=delay(i)+'s';});
+    }
+    start+=word.length+1;
+  }
 }
 
 const logos = '.site-header .wordmark .brand-logo, #site-menu .wordmark .brand-logo, .footer-film-content > a .brand-logo';

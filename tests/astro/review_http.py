@@ -51,7 +51,7 @@ def main():
         assert body==file.read_bytes(),('unexpected served document',path)
         assert not re.search(rb'/@vite/client|/src/main\.tsx|@react-refresh|__vite_ping|<script[^>]+src="/assets/(?:HomePage|InnerPages|index)-',body),path
         islands=re.findall(rb'<astro-island\b[^>]*>',body)
-        assert len(islands)==int(kind in ('home','pricing','contact')),(path,len(islands))
+        assert len(islands)==int(kind=='pricing' or path=='/services/workflow-automation/'),(path,len(islands))
         resources=set(x.decode() for x in re.findall(rb'(?:src|href|component-url|renderer-url)="(/assets/[^"<>]+\.(?:js|css))"',body))
         linked.update(resources);docs[path]={'status':code,'sha256':sha256(body).hexdigest(),'bytes':len(body),'islands':len(islands)}
     assets={}

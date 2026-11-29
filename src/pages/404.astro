@@ -1,7 +1,6 @@
 ---
 import { resolvePage } from '../routes';
 import Site from '../layouts/Site.astro';
-
-const page = resolvePage('/404/');
+import NotFound from '../templates/NotFound.astro';
 ---
-<Site page={page} />
+<Site page={resolvePage('/404/')}><NotFound/></Site>

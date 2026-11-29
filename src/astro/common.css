@@ -18,3 +18,5 @@
 @import "../service-refinement.css";
 @import "../brand-intro.css";
 @import "../performance.css";
+
+.roll-rest { line-height:1.13; font-kerning:none; font-variant-ligatures:none; }

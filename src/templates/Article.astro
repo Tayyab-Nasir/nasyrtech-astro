@@ -1,0 +1,25 @@
+---
+import RegionalLaunchArticle from './RegionalLaunchArticle.astro';
+import GameHudHandoffArticle from './GameHudHandoffArticle.astro';
+import GtmEngineeringArticle from './GtmEngineeringArticle.astro';
+import WebsiteRedesignHandoverArticle from './WebsiteRedesignHandoverArticle.astro';
+import TourismWebsiteArticle from './TourismWebsiteArticle.astro';
+import SportsClubWebsiteArticle from './SportsClubWebsiteArticle.astro';
+import FirstWorkflowArticle from './FirstWorkflowArticle.astro';
+import ExplainerBriefArticle from './ExplainerBriefArticle.astro';
+import EnquiryHandoffArticle from './EnquiryHandoffArticle.astro';
+const articles = {
+  '/resources/regional-launch-checklist/':RegionalLaunchArticle,
+  '/resources/game-hud-handoff/':GameHudHandoffArticle,
+  '/resources/gtm-engineering-sales-sequences/':GtmEngineeringArticle,
+  '/resources/website-redesign-handover/':WebsiteRedesignHandoverArticle,
+  '/resources/tourism-website-redesign/':TourismWebsiteArticle,
+  '/resources/sports-club-website-redesign/':SportsClubWebsiteArticle,
+  '/resources/choose-first-workflow-automation/':FirstWorkflowArticle,
+  '/resources/animated-explainer-brief/':ExplainerBriefArticle,
+  '/resources/website-enquiry-handoff/':EnquiryHandoffArticle
+};
+const Template=articles[Astro.url.pathname as keyof typeof articles];
+if(!Template) throw new Error('Missing article template for '+Astro.url.pathname);
+---
+<Template/>

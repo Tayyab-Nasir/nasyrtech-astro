@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { enhance } from './surface';
 import { prepareGallery } from './home-gallery-layout';
+import { installHeroEffects } from './hero-effects';
 import { prepareHeroControl } from './home-motion-control';
 
 // React's package is CommonJS: a split ESM chunk can expose only its default.
@@ -18,19 +19,14 @@ function section(selector: string, load: () => Promise<ComponentType>, when: 'ne
 const installed = new WeakSet<Element>();
 export function installHome(): void {
   if (document.body.dataset.pageKind !== 'home') return;
-  const hero = document.querySelector('.cinematic-hero');
+  const hero = document.querySelector<HTMLElement>('.cinematic-hero');
   // The wrapper is only the installation key; it is never a render target.
   const owner = hero?.closest('main');
   if (!hero || !owner || installed.has(owner)) return;
   installed.add(owner);
 
   prepareHeroControl(hero);
-  // Keep the first-painted heading, caption, links and focused controls in place.
-  // The shared shell already owns their word rolls, springs and GSAP entrances.
-  section('.hero-backdrop-anchor', () => import('./home-hero').then(m => m.HeroBackdrop), 'now');
-  section('.typewriter-slot', () => import('./home-hero').then(m => m.TypewriterWord), 'now');
-
-  section('.creative-ticker', () => import('./home-ticker').then(m => m.default));
+  installHeroEffects(hero);
   section('#work.case-studies', () => import('../../CaseStudies').then(m => m.default));
   const gallery = document.querySelector('#services.services');
   if (gallery) {
@@ -47,16 +43,4 @@ export function installHome(): void {
   section('#process.process-band', () => import('../../ProcessSection').then(m => m.default));
   section('#faq.faq-section', () => import('../../FAQSection').then(m => m.default));
 
-  // Never replace #contact, its grid, or the form. These three word groups are
-  // the only source React controls outside the original Astro form island here.
-  for (const group of document.querySelectorAll('#contact-heading .animated-words')) {
-    const text = group.querySelector(':scope > .sr-only')?.textContent;
-    if (!text) continue;
-    enhance(group, async () => {
-      const [createElement, { AnimatedWords }] = await Promise.all([
-        elementFactory(), import('../WordMotion'),
-      ]);
-      return () => createElement(AnimatedWords, { text });
-    }, 'near');
-  }
 }

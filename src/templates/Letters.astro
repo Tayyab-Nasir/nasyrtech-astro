@@ -1,0 +1,6 @@
+---
+interface Props { text:string; singleVisibleRow?:boolean }
+const {text,singleVisibleRow=false}=Astro.props;
+const words=text.split(' ');
+---
+<span class="sr-only">{text}</span><span aria-hidden="true" data-roll-text={singleVisibleRow ? 'single' : 'double'}>{words.map((word,i)=><span class="roll-word"><span class="roll-window roll-rest">{word}</span>{i !== words.length - 1?' ':''}</span>)}</span>

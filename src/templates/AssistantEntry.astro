@@ -1,0 +1,15 @@
+---
+import { ChatCircleDots, ArrowUpRight, X } from '@phosphor-icons/react';
+---
+<template id="assistant-entry"><div class="nt-assistant" data-native-scroll data-open="false">
+  <button class="nt-launcher" type="button" aria-label="Open NasyrTech assistant" aria-expanded="false">
+    <span class="nt-launcher-icon"><ChatCircleDots size={27} weight="regular"/></span>
+    <span class="nt-launcher-label">Ask NasyrTech <span>Ideas start here.</span></span>
+  </button>
+</div></template>
+<template id="assistant-greeting"><aside class="nt-greeting" aria-label="NasyrTech assistant introduction">
+  <button type="button" class="nt-greeting-close" aria-label="Dismiss assistant greeting"><X size={15}/></button>
+  <span class="nt-eyebrow">A GOOD PLACE TO START</span>
+  <button type="button" class="nt-greeting-action">Have an idea?<br/>Let's find your next step. <ArrowUpRight size={20}/></button>
+  <p>Services, packages, or a chat with the team.</p>
+</aside></template>

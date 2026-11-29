@@ -1,0 +1,10 @@
+---
+import AnimatedWords from "./Words.astro";
+import { BrandLogo } from "../BrandLogo";
+interface Props { first:string; second:string; body:string }
+const { first, second, body } = Astro.props;
+---
+<section class="inner-hero section">
+    <h1><AnimatedWords text={first}/><br/><span class="soft-word"><AnimatedWords text={second}/></span></h1>
+    <div class="inner-hero-bottom"><BrandLogo symbolOnly tone="blue" animated/><p class="inner-lede">{body}</p></div>
+  </section>

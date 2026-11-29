@@ -1,0 +1,78 @@
+---
+import AnimatedWords from "./Words.astro";
+import RollingLink from "./RollingLink.astro";
+import { studioLocations } from "../../shared/studio-locations";
+import { projects, services } from "../content";
+import { ParallaxImage } from "../MotionExperience";
+import { PixelReveal } from "../PixelReveal";
+import { coordinateLabel } from "../location-cartography";
+import { marketCoordinates } from "../market-geography";
+import { MarketHeroImage } from "../ServiceAreasPage";
+import { TorontoReconciliation } from "../TorontoReconciliation";
+import { marketBriefs } from "../market-briefs";
+import { withProjectMarket } from "../market-index";
+import { marketPhotos } from "../market-photos";
+import { offeringContact, offerings } from "../service-offerings";
+import { capabilities, ServiceChoice } from "../MarketServices";
+interface Props { market:import('../market-index').Market }
+const {market}=Astro.props;
+const brief = marketBriefs[market.slug];
+const photo = marketPhotos[market.slug];
+const point = marketCoordinates[market.slug];
+const project = projects.find(entry => entry.slug === market.caseSlug)!;
+const studio = studioLocations.find(location => location.id === (market.slug === 'new-york' ? 'brooklyn' : market.slug));
+const enquiry = withProjectMarket('/contact/#project-brief', market);
+const animation = market.slug === 'toronto' && offerings.find(item => item.slug === brief.services.animation.slug);
+---
+<div class="service-area-page">
+    <section class="section market-intro city-intro">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/service-areas/">Service areas</a><span>/</span><span aria-current="page">{market.city}</span>
+      </nav>
+      <div class="market-hero"><div class="market-heading">
+        <h1><AnimatedWords text="Digital services"/> <strong><AnimatedWords text={'in ' + market.city + '.'}/></strong></h1>
+        <p>{market.description}</p>
+        <div class="market-actions"><a class="market-button" href={enquiry}>Start a project</a>
+          <RollingLink class="location-inline" href="#services" text="Explore services"/></div>
+      </div><figure class="market-figure">
+        {photo ? <>
+          <MarketHeroImage slug={market.slug} alt={photo.alt}/>
+          <figcaption>Cropped photo by <a href={photo.source}>{photo.author}</a> (<a href={photo.licenseUrl}>{photo.license}</a>)</figcaption>
+        </> : <>
+          <MarketHeroImage slug={market.slug} atlas alt={'Atlas centered on ' + market.city + ', ' + market.country}/>
+          <figcaption>{market.city} city coordinates · {coordinateLabel(point)} · <a href={'https://www.geonames.org/' + point.geoname + '/'}>GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</figcaption>
+        </>}
+      </figure></div>
+    </section>
+    <section class="section market-example" aria-labelledby="example-title">
+      <div class="market-example-copy">
+        <p class="market-label">Example project brief</p>
+        <h2 id="example-title"><AnimatedWords text={brief.headline}/></h2>
+        <p>{brief.context}</p><p>{brief.scenario}</p>
+        <a class="market-source" href={brief.source.url}>{brief.source.label}</a>
+      </div>
+      <figure class="market-work">
+        <a class="pixel-target" data-cursor="READ" href={withProjectMarket('/case-studies/' + market.caseSlug + '/', market)}>
+          <div class="market-project-frame"><ParallaxImage src={project.image} alt={project.alt}/><PixelReveal label="Explore the case study" compact/></div>
+          <span class="market-work-caption">{project.name}<small>{project.status === 'concept' ? 'Studio concept' : 'Portfolio project'} / {project.type}</small></span>
+        </a>
+      </figure>
+    </section>
+    <section class="section market-services" id="services" aria-labelledby="market-services-heading">
+      <h2 id="market-services-heading"><AnimatedWords text={'Services in ' + market.city}/></h2>
+      <p class="market-section-copy">Commission a single service or combine them in one brief. Each starting price links to the full package scope.</p>
+      <div class="market-service-grid">{capabilities.map(capability =>
+        <ServiceChoice capability={capability} market={market} brief={brief}/>)}</div>
+    </section>
+    {animation && <TorontoReconciliation enquiry={withProjectMarket(offeringContact(animation), market)}/>}
+    <section class="section market-planning" aria-labelledby="planning-title">
+      <div><h2 id="planning-title"><AnimatedWords text="Before you brief us"/></h2><h3>{brief.question}</h3><p>{brief.answer}</p></div>
+      <div class="market-checklist"><h3>What to send</h3><ul>{brief.checklist.map(item => <li>{item}</li>)}</ul>
+        <a class="market-button" href={enquiry}>Start a project</a></div>
+    </section>
+    <section class="section market-delivery" aria-label="Working with the studio">
+      {studio ? <div><h2>Our {studio.city} studio</h2><a class="location-inline" href={'/locations/#' + studio.id}>View the studio address and directions</a></div>
+        : <div><h2>Working with us from {market.city}</h2><p>We work with {market.city} teams remotely. Include your preferred time zone and who will review the work in your project enquiry.</p></div>}
+      <a class="location-inline" href="/service-areas/#markets">Browse all service areas</a>
+    </section>
+  </div>

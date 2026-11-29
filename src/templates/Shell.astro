@@ -1,0 +1,31 @@
+---
+import { ArrowUpRight, List, X } from '@phosphor-icons/react';
+import { BrandLogo } from '../BrandLogo';
+import { navigation, type Page } from '../routes';
+import { linkFromPage } from '../astro/page-links';
+import AssistantEntry from './AssistantEntry.astro';
+import Footer from './Footer.astro';
+import RollingLink from './RollingLink.astro';
+interface Props { page:Page }
+const {page}=Astro.props;
+const home=page.kind==='home';
+const projectLink=linkFromPage(page.path);
+const menu=[{label:'Home',href:'/'},...navigation,{label:'Locations',href:'/locations/'},{label:'Contact us',href:'/contact/'}];
+---
+<div class={home?undefined:'inner-shell'} data-motion="off">
+  <div class="reading-progress" aria-hidden="true" style="transform:scaleX(0)"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="/" aria-label="NasyrTech home"><BrandLogo tone={home?'original':'blue'} animated/></a>
+    <nav aria-label="Main navigation">{navigation.map(item=><RollingLink class="text-link" href={projectLink(item.href)} aria-current={page.path.startsWith(item.href)?'page':undefined} text={item.label}/>)}</nav>
+    <a class="nav-cta" href={projectLink('/contact/')}><span class="accent-dot"></span> Let's talk <ArrowUpRight size={18}/></a>
+    <button type="button" class="menu-trigger icon-button" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="site-menu"><List size={23}/></button>
+  </header>
+  <main id="main"><slot/></main>
+  <Footer/><AssistantEntry/>
+  <dialog id="site-menu" class="menu-dialog" aria-label="Navigation">
+    <div class="menu-header"><a class="wordmark" href="/" aria-label="NasyrTech home"><BrandLogo tone="blue" animated/></a><button type="button" class="icon-button" autofocus aria-label="Close navigation"><X size={28}/></button></div>
+    <nav aria-label="All pages">{menu.map(item=><RollingLink href={projectLink(item.href)} aria-current={page.path===item.href?'page':undefined} text={item.label}/>)}</nav>
+    <p>Ideas made extraordinary.</p>
+  </dialog>
+</div><div aria-hidden="true" class="interactive-cursor " style="transform:translateX(-100px) translateY(-100px)"><span></span></div>

@@ -8,7 +8,7 @@ import { studioContact, studioLocations } from '../shared/studio-locations';
 import { useProjectLink } from './project-market-links';
 import { socialProfiles } from './social-links';
 
-const socialIcons = {
+export const socialIcons = {
   LinkedIn: LinkedinLogo,
   Facebook: FacebookLogo,
   Instagram: InstagramLogo,

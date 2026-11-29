@@ -1,19 +1,19 @@
-import { ProjectLinkContext, usePageProjectLink } from './project-market-links';
-import { decodeFragment } from './navigation-state';
+import { ProjectLinkContext, usePageProjectLink } from '../../../src/project-market-links';
+import { decodeFragment } from '../../../src/navigation-state';
 import { useEffect, useRef, useState } from "react";
 import type { ComponentType } from 'react';
 import { ArrowUpRight, List, X } from "@phosphor-icons/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { RollingLink, initialMotion, MotionExperience, ReadingProgress, rememberMotion } from "./MotionExperience";
-import { BrandLogo } from "./BrandLogo";
-import BrandIntro, { shouldShowIntro } from './BrandIntro';
-import { SiteAnalytics } from './SiteAnalytics';
-import StudioFooter from "./StudioFooter";
-import { PhysicsLink, PhysicsButton } from "./PhysicsControl";
-import { navigation, origin, resolvePage } from "./routes";
-import type { Page } from './routes';
-import AssistantLauncher from './AssistantLauncher';
+import { RollingLink, initialMotion, MotionExperience, ReadingProgress, rememberMotion } from "../../../src/MotionExperience";
+import { BrandLogo } from "../../../src/BrandLogo";
+import BrandIntro, { shouldShowIntro } from '../../../src/BrandIntro';
+import { SiteAnalytics } from '../../../src/SiteAnalytics';
+import StudioFooter from "../../../src/StudioFooter";
+import { PhysicsLink, PhysicsButton } from "../../../src/PhysicsControl";
+import { navigation, origin, resolvePage } from "../../../src/routes";
+import type { Page } from '../../../src/routes';
+import AssistantLauncher from '../../../src/AssistantLauncher';
 
 gsap.registerPlugin(ScrollTrigger);
 

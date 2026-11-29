@@ -5,6 +5,7 @@ import { writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { contextAsset } from './scripts/astro/context-asset.mjs';
+import { addImageHints } from './scripts/astro/image-hints.mjs';
 import { publishAssets } from './scripts/astro/public-assets.mjs';
 
 const publicSource = fileURLToPath(new URL('./public/', import.meta.url));
@@ -14,6 +15,7 @@ const nativePricing = {name:'native-pricing-before-hydration', hooks:{
 const sourceAssets = {
   name: 'published-source-assets',
   hooks: { 'astro:build:done': async ({ dir }) => {
+    await addImageHints(fileURLToPath(dir));
     await publishAssets(publicSource, fileURLToPath(dir));
     const asset=await contextAsset();
     await writeFile(join(fileURLToPath(dir),'assets',asset.name),asset.bytes);

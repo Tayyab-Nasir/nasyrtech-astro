@@ -37,7 +37,7 @@ function AnimationPortfolio() {
   return <div className="animation-collection"><div className="portfolio-exhibition-grid">{projects.map((p,i)=>p.categories?.includes('Motion & video')&&p.status==='completed'?<PortfolioCard key={p.name} index={i}/>:null)}</div><p className="concept-disclosure">Animation and motion work for NasyrTech clients. Explore the visual direction, storytelling and finished project imagery.</p></div>;
 }
 
-function portfolioEntry(index:number) {
+export function portfolioEntry(index:number) {
   const project=projects[index];
   return {href:projectPath(index), image:publishedArt(projectArt[index]), name:project.name, type:project.type, status:project.status,
     ...(project.status==='completed'?{}:{attribution:projectAttribution(index),year:project.year}), categories:categoriesForProject(index)};

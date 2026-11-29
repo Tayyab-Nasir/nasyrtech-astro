@@ -1,17 +1,16 @@
+import { OfferingDirectory } from './CatalogSections';
+import { ImageStage, projectServices, conceptNotes, disciplineIcons } from "./ProjectSections";
 import LegalPage from './LegalPage';
 import { PixelReveal } from './PixelReveal';
 import { ScrollArtwork, ArtImage, projectArt, artSrcSet } from './VisualMedia';
-import { PenNib, Code, DeviceMobile, Megaphone, FilmStrip, GameController, Circuitry } from '@phosphor-icons/react';
-import { useRef } from "react";
-import { motion as m, useScroll, useTransform } from "framer-motion";
+
 import { ArrowLeft, ArrowUpRight, Asterisk } from "@phosphor-icons/react";
-import { AnimatedWords, useSiteMotion } from "./MotionExperience";
+import { AnimatedWords } from "./MotionExperience";
 import { PhysicsLink } from "./PhysicsControl";
 import { BrandLogo } from "./BrandLogo";
 import { projects, services, projectAttribution, projectOrder } from "./content";
 import { ExpandedPortfolio, ServiceExperience, SpecialtyPage, MotionFilm, ProjectImage } from "./ShowcaseExperience";
-import { newConcepts } from "./showcase-content";
-import { completedProjects } from './completed-projects';
+
 import { ProjectMedia, WorkflowConcept } from './ProjectMedia';
 import { ConceptIdentity } from './ConceptIdentity';
 import ServicesGallery from "./ServicesGallery";
@@ -21,7 +20,7 @@ import FAQSection from "./FAQSection";
 import ContactSection from "./ContactSection";
 import { contactPath, projectPath, servicePath } from "./routes";
 import type { Page } from "./routes";
-import PricingPage, { OfferingDirectory, OfferingPage } from './CatalogPages';
+import PricingPage, { OfferingPage } from './CatalogPages';
 import { offeringContact, offeringLink, offeringPath, offerings } from './service-offerings';
 import LocationsPage, { ContactLocations } from './LocationsPage';
 import ServiceAreasPage from './ServiceAreasPage';
@@ -46,16 +45,6 @@ function PageHeading({ first, second, body, ready }: { first: string; second: st
   </section>;
 }
 
-function ImageStage({ src, alt, logo = false, eager = false, srcSet, position, preserveFrame = false }: { src: string; alt: string; logo?: boolean; eager?: boolean; srcSet?: string; position?: string; preserveFrame?:boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const enabled = useSiteMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
-  return <div ref={ref} className={`inner-image-stage ${logo ? "is-logo" : ""} ${preserveFrame?'is-site-capture':''}`}>
-    <m.img src={src} srcSet={srcSet} sizes={srcSet ? "(max-width: 800px) 100vw, 92vw" : undefined} alt={alt} width="3840" height="2160" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} decoding="async" style={{ y: enabled && !preserveFrame ? y : 0, scale: enabled && !logo && !preserveFrame ? 1.14 : 1, objectPosition:position }}/>
-  </div>;
-}
-
 function ProjectInvitation({
   href = contactPath(),
   label = "Plan your project",
@@ -69,17 +58,6 @@ function ProjectInvitation({
   </section>;
 }
 
-const projectServices = [[0, 1], [0, 1], [4, 5, 3], [0, 1, 4], ...newConcepts.map(p=>p.related), ...completedProjects.map(p=>p.related)];
-const conceptNotes = [
-  { challenge: "Make everyday listening feel like a personal statement. The concept asks how a new audio brand could stand out through a recognisable identity, without relying on a long list of technical claims.", application: "A bold packaging direction gives the product a clear presence on a shelf or a screen. The same typography, palette and image language carry into merchandise, campaign layouts and a proposed digital storefront.", takeaway: "One confident visual system, from the first impression to the product in your hands." },
-  { challenge: "Create a skincare direction that makes choosing feel simple. The brief explores how restraint, useful product information and tactile materials could bring clarity to a crowded category.", application: "A packaging family and storefront direction share generous spacing and a clear hierarchy. Silver and chalk-white materials create continuity between the physical product and its digital presentation.", takeaway: "A calm, coherent identity that gives the product room to speak." },
-  { challenge: "Turn the energy of gaming into a visual world people would want to enter. The concept explores a campaign that feels expressive across static images, motion and interactive touchpoints.", application: "The art direction establishes a language for campaign graphics, proposed motion sequences and interactive experiences. These are exploratory directions; they are not presented as a shipped game or measured campaign.", takeaway: "A visual invitation to participate, built around the energy of play." },
-  { challenge: "Connect a broad creative and technology offering through one recognisable identity. The supplied circuit-inspired N and custom wordmark provide the starting point for the NasyrTech experience.", application: "The original mark appears in the opening animation, site navigation, editorial sections and dimensional footer. Royal blue, Archivo typography and repeatable motion connect the identity across the website.", takeaway: "A consistent digital identity with movement built into its expression." },
-  ...newConcepts.map(({challenge,application,takeaway})=>({challenge,application,takeaway})),
-  ...completedProjects.map(({challenge,application,takeaway})=>({challenge,application,takeaway})),
-];
-
-
 function ServicesPage({ ready }: { ready: boolean }) {
   return <>
     <PageHeading first="Big picture." second="Every little detail." body="Branding, development, marketing and AI. Seven connected disciplines, shaped around the things your business needs next." ready={ready}/>
@@ -88,7 +66,6 @@ function ServicesPage({ ready }: { ready: boolean }) {
   </>;
 }
 
-const disciplineIcons=[PenNib,Code,DeviceMobile,Megaphone,FilmStrip,GameController,Circuitry];
 function ServicePage({ index, ready }: { index: number; ready: boolean }) {
   const projectLink=useProjectLink();
   const service = services[index], DisciplineIcon=disciplineIcons[index];

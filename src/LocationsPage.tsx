@@ -37,7 +37,7 @@ export function ContactLocations() {
   </section>;
 }
 
-function CityMarquee() {
+export function CityMarquee() {
   const strip=useRef<HTMLDivElement>(null), enabled=useSiteMotion();
   useEffect(()=>{
     if(!enabled||!strip.current)return;
@@ -52,7 +52,7 @@ function CityMarquee() {
   </div></div>;
 }
 
-function LocationDirectory() {
+export function LocationDirectory() {
   const directory=useRef<HTMLElement>(null), enabled=useSiteMotion();
   useEffect(()=>{
     if(!enabled||!directory.current)return;

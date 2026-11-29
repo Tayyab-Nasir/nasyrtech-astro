@@ -1,0 +1,5 @@
+---
+import Letters from './Letters.astro';
+interface Props { text:string; singleVisibleRow?:boolean }
+---
+<span class="word-group animated-words" data-rolled="false"><Letters {...Astro.props}/></span>

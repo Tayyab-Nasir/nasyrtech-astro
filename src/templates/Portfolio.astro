@@ -1,0 +1,13 @@
+---
+import AnimatedWords from "./Words.astro";
+import PortfolioExhibition from "../astro/runtime/inner-exhibition";
+import { ArrowUpRight } from "@phosphor-icons/react";
+import { projects, projectOrder } from "../content";
+import { portfolioCategories } from "../showcase-content";
+import { portfolioEntry } from "../ShowcaseExperience";
+import { linkFromPage } from "../astro/page-links";
+const projectLink = linkFromPage(Astro.url.pathname);
+---
+<section class="section portfolio-intro"><h1><AnimatedWords text="Ideas in action."/><br/><span class="soft-word"><AnimatedWords text="Possibilities on show."/></span></h1><div><p>Brand worlds. Digital products. Stories in motion. Explore completed websites and original work across the NasyrTech studio.</p><p class="concept-note">Completed projects, our own identity and clearly labeled concept studies.</p></div></section>
+    <PortfolioExhibition cards={projectOrder().map(portfolioEntry)} categories={portfolioCategories}/>
+    <section class="section page-invitation"><h2><AnimatedWords text="Your next chapter."/><br/><span class="soft-word"><AnimatedWords text="Let’s create it."/></span></h2><a class="pill-button dark" href={projectLink("/contact/")}>Plan your project <ArrowUpRight size={20}/></a></section>

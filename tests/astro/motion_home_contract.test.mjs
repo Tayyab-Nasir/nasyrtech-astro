@@ -66,10 +66,7 @@ test('home installer is dormant off-route and keeps the hero and ticker independ
   const installer=byEntry('/home.ts');assert.ok(installer);
   const initial=staticInputs(outputs,installer);
   assert.ok(!initial.some(x=>x.startsWith('node_modules/react')||catalogue.test(x)||belowfold.test(x)),`Installer pulled content or UI eagerly: ${initial}`);
-  for(const part of ['/home-hero.tsx','/home-ticker.tsx']){
-    const chunk=byEntry(part);assert.ok(chunk,`Missing real independent boundary for ${part}`);
-    const bad=staticInputs(outputs,chunk).filter(x=>catalogue.test(x)||belowfold.test(x));assert.deepEqual(bad,[],`Visible ${part} pulled in deferred content`);
-  }
+  assert.ok(initial.some(x=>x.endsWith('/hero-effects.ts')), 'The native hero must start without a renderer');
   for(const file of ['CaseStudies','ServicesGallery','AboutSection','ScrollSignature','ProcessSection','FAQSection'])assert.ok(byEntry('/'+file+'.tsx'),`${file} has no independent dynamic boundary`);
   for(const p of Object.keys(data.metafile.inputs))assert.doesNotMatch(p.replaceAll('\\','/'),/src\/(?:HomePage|App|InnerPages|ContactSection|astro\/ContactForm)\.tsx$/);
   // Evaluate the installer with a non-home document only. No React imports or real DOM may be needed to return.

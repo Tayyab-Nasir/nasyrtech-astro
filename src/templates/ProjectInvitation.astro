@@ -1,0 +1,13 @@
+---
+import AnimatedWords from "./Words.astro";
+import { ArrowUpRight } from "@phosphor-icons/react";
+import { linkFromPage } from "../astro/page-links";
+const projectLink = linkFromPage(Astro.url.pathname);
+import { contactPath } from '../routes';
+interface Props { href?:string; label?:string; title?:string; second?:string }
+const { href=contactPath(), label="Plan your project", title="Your next big idea.", second="Let’s make it happen." } = Astro.props;
+---
+<section class="section page-invitation">
+    <h2><AnimatedWords text={title}/><br/><span class="soft-word"><AnimatedWords text={second}/></span></h2>
+    <a href={projectLink(href)} class="pill-button dark">{label} <ArrowUpRight size={20}/></a>
+  </section>

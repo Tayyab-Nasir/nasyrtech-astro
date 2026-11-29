@@ -147,7 +147,7 @@ test('city guides pre-render their featured work and FAQ handoffs, and the conta
     ssr: { noExternal: ['gsap'] },
   });
   t.after(() => server.close());
-  const { render } = await server.ssrLoadModule('/src/entry-server.tsx');
+  const { render } = await server.ssrLoadModule('/tests/astro/legacy/entry-server.tsx');
   const { markets } = await server.ssrLoadModule('/src/market-index.ts');
   for (const { slug, caseSlug } of markets) {
     const html = render('/service-areas/' + slug + '/');

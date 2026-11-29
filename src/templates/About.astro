@@ -1,0 +1,17 @@
+---
+import AnimatedWords from "./Words.astro";
+import PageHeading from "./PageHeading.astro";
+import { ScrollArtwork } from "../VisualMedia";
+import { ArrowUpRight } from "@phosphor-icons/react";
+import { services } from "../content";
+import AboutSection from "../AboutSection";
+import ProcessSection from "../ProcessSection";
+import { cityNames, studioLocationSummary } from "../../shared/studio-locations";
+import InteractiveBrand from "../InteractiveBrand";
+---
+<PageHeading first="Independent minds." second="Shared ambition." body="We’re NasyrTech. A creative and technology studio bringing thoughtful design and technical craft to the same table."/>
+    <section class="section studio-visual"><ScrollArtwork name="nasyrtech-studio"/><p class="visual-caption">NasyrTech, imagined in space. A brand-environment concept.</p></section><section class="section studio-introduction"><ScrollArtwork name="nasyrtech-stationery" className="studio-brand-art"/><div><h2><AnimatedWords text="One studio."/><br/><span class="soft-word"><AnimatedWords text="Connected thinking."/></span></h2><p>A brand is more than what it looks like. It’s the way a website works, the story a film tells, the conversation a campaign starts and the time a better workflow gives back.</p><p>Our services bring those pieces together. {studioLocationSummary} Find our <a class="location-inline" href="/locations/">addresses in {cityNames}</a>, or work with us remotely.</p><a href="/services/" class="text-link">Explore what we do <ArrowUpRight size={20}/></a></div></section>
+    <section class="section brand-world" aria-labelledby="brand-world-title"><div class="section-intro"><h2 id="brand-world-title"><AnimatedWords text="Our identity."/><br/><span class="soft-word"><AnimatedWords text="In every detail."/></span></h2><p>A circuit-inspired mark. A confident blue.<br/>One unmistakable NasyrTech.</p></div><div class="brand-world-grid"><figure><ScrollArtwork name="nasyrtech-merch"/><figcaption><h3><AnimatedWords text="A little studio spirit."/></h3><p>Our identity takes shape in everyday objects: tactile cotton, embroidered details and a signature worth carrying.</p></figcaption></figure><figure><ScrollArtwork name="nasyrtech-packaging"/><figcaption><h3><AnimatedWords text="The first impression."/></h3><p>From the first reveal to the smallest finish, packaging and print share the same attention to material, proportion and clarity.</p></figcaption></figure></div><div class="brand-signature"><InteractiveBrand/><p>Ideas. Identity. Impact.</p><a class="text-link" href="/case-studies/nasyrtech/">Explore our identity study <ArrowUpRight size={20}/></a></div><p class="visual-caption">Original NasyrTech brand-application concepts, created with our supplied logo.</p></section>
+    <AboutSection standalone/>
+    <ProcessSection/>
+    <section class="section studio-collaboration"><h2><AnimatedWords text="Good work starts"/><br/><span class="soft-word"><AnimatedWords text="with a conversation."/></span></h2><div><p>You bring the context: your audience, ambition and the things that need to work better. We bring questions, creative directions and a practical plan for making the right thing.</p><p>Scope, deliverables and feedback points are agreed together. The result should feel like your business, with a clear path from first idea to final handover.</p><a class="pill-button" href="/contact/">Plan your next chapter <ArrowUpRight size={20}/></a></div></section>

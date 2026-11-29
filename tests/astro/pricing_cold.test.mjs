@@ -23,7 +23,7 @@ const {Pricing,directive,index,nativePricingBoot,nativePricingView,nativePricing
 const integrity=nativePricingIntegrity();
 const markup=renderToString(createElement(Pricing));
 const webMarkup=renderToString(createElement(Pricing,{initialSlug:'website-design'}));
-const route=await readFile(new URL('../../src/pages/[...path].astro',import.meta.url),'utf8');
+const route=await readFile(new URL('../../src/templates/PricingWidget.astro',import.meta.url),'utf8');
 const wrapper=route.match(/<div data-pricing-entry\b[\s\S]*?<\/div>/)[0];
 const widget=/<PricingIsland\s+client:pricing=[\s\S]*?\/>/;
 assert.match(wrapper,widget);

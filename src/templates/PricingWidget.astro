@@ -1,0 +1,6 @@
+---
+import PricingIsland from '../astro/PricingIsland';
+import { pricingIndex } from '../astro/pricing-index';
+import { nativePricingIntegrity, nativePricingBoot } from '../astro/pricing-views.server';
+---
+<div data-pricing-entry style="display:contents"><script is:inline set:html={nativePricingBoot()} /><PricingIsland client:pricing={JSON.stringify({index:pricingIndex,integrity:nativePricingIntegrity()})} /><script is:inline>document.currentScript.parentElement.pricingInitialize();</script></div>

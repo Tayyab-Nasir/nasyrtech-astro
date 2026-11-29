@@ -8,7 +8,7 @@ import { useProjectLink } from './project-market-links';
 
 export { faqs } from './faq-data';
 
-export default function FAQSection() {
+export default function FAQSection({enquiryHref}: {enquiryHref?:string}={}) {
   const [open, setOpen] = useState<number | null>(0);
   const enabled = useSiteMotion();
   const projectLink = useProjectLink();
@@ -19,7 +19,7 @@ export default function FAQSection() {
     <div className="faq-intro">
       <h2 id="faq-heading"><AnimatedWords text="Good questions."/><br/><span className="soft-word"><AnimatedWords text="Clear answers."/></span></h2>
       <p>About our creative agency, the work we do,<br className="desktop-break"/> and how your next project takes shape.</p>
-      <PhysicsLink className="pill-button" href={projectLink('/contact/#project-brief')}>Plan your project <ArrowUpRight size={18}/></PhysicsLink>
+      <PhysicsLink className="pill-button" href={enquiryHref ?? projectLink('/contact/#project-brief')}>Plan your project <ArrowUpRight size={18}/></PhysicsLink>
     </div>
     <div className="faq-list">{faqs.map((item, index) => <article className={`faq-item ${open === index ? "is-open" : ""}`} key={item.question}>
       <h3><button id={`faq-question-${index}`} aria-expanded={open === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpen(open === index ? null : index)}><span>{item.question}</span><motion.span className="faq-toggle" animate={{ rotate: open === index ? 45 : 0 }} transition={{ duration: enabled ? .25 : 0 }}><Plus size={20}/></motion.span></button></h3>

@@ -1,0 +1,13 @@
+---
+import ContactSection from './ContactSection.astro';
+import { ContactLocations } from '../LocationsPage';
+import { ScrollArtwork } from '../VisualMedia';
+import Words from './Words.astro';
+import FAQSection from '../FAQSection';
+import { ArrowUpRight } from '@phosphor-icons/react';
+---
+<ContactSection standalone/>
+<ContactLocations/>
+<section class="section contact-art"><ScrollArtwork name="studio"/></section>
+<section class="section contact-next"><h2><Words text="A clear place to start."/></h2><div><p>Choose the services you need, describe your idea and send your enquiry. Our team can review your details and help you decide what comes next.</p><p>Looking for a conversation? The studio assistant can also collect a meeting request for our team.</p><a class="text-link" href="/services/">Not sure where to begin? Explore our services <ArrowUpRight size={20}/></a></div></section>
+<FAQSection enquiryHref="#project-brief"/>

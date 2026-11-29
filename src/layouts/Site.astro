@@ -1,7 +1,7 @@
 ---
 import type { Page } from '../routes';
 import { headFor, jsonLD, noscriptCSS } from '../../scripts/prerender.mjs';
-import { renderSourceRoute } from '../astro/StaticRoute';
+import Shell from '../templates/Shell.astro';
 import { needsProjectLinkContext } from '../astro/project-navigation';
 import { contextAsset } from '../../scripts/astro/context-asset.mjs';
 import { uiPrelude } from '../../scripts/astro/ui-prelude.mjs';
@@ -17,7 +17,6 @@ const earlyPrivacy = page.kind === 'privacy' ? await uiPrelude('privacy-start') 
 const earlyWorksheet = page.path === '/services/workflow-automation/' || page.kind === 'contact' ? await uiPrelude('worksheet-start') : '';
 const earlyAtlas = page.kind === 'service-areas' ? await uiPrelude('atlas-start') : '';
 const nativeLinks = needsProjectLinkContext(page.path) ? `/assets/${(await contextAsset()).name}` : undefined;
-const { body, early } = renderSourceRoute(page, (await Astro.slots.render('default')) ?? '');
 ---
 <!doctype html>
 <html lang="en">
@@ -25,7 +24,6 @@ const { body, early } = renderSourceRoute(page, (await Astro.slots.render('defau
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <Fragment set:html={early} />
     <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" />
     <meta name="theme-color" content="#fcfcfa" />
     <title>{head.title}</title>
@@ -46,7 +44,7 @@ const { body, early } = renderSourceRoute(page, (await Astro.slots.render('defau
     {earlyWorksheet && <script is:inline set:html={earlyWorksheet} />}
   </head>
   <body data-page-kind={page.kind} data-page-index={page.index} data-assistant-style={assistantStyle}>
-    <div id="root" set:html={body} />
+    <div id="root"><Shell page={page}><slot/></Shell></div>
     {earlyPrivacy && <script is:inline set:html={earlyPrivacy} />}
     {earlyAtlas && <script is:inline set:html={earlyAtlas} />}
     <noscript><style is:inline set:html={noscriptCSS} /></noscript>

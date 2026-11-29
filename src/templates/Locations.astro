@@ -1,0 +1,26 @@
+---
+import AnimatedWords from "./Words.astro";
+import RollingLink from "./RollingLink.astro";
+import { ArrowUpRight } from "@phosphor-icons/react";
+import { studioLocationSummary } from "../../shared/studio-locations";
+import { services } from "../content";
+import { servicePath } from "../routes";
+import StudioAtlas from "../StudioAtlas";
+import { CityMarquee, LocationDirectory } from "../LocationsPage";
+---
+<div class="locations-page">
+    <StudioAtlas/>
+    <LocationDirectory/>
+    <CityMarquee/>
+    <section class="section locations-services" aria-labelledby="locations-services-heading"><div>
+      <h2 id="locations-services-heading"><AnimatedWords text="Working with"/><br/><span><AnimatedWords text="NasyrTech."/></span></h2>
+      <p>{studioLocationSummary}</p>
+      <p>Explore remote projects in North America, the UK, Australia, the Gulf and Southeast Asia. <a class="location-inline" href="/service-areas/">Browse our service areas</a> for examples and pricing in your city.</p>
+      <a class="text-link" href="/contact/#project-brief">Start a project <ArrowUpRight size={18} aria-hidden="true"/></a>
+    </div><div class="locations-catalog">
+      <h3>Which services can I request from my city?</h3>
+      <p>The same service catalog is available across our locations, from logo design and Shopify stores to SEO, paid advertising and AI workflow automation.</p>
+      <ul>{services.map(service => <li><RollingLink href={servicePath(service.id)} text={service.title}/></li>)}</ul>
+      <a class="location-inline" href="/pricing/">Compare service packages in USD</a>
+    </div></section>
+  </div>

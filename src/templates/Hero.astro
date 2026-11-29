@@ -1,0 +1,56 @@
+---
+import AnimatedWords from "./Words.astro";
+import { ArrowDown, ArrowUpRight, Play } from "@phosphor-icons/react";
+import { HeroBackdrop, TypewriterWord } from "../MotionExperience";
+import { heroServiceLabels } from "../astro/runtime/home-hero";
+---
+<section class="hero cinematic-hero" aria-labelledby="hero-title">
+      <HeroBackdrop />
+      <div class="hero-veil" aria-hidden="true" />
+      <div class="cinematic-content">
+        <h1
+          id="hero-title"
+          aria-label="Big ideas. Built to matter, inspire, connect and perform."
+        >
+          <span class="hero-line">
+            <AnimatedWords text="Big ideas."/>
+          </span>
+          <span class="hero-line">
+            <AnimatedWords text="Built to"/> <TypewriterWord />
+          </span>
+        </h1>
+        <div class="hero-caption">
+          <p>
+            Branding, development, marketing and AI.{" "}
+            <br />
+            Designed to connect. Built to work.
+          </p>
+          <a class="cinematic-cta" href="/contact/">
+            Make something great <ArrowUpRight size={21} />
+          </a>
+        </div>
+      </div>
+      <div class="hero-base">
+        <p class="hero-services">
+          {heroServiceLabels.map((label, index) => (
+            <span class="hero-service-pair">
+              {index > 0 && <span class="hero-service-dot" aria-hidden="true">·</span>}
+              <AnimatedWords text={label} />
+            </span>
+          ))}
+        </p>
+        <div class="hero-bottom-line">
+          <span>Independent minds. Extraordinary possibilities.</span>
+          <a href="#work" class="hero-discover">
+            Explore the possibilities <ArrowDown size={18} />
+          </a>
+          <button type="button"
+            class="hero-motion"
+            aria-label="Enable motion"
+          >
+            <Play size={14} weight="fill" />
+            <span>Enable motion</span>
+          </button>
+        </div>
+      </div>
+    </section>

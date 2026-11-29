@@ -25,7 +25,7 @@ export const boot=()=>import('./src/astro/runtime/boot');
 export {enhance} from './src/astro/runtime/surface';`;
 const relevant=/[/\\]runtime[/\\](?:home|home-gallery-layout|surface|surface-react)\.tsx?$/;
 const plugin={name:'controlled-optional-imports',setup(b){
-  b.onLoad({filter:/[/\\]runtime[/\\](?:home|home-gallery-layout|surface|surface-react|assistant|shell|inner)\.tsx?$/},async a=>{
+  b.onLoad({filter:/[/\\]runtime[/\\](?:home|home-gallery-layout|surface|surface-react|assistant|assistant-entry|shell|inner)\.tsx?$/},async a=>{
     const rel=path.relative(root,a.path).replaceAll('\\','/');
     const original=old&&relevant.test(a.path)?execFileSync('git',['show',`${old}:${rel}`],{cwd:root,encoding:'utf8'}):await readFile(a.path,'utf8');
     // Hold unrelated decorative work in a DOM without layout or media playback.

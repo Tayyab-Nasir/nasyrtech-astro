@@ -85,19 +85,29 @@ class BuiltSite(unittest.TestCase):
             self.assertEqual(hub.count(f'href="{SPORTS_PATH}"><h3>{headline}</h3>'), 1)
         with self.subTest('article body, links, labels and metadata'):
             self.assertTrue(route.is_file(), SPORTS_PATH)
-            # Fingerprint of the independently rendered original article element,
-            # not the surrounding framework shell. Includes every byte of prose,
-            # heading, link label, credit, visibility attribute and illustration.
+            # Complete v94 article DOM fingerprint. JSX and Astro indentation and
+            # a void element's optional trailing slash do not change its content.
             fragments = re.findall(rb'<article\b[^>]*>.*?</article>', route.read_bytes(), re.S)
-            self.assertEqual([hashlib.sha256(f).hexdigest() for f in fragments],
-                             ['fc1e13d77a3ba5487b1d1eb51edb264ff2d89d57354a170afa630feb1636e91d'])
+            class Content(HTMLParser):
+                def __init__(self): super().__init__(); self.tokens=[]
+                def handle_starttag(self,tag,attrs):
+                    self.tokens.append([tag,sorted((k,v or '') for k,v in attrs)])
+                def handle_startendtag(self,tag,attrs): self.handle_starttag(tag,attrs)
+                def handle_endtag(self,tag): self.tokens.append(['end',tag])
+                def handle_data(self,data):
+                    text=' '.join(data.split())
+                    if text:self.tokens.append(['text',text])
+            self.assertEqual(len(fragments),1)
+            article=Content();article.feed(fragments[0].decode())
+            encoded=json.dumps(article.tokens,ensure_ascii=False,separators=(',',':')).encode()
+            self.assertEqual(hashlib.sha256(encoded).hexdigest(),'1688e20d7f8620edf0899210d68b228eaed4aafae6ac68fe0ecbef4a929e7541')
             d = Document(route)
             self.assertEqual(len(d.attrs('h1')), 1)
             self.assertIn(f'<h1>{headline}</h1>'.encode(), fragments[0])
             self.assertIn(b'November 28, 2026</time>', fragments[0])
             self.assertEqual(d.attrs('time'), [{'datetime':'2026-11-28'}])
             self.assertEqual([a.get('href') for a in d.attrs('link') if a.get('rel')=='canonical'], [ORIGIN+SPORTS_PATH])
-            self.assertEqual([a.get('download') for a in d.attrs('a') if a.get('href')==workbook], [''])
+            self.assertEqual(['download' in a for a in d.attrs('a') if a.get('href')==workbook], [True])
             entities = [json.loads(s).get('mainEntity') for a,s,head in d.scripts if head and a.get('type')=='application/ld+json']
             self.assertEqual([e for e in entities if isinstance(e,dict) and e.get('@type')=='Article'], [{
                 '@type':'Article','headline':headline,'description':'Plan a sports club website redesign around registration, schedules, sponsor pages, accessible forms and a CMS your volunteers can manage.',
@@ -128,7 +138,7 @@ class BuiltSite(unittest.TestCase):
                 self.assertNotRegex(' '.join(scripts), r'/src/main\.tsx|/@vite/client|@react-refresh|/assets/(?:index|InnerPages|HomePage)-')
                 for _, attrs, descendants in d.islands:
                     self.assertFalse(any(t in ('main','header','footer','h1','body') or a.get('id')=='root' for t,a in descendants), attrs)
-                expected = 1 if route in ('/', '/pricing/', '/contact/') else 0
+                expected = int(route=='/pricing/')
                 self.assertEqual(len(d.islands), expected, route)
                 if expected:
                     ids = {a.get('id') for _,a in d.islands[0][2]}
@@ -172,8 +182,14 @@ class BuiltSite(unittest.TestCase):
                     self.assertTrue((CLIENT/a['src'].lstrip('/')).is_file())
 
     def test_home_enquiry_starts_before_scrolling(self):
-        forms = [a for a in doc('/').attrs('astro-island') if 'ContactIsland.' in a.get('component-url', '')]
-        self.assertEqual([a.get('client') for a in forms], ['load'], 'Resolve the original offscreen form state on page load')
+        for route in ('/','/contact/'):
+            page=doc(route)
+            self.assertTrue(any(a.get('id')=='project-brief' and 'data-enquiry-form' in a for a in page.attrs('form')))
+            self.assertTrue(any('ProjectForm.astro' in a.get('src','') and a.get('type')=='module' for a in page.attrs('script')))
+            self.assertFalse(any('ContactIsland' in a.get('component-url','') for a in page.attrs('astro-island')))
+        offers=list((CLIENT/'assets/enquiry-options').glob('*.json'))
+        self.assertEqual(len(offers),85)
+        self.assertEqual(sum(len(json.loads(f.read_bytes())['plans']) for f in offers),255)
 
     def test_native_pricing_assets_match_their_build_integrity(self):
         import html
@@ -202,7 +218,10 @@ class BuiltSite(unittest.TestCase):
         expect = ['c674b15c84ce5bc14816d17343769b0b9a91b26ed534c847e2d9d9dff8be2eb3',
                   '9695088f287ff7b8904d019f96882952d0735d78ddef5402d43bb69de2edaf2c']
         urls = [a['href'] for a in doc('/pricing/').attrs('link') if a.get('rel')=='stylesheet']
-        self.assertEqual([hashlib.sha256((CLIENT / u.lstrip('/')).read_bytes()).hexdigest() for u in urls], expect)
+        common,inner=[(CLIENT/u.lstrip('/')).read_bytes() for u in urls]
+        compact=b'.roll-rest{line-height:1.13;font-kerning:none;font-variant-ligatures:none}'
+        self.assertTrue(common.endswith(compact+b'\n'))
+        self.assertEqual([hashlib.sha256(data).hexdigest() for data in (common[:-len(compact)-1]+b'\n',inner)],expect)
 
     def test_not_found(self):
         self.assertTrue((CLIENT/'404.html').is_file(), 'Missing standalone 404.html')

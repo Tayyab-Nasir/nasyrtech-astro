@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUpRight, Pause, Play } from '@phosphor-icons/react';
 import { AnimatedWords, HeroBackdrop, TypewriterWord } from '../../MotionExperience';
 import { PhysicsLink, PhysicsButton } from '../../PhysicsControl';
 
-const heroServiceLabels = ["Branding", "Digital", "Motion", "AI"];
+export const heroServiceLabels = ["Branding", "Digital", "Motion", "AI"];
 export { HeroBackdrop, TypewriterWord };
 export type HomeHeroProps = { intro: boolean; motion: boolean; toggleMotion: () => void };
 

@@ -1,0 +1,10 @@
+---
+import PageHeading from "./PageHeading.astro";
+import ProjectInvitation from "./ProjectInvitation.astro";
+import ServicesGallery from "../ServicesGallery";
+import FAQSection from "../FAQSection";
+import { OfferingDirectory } from "../CatalogSections";
+---
+<PageHeading first="Big picture." second="Every little detail." body="Branding, development, marketing and AI. Seven connected disciplines, shaped around the things your business needs next."/>
+    <ServicesGallery heading={false}/>
+    <OfferingDirectory/><p class="section service-locations-note">Working with NasyrTech from your city? <a class="location-inline" href="/service-areas/">Browse service areas</a> for local project examples and packages, or <a class="location-inline" href="/locations/">find a studio address</a>.</p><FAQSection/><ProjectInvitation/>

@@ -3,8 +3,8 @@ import { AnimatedWords } from './MotionExperience';
 import { BrandLogo } from './BrandLogo';
 import './resources-page.css';
 
-const image = '/images/resources/enquiry-handoff.webp';
-const article = '/resources/website-enquiry-handoff/';
+export const image = '/images/resources/enquiry-handoff.webp';
+export const article = '/resources/website-enquiry-handoff/';
 
 export default function ResourcesPage() {
   return <>

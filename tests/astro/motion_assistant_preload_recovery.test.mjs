@@ -28,7 +28,7 @@ function fileFor(id) {
   assert.equal(hits.length, 1, `expected exactly one emitted chunk for ${id}`);
   return hits[0].fileName;
 }
-const files = {entry:fileFor('\0' + entry), reader:fileFor('/src/analytics-choice.ts'), sender:fileFor('/src/SiteAnalytics.tsx'),
+const files = {entry:fileFor('\0' + entry), reader:fileFor('/src/analytics-choice.ts'), sender:fileFor('/src/site-counts.ts'),
   launcher:fileFor('/src/AssistantLauncher.tsx'), other:fileFor('\0' + other)};
 assert.equal(new Set(Object.values(files)).size, Object.keys(files).length, 'import boundaries must remain distinct');
 const role = new Map(Object.entries(files).map(([name,file]) => [file,name]));

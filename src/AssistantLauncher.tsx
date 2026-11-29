@@ -24,10 +24,10 @@ function contactFormVisible() {
   const rect=form.getBoundingClientRect();
   return rect.bottom>0 && rect.top<window.innerHeight;
 }
-export default function AssistantLauncher({ready}: {ready: boolean}) {
-  const [mounted,setMounted]=useState(false);
-  const [loaded,setLoaded]=useState(()=>Boolean(readPendingBooking()));
-  const [open,setOpen]=useState(false);
+export default function AssistantLauncher({ready,initialOpen=false}: {ready: boolean; initialOpen?:boolean}) {
+  const [mounted,setMounted]=useState(initialOpen);
+  const [loaded,setLoaded]=useState(()=>initialOpen || Boolean(readPendingBooking()));
+  const [open,setOpen]=useState(initialOpen);
   const [teaser,setTeaser]=useState(false);
   const [unread,setUnread]=useState(false);
   const button=useRef<HTMLButtonElement>(null);

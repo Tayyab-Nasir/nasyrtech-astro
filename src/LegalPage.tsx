@@ -200,7 +200,7 @@ const termsSections: LegalSection[] = [
   },
 ];
 
-const documents: Record<'privacy' | 'terms', LegalDocument> = {
+export const documents: Record<'privacy' | 'terms', LegalDocument> = {
   privacy: {
     title: 'Privacy Policy',
     first: 'Privacy',
@@ -247,3 +247,5 @@ export default function LegalPage({kind, ready}: {kind: 'privacy' | 'terms'; rea
     </div>
   </div>;
 }
+
+export function LegalBody({section}: {section: LegalSection}) { return <>{section.content}</>; }

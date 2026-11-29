@@ -1,4 +1,4 @@
-import { enhance } from './surface';
+import { bindAssistantEntry } from './assistant-entry';
 import { rethrowOptionalPreload } from './surface-recovery';
 
 const installed = new WeakSet<Element>();
@@ -16,7 +16,7 @@ function offerCounts(page: string) {
       const {browserChoice} = await (choiceModule ??= import('../../analytics-choice').catch(rethrowOptionalPreload));
       if (started || browserChoice() !== 'on') return;
       started = true;
-      const {installSiteCounts} = await import('../../SiteAnalytics').catch(rethrowOptionalPreload);
+      const {installSiteCounts} = await import('../../site-counts').catch(rethrowOptionalPreload);
       installSiteCounts(page); // Rechecks permission after the download.
     } catch { /* Blocked preference or sender: omit counts, never retry an import. */ }
   }
@@ -31,16 +31,7 @@ export function installAssistant() {
   if (!shell || installed.has(shell)) return;
   installed.add(shell);
 
-  // The original intentionally renders no launcher in its static, pre-intro HTML.
-  // Keep the client root inside the same inert/aria-hidden shell as the original.
-  const slot = document.createElement('span');
-  shell.insertBefore(slot, shell.querySelector(':scope > #site-menu'));
-  enhance(slot, async () => {
-    const [{default: React}, {default: AssistantLauncher}] = await Promise.all([
-      import('react'), import('../../AssistantLauncher'),
-    ]);
-    return ({intro}) => React.createElement(AssistantLauncher, {ready: !intro});
-  }, 'now');
+  bindAssistantEntry(shell);
 
   const kind = document.body.dataset.pageKind;
   if (kind === 'privacy') {

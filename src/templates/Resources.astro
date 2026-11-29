@@ -1,0 +1,30 @@
+---
+import AnimatedWords from "./Words.astro";
+import { ArrowUpRight } from "@phosphor-icons/react";
+import { BrandLogo } from "../BrandLogo";
+import { image, article } from "../ResourcesPage";
+---
+<section class="inner-hero section">
+      <h1><AnimatedWords text="Good ideas."/><br/><span class="soft-word"><AnimatedWords text="Put to work."/></span></h1>
+      <div class="inner-hero-bottom"><BrandLogo symbolOnly tone="blue" animated/><p class="inner-lede">Practical guides, briefs and tools for the work behind your next idea.</p></div>
+    </section>
+    <section class="section resources-directory" aria-labelledby="resources-guides">
+      <div class="section-intro"><h2 id="resources-guides">Ideas for the work ahead.</h2><p>Start with a question. Leave with a practical next step.</p></div>
+      <a class="resource-feature" href={article}>
+        <img src={image} alt="A blue glass envelope passed between two hands" width="1440" height="810" loading="eager" decoding="async"/>
+        <div><span>Guide · Workflow automation</span><h3>How to stop website enquiries falling between the cracks.</h3><p>Test the handoff, give each request an owner and make follow-up visible.</p><span class="text-link">Read the guide <ArrowUpRight size={18} aria-hidden="true"/></span></div>
+      </a>
+    </section>
+    <section class="section resources-tools" aria-labelledby="resources-tools">
+      <div class="section-intro"><h2 id="resources-tools">Tools for a clearer start.</h2><p>Use these alongside your team’s own numbers and project context.</p></div>
+      <a class="directory-row" href="/services/workflow-automation/"><h3>Workflow time-savings calculator</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
+      <a class="directory-row" href="/services/website-design/"><h3>Website redesign brief and URL map</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
+      <a class="directory-row" href="/resources/regional-launch-checklist/"><h3>Product launch checklist for regional markets</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
+      <a class="directory-row" href="/resources/game-hud-handoff/"><h3>Game HUD design handoff checklist</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
+      <a class="directory-row" href="/resources/gtm-engineering-sales-sequences/"><h3>What does a GTM engineer do after a buyer says yes?</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
+      <a class="directory-row" href="/resources/website-redesign-handover/"><h3>Website redesign handover checklist</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
+      <a class="directory-row" href="/resources/tourism-website-redesign/"><h3>Tourism website redesign: from event discovery to a trip plan</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
+      <a class="directory-row" href="/resources/sports-club-website-redesign/"><h3>Sports club website redesign checklist</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
+      <a class="directory-row" href="/resources/choose-first-workflow-automation/"><h3>Which workflow should you automate first?</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
+      <a class="directory-row" href="/resources/animated-explainer-brief/"><h3>Animated explainer video brief</h3><ArrowUpRight size={24} aria-hidden="true"/></a>
+    </section>

@@ -1,25 +1,52 @@
 ---
 import { pages, type Page } from '../routes';
+import { markets } from '../market-index';
 import Site from '../layouts/Site.astro';
-
-import PricingIsland from '../astro/PricingIsland';
-import { pricingIndex } from '../astro/pricing-index';
-import { nativePricingIntegrity, nativePricingBoot } from '../astro/pricing-views.server';
-import ContactIsland from '../astro/ContactIsland';
-import { enquiryCatalog } from '../astro/enquiry-catalog.server';
-import WorksheetIsland from '../astro/WorksheetIsland';
-import { offerings, offeringContact } from '../service-offerings';
+import Home from '../templates/Home.astro';
+import About from '../templates/About.astro';
+import Services from '../templates/Services.astro';
+import Service from '../templates/Service.astro';
+import Specialty from '../templates/Specialty.astro';
+import Offering from '../templates/Offering.astro';
+import Pricing from '../templates/Pricing.astro';
+import Portfolio from '../templates/Portfolio.astro';
+import Cases from '../templates/Cases.astro';
+import Case from '../templates/Case.astro';
+import Contact from '../templates/Contact.astro';
+import Locations from '../templates/Locations.astro';
+import ServiceAreas from '../templates/ServiceAreas.astro';
+import Market from '../templates/Market.astro';
+import Legal from '../templates/Legal.astro';
+import Resources from '../templates/Resources.astro';
+import Article from '../templates/Article.astro';
+import NotFound from '../templates/NotFound.astro';
 
 export function getStaticPaths() {
-  return pages.map(page => ({ params: { path: page.path.slice(1, -1) || undefined }, props: { page } }));
+  return pages.map(page => ({params:{path:page.path.slice(1,-1)||undefined},props:{page}}));
 }
-interface Props { page: Page }
-const {page} = Astro.props;
-const worksheet = page.path === '/services/workflow-automation/' ? offeringContact(offerings.find(o => o.slug === 'workflow-automation')!) : undefined;
+interface Props { page:Page }
+const {page}=Astro.props;
+const templates = {
+  'home':Home,
+  'about':About,
+  'services':Services,
+  'service':Service,
+  'specialty':Specialty,
+  'offering':Offering,
+  'pricing':Pricing,
+  'portfolio':Portfolio,
+  'cases':Cases,
+  'case':Case,
+  'contact':Contact,
+  'locations':Locations,
+  'service-areas':ServiceAreas,
+  'market':Market,
+  'privacy':Legal,
+  'terms':Legal,
+  'resources':Resources,
+  'resource-article':Article,
+  'not-found':NotFound
+} satisfies Record<Page['kind'],unknown>;
+const Template=templates[page.kind];
 ---
-<Site page={page}>
-  {page.kind === 'pricing' && <div data-pricing-entry style="display:contents"><script is:inline set:html={nativePricingBoot()} /><PricingIsland client:pricing={JSON.stringify({index:pricingIndex,integrity:nativePricingIntegrity()})} /><script is:inline>document.currentScript.parentElement.pricingInitialize();</script></div>}
-  {page.kind === 'contact' && <ContactIsland {...enquiryCatalog} client:load />}
-  {worksheet && <WorksheetIsland contact={worksheet} client:load />}
-  {page.kind === 'home' && <ContactIsland {...enquiryCatalog} client:load />}
-</Site>
+<Site page={page}><Template index={page.index!} kind={page.kind} market={page.kind==='market'?markets[page.index!]:undefined}/></Site>

@@ -199,7 +199,7 @@ def home_paint_and_pointer(browser):
         page.keyboard.press('Escape')
         dialog.wait_for(state='detached')
         if port == PORT:
-            page.locator('[data-astro-surface="ready"] > .hero-backdrop-anchor').wait_for()
+            page.wait_for_function("document.querySelector('.hero-parallax')?.style.transform.includes('scale') && document.querySelector('.hero-film video')?.hasAttribute('src')")
         page.wait_for_function("document.querySelector('[data-typed-word]').textContent !== 'matter'")
         assert page.evaluate("window.firstCaption===document.querySelector('.hero-caption p')")
         button = page.locator('.hero-motion')

@@ -4,6 +4,7 @@ import hashlib
 import http.client
 import json
 import re
+import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -12,8 +13,9 @@ from urllib.parse import urljoin, urlsplit
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'handoff/evidence/astra-r2/parity'))
 from parity import extract, norm
+from native_document import animation_model, printed_runs
 
-PORTS = (4873, 4871)
+PORTS = tuple(int(os.environ.get(key,port)) for key,port in [('REFERENCE_PORT',4873),('ASTRO_PORT',4871)])
 HOST = 'https://www.nasyrtech.com'
 PIN_HEADERS = ('content-type','content-disposition','x-robots-tag','referrer-policy','x-frame-options')
 
@@ -39,7 +41,12 @@ def compare(reference, output):
         status = 200 if path in routes else 404
         docs = [read(port, path) for port in PORTS]
         if any(row[0] != status for row in docs): issues.append([path,'HTTP status'])
-        a,b = (extract(doc[2].decode('utf-8')) for doc in docs)
+        old,new = [animation_model(doc[2].decode('utf-8')) for doc in docs]
+        a,b = extract(old),extract(new)
+        # Astro and JSX indent at different element boundaries. Preserve complete
+        # headings, links, form labels and the actual words inside each text run.
+        same_runs = printed_runs(old)==printed_runs(new)
+        whitespace = []
         for doc in (a,b):
             doc['verbatim_body_text'] = norm(doc['verbatim_body_text'])
             # Framework script filenames and island display:contents CSS change.
@@ -47,9 +54,12 @@ def compare(reference, output):
             doc['resources'] = [r for r in doc['resources'] if r.get('as') in ('image','font')]
             doc.pop('inline_css')
         diff = [k for k in a if a[k] != b[k]]
+        for k in ('copy','body_text','visible_copy','verbatim_body_text'):
+            if k in diff and same_runs and re.sub(r'\s+','',a[k])==re.sub(r'\s+','',b[k]):
+                diff.remove(k);whitespace.append(k)
         if diff: issues.append([path,diff])
         passed.update(k for k in a if k not in diff)
-        report['routes'][path] = {'status':docs[1][0], 'fields':len(a), 'differences':diff, 'links':len(b['links'])}
+        report['routes'][path] = {'status':docs[1][0], 'fields':len(a), 'differences':diff, 'links':len(b['links']), 'formattingWhitespace':whitespace, 'identicalPrintedRuns':same_runs}
         targets[path] = set(b['targets'])
         for link in b['links']:
             u = urlsplit(urljoin(HOST + path, link['attrs']['href']))

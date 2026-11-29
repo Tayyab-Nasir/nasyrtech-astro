@@ -48,6 +48,7 @@
     "esbuild": "0.28.2",
     "google-auth-library": "^11.3.2",
     "miniflare": "5.20261019.2-beta",
+    "parse5": "7.3.0",
     "remotion": "^4.0.530",
     "typescript": "~5.9.2",
     "vite": "^7.3.7",

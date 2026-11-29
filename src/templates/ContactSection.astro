@@ -1,0 +1,45 @@
+---
+import AnimatedWords from "./Words.astro";
+import ProjectForm from "./ProjectForm.astro";
+import { ArrowUpRight, Asterisk } from "@phosphor-icons/react";
+import { studioContact } from "../../shared/studio-locations";
+
+interface Props { standalone?:boolean }
+const {standalone=false}=Astro.props;
+const Heading=standalone?"h1":"h2";
+---
+<section
+            class="section contact"
+            id="contact"
+            aria-labelledby="contact-heading"
+          >
+            <div class="contact-heading">
+              <Heading id="contact-heading">
+                <AnimatedWords text="Have a good idea?" />
+                <br />
+                <AnimatedWords text="Let’s make it" />{" "}
+                <span>
+                  <AnimatedWords text="great." />
+                </span>
+              </Heading>
+              <ArrowUpRight className="contact-arrow" weight="light" />
+            </div>
+            <div class="contact-grid">
+              <div class="contact-copy">
+                <p>
+                  Tell us what you’re imagining.
+                  <br />
+                  We’ll help you figure out what’s next.
+                </p>
+                <div class="contact-mark" aria-hidden="true">
+                  <Asterisk size={120} weight="bold" />
+                </div>
+                <p class="form-notice">
+                  Share a few details and our team can review your enquiry.
+                  <span class="brief-contact-links"><a href={`mailto:${studioContact.email}`}>{studioContact.email}</a><a href={`tel:${studioContact.telephone}`}>{studioContact.phone}</a><a href="/locations/">Find our locations</a></span>
+                </p>
+              </div>
+              <noscript><p>Enable JavaScript to send your enquiry through this form.</p></noscript>
+              <ProjectForm/>
+            </div>
+          </section>

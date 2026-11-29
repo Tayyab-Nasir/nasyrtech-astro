@@ -1,0 +1,35 @@
+---
+import AnimatedWords from "./Words.astro";
+import { ArrowDown, ArrowUpRight, EnvelopeSimple } from "@phosphor-icons/react";
+import { studioContact } from "../../shared/studio-locations";
+import { documents } from "../LegalPage";
+import { LegalBody } from '../LegalPage';
+interface Props { kind:'privacy'|'terms' }
+const {kind}=Astro.props;
+const document = documents[kind];
+---
+<div class="legal-page">
+    <section class="section legal-hero">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">{document.title}</span></nav>
+      <div class="legal-hero-grid">
+        <h1><AnimatedWords text={document.first}/><br/><span><AnimatedWords text={document.second}/></span></h1>
+        <div class="legal-intro"><p>{document.description}</p><span>Last updated November 20, 2026</span></div>
+      </div>
+    </section>
+    <div class="section legal-layout">
+      <nav class="legal-toc" aria-label={`${document.title} sections`}>
+        <p>On this page</p>
+        <ol>{document.sections.map(section => <li><a href={`#${section.id}`}>{section.title}<ArrowDown size={15} aria-hidden="true"/></a></li>)}</ol>
+      </nav>
+      <div class="legal-content">
+        {document.sections.map(section => <section class="legal-section" id={section.id} aria-labelledby={`${section.id}-heading`}>
+          <h2 id={`${section.id}-heading`}>{section.title}</h2>
+          <div class="legal-body"><LegalBody section={section}/></div>
+        </section>)}
+        <div class="legal-end">
+          <div><EnvelopeSimple size={24} aria-hidden="true"/><p>Need a little clarity?</p><a href={`mailto:${studioContact.email}`}>{studioContact.email}<ArrowUpRight size={18} aria-hidden="true"/></a></div>
+          <a class="legal-related" href={document.related.href}>{document.related.label}<ArrowUpRight size={18} aria-hidden="true"/></a>
+        </div>
+      </div>
+    </div>
+  </div>
