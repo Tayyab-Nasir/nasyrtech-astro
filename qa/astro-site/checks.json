@@ -1,0 +1,155 @@
+{
+  "build": {
+    "buildId": "ea286b7236328011166f42f4d7b31fd96a1d7696b250c039656fad3cb955b819",
+    "sourceRevision": "62cac962f4dba74eae9eb7d820f45c10d2f38cc9",
+    "sourceDirtyAtBuild": false,
+    "workerSha256": "49a0fc1b01eb64b058c21dbadb22382a3b3bb5c9a2ae40dc926aa4eddcfe54ce",
+    "sourceSha256": "835c47f0352e1f2f169546478254f2e204b27b4611be896174745c17d67fbfe0",
+    "node": "v24.18.0",
+    "versions": {
+      "astro": "6.4.6",
+      "@astrojs/react": "5.0.7",
+      "react": "19.3.0",
+      "react-dom": "19.3.0",
+      "vite": "7.3.7",
+      "esbuild": "0.28.2",
+      "wrangler": "4.154.0",
+      "miniflare": "5.20261019.2-beta"
+    }
+  },
+  "clientFiles": 1012,
+  "canonicalPages": 178,
+  "additional404": true,
+  "tests": [
+    {
+      "name": "built",
+      "exitCode": 0,
+      "seconds": 6.8
+    },
+    {
+      "name": "seo",
+      "exitCode": 0,
+      "seconds": 4.0
+    },
+    {
+      "name": "release",
+      "exitCode": 0,
+      "seconds": 2.1
+    },
+    {
+      "name": "assistant",
+      "exitCode": 0,
+      "seconds": 26.4
+    },
+    {
+      "name": "workerd",
+      "exitCode": 0,
+      "seconds": 12.1
+    },
+    {
+      "name": "worksheet",
+      "exitCode": 0,
+      "seconds": 7.8
+    },
+    {
+      "name": "form",
+      "exitCode": 0,
+      "seconds": 6.2
+    },
+    {
+      "name": "journeys",
+      "exitCode": 0,
+      "seconds": 96.6
+    },
+    {
+      "name": "cancellation",
+      "exitCode": 0,
+      "seconds": 9.8
+    },
+    {
+      "name": "brand",
+      "exitCode": 0,
+      "seconds": 16.3
+    },
+    {
+      "name": "prefill",
+      "exitCode": 0,
+      "seconds": 6.9
+    },
+    {
+      "name": "performance",
+      "exitCode": 0,
+      "seconds": 2106.7,
+      "initialCollection": "Original home returned no numeric TBT with the initial 9 s observation. Repeated all roles with 15 s after load."
+    },
+    {
+      "name": "ownership",
+      "exitCode": 0,
+      "seconds": 147.0
+    },
+    {
+      "name": "routes",
+      "exitCode": 0,
+      "seconds": 78.3
+    },
+    {
+      "name": "headings",
+      "exitCode": 0,
+      "seconds": 19.2
+    },
+    {
+      "name": "visuals",
+      "exitCode": 0,
+      "seconds": 230.5
+    },
+    {
+      "name": "accessibility",
+      "exitCode": 0,
+      "seconds": 40.5
+    },
+    {
+      "name": "crawl",
+      "exitCode": 0,
+      "seconds": 35.4,
+      "initialCollection": "All public pages were readable. The older Python robot parser used first-match for the broad Allow rule. Rechecked all pages and explicit private paths using the Lighthouse robots parser."
+    }
+  ],
+  "originalPublicMatches": 178,
+  "staticPagesReadWithoutJS": 178,
+  "newLeadRequests": 0,
+  "originalIsolatedPosts": 1,
+  "isolatedCounts": {
+    "assistant_leads": 1,
+    "assistant_bookings": 0,
+    "assistant_notifications": 0
+  },
+  "browserJourneys": 17,
+  "unexpectedBrowserErrors": 0,
+  "mobileBenchmarks": 60,
+  "firstVisitScenes": {
+    "original": 5,
+    "astro": 5
+  },
+  "visual": {
+    "pairs": 105,
+    "reducedMotionPairs": 30,
+    "reducedPixelIdentical": 15,
+    "reducedBelow16": 15,
+    "geometryMatches": 105,
+    "geometryDifferences": [],
+    "medianFractionOver16": 0.0033272,
+    "largestFractionOver16": 0.0565427,
+    "largestPage": "locations"
+  },
+  "accessibility": {
+    "pairedChecks": 13,
+    "sameAffectedSelectors": 13,
+    "additionalOccurrences": 0,
+    "astroOccurrences": {
+      "aria-prohibited-attr": 2,
+      "label-content-name-mismatch": 75,
+      "color-contrast": 6
+    }
+  },
+  "archive": "2adc6a7db417c804e74fe7ad5d3f1d1cfaa5700e3e74b25ffbe123a7176a0f86"
+}

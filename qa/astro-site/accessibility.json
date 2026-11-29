@@ -101,25 +101,25 @@
                 "selector": [
                   "a[data-project=\"CDRC\"]"
                 ],
-                "html": "<a class=\"study-card \" data-project=\"CDRC\" data-cursor=\"VIEW\" aria-label=\"Explore CDRC case study\" href=\"/case-studies/cdrc/\" style=\"transform:none\">"
+                "html": "<a class=\"study-card \" data-project=\"CDRC\" data-cursor=\"VIEW\" aria-label=\"Explore CDRC case study\" href=\"/case-studies/cdrc/\" style=\"transform: none;\">"
               },
               {
                 "selector": [
                   "a[data-project=\"Zoox\"]"
                 ],
-                "html": "<a class=\"study-card \" data-project=\"Zoox\" data-cursor=\"VIEW\" aria-label=\"Explore Zoox case study\" href=\"/case-studies/zoox/\" style=\"transform:none\">"
+                "html": "<a class=\"study-card \" data-project=\"Zoox\" data-cursor=\"VIEW\" aria-label=\"Explore Zoox case study\" href=\"/case-studies/zoox/\" style=\"transform: none;\">"
               },
               {
                 "selector": [
                   "a[data-project=\"Boddle\"]"
                 ],
-                "html": "<a class=\"study-card \" data-project=\"Boddle\" data-cursor=\"VIEW\" aria-label=\"Explore Boddle case study\" href=\"/case-studies/boddle/\" style=\"transform:none\">"
+                "html": "<a class=\"study-card \" data-project=\"Boddle\" data-cursor=\"VIEW\" aria-label=\"Explore Boddle case study\" href=\"/case-studies/boddle/\" style=\"transform: none;\">"
               },
               {
                 "selector": [
                   "a[data-project=\"Philips\"]"
                 ],
-                "html": "<a class=\"study-card \" data-project=\"Philips\" data-cursor=\"VIEW\" aria-label=\"Explore Philips case study\" href=\"/case-studies/animation-philips/\" style=\"transform:none\">"
+                "html": "<a class=\"study-card \" data-project=\"Philips\" data-cursor=\"VIEW\" aria-label=\"Explore Philips case study\" href=\"/case-studies/animation-philips/\" style=\"transform: none;\">"
               },
               {
                 "selector": [

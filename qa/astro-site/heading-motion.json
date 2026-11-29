@@ -8,8 +8,8 @@
       "delay": "0.099s",
       "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
     },
-    "sampledIntermediatePositions": 7,
-    "firstSettledMs": 2002
+    "sampledIntermediatePositions": 14,
+    "firstSettledMs": 1665
   },
   {
     "role": "astro",
@@ -20,8 +20,8 @@
       "delay": "0.099s",
       "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
     },
-    "sampledIntermediatePositions": 39,
-    "firstSettledMs": 927
+    "sampledIntermediatePositions": 44,
+    "firstSettledMs": 736
   },
   {
     "role": "original",
@@ -32,8 +32,8 @@
       "delay": "0.099s",
       "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
     },
-    "sampledIntermediatePositions": 4,
-    "firstSettledMs": 1968
+    "sampledIntermediatePositions": 6,
+    "firstSettledMs": 1290
   },
   {
     "role": "astro",
@@ -44,8 +44,8 @@
       "delay": "0.099s",
       "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
     },
-    "sampledIntermediatePositions": 41,
-    "firstSettledMs": 915
+    "sampledIntermediatePositions": 44,
+    "firstSettledMs": 763
   },
   {
     "role": "original",
@@ -56,8 +56,8 @@
       "delay": "0.099s",
       "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
     },
-    "sampledIntermediatePositions": 4,
-    "firstSettledMs": 2603
+    "sampledIntermediatePositions": 7,
+    "firstSettledMs": 1402
   },
   {
     "role": "astro",
@@ -68,7 +68,7 @@
       "delay": "0.099s",
       "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
     },
-    "sampledIntermediatePositions": 43,
-    "firstSettledMs": 1004
+    "sampledIntermediatePositions": 44,
+    "firstSettledMs": 793
   }
 ]

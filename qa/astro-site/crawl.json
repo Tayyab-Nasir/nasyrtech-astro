@@ -1,0 +1,1087 @@
+{
+  "javascript": false,
+  "canonicalPages": 178,
+  "agentsAllowedByPublishedRobots": [
+    "Googlebot",
+    "bingbot",
+    "OAI-SearchBot",
+    "GPTBot",
+    "PerplexityBot"
+  ],
+  "privateRoutesExcluded": true,
+  "threeSitemaps": [
+    "https://www.nasyrtech.com/sitemap.xml",
+    "https://www.nasyrtech.com/service-areas-sitemap.xml",
+    "https://www.nasyrtech.com/services-sitemap.xml"
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "NasyrTech | Branding, Web Development & AI Automation",
+      "mainLinks": 126
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "title": "About NasyrTech | A Creative & Technology Studio",
+      "mainLinks": 6
+    },
+    {
+      "path": "/services/",
+      "status": 200,
+      "title": "Design, Development & AI Services | NasyrTech",
+      "mainLinks": 212
+    },
+    {
+      "path": "/pricing/",
+      "status": 200,
+      "title": "Service Pricing & Packages | NasyrTech",
+      "mainLinks": 6
+    },
+    {
+      "path": "/portfolio/",
+      "status": 200,
+      "title": "Web, Apps, Games & Animation Portfolio | NasyrTech",
+      "mainLinks": 25
+    },
+    {
+      "path": "/case-studies/",
+      "status": 200,
+      "title": "Digital, AI & Animation Case Studies | NasyrTech",
+      "mainLinks": 25
+    },
+    {
+      "path": "/contact/",
+      "status": 200,
+      "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+      "mainLinks": 15
+    },
+    {
+      "path": "/privacy-policy/",
+      "status": 200,
+      "title": "Privacy Policy | NasyrTech",
+      "mainLinks": 18
+    },
+    {
+      "path": "/terms-and-conditions/",
+      "status": 200,
+      "title": "Terms and Conditions | NasyrTech",
+      "mainLinks": 17
+    },
+    {
+      "path": "/locations/",
+      "status": 200,
+      "title": "Toronto, Sheridan, Brooklyn & Dubai Locations | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/service-areas/",
+      "status": 200,
+      "title": "Digital Agency Service Areas & City Guides | NasyrTech",
+      "mainLinks": 65
+    },
+    {
+      "path": "/resources/",
+      "status": 200,
+      "title": "Business Guides & Resources | NasyrTech",
+      "mainLinks": 11
+    },
+    {
+      "path": "/resources/regional-launch-checklist/",
+      "status": 200,
+      "title": "Product Launch Checklist for Regional Markets | NasyrTech",
+      "mainLinks": 10
+    },
+    {
+      "path": "/resources/game-hud-handoff/",
+      "status": 200,
+      "title": "Game HUD Design Handoff Checklist | NasyrTech",
+      "mainLinks": 8
+    },
+    {
+      "path": "/resources/gtm-engineering-sales-sequences/",
+      "status": 200,
+      "title": "GTM Engineering for CRM and Sales Sequences | NasyrTech",
+      "mainLinks": 4
+    },
+    {
+      "path": "/resources/website-redesign-handover/",
+      "status": 200,
+      "title": "Website Redesign Handover Checklist | NasyrTech",
+      "mainLinks": 8
+    },
+    {
+      "path": "/resources/tourism-website-redesign/",
+      "status": 200,
+      "title": "Tourism Website Redesign: Event to Itinerary | NasyrTech",
+      "mainLinks": 6
+    },
+    {
+      "path": "/resources/sports-club-website-redesign/",
+      "status": 200,
+      "title": "Sports Club Website Redesign Checklist | NasyrTech",
+      "mainLinks": 8
+    },
+    {
+      "path": "/resources/website-enquiry-handoff/",
+      "status": 200,
+      "title": "How to Prevent Missed Website Enquiries | NasyrTech",
+      "mainLinks": 6
+    },
+    {
+      "path": "/resources/choose-first-workflow-automation/",
+      "status": 200,
+      "title": "Which Workflow Should You Automate First? | NasyrTech",
+      "mainLinks": 7
+    },
+    {
+      "path": "/resources/animated-explainer-brief/",
+      "status": 200,
+      "title": "Animated Explainer Video Brief Template | NasyrTech",
+      "mainLinks": 4
+    },
+    {
+      "path": "/service-areas/toronto/",
+      "status": 200,
+      "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+      "mainLinks": 30
+    },
+    {
+      "path": "/service-areas/vancouver/",
+      "status": 200,
+      "title": "Vancouver Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/austin/",
+      "status": 200,
+      "title": "Austin Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/boston/",
+      "status": 200,
+      "title": "Boston Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/chicago/",
+      "status": 200,
+      "title": "Chicago Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/dallas/",
+      "status": 200,
+      "title": "Dallas Showroom Web Design & Product Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/denver/",
+      "status": 200,
+      "title": "Denver Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/houston/",
+      "status": 200,
+      "title": "Houston Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/los-angeles/",
+      "status": 200,
+      "title": "Los Angeles Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/miami/",
+      "status": 200,
+      "title": "Miami Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/new-york/",
+      "status": 200,
+      "title": "New York City Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/service-areas/san-francisco/",
+      "status": 200,
+      "title": "San Francisco Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/seattle/",
+      "status": 200,
+      "title": "Seattle Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/sheridan/",
+      "status": 200,
+      "title": "Sheridan Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/service-areas/washington-dc/",
+      "status": 200,
+      "title": "Washington, DC Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/london/",
+      "status": 200,
+      "title": "London Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/dubai/",
+      "status": 200,
+      "title": "Dubai Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/service-areas/sydney/",
+      "status": 200,
+      "title": "Sydney Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/service-areas/montreal/",
+      "status": 200,
+      "title": "Montréal Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/calgary/",
+      "status": 200,
+      "title": "Calgary Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/ottawa/",
+      "status": 200,
+      "title": "Ottawa Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/manchester/",
+      "status": 200,
+      "title": "Manchester Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/birmingham/",
+      "status": 200,
+      "title": "Birmingham Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/edinburgh/",
+      "status": 200,
+      "title": "Edinburgh Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/melbourne/",
+      "status": 200,
+      "title": "Melbourne Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/brisbane/",
+      "status": 200,
+      "title": "Brisbane Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/perth/",
+      "status": 200,
+      "title": "Perth Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/riyadh/",
+      "status": 200,
+      "title": "Riyadh Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/jeddah/",
+      "status": 200,
+      "title": "Jeddah Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/doha/",
+      "status": 200,
+      "title": "Doha Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/kuwait-city/",
+      "status": 200,
+      "title": "Kuwait City Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/manama/",
+      "status": 200,
+      "title": "Manama Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/muscat/",
+      "status": 200,
+      "title": "Muscat Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/abu-dhabi/",
+      "status": 200,
+      "title": "Abu Dhabi Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/singapore/",
+      "status": 200,
+      "title": "Singapore Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/kuala-lumpur/",
+      "status": 200,
+      "title": "Kuala Lumpur Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/george-town/",
+      "status": 200,
+      "title": "George Town Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/jakarta/",
+      "status": 200,
+      "title": "Jakarta Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/manila/",
+      "status": 200,
+      "title": "Manila Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/bangkok/",
+      "status": 200,
+      "title": "Bangkok Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/service-areas/ho-chi-minh-city/",
+      "status": 200,
+      "title": "Ho Chi Minh City Web Design, Automation, Marketing & Animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/services/branding-design/",
+      "status": 200,
+      "title": "Branding & design Services | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/services/websites-ecommerce/",
+      "status": 200,
+      "title": "Websites & e-commerce Services | NasyrTech",
+      "mainLinks": 68
+    },
+    {
+      "path": "/services/apps-products/",
+      "status": 200,
+      "title": "Web & mobile apps Services | NasyrTech",
+      "mainLinks": 26
+    },
+    {
+      "path": "/services/marketing-growth/",
+      "status": 200,
+      "title": "Digital marketing Services | NasyrTech",
+      "mainLinks": 69
+    },
+    {
+      "path": "/services/animation-video/",
+      "status": 200,
+      "title": "Animation & video Services | NasyrTech",
+      "mainLinks": 79
+    },
+    {
+      "path": "/services/games-experiences/",
+      "status": 200,
+      "title": "Games & experiences Services | NasyrTech",
+      "mainLinks": 24
+    },
+    {
+      "path": "/services/ai-automation/",
+      "status": 200,
+      "title": "AI & automation Services | NasyrTech",
+      "mainLinks": 72
+    },
+    {
+      "path": "/services/ui-ux-design/",
+      "status": 200,
+      "title": "UI/UX design | NasyrTech",
+      "mainLinks": 14
+    },
+    {
+      "path": "/services/mobile-app-development/",
+      "status": 200,
+      "title": "Mobile app development | NasyrTech",
+      "mainLinks": 12
+    },
+    {
+      "path": "/services/social-media-marketing/",
+      "status": 200,
+      "title": "Social media marketing | NasyrTech",
+      "mainLinks": 11
+    },
+    {
+      "path": "/services/custom-ai-solutions/",
+      "status": 200,
+      "title": "Custom AI solutions | NasyrTech",
+      "mainLinks": 14
+    },
+    {
+      "path": "/services/generative-ai-development/",
+      "status": 200,
+      "title": "Generative AI development | NasyrTech",
+      "mainLinks": 14
+    },
+    {
+      "path": "/services/ai-chatbots-voice-agents/",
+      "status": 200,
+      "title": "AI chatbots & voice agents | NasyrTech",
+      "mainLinks": 14
+    },
+    {
+      "path": "/services/workflow-automation/",
+      "status": 200,
+      "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+      "mainLinks": 17
+    },
+    {
+      "path": "/services/animated-explainer-videos/",
+      "status": 200,
+      "title": "Animated explainer videos | NasyrTech",
+      "mainLinks": 27
+    },
+    {
+      "path": "/services/whiteboard-animation/",
+      "status": 200,
+      "title": "Whiteboard animation | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/services/3d-product-animation/",
+      "status": 200,
+      "title": "3D product animation | NasyrTech",
+      "mainLinks": 33
+    },
+    {
+      "path": "/services/animated-commercials/",
+      "status": 200,
+      "title": "Animated commercials | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/services/motion-graphics/",
+      "status": 200,
+      "title": "Motion graphics | NasyrTech",
+      "mainLinks": 35
+    },
+    {
+      "path": "/services/brand-strategy/",
+      "status": 200,
+      "title": "Brand strategy & positioning Services | NasyrTech",
+      "mainLinks": 19
+    },
+    {
+      "path": "/services/brand-identity/",
+      "status": 200,
+      "title": "Brand identity design Services | NasyrTech",
+      "mainLinks": 19
+    },
+    {
+      "path": "/services/logo-design/",
+      "status": 200,
+      "title": "Logo design Services | NasyrTech",
+      "mainLinks": 19
+    },
+    {
+      "path": "/services/brand-guidelines/",
+      "status": 200,
+      "title": "Brand guidelines Services | NasyrTech",
+      "mainLinks": 19
+    },
+    {
+      "path": "/services/packaging-design/",
+      "status": 200,
+      "title": "Packaging design Services | NasyrTech",
+      "mainLinks": 19
+    },
+    {
+      "path": "/services/print-stationery/",
+      "status": 200,
+      "title": "Print collateral & stationery Services | NasyrTech",
+      "mainLinks": 19
+    },
+    {
+      "path": "/services/brochure-design/",
+      "status": 200,
+      "title": "Brochures & promotional materials Services | NasyrTech",
+      "mainLinks": 19
+    },
+    {
+      "path": "/services/merchandise-design/",
+      "status": 200,
+      "title": "Merchandise design Services | NasyrTech",
+      "mainLinks": 19
+    },
+    {
+      "path": "/services/social-media-brand-assets/",
+      "status": 200,
+      "title": "Social media brand assets Services | NasyrTech",
+      "mainLinks": 19
+    },
+    {
+      "path": "/services/art-direction/",
+      "status": 200,
+      "title": "Art direction Services | NasyrTech",
+      "mainLinks": 19
+    },
+    {
+      "path": "/services/website-design/",
+      "status": 200,
+      "title": "Custom Website Design & Development | NasyrTech",
+      "mainLinks": 42
+    },
+    {
+      "path": "/services/landing-page-design/",
+      "status": 200,
+      "title": "Landing pages Services | NasyrTech",
+      "mainLinks": 27
+    },
+    {
+      "path": "/services/wordpress-webflow/",
+      "status": 200,
+      "title": "WordPress & Webflow websites Services | NasyrTech",
+      "mainLinks": 28
+    },
+    {
+      "path": "/services/shopify-development/",
+      "status": 200,
+      "title": "Shopify store design & development Services | NasyrTech",
+      "mainLinks": 24
+    },
+    {
+      "path": "/services/walmart-store-design/",
+      "status": 200,
+      "title": "Walmart storefront & listing design Services | NasyrTech",
+      "mainLinks": 21
+    },
+    {
+      "path": "/services/ebay-store-design/",
+      "status": 200,
+      "title": "eBay store design & setup Services | NasyrTech",
+      "mainLinks": 21
+    },
+    {
+      "path": "/services/ecommerce-product-pages/",
+      "status": 200,
+      "title": "E-commerce product-page design Services | NasyrTech",
+      "mainLinks": 34
+    },
+    {
+      "path": "/services/content-management/",
+      "status": 200,
+      "title": "Content management Services | NasyrTech",
+      "mainLinks": 28
+    },
+    {
+      "path": "/services/website-performance/",
+      "status": 200,
+      "title": "Website performance optimization Services | NasyrTech",
+      "mainLinks": 21
+    },
+    {
+      "path": "/services/technical-seo/",
+      "status": 200,
+      "title": "Technical SEO foundations Services | NasyrTech",
+      "mainLinks": 21
+    },
+    {
+      "path": "/services/store-integrations/",
+      "status": 200,
+      "title": "Store integrations Services | NasyrTech",
+      "mainLinks": 21
+    },
+    {
+      "path": "/services/product-discovery/",
+      "status": 200,
+      "title": "Product discovery & UX design Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/interactive-prototypes/",
+      "status": 200,
+      "title": "Interactive prototypes Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/design-systems/",
+      "status": 200,
+      "title": "UI design & design systems Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/web-app-development/",
+      "status": 200,
+      "title": "Web app design & development Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/ios-android-apps/",
+      "status": 200,
+      "title": "iOS & Android applications Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/saas-development/",
+      "status": 200,
+      "title": "SaaS product development Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/api-integrations/",
+      "status": 200,
+      "title": "API integrations Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/dashboard-development/",
+      "status": 200,
+      "title": "Dashboards & business tools Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/app-testing/",
+      "status": 200,
+      "title": "App testing & quality assurance Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/flutter-app-development/",
+      "status": 200,
+      "title": "Flutter app development Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/seo/",
+      "status": 200,
+      "title": "Search engine optimization (SEO) Services | NasyrTech",
+      "mainLinks": 31
+    },
+    {
+      "path": "/services/social-media-management/",
+      "status": 200,
+      "title": "Social media management Services | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/services/content-strategy/",
+      "status": 200,
+      "title": "Content strategy Services | NasyrTech",
+      "mainLinks": 35
+    },
+    {
+      "path": "/services/google-ads-ppc/",
+      "status": 200,
+      "title": "Google Ads (formerly AdWords) Services | NasyrTech",
+      "mainLinks": 26
+    },
+    {
+      "path": "/services/paid-social/",
+      "status": 200,
+      "title": "Paid social media campaigns Services | NasyrTech",
+      "mainLinks": 26
+    },
+    {
+      "path": "/services/ad-creative/",
+      "status": 200,
+      "title": "Ad creative & campaign planning Services | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/services/campaign-optimization/",
+      "status": 200,
+      "title": "Campaign reporting & optimization Services | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/services/email-marketing/",
+      "status": 200,
+      "title": "Email marketing Services | NasyrTech",
+      "mainLinks": 36
+    },
+    {
+      "path": "/services/cold-outreach/",
+      "status": 200,
+      "title": "Cold outreach campaigns Services | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/services/go-to-market/",
+      "status": 200,
+      "title": "Go-to-Market Strategy & Launch Planning | NasyrTech",
+      "mainLinks": 24
+    },
+    {
+      "path": "/services/lead-generation/",
+      "status": 200,
+      "title": "Lead Generation Services | NasyrTech",
+      "mainLinks": 22
+    },
+    {
+      "path": "/services/conversion-optimization/",
+      "status": 200,
+      "title": "Conversion optimization Services | NasyrTech",
+      "mainLinks": 25
+    },
+    {
+      "path": "/services/2d-animation/",
+      "status": 200,
+      "title": "2D animation Services | NasyrTech",
+      "mainLinks": 32
+    },
+    {
+      "path": "/services/whiteboard-explainer-videos/",
+      "status": 200,
+      "title": "2D whiteboard explainer videos Services | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/services/3d-explainer-videos/",
+      "status": 200,
+      "title": "3D explainer videos Services | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/services/saas-product-videos/",
+      "status": 200,
+      "title": "SaaS product videos Services | NasyrTech",
+      "mainLinks": 26
+    },
+    {
+      "path": "/services/product-demo-videos/",
+      "status": 200,
+      "title": "Product demonstrations Services | NasyrTech",
+      "mainLinks": 27
+    },
+    {
+      "path": "/services/promotional-videos/",
+      "status": 200,
+      "title": "Promotional videos Services | NasyrTech",
+      "mainLinks": 25
+    },
+    {
+      "path": "/services/ugc-ad-creative/",
+      "status": 200,
+      "title": "UGC ad creative Services | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/services/ai-avatar-videos/",
+      "status": 200,
+      "title": "AI avatar videos Services | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/services/social-video-ads/",
+      "status": 200,
+      "title": "Social media video ads Services | NasyrTech",
+      "mainLinks": 25
+    },
+    {
+      "path": "/services/game-concepts/",
+      "status": 200,
+      "title": "Game concepts & mechanics Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/gameplay-design/",
+      "status": 200,
+      "title": "Gameplay design Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/game-ui-ux/",
+      "status": 200,
+      "title": "Game UI/UX Design Services | NasyrTech",
+      "mainLinks": 24
+    },
+    {
+      "path": "/services/game-prototypes/",
+      "status": 200,
+      "title": "Game Prototypes & Interactive Testing | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/game-development/",
+      "status": 200,
+      "title": "2D & 3D game development Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/browser-games/",
+      "status": 200,
+      "title": "Browser games Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/mobile-games/",
+      "status": 200,
+      "title": "Mobile games Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/game-testing/",
+      "status": 200,
+      "title": "Game testing Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/playable-brand-experiences/",
+      "status": 200,
+      "title": "Playable brand experiences Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/webgl-threejs/",
+      "status": 200,
+      "title": "WebGL & Three.js experiences Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/gamification/",
+      "status": 200,
+      "title": "Gamification Services | NasyrTech",
+      "mainLinks": 20
+    },
+    {
+      "path": "/services/ai-chatbots/",
+      "status": 200,
+      "title": "AI chatbots Services | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/services/ai-voice-agents/",
+      "status": 200,
+      "title": "AI voice agents Services | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/services/ai-assistants/",
+      "status": 200,
+      "title": "AI assistants & tool integrations Services | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/services/business-process-automation/",
+      "status": 200,
+      "title": "Business process automation Services | NasyrTech",
+      "mainLinks": 49
+    },
+    {
+      "path": "/services/whatsapp-automation/",
+      "status": 200,
+      "title": "WhatsApp automation Services | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/services/whatsapp-bots/",
+      "status": 200,
+      "title": "WhatsApp bots Services | NasyrTech",
+      "mainLinks": 23
+    },
+    {
+      "path": "/services/inventory-automation/",
+      "status": 200,
+      "title": "Inventory automation Services | NasyrTech",
+      "mainLinks": 28
+    },
+    {
+      "path": "/services/ecommerce-automation/",
+      "status": 200,
+      "title": "E-commerce automation Services | NasyrTech",
+      "mainLinks": 27
+    },
+    {
+      "path": "/services/customer-support-workflows/",
+      "status": 200,
+      "title": "Order & customer-support workflows Services | NasyrTech",
+      "mainLinks": 27
+    },
+    {
+      "path": "/services/data-synchronization/",
+      "status": 200,
+      "title": "Data synchronization & integrations Services | NasyrTech",
+      "mainLinks": 30
+    },
+    {
+      "path": "/case-studies/vora/",
+      "status": 200,
+      "title": "VORA — Brand identity & art direction | NasyrTech",
+      "mainLinks": 6
+    },
+    {
+      "path": "/case-studies/forme/",
+      "status": 200,
+      "title": "FORME — Branding & digital direction | NasyrTech",
+      "mainLinks": 6
+    },
+    {
+      "path": "/case-studies/play-shift/",
+      "status": 200,
+      "title": "PLAY/SHIFT — Campaign & interactive direction | NasyrTech",
+      "mainLinks": 7
+    },
+    {
+      "path": "/case-studies/nasyrtech/",
+      "status": 200,
+      "title": "NasyrTech — Identity & motion system | NasyrTech",
+      "mainLinks": 7
+    },
+    {
+      "path": "/case-studies/orbit/",
+      "status": 200,
+      "title": "ORBIT — E-commerce & web design | NasyrTech",
+      "mainLinks": 6
+    },
+    {
+      "path": "/case-studies/pulse/",
+      "status": 200,
+      "title": "PULSE — Mobile app & product design | NasyrTech",
+      "mainLinks": 5
+    },
+    {
+      "path": "/case-studies/relay/",
+      "status": 200,
+      "title": "RELAY — AI assistant & workflow concept | NasyrTech",
+      "mainLinks": 6
+    },
+    {
+      "path": "/case-studies/signal/",
+      "status": 200,
+      "title": "SIGNAL — Social campaign & creative direction | NasyrTech",
+      "mainLinks": 7
+    },
+    {
+      "path": "/case-studies/lumen/",
+      "status": 200,
+      "title": "LUMEN — SaaS interface & UX direction | NasyrTech",
+      "mainLinks": 6
+    },
+    {
+      "path": "/case-studies/kinetic/",
+      "status": 200,
+      "title": "MAKE IT MOVE — Kinetic typography & motion design | NasyrTech",
+      "mainLinks": 6
+    },
+    {
+      "path": "/case-studies/tesla-cybertruck/",
+      "status": 200,
+      "title": "Cybertruck 3D — Website design, development & 3D motion | NasyrTech",
+      "mainLinks": 9
+    },
+    {
+      "path": "/case-studies/cdrc/",
+      "status": 200,
+      "title": "CDRC — Branding, website design, development & SEO | NasyrTech",
+      "mainLinks": 9
+    },
+    {
+      "path": "/case-studies/fastestvpn/",
+      "status": 200,
+      "title": "FastestVPN — Website, app & UI/UX project | NasyrTech",
+      "mainLinks": 9
+    },
+    {
+      "path": "/case-studies/zoox/",
+      "status": 200,
+      "title": "Zoox — Website, rider app & UI/UX project | NasyrTech",
+      "mainLinks": 9
+    },
+    {
+      "path": "/case-studies/boddle/",
+      "status": 200,
+      "title": "Boddle — Educational Game Case Study | NasyrTech",
+      "mainLinks": 8
+    },
+    {
+      "path": "/case-studies/cobra-kai/",
+      "status": 200,
+      "title": "Cobra Kai — Browser game & interactive campaign | NasyrTech",
+      "mainLinks": 8
+    },
+    {
+      "path": "/case-studies/whatsapp-workflow/",
+      "status": 200,
+      "title": "WhatsApp workflow — AI conversation & workflow automation concept | NasyrTech",
+      "mainLinks": 6
+    },
+    {
+      "path": "/case-studies/email-outreach/",
+      "status": 200,
+      "title": "Email outreach — AI-assisted outreach automation concept | NasyrTech",
+      "mainLinks": 6
+    },
+    {
+      "path": "/case-studies/animation-cashopera/",
+      "status": 200,
+      "title": "Cashopera — 2D explainer animation | NasyrTech",
+      "mainLinks": 5
+    },
+    {
+      "path": "/case-studies/animation-petlea/",
+      "status": 200,
+      "title": "Petlea — 2D explainer animation | NasyrTech",
+      "mainLinks": 5
+    },
+    {
+      "path": "/case-studies/animation-philips/",
+      "status": 200,
+      "title": "Philips — 2D explainer animation | NasyrTech",
+      "mainLinks": 5
+    },
+    {
+      "path": "/case-studies/animation-quality-homes/",
+      "status": 200,
+      "title": "Quality Homes — 3D explainer animation | NasyrTech",
+      "mainLinks": 5
+    },
+    {
+      "path": "/case-studies/animation-mediaone/",
+      "status": 200,
+      "title": "MediaOne — Whiteboard explainer animation | NasyrTech",
+      "mainLinks": 5
+    },
+    {
+      "path": "/case-studies/animation-straightsource/",
+      "status": 200,
+      "title": "StraightSource — Motion graphics explainer | NasyrTech",
+      "mainLinks": 5
+    }
+  ]
+}

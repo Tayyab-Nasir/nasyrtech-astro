@@ -53,5 +53,14 @@
     }
   ],
   "canonicalCount": 178,
-  "addedSinceBrief": "/resources/sports-club-website-redesign/"
+  "addedSinceBrief": "/resources/sports-club-website-redesign/",
+  "releaseRecheck": {
+    "project": "appgprj_6ab9ffb129bc81918ade9ca3f962cf9d",
+    "activeVersion": 94,
+    "versionId": "appgprj_6ab9ffb129bc81918ade9ca3f962cf9d~appgver_1dbd5291c500819193382522c7af12ab",
+    "source": "92e33375410cece68bb5a7cb776e7bf1292bd0d8",
+    "deployment": "appgdep_6b0a5b7f1bec8191b8d59f91cd98a225",
+    "status": "succeeded",
+    "checkedAt": "2026-11-29T07:00:37.4337024+05:00"
+  }
 }

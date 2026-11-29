@@ -2,7 +2,7 @@
 
 Open the [v94 migration review](docs/ASTRO-DELIVERY.md) for the isolated preview, test receipts, visual comparisons, measurements and rollback procedure.
 
-This is the independent Astro migration of NasyrTech. Astro generates the public HTML; small browser modules bring back the original introduction, scroll and pointer interactions, maps, and studio assistant. The original Worker and D1 schema serve the enquiry and assistant APIs. The live website is not deployed from this checkout.
+This is the independent Astro migration of NasyrTech. Astro builds all 178 canonical pages and the 404 from native route templates. Small browser modules provide the original introduction, scroll and pointer interactions, maps, and studio assistant. The original Worker and D1 schema serve the enquiry and assistant APIs. The live website is not deployed from this checkout.
 
 ## Build and review locally
 
@@ -32,7 +32,7 @@ The October portfolio expansion includes real scrolling homepage walkthroughs, f
 
 The pricing page provides 255 numeric USD packages across all 85 specific services. `src/pricing-data.ts` keeps the UI, service FAQs, brief selection/export and structured Offers consistent, distinguishing monthly programs, one-time projects and setup. The reference research and current package inventory are in [the pricing guide](docs/PRICING-BENCHMARKS-2026-10-10.md). See [the package QA report](QA-PRICED-PACKAGES-2026-10-10.md) for current verification. Earlier experience and expansion notes below describe the site's iteration history.
 
-The current refinement uses the actual supplied logo as an interactive, beveled Three.js object in Studio, the homepage connection section and the landing intro. GSAP handles entrance and click-to-spin; pointer, drag, keyboard and scroll inputs rotate it. React Three Fiber loads near view and renders on demand, with responsive camera fitting and the exact supplied mark as its motion-off/WebGL fallback. Regenerate the geometry data with `scripts/trace-brand.py` using Python and Pillow; it reads the existing PNG without altering the artwork.
+The current refinement uses the actual supplied logo as an interactive, beveled Three.js object in Studio, the homepage connection section and the landing intro. GSAP handles entrance and click-to-spin; pointer, drag, keyboard and scroll inputs rotate it. The Astro edition loads Three.js for the visible logo and renders on demand. It uses the original studio lighting, responsive camera fit and supplied motion-off fallback. Regenerate the geometry data with `scripts/trace-brand.py` using Python and Pillow; it reads the existing PNG without altering the artwork.
 
 The intro reveals the same dimensional logo with a GSAP turn and scale, orbital lines, resolving blue pixels and staggered typography. The October 13 revision keeps it visible for five seconds plus a 0.34-second exit. Enter the studio and Escape skip immediately. It plays only on the first homepage visit in a browser session; footer replay remains explicit. Motion-off uses the original logo and a 0.15-second entry, without mounting WebGL.
 

@@ -1,8 +1,7 @@
 """Read every published page with JavaScript disabled and evaluate the shipped robots policy."""
-import argparse,json,os
+import argparse,json,os,subprocess
 from pathlib import Path
 from urllib.request import urlopen
-from urllib.robotparser import RobotFileParser
 from playwright.sync_api import sync_playwright
 from review_browser_support import CHROME_ARGS, ROOT
 
@@ -10,8 +9,11 @@ def check(chrome,output):
     local='http://127.0.0.1:'+os.environ.get('ASTRO_PORT','4871')
     public='https://www.nasyrtech.com'
     paths=(ROOT/'tests/astro/publication-2026-11-28.txt').read_text().splitlines()
-    rules=RobotFileParser();rules.parse(urlopen(local+'/robots.txt').read().decode().splitlines())
     agents=['Googlebot','bingbot','OAI-SearchBot','GPTBot','PerplexityBot']
+    rules=json.loads(subprocess.check_output(['node',str(ROOT/'tests/astro/robots_review.mjs')],
+        input=json.dumps(dict(origin=public,text=urlopen(local+'/robots.txt').read().decode(),agents=agents,paths=paths)).encode()))
+    for name,policy in rules['agents'].items():
+        assert policy['allowed']==paths and policy['inboxExcluded'] and policy['apiExcluded'],name
     results=[]
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=chrome,args=CHROME_ARGS)
@@ -25,11 +27,9 @@ def check(chrome,output):
             assert page.title().strip() and page.locator('meta[name=description]').get_attribute('content').strip(),path
             assert page.locator('link[rel=canonical]').get_attribute('href')==public+path,path
             assert all('noindex' not in t.lower() for t in page.locator('meta[name=robots]').evaluate_all('(es)=>es.map(e=>e.content)')),path
-            assert all(rules.can_fetch(a,public+path) for a in agents),path
             results.append({'path':path,'status':response.status,'title':page.title(),'mainLinks':page.locator('main a[href]').count()})
         browser.close()
-    assert all(not rules.can_fetch(a,public+'/assistant-inbox/') and not rules.can_fetch(a,public+'/api/assistant/config') for a in agents)
-    data=dict(javascript=False,canonicalPages=len(results),agentsAllowedByPublishedRobots=agents,privateRoutesExcluded=True,threeSitemaps=rules.site_maps(),pages=results)
+    data=dict(javascript=False,canonicalPages=len(results),agentsAllowedByPublishedRobots=agents,privateRoutesExcluded=True,threeSitemaps=rules['sitemaps'],pages=results)
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(len(results),'public pages rendered with disabled JavaScript')
 if __name__=='__main__':

@@ -1,0 +1,4514 @@
+{
+  "ports": {
+    "original": 4873,
+    "astro": 53248
+  },
+  "pairs": [
+    {
+      "width": 390,
+      "page": "home",
+      "path": "/",
+      "state": "intro",
+      "motion": "no-preference",
+      "image": "390-no-preference-home-intro.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          22,
+          346,
+          94
+        ],
+        "width": 390,
+        "height": 13756,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          22,
+          346,
+          94
+        ],
+        "width": 390,
+        "height": 13756,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 10495,
+      "pixelsOver16": 4526,
+      "fractionOver16": 0.0137502,
+      "meanAbsRGB": 1.4552,
+      "boundsOver16": [
+        47,
+        236,
+        346,
+        587
+      ]
+    },
+    {
+      "width": 390,
+      "page": "home",
+      "path": "/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-home-top.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          22,
+          346,
+          94
+        ],
+        "width": 390,
+        "height": 13756,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          22,
+          346,
+          94
+        ],
+        "width": 390,
+        "height": 13756,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 83945,
+      "pixelsOver16": 1507,
+      "fractionOver16": 0.0045783,
+      "meanAbsRGB": 0.4011,
+      "boundsOver16": [
+        22,
+        20,
+        317,
+        363
+      ]
+    },
+    {
+      "width": 390,
+      "page": "home",
+      "path": "/",
+      "state": "panels",
+      "motion": "no-preference",
+      "image": "390-no-preference-home-panels.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          22,
+          346,
+          94
+        ],
+        "width": 390,
+        "height": 13756,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          22,
+          346,
+          94
+        ],
+        "width": 390,
+        "height": 13756,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 264,
+      "pixelsOver16": 264,
+      "fractionOver16": 0.000802,
+      "meanAbsRGB": 0.1591,
+      "boundsOver16": [
+        24,
+        476,
+        232,
+        502
+      ]
+    },
+    {
+      "width": 390,
+      "page": "about",
+      "path": "/about/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-about-top.webp",
+      "original": {
+        "title": "About NasyrTech | A Creative & Technology Studio",
+        "h1": [
+          22,
+          346,
+          93
+        ],
+        "width": 390,
+        "height": 8223,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "About NasyrTech | A Creative & Technology Studio",
+        "h1": [
+          22,
+          346,
+          93
+        ],
+        "width": 390,
+        "height": 8223,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 21752,
+      "pixelsOver16": 4358,
+      "fractionOver16": 0.0132398,
+      "meanAbsRGB": 1.6807,
+      "boundsOver16": [
+        24,
+        138,
+        361,
+        220
+      ]
+    },
+    {
+      "width": 390,
+      "page": "services",
+      "path": "/services/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-services-top.webp",
+      "original": {
+        "title": "Design, Development & AI Services | NasyrTech",
+        "h1": [
+          22,
+          346,
+          93
+        ],
+        "width": 390,
+        "height": 14705,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Design, Development & AI Services | NasyrTech",
+        "h1": [
+          22,
+          346,
+          93
+        ],
+        "width": 390,
+        "height": 14705,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 17035,
+      "pixelsOver16": 15837,
+      "fractionOver16": 0.0481134,
+      "meanAbsRGB": 8.3007,
+      "boundsOver16": [
+        23,
+        47,
+        364,
+        840
+      ]
+    },
+    {
+      "width": 390,
+      "page": "service",
+      "path": "/services/branding-design/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-service-top.webp",
+      "original": {
+        "title": "Branding & design Services | NasyrTech",
+        "h1": [
+          22,
+          346,
+          47
+        ],
+        "width": 390,
+        "height": 10267,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Branding & design Services | NasyrTech",
+        "h1": [
+          22,
+          346,
+          47
+        ],
+        "width": 390,
+        "height": 10267,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 60325,
+      "pixelsOver16": 12313,
+      "fractionOver16": 0.0374073,
+      "meanAbsRGB": 7.0093,
+      "boundsOver16": [
+        22,
+        168,
+        355,
+        769
+      ]
+    },
+    {
+      "width": 390,
+      "page": "offering",
+      "path": "/services/brand-strategy/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-offering-top.webp",
+      "original": {
+        "title": "Brand strategy & positioning Services | NasyrTech",
+        "h1": [
+          22,
+          346,
+          95
+        ],
+        "width": 390,
+        "height": 9001,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Brand strategy & positioning Services | NasyrTech",
+        "h1": [
+          22,
+          346,
+          95
+        ],
+        "width": 390,
+        "height": 9001,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 12620,
+      "pixelsOver16": 7486,
+      "fractionOver16": 0.0227427,
+      "meanAbsRGB": 3.52,
+      "boundsOver16": [
+        23,
+        267,
+        359,
+        501
+      ]
+    },
+    {
+      "width": 390,
+      "page": "workflow",
+      "path": "/services/workflow-automation/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-workflow-top.webp",
+      "original": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          22,
+          346,
+          90
+        ],
+        "width": 390,
+        "height": 12918,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          22,
+          346,
+          90
+        ],
+        "width": 390,
+        "height": 12918,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 7017,
+      "pixelsOver16": 6223,
+      "fractionOver16": 0.0189057,
+      "meanAbsRGB": 3.4438,
+      "boundsOver16": [
+        22,
+        168,
+        364,
+        425
+      ]
+    },
+    {
+      "width": 390,
+      "page": "workflow",
+      "path": "/services/workflow-automation/",
+      "state": "orbit",
+      "motion": "no-preference",
+      "image": "390-no-preference-workflow-orbit.webp",
+      "original": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          22,
+          346,
+          90
+        ],
+        "width": 390,
+        "height": 12918,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          22,
+          346,
+          90
+        ],
+        "width": 390,
+        "height": 12918,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 2037,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0033,
+      "boundsOver16": null
+    },
+    {
+      "width": 390,
+      "page": "pricing",
+      "path": "/pricing/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-pricing-top.webp",
+      "original": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          22,
+          346,
+          95
+        ],
+        "width": 390,
+        "height": 6694,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          22,
+          346,
+          95
+        ],
+        "width": 390,
+        "height": 6694,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 3045,
+      "pixelsOver16": 2503,
+      "fractionOver16": 0.0076042,
+      "meanAbsRGB": 0.8441,
+      "boundsOver16": [
+        22,
+        173,
+        294,
+        259
+      ]
+    },
+    {
+      "width": 390,
+      "page": "pricing",
+      "path": "/pricing/",
+      "state": "packages",
+      "motion": "no-preference",
+      "image": "390-no-preference-pricing-packages.webp",
+      "original": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          22,
+          346,
+          95
+        ],
+        "width": 390,
+        "height": 6694,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          22,
+          346,
+          95
+        ],
+        "width": 390,
+        "height": 6694,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 390,
+      "page": "contact",
+      "path": "/contact/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-contact-top.webp",
+      "original": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          22,
+          323,
+          95
+        ],
+        "width": 390,
+        "height": 7466,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          22,
+          323,
+          95
+        ],
+        "width": 390,
+        "height": 7466,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 7926,
+      "pixelsOver16": 7081,
+      "fractionOver16": 0.0215123,
+      "meanAbsRGB": 2.5263,
+      "boundsOver16": [
+        22,
+        135,
+        344,
+        482
+      ]
+    },
+    {
+      "width": 390,
+      "page": "contact",
+      "path": "/contact/",
+      "state": "enquiry",
+      "motion": "no-preference",
+      "image": "390-no-preference-contact-enquiry.webp",
+      "original": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          22,
+          323,
+          95
+        ],
+        "width": 390,
+        "height": 7466,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          22,
+          323,
+          95
+        ],
+        "width": 390,
+        "height": 7466,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 390,
+      "page": "portfolio",
+      "path": "/portfolio/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-portfolio-top.webp",
+      "original": {
+        "title": "Web, Apps, Games & Animation Portfolio | NasyrTech",
+        "h1": [
+          22,
+          346,
+          136
+        ],
+        "width": 390,
+        "height": 12296,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Web, Apps, Games & Animation Portfolio | NasyrTech",
+        "h1": [
+          22,
+          346,
+          136
+        ],
+        "width": 390,
+        "height": 12296,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 3315,
+      "pixelsOver16": 2722,
+      "fractionOver16": 0.0082695,
+      "meanAbsRGB": 0.7468,
+      "boundsOver16": [
+        23,
+        134,
+        269,
+        261
+      ]
+    },
+    {
+      "width": 390,
+      "page": "cases",
+      "path": "/case-studies/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-cases-top.webp",
+      "original": {
+        "title": "Digital, AI & Animation Case Studies | NasyrTech",
+        "h1": [
+          22,
+          346,
+          93
+        ],
+        "width": 390,
+        "height": 16456,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Digital, AI & Animation Case Studies | NasyrTech",
+        "h1": [
+          22,
+          346,
+          93
+        ],
+        "width": 390,
+        "height": 16456,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 9746,
+      "pixelsOver16": 8651,
+      "fractionOver16": 0.0262821,
+      "meanAbsRGB": 3.9967,
+      "boundsOver16": [
+        24,
+        138,
+        347,
+        815
+      ]
+    },
+    {
+      "width": 390,
+      "page": "case",
+      "path": "/case-studies/cdrc/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-case-top.webp",
+      "original": {
+        "title": "CDRC \u2014 Branding, website design, development & SEO | NasyrTech",
+        "h1": [
+          22,
+          113,
+          47
+        ],
+        "width": 390,
+        "height": 7736,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "CDRC \u2014 Branding, website design, development & SEO | NasyrTech",
+        "h1": [
+          22,
+          113,
+          47
+        ],
+        "width": 390,
+        "height": 7736,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 1187,
+      "pixelsOver16": 710,
+      "fractionOver16": 0.002157,
+      "meanAbsRGB": 0.2601,
+      "boundsOver16": [
+        24,
+        175,
+        135,
+        206
+      ]
+    },
+    {
+      "width": 390,
+      "page": "film",
+      "path": "/case-studies/animation-philips/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-film-top.webp",
+      "original": {
+        "title": "Philips \u2014 2D explainer animation | NasyrTech",
+        "h1": [
+          22,
+          115,
+          47
+        ],
+        "width": 390,
+        "height": 5194,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Philips \u2014 2D explainer animation | NasyrTech",
+        "h1": [
+          22,
+          115,
+          47
+        ],
+        "width": 390,
+        "height": 5194,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 992,
+      "pixelsOver16": 338,
+      "fractionOver16": 0.0010269,
+      "meanAbsRGB": 0.1541,
+      "boundsOver16": [
+        25,
+        174,
+        137,
+        213
+      ]
+    },
+    {
+      "width": 390,
+      "page": "locations",
+      "path": "/locations/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-locations-top.webp",
+      "original": {
+        "title": "Toronto, Sheridan, Brooklyn & Dubai Locations | NasyrTech",
+        "h1": [
+          42,
+          307,
+          50
+        ],
+        "width": 390,
+        "height": 5417,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Toronto, Sheridan, Brooklyn & Dubai Locations | NasyrTech",
+        "h1": [
+          42,
+          307,
+          50
+        ],
+        "width": 390,
+        "height": 5417,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 29163,
+      "pixelsOver16": 8966,
+      "fractionOver16": 0.027239,
+      "meanAbsRGB": 2.0209,
+      "boundsOver16": [
+        44,
+        176,
+        339,
+        663
+      ]
+    },
+    {
+      "width": 390,
+      "page": "regions",
+      "path": "/service-areas/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-regions-top.webp",
+      "original": {
+        "title": "Digital Agency Service Areas & City Guides | NasyrTech",
+        "h1": [
+          42,
+          307,
+          50
+        ],
+        "width": 390,
+        "height": 6755,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Digital Agency Service Areas & City Guides | NasyrTech",
+        "h1": [
+          42,
+          307,
+          50
+        ],
+        "width": 390,
+        "height": 6755,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 30210,
+      "pixelsOver16": 8660,
+      "fractionOver16": 0.0263094,
+      "meanAbsRGB": 1.85,
+      "boundsOver16": [
+        44,
+        176,
+        343,
+        688
+      ]
+    },
+    {
+      "width": 390,
+      "page": "regional",
+      "path": "/service-areas/toronto/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-regional-top.webp",
+      "original": {
+        "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+        "h1": [
+          22,
+          346,
+          101
+        ],
+        "width": 390,
+        "height": 7235,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+        "h1": [
+          22,
+          346,
+          101
+        ],
+        "width": 390,
+        "height": 7235,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 3766,
+      "pixelsOver16": 2932,
+      "fractionOver16": 0.0089075,
+      "meanAbsRGB": 1.1264,
+      "boundsOver16": [
+        25,
+        138,
+        295,
+        839
+      ]
+    },
+    {
+      "width": 390,
+      "page": "resources",
+      "path": "/resources/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-resources-top.webp",
+      "original": {
+        "title": "Business Guides & Resources | NasyrTech",
+        "h1": [
+          22,
+          346,
+          93
+        ],
+        "width": 390,
+        "height": 4048,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Business Guides & Resources | NasyrTech",
+        "h1": [
+          22,
+          346,
+          93
+        ],
+        "width": 390,
+        "height": 4048,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 7829,
+      "pixelsOver16": 6659,
+      "fractionOver16": 0.0202303,
+      "meanAbsRGB": 3.074,
+      "boundsOver16": [
+        23,
+        138,
+        354,
+        570
+      ]
+    },
+    {
+      "width": 390,
+      "page": "article",
+      "path": "/resources/sports-club-website-redesign/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-article-top.webp",
+      "original": {
+        "title": "Sports Club Website Redesign Checklist | NasyrTech",
+        "h1": [
+          22,
+          346,
+          135
+        ],
+        "width": 390,
+        "height": 5526,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Sports Club Website Redesign Checklist | NasyrTech",
+        "h1": [
+          22,
+          346,
+          135
+        ],
+        "width": 390,
+        "height": 5526,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 344,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0007,
+      "boundsOver16": null
+    },
+    {
+      "width": 390,
+      "page": "privacy",
+      "path": "/privacy-policy/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-privacy-top.webp",
+      "original": {
+        "title": "Privacy Policy | NasyrTech",
+        "h1": [
+          22,
+          346,
+          118
+        ],
+        "width": 390,
+        "height": 8366,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Privacy Policy | NasyrTech",
+        "h1": [
+          22,
+          346,
+          118
+        ],
+        "width": 390,
+        "height": 8366,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 1360,
+      "pixelsOver16": 869,
+      "fractionOver16": 0.0026401,
+      "meanAbsRGB": 0.1799,
+      "boundsOver16": [
+        26,
+        182,
+        178,
+        289
+      ]
+    },
+    {
+      "width": 390,
+      "page": "terms",
+      "path": "/terms-and-conditions/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-terms-top.webp",
+      "original": {
+        "title": "Terms and Conditions | NasyrTech",
+        "h1": [
+          22,
+          346,
+          118
+        ],
+        "width": 390,
+        "height": 7430,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Terms and Conditions | NasyrTech",
+        "h1": [
+          22,
+          346,
+          118
+        ],
+        "width": 390,
+        "height": 7430,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 2555,
+      "pixelsOver16": 2097,
+      "fractionOver16": 0.0063708,
+      "meanAbsRGB": 0.4514,
+      "boundsOver16": [
+        23,
+        182,
+        258,
+        283
+      ]
+    },
+    {
+      "width": 390,
+      "page": "404",
+      "path": "/__astro-build-probe-not-found__/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "390-no-preference-404-top.webp",
+      "original": {
+        "title": "Page Not Found | NasyrTech",
+        "h1": [
+          22,
+          346,
+          93
+        ],
+        "width": 390,
+        "height": 2106,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Page Not Found | NasyrTech",
+        "h1": [
+          22,
+          346,
+          93
+        ],
+        "width": 390,
+        "height": 2106,
+        "motion": "on"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 41950,
+      "pixelsOver16": 9836,
+      "fractionOver16": 0.0298821,
+      "meanAbsRGB": 4.2682,
+      "boundsOver16": [
+        22,
+        138,
+        360,
+        826
+      ]
+    },
+    {
+      "width": 390,
+      "page": "home",
+      "path": "/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "390-reduce-home-top.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          22,
+          346,
+          94
+        ],
+        "width": 390,
+        "height": 13756,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          22,
+          346,
+          94
+        ],
+        "width": 390,
+        "height": 13756,
+        "motion": "off"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 70551,
+      "pixelsOver16": 139,
+      "fractionOver16": 0.0004223,
+      "meanAbsRGB": 0.1978,
+      "boundsOver16": [
+        85,
+        273,
+        270,
+        347
+      ]
+    },
+    {
+      "width": 390,
+      "page": "home",
+      "path": "/",
+      "state": "panels",
+      "motion": "reduce",
+      "image": "390-reduce-home-panels.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          22,
+          346,
+          94
+        ],
+        "width": 390,
+        "height": 13756,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          22,
+          346,
+          94
+        ],
+        "width": 390,
+        "height": 13756,
+        "motion": "off"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 390,
+      "page": "workflow",
+      "path": "/services/workflow-automation/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "390-reduce-workflow-top.webp",
+      "original": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          22,
+          346,
+          90
+        ],
+        "width": 390,
+        "height": 12918,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          22,
+          346,
+          90
+        ],
+        "width": 390,
+        "height": 12918,
+        "motion": "off"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 390,
+      "page": "workflow",
+      "path": "/services/workflow-automation/",
+      "state": "orbit",
+      "motion": "reduce",
+      "image": "390-reduce-workflow-orbit.webp",
+      "original": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          22,
+          346,
+          90
+        ],
+        "width": 390,
+        "height": 12918,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          22,
+          346,
+          90
+        ],
+        "width": 390,
+        "height": 12918,
+        "motion": "off"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 150,
+      "pixelsOver16": 150,
+      "fractionOver16": 0.0004557,
+      "meanAbsRGB": 0.0834,
+      "boundsOver16": [
+        41,
+        102,
+        262,
+        176
+      ]
+    },
+    {
+      "width": 390,
+      "page": "pricing",
+      "path": "/pricing/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "390-reduce-pricing-top.webp",
+      "original": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          22,
+          346,
+          95
+        ],
+        "width": 390,
+        "height": 6694,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          22,
+          346,
+          95
+        ],
+        "width": 390,
+        "height": 6694,
+        "motion": "off"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 398,
+      "pixelsOver16": 398,
+      "fractionOver16": 0.0012091,
+      "meanAbsRGB": 0.2317,
+      "boundsOver16": [
+        46,
+        174,
+        287,
+        251
+      ]
+    },
+    {
+      "width": 390,
+      "page": "pricing",
+      "path": "/pricing/",
+      "state": "packages",
+      "motion": "reduce",
+      "image": "390-reduce-pricing-packages.webp",
+      "original": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          22,
+          346,
+          95
+        ],
+        "width": 390,
+        "height": 6694,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          22,
+          346,
+          95
+        ],
+        "width": 390,
+        "height": 6694,
+        "motion": "off"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 390,
+      "page": "contact",
+      "path": "/contact/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "390-reduce-contact-top.webp",
+      "original": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          22,
+          323,
+          95
+        ],
+        "width": 390,
+        "height": 7466,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          22,
+          323,
+          95
+        ],
+        "width": 390,
+        "height": 7466,
+        "motion": "off"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 390,
+      "page": "contact",
+      "path": "/contact/",
+      "state": "enquiry",
+      "motion": "reduce",
+      "image": "390-reduce-contact-enquiry.webp",
+      "original": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          22,
+          323,
+          95
+        ],
+        "width": 390,
+        "height": 7466,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          22,
+          323,
+          95
+        ],
+        "width": 390,
+        "height": 7466,
+        "motion": "off"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 390,
+      "page": "case",
+      "path": "/case-studies/cdrc/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "390-reduce-case-top.webp",
+      "original": {
+        "title": "CDRC \u2014 Branding, website design, development & SEO | NasyrTech",
+        "h1": [
+          22,
+          113,
+          47
+        ],
+        "width": 390,
+        "height": 7736,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "CDRC \u2014 Branding, website design, development & SEO | NasyrTech",
+        "h1": [
+          22,
+          113,
+          47
+        ],
+        "width": 390,
+        "height": 7736,
+        "motion": "off"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 390,
+      "page": "regional",
+      "path": "/service-areas/toronto/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "390-reduce-regional-top.webp",
+      "original": {
+        "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+        "h1": [
+          22,
+          346,
+          101
+        ],
+        "width": 390,
+        "height": 7235,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+        "h1": [
+          22,
+          346,
+          101
+        ],
+        "width": 390,
+        "height": 7235,
+        "motion": "off"
+      },
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 185,
+      "pixelsOver16": 185,
+      "fractionOver16": 0.000562,
+      "meanAbsRGB": 0.1186,
+      "boundsOver16": [
+        75,
+        145,
+        280,
+        839
+      ]
+    },
+    {
+      "width": 768,
+      "page": "home",
+      "path": "/",
+      "state": "intro",
+      "motion": "no-preference",
+      "image": "768-no-preference-home-intro.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          24,
+          720,
+          156
+        ],
+        "width": 768,
+        "height": 11354,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          24,
+          720,
+          156
+        ],
+        "width": 768,
+        "height": 11354,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 9848,
+      "pixelsOver16": 3215,
+      "fractionOver16": 0.0040881,
+      "meanAbsRGB": 0.3147,
+      "boundsOver16": [
+        93,
+        285,
+        671,
+        749
+      ]
+    },
+    {
+      "width": 768,
+      "page": "home",
+      "path": "/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-home-top.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          24,
+          720,
+          156
+        ],
+        "width": 768,
+        "height": 11354,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          24,
+          720,
+          156
+        ],
+        "width": 768,
+        "height": 11354,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 74818,
+      "pixelsOver16": 2718,
+      "fractionOver16": 0.0034561,
+      "meanAbsRGB": 0.268,
+      "boundsOver16": [
+        24,
+        24,
+        587,
+        470
+      ]
+    },
+    {
+      "width": 768,
+      "page": "home",
+      "path": "/",
+      "state": "panels",
+      "motion": "no-preference",
+      "image": "768-no-preference-home-panels.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          24,
+          720,
+          156
+        ],
+        "width": 768,
+        "height": 11354,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          24,
+          720,
+          156
+        ],
+        "width": 768,
+        "height": 11354,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 462,
+      "pixelsOver16": 462,
+      "fractionOver16": 0.0005875,
+      "meanAbsRGB": 0.0459,
+      "boundsOver16": [
+        26,
+        560,
+        245,
+        586
+      ]
+    },
+    {
+      "width": 768,
+      "page": "about",
+      "path": "/about/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-about-top.webp",
+      "original": {
+        "title": "About NasyrTech | A Creative & Technology Studio",
+        "h1": [
+          24,
+          720,
+          144
+        ],
+        "width": 768,
+        "height": 7079,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "About NasyrTech | A Creative & Technology Studio",
+        "h1": [
+          24,
+          720,
+          144
+        ],
+        "width": 768,
+        "height": 7079,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 40701,
+      "pixelsOver16": 14237,
+      "fractionOver16": 0.0181033,
+      "meanAbsRGB": 3.0544,
+      "boundsOver16": [
+        27,
+        138,
+        722,
+        370
+      ]
+    },
+    {
+      "width": 768,
+      "page": "services",
+      "path": "/services/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-services-top.webp",
+      "original": {
+        "title": "Design, Development & AI Services | NasyrTech",
+        "h1": [
+          24,
+          720,
+          144
+        ],
+        "width": 768,
+        "height": 9332,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Design, Development & AI Services | NasyrTech",
+        "h1": [
+          24,
+          720,
+          144
+        ],
+        "width": 768,
+        "height": 9332,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 33642,
+      "pixelsOver16": 32043,
+      "fractionOver16": 0.0407448,
+      "meanAbsRGB": 6.9463,
+      "boundsOver16": [
+        25,
+        50,
+        742,
+        939
+      ]
+    },
+    {
+      "width": 768,
+      "page": "service",
+      "path": "/services/branding-design/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-service-top.webp",
+      "original": {
+        "title": "Branding & design Services | NasyrTech",
+        "h1": [
+          24,
+          720,
+          72
+        ],
+        "width": 768,
+        "height": 8097,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Branding & design Services | NasyrTech",
+        "h1": [
+          24,
+          720,
+          72
+        ],
+        "width": 768,
+        "height": 8097,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 247155,
+      "pixelsOver16": 9577,
+      "fractionOver16": 0.0121778,
+      "meanAbsRGB": 1.8098,
+      "boundsOver16": [
+        24,
+        190,
+        743,
+        1020
+      ]
+    },
+    {
+      "width": 768,
+      "page": "offering",
+      "path": "/services/brand-strategy/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-offering-top.webp",
+      "original": {
+        "title": "Brand strategy & positioning Services | NasyrTech",
+        "h1": [
+          24,
+          720,
+          139
+        ],
+        "width": 768,
+        "height": 7811,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Brand strategy & positioning Services | NasyrTech",
+        "h1": [
+          24,
+          720,
+          139
+        ],
+        "width": 768,
+        "height": 7811,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 180261,
+      "pixelsOver16": 15049,
+      "fractionOver16": 0.0191358,
+      "meanAbsRGB": 3.628,
+      "boundsOver16": [
+        25,
+        249,
+        719,
+        1004
+      ]
+    },
+    {
+      "width": 768,
+      "page": "workflow",
+      "path": "/services/workflow-automation/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-workflow-top.webp",
+      "original": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          24,
+          720,
+          68
+        ],
+        "width": 768,
+        "height": 10028,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          24,
+          720,
+          68
+        ],
+        "width": 768,
+        "height": 10028,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 116784,
+      "pixelsOver16": 7803,
+      "fractionOver16": 0.009922,
+      "meanAbsRGB": 1.5212,
+      "boundsOver16": [
+        25,
+        200,
+        633,
+        1014
+      ]
+    },
+    {
+      "width": 768,
+      "page": "workflow",
+      "path": "/services/workflow-automation/",
+      "state": "orbit",
+      "motion": "no-preference",
+      "image": "768-no-preference-workflow-orbit.webp",
+      "original": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          24,
+          720,
+          68
+        ],
+        "width": 768,
+        "height": 10028,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          24,
+          720,
+          68
+        ],
+        "width": 768,
+        "height": 10028,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 7982,
+      "pixelsOver16": 2880,
+      "fractionOver16": 0.0036621,
+      "meanAbsRGB": 0.174,
+      "boundsOver16": [
+        443,
+        82,
+        655,
+        342
+      ]
+    },
+    {
+      "width": 768,
+      "page": "pricing",
+      "path": "/pricing/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-pricing-top.webp",
+      "original": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          24,
+          720,
+          139
+        ],
+        "width": 768,
+        "height": 6173,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          24,
+          720,
+          139
+        ],
+        "width": 768,
+        "height": 6173,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 6222,
+      "pixelsOver16": 5475,
+      "fractionOver16": 0.0069618,
+      "meanAbsRGB": 0.8348,
+      "boundsOver16": [
+        24,
+        172,
+        421,
+        310
+      ]
+    },
+    {
+      "width": 768,
+      "page": "pricing",
+      "path": "/pricing/",
+      "state": "packages",
+      "motion": "no-preference",
+      "image": "768-no-preference-pricing-packages.webp",
+      "original": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          24,
+          720,
+          139
+        ],
+        "width": 768,
+        "height": 6173,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          24,
+          720,
+          139
+        ],
+        "width": 768,
+        "height": 6173,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 122,
+      "pixelsOver16": 122,
+      "fractionOver16": 0.0001551,
+      "meanAbsRGB": 0.0056,
+      "boundsOver16": [
+        97,
+        486,
+        438,
+        510
+      ]
+    },
+    {
+      "width": 768,
+      "page": "contact",
+      "path": "/contact/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-contact-top.webp",
+      "original": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          24,
+          448,
+          130
+        ],
+        "width": 768,
+        "height": 6121,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          24,
+          448,
+          130
+        ],
+        "width": 768,
+        "height": 6121,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 17667,
+      "pixelsOver16": 15997,
+      "fractionOver16": 0.0203412,
+      "meanAbsRGB": 3.2435,
+      "boundsOver16": [
+        24,
+        133,
+        743,
+        459
+      ]
+    },
+    {
+      "width": 768,
+      "page": "contact",
+      "path": "/contact/",
+      "state": "enquiry",
+      "motion": "no-preference",
+      "image": "768-no-preference-contact-enquiry.webp",
+      "original": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          24,
+          448,
+          130
+        ],
+        "width": 768,
+        "height": 6121,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          24,
+          448,
+          130
+        ],
+        "width": 768,
+        "height": 6121,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 4,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 768,
+      "page": "portfolio",
+      "path": "/portfolio/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-portfolio-top.webp",
+      "original": {
+        "title": "Web, Apps, Games & Animation Portfolio | NasyrTech",
+        "h1": [
+          24,
+          720,
+          122
+        ],
+        "width": 768,
+        "height": 7342,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Web, Apps, Games & Animation Portfolio | NasyrTech",
+        "h1": [
+          24,
+          720,
+          122
+        ],
+        "width": 768,
+        "height": 7342,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 12889,
+      "pixelsOver16": 12053,
+      "fractionOver16": 0.0153262,
+      "meanAbsRGB": 2.1691,
+      "boundsOver16": [
+        25,
+        167,
+        617,
+        941
+      ]
+    },
+    {
+      "width": 768,
+      "page": "cases",
+      "path": "/case-studies/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-cases-top.webp",
+      "original": {
+        "title": "Digital, AI & Animation Case Studies | NasyrTech",
+        "h1": [
+          24,
+          720,
+          144
+        ],
+        "width": 768,
+        "height": 22757,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Digital, AI & Animation Case Studies | NasyrTech",
+        "h1": [
+          24,
+          720,
+          144
+        ],
+        "width": 768,
+        "height": 22757,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 11271,
+      "pixelsOver16": 9902,
+      "fractionOver16": 0.012591,
+      "meanAbsRGB": 1.8694,
+      "boundsOver16": [
+        29,
+        149,
+        735,
+        373
+      ]
+    },
+    {
+      "width": 768,
+      "page": "case",
+      "path": "/case-studies/cdrc/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-case-top.webp",
+      "original": {
+        "title": "CDRC \u2014 Branding, website design, development & SEO | NasyrTech",
+        "h1": [
+          24,
+          175,
+          72
+        ],
+        "width": 768,
+        "height": 7741,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "CDRC \u2014 Branding, website design, development & SEO | NasyrTech",
+        "h1": [
+          24,
+          175,
+          72
+        ],
+        "width": 768,
+        "height": 7741,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 1822,
+      "pixelsOver16": 1398,
+      "fractionOver16": 0.0017776,
+      "meanAbsRGB": 0.206,
+      "boundsOver16": [
+        27,
+        202,
+        199,
+        251
+      ]
+    },
+    {
+      "width": 768,
+      "page": "film",
+      "path": "/case-studies/animation-philips/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-film-top.webp",
+      "original": {
+        "title": "Philips \u2014 2D explainer animation | NasyrTech",
+        "h1": [
+          24,
+          178,
+          72
+        ],
+        "width": 768,
+        "height": 5455,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Philips \u2014 2D explainer animation | NasyrTech",
+        "h1": [
+          24,
+          178,
+          72
+        ],
+        "width": 768,
+        "height": 5455,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 1379,
+      "pixelsOver16": 955,
+      "fractionOver16": 0.0012143,
+      "meanAbsRGB": 0.1741,
+      "boundsOver16": [
+        29,
+        201,
+        202,
+        261
+      ]
+    },
+    {
+      "width": 768,
+      "page": "locations",
+      "path": "/locations/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-locations-top.webp",
+      "original": {
+        "title": "Toronto, Sheridan, Brooklyn & Dubai Locations | NasyrTech",
+        "h1": [
+          51,
+          272,
+          138
+        ],
+        "width": 768,
+        "height": 3929,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Toronto, Sheridan, Brooklyn & Dubai Locations | NasyrTech",
+        "h1": [
+          51,
+          272,
+          138
+        ],
+        "width": 768,
+        "height": 3929,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 149187,
+      "pixelsOver16": 44467,
+      "fractionOver16": 0.0565427,
+      "meanAbsRGB": 3.5126,
+      "boundsOver16": [
+        24,
+        214,
+        744,
+        1024
+      ]
+    },
+    {
+      "width": 768,
+      "page": "regions",
+      "path": "/service-areas/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-regions-top.webp",
+      "original": {
+        "title": "Digital Agency Service Areas & City Guides | NasyrTech",
+        "h1": [
+          51,
+          272,
+          138
+        ],
+        "width": 768,
+        "height": 5821,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Digital Agency Service Areas & City Guides | NasyrTech",
+        "h1": [
+          51,
+          272,
+          138
+        ],
+        "width": 768,
+        "height": 5821,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 52668,
+      "pixelsOver16": 28200,
+      "fractionOver16": 0.0358582,
+      "meanAbsRGB": 3.1724,
+      "boundsOver16": [
+        26,
+        206,
+        691,
+        862
+      ]
+    },
+    {
+      "width": 768,
+      "page": "regional",
+      "path": "/service-areas/toronto/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-regional-top.webp",
+      "original": {
+        "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+        "h1": [
+          24,
+          297,
+          99
+        ],
+        "width": 768,
+        "height": 4922,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+        "h1": [
+          24,
+          297,
+          99
+        ],
+        "width": 768,
+        "height": 4922,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 11893,
+      "pixelsOver16": 10374,
+      "fractionOver16": 0.0131912,
+      "meanAbsRGB": 2.1625,
+      "boundsOver16": [
+        26,
+        146,
+        298,
+        678
+      ]
+    },
+    {
+      "width": 768,
+      "page": "resources",
+      "path": "/resources/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-resources-top.webp",
+      "original": {
+        "title": "Business Guides & Resources | NasyrTech",
+        "h1": [
+          24,
+          720,
+          144
+        ],
+        "width": 768,
+        "height": 3478,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Business Guides & Resources | NasyrTech",
+        "h1": [
+          24,
+          720,
+          144
+        ],
+        "width": 768,
+        "height": 3478,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 7111,
+      "pixelsOver16": 5955,
+      "fractionOver16": 0.0075722,
+      "meanAbsRGB": 1.0437,
+      "boundsOver16": [
+        27,
+        149,
+        742,
+        558
+      ]
+    },
+    {
+      "width": 768,
+      "page": "article",
+      "path": "/resources/sports-club-website-redesign/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-article-top.webp",
+      "original": {
+        "title": "Sports Club Website Redesign Checklist | NasyrTech",
+        "h1": [
+          24,
+          420,
+          102
+        ],
+        "width": 768,
+        "height": 4477,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Sports Club Website Redesign Checklist | NasyrTech",
+        "h1": [
+          24,
+          420,
+          102
+        ],
+        "width": 768,
+        "height": 4477,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 365,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0003,
+      "boundsOver16": null
+    },
+    {
+      "width": 768,
+      "page": "privacy",
+      "path": "/privacy-policy/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-privacy-top.webp",
+      "original": {
+        "title": "Privacy Policy | NasyrTech",
+        "h1": [
+          24,
+          720,
+          136
+        ],
+        "width": 768,
+        "height": 6314,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Privacy Policy | NasyrTech",
+        "h1": [
+          24,
+          720,
+          136
+        ],
+        "width": 768,
+        "height": 6314,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 2212,
+      "pixelsOver16": 1804,
+      "fractionOver16": 0.0022939,
+      "meanAbsRGB": 0.2325,
+      "boundsOver16": [
+        29,
+        191,
+        203,
+        315
+      ]
+    },
+    {
+      "width": 768,
+      "page": "terms",
+      "path": "/terms-and-conditions/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-terms-top.webp",
+      "original": {
+        "title": "Terms and Conditions | NasyrTech",
+        "h1": [
+          24,
+          720,
+          136
+        ],
+        "width": 768,
+        "height": 5807,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Terms and Conditions | NasyrTech",
+        "h1": [
+          24,
+          720,
+          136
+        ],
+        "width": 768,
+        "height": 5807,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 3781,
+      "pixelsOver16": 3115,
+      "fractionOver16": 0.0039609,
+      "meanAbsRGB": 0.3775,
+      "boundsOver16": [
+        25,
+        192,
+        297,
+        306
+      ]
+    },
+    {
+      "width": 768,
+      "page": "404",
+      "path": "/__astro-build-probe-not-found__/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "768-no-preference-404-top.webp",
+      "original": {
+        "title": "Page Not Found | NasyrTech",
+        "h1": [
+          24,
+          720,
+          144
+        ],
+        "width": 768,
+        "height": 2019,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Page Not Found | NasyrTech",
+        "h1": [
+          24,
+          720,
+          144
+        ],
+        "width": 768,
+        "height": 2019,
+        "motion": "on"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 114894,
+      "pixelsOver16": 13654,
+      "fractionOver16": 0.017362,
+      "meanAbsRGB": 2.3013,
+      "boundsOver16": [
+        24,
+        149,
+        698,
+        851
+      ]
+    },
+    {
+      "width": 768,
+      "page": "home",
+      "path": "/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "768-reduce-home-top.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          24,
+          720,
+          156
+        ],
+        "width": 768,
+        "height": 11354,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          24,
+          720,
+          156
+        ],
+        "width": 768,
+        "height": 11354,
+        "motion": "off"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 173545,
+      "pixelsOver16": 221,
+      "fractionOver16": 0.000281,
+      "meanAbsRGB": 0.1761,
+      "boundsOver16": [
+        255,
+        333,
+        508,
+        448
+      ]
+    },
+    {
+      "width": 768,
+      "page": "home",
+      "path": "/",
+      "state": "panels",
+      "motion": "reduce",
+      "image": "768-reduce-home-panels.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          24,
+          720,
+          156
+        ],
+        "width": 768,
+        "height": 11354,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          24,
+          720,
+          156
+        ],
+        "width": 768,
+        "height": 11354,
+        "motion": "off"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 768,
+      "page": "workflow",
+      "path": "/services/workflow-automation/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "768-reduce-workflow-top.webp",
+      "original": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          24,
+          720,
+          68
+        ],
+        "width": 768,
+        "height": 10028,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          24,
+          720,
+          68
+        ],
+        "width": 768,
+        "height": 10028,
+        "motion": "off"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 59,
+      "pixelsOver16": 59,
+      "fractionOver16": 7.5e-05,
+      "meanAbsRGB": 0.0173,
+      "boundsOver16": [
+        61,
+        985,
+        261,
+        1014
+      ]
+    },
+    {
+      "width": 768,
+      "page": "workflow",
+      "path": "/services/workflow-automation/",
+      "state": "orbit",
+      "motion": "reduce",
+      "image": "768-reduce-workflow-orbit.webp",
+      "original": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          24,
+          720,
+          68
+        ],
+        "width": 768,
+        "height": 10028,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          24,
+          720,
+          68
+        ],
+        "width": 768,
+        "height": 10028,
+        "motion": "off"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 2314,
+      "pixelsOver16": 2314,
+      "fractionOver16": 0.0029424,
+      "meanAbsRGB": 0.4689,
+      "boundsOver16": [
+        46,
+        114,
+        738,
+        810
+      ]
+    },
+    {
+      "width": 768,
+      "page": "pricing",
+      "path": "/pricing/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "768-reduce-pricing-top.webp",
+      "original": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          24,
+          720,
+          139
+        ],
+        "width": 768,
+        "height": 6173,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          24,
+          720,
+          139
+        ],
+        "width": 768,
+        "height": 6173,
+        "motion": "off"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 637,
+      "pixelsOver16": 637,
+      "fractionOver16": 0.00081,
+      "meanAbsRGB": 0.1639,
+      "boundsOver16": [
+        58,
+        185,
+        409,
+        296
+      ]
+    },
+    {
+      "width": 768,
+      "page": "pricing",
+      "path": "/pricing/",
+      "state": "packages",
+      "motion": "reduce",
+      "image": "768-reduce-pricing-packages.webp",
+      "original": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          24,
+          720,
+          139
+        ],
+        "width": 768,
+        "height": 6173,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          24,
+          720,
+          139
+        ],
+        "width": 768,
+        "height": 6173,
+        "motion": "off"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 768,
+      "page": "contact",
+      "path": "/contact/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "768-reduce-contact-top.webp",
+      "original": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          24,
+          448,
+          130
+        ],
+        "width": 768,
+        "height": 6121,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          24,
+          448,
+          130
+        ],
+        "width": 768,
+        "height": 6121,
+        "motion": "off"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 768,
+      "page": "contact",
+      "path": "/contact/",
+      "state": "enquiry",
+      "motion": "reduce",
+      "image": "768-reduce-contact-enquiry.webp",
+      "original": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          24,
+          448,
+          130
+        ],
+        "width": 768,
+        "height": 6121,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          24,
+          448,
+          130
+        ],
+        "width": 768,
+        "height": 6121,
+        "motion": "off"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 768,
+      "page": "case",
+      "path": "/case-studies/cdrc/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "768-reduce-case-top.webp",
+      "original": {
+        "title": "CDRC \u2014 Branding, website design, development & SEO | NasyrTech",
+        "h1": [
+          24,
+          175,
+          72
+        ],
+        "width": 768,
+        "height": 7741,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "CDRC \u2014 Branding, website design, development & SEO | NasyrTech",
+        "h1": [
+          24,
+          175,
+          72
+        ],
+        "width": 768,
+        "height": 7741,
+        "motion": "off"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 5,
+      "pixelsOver16": 5,
+      "fractionOver16": 6.4e-06,
+      "meanAbsRGB": 0.0015,
+      "boundsOver16": [
+        67,
+        217,
+        156,
+        247
+      ]
+    },
+    {
+      "width": 768,
+      "page": "regional",
+      "path": "/service-areas/toronto/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "768-reduce-regional-top.webp",
+      "original": {
+        "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+        "h1": [
+          24,
+          297,
+          99
+        ],
+        "width": 768,
+        "height": 4922,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+        "h1": [
+          24,
+          297,
+          99
+        ],
+        "width": 768,
+        "height": 4922,
+        "motion": "off"
+      },
+      "size": [
+        768,
+        1024
+      ],
+      "changedPixels": 430,
+      "pixelsOver16": 430,
+      "fractionOver16": 0.0005468,
+      "meanAbsRGB": 0.121,
+      "boundsOver16": [
+        44,
+        153,
+        298,
+        669
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "home",
+      "path": "/",
+      "state": "intro",
+      "motion": "no-preference",
+      "image": "1440-no-preference-home-intro.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          58,
+          1325,
+          273
+        ],
+        "width": 1440,
+        "height": 14385,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          58,
+          1325,
+          273
+        ],
+        "width": 1440,
+        "height": 14385,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 20819,
+      "pixelsOver16": 5596,
+      "fractionOver16": 0.0043179,
+      "meanAbsRGB": 0.3597,
+      "boundsOver16": [
+        341,
+        218,
+        1094,
+        676
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "home",
+      "path": "/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-home-top.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          58,
+          1325,
+          273
+        ],
+        "width": 1440,
+        "height": 14385,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          58,
+          1325,
+          273
+        ],
+        "width": 1440,
+        "height": 14385,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 670076,
+      "pixelsOver16": 25097,
+      "fractionOver16": 0.019365,
+      "meanAbsRGB": 1.4016,
+      "boundsOver16": [
+        10,
+        31,
+        1407,
+        880
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "home",
+      "path": "/",
+      "state": "panels",
+      "motion": "no-preference",
+      "image": "1440-no-preference-home-panels.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          58,
+          1325,
+          273
+        ],
+        "width": 1440,
+        "height": 14385,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          58,
+          1325,
+          273
+        ],
+        "width": 1440,
+        "height": 14385,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 658,
+      "pixelsOver16": 624,
+      "fractionOver16": 0.0004815,
+      "meanAbsRGB": 0.0122,
+      "boundsOver16": [
+        60,
+        685,
+        253,
+        709
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "about",
+      "path": "/about/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-about-top.webp",
+      "original": {
+        "title": "About NasyrTech | A Creative & Technology Studio",
+        "h1": [
+          58,
+          1325,
+          234
+        ],
+        "width": 1440,
+        "height": 7176,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "About NasyrTech | A Creative & Technology Studio",
+        "h1": [
+          58,
+          1325,
+          234
+        ],
+        "width": 1440,
+        "height": 7176,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 232129,
+      "pixelsOver16": 45188,
+      "fractionOver16": 0.0348673,
+      "meanAbsRGB": 6.2353,
+      "boundsOver16": [
+        63,
+        180,
+        1379,
+        899
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "services",
+      "path": "/services/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-services-top.webp",
+      "original": {
+        "title": "Design, Development & AI Services | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          234
+        ],
+        "width": 1440,
+        "height": 9023,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Design, Development & AI Services | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          234
+        ],
+        "width": 1440,
+        "height": 9023,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 63620,
+      "pixelsOver16": 60478,
+      "fractionOver16": 0.0466651,
+      "meanAbsRGB": 7.8293,
+      "boundsOver16": [
+        59,
+        68,
+        1315,
+        574
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "service",
+      "path": "/services/branding-design/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-service-top.webp",
+      "original": {
+        "title": "Branding & design Services | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          117
+        ],
+        "width": 1440,
+        "height": 8087,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Branding & design Services | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          117
+        ],
+        "width": 1440,
+        "height": 8087,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 343765,
+      "pixelsOver16": 35024,
+      "fractionOver16": 0.0270247,
+      "meanAbsRGB": 5.5837,
+      "boundsOver16": [
+        58,
+        210,
+        1381,
+        900
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "offering",
+      "path": "/services/brand-strategy/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-offering-top.webp",
+      "original": {
+        "title": "Brand strategy & positioning Services | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          107
+        ],
+        "width": 1440,
+        "height": 7183,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Brand strategy & positioning Services | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          107
+        ],
+        "width": 1440,
+        "height": 7183,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 224649,
+      "pixelsOver16": 36473,
+      "fractionOver16": 0.0281427,
+      "meanAbsRGB": 5.3774,
+      "boundsOver16": [
+        59,
+        293,
+        1147,
+        695
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "workflow",
+      "path": "/services/workflow-automation/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-workflow-top.webp",
+      "original": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          58,
+          1300,
+          117
+        ],
+        "width": 1440,
+        "height": 9817,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          58,
+          1300,
+          117
+        ],
+        "width": 1440,
+        "height": 9817,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 21169,
+      "pixelsOver16": 19548,
+      "fractionOver16": 0.0150833,
+      "meanAbsRGB": 3.0248,
+      "boundsOver16": [
+        59,
+        229,
+        973,
+        506
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "workflow",
+      "path": "/services/workflow-automation/",
+      "state": "orbit",
+      "motion": "no-preference",
+      "image": "1440-no-preference-workflow-orbit.webp",
+      "original": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          58,
+          1300,
+          117
+        ],
+        "width": 1440,
+        "height": 9817,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          58,
+          1300,
+          117
+        ],
+        "width": 1440,
+        "height": 9817,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 6842,
+      "pixelsOver16": 3675,
+      "fractionOver16": 0.0028356,
+      "meanAbsRGB": 0.1752,
+      "boundsOver16": [
+        278,
+        123,
+        1038,
+        900
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "pricing",
+      "path": "/pricing/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-pricing-top.webp",
+      "original": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          215
+        ],
+        "width": 1440,
+        "height": 4637,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          215
+        ],
+        "width": 1440,
+        "height": 4637,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 19816,
+      "pixelsOver16": 18540,
+      "fractionOver16": 0.0143056,
+      "meanAbsRGB": 2.3583,
+      "boundsOver16": [
+        59,
+        216,
+        673,
+        429
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "pricing",
+      "path": "/pricing/",
+      "state": "packages",
+      "motion": "no-preference",
+      "image": "1440-no-preference-pricing-packages.webp",
+      "original": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          215
+        ],
+        "width": 1440,
+        "height": 4637,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          215
+        ],
+        "width": 1440,
+        "height": 4637,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 78,
+      "pixelsOver16": 78,
+      "fractionOver16": 6.02e-05,
+      "meanAbsRGB": 0.0022,
+      "boundsOver16": [
+        139,
+        563,
+        454,
+        587
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "contact",
+      "path": "/contact/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-contact-top.webp",
+      "original": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          58,
+          799,
+          234
+        ],
+        "width": 1440,
+        "height": 5751,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          58,
+          799,
+          234
+        ],
+        "width": 1440,
+        "height": 5751,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 30299,
+      "pixelsOver16": 27995,
+      "fractionOver16": 0.0216011,
+      "meanAbsRGB": 3.9631,
+      "boundsOver16": [
+        58,
+        192,
+        852,
+        887
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "contact",
+      "path": "/contact/",
+      "state": "enquiry",
+      "motion": "no-preference",
+      "image": "1440-no-preference-contact-enquiry.webp",
+      "original": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          58,
+          799,
+          234
+        ],
+        "width": 1440,
+        "height": 5751,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          58,
+          799,
+          234
+        ],
+        "width": 1440,
+        "height": 5751,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 1440,
+      "page": "portfolio",
+      "path": "/portfolio/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-portfolio-top.webp",
+      "original": {
+        "title": "Web, Apps, Games & Animation Portfolio | NasyrTech",
+        "h1": [
+          58,
+          844,
+          192
+        ],
+        "width": 1440,
+        "height": 9370,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Web, Apps, Games & Animation Portfolio | NasyrTech",
+        "h1": [
+          58,
+          844,
+          192
+        ],
+        "width": 1440,
+        "height": 9370,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 20786,
+      "pixelsOver16": 18995,
+      "fractionOver16": 0.0146566,
+      "meanAbsRGB": 2.0422,
+      "boundsOver16": [
+        65,
+        194,
+        807,
+        370
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "cases",
+      "path": "/case-studies/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-cases-top.webp",
+      "original": {
+        "title": "Digital, AI & Animation Case Studies | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          234
+        ],
+        "width": 1440,
+        "height": 15812,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Digital, AI & Animation Case Studies | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          234
+        ],
+        "width": 1440,
+        "height": 15812,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 29474,
+      "pixelsOver16": 27540,
+      "fractionOver16": 0.02125,
+      "meanAbsRGB": 3.1351,
+      "boundsOver16": [
+        66,
+        199,
+        1362,
+        900
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "case",
+      "path": "/case-studies/cdrc/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-case-top.webp",
+      "original": {
+        "title": "CDRC \u2014 Branding, website design, development & SEO | NasyrTech",
+        "h1": [
+          58,
+          284,
+          117
+        ],
+        "width": 1440,
+        "height": 8388,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "CDRC \u2014 Branding, website design, development & SEO | NasyrTech",
+        "h1": [
+          58,
+          284,
+          117
+        ],
+        "width": 1440,
+        "height": 8388,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 3475,
+      "pixelsOver16": 2714,
+      "fractionOver16": 0.0020941,
+      "meanAbsRGB": 0.3589,
+      "boundsOver16": [
+        63,
+        231,
+        342,
+        308
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "film",
+      "path": "/case-studies/animation-philips/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-film-top.webp",
+      "original": {
+        "title": "Philips \u2014 2D explainer animation | NasyrTech",
+        "h1": [
+          58,
+          290,
+          117
+        ],
+        "width": 1440,
+        "height": 5207,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Philips \u2014 2D explainer animation | NasyrTech",
+        "h1": [
+          58,
+          290,
+          117
+        ],
+        "width": 1440,
+        "height": 5207,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 3643,
+      "pixelsOver16": 2683,
+      "fractionOver16": 0.0020702,
+      "meanAbsRGB": 0.3357,
+      "boundsOver16": [
+        66,
+        229,
+        348,
+        325
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "locations",
+      "path": "/locations/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-locations-top.webp",
+      "original": {
+        "title": "Toronto, Sheridan, Brooklyn & Dubai Locations | NasyrTech",
+        "h1": [
+          119,
+          489,
+          208
+        ],
+        "width": 1440,
+        "height": 4159,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Toronto, Sheridan, Brooklyn & Dubai Locations | NasyrTech",
+        "h1": [
+          119,
+          489,
+          208
+        ],
+        "width": 1440,
+        "height": 4159,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 67047,
+      "pixelsOver16": 29461,
+      "fractionOver16": 0.0227323,
+      "meanAbsRGB": 1.866,
+      "boundsOver16": [
+        124,
+        274,
+        1185,
+        653
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "regions",
+      "path": "/service-areas/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-regions-top.webp",
+      "original": {
+        "title": "Digital Agency Service Areas & City Guides | NasyrTech",
+        "h1": [
+          119,
+          489,
+          208
+        ],
+        "width": 1440,
+        "height": 6167,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Digital Agency Service Areas & City Guides | NasyrTech",
+        "h1": [
+          119,
+          489,
+          208
+        ],
+        "width": 1440,
+        "height": 6167,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 78891,
+      "pixelsOver16": 43397,
+      "fractionOver16": 0.0334853,
+      "meanAbsRGB": 2.755,
+      "boundsOver16": [
+        124,
+        259,
+        1186,
+        655
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "regional",
+      "path": "/service-areas/toronto/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-regional-top.webp",
+      "original": {
+        "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+        "h1": [
+          58,
+          547,
+          150
+        ],
+        "width": 1440,
+        "height": 4983,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+        "h1": [
+          58,
+          547,
+          150
+        ],
+        "width": 1440,
+        "height": 4983,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 9240,
+      "pixelsOver16": 8441,
+      "fractionOver16": 0.0065131,
+      "meanAbsRGB": 1.0558,
+      "boundsOver16": [
+        62,
+        260,
+        1416,
+        892
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "resources",
+      "path": "/resources/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-resources-top.webp",
+      "original": {
+        "title": "Business Guides & Resources | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          234
+        ],
+        "width": 1440,
+        "height": 3855,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Business Guides & Resources | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          234
+        ],
+        "width": 1440,
+        "height": 3855,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 12164,
+      "pixelsOver16": 11113,
+      "fractionOver16": 0.0085748,
+      "meanAbsRGB": 1.2754,
+      "boundsOver16": [
+        64,
+        198,
+        1352,
+        826
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "article",
+      "path": "/resources/sports-club-website-redesign/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-article-top.webp",
+      "original": {
+        "title": "Sports Club Website Redesign Checklist | NasyrTech",
+        "h1": [
+          58,
+          784,
+          191
+        ],
+        "width": 1440,
+        "height": 5085,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Sports Club Website Redesign Checklist | NasyrTech",
+        "h1": [
+          58,
+          784,
+          191
+        ],
+        "width": 1440,
+        "height": 5085,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 685,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0005,
+      "boundsOver16": null
+    },
+    {
+      "width": 1440,
+      "page": "privacy",
+      "path": "/privacy-policy/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-privacy-top.webp",
+      "original": {
+        "title": "Privacy Policy | NasyrTech",
+        "h1": [
+          58,
+          876,
+          244
+        ],
+        "width": 1440,
+        "height": 6102,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Privacy Policy | NasyrTech",
+        "h1": [
+          58,
+          876,
+          244
+        ],
+        "width": 1440,
+        "height": 6102,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 5106,
+      "pixelsOver16": 4312,
+      "fractionOver16": 0.0033272,
+      "meanAbsRGB": 0.4103,
+      "boundsOver16": [
+        67,
+        264,
+        379,
+        487
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "terms",
+      "path": "/terms-and-conditions/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-terms-top.webp",
+      "original": {
+        "title": "Terms and Conditions | NasyrTech",
+        "h1": [
+          58,
+          876,
+          244
+        ],
+        "width": 1440,
+        "height": 5561,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Terms and Conditions | NasyrTech",
+        "h1": [
+          58,
+          876,
+          244
+        ],
+        "width": 1440,
+        "height": 5561,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 6780,
+      "pixelsOver16": 6130,
+      "fractionOver16": 0.0047299,
+      "meanAbsRGB": 0.5371,
+      "boundsOver16": [
+        60,
+        265,
+        553,
+        470
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "404",
+      "path": "/__astro-build-probe-not-found__/",
+      "state": "top",
+      "motion": "no-preference",
+      "image": "1440-no-preference-404-top.webp",
+      "original": {
+        "title": "Page Not Found | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          234
+        ],
+        "width": 1440,
+        "height": 1910,
+        "motion": "on"
+      },
+      "astro": {
+        "title": "Page Not Found | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          234
+        ],
+        "width": 1440,
+        "height": 1910,
+        "motion": "on"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 28606,
+      "pixelsOver16": 26216,
+      "fractionOver16": 0.0202284,
+      "meanAbsRGB": 3.126,
+      "boundsOver16": [
+        59,
+        199,
+        1361,
+        573
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "home",
+      "path": "/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "1440-reduce-home-top.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          58,
+          1325,
+          273
+        ],
+        "width": 1440,
+        "height": 11751,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          58,
+          1325,
+          273
+        ],
+        "width": 1440,
+        "height": 11751,
+        "motion": "off"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 323790,
+      "pixelsOver16": 217,
+      "fractionOver16": 0.0001674,
+      "meanAbsRGB": 0.179,
+      "boundsOver16": [
+        555,
+        262,
+        938,
+        451
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "home",
+      "path": "/",
+      "state": "panels",
+      "motion": "reduce",
+      "image": "1440-reduce-home-panels.webp",
+      "original": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          58,
+          1325,
+          273
+        ],
+        "width": 1440,
+        "height": 11751,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "NasyrTech | Branding, Web Development & AI Automation",
+        "h1": [
+          58,
+          1325,
+          273
+        ],
+        "width": 1440,
+        "height": 11751,
+        "motion": "off"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 1440,
+      "page": "workflow",
+      "path": "/services/workflow-automation/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "1440-reduce-workflow-top.webp",
+      "original": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          58,
+          1300,
+          117
+        ],
+        "width": 1440,
+        "height": 9817,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          58,
+          1300,
+          117
+        ],
+        "width": 1440,
+        "height": 9817,
+        "motion": "off"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 1440,
+      "page": "workflow",
+      "path": "/services/workflow-automation/",
+      "state": "orbit",
+      "motion": "reduce",
+      "image": "1440-reduce-workflow-orbit.webp",
+      "original": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          58,
+          1300,
+          117
+        ],
+        "width": 1440,
+        "height": 9817,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Workflow Automation Services & Time Savings Calculator | NasyrTech",
+        "h1": [
+          58,
+          1300,
+          117
+        ],
+        "width": 1440,
+        "height": 9817,
+        "motion": "off"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 120,
+      "pixelsOver16": 120,
+      "fractionOver16": 9.26e-05,
+      "meanAbsRGB": 0.0175,
+      "boundsOver16": [
+        93,
+        168,
+        522,
+        900
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "pricing",
+      "path": "/pricing/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "1440-reduce-pricing-top.webp",
+      "original": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          215
+        ],
+        "width": 1440,
+        "height": 4637,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          215
+        ],
+        "width": 1440,
+        "height": 4637,
+        "motion": "off"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 247,
+      "pixelsOver16": 247,
+      "fractionOver16": 0.0001906,
+      "meanAbsRGB": 0.0378,
+      "boundsOver16": [
+        111,
+        236,
+        673,
+        409
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "pricing",
+      "path": "/pricing/",
+      "state": "packages",
+      "motion": "reduce",
+      "image": "1440-reduce-pricing-packages.webp",
+      "original": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          215
+        ],
+        "width": 1440,
+        "height": 4637,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Service Pricing & Packages | NasyrTech",
+        "h1": [
+          58,
+          1325,
+          215
+        ],
+        "width": 1440,
+        "height": 4637,
+        "motion": "off"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 1440,
+      "page": "contact",
+      "path": "/contact/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "1440-reduce-contact-top.webp",
+      "original": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          58,
+          799,
+          234
+        ],
+        "width": 1440,
+        "height": 5751,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          58,
+          799,
+          234
+        ],
+        "width": 1440,
+        "height": 5751,
+        "motion": "off"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 1440,
+      "page": "contact",
+      "path": "/contact/",
+      "state": "enquiry",
+      "motion": "reduce",
+      "image": "1440-reduce-contact-enquiry.webp",
+      "original": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          58,
+          799,
+          234
+        ],
+        "width": 1440,
+        "height": 5751,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Contact NasyrTech | Phone, Addresses & Project Enquiries",
+        "h1": [
+          58,
+          799,
+          234
+        ],
+        "width": 1440,
+        "height": 5751,
+        "motion": "off"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "pixelsOver16": 0,
+      "fractionOver16": 0.0,
+      "meanAbsRGB": 0.0,
+      "boundsOver16": null
+    },
+    {
+      "width": 1440,
+      "page": "case",
+      "path": "/case-studies/cdrc/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "1440-reduce-case-top.webp",
+      "original": {
+        "title": "CDRC \u2014 Branding, website design, development & SEO | NasyrTech",
+        "h1": [
+          58,
+          284,
+          117
+        ],
+        "width": 1440,
+        "height": 8388,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "CDRC \u2014 Branding, website design, development & SEO | NasyrTech",
+        "h1": [
+          58,
+          284,
+          117
+        ],
+        "width": 1440,
+        "height": 8388,
+        "motion": "off"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 10,
+      "pixelsOver16": 10,
+      "fractionOver16": 7.7e-06,
+      "meanAbsRGB": 0.0018,
+      "boundsOver16": [
+        128,
+        253,
+        129,
+        282
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "regional",
+      "path": "/service-areas/toronto/",
+      "state": "top",
+      "motion": "reduce",
+      "image": "1440-reduce-regional-top.webp",
+      "original": {
+        "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+        "h1": [
+          58,
+          547,
+          150
+        ],
+        "width": 1440,
+        "height": 4983,
+        "motion": "off"
+      },
+      "astro": {
+        "title": "Toronto Fintech Explainer Videos & Web Design | NasyrTech",
+        "h1": [
+          58,
+          547,
+          150
+        ],
+        "width": 1440,
+        "height": 4983,
+        "motion": "off"
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 344,
+      "pixelsOver16": 344,
+      "fractionOver16": 0.0002654,
+      "meanAbsRGB": 0.0514,
+      "boundsOver16": [
+        102,
+        279,
+        627,
+        892
+      ]
+    }
+  ],
+  "console": []
+}
