@@ -92,14 +92,16 @@ for (let round=1; round<=5; round++) {
         report.viewport = lhr.configSettings.screenEmulation;
         report.method = lhr.configSettings.throttlingMethod;
         report.afterLoadMs = lhr.configSettings.pauseAfterLoadMs;
-        const row = {round,role,route,jsBytes:scripts.reduce((n,r)=>n+r.transferSize,0),
+        const row = {round,role,route,measuredAt:new Date().toISOString(),benchmarkIndex:lhr.environment.benchmarkIndex,
+          jsBytes:scripts.reduce((n,r)=>n+r.transferSize,0),
           htmlBytes:doc.transferSize, scriptCount:scripts.length,visit,...metrics, warnings:lhr.runWarnings};
         row.documentAndJsBytes=row.htmlBytes+row.jsBytes;
         row.totalBytes=entries.reduce((n,r)=>n+(r.transferSize||0),0);
         report.runs.push(row);
         await writeFile(output+'.tmp', JSON.stringify(report,null,2)+'\n');
         await rename(output+'.tmp', output);
-        console.log(round,role,route,row.jsBytes, Math.round(row.lcpMs), row.cls.toFixed(4), Math.round(row.tbtMs));
+        console.log(round,role,route,row.jsBytes, Math.round(row.lcpMs), row.cls.toFixed(4), Math.round(row.tbtMs),
+          route==='home' ? '3D ready '+String(visit.depthReady) : '');
         await browser.disconnect();
       } finally { await chrome.kill(); }
     }
@@ -119,6 +121,8 @@ for (const route of Object.keys(routes)) {
       }));
   }
 }
+report.firstVisitScenes = Object.fromEntries(Object.keys(origins).map(role =>
+  [role,report.runs.filter(row=>row.role===role && row.route==='home' && row.visit.depthReady).length]));
 await writeFile(output+'.tmp',JSON.stringify(report,null,2)+'\n');
 await rename(output+'.tmp',output);
 console.log('Completed 60 cold mobile measurements.');

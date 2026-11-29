@@ -1,0 +1,34 @@
+{
+  "origin": "http://127.0.0.1:4871",
+  "buildId": "15100a6e0a6890e2b7b0675559e48958a57816409e2fed416b69819844f0facf",
+  "sourceRevision": "943c22315b0e8bc3d5251faee4168fe1bf975d93",
+  "review": "995ad36a-7325-43b3-bccf-acaddc94e321",
+  "servedDocumentsSHA256": {
+    "/": "e69a16182f90f485210aade8fcd21d3b8c26aaa85d911f3d265774d72eb8c49e",
+    "/pricing/": "e32e74ded7f65739024bf307ad08ad5551955c882299f392cb97950c72a4675d",
+    "/contact/": "ba0e4669bbd610d43d92028abb27e99cef084c71436206367898735c4eca280f"
+  },
+  "focusedLink": "/contact/?service=branding-design&offering=brand-strategy&package=Focused#project-brief",
+  "priceUSD": 499,
+  "existingReceipt": "NT-ef241f2c-1c8a-4b0e-bd7f-5885fb89845b",
+  "originalResponse": 201,
+  "originalPosts": 1,
+  "newLeadRequests": 0,
+  "countsBefore": {
+    "assistant_leads": 1,
+    "assistant_bookings": 0,
+    "assistant_notifications": 0
+  },
+  "countsAfter": {
+    "assistant_leads": 1,
+    "assistant_bookings": 0,
+    "assistant_notifications": 0
+  },
+  "browserDiagnostics": [],
+  "isolatedCapabilities": {
+    "leadCapture": true,
+    "calendarConnected": false,
+    "emailConnected": false,
+    "aiAvailable": false
+  }
+}

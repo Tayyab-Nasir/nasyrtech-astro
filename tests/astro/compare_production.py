@@ -40,7 +40,9 @@ def check(reference,output):
                 output.parent.mkdir(parents=True,exist_ok=True)
                 output.write_text(json.dumps({'origin':ORIGIN,'pages':rows},indent=2)+'\n',encoding='utf8')
             time.sleep(.08)
-    print(sum(r.get('contentMatch',False) for r in rows),'matching documents')
+    mismatches=[r['path'] for r in rows if not r.get('contentMatch')]
+    print(len(rows)-len(mismatches),'matching documents')
+    if mismatches: raise RuntimeError('Production documents differ or were unavailable: '+', '.join(mismatches))
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('reference',type=Path);p.add_argument('--output',type=Path,required=True)
     args=p.parse_args();check(args.reference,args.output)

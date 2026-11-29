@@ -1,0 +1,24 @@
+[
+  {
+    "choice": "on",
+    "worksheetEvents": {
+      "worksheet_open": 1,
+      "worksheet_download": 1,
+      "worksheet_brief_start": 1
+    },
+    "editedCalculation": true,
+    "downloadVerified": true,
+    "contactDraft": true
+  },
+  {
+    "choice": "off",
+    "worksheetEvents": {
+      "worksheet_open": 0,
+      "worksheet_download": 0,
+      "worksheet_brief_start": 0
+    },
+    "editedCalculation": true,
+    "downloadVerified": true,
+    "contactDraft": true
+  }
+]

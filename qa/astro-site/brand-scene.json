@@ -1,0 +1,36 @@
+{
+  "original": {
+    "canvasSize": [
+      371,
+      210
+    ],
+    "keyboardTurnFractionOver16": 0.0979078
+  },
+  "astro": {
+    "canvasSize": [
+      371,
+      210
+    ],
+    "keyboardTurnFractionOver16": 0.0976768
+  },
+  "decodedInBrowser": {
+    "texels": 196608,
+    "sha256": "73417e6aa017b7a5662274306cefac9f7990dd55277363b890a00d98b6f6b2be"
+  },
+  "settledPixels": {
+    "size": [
+      371,
+      210
+    ],
+    "changedPixels": 225,
+    "pixelsOver16": 79,
+    "fractionOver16": 0.001014,
+    "meanAbsRGB": 0.0312,
+    "boundsOver16": [
+      52,
+      70,
+      341,
+      132
+    ]
+  }
+}

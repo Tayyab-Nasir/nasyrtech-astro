@@ -1,7 +1,7 @@
 {
-  "archiveSha256": "d6f9ce1e5697dfbdaadf5981d793ba97d8e3bd98e3c3c64ac6a70a6b7d390dc2",
-  "verifiedFiles": 1036,
-  "clientFiles": 1010,
+  "archiveSha256": "0293aee22a235ed274acf6d18247b3055e52dec4146f62472863cdfb9211ccbe",
+  "verifiedFiles": 1038,
+  "clientFiles": 1012,
   "checkedDeploymentSettings": [
     "name",
     "main",
@@ -15,7 +15,7 @@
     "upload_source_maps"
   ],
   "astro": {
-    "homeSha256": "3e191f3726add2c36a560fc152a4d80f037f2d419fceea21a7f7608a099eb23c",
+    "homeSha256": "e69a16182f90f485210aade8fcd21d3b8c26aaa85d911f3d265774d72eb8c49e",
     "checks": {
       "/services/workflow-automation/": {
         "status": 200
