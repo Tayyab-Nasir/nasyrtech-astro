@@ -22,9 +22,7 @@ def arrive(page, base, suffix):
 
 
 def start(page, base, stand="north"):
-    page.goto(base + DEMO)
-    arrive(page, base, "")
-    link(page, "See ground map").click()
+    page.goto(base + DEMO + "stands/")
     arrive(page, base, "stands/")
     link(page, f"{stand.title()} Stand").click()
     arrive(page, base, f"seats/{stand}/")

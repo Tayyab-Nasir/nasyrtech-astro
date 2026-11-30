@@ -263,6 +263,15 @@ function connect(view: HTMLElement) {
     if (notify) broadcast('overview');
   }
 
+  // Keep the guide's map link inside the same camera journey. Its HTML href
+  // still opens the standalone seating plan when the interactive view is unavailable.
+  document.querySelector<HTMLAnchorElement>('[data-guide-map]')?.addEventListener('click', event => {
+    if (!camera || !fullMotion() || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    overview();
+    runway.querySelector<HTMLElement>('[data-open-stands]')?.focus({preventScroll:true});
+  });
+
   for (const [id,pin] of pins) {
     pin.addEventListener('focus',()=>inspect(id));
     pin.addEventListener('blur',hideTip);

@@ -697,6 +697,9 @@ def selection_flights(review):
         with review.visit(demo=True, phone=phone) as (page, _):
             viewport = open_ground(page, review.base)
             canvas = canvas_for(page)
+            page.get_by_role("link", name="See ground map").click()
+            settle(page, viewport, "overview")
+            assert urlsplit(page.url).path == DEMO
             for scene, point in [
                 ("seats", lambda: sector_point(page, viewport, stand, phone)),
                 ("view", lambda: chair_point(page, viewport, seat, phone)),
