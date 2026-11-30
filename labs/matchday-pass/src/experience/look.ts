@@ -5,7 +5,7 @@ export function connectLook(camera: VenueCamera, reset: HTMLButtonElement) {
   const surface = camera.canvas;
   let drag: { id:number; x:number; y:number; yaw:number; pitch:number } | undefined;
   surface.addEventListener('pointerdown', event => {
-    if (camera.mode !== 'view' || !event.isPrimary || event.button !== 0) return;
+    if (camera.mode !== 'view' || !camera.settled || !event.isPrimary || event.button !== 0) return;
     drag = {id:event.pointerId,x:event.clientX,y:event.clientY,yaw:camera.yaw,pitch:camera.pitch};
     surface.setPointerCapture(event.pointerId);
     surface.focus({preventScroll:true});

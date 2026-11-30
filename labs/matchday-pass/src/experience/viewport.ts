@@ -31,6 +31,7 @@ function connect(view: HTMLElement) {
   let seat = 'b12';
   let hovered: string|null = null;
   let camera: VenueCamera | undefined;
+  let posterFlight: (() => void) | undefined;
   const broadcast = (name: string, detail: Record<string,string> = {}) => document.dispatchEvent(new CustomEvent('matchday:'+name,{detail}));
   const standData = () => stands.find(s => s.id === stand)!;
   let visible = true;
@@ -141,7 +142,7 @@ function connect(view: HTMLElement) {
   function frame(cam: VenueCamera) {
     view.dataset.flight = cam.settled?'settled':'moving';
     if (mode==='tunnel') { view.dataset.scene='tunnel';return; }
-    if (mode==='view') {writeLook(view,cam);return;}
+    if (mode==='view') {tools.hidden=!cam.settled;writeLook(view,cam);return;}
     if (view.dataset.renderer!=='webgl') return;
     pinLayer.hidden = mode!=='overview' || !cam.settled;
     chairLayer.hidden = mode!=='seats' || !cam.settled;
@@ -172,8 +173,47 @@ function connect(view: HTMLElement) {
     }
   }
 
+  // Browsers without WebGL can transition between the model's exported views.
+  // Hold the outgoing image until the destination has decoded.
+  function transitionPoster(previous: CameraMode, next: CameraMode) {
+    const outgoing = new Image();
+    outgoing.className = 'venue-poster';
+    outgoing.alt = '';
+    outgoing.style.objectFit = getComputedStyle(poster).objectFit;
+    outgoing.src = poster.currentSrc || poster.src;
+    view.insertBefore(outgoing, stage);
+    const entering = previous === 'overview' || next === 'view';
+    const portrait = matchMedia('(max-aspect-ratio: 4/5)').matches;
+    const origins = portrait ? {north:'50% 24%',east:'73% 50%',west:'27% 50%'}
+      : {north:'26% 50%',east:'50% 25%',west:'50% 75%'};
+    outgoing.style.transformOrigin = previous === 'overview' ? origins[stand] : 'center';
+    let arrival: Animation | undefined;
+    const departure = outgoing.animate([
+      {transform:'scale(1)'}, {transform:entering ? 'scale(1.65)' : 'scale(.84)'},
+    ], {duration:900, easing:'cubic-bezier(.35,0,.2,1)', fill:'forwards'});
+    const cancel = () => {
+      outgoing.remove();
+      departure.cancel();
+      arrival?.cancel();
+    };
+    posterFlight = cancel;
+    return async () => {
+      try { await poster.decode(); } catch { /* Leave the accessible booking lists available. */ }
+      if (posterFlight !== cancel) return;
+      arrival = poster.animate([{transform:entering ? 'scale(.94)' : 'scale(1.18)'}, {transform:'scale(1)'}],
+        {duration:780, easing:'ease-out'});
+      const fade = outgoing.animate([{opacity:1}, {opacity:0}], {delay:130, duration:520, fill:'forwards'});
+      fade.onfinish = () => outgoing.remove();
+      arrival.onfinish = () => { if (posterFlight === cancel) {cancel(); posterFlight = undefined;} };
+    };
+  }
+
   function setScene(next: CameraMode, animate = true) {
     hideTip();
+    posterFlight?.();
+    posterFlight = undefined;
+    const revealPoster = !camera && animate && fullMotion() && next !== mode &&
+      next !== 'tunnel' && mode !== 'tunnel' ? transitionPoster(mode,next) : undefined;
     mode=next;
     view.dataset.scene=mode;
     view.dataset.flight=(camera && animate && fullMotion())?'moving':'settled';
@@ -188,10 +228,11 @@ function connect(view: HTMLElement) {
     else view.dataset.stand=stand;
     pinLayer.hidden = true;
     chairLayer.hidden = true;
-    tools.hidden = mode!=='view' || !camera;
     camera?.setMode(mode,stand,seat,animate);
+    tools.hidden = mode!=='view' || !camera?.settled;
     updateCameraVisibility();
     setPoster();
+    void revealPoster?.();
   }
 
   function section(id: string, notify = true) {
@@ -210,7 +251,7 @@ function connect(view: HTMLElement) {
   function selectSeat(id: string, notify = true) {
     const choice = seats.find(s => s.id===id);
     if (!choice || !selectable(choice)) {inspect(id); return;}
-    if (mode==='view' && seat===id && camera?.stand===stand) return;
+    if (mode==='view' && seat===id && view.dataset.stand===stand) return;
     seat=id;
     setScene('view');
     if (notify) broadcast('seat',{stand,seat});

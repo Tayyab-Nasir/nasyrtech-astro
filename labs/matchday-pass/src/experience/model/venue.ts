@@ -61,6 +61,19 @@ export function createVenue() {
     fieldwork.asphalt.visible=mode!=='overview';scene.background=new T.Color(mode==='overview'?'#0a1215':'#495c63');
     lamps.forEach(l=>l.visible=mode==='tunnel');
   }
+  function compileSeating(renderer:T.WebGLRenderer,camera:T.Camera) {
+    // Three compiles hidden meshes too. Only fog and visible lights affect
+    // the seating shader variants, so the active cutaway and hover stay intact.
+    const fog=scene.fog;
+    try {
+      scene.fog=atmosphere;
+      lamps.forEach(light=>light.visible=false);
+      renderer.compile(scene,camera);
+    } finally {
+      scene.fog=fog;
+      lamps.forEach(light=>light.visible=mode==='tunnel');
+    }
+  }
   function overviewPose(aspect=16/9):Pose {
     const landscape=aspect>=.85, w=landscape?244:211,h=landscape?211:244,fov=38;
     const distance=1.025*Math.max(w/aspect,h)/(2*Math.tan(T.MathUtils.degToRad(fov/2)))+30;
@@ -118,5 +131,5 @@ export function createVenue() {
     textures.forEach(t=>t.dispose());scene.clear();
   }
   setMode('overview');scene.updateMatrixWorld(true);
-  return {scene,sections,seats:data.seats,inspectUnreleased:data.inspectUnreleased,seatCount:data.count,bankPose,overviewPose,tunnelPose,setMode,highlightSection,highlightSeat,ready,dispose};
+  return {scene,sections,seats:data.seats,inspectUnreleased:data.inspectUnreleased,seatCount:data.count,bankPose,overviewPose,tunnelPose,setMode,compileSeating,highlightSection,highlightSeat,ready,dispose};
 }

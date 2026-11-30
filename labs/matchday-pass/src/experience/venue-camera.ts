@@ -7,6 +7,11 @@ import type { StandId } from './ground';
 export type CameraMode = 'overview' | 'seats' | 'view' | 'tunnel';
 type Pose = { position: THREE.Vector3; target: THREE.Vector3; fov: number; up?: THREE.Vector3 };
 type Target = { id:string; mesh:THREE.Object3D };
+type Flight = {
+  elapsed: number; lastFrame?: number; duration: number;
+  start: THREE.Vector3; startRotation: THREE.Quaternion; startFov: number;
+  fromMap: boolean; toMap: boolean; reveal: boolean; offset: THREE.Vector3;
+};
 const up = new THREE.Vector3(0, 1, 0);
 const aim = new THREE.Vector3(0, .76, 0);
 const toDegrees = THREE.MathUtils.radToDeg;
@@ -38,7 +43,7 @@ export class VenueCamera {
   private scrollValue = 0;
   private facing = 0;
   private homePitch = 0;
-  private flight?: { began: number; duration: number; start: THREE.Vector3; startRotation: THREE.Quaternion; startFov: number; lift: number; reveal: boolean };
+  private flight?: Flight;
   private raf = 0;
   private readonly ray = new THREE.Raycaster();
   private readonly pointer = new THREE.Vector2();
@@ -77,7 +82,16 @@ export class VenueCamera {
     this.resize.observe(host);
     this.reduced.addEventListener('change', this.onMotionChange);
     this.host.dataset.cameraMode = this.mode;
-    this.model.ready.then(() => { this.canvas.dataset.materials='ready'; this.request(); })
+    this.model.ready.then(() => {
+      if (this.disposed) return;
+      // The cutaway and tunnel use different fog and lighting programs from the rows.
+      // Compile the seating variant as the walk loads, before a click can reveal it.
+      if (!this.flight && (this.mode === 'tunnel' || this.mode === 'overview')) {
+        this.model.compileSeating(this.renderer,this.camera);
+      }
+      this.canvas.dataset.materials='ready';
+      this.request();
+    })
       .catch(() => { this.canvas.dataset.materials='fallback'; this.request(); });
   }
 
@@ -101,12 +115,14 @@ export class VenueCamera {
 
   setVisible(visible: boolean) {
     this.visible = visible;
+    if (!visible && this.flight) this.flight.lastFrame = undefined;
     if (visible) this.request();
   }
 
   setMode(mode: CameraMode, stand: StandId = this.stand, seat = this.seat, animate = true) {
     const previous = this.mode;
     const entering = mode !== previous || (mode !== 'overview' && (stand !== this.stand || seat !== this.seat));
+    if (!entering && animate && this.flight) return;
     this.mode = mode;
     this.stand = stand;
     this.seat = seat;
@@ -129,9 +145,19 @@ export class VenueCamera {
     const reveal = flying && previous === 'overview' && mode === 'seats';
     if (!reveal) this.setModelMode(mode, stand, seat);
     this.canvas.dataset.cutaway = String(mode === 'overview');
-    this.flight = flying ? { began: performance.now(), duration: mode==='view'?710:900,
-      start:this.camera.position.clone(), startRotation:this.camera.quaternion.clone(), startFov:this.camera.fov,
-      lift:previous === 'seats' && mode === 'view' ? .76 : 0, reveal } : undefined;
+    this.flight = undefined;
+    if (flying) {
+      const fromMap = previous === 'overview', toMap = mode === 'overview';
+      // Approach from the pitch side so the camera stays clear of the terraces.
+      const inward = this.model.seats[stand][seat].forward;
+      const across = new THREE.Vector3().crossVectors(inward, up);
+      const wide = fromMap || toMap;
+      const offset = wide ? inward.clone().multiplyScalar(25).addScaledVector(across, 9)
+        : across.multiplyScalar(mode === 'view' ? 1.15 : -.85).addScaledVector(up, 1.45);
+      this.flight = { elapsed:0, duration:wide ? 1850 : previous===mode ? 850 : 1450,
+        start:this.camera.position.clone(), startRotation:this.camera.quaternion.clone(),
+        startFov:this.camera.fov, fromMap, toMap, offset, reveal };
+    }
     this.settled = !flying;
     this.request();
   }
@@ -144,8 +170,7 @@ export class VenueCamera {
   }
 
   look(yaw: number, pitch: number) {
-    if (this.mode !== 'view') return;
-    this.flight = undefined;
+    if (this.mode !== 'view' || this.flight) return;
     this.yaw = THREE.MathUtils.euclideanModulo(yaw + 180, 360) - 180;
     this.pitch = clamp(pitch,-89,89);
     this.request();
@@ -234,7 +259,12 @@ export class VenueCamera {
     const matrix = new THREE.Matrix4().lookAt(p.position,p.target,this.rotation.up);
     this.rotation.quaternion.setFromRotationMatrix(matrix);
     const flight = this.flight;
-    const t = flight ? clamp((now-flight.began)/flight.duration,0,1) : 1;
+    // Shader compilation, a hidden tab or a long frame must not consume the shot.
+    if (flight) {
+      flight.elapsed += flight.lastFrame === undefined ? 0 : clamp(now-flight.lastFrame, 0, 55);
+      flight.lastFrame = now;
+    }
+    const t = flight ? Math.min(1,flight.elapsed/flight.duration) : 1;
     this.settled = t >= 1;
     if (flight && flight.reveal && t >= .75) {
       this.setModelMode(this.mode,this.stand,this.seat);
@@ -243,9 +273,19 @@ export class VenueCamera {
     this.camera.fov = p.fov;
     if (flight && !this.settled) {
       const eased = THREE.MathUtils.smootherstep(t,0,1);
-      this.camera.position.lerpVectors(flight.start,p.position,eased);
-      this.camera.position.y += flight.lift*Math.sin(eased*Math.PI);
-      this.camera.quaternion.slerpQuaternions(flight.startRotation,this.rotation.quaternion,eased);
+      // Lose altitude early on approach, then dolly along the rows at human scale.
+      const travel = flight.fromMap ? 1-(1-eased)**2 : flight.toMap ? eased**2 : eased;
+      this.camera.position.lerpVectors(flight.start,p.position,travel)
+        .addScaledVector(flight.offset,4*travel*(1-travel));
+      if (flight.fromMap && this.mode === 'seats') {
+        // Acquire the selected bank as it grows in frame, then keep it centred.
+        this.rotation.quaternion.setFromRotationMatrix(matrix.lookAt(this.camera.position,p.target,up));
+        this.camera.quaternion.slerpQuaternions(flight.startRotation,this.rotation.quaternion,
+          THREE.MathUtils.smootherstep(t,0,.65));
+      } else {
+        const turn = this.mode === 'view' ? THREE.MathUtils.smootherstep(t,.16,.96) : eased;
+        this.camera.quaternion.slerpQuaternions(flight.startRotation,this.rotation.quaternion,turn);
+      }
       this.camera.fov = THREE.MathUtils.lerp(flight.startFov,p.fov,eased);
     } else {
       this.flight = undefined;

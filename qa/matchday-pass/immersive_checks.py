@@ -691,8 +691,62 @@ def live_accessibility(review):
     return states
 
 
+def selection_flights(review):
+    results = []
+    for phone, stand, seat in [(False, "north", "b12"), (True, "west", "c14")]:
+        with review.visit(demo=True, phone=phone) as (page, _):
+            viewport = open_ground(page, review.base)
+            canvas = canvas_for(page)
+            for scene, point in [
+                ("seats", lambda: sector_point(page, viewport, stand, phone)),
+                ("view", lambda: chair_point(page, viewport, seat, phone)),
+            ]:
+                xy = point()
+                canvas.evaluate("""canvas => {
+                    window.flightFrames = [];
+                    window.flightObserver = new MutationObserver(() => {
+                        if (canvas.dataset.flight === 'moving') {
+                            window.flightFrames.push([canvas.dataset.eye, canvas.dataset.forward, performance.now()]);
+                        }
+                    });
+                    window.flightObserver.observe(canvas, {attributes:true, attributeFilter:['data-frame']});
+                }""")
+                if phone:
+                    touch_tap(page, *xy)
+                else:
+                    page.mouse.click(*xy)
+                settle(page, viewport, scene)
+                frames = page.evaluate("() => {flightObserver.disconnect(); return flightFrames}")
+                positions = len({eye for eye, _, _ in frames})
+                angles = len({direction for _, direction, _ in frames})
+                assert min(positions, angles) >= 16, (phone, scene, positions, angles)
+                duration = frames[-1][2] - frames[0][2]
+                assert duration >= (1650 if scene == "seats" else 1250), (scene, duration)
+                results.append({"phone": phone, "scene": scene, "positions": positions, "angles": angles,
+                                "visibleMotionMs": round(duration)})
+    return results
+
+
+def poster_transitions(review):
+    with review.visit(demo=True, block_graphics=True) as (page, _):
+        viewport = open_ground(page, review.base, graphics=False)
+        expect(viewport).to_have_attribute("data-renderer", "webgl-unavailable")
+        for menu, option, scene in [("stands", "stand", "seats"), ("seats", "seat", "view")]:
+            page.locator(f"[data-open-{menu}]").click()
+            choice = "north" if scene == "seats" else "b12"
+            page.locator(f'[data-hud-{option}="{choice}"]').click()
+            expect(viewport).to_have_attribute("data-scene", scene)
+            # Two rendered images overlap while the new view arrives, then the duplicate is removed.
+            expect(viewport.locator("img.venue-poster")).to_have_count(2)
+            expect(viewport.locator("img.venue-poster")).to_have_count(1)
+        expect(page.locator("[data-book-seat]")).to_be_visible()
+        return {"webgl": False, "stand": "north", "seat": "b12"}
+
+
 def immersive_checks(review):
     checks = [
+        ("Stand and seat clicks paint intermediate camera poses on desktop and touch", lambda: selection_flights(review)),
+        ("Stand and seat fallback transitions without WebGL", lambda: poster_transitions(review)),
         (
             "Every physical home seat and all nine unavailable places match the venue map",
             lambda: all_places(review),
