@@ -5,7 +5,7 @@ export function boardingFilm(element: HTMLElement) {
   let progress=0,enabled=false,source='',objectUrl='';
   function seek(){
     if(!enabled||video.readyState<2||!video.duration||video.seeking)return;
-    const time=progress*Math.max(0,video.duration-1/48);
+    const time=progress*Math.max(0,video.duration-1/40);
     if(Math.abs(time-video.currentTime)<.014)return;
     video.currentTime=time;
   }
@@ -20,13 +20,19 @@ export function boardingFilm(element: HTMLElement) {
       if(old)URL.revokeObjectURL(old);
     }catch{if(source===next){video.src=next;video.preload='auto';video.load();}}
   }
+  function presentFrame(){
+    element.classList.toggle('painted',enabled&&video.readyState>=2);
+    if(enabled)seek();
+    else if(progress<.008&&!video.seeking&&video.currentTime>=.025)video.currentTime=0;
+  }
   video.addEventListener('loadedmetadata',seek);
-  video.addEventListener('loadeddata',()=>{element.classList.add('painted');seek();});
-  video.addEventListener('seeked',()=>{element.classList.add('painted');seek();});
+  video.addEventListener('loadeddata',presentFrame);
+  video.addEventListener('seeked',presentFrame);
   video.addEventListener('error',()=>element.classList.remove('painted'));
-  phone.addEventListener('change',()=>{if(enabled)start();});
+  phone.addEventListener('change',()=>{if(enabled)void start();});
   return { prepare(){void start();}, scrub(value:number,active:boolean){
     progress=value;enabled=active;
-    if(active){start();seek();}
+    if(active)void start();
+    presentFrame();
   }};
 }

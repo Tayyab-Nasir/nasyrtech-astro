@@ -1,5 +1,6 @@
 ---
 import { ArrowRight, ArrowLeft, ArrowDown, ArrowUpRight, AirplaneTilt, AirplaneInFlight, MapTrifold, ArrowsOutCardinal, X, Check, Waves, Ticket, Printer } from '@phosphor-icons/react';
+import { BrandLogo } from '../../../BrandLogo';
 import { cabins, deckLabel, flight } from '../../../emirates/inventory';
 import '../../../emirates/atlas.css';
 const base = '/labs/emirates-seat-experience/';
@@ -19,7 +20,7 @@ const base = '/labs/emirates-seat-experience/';
   <a href="#cabins" class="skip" data-board>Skip to cabin selection</a>
   <header class="masthead">
     <a class="identity" href={base} aria-label="Emirates Cabin Atlas home"><span class="maker-wing" aria-hidden="true"><i></i><i></i><i></i></span><span class="airline">Emirates</span><span class="mast-rule"></span><span class="atlas-name">Cabin Atlas</span></a>
-    <nav aria-label="Flight controls"><button class="header-link flight-link" data-flight-open aria-label="Flight details"><AirplaneInFlight size={19}/><span>DXB <i>→</i> LHR</span><small>EK 003</small></button><span class="nav-rule"></span><button class="header-link motion-control" data-motion-toggle aria-pressed="true"><Waves size={19}/><span data-motion-label>Motion on</span></button></nav>
+    <nav aria-label="Flight controls"><button class="header-link flight-link" data-flight-open aria-label="Flight details"><AirplaneInFlight size={19}/><span>DXB <i>→</i> LHR</span><small>EK 003</small></button><span class="nav-rule"></span><button class="header-link motion-control" data-motion-toggle aria-pressed="true"><Waves size={19}/><span data-motion-label>Motion on</span></button><a class="studio-home" href="https://www.nasyrtech.com/" aria-label="NasyrTech homepage"><BrandLogo tone="white" /></a></nav>
   </header>
   <main>
     <section id="journey" class="journey" aria-label="A380 seat booking experience">

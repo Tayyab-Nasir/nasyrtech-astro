@@ -63,6 +63,21 @@ def check_width(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Horizontal overflow"
 
 
+def check_studio_link(page):
+    home = page.get_by_role("link", name="NasyrTech homepage")
+    expect(home).to_have_attribute("href", "https://www.nasyrtech.com/")
+    expect(home.get_by_role("img", name="NasyrTech")).to_be_visible()
+    assert home.evaluate("""a => {
+        const {x, y, width, height, right} = a.getBoundingClientRect();
+        const mark = a.querySelector('.brand-symbol image');
+        const word = a.querySelector('.brand-lettering image');
+        return innerWidth - right < 75 && innerWidth >= right && y >= 0 && y < 38
+            && width >= 72 && height >= 24 && mark && word
+            && mark.getAttribute('href') === '/images/nasyrtech-logo-mask.webp'
+            && a.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+    }"""), "The official top-right logo must be visible and clickable"
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel=args.channel, headless=True,
         args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-background-timer-throttling"])
@@ -70,6 +85,7 @@ with sync_playwright() as pw:
     page.goto(demo)
     page.evaluate("document.fonts.ready")
     stage(page, "intro")
+    check_studio_link(page)
     capture(page, "desktop-flight")
     check_width(page)
     page.get_by_role("button", name="Flight details").click()
@@ -117,6 +133,7 @@ with sync_playwright() as pw:
             page.wait_for_timeout(450)
             capture(page, "seat-eye")
             page.get_by_role("button", name="Look left").click()
+            page.wait_for_timeout(400)
             capture(page, "window-view")
             page.get_by_role("button", name="Face forward").click()
             page.locator("[data-perspective]").click()
@@ -138,6 +155,7 @@ with sync_playwright() as pw:
     expect(phone.locator("[data-motion-toggle]")).to_have_attribute("aria-pressed", "false")
     phone.evaluate("document.fonts.ready")
     check_width(phone)
+    check_studio_link(phone)
     capture(phone, "phone-flight")
     phone.get_by_role("link", name="Board the A380").tap()
     stage(phone, "overview")
@@ -173,8 +191,10 @@ with sync_playwright() as pw:
     basic.keyboard.press("Escape")
     basic.goto(demo + "#seat/7F")
     stage(basic, "intro")
+    basic.set_viewport_size({"width": 320, "height": 640})
+    check_studio_link(basic)
     check_width(basic)
     assert not errors, errors
     context.close()
     browser.close()
-print("Verified four cabins, rendered aircraft and physical seat picking, keyboard map, phone booking, print controls, pass restoration, reduced motion and WebGL fallback.")
+print("Verified four cabins, rendered aircraft and physical seat picking, keyboard map, phone booking, print controls, pass restoration, reduced motion WebGL fallback and the NasyrTech homepage logo at three viewport widths.")

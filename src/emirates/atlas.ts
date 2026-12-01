@@ -20,26 +20,37 @@ type Route={kind:'boarding'}|{kind:'cabin';cabin:Cabin}|{kind:'seat'|'review'|'p
 let perspective=false,lastView:View|undefined,basicView:ReturnType<typeof createSeatPanorama>|undefined;
 let route:Route={kind:'boarding'};
 
+let lastPaint=0,homeDelay=0;
 function motionLabel(){
   document.documentElement.dataset.motion=full?'full':'reduce';
-  const b=buttons('[data-motion-toggle]')[0];b.setAttribute('aria-pressed',String(full));b.querySelector('[data-motion-label]')!.textContent=full?'Motion on':'Motion off';
+  const b=buttons('[data-motion-toggle]')[0];b.setAttribute('aria-pressed',String(full));b.setAttribute('aria-label',full?'Motion on':'Motion off');b.querySelector('[data-motion-label]')!.textContent=full?'Motion on':'Motion off';
 }
 function press(selector:string,attribute:string,value:string){
   for(const b of buttons(selector))b.setAttribute('aria-pressed',String(b.getAttribute(attribute)===value));
 }
 function endY(){return journey.offsetTop+journey.offsetHeight-stage.offsetHeight;}
 function jumpEnd(){window.scrollTo({top:endY(),behavior:'instant'});}
-function stopScroll(){if(scrollFrame)cancelAnimationFrame(scrollFrame);scrollFrame=0;boardDestination=false;}
-function board(animate:boolean){
-  stopScroll();route={kind:'boarding'};const start=scrollY,dest=endY();
-  if(!animate||!full||Math.abs(dest-start)<8){jumpEnd();paint();return;}
-  boardDestination=true;const began=performance.now();
+function stopScroll(){
+  cancelAnimationFrame(scrollFrame);clearTimeout(homeDelay);scrollFrame=0;homeDelay=0;boardDestination=false;
+}
+function travel(toCabins:boolean,animate:boolean){
+  stopScroll();route={kind:'boarding'};const start=scrollY,dest=toCabins?endY():0;
+  const finish=()=>{stopScroll();window.scrollTo({top:dest,behavior:'instant'});paint(true);
+    (toCabins?el('overview-panel').querySelector<HTMLElement>('h2'):document.querySelector<HTMLElement>('.identity'))?.focus({preventScroll:true});};
+  if(!animate||!full||Math.abs(dest-start)<8){finish();return;}
+  boardDestination=toCabins;const began=performance.now(),duration=850+650*Math.min(1,Math.abs(dest-start)/Math.max(1,endY()));
   function move(now:number){
-    const t=Math.min(1,(now-began)/1500),value=t*t*(3-2*t);
+    const t=Math.min(1,(now-began)/duration),value=t*t*t*(t*(t*6-15)+10);
     window.scrollTo({top:start+(dest-start)*value,behavior:'instant'});
-    if(t<1){scrollFrame=requestAnimationFrame(move);}else{stopScroll();paint();el('overview-panel').querySelector('h2')?.focus({preventScroll:true});}
+    if(t<1)scrollFrame=requestAnimationFrame(move);else finish();
   }
   scrollFrame=requestAnimationFrame(move);
+}
+function returnHome(){
+  const previous=route.kind;stopScroll();nav('');route={kind:'boarding'};render(false);paint(true);
+  const depart=()=>{setDeck('upper');travel(false,true);};
+  if(full&&world&&previous!=='boarding')homeDelay=window.setTimeout(depart,previous==='cabin'?1300:1740);
+  else depart();
 }
 function nav(hash:string,replace=false){
   if(location.hash!==hash){if(replace)history.replaceState(null,'',location.pathname+location.search+hash);else history.pushState(null,'',location.pathname+location.search+hash);}
@@ -60,7 +71,7 @@ function stateView():View{
 function updateWorld(move=false){
   if(!world)return;
   const on=(route.kind==='boarding'&&progress>=.86)||(route.kind==='cabin'&&mapStyle==='model')||!['boarding','cabin'].includes(route.kind);
-  world.show(on);if(on){const view=stateView();world.setView(view,full&&(move||(view.kind==='boarding'&&lastView?.kind!=='boarding'&&Boolean(lastView))));lastView=view;}
+  world.show(on);if(on){const view=stateView();world.setView(view,full&&(move||(view.kind==='boarding'&&lastView!==undefined&&(lastView.kind!=='boarding'||lastView.deck!==view.deck))));lastView=view;}
 }
 function fallback(){
   failed=true;world=undefined;el('renderer').replaceChildren();stage.style.setProperty('--handover','1');el('markers').replaceChildren();
@@ -163,13 +174,17 @@ function render(focus:boolean){
   }
   if(failed&&selected)void basicView?.show(selected);
 }
-function paint(){
-  tick=0;
-  progress=Math.max(0,Math.min(1,-journey.getBoundingClientRect().top/Math.max(1,journey.offsetHeight-stage.offsetHeight)));
+function requestPaint(){if(!tick)tick=requestAnimationFrame(()=>paint());}
+function paint(snap=false){
+  cancelAnimationFrame(tick);tick=0;
+  const target=Math.max(0,Math.min(1,-journey.getBoundingClientRect().top/Math.max(1,journey.offsetHeight-stage.offsetHeight)));
   if(route.kind!=='boarding'){
-    if(progress>.90||booking.open||flightDetails.open)return;
+    if(target>.90||booking.open||flightDetails.open)return;
     route={kind:'boarding'};nav('',true);render(false);
   }
+  const now=performance.now(),dt=lastPaint?Math.max(1,Math.min(48,now-lastPaint)):16;lastPaint=now;
+  if(snap||!full||scrollFrame||Math.abs(target-progress)<.0007)progress=target;
+  else progress+=(target-progress)*(-Math.expm1(-dt/90));
   const end=progress>=.86,showIntro=full?progress<.44:!end;
   visible('boarding-film',!failed||!end);film.scrub(progress,full&&progress>.007);
   const t=full?progress:0;
@@ -182,6 +197,7 @@ function paint(){
   stage.dataset.mode=end?'overview':showIntro?'intro':'boarding';stage.dataset.progress=progress.toFixed(3);
   caption(failed?'Aircraft cutaway':deckLabel(deck)+' · Drag to rotate');updateWorld(false);
   if(progress>.015&&!world&&!failed)void loadWorld();
+  if(Math.abs(target-progress)>.00001)requestPaint();
 }
 function readRoute(focus=false){
   stopScroll();const [kind,param]=location.hash.slice(1).split('/');
@@ -193,7 +209,7 @@ function readRoute(focus=false){
     route={kind:'boarding'};
     if(kind==='cabins'){setDeck(param==='main'?'main':'upper');jumpEnd();}
     else{if(kind)nav('',true);window.scrollTo({top:0,behavior:'instant'});}
-    render(false);paint();return;
+    render(false);paint(true);return;
   }
   jumpEnd();render(focus);
 }
@@ -205,7 +221,7 @@ history.scrollRestoration='manual';
 for(const link of document.querySelectorAll<HTMLElement>('[data-board]')){
   const prepare=()=>{void loadWorld();if(full)film.prepare();};
   link.addEventListener('pointerenter',prepare,{once:true});link.addEventListener('focus',prepare,{once:true});
-  link.addEventListener('click',e=>{e.preventDefault();nav('#cabins');setDeck('upper');render(false);void loadWorld();board(true);});
+  link.addEventListener('click',e=>{e.preventDefault();nav('#cabins');setDeck('upper');render(false);void loadWorld();travel(true,true);});
 }
 buttons('[data-deck]').forEach(b=>b.onclick=()=>{const d=b.dataset.deck as Deck;nav(d==='upper'?'#cabins':'#cabins/main');setDeck(d);paint();});
 buttons('[data-cabin]').forEach(b=>b.onclick=()=>selectCabin(byCabin(b.dataset.cabin!)!));
@@ -213,11 +229,11 @@ buttons('[data-try]').forEach(b=>b.onclick=()=>{b.closest('details')!.open=false
 buttons('[data-back-cabins]')[0].onclick=resetToCabins;
 buttons('[data-back-seats]')[0].onclick=()=>{if(route.kind==='seat')selectCabin(route.seat.cabin);};
 buttons('[data-style]').forEach(b=>b.onclick=()=>{mapStyle=b.dataset.style==='plan'?'plan':'model';render(false);});
-buttons('[data-home]')[0].onclick=()=>{go('');document.querySelector<HTMLElement>('.identity')?.focus({preventScroll:true});};
+buttons('[data-home]')[0].onclick=returnHome;
 buttons('[data-perspective]')[0].onclick=()=>world?.setPanorama(!perspective,full);
 buttons('[data-book]')[0].onclick=()=>{if(route.kind!=='seat')return;confirmed=route.seat.id;write('confirmed',confirmed);go('#pass/'+confirmed);};
 buttons('[data-done]')[0].onclick=()=>dismiss(booking);
-buttons('[data-turn]').forEach(b=>b.onclick=()=>failed?basicView?.look(b.dataset.turn!):world?.look(b.dataset.turn!));
+buttons('[data-turn]').forEach(b=>b.onclick=()=>failed?basicView?.look(b.dataset.turn!,full):world?.look(b.dataset.turn!,full));
 buttons('[data-flight-open]')[0].onclick=()=>flightDetails.showModal();
 buttons('[data-review]')[0].onclick=()=>{if(route.kind==='seat')go('#review/'+route.seat.id);};
 buttons('[data-confirm]')[0].onclick=()=>{if(route.kind==='review'){confirmed=route.seat.id;write('confirmed',confirmed);go('#pass/'+confirmed);}};
@@ -236,13 +252,13 @@ function changeMotion(enabled:boolean){
   const atCabins=stage.dataset.mode==='overview'||boardDestination||route.kind!=='boarding';
   const previous=progress;stopScroll();full=enabled;motionLabel();
   if(atCabins)jumpEnd();else if(previous>0)window.scrollTo({top:endY()*previous,behavior:'instant'});
-  if(route.kind==='boarding')paint();else {if(!enabled)world?.snap();updateWorld(false);}
+  if(route.kind==='boarding')paint(true);else {if(!enabled)world?.snap();updateWorld(false);}
 }
 buttons('[data-motion-toggle]')[0].onclick=()=>{override=full?'reduce':'full';write('motion',override);changeMotion(!full);};
 media.addEventListener('change',()=>{if(!override)changeMotion(!media.matches);});
 window.addEventListener('popstate',()=>readRoute());window.addEventListener('hashchange',()=>{if(!booking.open)readRoute();});
-window.addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(paint);},{passive:true});
-for(const name of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(name,()=>{if(scrollFrame)stopScroll();},{passive:true});
+window.addEventListener('scroll',requestPaint,{passive:true});
+for(const name of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(name,()=>{if(scrollFrame||homeDelay)stopScroll();},{passive:true});
 motionLabel();readRoute();
-window.addEventListener('resize',()=>{if(route.kind!=='boarding')jumpEnd();if(!tick)tick=requestAnimationFrame(paint);});
+window.addEventListener('resize',()=>{if(route.kind!=='boarding')jumpEnd();requestPaint();});
 if('requestIdleCallback' in window)window.requestIdleCallback(()=>void loadWorld(),{timeout:1800});else setTimeout(()=>void loadWorld(),600);

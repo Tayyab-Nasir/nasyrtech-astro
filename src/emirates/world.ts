@@ -9,6 +9,15 @@ const v=(x:number,y:number,z:number)=>new T.Vector3(x,y,z);
 const clamp=T.MathUtils.clamp;
 const mid=(c:Cabin)=>c.z+(c.rows.length-1)*c.pitch/2;
 
+// Two cubic segments share a tangent at the aisle shoulder, including when
+// the path runs backwards to leave a seat.
+function throughShoulder(start:T.Vector3,shoulder:T.Vector3,end:T.Vector3,t:number){
+  const join=.62,range=Math.min(start.distanceTo(shoulder),shoulder.distanceTo(end));
+  const tangent=end.clone().sub(start).normalize().multiplyScalar(range*.44);
+  if(t<join)return new T.CubicBezierCurve3(start,start.clone().lerp(shoulder,.53),shoulder.clone().addScaledVector(tangent,-join),shoulder).getPoint(t/join);
+  return new T.CubicBezierCurve3(shoulder,shoulder.clone().addScaledVector(tangent,1-join),shoulder.clone().lerp(end,.78),end).getPoint((t-join)/(1-join));
+}
+
 function contrails(){
   const group=new T.Group(),canvas=document.createElement('canvas');canvas.width=640;canvas.height=96;
   const c=canvas.getContext('2d')!,image=c.createImageData(canvas.width,canvas.height);
@@ -145,7 +154,16 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   let mode:View={kind:'boarding',progress:0,deck:'upper'}, frame=0, width=1,height=1,shown=false,dead=false;
   let yaw=0,pitch=0,orbit=0,tilt=0,drag:{x:number;y:number;startYaw:number;startPitch:number}|null=null;
   let tween:{from:Pose;to:Pose;start:number;duration:number;arc:number;flySeat?:Seat;entering:boolean}|null=null;
-  let applied=false;
+  let applied=false,deckFade:Animation|undefined;
+  let gaze:{fromY:number;fromP:number;toY:number;toP:number;start:number;duration:number}|undefined;
+  function fadeDeck(){
+    const frame=document.createElement('canvas');frame.className='deck-transition';frame.setAttribute('aria-hidden','true');
+    frame.width=canvas.width;frame.height=canvas.height;const ctx=frame.getContext('2d');
+    if(!ctx)return;
+    renderer.render(scene,camera);ctx.drawImage(canvas,0,0);host.append(frame);
+    deckFade=frame.animate([{opacity:1},{opacity:0}],{duration:630,easing:'cubic-bezier(.36,0,.22,1)'});
+    deckFade.onfinish=deckFade.oncancel=()=>frame.remove();
+  }
 
   function pose(view:View):Pose{
     function orbitEye(eye:T.Vector3,target:T.Vector3){
@@ -197,12 +215,17 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
         // before the camera settles at passenger eye height.
         const side=seat.x<0?1:-1,shoulder=v(seat.x+side*.55,floorY(seat.cabin.deck)+2.24,seat.z+.39);
         const aim=v(seat.x,floorY(seat.cabin.deck)+.86,seat.z-.30);
-        const phase=pass<.54?T.MathUtils.smootherstep(pass,0,.54):T.MathUtils.smootherstep(pass,.54,1);
-        eye=pass<.54?far.eye.clone().lerp(shoulder,phase):shoulder.lerp(near.eye,phase);
-        target=pass<.54?far.target.clone().lerp(aim,phase):aim.lerp(near.target,phase);
+        const pathTime=T.MathUtils.smootherstep(pass,0,1);
+        eye=throughShoulder(far.eye,shoulder,near.eye,pathTime);
+        target=throughShoulder(far.target,aim,near.target,pathTime);
       }else eye.y+=Math.sin(Math.PI*t)*arc;
       applyPose({eye,target,fov:T.MathUtils.lerp(from.fov,to.fov,t)});
       if(raw===1){tween=null;if(renderer.getPixelRatio()!==stillRatio)renderer.setPixelRatio(stillRatio);}
+    }
+    if(gaze&&mode.kind==='seat'){
+      const t=clamp((performance.now()-gaze.start)/gaze.duration,0,1),f=t*t*(3-2*t);
+      yaw=T.MathUtils.lerp(gaze.fromY,gaze.toY,f);pitch=T.MathUtils.lerp(gaze.fromP,gaze.toP,f);
+      applyPose(pose(mode));if(t===1)gaze=undefined;
     }
     const deck=mode.kind==='boarding'?mode.deck:mode.kind==='cabin'?mode.cabin.deck:mode.seat.cabin.deck;
     const seated=(mode.kind==='seat'||tween?.flySeat?.cabin.deck===deck)&&camera.position.y<floorY(deck)+2.16;
@@ -272,13 +295,17 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       }
       b.hidden=!p.front;b.style.left=x+'px';b.style.top=y+'px';
     }
-    renderer.render(scene,camera);host.dataset.painted='true';if(tween||opacity.value!==goal||nextPhoto)request();
+    renderer.render(scene,camera);host.dataset.painted='true';if(tween||gaze||opacity.value!==goal||nextPhoto)request();
   }
   function request(){if(!frame&&shown&&!dead)frame=requestAnimationFrame(draw);}
   function setView(next:View,move=true){
     const prev=mode,same=(next.kind==='boarding'&&prev.kind==='boarding'&&next.deck===prev.deck&&Math.abs(next.progress-prev.progress)<.0001)||
       (next.kind==='cabin'&&prev.kind==='cabin'&&next.cabin===prev.cabin)||(next.kind==='seat'&&prev.kind==='seat'&&next.seat===prev.seat);
-    if(applied&&same)return;applied=true;mode=next;panoInstant=!move;
+    if(applied&&same)return;
+    const deckChange=prev.kind==='boarding'&&next.kind==='boarding'&&prev.deck!==next.deck;
+    if(deckChange||prev.kind!==next.kind){deckFade?.cancel();deckFade=undefined;}
+    if(applied&&move&&deckChange&&shown)fadeDeck();
+    applied=true;mode=next;panoInstant=!move;gaze=undefined;
     if(next.kind==='seat'&&(prev.kind!=='seat'||prev.seat!==next.seat)){
       wanted=true;nextPhoto=undefined;requestPhoto(next.seat);
     }else if(next.kind!=='seat'){wanted=false;nextPhoto=undefined;}
@@ -295,9 +322,9 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       yaw=initialHeading(next.seat);pitch=-.105;
     }
     const p=pose(next);
-    const changed=next.kind!==prev.kind||(next.kind==='cabin'&&prev.kind==='cabin'&&next.cabin!==prev.cabin)||
+    const changed=deckChange||next.kind!==prev.kind||(next.kind==='cabin'&&prev.kind==='cabin'&&next.cabin!==prev.cabin)||
       (next.kind==='seat'&&prev.kind==='seat'&&prev.seat.id!==next.seat.id);
-    if(move&&changed&&shown){tween={from:{eye:camera.position.clone(),target:look.clone(),fov:camera.fov},to:p,start:performance.now(),duration:next.kind==='seat'||prev.kind==='seat'?1740:1300,arc:2,
+    if(move&&changed&&shown){tween={from:{eye:camera.position.clone(),target:look.clone(),fov:camera.fov},to:p,start:performance.now(),duration:deckChange?680:next.kind==='seat'||prev.kind==='seat'?1740:1300,arc:deckChange?.85:2,
       flySeat:next.kind==='seat'?next.seat:prev.kind==='seat'&&prev.seat.cabin.deck===deck?prev.seat:undefined,entering:next.kind==='seat'};}
     else{tween=null;applyPose(p);}
     decks.upper.group.visible=deck==='upper';decks.main.group.visible=deck==='main';
@@ -337,11 +364,11 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   }
   function turn(dx:number,dy=0){
     if(mode.kind!=='seat')return;
-    tween=null;yaw+=dx;pitch=clamp(pitch+dy,-1.24,1.17);applyPose(pose(mode));request();
+    tween=null;gaze=undefined;yaw+=dx;pitch=clamp(pitch+dy,-1.24,1.17);applyPose(pose(mode));request();
   }
   canvas.addEventListener('pointerdown',e=>{
     if(!e.isPrimary)return;
-    drag={x:e.clientX,y:e.clientY,startYaw:mode.kind==='seat'?yaw:orbit,startPitch:mode.kind==='seat'?pitch:tilt};
+    gaze=undefined;drag={x:e.clientX,y:e.clientY,startYaw:mode.kind==='seat'?yaw:orbit,startPitch:mode.kind==='seat'?pitch:tilt};
     if(mode.kind==='seat')canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove',e=>{
@@ -386,8 +413,16 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   else setTimeout(warmCabinShaders,280);
   return {setView,
     setPanorama(value:boolean,animate:boolean){if(mode.kind!=='seat')return;wanted=value;panoInstant=!animate;if(value)requestPhoto(mode.seat);request();},
-    snap(){tween=null;panoInstant=true;applyPose(pose(mode));request();},
+    snap(){tween=null;gaze=undefined;deckFade?.cancel();panoInstant=true;applyPose(pose(mode));request();},
     show(value:boolean){shown=value;markers.hidden=!value;if(value)request();else hoverLabel.hidden=true;},
-    look(direction:string){if(direction==='reset'){yaw=0;pitch=-.04;turn(0);}else turn(direction==='left'?-Math.PI/4:Math.PI/4);}};
+    look(direction:string,animate=true){
+      if(mode.kind!=='seat')return;
+      const toY=direction==='reset'?yaw+Math.atan2(-Math.sin(yaw),Math.cos(yaw)):(gaze?.toY??yaw)+(direction==='left'?-1:1)*Math.PI/4;
+      const toP=direction==='reset'?-.04:pitch;
+      tween=null;
+      if(animate){gaze={fromY:yaw,fromP:pitch,toY,toP,start:performance.now(),duration:360};request();}
+      else{gaze=undefined;yaw=toY;pitch=toP;applyPose(pose(mode));request();}
+    }};
+
 }
 export type World=Awaited<ReturnType<typeof createWorld>>;
