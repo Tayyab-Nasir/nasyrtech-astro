@@ -164,8 +164,8 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
     if(view.kind==='cabin'){
       const c=view.cabin,center=mid(c), y=floorY(c.deck),portrait=camera.aspect<.89;
       const span=c.pitch*c.rows.length, tan=Math.tan(T.MathUtils.degToRad(21));
-      const distance=portrait?Math.max((span+2.0)/(2*tan),7.2/(2*tan*camera.aspect)):Math.max(8.4/(2*tan),(span+2.2)/(2*tan*camera.aspect));
-      const target=v(0,y+.57,center-.25);
+      const distance=portrait?Math.max((span+4.3)/(2*tan),7.6/(2*tan*camera.aspect)):Math.max(9.45/(2*tan),(span+2.2)/(2*tan*camera.aspect));
+      const target=v(portrait?0:.38,y+.57,center+(portrait?.40:-.25));
       const direction=portrait?v(.04,1,.16):v(.20,1,.012);
       return {eye:orbitEye(direction.normalize().multiplyScalar(distance).add(target),target),target,fov:42};
     }
@@ -257,10 +257,20 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       ink.beginPath();corners.forEach((pt,i)=>i?ink.lineTo(pt.x,pt.y):ink.moveTo(pt.x,pt.y));ink.closePath();
       ink.fillStyle='rgba(241,187,91,.17)';ink.strokeStyle='#ffe3a4';ink.lineWidth=2;ink.fill();ink.stroke();
     }
+    const panel=mode.kind==='cabin'?host.closest('.pin')?.querySelector<HTMLElement>('#selection-panel'):null;
+    const dock=panel?.getBoundingClientRect(),bounds=dock?host.getBoundingClientRect():undefined;
     for(const {b,s} of seatTags){
       if(mode.kind!=='cabin'||mode.cabin!==s.cabin||tween){b.hidden=true;continue;}
       const p=positionAt(v(s.x,floorY(s.cabin.deck)+1.49,s.z-.03));
-      b.hidden=!p.front;b.style.left=p.x+'px';b.style.top=p.y+'px';
+      const x=clamp(p.x,22,width-22);
+      let y=clamp(p.y,68,height-23);
+      if(dock&&bounds&&x>dock.left-bounds.left-25&&x<dock.right-bounds.left+25&&y>dock.top-bounds.top-20){
+        y=dock.top-bounds.top-22;
+      }
+      if(Math.abs(y-p.y)>6||Math.abs(x-p.x)>6){
+        ink.beginPath();ink.moveTo(p.x,p.y);ink.lineTo(x,y);ink.strokeStyle='#ffdb97';ink.lineWidth=1.15;ink.stroke();
+      }
+      b.hidden=!p.front;b.style.left=x+'px';b.style.top=y+'px';
     }
     renderer.render(scene,camera);host.dataset.painted='true';if(tween||opacity.value!==goal||nextPhoto)request();
   }

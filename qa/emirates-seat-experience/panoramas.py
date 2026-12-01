@@ -55,9 +55,8 @@ with sync_playwright() as playwright:
     page.goto(route + "#cabins")
     for cabin, codes in classes.items():
         page.locator(f"[data-cabin={cabin}]").click()
-        page.locator("[data-style=plan]").click()
         for code in codes:
-            page.locator(f"[data-seat='{code}']").click()
+            page.locator(f".seat-tag[aria-label^='View seat {code},']").click()
             expect(page.locator("#renderer")).to_have_attribute("data-panorama-seat", code, timeout=90000)
             expect(page.locator("#world-caption")).to_contain_text(code + " · 360° panorama")
             texture = ("panorama-" + cabin if code in base_photos else "pano-" + code.lower()) + ".webp"
