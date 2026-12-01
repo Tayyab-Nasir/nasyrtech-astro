@@ -6,7 +6,7 @@ export function createSeatPanorama(host:HTMLElement,onReady:(id:string)=>void) {
   canvas.tabIndex=0;canvas.className='seat-panorama';
   let seatId='',generation=0,yaw=0,pitch=-.10,frame=0,texture:ImageData|undefined;
   let pixels:ImageData|undefined,rays:Float32Array|undefined,drag:{x:number;y:number;yaw:number;pitch:number}|undefined;
-  const pi=Math.PI;let headTurn=0,intendedYaw:number|undefined;
+  const pi=Math.PI;
   function paint(){
     frame=0;if(!texture||!canvas.isConnected)return;
     const maxWidth=drag?520:880;
@@ -33,19 +33,7 @@ export function createSeatPanorama(host:HTMLElement,onReady:(id:string)=>void) {
     ctx.putImageData(pixels,0,0);
   }
   function request(){if(!frame&&texture)frame=requestAnimationFrame(paint);}
-  function stopTurn(){cancelAnimationFrame(headTurn);headTurn=0;intendedYaw=undefined;}
-  function look(dir:string,animate=true){
-    const sy=yaw,sp=pitch,toY=dir==='reset'?yaw+Math.atan2(-Math.sin(yaw),Math.cos(yaw)):(intendedYaw??yaw)+(dir==='left'?-1:1)*pi/4;
-    const toP=dir==='reset'?-.04:pitch;stopTurn();
-    if(!animate){yaw=toY;pitch=toP;request();return;}
-    intendedYaw=toY;const start=performance.now();
-    function move(now:number){
-      const t=Math.min(1,(now-start)/360),f=t*t*(3-2*t);yaw=sy+(toY-sy)*f;pitch=sp+(toP-sp)*f;request();
-      if(t<1)headTurn=requestAnimationFrame(move);else stopTurn();
-    }
-    headTurn=requestAnimationFrame(move);
-  }
-  canvas.addEventListener('pointerdown',e=>{if(e.isPrimary){stopTurn();drag={x:e.clientX,y:e.clientY,yaw,pitch};canvas.setPointerCapture(e.pointerId);}});
+  canvas.addEventListener('pointerdown',e=>{if(e.isPrimary){drag={x:e.clientX,y:e.clientY,yaw,pitch};canvas.setPointerCapture(e.pointerId);}});
   canvas.addEventListener('pointermove',e=>{
     if(!drag||!e.isPrimary)return;
     yaw=drag.yaw+(drag.x-e.clientX)*.006;pitch=Math.max(-1.24,Math.min(1.17,drag.pitch+(e.clientY-drag.y)*.005));request();
@@ -54,15 +42,15 @@ export function createSeatPanorama(host:HTMLElement,onReady:(id:string)=>void) {
   canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
   canvas.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
-    e.preventDefault();stopTurn();if(e.key==='ArrowLeft'||e.key==='ArrowRight')yaw+=e.key==='ArrowLeft'?-.24:.24;
+    e.preventDefault();if(e.key==='ArrowLeft'||e.key==='ArrowRight')yaw+=e.key==='ArrowLeft'?-.24:.24;
     else pitch=Math.max(-1.24,Math.min(1.17,pitch+(e.key==='ArrowUp'?.16:-.16)));request();
   });
   new ResizeObserver(request).observe(host);
-  return {look,clear(){
-    if(!seatId)return;stopTurn();seatId='';generation++;texture=undefined;drag=undefined;canvas.remove();delete host.dataset.panoramaSeat;
+  return {clear(){
+    if(!seatId)return;seatId='';generation++;texture=undefined;drag=undefined;canvas.remove();delete host.dataset.panoramaSeat;
   },async show(seat:Seat){
     if(seatId===seat.id){if(texture)onReady(seat.id);return;}
-    stopTurn();const version=++generation;seatId=seat.id;texture=undefined;
+    const version=++generation;seatId=seat.id;texture=undefined;
     try{
       const photo=new Image();photo.src=panoramaUrl(seat);await photo.decode();
       if(version!==generation)return;

@@ -132,10 +132,14 @@ with sync_playwright() as pw:
             expect(page.locator("#renderer")).to_have_attribute("data-seat-view", "panorama", timeout=45000)
             page.wait_for_timeout(450)
             capture(page, "seat-eye")
-            page.get_by_role("button", name="Look left").click()
+            expect(page.locator("[data-turn]")).to_have_count(0)
+            expect(page.get_by_role("button", name="Face forward")).to_have_count(0)
+            canvas = page.locator("#renderer canvas").first
+            canvas.focus()
+            page.keyboard.press("ArrowLeft")
             page.wait_for_timeout(400)
             capture(page, "window-view")
-            page.get_by_role("button", name="Face forward").click()
+            page.keyboard.press("ArrowRight")
             page.locator("[data-perspective]").click()
             expect(page.locator("#renderer")).to_have_attribute("data-seat-view", "model")
             capture(page, "business-seat-model")
@@ -172,6 +176,16 @@ with sync_playwright() as pw:
     expect(phone.locator("#renderer")).to_have_attribute("data-seat-view", "panorama", timeout=45000)
     phone.wait_for_timeout(450)
     capture(phone, "phone-seat-eye")
+    # Exercise an actual touchscreen swipe in the open cabin.
+    region = {"x": 135, "y": 270, "width": 90, "height": 70}
+    before = phone.screenshot(clip=region)
+    device = context.new_cdp_session(phone)
+    for event, points in (("touchStart", [{"x": 150, "y": 300}]),
+                          ("touchMove", [{"x": 230, "y": 300}]), ("touchEnd", [])):
+        device.send("Input.dispatchTouchEvent", {"type": event, "touchPoints": points})
+    device.detach()
+    phone.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+    assert phone.screenshot(clip=region) != before, "Swiping should turn the seat view"
     book(phone, "54A", "AED 65")
     capture(phone, "phone-pass")
     assert not errors, errors
@@ -184,7 +198,9 @@ with sync_playwright() as pw:
     expect(basic.get_by_role("button", name="3D cabin", exact=True)).to_be_disabled()
     basic.locator("[data-seat='7A']").click()
     expect(basic.locator("#renderer")).to_have_attribute("data-panorama-seat", "7A", timeout=45000)
-    basic.get_by_role("button", name="Look right").click()
+    expect(basic.locator("[data-perspective]")).to_be_hidden()
+    basic.locator("#renderer canvas").focus()
+    basic.keyboard.press("ArrowRight")
     book(basic, "7A", "AED 240")
     basic.reload()
     expect(basic.get_by_role("heading", name="Seat confirmed.")).to_be_visible()

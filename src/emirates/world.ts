@@ -155,7 +155,6 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   let yaw=0,pitch=0,orbit=0,tilt=0,drag:{x:number;y:number;startYaw:number;startPitch:number}|null=null;
   let tween:{from:Pose;to:Pose;start:number;duration:number;arc:number;flySeat?:Seat;entering:boolean}|null=null;
   let applied=false,deckFade:Animation|undefined;
-  let gaze:{fromY:number;fromP:number;toY:number;toP:number;start:number;duration:number}|undefined;
   function fadeDeck(){
     const frame=document.createElement('canvas');frame.className='deck-transition';frame.setAttribute('aria-hidden','true');
     frame.width=canvas.width;frame.height=canvas.height;const ctx=frame.getContext('2d');
@@ -221,11 +220,6 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       }else eye.y+=Math.sin(Math.PI*t)*arc;
       applyPose({eye,target,fov:T.MathUtils.lerp(from.fov,to.fov,t)});
       if(raw===1){tween=null;if(renderer.getPixelRatio()!==stillRatio)renderer.setPixelRatio(stillRatio);}
-    }
-    if(gaze&&mode.kind==='seat'){
-      const t=clamp((performance.now()-gaze.start)/gaze.duration,0,1),f=t*t*(3-2*t);
-      yaw=T.MathUtils.lerp(gaze.fromY,gaze.toY,f);pitch=T.MathUtils.lerp(gaze.fromP,gaze.toP,f);
-      applyPose(pose(mode));if(t===1)gaze=undefined;
     }
     const deck=mode.kind==='boarding'?mode.deck:mode.kind==='cabin'?mode.cabin.deck:mode.seat.cabin.deck;
     const seated=(mode.kind==='seat'||tween?.flySeat?.cabin.deck===deck)&&camera.position.y<floorY(deck)+2.16;
@@ -295,7 +289,7 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       }
       b.hidden=!p.front;b.style.left=x+'px';b.style.top=y+'px';
     }
-    renderer.render(scene,camera);host.dataset.painted='true';if(tween||gaze||opacity.value!==goal||nextPhoto)request();
+    renderer.render(scene,camera);host.dataset.painted='true';if(tween||opacity.value!==goal||nextPhoto)request();
   }
   function request(){if(!frame&&shown&&!dead)frame=requestAnimationFrame(draw);}
   function setView(next:View,move=true){
@@ -305,7 +299,7 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
     const deckChange=prev.kind==='boarding'&&next.kind==='boarding'&&prev.deck!==next.deck;
     if(deckChange||prev.kind!==next.kind){deckFade?.cancel();deckFade=undefined;}
     if(applied&&move&&deckChange&&shown)fadeDeck();
-    applied=true;mode=next;panoInstant=!move;gaze=undefined;
+    applied=true;mode=next;panoInstant=!move;
     if(next.kind==='seat'&&(prev.kind!=='seat'||prev.seat!==next.seat)){
       wanted=true;nextPhoto=undefined;requestPhoto(next.seat);
     }else if(next.kind!=='seat'){wanted=false;nextPhoto=undefined;}
@@ -364,11 +358,11 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   }
   function turn(dx:number,dy=0){
     if(mode.kind!=='seat')return;
-    tween=null;gaze=undefined;yaw+=dx;pitch=clamp(pitch+dy,-1.24,1.17);applyPose(pose(mode));request();
+    tween=null;yaw+=dx;pitch=clamp(pitch+dy,-1.24,1.17);applyPose(pose(mode));request();
   }
   canvas.addEventListener('pointerdown',e=>{
     if(!e.isPrimary)return;
-    gaze=undefined;drag={x:e.clientX,y:e.clientY,startYaw:mode.kind==='seat'?yaw:orbit,startPitch:mode.kind==='seat'?pitch:tilt};
+    drag={x:e.clientX,y:e.clientY,startYaw:mode.kind==='seat'?yaw:orbit,startPitch:mode.kind==='seat'?pitch:tilt};
     if(mode.kind==='seat')canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove',e=>{
@@ -413,16 +407,8 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   else setTimeout(warmCabinShaders,280);
   return {setView,
     setPanorama(value:boolean,animate:boolean){if(mode.kind!=='seat')return;wanted=value;panoInstant=!animate;if(value)requestPhoto(mode.seat);request();},
-    snap(){tween=null;gaze=undefined;deckFade?.cancel();panoInstant=true;applyPose(pose(mode));request();},
-    show(value:boolean){shown=value;markers.hidden=!value;if(value)request();else hoverLabel.hidden=true;},
-    look(direction:string,animate=true){
-      if(mode.kind!=='seat')return;
-      const toY=direction==='reset'?yaw+Math.atan2(-Math.sin(yaw),Math.cos(yaw)):(gaze?.toY??yaw)+(direction==='left'?-1:1)*Math.PI/4;
-      const toP=direction==='reset'?-.04:pitch;
-      tween=null;
-      if(animate){gaze={fromY:yaw,fromP:pitch,toY,toP,start:performance.now(),duration:360};request();}
-      else{gaze=undefined;yaw=toY;pitch=toP;applyPose(pose(mode));request();}
-    }};
-
+    snap(){tween=null;deckFade?.cancel();panoInstant=true;applyPose(pose(mode));request();},
+    show(value:boolean){shown=value;markers.hidden=!value;if(value)request();else hoverLabel.hidden=true;}
+  };
 }
 export type World=Awaited<ReturnType<typeof createWorld>>;

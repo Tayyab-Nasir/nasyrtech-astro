@@ -78,9 +78,8 @@ function fallback(){
   const modelButton=buttons('[data-style=model]')[0];modelButton.disabled=true;modelButton.title='3D rendering is unavailable in this browser';
   basicView=createSeatPanorama(el('renderer'),id=>{
     if(route.kind==='boarding'||route.kind==='cabin'||route.seat.id!==id)return;
-    visible('seat-grid',false);visible('look-tools',true);visible('world-caption',true);perspectiveChanged(true);
+    visible('seat-grid',false);visible('world-caption',true);perspectiveChanged(true);
   });
-  buttons('[data-perspective]')[0].hidden=true;
   mapStyle='plan';drawDiagram();render(false);paint();
 }
 async function loadWorld(){
@@ -149,7 +148,7 @@ function render(focus:boolean){
   visible('overview-panel',kind==='overview');visible('selection-panel',kind==='cabin');visible('seat-panel',kind==='seat');visible('seat-command',kind==='seat');
   const plan=kind==='cabin'&&mapStyle==='plan'||kind==='seat'&&failed;
   visible('boarding-film',kind==='overview'&&!failed);
-  visible('seat-grid',plan);visible('look-tools',kind==='seat'&&!failed&&Boolean(world));press('[data-style]','data-style',mapStyle);
+  visible('seat-grid',plan);visible('seat-view-switch',kind==='seat'&&!failed&&Boolean(world));press('[data-style]','data-style',mapStyle);
   if(c){
     setText('deck-title',deckLabel(c.deck)+' · Rows '+c.rows[0]+'–'+c.rows.at(-1));
     setText('cabin-name',c.name);setText('cabin-desc',seatsIn(c.id).filter(s=>s.available).length+' seats available · '+money(c.fee));setText('cabin-layout',c.layout);
@@ -192,7 +191,7 @@ function paint(snap=false){
   opening.style.opacity=String(full?1-Math.max(0,Math.min(1,(t-.095)/.34)):1);
   hero.style.opacity=strip.style.opacity=String(Math.max(0,1-t*5.2));
   const beat=full?Math.max(0,1-Math.abs(progress-.58)/.25):0;el('flight-beat').style.opacity=String(beat);
-  visible('console',end);el('console').inert=!end;visible('journey-foot',end);visible('world-caption',end);visible('look-tools',false);visible('seat-grid',false);
+  visible('console',end);el('console').inert=!end;visible('journey-foot',end);visible('world-caption',end);visible('seat-view-switch',false);visible('seat-grid',false);
   stage.style.setProperty('--handover',String(full&&world?Math.max(0,Math.min(1,(progress-.86)/.10)):1));
   stage.dataset.mode=end?'overview':showIntro?'intro':'boarding';stage.dataset.progress=progress.toFixed(3);
   caption(failed?'Aircraft cutaway':deckLabel(deck)+' · Drag to rotate');updateWorld(false);
@@ -233,7 +232,6 @@ buttons('[data-home]')[0].onclick=returnHome;
 buttons('[data-perspective]')[0].onclick=()=>world?.setPanorama(!perspective,full);
 buttons('[data-book]')[0].onclick=()=>{if(route.kind!=='seat')return;confirmed=route.seat.id;write('confirmed',confirmed);go('#pass/'+confirmed);};
 buttons('[data-done]')[0].onclick=()=>dismiss(booking);
-buttons('[data-turn]').forEach(b=>b.onclick=()=>failed?basicView?.look(b.dataset.turn!,full):world?.look(b.dataset.turn!,full));
 buttons('[data-flight-open]')[0].onclick=()=>flightDetails.showModal();
 buttons('[data-review]')[0].onclick=()=>{if(route.kind==='seat')go('#review/'+route.seat.id);};
 buttons('[data-confirm]')[0].onclick=()=>{if(route.kind==='review'){confirmed=route.seat.id;write('confirmed',confirmed);go('#pass/'+confirmed);}};
