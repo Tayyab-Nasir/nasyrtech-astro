@@ -1,0 +1,26 @@
+FlightGear Airbus A380 exterior and Emirates livery
+
+Aircraft authors credited by the FlightGear A380 project: Ampere.K, Innis
+Cunningham, F. Dalvi, S. Hamilton and the other FlightGear A380 contributors.
+The upstream modification history specifically credits Innis Cunningham for the
+fuselage and F. Dalvi for livery and model updates. The UAE paint set is
+distributed with the aircraft. The original authors retain their copyright.
+
+Upstream source: https://github.com/FGMEMBERS/A380/tree/715e972134a2a708115419d2d301b14e8323922a
+Original author credits: https://github.com/FGMEMBERS/A380/blob/715e972134a2a708115419d2d301b14e8323922a/A380-set.xml
+Original license: https://github.com/FGMEMBERS/A380/blob/715e972134a2a708115419d2d301b14e8323922a/COPYING
+
+The FlightGear source and the adapted aircraft exterior are distributed under
+the GNU General Public License, version 2. A copy is included in the
+accompanying aircraft-source.zip.
+
+NasyrTech adapted the model for this independent seat-booking concept on
+2026-12-01. Changes include selecting the airborne exterior, assembling the
+airframe and four turbofans, rounding the engine inlets, tracing the wing
+control-surface gaps, reworking materials for physically based rendering,
+and converting geometry and paint to glTF coordinates and format.
+The corresponding editable source, original paint maps, conversion script
+and full license are provided together in aircraft-source.zip. To rebuild,
+unzip the source and run "uv run build_a380.py" from that directory.
+
+Emirates and Airbus names and marks belong to their respective owners.

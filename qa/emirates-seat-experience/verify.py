@@ -45,10 +45,15 @@ def stage(page, mode):
 
 
 def book(page, code, fee):
-    page.get_by_role("button", name="Review this seat").click()
+    if code in ("1A", "35A"):
+        page.get_by_role("button", name="Review seat details").click()
+        expect(page.locator("#pass-seat")).to_have_text(code)
+        expect(page.locator("#pass-fee")).to_have_text(fee)
+        page.get_by_role("button", name="Confirm demo seat").click()
+    else:
+        page.get_by_role("button", name="Get this seat").click()
     expect(page.locator("#pass-seat")).to_have_text(code)
     expect(page.locator("#pass-fee")).to_have_text(fee)
-    page.get_by_role("button", name="Confirm demo seat").click()
     expect(page.get_by_role("heading", name="Seat confirmed.")).to_be_visible()
     expect(page.locator("#pass-note")).to_contain_text("Not valid for travel")
     expect(page.get_by_role("button", name="Print pass")).to_be_visible()
@@ -108,11 +113,15 @@ with sync_playwright() as pw:
         stage(page, "seat")
         expect(page.locator("#seat-id")).to_have_text(code)
         if cabin == "business":
-            page.wait_for_timeout(1750)
+            expect(page.locator("#renderer")).to_have_attribute("data-seat-view", "panorama", timeout=45000)
+            page.wait_for_timeout(450)
             capture(page, "seat-eye")
             page.get_by_role("button", name="Look left").click()
             capture(page, "window-view")
             page.get_by_role("button", name="Face forward").click()
+            page.locator("[data-perspective]").click()
+            expect(page.locator("#renderer")).to_have_attribute("data-seat-view", "model")
+            capture(page, "business-seat-model")
         book(page, code, fee)
         if cabin == "economy":
             capture(page, "demo-pass")
@@ -142,7 +151,8 @@ with sync_playwright() as pw:
     check_width(phone)
     capture(phone, "phone-cabin-map")
     phone.locator("[data-seat='54A']").tap()
-    phone.wait_for_timeout(1600)
+    expect(phone.locator("#renderer")).to_have_attribute("data-seat-view", "panorama", timeout=45000)
+    phone.wait_for_timeout(450)
     capture(phone, "phone-seat-eye")
     book(phone, "54A", "AED 65")
     capture(phone, "phone-pass")

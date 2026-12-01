@@ -11,8 +11,8 @@ export const emiratesProject: Omit<CompletedProject, 'status'> & {status:'concep
   art: 'emirates-aircraft', status: 'concept', attribution: 'Independent concept by NasyrTech', year: '2026',
   demoPath: '/labs/emirates-seat-experience/',
   gallery: [
-    {art:'emirates-cabin-plan',title:'Inside Business Class',copy:'A cutaway of six selectable rows. Each chair opens the corresponding passenger view.'},
-    {art:'emirates-seat-view',title:'At seat 9A',copy:'The window, screen and suite partition are seen from the coordinates of the selected seat.'},
+    {art:'emirates-cabin-plan',title:'Inside Business Class',copy:'A cutaway of six selectable rows. Available seats open at passenger eye height.'},
+    {art:'emirates-seat-view',title:'The Business Class window',copy:'An illustrative 360° panorama complements the modeled view from seat 9A.'},
   ],
   categories: ['Websites','UI/UX','Apps'], related: [1,2],
   tags: ['Airline booking','Seat maps','3D interaction'],

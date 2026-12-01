@@ -1,4 +1,4 @@
-import { byCabin, cabins, deckLabel, money, seatById, seatsIn, type Cabin, type Deck, type Seat } from './inventory';
+import { byCabin, deckLabel, money, seatById, seatsIn, type Cabin, type Deck, type Seat } from './inventory';
 import type { View, World } from './world';
 import { boardingFilm } from './boarding-film';
 
@@ -6,7 +6,7 @@ const el=<E extends HTMLElement=HTMLElement>(id:string)=>document.getElementById
 const buttons=(selector:string)=>Array.from(document.querySelectorAll<HTMLButtonElement>(selector));
 const visible=(id:string,show:boolean)=>{el(id).hidden=!show;};
 const setText=(id:string,value:string)=>{el(id).textContent=value;};
-const stage=el('stage'),journey=el('journey'),opening=el('opening'),hero=opening.querySelector<HTMLElement>('.opening-copy')!,photo=opening.querySelector('img')!,strip=opening.querySelector<HTMLElement>('.flight-strip')!;
+const stage=el('stage'),journey=el('journey'),opening=el('opening'),hero=opening.querySelector<HTMLElement>('.opening-copy')!,strip=opening.querySelector<HTMLElement>('.flight-strip')!;
 const booking=el<HTMLDialogElement>('booking-dialog'),flightDetails=el<HTMLDialogElement>('flight-dialog');
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 const film=boardingFilm(el('boarding-film'));
@@ -14,8 +14,9 @@ const read=(key:string)=>{try{return sessionStorage.getItem('ek-atlas:'+key);}ca
 const write=(key:string,value:string)=>{try{sessionStorage.setItem('ek-atlas:'+key,value);}catch{/* The flow also works in memory. */}};
 let override=new URLSearchParams(location.search).get('motion') ?? read('motion');
 let full=override==='full'||(override!=='reduce'&&!media.matches),deck:Deck='upper',mapStyle:'model'|'plan'='model',world:World|undefined,loading=false,failed=false;
-let progress=0,confirmed=read('confirmed'),lastMode='',tick=0,scrollFrame=0,boardDestination=false;
+let progress=0,confirmed=read('confirmed'),tick=0,scrollFrame=0,boardDestination=false;
 type Route={kind:'boarding'}|{kind:'cabin';cabin:Cabin}|{kind:'seat'|'review'|'pass';seat:Seat};
+let perspective=false,lastView:View|undefined;
 let route:Route={kind:'boarding'};
 
 function motionLabel(){
@@ -25,7 +26,7 @@ function motionLabel(){
 function press(selector:string,attribute:string,value:string){
   for(const b of buttons(selector))b.setAttribute('aria-pressed',String(b.getAttribute(attribute)===value));
 }
-function endY(){return journey.offsetTop+journey.offsetHeight-stage.offsetHeight-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header'));}
+function endY(){return journey.offsetTop+journey.offsetHeight-stage.offsetHeight;}
 function jumpEnd(){window.scrollTo({top:endY(),behavior:'instant'});}
 function stopScroll(){if(scrollFrame)cancelAnimationFrame(scrollFrame);scrollFrame=0;boardDestination=false;}
 function board(animate:boolean){
@@ -47,7 +48,7 @@ function selectCabin(cabin:Cabin){go('#cabin/'+cabin.id);}
 function selectSeat(seat:Seat){if(seat.available)go('#seat/'+seat.id);}
 function setDeck(d:Deck){
   deck=d;press('[data-deck]','data-deck',d);
-  for(const b of buttons('[data-ondeck]'))b.hidden=b.dataset.ondeck!==d;
+  for(const b of buttons('[data-ondeck]'))b.dataset.currentDeck=String(b.dataset.ondeck===d);
   if(failed)drawDiagram();
 }
 function stateView():View{
@@ -58,34 +59,26 @@ function stateView():View{
 function updateWorld(move=false){
   if(!world)return;
   const on=(route.kind==='boarding'&&progress>=.86)||(route.kind==='cabin'&&mapStyle==='model')||!['boarding','cabin'].includes(route.kind);
-  world.show(on);if(on)world.setView(stateView(),move&&full);
+  world.show(on);if(on){const view=stateView();world.setView(view,full&&(move||(view.kind==='boarding'&&lastView?.kind!=='boarding'&&Boolean(lastView))));lastView=view;}
 }
 function fallback(){
-  failed=true;world=undefined;el('renderer').replaceChildren();el('markers').replaceChildren();
+  failed=true;world=undefined;el('renderer').replaceChildren();stage.style.setProperty('--handover','1');el('markers').replaceChildren();
   const modelButton=buttons('[data-style=model]')[0];modelButton.disabled=true;modelButton.title='3D rendering is unavailable in this browser';
   mapStyle='plan';drawDiagram();render(false);paint();
 }
 async function loadWorld(){
   if(loading||world||failed)return;loading=true;
   try{
-    const {createWorld}=await import('./world');world=createWorld(el('renderer'),el('markers'),selectCabin,selectSeat,fallback);updateWorld(false);
+    const {createWorld}=await import('./world');world=await createWorld(el('renderer'),el('markers'),selectCabin,selectSeat,fallback,perspectiveChanged);updateWorld(false);
     if(route.kind!=='boarding')render(false);
   }catch{fallback();}finally{loading=false;}
 }
 function drawDiagram(){
   const area=el('renderer');if(!failed||route.kind!=='boarding')return;
-  const canvas=document.createElement('canvas');canvas.className='diagram';canvas.width=920;canvas.height=550;canvas.setAttribute('aria-label',deckLabel(deck)+' aircraft diagram');
-  const c=canvas.getContext('2d');if(!c)return;
-  c.translate(465,276);c.scale(1.06,1.06);c.fillStyle='#d7d0bf';c.strokeStyle='#a99d86';c.lineWidth=2;
-  for(const s of [-1,1]){c.save();c.scale(1,s);c.beginPath();c.moveTo(-59,20);c.lineTo(-145,207);c.lineTo(-126,212);c.lineTo(78,25);c.closePath();c.fill();c.stroke();
-    c.beginPath();c.moveTo(-247,10);c.lineTo(-306,79);c.lineTo(-282,82);c.lineTo(-188,15);c.closePath();c.fill();c.stroke();
-    for(const [x,y]of [[-52,99],[-98,155]]){c.fillStyle='#e8e1d3';c.fillRect(x,y,35,12);c.strokeRect(x,y,35,12);}c.restore();}
-  c.fillStyle='#f7f2e7';c.beginPath();c.moveTo(-327,0);c.bezierCurveTo(-284,-24,-234,-34,-170,-34);c.lineTo(232,-34);c.bezierCurveTo(296,-34,339,-11,344,0);c.bezierCurveTo(339,11,296,34,232,34);c.lineTo(-170,34);c.bezierCurveTo(-234,34,-284,24,-327,0);c.fill();c.stroke();
-  for(const [i,cabin] of cabins.filter(k=>k.deck===deck).entries()){
-    c.fillStyle=cabin.color;
-    for(let x=0;x<14;x++)for(let y=0;y<4;y++)c.fillRect((i? -202:67)+x*10,-22+y*12,6,8);
-  }
-  area.replaceChildren(canvas);
+  const pic=document.createElement('picture'),source=document.createElement('source'),img=document.createElement('img');
+  source.media='(max-width:680px)';source.srcset='/images/emirates-seat-experience/'+deck+'-phone.webp';
+  img.src='/images/emirates-seat-experience/'+deck+'-wide.webp';img.alt=deckLabel(deck)+' cutaway of the A380 flying over clouds';img.className='diagram';
+  pic.append(source,img);area.replaceChildren(pic);
 }
 
 function renderGrid(cabin:Cabin,selected?:Seat){
@@ -114,7 +107,7 @@ function bookingContent(s:Seat,done:boolean){
   el('booking-heading').innerHTML=done?'Seat <em>confirmed.</em>':'Your <em>selection.</em>';
   for(const [id,t] of [['pass-cabin',s.cabin.name],['pass-seat',s.id],['pass-position',s.position],['pass-fee',money(s.cabin.fee)]])setText(id,t);
   setText('pass-note',done?'Demo pass · Not valid for travel. Your selection is saved for this tab.':'Confirming creates a sample boarding pass on this device. No payment is taken.');
-  buttons('[data-confirm]')[0].hidden=done;buttons('[data-print]')[0].hidden=!done;
+  buttons('[data-confirm]')[0].hidden=done;buttons('[data-print]')[0].hidden=!done;buttons('[data-done]')[0].hidden=!done;
   if(flightDetails.open)flightDetails.close();
   if(!booking.open)booking.showModal();
   if(done)buttons('[data-print]')[0].focus({preventScroll:true});
@@ -122,38 +115,49 @@ function bookingContent(s:Seat,done:boolean){
 function caption(text:string){
   el('world-caption').lastElementChild!.textContent=text;
 }
+function perspectiveChanged(pano:boolean){
+  perspective=pano;
+  const b=buttons('[data-perspective]')[0];b.textContent=pano?'3D seat':'Cabin panorama';b.setAttribute('aria-pressed',String(pano));
+  if(route.kind==='seat'||route.kind==='review'||route.kind==='pass'){
+    caption(pano?route.seat.cabin.name+' · Left-window panorama':'Seat '+route.seat.id+' · 360° model');
+    setText('seat-detail',pano?'Illustrative view from a left window in '+route.seat.cabin.name+'. Drag to look around.':route.seat.cabin.feature+'. Drag to look around from seat '+route.seat.id+'.');
+  }
+}
 function render(focus:boolean){
   const c=route.kind==='cabin'?route.cabin:route.kind!=='boarding'?route.seat.cabin:undefined;
   const selected=route.kind!=='boarding'&&route.kind!=='cabin'?route.seat:undefined;
   const kind=route.kind==='boarding'?'overview':route.kind==='cabin'?'cabin':'seat';
   if(c)setDeck(c.deck);
-  visible('overview-panel',kind==='overview');visible('selection-panel',kind==='cabin');visible('seat-panel',kind==='seat');
+  visible('overview-panel',kind==='overview');visible('selection-panel',kind==='cabin');visible('seat-panel',kind==='seat');visible('seat-command',kind==='seat');
   const plan=kind==='cabin'&&mapStyle==='plan'||kind==='seat'&&failed;
   visible('boarding-film',kind==='overview'&&!failed);
   visible('seat-grid',plan);visible('look-tools',kind==='seat'&&!failed&&Boolean(world));press('[data-style]','data-style',mapStyle);
   if(c){
     setText('deck-title',deckLabel(c.deck)+' · Rows '+c.rows[0]+'–'+c.rows.at(-1));
-    setText('cabin-name',c.name);setText('cabin-desc',c.detail+' Select an available seat.');setText('cabin-layout',c.layout);setText('cabin-fee',money(c.fee));
+    setText('cabin-name',c.name);setText('cabin-desc',seatsIn(c.id).filter(s=>s.available).length+' seats available · '+money(c.fee));setText('cabin-layout',c.layout);
     caption(plan?'Seat map':!world?'Loading 3D cabin':'3D cabin · Select a seat');
     if(plan)renderGrid(c,selected);
-  }else caption(failed?'Aircraft diagram':'Cutaway · '+deckLabel(deck));
+  }else caption(failed?'Aircraft cutaway':'Cutaway · '+deckLabel(deck));
   if(selected){
     setText('seat-cabin',selected.cabin.name);setText('seat-id',selected.id);setText('seat-position',selected.position);setText('seat-deck',deckLabel(selected.cabin.deck));setText('seat-fee',money(selected.cabin.fee));
+    const inches=(m:number)=>Math.round(m/0.0254*2)/2+' in';
+    setText('seat-width',inches(selected.cabin.width));setText('seat-pitch',inches(selected.cabin.pitch));
     setText('seat-detail',failed?selected.cabin.feature+'. Your seat is highlighted on the cabin map.':selected.cabin.feature+'. Drag the view to look around from this seat.');
-    caption(failed?'Seat '+selected.id+' · Map':'Seat '+selected.id+' · 360° view');
+    if(failed)caption('Seat '+selected.id+' · Map');else perspectiveChanged(perspective);
+    setText('dock-seat','Seat '+selected.id);setText('dock-fee',money(selected.cabin.fee));
+    setText('book-caption',confirmed===selected.id?'View boarding pass':'Get this seat');
   }
   if(route.kind==='review'||route.kind==='pass')bookingContent(route.seat,route.kind==='pass');else if(booking.open)booking.close();
   if(route.kind!=='boarding'){
     opening.hidden=true;opening.inert=true;el('console').hidden=false;el('console').inert=false;visible('journey-foot',true);visible('world-caption',!plan);el('flight-beat').style.opacity='0';stage.dataset.mode=kind;
-    updateWorld(kind!==lastMode);if(!world&&!failed)void loadWorld();
+    updateWorld(true);if(!world&&!failed)void loadWorld();
     if(focus&&!booking.open)(kind==='cabin'?el('cabin-name'):el('seat-panel').querySelector<HTMLElement>('h2'))?.focus({preventScroll:true});
     if(focus)setText('announcement',selected?'Seat '+selected.id+', '+selected.position+', '+money(selected.cabin.fee)+'.':c!.name+' seat selection.');
   }
-  lastMode=kind;
 }
 function paint(){
-  tick=0;const header=document.querySelector('header')!.getBoundingClientRect().height;
-  progress=Math.max(0,Math.min(1,(header-journey.getBoundingClientRect().top)/Math.max(1,journey.offsetHeight-stage.offsetHeight)));
+  tick=0;
+  progress=Math.max(0,Math.min(1,-journey.getBoundingClientRect().top/Math.max(1,journey.offsetHeight-stage.offsetHeight)));
   if(route.kind!=='boarding'){
     if(progress>.90||booking.open||flightDetails.open)return;
     route={kind:'boarding'};nav('',true);render(false);
@@ -163,12 +167,12 @@ function paint(){
   const t=full?progress:0;
   opening.hidden=!showIntro;opening.inert=!showIntro||(full&&progress>.10);
   opening.style.opacity=String(full?1-Math.max(0,Math.min(1,(t-.095)/.34)):1);
-  photo.style.transform='scale('+(1+.75*t)+') translateX('+(-t*6)+'%)';
   hero.style.opacity=strip.style.opacity=String(Math.max(0,1-t*5.2));
   const beat=full?Math.max(0,1-Math.abs(progress-.58)/.25):0;el('flight-beat').style.opacity=String(beat);
   visible('console',end);el('console').inert=!end;visible('journey-foot',end);visible('world-caption',end);visible('look-tools',false);visible('seat-grid',false);
+  stage.style.setProperty('--handover',String(full&&world?Math.max(0,Math.min(1,(progress-.86)/.10)):1));
   stage.dataset.mode=end?'overview':showIntro?'intro':'boarding';stage.dataset.progress=progress.toFixed(3);
-  caption(failed?'Aircraft diagram':deckLabel(deck)+' · Drag to rotate');updateWorld(false);
+  caption(failed?'Aircraft cutaway':deckLabel(deck)+' · Drag to rotate');updateWorld(false);
   if(progress>.015&&!world&&!failed)void loadWorld();
 }
 function readRoute(focus=false){
@@ -196,10 +200,14 @@ for(const link of document.querySelectorAll<HTMLElement>('[data-board]')){
 }
 buttons('[data-deck]').forEach(b=>b.onclick=()=>{const d=b.dataset.deck as Deck;nav(d==='upper'?'#cabins':'#cabins/main');setDeck(d);paint();});
 buttons('[data-cabin]').forEach(b=>b.onclick=()=>selectCabin(byCabin(b.dataset.cabin!)!));
+buttons('[data-try]').forEach(b=>b.onclick=()=>{b.closest('details')!.open=false;selectCabin(byCabin(b.dataset.try!)!);});
 buttons('[data-back-cabins]')[0].onclick=resetToCabins;
 buttons('[data-back-seats]')[0].onclick=()=>{if(route.kind==='seat')selectCabin(route.seat.cabin);};
 buttons('[data-style]').forEach(b=>b.onclick=()=>{mapStyle=b.dataset.style==='plan'?'plan':'model';render(false);});
 buttons('[data-home]')[0].onclick=()=>{go('');document.querySelector<HTMLElement>('.identity')?.focus({preventScroll:true});};
+buttons('[data-perspective]')[0].onclick=()=>world?.setPanorama(!perspective,full);
+buttons('[data-book]')[0].onclick=()=>{if(route.kind!=='seat')return;confirmed=route.seat.id;write('confirmed',confirmed);go('#pass/'+confirmed);};
+buttons('[data-done]')[0].onclick=()=>dismiss(booking);
 buttons('[data-turn]').forEach(b=>b.onclick=()=>world?.look(b.dataset.turn!));
 buttons('[data-flight-open]')[0].onclick=()=>flightDetails.showModal();
 buttons('[data-review]')[0].onclick=()=>{if(route.kind==='seat')go('#review/'+route.seat.id);};
@@ -207,7 +215,7 @@ buttons('[data-confirm]')[0].onclick=()=>{if(route.kind==='review'){confirmed=ro
 buttons('[data-print]')[0].onclick=()=>window.print();
 buttons('[data-edit]')[0].onclick=()=>{if(route.kind==='review'||route.kind==='pass')selectCabin(route.seat.cabin);};
 function dismiss(dialog:HTMLDialogElement){
-  if(dialog===booking&&(route.kind==='pass'||route.kind==='review')){nav('#seat/'+route.seat.id,true);readRoute();buttons('[data-review]')[0].focus({preventScroll:true});}
+  if(dialog===booking&&(route.kind==='pass'||route.kind==='review')){nav('#seat/'+route.seat.id,true);readRoute();buttons('[data-book]')[0].focus({preventScroll:true});}
   else dialog.close();
 }
 document.querySelectorAll<HTMLDialogElement>('dialog').forEach(d=>{
@@ -219,7 +227,7 @@ function changeMotion(enabled:boolean){
   const atCabins=stage.dataset.mode==='overview'||boardDestination||route.kind!=='boarding';
   const previous=progress;stopScroll();full=enabled;motionLabel();
   if(atCabins)jumpEnd();else if(previous>0)window.scrollTo({top:endY()*previous,behavior:'instant'});
-  if(route.kind==='boarding')paint();else updateWorld(false);
+  if(route.kind==='boarding')paint();else {if(!enabled)world?.snap();updateWorld(false);}
 }
 buttons('[data-motion-toggle]')[0].onclick=()=>{override=full?'reduce':'full';write('motion',override);changeMotion(!full);};
 media.addEventListener('change',()=>{if(!override)changeMotion(!media.matches);});

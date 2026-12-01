@@ -1,5 +1,4 @@
 import * as T from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { makeAirframe } from './airframe';
 import { buildDeck } from './cabin-model';
 import { cabins, floorY, seatsIn, type Cabin, type Deck, type Seat } from './inventory';
@@ -10,41 +9,95 @@ const v=(x:number,y:number,z:number)=>new T.Vector3(x,y,z);
 const clamp=T.MathUtils.clamp;
 const mid=(c:Cabin)=>c.z+(c.rows.length-1)*c.pitch/2;
 
-// The horizon stays in world space while turning. The window opening and the seat position determine the sightline.
-function makeSky(){
-  return new T.Mesh(new T.SphereGeometry(175,32,16),new T.ShaderMaterial({
-    side:T.BackSide,depthWrite:false,
-    vertexShader:'varying vec3 dir; void main(){dir=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`
-    varying vec3 dir;
-    float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-    float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
-    float fbm(vec2 p){return .5*noise(p)+.25*noise(p*2.04+9.)+.125*noise(p*4.1-8.)+.0625*noise(p*8.3);}
-    void main(){vec3 d=normalize(dir);float h=d.y;vec3 col=mix(vec3(.93,.83,.72),vec3(.33,.55,.72),smoothstep(-.05,.65,h));
-      if(h<.06){vec2 sampleAt=d.xz/(.08+max(.0,-h))*.92;float n=fbm(sampleAt);vec3 clouds=mix(vec3(.67,.65,.64),vec3(1.,.96,.87),smoothstep(.30,.66,n));col=mix(col,clouds,smoothstep(.06,-.10,h));}
-      col+=vec3(.15,.10,.035)*pow(max(0.,dot(d,normalize(vec3(-.9,.15,-.3)))),25.);gl_FragColor=vec4(col,1.);}
-    `
-  }));
+function contrails(){
+  const group=new T.Group(),canvas=document.createElement('canvas');canvas.width=640;canvas.height=96;
+  const c=canvas.getContext('2d')!,image=c.createImageData(canvas.width,canvas.height);
+  for(let x=0;x<640;x++)for(let y=0;y<96;y++){
+    const u=x/639,w=.022+.31*Math.sqrt(u),shift=.029*Math.sin(u*15)+.012*Math.sin(u*37);
+    const edge=(y/95-.5-shift)/w;
+    const density=Math.exp(-edge*edge*2.1)*Math.min(1,u*19)*Math.pow(1-u,.83)*(.78+.10*Math.sin(x*.051+y*.11)+.07*Math.sin(x*.24+y*.16));
+    const i=(y*640+x)*4;image.data.set([240,244,246,Math.round(255*density)],i);
+  }
+  c.putImageData(image,0,0);const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;
+  const mat=new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false});
+  for(const side of [-1,1])for(const [at,z] of [[14,-4.5],[25.3,1.2]]){
+    const len=55,spread=3.5,geo=new T.BufferGeometry();
+    geo.setAttribute('position',new T.Float32BufferAttribute([side*at-spread,-2.2,z,side*at+spread,-2.2,z,side*at+spread,-1.86,z+len,side*at-spread,-1.86,z+len],3));
+    geo.setAttribute('uv',new T.Float32BufferAttribute([0,0,0,1,1,1,1,0],2));geo.setIndex([0,1,2,0,2,3]);group.add(new T.Mesh(geo,mat));
+  }
+  return group;
 }
 
-export function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(c:Cabin)=>void,onSeat:(s:Seat)=>void,onLoss:()=>void) {
+export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(c:Cabin)=>void,onSeat:(s:Seat)=>void,onLoss:()=>void,onPerspective:(pano:boolean)=>void=()=>{}) {
+  const textureLoader=new T.TextureLoader();
+  const root='/images/emirates-seat-experience/';
+  const [hull,cloudsWide,cloudsPhone,sky]=await Promise.all([
+    makeAirframe(),textureLoader.loadAsync(root+'cloud-deck-wide.webp'),textureLoader.loadAsync(root+'cloud-deck-portrait.webp'),textureLoader.loadAsync(root+'cabin-sky-360.webp'),
+  ]);
+  for(const t of [cloudsWide,cloudsPhone,sky])t.colorSpace=T.SRGBColorSpace;
+  sky.mapping=T.EquirectangularReflectionMapping;
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
-  renderer.setClearColor(0,0);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
-  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+  const stillRatio=Math.min(devicePixelRatio,1.65);
+  renderer.setClearColor(0,0);renderer.setPixelRatio(stillRatio);
+  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;
   const canvas=renderer.domElement;canvas.setAttribute('aria-label','Aircraft model. Choose Seat map for a keyboard-accessible list.');host.append(canvas);
-  const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.035,420);
-  const envMaker=new T.PMREMGenerator(renderer),room=new RoomEnvironment(),env=envMaker.fromScene(room,.05);
-  scene.environment=env.texture;scene.environmentIntensity=.41;room.dispose();envMaker.dispose();
-  scene.add(new T.HemisphereLight('#fff4d9','#8d7b70',1.05));
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.035,520);
+  scene.environment=sky;scene.environmentIntensity=.65;
+  const daylight=new T.HemisphereLight('#fff4d9','#716252',1.00);scene.add(daylight);
   const sun=new T.DirectionalLight('#fff3d9',2.05);sun.position.set(-28,36,-21);scene.add(sun);
   sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
   Object.assign(sun.shadow.camera,{left:-11,right:11,top:12,bottom:-12,near:.5,far:48});sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.normalBias=.025;sun.shadow.bias=-.00028;scene.add(sun.target);
   renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
   const fill=new T.DirectionalLight('#c0dbea',.54);fill.position.set(18,13,17);scene.add(fill);
-  const sky=makeSky();sky.visible=false;scene.add(sky);
-  const hull=makeAirframe();scene.add(hull.group);
+  scene.add(hull.group);
   const decks={upper:buildDeck('upper'),main:buildDeck('main')};scene.add(decks.upper.group,decks.main.group);
+  // Preserve the tapered profile at both ends of the cut while the roof travels.
+  const ceiling={value:-40}, exterior={value:1}, materials=new Set<T.Material>();
+  for(const deck of Object.values(decks))deck.group.traverse(obj=>{
+    if(!(obj instanceof T.Mesh))return;
+    const batch:T.Material[]=Array.isArray(obj.material)?obj.material:[obj.material];
+    for(const mat of batch){
+      if(materials.has(mat))continue;materials.add(mat);
+      const base=mat.onBeforeCompile;
+      mat.onBeforeCompile=(shader,gl)=>{
+        base.call(mat,shader,gl);shader.uniforms.uCabinCut=ceiling;shader.uniforms.uExterior=exterior;
+        shader.vertexShader='varying vec3 vCabin;\n'+shader.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+          vec4 cabinPosition=vec4(transformed,1.);
+          #ifdef USE_INSTANCING
+            cabinPosition=instanceMatrix*cabinPosition;
+          #endif
+          vCabin=(modelMatrix*cabinPosition).xyz;`);
+        shader.fragmentShader='varying vec3 vCabin;uniform float uCabinCut;uniform float uExterior;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
+          float width=3.38-.095*max(0.,vCabin.z-14.)-.062*max(0.,-21.-vCabin.z);
+          if(uExterior>.5 && (vCabin.z<-25.6 || vCabin.z>min(20.6,uCabinCut) || abs(vCabin.x)>width)) discard;`);
+      };
+    }
+  });
+  const cabinLight=new T.PointLight('#ffd4a3',0,7,2),windowLight=new T.PointLight('#c9e6ff',0,8,2);
+  scene.add(cabinLight,windowLight);
+  const trails=contrails();scene.add(trails);
+  // Cabin photographs and modeled seats use the same camera heading.
+  const panoUniforms={frame:{value:null as T.Texture|null},opacity:{value:0}};
+  const panorama=new T.Mesh(new T.SphereGeometry(8,42,26),new T.ShaderMaterial({
+    side:T.BackSide,transparent:true,depthTest:false,depthWrite:false,toneMapped:false,uniforms:panoUniforms,
+    vertexShader:`varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`uniform sampler2D frame;uniform float opacity;varying vec3 dir;
+      void main(){vec3 d=normalize(dir);vec2 uv=vec2(fract(.5+atan(d.x,-d.z)/6.2831853),.5+asin(clamp(d.y,-1.,1.))/3.14159265);
+      gl_FragColor=vec4(texture2D(frame,uv).rgb,opacity);
+      #include <colorspace_fragment>
+      }`,
+  }));
+  panorama.name='Illustrative left-window cabin panorama';panorama.renderOrder=9999;panorama.frustumCulled=false;panorama.visible=false;scene.add(panorama);
+  const photos=new Map<Cabin['id'],Promise<T.Texture>>();
+  let wanted=false,photoReady=false,currentPhoto:Cabin['id']|undefined,panoActive=false,photoTime=0,panoInstant=false;
+  function requestPhoto(c:Cabin){
+    if(!photos.has(c.id))photos.set(c.id,textureLoader.loadAsync(root+'panorama-'+c.id+'.webp').then(t=>{t.colorSpace=T.SRGBColorSpace;return t;}));
+    photos.get(c.id)!.then(t=>{
+      if(mode.kind!=='seat'||mode.seat.cabin.id!==c.id)return;
+      currentPhoto=c.id;panoUniforms.frame.value=t;photoReady=true;request();
+    }).catch(()=>{photos.delete(c.id);if(mode.kind==='seat'&&mode.seat.cabin.id===c.id){wanted=false;onPerspective(false);}});
+  }
   const hitTargets=new Map<Cabin['id'],{mesh:T.InstancedMesh;seats:Seat[]}>();
   const hitGeometry=new T.BoxGeometry(1,1,1), hitMaterial=new T.MeshBasicMaterial({visible:false});
   for(const c of cabins){
@@ -53,21 +106,28 @@ export function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(c:Cabi
     mesh.computeBoundingSphere();hitTargets.set(c.id,{mesh,seats:list});scene.add(mesh);
   }
   const ray=new T.Raycaster(), pointer=new T.Vector2(),look=v(0,0,0);
+  const overlay=document.createElement('canvas');overlay.className='cut-overlay';overlay.setAttribute('aria-hidden','true');markers.append(overlay);
+  const ink=overlay.getContext('2d')!;
+  let highlight:Cabin|undefined,hoverSeat:Seat|undefined;
+  const hoverPlace=(s?:Seat)=>{if(hoverSeat!==s){hoverSeat=s;request();}};
+  const footprints=new Map<Cabin,Path2D>();
+  const setHighlight=(c?:Cabin)=>{if(highlight!==c){highlight=c;request();}};
   const tips=cabins.map(c=>{
-    const b=document.createElement('button');b.className='marker';b.innerHTML='<i></i>';b.append(document.createTextNode(c.name));
-    b.setAttribute('aria-label','Explore '+c.name);b.addEventListener('click',()=>onCabin(c));b.hidden=true;markers.append(b);return {b,c};
+    const b=document.createElement('button');b.className='marker';b.append(c.name);
+    const fee=document.createElement('small');fee.textContent='AED '+c.fee+' · Explore';b.append(fee);
+    b.setAttribute('aria-label','Explore '+c.name);b.addEventListener('click',()=>onCabin(c));
+    b.onpointerenter=()=>setHighlight(c);b.onpointerleave=()=>setHighlight();b.onfocus=()=>setHighlight(c);b.onblur=()=>setHighlight();
+    b.hidden=true;markers.append(b);return {b,c};
   });
-  const seatTags=cabins.flatMap(c=>{
-    const list=seatsIn(c.id).filter(s=>s.available);
-    return [list[0],list[Math.floor(list.length*.49)],list[list.length-1]].map(s=>{
-      const b=document.createElement('button');b.className='marker seat-tag';b.textContent=s.id;b.hidden=true;
-      b.setAttribute('aria-label','View seat '+s.id+', '+s.position);b.onclick=()=>onSeat(s);markers.append(b);return {b,s};
-    });
-  });
+  const seatTags=cabins.flatMap(c=>seatsIn(c.id).filter(s=>s.available).map(s=>{
+    const b=document.createElement('button');b.className='marker seat-tag';b.textContent=s.id;b.hidden=true;
+    b.setAttribute('aria-label','View seat '+s.id+', '+s.position);b.onclick=()=>onSeat(s);b.onpointerenter=()=>hoverPlace(s);b.onpointerleave=()=>hoverPlace();b.onfocus=()=>hoverPlace(s);b.onblur=()=>hoverPlace();markers.append(b);return {b,s};
+  }));
   const hoverLabel=document.createElement('div');hoverLabel.className='marker seat-tip';hoverLabel.hidden=true;hoverLabel.style.pointerEvents='none';markers.append(hoverLabel);
   let mode:View={kind:'boarding',progress:0,deck:'upper'}, frame=0, width=1,height=1,shown=false,dead=false;
   let yaw=0,pitch=0,orbit=0,tilt=0,drag:{x:number;y:number;startYaw:number;startPitch:number}|null=null;
-  let tween:{from:Pose;to:Pose;start:number;duration:number;arc:number}|null=null;
+  let tween:{from:Pose;to:Pose;start:number;duration:number;arc:number;flySeat?:Seat;entering:boolean}|null=null;
+  let applied=false;
 
   function pose(view:View):Pose{
     function orbitEye(eye:T.Vector3,target:T.Vector3){
@@ -76,18 +136,23 @@ export function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(c:Cabi
       return eye.setFromSpherical(s).add(target);
     }
     if(view.kind==='boarding'){
-      const t=T.MathUtils.smoothstep(view.progress,.04,.97), fit=Math.max(1,1.29/camera.aspect);
-      const eye=v(93,18,-67).lerp(v(56,84,20),t).multiplyScalar(fit);
-      const target=v(0,.8,0);return {eye:orbitEye(eye,target),target,fov:T.MathUtils.lerp(43,40,t)};
+      const t=T.MathUtils.smoothstep(view.progress,.01,.96),portrait=width/height<.89;
+      const angle=38, tan=Math.tan(T.MathUtils.degToRad(angle/2));
+      const distance=portrait?T.MathUtils.lerp(155,92,t):72.8/(2*tan*camera.aspect*T.MathUtils.lerp(.62,.93,t));
+      const target=v(portrait?-1:T.MathUtils.lerp(-6.5,0,t),1.2,0);
+      const direction=portrait?v(.27,.83,.56).lerp(v(.16,.92,.43),t):v(.69,.72,-.085).lerp(v(.22,.975,.002),t);
+      return {eye:orbitEye(direction.normalize().multiplyScalar(Math.max(T.MathUtils.lerp(portrait?123:111,portrait?72:50,t),distance)).add(target),target),target,fov:angle};
     }
     if(view.kind==='cabin'){
-      const c=view.cabin,center=mid(c), y=floorY(c.deck);
-      const distance=Math.max(12.6,(c.pitch*(c.rows.length-1)+4)*1.47,10.6/camera.aspect);
-      const target=v(0,y+.30,center);
-      return {eye:orbitEye(v(.12,y+distance,center-distance*.22),target),target,fov:42};
+      const c=view.cabin,center=mid(c), y=floorY(c.deck),portrait=camera.aspect<.89;
+      const span=c.pitch*c.rows.length, tan=Math.tan(T.MathUtils.degToRad(21));
+      const distance=portrait?Math.max((span+2.0)/(2*tan),7.2/(2*tan*camera.aspect)):Math.max(8.4/(2*tan),(span+2.2)/(2*tan*camera.aspect));
+      const target=v(0,y+.57,center-.25);
+      const direction=portrait?v(.04,1,.16):v(.20,1,.012);
+      return {eye:orbitEye(direction.normalize().multiplyScalar(distance).add(target),target),target,fov:42};
     }
     const s=view.seat,eye=v(s.x,floorY(s.cabin.deck)+1.31,s.z-.10);
-    return {eye,target:eye.clone().add(v(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(6)),fov:78};
+    return {eye,target:eye.clone().add(v(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(6)),fov:80};
   }
   function applyPose(p:Pose){
     camera.position.copy(p.eye);look.copy(p.target);camera.lookAt(look);
@@ -100,63 +165,137 @@ export function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(c:Cabi
   }
   function draw(){
     frame=0;if(dead||!shown)return;
+    const movingRatio=Math.min(stillRatio,width<700?1.1:.89);
+    const ratio=tween?movingRatio:stillRatio;
+    if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
     if(tween){
       const raw=clamp((performance.now()-tween.start)/tween.duration,0,1);
       const t=raw<.5?4*raw*raw*raw:1-Math.pow(-2*raw+2,3)/2, {from,to,arc}=tween;
-      const eye=from.eye.clone().lerp(to.eye,t);eye.y+=Math.sin(Math.PI*t)*arc;
-      applyPose({eye,target:from.target.clone().lerp(to.target,t),fov:T.MathUtils.lerp(from.fov,to.fov,t)});
-      if(raw===1)tween=null;
+      let eye=from.eye.clone().lerp(to.eye,t),target=from.target.clone().lerp(to.target,t);
+      if(tween.flySeat){
+        const seat=tween.flySeat,entry=tween.entering,pass=entry?raw:1-raw;
+        const far=entry?from:to,near=entry?to:from;
+        // Approach over the aisle shoulder so the chosen chair is visible
+        // before the camera settles at passenger eye height.
+        const side=seat.x<0?1:-1,shoulder=v(seat.x+side*.55,floorY(seat.cabin.deck)+2.24,seat.z+.39);
+        const aim=v(seat.x,floorY(seat.cabin.deck)+.86,seat.z-.30);
+        const phase=pass<.54?T.MathUtils.smootherstep(pass,0,.54):T.MathUtils.smootherstep(pass,.54,1);
+        eye=pass<.54?far.eye.clone().lerp(shoulder,phase):shoulder.lerp(near.eye,phase);
+        target=pass<.54?far.target.clone().lerp(aim,phase):aim.lerp(near.target,phase);
+      }else eye.y+=Math.sin(Math.PI*t)*arc;
+      applyPose({eye,target,fov:T.MathUtils.lerp(from.fov,to.fov,t)});
+      if(raw===1){tween=null;if(renderer.getPixelRatio()!==stillRatio)renderer.setPixelRatio(stillRatio);}
     }
     const deck=mode.kind==='boarding'?mode.deck:mode.kind==='cabin'?mode.cabin.deck:mode.seat.cabin.deck;
-    const seated=mode.kind==='seat'&&camera.position.y<floorY(deck)+2.13;
-    decks[deck].interior.visible=seated;sky.visible=seated;
-    hull.group.visible=mode.kind==='boarding'||(Boolean(tween)&&camera.position.y>floorY(deck)+10);
+    const seated=(mode.kind==='seat'||tween?.flySeat?.cabin.deck===deck)&&camera.position.y<floorY(deck)+2.16;
+    const d=decks[deck];d.interior.visible=seated;for(const part of Object.values(d.sections))part.visible=!seated;hull.group.visible=!seated;
+    const clouds=width>=height?cloudsWide:cloudsPhone;
+    if(seated){scene.background=sky;scene.environmentIntensity=.41;}
+    else{
+      const aspect=width/height,source=clouds.image.width/clouds.image.height;
+      const t=mode.kind==='boarding'?mode.progress:1;
+      const scale=.97-t*.075,rx=Math.min(1,aspect/source)*scale,ry=Math.min(1,source/aspect)*scale;
+      clouds.repeat.set(rx,ry);clouds.offset.set((1-rx)*(.16+.69*t),(1-ry)*(.35+.42*t));
+      scene.background=clouds;scene.environmentIntensity=mode.kind==='cabin'?.43:.65;
+    }
+    daylight.intensity=seated?.67:mode.kind==='cabin'?.72:1.02;
+    sun.intensity=seated?1.12:mode.kind==='cabin'?2.45:2.05;
+    cabinLight.intensity=seated?11:0;windowLight.intensity=seated?16:0;
+    const now=performance.now(),elapsed=photoTime?Math.min(240,now-photoTime):16;photoTime=now;
+    const showPhoto=mode.kind==='seat'&&wanted&&photoReady&&currentPhoto===mode.seat.cabin.id&&(!tween||camera.position.y<floorY(deck)+1.40);
+    const opacity=panoUniforms.opacity,goal=showPhoto?1:0;
+    opacity.value=panoInstant?goal:T.MathUtils.clamp(opacity.value+Math.sign(goal-opacity.value)*Math.min(Math.abs(goal-opacity.value),elapsed/370),0,1);
+    panorama.visible=opacity.value>0;panorama.position.copy(camera.position);
+    if(opacity.value===1){d.interior.visible=false;d.group.visible=false;}
+    else if(mode.kind!=='boarding')d.group.visible=true;
+    if(showPhoto!==panoActive){panoActive=showPhoto;host.dataset.seatView=showPhoto?'panorama':'model';onPerspective(showPhoto);}
+    ink.clearRect(0,0,width,height);footprints.clear();
     for(const {b,c} of tips){
-      if(mode.kind!=='boarding'||mode.progress<.87||c.deck!==deck){b.hidden=true;continue;}
-      const point=positionAt(v(0,floorY(deck)+2.8,mid(c)+(c.id==='business'||c.id==='economy'?5:-2.0)));
-      b.hidden=!point.front;b.style.left=clamp(point.x,65,width-65)+'px';b.style.top=clamp(point.y+(c.id==='first'||c.id==='premium'?-28:24),32,height-32)+'px';
+      if(mode.kind!=='boarding'||mode.progress<.86||c.deck!==deck){b.hidden=true;continue;}
+      const forward=c.id==='first'||c.id==='premium', front=forward?-24:-8.6,back=forward?-9.4:19.8;
+      const corners=[[-3.29,front],[3.29,front],[3.29,back],[-3.29,back]].map(([x,z])=>positionAt(v(x,floorY(deck)+1.25,z)));
+      const path=new Path2D();corners.forEach((pt,i)=>i?path.lineTo(pt.x,pt.y):path.moveTo(pt.x,pt.y));path.closePath();footprints.set(c,path);
+      const point=positionAt(v(forward?-2.9:2.9,floorY(deck)+1.25,(front+back)/2));
+      const bx=clamp(point.x,76,width-76),by=clamp(point.y+(forward?-1:1)*clamp(height*.11,45,92),92,height-135);
+      b.hidden=!point.front;b.style.left=bx+'px';b.style.top=by+'px';
+      if(point.front){
+        ink.beginPath();ink.moveTo(point.x,point.y);ink.lineTo(bx,by);ink.strokeStyle='#fff3d5';ink.lineWidth=1.2;ink.stroke();
+        ink.beginPath();ink.arc(point.x,point.y,3.3,0,Math.PI*2);ink.fillStyle='#f9d79a';ink.fill();
+      }
+    }
+    const area=highlight&&footprints.get(highlight);
+    if(area){
+      const mask=new Path2D();mask.rect(0,0,width,height);mask.addPath(area);ink.fillStyle='rgba(13,23,33,.42)';ink.fill(mask,'evenodd');
+      ink.strokeStyle='#ffda93';ink.lineWidth=2;ink.stroke(area);
+    }
+    if(mode.kind==='cabin'&&hoverSeat?.available&&hoverSeat.cabin===mode.cabin&&!tween){
+      const s=hoverSeat,w=s.cabin.width*.63,front=s.cabin.pitch*.46,y=floorY(deck)+.81;
+      const corners=[[-w,-front],[w,-front],[w,.41],[-w,.41]].map(([x,z])=>positionAt(v(s.x+x,y,s.z+z)));
+      ink.beginPath();corners.forEach((pt,i)=>i?ink.lineTo(pt.x,pt.y):ink.moveTo(pt.x,pt.y));ink.closePath();
+      ink.fillStyle='rgba(241,187,91,.17)';ink.strokeStyle='#ffe3a4';ink.lineWidth=2;ink.fill();ink.stroke();
     }
     for(const {b,s} of seatTags){
       if(mode.kind!=='cabin'||mode.cabin!==s.cabin||tween){b.hidden=true;continue;}
       const p=positionAt(v(s.x,floorY(s.cabin.deck)+1.49,s.z-.03));
       b.hidden=!p.front;b.style.left=p.x+'px';b.style.top=p.y+'px';
     }
-    renderer.render(scene,camera);host.dataset.painted='true';if(tween)request();
+    renderer.render(scene,camera);host.dataset.painted='true';if(tween||opacity.value!==goal)request();
   }
   function request(){if(!frame&&shown&&!dead)frame=requestAnimationFrame(draw);}
   function setView(next:View,move=true){
-    const prev=mode;mode=next;
+    const prev=mode,same=(next.kind==='boarding'&&prev.kind==='boarding'&&next.deck===prev.deck&&Math.abs(next.progress-prev.progress)<.0001)||
+      (next.kind==='cabin'&&prev.kind==='cabin'&&next.cabin===prev.cabin)||(next.kind==='seat'&&prev.kind==='seat'&&next.seat===prev.seat);
+    if(applied&&same)return;applied=true;mode=next;panoInstant=!move;
+    if(next.kind==='seat'&&(prev.kind!=='seat'||prev.seat!==next.seat)){
+      wanted=next.seat.position==='Window'&&next.seat.letter==='A';photoReady=currentPhoto===next.seat.cabin.id;requestPhoto(next.seat.cabin);
+    }else if(next.kind!=='seat'){wanted=false;}
+
     if(prev.kind!==next.kind||(next.kind==='boarding'&&next.progress<.86)){orbit=0;tilt=0;}
     const deck=next.kind==='boarding'?next.deck:next.kind==='cabin'?next.cabin.deck:next.seat.cabin.deck;
     renderer.shadowMap.enabled=next.kind!=='boarding';
     if(next.kind!=='boarding'){
       const z=next.kind==='cabin'?mid(next.cabin):next.seat.z;
-      sun.target.position.set(0,floorY(deck),z);sun.position.copy(sun.target.position).add(v(-7.5,13,-6.5));
+      sun.target.position.set(0,floorY(deck),z);sun.position.copy(sun.target.position).add(v(-9.5,9,-6.5));
       renderer.shadowMap.needsUpdate=true;
     }else{sun.target.position.set(0,0,0);sun.position.set(-28,36,-21);}
     if(next.kind==='seat'&&(prev.kind!=='seat'||prev.seat.id!==next.seat.id)){
-      yaw=next.seat.position==='Window'?Math.sign(next.seat.x)*.38:0;pitch=-.045;
+      yaw=next.seat.position==='Window'?Math.sign(next.seat.x)*.51:0;pitch=-.105;
     }
     const p=pose(next);
     const changed=next.kind!==prev.kind||(next.kind==='cabin'&&prev.kind==='cabin'&&next.cabin!==prev.cabin)||
       (next.kind==='seat'&&prev.kind==='seat'&&prev.seat.id!==next.seat.id);
-    if(move&&changed&&shown){tween={from:{eye:camera.position.clone(),target:look.clone(),fov:camera.fov},to:p,start:performance.now(),duration:next.kind==='seat'?1450:1250,arc:next.kind==='seat'?1.24:2.0};}
+    if(move&&changed&&shown){tween={from:{eye:camera.position.clone(),target:look.clone(),fov:camera.fov},to:p,start:performance.now(),duration:next.kind==='seat'||prev.kind==='seat'?1740:1300,arc:2,
+      flySeat:next.kind==='seat'?next.seat:prev.kind==='seat'&&prev.seat.cabin.deck===deck?prev.seat:undefined,entering:next.kind==='seat'};}
     else{tween=null;applyPose(p);}
     decks.upper.group.visible=deck==='upper';decks.main.group.visible=deck==='main';
-    const d=decks[deck];d.context.visible=next.kind!=='cabin';d.structure.visible=next.kind!=='cabin';
+    const d=decks[deck], close=next.kind==='cabin'?next.cabin:next.kind==='seat'?next.seat.cabin:undefined;
     for(const c of cabins.filter(c=>c.deck===deck)){
-      d.cabinGroups[c.id]!.visible=next.kind!=='cabin'||next.cabin===c;
-      d.sections[c.id]!.visible=next.kind==='cabin'&&next.cabin===c;
+      d.cabinGroups[c.id]!.visible=c===close;
+      d.previews[c.id]!.visible=c!==close;
+      d.sections[c.id]!.visible=true;
     }
-    hull.open.value=next.kind==='boarding'?T.MathUtils.lerp(-37,38,T.MathUtils.smoothstep(next.progress,.20,.79)):38;
-    hull.rim.value=floorY(deck)+.27;hoverLabel.hidden=true;canvas.style.cursor='';canvas.tabIndex=next.kind==='seat'?0:-1;
+    highlight=undefined;hoverSeat=undefined;
+    hull.reveal(next.kind==='boarding'?next.progress:1,floorY(deck));
+    ceiling.value=hull.open.value;exterior.value=next.kind==='boarding'?1:0;
+    if(next.kind==='boarding'&&next.progress<=.225)decks[deck].group.visible=false;
+    trails.visible=next.kind==='boarding';trails.traverse(obj=>{if(obj instanceof T.Mesh)obj.material.opacity=next.kind==='boarding'?.33*(1-T.MathUtils.smoothstep(next.progress,.23,.80)):0;});
+    if(next.kind==='seat'){
+      const seat=next.seat,y=floorY(deck);
+      cabinLight.position.set(seat.x*.7,y+1.98,seat.z-.52);
+      windowLight.position.set((Math.sign(seat.x)||1)*3.02,y+1.40,seat.z-.56);
+    }
+    hoverLabel.hidden=true;canvas.style.cursor='';canvas.tabIndex=next.kind==='seat'?0:-1;
     canvas.setAttribute('aria-label',next.kind==='seat'?'View from seat '+next.seat.id+'. Drag or use the arrow keys to look around.':'3D aircraft model. The seat map also lists the seats.');request();
   }
   function resize(){
     width=Math.max(1,host.clientWidth);height=Math.max(1,host.clientHeight);camera.aspect=width/height;camera.updateProjectionMatrix();
-    renderer.setSize(width,height,false);tween=null;applyPose(pose(mode));request();
+    renderer.setSize(width,height,false);overlay.width=width;overlay.height=height;tween=null;applyPose(pose(mode));request();
   }
   const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
+  function region(e:PointerEvent){
+    const r=canvas.getBoundingClientRect();
+    for(const [c,path] of footprints){if(ink.isPointInPath(path,e.clientX-r.left,e.clientY-r.top))return c;}
+  }
   function pick(e:PointerEvent){
     if(mode.kind!=='cabin'||!shown)return;
     const rect=canvas.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2);
@@ -180,8 +319,9 @@ export function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(c:Cabi
       orbit=drag.startYaw+(drag.x-e.clientX)*.006;tilt=clamp(drag.startPitch+(drag.y-e.clientY)*.004,-.8,.85);
       hoverLabel.hidden=true;applyPose(pose(mode));request();return;
     }
+    if(mode.kind==='boarding'&&e.pointerType==='mouse'){const c=region(e);setHighlight(c);canvas.style.cursor=c?'pointer':'grab';return;}
     if(mode.kind!=='cabin'||e.pointerType!=='mouse')return;
-    const s=pick(e);hoverLabel.hidden=!s;
+    const s=pick(e);hoverPlace(s);hoverLabel.hidden=!s;
     canvas.style.cursor=s?(s.available?'pointer':'not-allowed'):'default';
     if(s){
       const rc=canvas.getBoundingClientRect();hoverLabel.style.left=clamp(e.clientX-rc.left,60,width-60)+'px';
@@ -191,9 +331,10 @@ export function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(c:Cabi
   canvas.addEventListener('pointerup',e=>{
     if(!drag||!e.isPrimary)return;
     const click=Math.hypot(drag.x-e.clientX,drag.y-e.clientY)<9;drag=null;
+    if(click&&mode.kind==='boarding'){const c=region(e);if(c)onCabin(c);}
     if(click&&mode.kind==='cabin'){const s=pick(e);if(s?.available)onSeat(s);}
   });
-  canvas.addEventListener('pointercancel',()=>{drag=null;});canvas.addEventListener('pointerleave',()=>{hoverLabel.hidden=true;if(mode.kind!=='seat')drag=null;});
+  canvas.addEventListener('pointercancel',()=>{drag=null;});canvas.addEventListener('pointerleave',()=>{setHighlight();hoverPlace();hoverLabel.hidden=true;if(mode.kind!=='seat')drag=null;});
   canvas.addEventListener('keydown',e=>{
     if(mode.kind!=='seat')return;
     const deltas:Record<string,[number,number]>={ArrowLeft:[-.24,0],ArrowRight:[.24,0],ArrowUp:[0,.16],ArrowDown:[0,-.16]};
@@ -201,7 +342,10 @@ export function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(c:Cabi
   });
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true;cancelAnimationFrame(frame);resizeObserver.disconnect();markers.replaceChildren();onLoss();});
   resize();setView(mode,false);
-  return {setView,show(value:boolean){shown=value;markers.hidden=!value;if(value)request();else hoverLabel.hidden=true;},
+  return {setView,
+    setPanorama(value:boolean,animate:boolean){if(mode.kind!=='seat')return;wanted=value;panoInstant=!animate;if(value)requestPhoto(mode.seat.cabin);request();},
+    snap(){tween=null;panoInstant=true;applyPose(pose(mode));request();},
+    show(value:boolean){shown=value;markers.hidden=!value;if(value)request();else hoverLabel.hidden=true;},
     look(direction:string){if(direction==='reset'){yaw=0;pitch=-.04;turn(0);}else turn(direction==='left'?-Math.PI/4:Math.PI/4);}};
 }
-export type World=ReturnType<typeof createWorld>;
+export type World=Awaited<ReturnType<typeof createWorld>>;

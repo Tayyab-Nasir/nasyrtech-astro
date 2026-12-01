@@ -15,7 +15,7 @@ export const projectArt = ['vora','forme','play','nasyrtech-stationery','orbit',
 export const serviceArt = ['brandkit','orbit','pulse','signal','animation','play','relay'];
 export const artworkAlt: Record<string,string> = {
   'emirates-cabin-plan':'The Cabin Atlas Business Class model shows four staggered columns, two aisles and a window along each side.',
-  'emirates-seat-view':'The cabin screen, suite partition and windows as seen from upper-deck Business Class seat 9A in the concept.',
+  'emirates-seat-view':'A Business Class cabin panorama shows the screen, walnut console and aircraft window while seat 9A is selected.',
   'nasyrtech-studio': 'NasyrTech circuit N and custom wordmark in royal blue and brushed metal in a conceptual studio interior',
   'nasyrtech-stationery': 'NasyrTech logo on royal-blue presentation folders, textured business cards, letterhead and a navy notebook',
   'nasyrtech-merch': 'NasyrTech branded navy T-shirt, royal-blue tote and cap, and a silver bottle with the circuit N logo',
