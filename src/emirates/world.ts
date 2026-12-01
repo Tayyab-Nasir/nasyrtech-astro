@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { makeAirframe } from './airframe';
 import { buildDeck } from './cabin-model';
-import { cabins, floorY, seatsIn, type Cabin, type Deck, type Seat } from './inventory';
+import { cabins, floorY, initialHeading, panoramaUrl, seatsIn, type Cabin, type Deck, type Seat } from './inventory';
 
 export type View = {kind:'boarding';progress:number;deck:Deck} | {kind:'cabin';cabin:Cabin} | {kind:'seat';seat:Seat};
 type Pose = {eye:T.Vector3;target:T.Vector3;fov:number};
@@ -29,6 +29,7 @@ function contrails(){
 }
 
 export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(c:Cabin)=>void,onSeat:(s:Seat)=>void,onLoss:()=>void,onPerspective:(pano:boolean)=>void=()=>{}) {
+  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
   const textureLoader=new T.TextureLoader();
   const root='/images/emirates-seat-experience/';
   const [hull,cloudsWide,cloudsPhone,sky]=await Promise.all([
@@ -36,7 +37,6 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   ]);
   for(const t of [cloudsWide,cloudsPhone,sky])t.colorSpace=T.SRGBColorSpace;
   sky.mapping=T.EquirectangularReflectionMapping;
-  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
   const stillRatio=Math.min(devicePixelRatio,1.65);
   renderer.setClearColor(0,0);renderer.setPixelRatio(stillRatio);
   renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;
@@ -88,15 +88,30 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       #include <colorspace_fragment>
       }`,
   }));
-  panorama.name='Illustrative left-window cabin panorama';panorama.renderOrder=9999;panorama.frustumCulled=false;panorama.visible=false;scene.add(panorama);
-  const photos=new Map<Cabin['id'],Promise<T.Texture>>();
-  let wanted=false,photoReady=false,currentPhoto:Cabin['id']|undefined,panoActive=false,photoTime=0,panoInstant=false;
-  function requestPhoto(c:Cabin){
-    if(!photos.has(c.id))photos.set(c.id,textureLoader.loadAsync(root+'panorama-'+c.id+'.webp').then(t=>{t.colorSpace=T.SRGBColorSpace;return t;}));
-    photos.get(c.id)!.then(t=>{
-      if(mode.kind!=='seat'||mode.seat.cabin.id!==c.id)return;
-      currentPhoto=c.id;panoUniforms.frame.value=t;photoReady=true;request();
-    }).catch(()=>{photos.delete(c.id);if(mode.kind==='seat'&&mode.seat.cabin.id===c.id){wanted=false;onPerspective(false);}});
+  panorama.name='Selected-seat panorama';panorama.renderOrder=9999;panorama.frustumCulled=false;panorama.visible=false;scene.add(panorama);
+  const photos=new Map<string,T.Texture>(),pendingPhotos=new Map<string,Promise<T.Texture>>();
+  let wanted=false,currentPhoto='',panoActive=false,photoTime=0,panoInstant=false;
+  let nextPhoto:{id:string;texture:T.Texture}|undefined;
+  function keepPhoto(id:string,texture:T.Texture){
+    photos.delete(id);photos.set(id,texture);
+    while(photos.size>3){
+      const oldest=Array.from(photos).find(([key,t])=>key!==id&&t!==panoUniforms.frame.value);
+      if(!oldest)break;
+      oldest[1].dispose();photos.delete(oldest[0]);
+    }
+  }
+  function requestPhoto(s:Seat){
+    function ready(t:T.Texture){
+      if(dead)return;
+      keepPhoto(s.id,t);
+      if(mode.kind==='seat'&&mode.seat.id===s.id){nextPhoto={id:s.id,texture:t};request();}
+    }
+    const cached=photos.get(s.id);if(cached){ready(cached);return;}
+    if(pendingPhotos.has(s.id))return;
+    const job=textureLoader.loadAsync(panoramaUrl(s));pendingPhotos.set(s.id,job);
+    job.then(t=>{t.colorSpace=T.SRGBColorSpace;if(dead)t.dispose();else ready(t);}).catch(()=>{
+      if(mode.kind==='seat'&&mode.seat.id===s.id){wanted=false;onPerspective(false);}
+    }).finally(()=>pendingPhotos.delete(s.id));
   }
   const hitTargets=new Map<Cabin['id'],{mesh:T.InstancedMesh;seats:Seat[]}>();
   const hitGeometry=new T.BoxGeometry(1,1,1), hitMaterial=new T.MeshBasicMaterial({visible:false});
@@ -109,7 +124,10 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   const overlay=document.createElement('canvas');overlay.className='cut-overlay';overlay.setAttribute('aria-hidden','true');markers.append(overlay);
   const ink=overlay.getContext('2d')!;
   let highlight:Cabin|undefined,hoverSeat:Seat|undefined;
-  const hoverPlace=(s?:Seat)=>{if(hoverSeat!==s){hoverSeat=s;request();}};
+  const hoverPlace=(s?:Seat)=>{
+    if(hoverSeat===s)return;hoverSeat=s;request();
+    if(s?.available)setTimeout(()=>{if(hoverSeat===s&&mode.kind==='cabin')requestPhoto(s);},140);
+  };
   const footprints=new Map<Cabin,Path2D>();
   const setHighlight=(c?:Cabin)=>{if(highlight!==c){highlight=c;request();}};
   const tips=cabins.map(c=>{
@@ -202,13 +220,18 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
     sun.intensity=seated?1.12:mode.kind==='cabin'?2.45:2.05;
     cabinLight.intensity=seated?11:0;windowLight.intensity=seated?16:0;
     const now=performance.now(),elapsed=photoTime?Math.min(240,now-photoTime):16;photoTime=now;
-    const showPhoto=mode.kind==='seat'&&wanted&&photoReady&&currentPhoto===mode.seat.cabin.id&&(!tween||camera.position.y<floorY(deck)+1.40);
-    const opacity=panoUniforms.opacity,goal=showPhoto?1:0;
+    const opacity=panoUniforms.opacity;
+    if(nextPhoto&&mode.kind==='seat'&&mode.seat.id===nextPhoto.id&&(panoInstant||opacity.value===0||currentPhoto===nextPhoto.id)){
+      currentPhoto=nextPhoto.id;panoUniforms.frame.value=nextPhoto.texture;nextPhoto=undefined;
+    }
+    const showPhoto=mode.kind==='seat'&&wanted&&currentPhoto===mode.seat.id&&(!tween||camera.position.y<floorY(deck)+1.40);
+    const goal=showPhoto?1:0;
     opacity.value=panoInstant?goal:T.MathUtils.clamp(opacity.value+Math.sign(goal-opacity.value)*Math.min(Math.abs(goal-opacity.value),elapsed/370),0,1);
     panorama.visible=opacity.value>0;panorama.position.copy(camera.position);
     if(opacity.value===1){d.interior.visible=false;d.group.visible=false;}
     else if(mode.kind!=='boarding')d.group.visible=true;
     if(showPhoto!==panoActive){panoActive=showPhoto;host.dataset.seatView=showPhoto?'panorama':'model';onPerspective(showPhoto);}
+    host.dataset.panoramaSeat=showPhoto?currentPhoto:'';
     ink.clearRect(0,0,width,height);footprints.clear();
     for(const {b,c} of tips){
       if(mode.kind!=='boarding'||mode.progress<.86||c.deck!==deck){b.hidden=true;continue;}
@@ -239,7 +262,7 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       const p=positionAt(v(s.x,floorY(s.cabin.deck)+1.49,s.z-.03));
       b.hidden=!p.front;b.style.left=p.x+'px';b.style.top=p.y+'px';
     }
-    renderer.render(scene,camera);host.dataset.painted='true';if(tween||opacity.value!==goal)request();
+    renderer.render(scene,camera);host.dataset.painted='true';if(tween||opacity.value!==goal||nextPhoto)request();
   }
   function request(){if(!frame&&shown&&!dead)frame=requestAnimationFrame(draw);}
   function setView(next:View,move=true){
@@ -247,8 +270,8 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       (next.kind==='cabin'&&prev.kind==='cabin'&&next.cabin===prev.cabin)||(next.kind==='seat'&&prev.kind==='seat'&&next.seat===prev.seat);
     if(applied&&same)return;applied=true;mode=next;panoInstant=!move;
     if(next.kind==='seat'&&(prev.kind!=='seat'||prev.seat!==next.seat)){
-      wanted=next.seat.position==='Window'&&next.seat.letter==='A';photoReady=currentPhoto===next.seat.cabin.id;requestPhoto(next.seat.cabin);
-    }else if(next.kind!=='seat'){wanted=false;}
+      wanted=true;nextPhoto=undefined;requestPhoto(next.seat);
+    }else if(next.kind!=='seat'){wanted=false;nextPhoto=undefined;}
 
     if(prev.kind!==next.kind||(next.kind==='boarding'&&next.progress<.86)){orbit=0;tilt=0;}
     const deck=next.kind==='boarding'?next.deck:next.kind==='cabin'?next.cabin.deck:next.seat.cabin.deck;
@@ -259,7 +282,7 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       renderer.shadowMap.needsUpdate=true;
     }else{sun.target.position.set(0,0,0);sun.position.set(-28,36,-21);}
     if(next.kind==='seat'&&(prev.kind!=='seat'||prev.seat.id!==next.seat.id)){
-      yaw=next.seat.position==='Window'?Math.sign(next.seat.x)*.51:0;pitch=-.105;
+      yaw=initialHeading(next.seat);pitch=-.105;
     }
     const p=pose(next);
     const changed=next.kind!==prev.kind||(next.kind==='cabin'&&prev.kind==='cabin'&&next.cabin!==prev.cabin)||
@@ -340,7 +363,7 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
     const deltas:Record<string,[number,number]>={ArrowLeft:[-.24,0],ArrowRight:[.24,0],ArrowUp:[0,.16],ArrowDown:[0,-.16]};
     const d=deltas[e.key];if(d){e.preventDefault();turn(...d);}
   });
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true;cancelAnimationFrame(frame);resizeObserver.disconnect();markers.replaceChildren();onLoss();});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true;for(const texture of photos.values())texture.dispose();photos.clear();cancelAnimationFrame(frame);resizeObserver.disconnect();markers.replaceChildren();onLoss();});
   resize();setView(mode,false);
   function warmCabinShaders(){
     if(dead||mode.kind!=='boarding')return;
@@ -352,7 +375,7 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   if('requestIdleCallback' in window)window.requestIdleCallback(warmCabinShaders,{timeout:1400});
   else setTimeout(warmCabinShaders,280);
   return {setView,
-    setPanorama(value:boolean,animate:boolean){if(mode.kind!=='seat')return;wanted=value;panoInstant=!animate;if(value)requestPhoto(mode.seat.cabin);request();},
+    setPanorama(value:boolean,animate:boolean){if(mode.kind!=='seat')return;wanted=value;panoInstant=!animate;if(value)requestPhoto(mode.seat);request();},
     snap(){tween=null;panoInstant=true;applyPose(pose(mode));request();},
     show(value:boolean){shown=value;markers.hidden=!value;if(value)request();else hoverLabel.hidden=true;},
     look(direction:string){if(direction==='reset'){yaw=0;pitch=-.04;turn(0);}else turn(direction==='left'?-Math.PI/4:Math.PI/4);}};

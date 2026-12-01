@@ -1,5 +1,6 @@
 import { byCabin, deckLabel, money, seatById, seatsIn, type Cabin, type Deck, type Seat } from './inventory';
 import type { View, World } from './world';
+import { createSeatPanorama } from './seat-panorama';
 import { boardingFilm } from './boarding-film';
 
 const el=<E extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as E;
@@ -16,7 +17,7 @@ let override=new URLSearchParams(location.search).get('motion') ?? read('motion'
 let full=override==='full'||(override!=='reduce'&&!media.matches),deck:Deck='upper',mapStyle:'model'|'plan'='model',world:World|undefined,loading=false,failed=false;
 let progress=0,confirmed=read('confirmed'),tick=0,scrollFrame=0,boardDestination=false;
 type Route={kind:'boarding'}|{kind:'cabin';cabin:Cabin}|{kind:'seat'|'review'|'pass';seat:Seat};
-let perspective=false,lastView:View|undefined;
+let perspective=false,lastView:View|undefined,basicView:ReturnType<typeof createSeatPanorama>|undefined;
 let route:Route={kind:'boarding'};
 
 function motionLabel(){
@@ -64,6 +65,11 @@ function updateWorld(move=false){
 function fallback(){
   failed=true;world=undefined;el('renderer').replaceChildren();stage.style.setProperty('--handover','1');el('markers').replaceChildren();
   const modelButton=buttons('[data-style=model]')[0];modelButton.disabled=true;modelButton.title='3D rendering is unavailable in this browser';
+  basicView=createSeatPanorama(el('renderer'),id=>{
+    if(route.kind==='boarding'||route.kind==='cabin'||route.seat.id!==id)return;
+    visible('seat-grid',false);visible('look-tools',true);visible('world-caption',true);perspectiveChanged(true);
+  });
+  buttons('[data-perspective]')[0].hidden=true;
   mapStyle='plan';drawDiagram();render(false);paint();
 }
 async function loadWorld(){
@@ -119,14 +125,15 @@ function perspectiveChanged(pano:boolean){
   perspective=pano;
   const b=buttons('[data-perspective]')[0];b.textContent=pano?'3D seat':'Cabin panorama';b.setAttribute('aria-pressed',String(pano));
   if(route.kind==='seat'||route.kind==='review'||route.kind==='pass'){
-    caption(pano?route.seat.cabin.name+' · Left-window panorama':'Seat '+route.seat.id+' · 360° model');
-    setText('seat-detail',pano?'Illustrative view from a left window in '+route.seat.cabin.name+'. Drag to look around.':route.seat.cabin.feature+'. Drag to look around from seat '+route.seat.id+'.');
+    caption(pano?'Seat '+route.seat.id+' · 360° panorama':'Seat '+route.seat.id+' · 360° model');
+    setText('seat-detail',pano?'Illustrative '+route.seat.position.toLowerCase()+' view in '+route.seat.cabin.name+'. Drag to look around.':route.seat.cabin.feature+'. Drag to look around from seat '+route.seat.id+'.');
   }
 }
 function render(focus:boolean){
   const c=route.kind==='cabin'?route.cabin:route.kind!=='boarding'?route.seat.cabin:undefined;
   const selected=route.kind!=='boarding'&&route.kind!=='cabin'?route.seat:undefined;
   const kind=route.kind==='boarding'?'overview':route.kind==='cabin'?'cabin':'seat';
+  if(failed&&!selected)basicView?.clear();
   if(c)setDeck(c.deck);
   visible('overview-panel',kind==='overview');visible('selection-panel',kind==='cabin');visible('seat-panel',kind==='seat');visible('seat-command',kind==='seat');
   const plan=kind==='cabin'&&mapStyle==='plan'||kind==='seat'&&failed;
@@ -154,6 +161,7 @@ function render(focus:boolean){
     if(focus&&!booking.open)(kind==='cabin'?el('cabin-name'):el('seat-panel').querySelector<HTMLElement>('h2'))?.focus({preventScroll:true});
     if(focus)setText('announcement',selected?'Seat '+selected.id+', '+selected.position+', '+money(selected.cabin.fee)+'.':c!.name+' seat selection.');
   }
+  if(failed&&selected)void basicView?.show(selected);
 }
 function paint(){
   tick=0;
@@ -209,7 +217,7 @@ buttons('[data-home]')[0].onclick=()=>{go('');document.querySelector<HTMLElement
 buttons('[data-perspective]')[0].onclick=()=>world?.setPanorama(!perspective,full);
 buttons('[data-book]')[0].onclick=()=>{if(route.kind!=='seat')return;confirmed=route.seat.id;write('confirmed',confirmed);go('#pass/'+confirmed);};
 buttons('[data-done]')[0].onclick=()=>dismiss(booking);
-buttons('[data-turn]').forEach(b=>b.onclick=()=>world?.look(b.dataset.turn!));
+buttons('[data-turn]').forEach(b=>b.onclick=()=>failed?basicView?.look(b.dataset.turn!):world?.look(b.dataset.turn!));
 buttons('[data-flight-open]')[0].onclick=()=>flightDetails.showModal();
 buttons('[data-review]')[0].onclick=()=>{if(route.kind==='seat')go('#review/'+route.seat.id);};
 buttons('[data-confirm]')[0].onclick=()=>{if(route.kind==='review'){confirmed=route.seat.id;write('confirmed',confirmed);go('#pass/'+confirmed);}};

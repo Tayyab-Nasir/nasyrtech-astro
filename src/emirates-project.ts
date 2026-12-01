@@ -19,7 +19,7 @@ export const emiratesProject: Omit<CompletedProject, 'status'> & {status:'concep
   brief: 'Help a passenger understand where a seat sits in the aircraft and what they would see from it before confirming their choice.',
   body: [
     'Cabin Atlas follows one illustrative flight from Dubai to London Heathrow. A passenger starts outside the A380, opens the aircraft in a cutaway view and chooses between four cabins on two decks.',
-    'Every selectable seat has a row, letter and position in a shared three-dimensional cabin. A passenger can enter the same seat from the overhead model or the keyboard-accessible seat map, turn toward the window or aisle and review the selection fee.',
+    'Each of the twenty selectable seats has an AI-generated, photorealistic 360° panorama and a position in the shared three-dimensional cabin. A passenger can enter the same seat from the overhead model or the keyboard-accessible seat map, turn toward the window or aisle and review the selection fee.',
     'NasyrTech created Cabin Atlas as an independent design study. Emirates has no affiliation with the project. The prototype uses a representative set of rows, illustrative cabin geometry and simulated fees. Its sample boarding pass has no travel validity.',
   ],
   challenge: 'A row and a letter locate a seat on paper. They say little about the view past a suite partition, the distance to a window or the position of the aisle.',

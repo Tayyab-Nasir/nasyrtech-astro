@@ -165,6 +165,8 @@ with sync_playwright() as pw:
     basic.get_by_role("button", name="Change seat").click()
     expect(basic.get_by_role("button", name="3D cabin", exact=True)).to_be_disabled()
     basic.locator("[data-seat='7A']").click()
+    expect(basic.locator("#renderer")).to_have_attribute("data-panorama-seat", "7A", timeout=45000)
+    basic.get_by_role("button", name="Look right").click()
     book(basic, "7A", "AED 240")
     basic.reload()
     expect(basic.get_by_role("heading", name="Seat confirmed.")).to_be_visible()

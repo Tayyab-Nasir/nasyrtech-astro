@@ -68,5 +68,20 @@ function buildRow(cabin: Cabin, row: number, index: number): Seat[] {
 export const seats = cabins.flatMap(cabin => cabin.rows.flatMap((row, index) => buildRow(cabin, row, index)));
 export const seatById = new Map(seats.map(seat => [seat.id, seat]));
 export const seatsIn = (id: CabinId) => seats.filter(seat => seat.cabin.id === id);
+const originalCabinViews = new Set(['1A', '7A', '35A', '54A']);
+export function panoramaUrl(seat: Seat) {
+  const file = originalCabinViews.has(seat.id) ? 'panorama-' + seat.cabin.id : 'pano-' + seat.id.toLowerCase();
+  return '/images/emirates-seat-experience/' + file + '.webp';
+}
+export function initialHeading(seat: Seat) {
+  // Start where the passenger can read the room: windows and side consoles
+  // from the outer seats, or the aisle and adjacent seats from an inside seat.
+  if (seat.position === 'Window') {
+    const angle = seat.cabin.id === 'business' ? .51 : .90;
+    return Math.sign(seat.x) * angle;
+  }
+  if (seat.position === 'Aisle') return ['B', 'C', 'F', 'G'].includes(seat.letter) ? .93 : -.93;
+  return -.72;
+}
 export const money = (value: number) => 'AED ' + value;
 export const flight = { number: 'EK 003', from: 'Dubai', to: 'London Heathrow', fromCode: 'DXB', toCode: 'LHR', depart: '14:00', arrive: '17:55', duration: '7h 55m' };
