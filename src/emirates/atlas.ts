@@ -195,7 +195,8 @@ function resetToCabins(){
 }
 history.scrollRestoration='manual';
 for(const link of document.querySelectorAll<HTMLElement>('[data-board]')){
-  link.addEventListener('pointerenter',()=>void loadWorld(),{once:true});link.addEventListener('focus',()=>void loadWorld(),{once:true});
+  const prepare=()=>{void loadWorld();if(full)film.prepare();};
+  link.addEventListener('pointerenter',prepare,{once:true});link.addEventListener('focus',prepare,{once:true});
   link.addEventListener('click',e=>{e.preventDefault();nav('#cabins');setDeck('upper');render(false);void loadWorld();board(true);});
 }
 buttons('[data-deck]').forEach(b=>b.onclick=()=>{const d=b.dataset.deck as Deck;nav(d==='upper'?'#cabins':'#cabins/main');setDeck(d);paint();});

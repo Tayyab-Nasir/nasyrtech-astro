@@ -342,6 +342,15 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   });
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true;cancelAnimationFrame(frame);resizeObserver.disconnect();markers.replaceChildren();onLoss();});
   resize();setView(mode,false);
+  function warmCabinShaders(){
+    if(dead||mode.kind!=='boarding')return;
+    // Compile the shadowed cabin shaders during the exterior scene so the
+    // first move through the roof does not wait on the graphics driver.
+    const shadows=renderer.shadowMap.enabled;renderer.shadowMap.enabled=true;
+    try{void renderer.compileAsync(scene,camera).catch(()=>{});}finally{renderer.shadowMap.enabled=shadows;}
+  }
+  if('requestIdleCallback' in window)window.requestIdleCallback(warmCabinShaders,{timeout:1400});
+  else setTimeout(warmCabinShaders,280);
   return {setView,
     setPanorama(value:boolean,animate:boolean){if(mode.kind!=='seat')return;wanted=value;panoInstant=!animate;if(value)requestPhoto(mode.seat.cabin);request();},
     snap(){tween=null;panoInstant=true;applyPose(pose(mode));request();},

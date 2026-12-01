@@ -25,7 +25,7 @@ export function boardingFilm(element: HTMLElement) {
   video.addEventListener('seeked',()=>{element.classList.add('painted');seek();});
   video.addEventListener('error',()=>element.classList.remove('painted'));
   phone.addEventListener('change',()=>{if(enabled)start();});
-  return { scrub(value:number,active:boolean){
+  return { prepare(){void start();}, scrub(value:number,active:boolean){
     progress=value;enabled=active;
     if(active){start();seek();}
   }};
