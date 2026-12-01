@@ -38,7 +38,7 @@ console.log("SEO output verified: one H1/canonical, 7 readable service sections,
 
 const routes = JSON.parse(await readFile("dist/client/route-manifest.json", "utf8"));
 const marketRoutes = routes.filter(route => route.kind === 'market');
-assert.equal(routes.length - marketRoutes.length, 139, "Keep the existing site and both Matchday Pass editorial pages.");
+assert.equal(routes.length - marketRoutes.length, 140, "Keep the existing pages and the Emirates Cabin Atlas concept study.");
 assert.equal(marketRoutes.length, 41);
 for (const slug of ['toronto', 'vancouver', 'new-york', 'sheridan', 'san-francisco', 'los-angeles', 'austin', 'washington-dc', 'chicago', 'boston', 'seattle', 'dallas', 'houston', 'denver', 'miami', 'dubai', 'london', 'sydney']) {
   assert(marketRoutes.some(route => route.path === `/service-areas/${slug}/`), `Missing city guide: ${slug}`);
@@ -62,6 +62,9 @@ const sportsGuide = pageHtml.get(sportsPath);
 const ticketingPath = '/resources/football-ticketing-website-design/';
 const matchdayCasePath = '/case-studies/matchday-pass/';
 const matchdayDemoPath = '/labs/matchday-pass/';
+const emiratesDemoPath = '/labs/emirates-seat-experience/';
+assert(pageHtml.get('/portfolio/').includes(`href="${emiratesDemoPath}"`), 'Portfolio must link to Cabin Atlas.');
+assert(pageHtml.get('/case-studies/emirates-seat-experience/')?.includes(`href="${emiratesDemoPath}"`), 'The concept study must open its demo.');
 assert(pageHtml.get('/portfolio/').includes(`href="${matchdayDemoPath}"`), 'Portfolio must link to the demo.');
 assert(pageHtml.get('/case-studies/').includes(`href="${matchdayCasePath}"`), 'Case-study directory must include Matchday Pass.');
 assert(pageHtml.get('/resources/').includes(`href="${ticketingPath}"`) && sportsGuide.includes(`href="${ticketingPath}"`), 'The ticketing guide must be linked.');
@@ -162,7 +165,7 @@ for (const route of routes) {
       checkedLinks++;
       continue;
     }
-    const target = url.pathname.startsWith(matchdayDemoPath)
+    const target = url.pathname.startsWith(matchdayDemoPath) || url.pathname === emiratesDemoPath
       ? await readDocument(`dist/client${url.pathname}index.html`)
       : pageHtml.get(url.pathname);
     assert(target, `${route.path}: missing destination ${url.pathname}`);
@@ -195,7 +198,7 @@ assert((await readFile("dist/client/404.html", "utf8")).includes('content="noind
 console.log(`Routes verified: ${routes.length} unique documents, ${checkedLinks} internal links, sitemap and 404.`);
 
 assert.equal(routes.filter(route=>route.kind==='specialty').length,12);
-assert.equal(routes.filter(route=>route.kind==='case').length,25);
+assert.equal(routes.filter(route=>route.kind==='case').length,26);
 for(const route of routes.filter(route=>['service','specialty','offering'].includes(route.kind))) {
   const document=pageHtml.get(route.path);
   assert(document.includes('application/ld+json'), `${route.path}: structured data`);
@@ -296,7 +299,7 @@ for(const file of ['videos/whatsapp-workflow-hd.mp4','videos/whatsapp-workflow-4
 for(const [route,document] of pageHtml) {
  for(const match of document.matchAll(/<(?:img|video)\b[^>]*(?:src|poster)="(\/[^"?]+)"/g)) await access(`dist/client${match[1]}`).catch(()=>assert.fail(`${route}: missing media ${match[1]}`));
 }
-console.log('Catalog verified: 81 linked offerings, 85 specific service pages, 25 case studies, priced packages, four captured walkthroughs, six embedded client films and seven service slides. Removed attribution, external watch links and portfolio closing reel do not ship.');
+console.log(`Catalog verified: 81 linked offerings, 85 specific service pages, ${routes.filter(route=>route.kind==='case').length} case studies, priced packages, four captured walkthroughs, six embedded client films and seven service slides. Removed attribution, external watch links and portfolio closing reel do not ship.`);
 const inboxDocument=await readFile('server/inbox-html.ts','utf8');
 assert(/<meta name="robots" content="noindex, nofollow">/.test(inboxDocument),'The private inbox must request exclusion from search.');
 await assert.rejects(access('dist/client/assistant-inbox/index.html'),{code:'ENOENT'},'The inbox shell must be served by the Worker so its security headers apply.');

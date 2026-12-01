@@ -1,0 +1,109 @@
+---
+import { ArrowRight, ArrowLeft, ArrowDown, ArrowUpRight, AirplaneTilt, AirplaneInFlight, MapTrifold, ArrowsOutCardinal, X, Check, Waves, Ticket, Printer } from '@phosphor-icons/react';
+import { cabins, deckLabel, flight } from '../../../emirates/inventory';
+import '../../../emirates/atlas.css';
+const base = '/labs/emirates-seat-experience/';
+const art = '/images/emirates-seat-experience/a380-dawn';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>Emirates Cabin Atlas — A380 seat booking concept by NasyrTech</title>
+  <meta name="description" content="Step inside an illustrated Emirates A380, explore four cabins in 3D, and choose a seat on a simulated flight from Dubai to London."/>
+  <meta name="robots" content="noindex,follow"/><meta name="theme-color" content="#f7f5ef"/>
+  <link rel="icon" href="/favicon.svg"/><link rel="canonical" href={'https://www.nasyrtech.com'+base}/>
+  <link rel="preload" as="font" href="/fonts/emirates/instrument-serif-regular.woff2" type="font/woff2" crossorigin/>
+  <link rel="preload" as="font" href="/fonts/emirates/instrument-serif-italic.woff2" type="font/woff2" crossorigin/>
+</head>
+<body>
+  <a href="#cabins" class="skip" data-board>Skip to cabin selection</a>
+  <header class="masthead">
+    <a class="identity" href={base} aria-label="Emirates Cabin Atlas home"><span class="maker-wing" aria-hidden="true"><i></i><i></i><i></i></span><span class="airline">Emirates</span><span class="mast-rule"></span><span class="atlas-name">Cabin Atlas</span></a>
+    <nav aria-label="Flight controls"><button class="header-link flight-link" data-flight-open><AirplaneInFlight size={19}/> Flight details</button><span class="nav-rule"></span><button class="header-link motion-control" data-motion-toggle aria-pressed="true"><Waves size={19}/><span data-motion-label>Motion on</span></button></nav>
+  </header>
+  <main>
+    <section id="journey" class="journey" aria-label="A380 seat booking experience">
+      <div class="pin" id="stage" data-mode="intro" data-progress="0">
+        <div class="visual-world" id="world" aria-label="Interactive aircraft and cabin model">
+          <div class="world-grid" aria-hidden="true"></div>
+          <div id="boarding-film" class="boarding-film" aria-hidden="true">
+            <picture><source media="(max-width:680px)" srcset="/images/emirates-seat-experience/boarding-phone.webp"/><img src="/images/emirates-seat-experience/boarding-wide.webp" alt="" width="940" height="744"/></picture>
+            <video muted playsinline preload="none"></video>
+          </div>
+          <div id="renderer"></div><div id="markers"></div>
+          <div id="seat-grid" class="seat-map-sheet" hidden></div>
+          <div id="world-caption" class="world-caption" hidden><span class="pulse-dot"></span><span></span></div>
+          <div id="look-tools" class="look-tools" hidden><button data-turn="left" aria-label="Look left">←</button><button data-turn="reset">Face forward</button><button data-turn="right" aria-label="Look right">→</button></div>
+        </div>
+        <div class="opening" id="opening">
+          <picture class="hero-art"><source media="(max-width: 680px)" srcset={art+'-portrait.webp'}/><img src={art+'-wide.webp'} width="1672" height="941" alt="An Emirates A380 above sunlit clouds" fetchpriority="high"/></picture>
+          <div class="hero-scrim"></div>
+          <div class="opening-copy">
+            <div class="eyebrow"><span class="rule"></span>A380 &nbsp;/&nbsp; Seat experience</div>
+            <h1>Choose your<br/><em>view.</em></h1>
+            <p>Step inside the Emirates A380. Explore both decks and see the cabin from your seat.</p>
+            <a class="primary" data-board href="#cabins">Board the A380 <ArrowRight size={21}/></a>
+          </div>
+          <div class="photo-caption" aria-hidden="true">Airbus A380–800 <span></span> In flight</div>
+          <div class="flight-strip">
+            <div class="flight-route"><div><small>From</small><b>DXB</b><span>Dubai</span></div><div class="route-line"><i></i><AirplaneTilt weight="fill" size={19}/><i></i></div><div><small>To</small><b>LHR</b><span>London Heathrow</span></div></div>
+            <div class="strip-data"><small>Flight</small><strong>{flight.number}</strong></div>
+            <div class="strip-data aircraft-type"><small>Aircraft</small><strong>Airbus A380–800</strong></div>
+            <a class="scroll-cue" data-board href="#cabins"><span><ArrowDown size={19}/></span> Scroll to board</a>
+          </div>
+        </div>
+        <div class="flight-beat" id="flight-beat" aria-hidden="true"><span class="eyebrow"><span class="rule"></span>Boarding the aircraft</span><b>Inside the <em>A380.</em></b></div>
+        <div class="console" id="console" hidden>
+          <div class="console-inner" id="overview-panel">
+            <div class="eyebrow"><span class="rule"></span>Aircraft overview</div>
+            <h2 tabindex="-1">Choose a <em>cabin.</em></h2>
+            <p>Explore a deck, then select a cabin to see its available seats.</p>
+            <div class="deck-switch" role="group" aria-label="Aircraft deck"><button data-deck="upper" aria-pressed="true">Upper deck</button><button data-deck="main" aria-pressed="false">Main deck</button></div>
+            <div class="cabin-list">{cabins.map(cabin=><button class="cabin-option" data-cabin={cabin.id} data-ondeck={cabin.deck} hidden={cabin.deck!=='upper'}><span class="cabin-index" style={'--swatch:'+cabin.color}></span><span><strong>{cabin.name}</strong><small>{cabin.layout} seating</small></span><ArrowUpRight size={20}/></button>)}</div>
+          </div>
+          <div class="console-inner" id="selection-panel" hidden>
+            <button class="crumb" data-back-cabins><ArrowLeft size={15}/> All cabins</button>
+            <div class="eyebrow"><span class="rule"></span><span id="deck-title"></span></div>
+            <h2 tabindex="-1" id="cabin-name"></h2>
+            <p id="cabin-desc"></p>
+            <div class="view-toggle" role="group" aria-label="Seat map style"><button data-style="model" aria-pressed="true"><ArrowsOutCardinal size={16}/>3D cabin</button><button data-style="plan" aria-pressed="false"><MapTrifold size={16}/>Seat map</button></div>
+            <div class="legend"><span><i></i>Available</span><span><i></i>Occupied</span></div>
+            <div class="cabin-facts"><div><small>Layout</small><b id="cabin-layout"></b></div><div><small>Selection fee</small><b id="cabin-fee"></b></div></div>
+          </div>
+          <div class="console-inner" id="seat-panel" hidden>
+            <button class="crumb" data-back-seats><ArrowLeft size={15}/> Other seats</button>
+            <div class="eyebrow"><span class="rule"></span><span id="seat-cabin"></span></div>
+            <h2 tabindex="-1" class="seat-heading">Seat <em id="seat-id"></em></h2>
+            <div class="seat-meta"><span id="seat-position"></span><span id="seat-deck"></span></div>
+            <p id="seat-detail"></p><div class="fee-row"><span>Seat selection fee</span><b id="seat-fee"></b></div>
+            <button class="primary" data-review>Review this seat <ArrowRight size={20}/></button>
+          </div>
+        </div>
+        <div class="journey-foot" id="journey-foot" hidden><span><AirplaneTilt size={17}/> DXB <span>—</span> LHR <i></i> EK 003</span><button data-home>Return to flight <ArrowUpRight size={15}/></button></div>
+      </div>
+    </section>
+    <noscript><section class="nojs"><h2>Explore the Emirates A380</h2><p>Enable JavaScript to open the cabin map and choose a demo seat.</p><ul>{cabins.map(c=><li>{c.name} · {deckLabel(c.deck)} · {c.layout}</li>)}</ul></section></noscript>
+  </main>
+  <footer class="credit"><a href="/portfolio/#emirates-seat-experience">A NasyrTech concept <ArrowUpRight size={14}/></a><span>Independent design study · Simulated flight &amp; seat fees</span></footer>
+  <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+  <dialog id="flight-dialog" class="paper-dialog" aria-labelledby="flight-heading"><div class="dialog-pad"><button class="close" data-dismiss aria-label="Close flight details"><X size={20}/></button>
+    <div class="eyebrow"><span class="rule"></span>Flight details</div><h2 id="flight-heading">Dubai to <em>London.</em></h2>
+    <div class="ticket-route"><div><b>DXB</b><span>Dubai International</span></div><AirplaneInFlight size={28}/><div><b>LHR</b><span>London Heathrow</span></div></div>
+    <dl class="ticket-data"><div><dt>Flight</dt><dd>{flight.number}</dd></div><div><dt>Aircraft</dt><dd>Airbus A380–800</dd></div><div><dt>Departure</dt><dd>{flight.depart} Dubai</dd></div><div><dt>Arrival</dt><dd>{flight.arrive} London</dd></div><div><dt>Flight time</dt><dd>{flight.duration}</dd></div><div><dt>Service</dt><dd>Non-stop</dd></div></dl>
+    <p class="fineprint">Independent concept by NasyrTech. The flight, seat availability, fees and cabin views are illustrative. Emirates has no affiliation with this experience.</p>
+    <a class="source-link" href="https://www.emirates.com/pk/english/experience/seating-charts/?aircraft=a388afjwy-upper-deck" target="_blank" rel="noopener noreferrer">Emirates’ official seating charts <ArrowUpRight size={15}/></a>
+  </div></dialog>
+  <dialog id="booking-dialog" class="paper-dialog booking-dialog" aria-labelledby="booking-heading"><div class="dialog-pad">
+    <button class="close" data-dismiss aria-label="Close booking summary"><X size={20}/></button>
+    <div class="eyebrow"><span class="rule"></span><span id="ticket-kicker">Seat review</span></div>
+    <h2 id="booking-heading">Your <em>selection.</em></h2>
+    <div class="pass-paper"><div class="pass-heading"><span>Emirates <i>Cabin Atlas</i></span><Ticket size={21}/></div>
+    <div class="ticket-route"><div><b>DXB</b><span>Dubai</span></div><AirplaneTilt weight="fill" size={23}/><div><b>LHR</b><span>London Heathrow</span></div></div>
+    <div class="pass-line"></div><dl class="ticket-data"><div><dt>Flight</dt><dd>EK 003</dd></div><div><dt>Cabin</dt><dd id="pass-cabin"></dd></div><div><dt>Seat</dt><dd id="pass-seat"></dd></div><div><dt>Position</dt><dd id="pass-position"></dd></div></dl>
+    <div class="pass-total"><span>Demo seat fee</span><b id="pass-fee"></b></div></div>
+    <p class="fineprint" id="pass-note">Confirming creates a sample boarding pass on this device. No payment is taken.</p>
+    <div class="ticket-actions"><button class="primary" data-confirm>Confirm demo seat <Check size={19}/></button><button class="primary" data-print hidden><Printer size={18}/> Print pass</button><button class="text-action" data-edit>Change seat</button></div>
+  </div></dialog>
+  <script>import '../../../emirates/atlas';</script>
+</body></html>

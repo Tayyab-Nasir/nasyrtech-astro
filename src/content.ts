@@ -67,7 +67,7 @@ export const projects: Project[] = [
 export const projectAttribution = (index:number) => projects[index].attribution || (projects[index].status==='in-house'?'In-house identity':'Original concept');
 export const projectOrder = () => projects.map((_,index)=>index).sort((a,b)=>
   Number(projects[b].status==='completed')-Number(projects[a].status==='completed') ||
-  Number(projects[b].slug==='matchday-pass')-Number(projects[a].slug==='matchday-pass'));
+  Number(Boolean(projects[b].demoPath))-Number(Boolean(projects[a].demoPath)));
 export const services = [
   {
     "id": "branding-design",

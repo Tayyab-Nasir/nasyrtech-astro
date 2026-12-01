@@ -15,7 +15,7 @@ ORIGIN = 'https://www.nasyrtech.com'
 # against the 92e3337 original build and its byte-matching live sitemap.
 PUBLIC_PATHS = Path(__file__).with_name('publication-2026-11-28.txt').read_text(encoding='ascii').splitlines()
 SPORTS_PATH = '/resources/sports-club-website-redesign/'
-MATCHDAY_PATHS = {'/case-studies/matchday-pass/', '/resources/football-ticketing-website-design/'}
+LAB_EDITORIAL_PATHS = {'/case-studies/matchday-pass/', '/resources/football-ticketing-website-design/', '/case-studies/emirates-seat-experience/'}
 
 
 class Document(HTMLParser):
@@ -64,8 +64,8 @@ class BuiltSite(unittest.TestCase):
         pages = json.loads(manifest.read_text(encoding='utf8'))
         paths = [p['path'] for p in pages]
         self.assertEqual(len(set(PUBLIC_PATHS)), 178)
-        self.assertEqual([p for p in paths if p not in MATCHDAY_PATHS], PUBLIC_PATHS)
-        self.assertEqual(set(paths) - set(PUBLIC_PATHS), MATCHDAY_PATHS)
+        self.assertEqual([p for p in paths if p not in LAB_EDITORIAL_PATHS], PUBLIC_PATHS)
+        self.assertEqual(set(paths) - set(PUBLIC_PATHS), LAB_EDITORIAL_PATHS)
         self.assertEqual(len(paths), len(set(paths)))
         self.assertNotIn('/404/', paths)
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
