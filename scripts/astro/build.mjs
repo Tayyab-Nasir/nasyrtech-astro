@@ -39,6 +39,12 @@ const versions=Object.fromEntries(['astro','@astrojs/react','react','react-dom',
 const receipt={scope:'loopback-only-production-build',host:'127.0.0.1',port:4871,assets:'../client',
   source,sourceSha256:await hashFile(resolve(root,source)),...artifact, buildId:sha(JSON.stringify(artifact)),
   sourceRevision:revision,sourceDirtyAtBuild:dirty,node:process.version,versions,bindings:reviewBindings};
+// Sites remote builds read their manifest and migrations from the finished dist directory.
+const hostingOutput = join(root, 'dist', '.openai');
+await mkdir(hostingOutput, {recursive:true});
+await cp(join(root, '.openai', 'hosting.json'), join(hostingOutput, 'hosting.json'));
+await rm(join(hostingOutput, 'drizzle'), {recursive:true,force:true});
+await cp(join(root, 'drizzle'), join(hostingOutput, 'drizzle'), {recursive:true});
 verifyReleaseSecrets(join(root,'dist'));
 await write('local-preview.json',receipt);
 console.log('Release preflight passed before the package was marked ready.');

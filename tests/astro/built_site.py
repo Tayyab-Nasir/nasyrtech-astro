@@ -298,6 +298,11 @@ class BuiltSite(unittest.TestCase):
         self.assertEqual(w['vars'],{'ASSISTANT_LEAD_CAPTURE_ENABLED':'true','ASSISTANT_CALENDAR_ENABLED':'false',
             'ASSISTANT_GMAIL_ENABLED':'false','ASSISTANT_ZOHO_ENABLED':'false','ASSISTANT_ZOHO_RELAY_ENABLED':'false'})
         self.assertEqual(set(w),{'name','main','compatibility_date','compatibility_flags','workers_dev','preview_urls','assets','d1_databases','vars','dev'})
+        hosting = CLIENT.parent / '.openai'
+        self.assertEqual((hosting/'hosting.json').read_bytes(), (ROOT/'.openai/hosting.json').read_bytes())
+        for source in (ROOT/'drizzle').rglob('*'):
+            if source.is_file():
+                self.assertEqual((hosting/source.relative_to(ROOT)).read_bytes(), source.read_bytes())
         original = sorted((ROOT/'drizzle').glob('*.sql'))
         packaged = sorted((SERVER/'drizzle').glob('*.sql'))
         self.assertGreater(len(original),0)
