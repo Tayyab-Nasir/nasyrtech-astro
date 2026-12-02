@@ -139,6 +139,7 @@ const base = "https://www.nasyrtech.com";
 let checkedLinks = 0;
 for (const route of routes) {
   const document = pageHtml.get(route.path);
+  assert.equal(document.includes('class="service-scroll-sequence'), route.path === '/', `${route.path}: service slider belongs on the homepage`);
   assert.equal((document.match(/<h1[\s>]/g) || []).length, 1, `${route.path}: one H1`);
   assert.equal((document.match(/rel="canonical"/g) || []).length, 1, `${route.path}: one canonical`);
   assert(document.includes(`href="${base}${route.path}"`), `${route.path}: correct canonical`);

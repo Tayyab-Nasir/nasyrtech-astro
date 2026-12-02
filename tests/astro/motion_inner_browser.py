@@ -61,7 +61,22 @@ def check(case, p, r):
     elif case=='portfolio':
         cards=p.locator('.portfolio-piece');n=cards.count();b=p.get_by_role('button',name='Games',exact=True);b.focus();p.keyboard.press('Enter');expect(b).to_have_attribute('aria-pressed','true');assert 0<cards.count()<n;r['selection']=[n,cards.count(),p.locator('.portfolio-filter-bar [role=status]').inner_text()];expect(p.locator('.portfolio-filter-bar [role=status]')).to_have_text(f'{cards.count()} projects');card=cards.first;card.focus();expect(card.locator('.pixel-reveal i')).to_have_count(96);card.hover(position={'x':15,'y':15});wait('()=>getComputedStyle(document.querySelector(".portfolio-media")).transform!=="none"');p.get_by_role('button',name='All work',exact=True).click();expect(cards).to_have_count(n)
     elif case=='gallery':
-        p.locator('.service-rail').nth(5).focus();p.keyboard.press('Enter');expect(p.locator('.service-scroll-sequence')).to_have_attribute('data-active-service','games-experiences');visible('#service-copy-games-experiences');p.fill('.catalog-search input','shopify');expect(p.locator('.catalog-result-count')).to_contain_text('service');wait('()=>document.querySelectorAll(".service-bento-link").length>0&&document.querySelectorAll(".service-bento-link").length<10');r['matchedServices']=p.locator('.service-bento-link').all_text_contents()
+        expect(p.locator('.service-scroll-sequence')).to_have_count(0)
+        directory=p.locator('#service-directory')
+        expect(directory.locator('[data-service-family]')).to_have_count(7)
+        websites=directory.get_by_role('button',name='Websites & e-commerce',exact=True)
+        websites.press('Enter')
+        expect(websites).to_have_attribute('aria-pressed','true')
+        expect(directory.locator('[data-service-family]')).to_have_count(1)
+        search=directory.get_by_role('searchbox',name='Find a service')
+        search.fill('shopify')
+        matches=directory.locator('.service-bento-link')
+        expect(directory.get_by_role('status')).to_have_text(re.compile(r'^[1-9] services?$'))
+        expect(matches.filter(has_text=re.compile('shopify',re.I)).first).to_be_visible()
+        r['matchedServices']=matches.all_text_contents()
+        search.fill('')
+        directory.get_by_role('button',name='All services',exact=True).click()
+        expect(directory.locator('[data-service-family]')).to_have_count(7)
     elif case=='service':
         opts=p.locator('.use-case-options button');title=opts.nth(1).inner_text();opts.nth(1).click();expect(p.locator('.use-case-detail h3')).to_have_text(title.strip());btn=p.locator('.method-steps button').nth(2);btn.focus();p.keyboard.press('Enter');expect(btn).to_have_attribute('aria-pressed','true');f=p.locator('.specific-faq button').nth(1);f.click();expect(f).to_have_attribute('aria-expanded','true');visible('#specific-answer-1');r['use']=title
     elif case=='offering':

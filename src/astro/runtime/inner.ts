@@ -46,7 +46,7 @@ export function installInner(): void {
   const kind = document.body.dataset.pageKind;
   const main = document.getElementById('main');
   if (!main || !kind || kind === 'home') return;
-  if (main.querySelector('.case-index-row,.case-service-links .directory-row,.next-case,.specialist-link,.location-postcard,.service-media-clip,.service-bento-art,.offering-directory-link,.inner-image-stage,.scroll-artwork,.market-work .project-parallax,.inner-hero-bottom .brand-logo')) {
+  if (main.querySelector('.case-index-row,.case-service-links .directory-row,.next-case,.specialist-link,.location-postcard,.service-bento-art,.offering-directory-link,.inner-image-stage,.scroll-artwork,.market-work .project-parallax,.inner-hero-bottom .brand-logo')) {
     void import('./inner-art').then(m => m.installArt(main));
   }
   if (kind === 'locations') {
@@ -66,9 +66,6 @@ export function installInner(): void {
   }
   if (kind === 'services' || kind === 'contact') {
     native(main,'#faq .faq-item button',() => import('./inner-standard-faq').then(m=>m.installStandardFaq(main)));
-  }
-  if (kind === 'services') {
-    native(main,'#services .service-rail,#services .service-sequence-mobile-controls button',() => import('./inner-gallery').then(m=>m.installServiceGallery(main)));
   }
   if (kind === 'services' || kind === 'offering') {
     native(main,'.catalog-family-filters button',() => import('./inner-directory').then(m=>m.installDirectory(main)));

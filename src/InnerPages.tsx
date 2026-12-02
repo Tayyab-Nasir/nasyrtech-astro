@@ -13,7 +13,6 @@ import { ExpandedPortfolio, ServiceExperience, SpecialtyPage, MotionFilm, Projec
 
 import { ProjectMedia, WorkflowConcept } from './ProjectMedia';
 import { ConceptIdentity } from './ConceptIdentity';
-import ServicesGallery from "./ServicesGallery";
 import AboutSection from "./AboutSection";
 import ProcessSection from "./ProcessSection";
 import FAQSection from "./FAQSection";
@@ -61,7 +60,6 @@ function ProjectInvitation({
 function ServicesPage({ ready }: { ready: boolean }) {
   return <>
     <PageHeading first="Big picture." second="Every little detail." body="Branding, development, marketing and AI. Seven connected disciplines, shaped around the things your business needs next." ready={ready}/>
-    <ServicesGallery heading={false}/>
     <OfferingDirectory/><p className="section service-locations-note">Working with NasyrTech from your city? <a className="location-inline" href="/service-areas/">Browse service areas</a> for local project examples and packages, or <a className="location-inline" href="/locations/">find a studio address</a>.</p><FAQSection/><ProjectInvitation/>
   </>;
 }

@@ -36,7 +36,7 @@ export function installArt(main: HTMLElement) {
 
   // Only static, inner-owned targets. Mounted PortfolioPiece, CapabilityPanel,
   // and atlas components own their own PixelReveal listeners; no island overlap.
-  const pixelTargets = '.case-index-row,.case-service-links .directory-row,.next-case,.specialist-link,.location-postcard,.market-work .pixel-target,.service-media-clip,.service-bento-art,.offering-directory-link';
+  const pixelTargets = '.case-index-row,.case-service-links .directory-row,.next-case,.specialist-link,.location-postcard,.market-work .pixel-target,.service-bento-art,.offering-directory-link';
   for (const target of main.querySelectorAll(pixelTargets)) {
     const effect=target.querySelector('.pixel-effect'), pixels=effect?.querySelector('.pixel-reveal');
     if (!effect || !pixels) continue;
