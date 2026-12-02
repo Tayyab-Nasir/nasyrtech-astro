@@ -14,8 +14,9 @@ export async function loadCabinFinishes(loader:T.TextureLoader) {
   }
   // The probe is a low-resolution, linear radiance reconstruction of the
   // window-lit Business cabin. It gives lacquer and metal interior reflections.
-  const [veneer, weave, panels, display, probe] = await Promise.all([
+  const [veneer, weave, panels, display, destination, probe] = await Promise.all([
     colourMap('walnut'), colourMap('carpet'), colourMap('sidewall'), colourMap('flight-display'),
+    colourMap('destination'),
     new HDRLoader().loadAsync(cabinArt + 'light.hdr').catch(() => null),
   ]);
   if (probe) probe.mapping = T.EquirectangularReflectionMapping;
@@ -37,7 +38,8 @@ export async function loadCabinFinishes(loader:T.TextureLoader) {
   // The orthographic flight chart uses the site's Natural Earth coastline
   // artwork, the great-circle course and the same EK 003 trip as the booking.
   const screen = new T.MeshBasicMaterial({map:display, color:display ? '#e3e8ee' : '#244452', toneMapped:false});
-  return {wood, carpet, lining, screen, probe};
+  const cityScreen = destination ? new T.MeshBasicMaterial({map:destination, color:'#eef3f7', toneMapped:false}) : screen;
+  return {wood, carpet, lining, screen, cityScreen, probe};
 }
 
 export type CabinFinishes = Awaited<ReturnType<typeof loadCabinFinishes>>;

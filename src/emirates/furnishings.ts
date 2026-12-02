@@ -283,6 +283,30 @@ function lampShade() {
   g.setIndex(ix);g.computeVertexNormals();return g;
 }
 
+// With the tray stowed, its broad molded back and the indented finger recess
+// face the passenger. A continuous surface keeps the highlight across them.
+function stowedTray() {
+  const front=new THREE.PlaneGeometry(1,1,30,16);
+  const positions=front.getAttribute('position');
+  const colors:number[]=[];
+  for(let i=0;i<positions.count;i++){
+    const x=positions.getX(i),y=positions.getY(i);
+    const round=.5*Math.min(1,Math.max(0,(.50-Math.abs(y))/.09))**.5;
+    const width=.92+.08*round;
+    const edge=Math.max(0,1-(Math.abs(x)*2)**10)*Math.max(0,1-(Math.abs(y)*2)**8);
+    const well=Math.exp(-((Math.abs(x)/.21)**4)-(((y-.29)/.093)**2));
+    positions.setXYZ(i,x*width,y-.021*Math.abs(2*x)**5,.04+edge*.58-well*.47);
+    const shade=.86+edge*.14-well*.16;
+    colors.push(shade,shade,shade);
+  }
+  front.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  front.computeVertexNormals();return front;
+}
+
+function vessel(profile:number[][]) {
+  return new THREE.LatheGeometry(profile.map(([radius,y])=>new THREE.Vector2(radius,y)),32);
+}
+
 const coachHead=coachHeadrest();
 const geometries = {
   cushion: loft([[-.48,.86,.88],[-.38,.98,.96],[-.08,1,1],[.30,.99,.99],[.45,.90,.94],[.48,.64,.76]],20),
@@ -292,6 +316,8 @@ const geometries = {
   armCarrier:loft([[-.49,.66,.64,.035],[-.30,.83,.75,.02],[.13,.94,.93],[.43,1,1],[.49,.91,.96]],20,3.0),
   wing: loft([[-.47,.60,.57],[-.35,.90,.88],[-.12,1,1],[.18,.92,.94],[.39,.75,.78],[.48,.44,.45]],12,2.8),
   shell: loft([[-.49,.68,.68],[-.41,.88,.88],[-.15,.97,.98],[.21,1,1],[.42,.96,.93],[.49,.83,.81]],18),
+  coachShell:loft([[-.49,.74,.61],[-.45,.86,.80],[-.30,.95,.91],[-.05,.98,.98],
+    [.18,1,1],[.33,.99,.98],[.42,.945,.90],[.47,.839,.74],[.49,.72,.59]],32,4.2),
   wrapped: new RoundedBoxGeometry(1,1,1,1,.10),
   hardware: new RoundedBoxGeometry(1,1,1,1,.075),
   box: new THREE.BoxGeometry(1,1,1),
@@ -299,6 +325,9 @@ const geometries = {
   screen:glassFace(),bezel:polishedPanel(.065,.11),table:polishedPanel(.15,.038).rotateX(-Math.PI/2),
   monument:polishedPanel(.056,.041),sideInset:polishedPanel(.050,.11).rotateY(-Math.PI/2),
   round: new THREE.CylinderGeometry(.5,.5,1,16),
+  trayFace:stowedTray(),
+  glassCup:vessel([[0,0],[.35,0],[.389,.035],[.486,.97],[.484,1],[.449,1],[.351,.09],[0,.09]]),
+  carafe:vessel([[0,0],[.36,0],[.458,.026],[.48,.09],[.49,.55],[.472,.62],[.32,.706],[.212,.786],[.201,.97],[.21,.99],[.21,1],[.169,1],[.167,.78],[.417,.595],[.425,.10],[0,.067]]),
   insert:backInsert(true),coachInsert:backInsert(false),belt:beltWebbing(),headBody:coachHead.body,cover:coachHead.cover,buckle:buckleFrame(),pocket:pocketFace(),lamp:lampShade(),
   pillow:lumbarPillow(),flowers:orchidArrangement(),
   vase:new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(.027,0),new THREE.Vector2(.036,.008),new THREE.Vector2(.042,.044),
@@ -380,14 +409,77 @@ function pocketWeave(){
   return new THREE.MeshStandardMaterial({map,alphaTest:.38,roughness:.92});
 }
 
+/** The real sockets and push-buttons share a single UV plane. At a passenger's
+ * viewing distance their engraved markings belong to the part's texture. */
+function serviceStrip() {
+  const canvas=document.createElement('canvas');canvas.width=704;canvas.height=104;
+  const c=canvas.getContext('2d')!;
+  const anodised=c.createLinearGradient(0,0,0,104);
+  anodised.addColorStop(0,'#838b89');anodised.addColorStop(.09,'#455051');anodised.addColorStop(.8,'#303c3e');anodised.addColorStop(1,'#536162');
+  c.fillStyle=anodised;c.fillRect(0,0,704,104);
+  for(let row=0;row<5;row++)for(let col=0;col<15;col++){
+    const x=23+col*8+(row%2)*4,y=34+row*8;
+    c.fillStyle='#788382';c.fillRect(x,y+1,3,4);c.fillStyle='#202e30';c.fillRect(x,y,3,3);
+  }
+  c.strokeStyle='#a6b1ac';c.lineWidth=2;
+  c.strokeRect(173,40,66,23);c.fillStyle='#142124';c.fillRect(176,43,60,17);
+  c.fillStyle='#a4aaa0';c.fillRect(182,51,46,5);
+  c.beginPath();c.arc(289,52,11,0,Math.PI*2);c.fillStyle='#111d21';c.fill();c.stroke();
+  c.textAlign='center';c.fillStyle='#cad0c7';c.font='12px Arial';
+  c.fillText('USB',206,84);c.fillText('AUDIO',289,84);
+  for(let i=0;i<3;i++){
+    const x=391+65*i;
+    c.fillStyle='#354143';c.strokeStyle='#7b8784';
+    c.beginPath();c.roundRect(x,23,48,54,10);c.fill();c.stroke();
+    c.strokeStyle='#d8ddce';c.lineWidth=2.7;c.beginPath();
+    if(i<2){c.moveTo(x+15,50);c.lineTo(x+33,50);if(i===1){c.moveTo(x+24,41);c.lineTo(x+24,59);}}
+    else {c.arc(x+24,51,9,-.92,Math.PI*1.31);c.moveTo(x+24,35);c.lineTo(x+24,49);}
+    c.stroke();
+  }
+  c.fillStyle='#bad2ab';c.beginPath();c.arc(646,48,4,0,Math.PI*2);c.fill();
+  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;
+  return new THREE.MeshStandardMaterial({map,roughness:.44,metalness:.25});
+}
+
+function perforatedMetal() {
+  const canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;
+  const c=canvas.getContext('2d')!;c.fillStyle='#b3aba0';c.fillRect(0,0,64,64);
+  for(let row=-1;row<=4;row++)for(let col=-1;col<=4;col++){
+    const x=col*16+8*(row&1),y=row*16;
+    c.beginPath();c.arc(x,y+1,3.3,0,Math.PI*2);c.fillStyle='#dfd6c3';c.fill();
+    c.beginPath();c.arc(x,y,3.1,0,Math.PI*2);c.fillStyle='#48453f';c.fill();
+  }
+  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;
+  map.wrapS=map.wrapT=THREE.RepeatWrapping;map.repeat.set(3,17);map.anisotropy=4;
+  return new THREE.MeshStandardMaterial({map,metalness:.51,roughness:.38});
+}
+
+function moldedGrain() {
+  // Fine, isotropic stipple like the tooling grain on a molded tray table.
+  const size=128,bytes=new Uint8Array(size*size);
+  let seed=76183;
+  for(let i=0;i<bytes.length;i++){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    bytes[i]=Math.round(100+(seed/4294967296)*55);
+  }
+  const grain=new THREE.DataTexture(bytes,size,size,THREE.RedFormat);
+  grain.wrapS=grain.wrapT=THREE.RepeatWrapping;grain.repeat.set(4,5);
+  grain.generateMipmaps=true;grain.minFilter=THREE.LinearMipmapLinearFilter;grain.magFilter=THREE.LinearFilter;
+  grain.needsUpdate=true;return grain;
+}
+
 function makeMaterials() {
   const standard = (roughness:number,metalness=0) => new THREE.MeshStandardMaterial({color:'white',roughness,metalness,vertexColors:true});
   return {
     ...upholstery,
     safety:printedFace('card'), controls:printedFace('controls'), net:pocketWeave(),
+    sockets:serviceStrip(), grille:perforatedMetal(),
+    drinkGlass:new THREE.MeshPhysicalMaterial({color:'#d6e6e8',transparent:true,opacity:.31,depthWrite:false,
+      metalness:.12,roughness:.10,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.7,side:THREE.DoubleSide}),
     petals:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.72,side:THREE.DoubleSide}),
     satin:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.23,metalness:.77,envMapIntensity:1.45}),
-    shell:new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.48,clearcoat:.17,clearcoatRoughness:.44}), rubber:standard(.90), metal:standard(.29,.72),
+    shell:new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.48,clearcoat:.17,clearcoatRoughness:.44,
+      bumpMap:moldedGrain(),bumpScale:.00094}), rubber:standard(.90), metal:standard(.29,.72),
     lamp:new THREE.MeshStandardMaterial({color:'#f8e2bb',emissive:'#ffd5a0',emissiveIntensity:.42,roughness:.84,side:THREE.DoubleSide}),
     pool:feather(true), shadow:feather(false), glass:displayGlass(),
   };
@@ -412,7 +504,7 @@ class Parts {
     for (const {geo,mat,matrices,colours} of this.batches.values()) {
       const mesh = new THREE.InstancedMesh(geo,mat,matrices.length);
       for (let i=0;i<matrices.length;i++) { mesh.setMatrixAt(i,matrices[i]); mesh.setColorAt(i,colour.set(colours[i])); }
-      mesh.castShadow=!(mat instanceof THREE.MeshBasicMaterial);
+      mesh.castShadow=!mat.transparent&&!(mat instanceof THREE.MeshBasicMaterial);
       mesh.receiveShadow=!mat.transparent;mesh.computeBoundingSphere();group.add(mesh);
     }
     return group;
@@ -473,7 +565,9 @@ function coachSeatback(put:Placement,m:Swatches,w:number,club:boolean,screen:THR
   const g=geometries, tilt=Y_AXIS_TILT;
   const body=club?'#cbbca6':'#adb3b1', insert=club?'#c2b29e':'#a4aba9';
   const rear=(y:number)=>.337+(y-.95)*Math.tan(tilt);
-  put(g.shell,m.shell,0,.940,.288,w*1.035,.865,.154,body,tilt);
+  // A tapered shoulder leaves the textile crown and its headrest cover
+  // visible above the molded back. The two surfaces meet at different depths.
+  put(g.coachShell,m.shell,0,.916,.282,w*1.025,.814,.160,body,tilt);
   // The passenger sees a separate anodised carrier, narrow glass bezel,
   // and inset service strip, with the ports set into the moulding.
   const sw=club?.377:.325,sh=sw*.563,centre=1.106;
@@ -481,16 +575,23 @@ function coachSeatback(put:Placement,m:Swatches,w:number,club:boolean,screen:THR
   put(g.bezel,m.rubber,0,centre,rear(centre)+.048,sw+.024,sh+.032,.023,'#242b2e',tilt);
   put(g.screen,screen,0,centre,rear(centre)+.062,sw,sh,1,'white',tilt);
   put(g.screen,m.glass,0,centre,rear(centre)+.063,sw,sh,1,'white',tilt);
-  put(g.hardware,m.shell,0,.961,rear(.961)+.028,sw*.85,.031,.030,'#515b5a',tilt);
-  for(const side of [-1,1])put(g.hardware,m.rubber,side*sw*.315,.961,rear(.961)+.046,.032,.008,.006,'#21282c',tilt);
-  put(g.hardware,m.metal,sw*.22,.961,rear(.961)+.048,.011,.006,.006,'#a8c5bf',tilt);
+  for(const side of [-1,1]){
+    put(g.bezel,m.rubber,side*sw*.37,1.257,rear(1.257)+.012,.062,.006,.005,club?'#83766a':'#6d787a',tilt);
+  }
+  const portsY=club?.946:.965;
+  put(g.bezel,m.metal,0,portsY,rear(portsY)+.031,sw*.94,.042,.024,'#667170',tilt);
+  put(g.screen,m.sockets,0,portsY,rear(portsY)+.045,sw*.92,.038,1,'white',tilt);
   // A shallow shadow joint follows the folding tray. Its two outboard pivot
   // bosses and recessed central latch stay visible down an entire row.
   put(g.wrapped,m.rubber,0,.829,rear(.829)+.012,w*.866,.218,.052,'#575f5d',tilt);
-  put(g.wrapped,m.shell,0,.829,rear(.829)+.034,w*.827,.193,.035,insert,tilt);
-  put(g.hardware,m.rubber,0,.914,rear(.914)+.055,.069,.021,.009,'#595c56',tilt);
-  put(g.hardware,m.metal,0,.916,rear(.916)+.061,.049,.011,.007,'#aaa69b',tilt);
-  for(const side of [-1,1])put(g.hardware,m.metal,side*w*.348,.742,rear(.742)+.044,.033,.018,.024,'#7e8987');
+  put(g.bezel,m.shell,0,.829,rear(.829)+.033,w*.844,.205,.028,insert,tilt);
+  put(g.trayFace,m.shell,0,.829,rear(.829)+.050,w*.854,.205,.024,insert,tilt);
+  put(g.round,m.satin,0,.898,rear(.898)+.072,.035,.010,.035,'#808788',Math.PI/2+tilt);
+  put(g.bezel,m.shell,-.012,.898,rear(.898)+.080,.070,.016,.011,'#505651',tilt,0,.19);
+  for(const side of [-1,1]){
+    put(g.hardware,m.metal,side*w*.369,.731,rear(.731)+.034,.017,.087,.022,'#7d8581',tilt);
+    put(g.round,m.satin,side*w*.369,.755,rear(.755)+.052,.025,.010,.025,'#a9a69d',Math.PI/2+tilt);
+  }
   put(g.pocket,m.cloth,0,.586,rear(.586)+.012,w*.80,.167,.054,club?'#76675c':'#40505b');
   put(g.plane,m.safety,-w*.060,.611,rear(.611)+.051,w*.48,.194,1,'white',-.052,0,-.05);
   put(g.pocket,m.net,0,.580,rear(.580)+.053,w*.79,.169,.035,club?'#615850':'#344650');
@@ -550,6 +651,19 @@ function suite(put:Placement,m:Swatches,s:Seat,w:number,screen:THREE.Material,wo
   tableLamp(put,m,desk,lampZ,tableY+.017,first);
   put(g.round,m.metal,desk,tableY+.021,-.069,.081,.009,.081,metal);
   put(g.round,m.rubber,desk,tableY+.026,-.069,.065,.004,.065,'#63554b');
+  // A low tumbler sits in the coaster. The rolled glass lip, recessed water
+  // surface and thick base catch the window highlights from distinct angles.
+  const glassY=tableY+.028;
+  put(g.glassCup,m.drinkGlass,desk,glassY,-.069,.067,.100,.067);
+  put(g.round,m.drinkGlass,desk,glassY+.055,-.069,.055,.002,.055);
+  put(g.round,m.satin,desk,glassY+.004,-.069,.046,.002,.046,'#a1a49b');
+  if(first){
+    const carafeZ=-.641;
+    put(g.table,m.leather,desk,tableY+.019,carafeZ,.118,.004,.142,'#8e7662');
+    put(g.carafe,m.drinkGlass,desk,tableY+.022,carafeZ,.096,.218,.096);
+    put(g.round,m.drinkGlass,desk,tableY+.152,carafeZ,.079,.002,.079);
+    put(g.round,m.satin,desk,tableY+.245,carafeZ,.043,.022,.043,'#b9aa92');
+  }
   // Flush glass hand control on the side console, with a separate metal rim.
   put(g.hardware,m.metal,desk,tableY+.021,.230,.126,.009,.185,metal);
   put(g.hardware,m.rubber,desk,tableY+.027,.230,.112,.006,.164,'#353836');
@@ -569,10 +683,18 @@ function suite(put:Placement,m:Swatches,s:Seat,w:number,screen:THREE.Material,wo
     for(const y of [.45,.609]) put(g.hardware,m.rubber,wallX,y,front+.098,panelW-.129,.007,.006,'#9b8269');
   }
   const sw=first ? .73 : .414, sh=sw*.563;
-  put(g.bezel,m.rubber,monitorX,monitorY,front+.097,sw+.053,sh+.052,.044,'#343333');
+  put(g.bezel,m.satin,monitorX,monitorY-.002,front+.091,sw+.068,sh+.074,.045,metal);
+  put(g.bezel,m.rubber,monitorX,monitorY,front+.101,sw+.053,sh+.052,.036,'#343333');
   put(g.screen,screen,monitorX,monitorY+.002,front+.122,sw,sh,1);
   put(g.screen,m.glass,monitorX,monitorY+.002,front+.123,sw,sh,1);
-  put(g.hardware,m.metal,monitorX+sw*.42,monitorY-sh*.5-.010,front+.124,.021,.006,.007,'#b1a48a');
+  const socketY=monitorY-sh*.5-.056;
+  put(g.bezel,m.metal,monitorX,socketY,front+.088,first?.375:.280,.050,.028,metal);
+  put(g.screen,m.sockets,monitorX,socketY,front+.104,first?.359:.267,.039,1);
+  for(const side of [-1,1]){
+    const speakerX=monitorX+side*(sw*.5+(first?.084:.054)), speakerW=first?.060:.033;
+    put(g.bezel,m.metal,speakerX,monitorY,front+.085,speakerW+.012,sh*.88,.021,metal);
+    put(g.screen,m.grille,speakerX,monitorY,front+.098,speakerW,sh*.84,1,first?'#d8c39d':'#bbb9b1');
+  }
   const ottomanZ=front+(first?.34:.235), ottomanW=first?w*.67:w*.68, ottomanD=first?.45:.35;
   put(g.shell,m.shell,monitorX,.172,ottomanZ,ottomanW,.299,ottomanD,first?'#6d5443':'#504c44');
   put(g.cushion,m.leather,monitorX,.350,ottomanZ,ottomanW+.015,.097,ottomanD+.015,first?'#a99783':'#948a78');
@@ -582,7 +704,7 @@ function suite(put:Placement,m:Swatches,s:Seat,w:number,screen:THREE.Material,wo
   }
 }
 
-export function seatModels(cabin:Cabin,places:Seat[],screen:THREE.Material,wood:THREE.Material):THREE.Group {
+export function seatModels(cabin:Cabin,places:Seat[],screen:THREE.Material,cityScreen:THREE.Material,wood:THREE.Material):THREE.Group {
   const m=materials??=makeMaterials(), parts=new Parts();
   const g=geometries, near=cabin.z-cabin.pitch*1.6, far=cabin.z+(cabin.rows.length+.6)*cabin.pitch;
   for (const seat of places) {
@@ -602,8 +724,10 @@ export function seatModels(cabin:Cabin,places:Seat[],screen:THREE.Material,wood:
       parts.put(geo,mat,seat.x+x,y,seat.z+z,w,h,d,col,rx,ry,rz);
     };
     chair(put,m,seat,cabin.width);
-    if(cabin.id==='first'||cabin.id==='business') suite(put,m,seat,cabin.width,screen,wood);
-    else coachSeatback(put,m,cabin.width,cabin.id==='premium',screen);
+    const destination=(seat.row+seat.letter.charCodeAt(0))%3===0;
+    const program=destination?cityScreen:screen;
+    if(cabin.id==='first'||cabin.id==='business') suite(put,m,seat,cabin.width,program,wood);
+    else coachSeatback(put,m,cabin.width,cabin.id==='premium',program);
   }
   return parts.finish();
 }

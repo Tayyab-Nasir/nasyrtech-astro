@@ -46,6 +46,7 @@ def stage(page, mode):
 
 def book(page, code, fee):
     if code in ("1A", "35A"):
+        page.get_by_role("button", name=f"Seat details for {code}", exact=True).click()
         page.get_by_role("button", name="Review seat details").click()
         expect(page.locator("#pass-seat")).to_have_text(code)
         expect(page.locator("#pass-fee")).to_have_text(fee)
@@ -99,7 +100,8 @@ with sync_playwright() as pw:
         if fraction == .57:
             capture(page, "boarding-cutaway")
     page.evaluate("(y)=>scrollTo(0,y)", target)
-    stage(page, "overview")
+    # On the software renderer the first live cutaway compiles on this scroll.
+    expect(page.locator("#stage")).to_have_attribute("data-mode", "overview", timeout=45000)
     expect(page.locator("#renderer")).to_have_attribute("data-painted", "true", timeout=90000)
     capture(page, "upper-deck")
     cases = [("upper", "first", "1A", "1F", "AED 450"), ("upper", "business", "7A", "7F", "AED 240"),
@@ -121,6 +123,8 @@ with sync_playwright() as pw:
         else:
             tag.click()
         expect(page.locator("#seat-id")).to_have_text(code)
+        expect(page.locator("#renderer")).to_have_attribute("data-seat-view", "model", timeout=90000)
+        expect(page.locator("#seat-details-toggle")).to_have_attribute("aria-expanded", "false")
         page.get_by_role("button", name="Other seats").click()
         page.get_by_role("button", name="Seat map", exact=True).click()
         expect(page.locator(f"[data-seat='{taken}']")).to_be_disabled()
@@ -128,9 +132,9 @@ with sync_playwright() as pw:
         page.keyboard.press("Enter")
         stage(page, "seat")
         expect(page.locator("#seat-id")).to_have_text(code)
+        expect(page.locator("#renderer")).to_have_attribute("data-seat-view", "model", timeout=90000)
         if cabin == "business":
-            expect(page.locator("#renderer")).to_have_attribute("data-seat-view", "panorama", timeout=45000)
-            page.wait_for_timeout(450)
+            page.wait_for_timeout(1900)
             capture(page, "seat-eye")
             expect(page.locator("[data-turn]")).to_have_count(0)
             expect(page.get_by_role("button", name="Face forward")).to_have_count(0)
@@ -140,9 +144,9 @@ with sync_playwright() as pw:
             page.wait_for_timeout(400)
             capture(page, "window-view")
             page.keyboard.press("ArrowRight")
-            page.locator("[data-perspective]").click()
-            expect(page.locator("#renderer")).to_have_attribute("data-seat-view", "model")
-            capture(page, "business-seat-model")
+            page.get_by_role("button", name="Cabin panorama", exact=True).click()
+            expect(page.locator("#renderer")).to_have_attribute("data-panorama-seat", code, timeout=45000)
+            capture(page, "business-panorama")
         book(page, code, fee)
         if cabin == "economy":
             capture(page, "demo-pass")
@@ -173,16 +177,19 @@ with sync_playwright() as pw:
     check_width(phone)
     capture(phone, "phone-cabin-map")
     phone.locator("[data-seat='54A']").tap()
-    expect(phone.locator("#renderer")).to_have_attribute("data-seat-view", "panorama", timeout=45000)
-    phone.wait_for_timeout(450)
+    expect(phone.locator("#renderer")).to_have_attribute("data-seat-view", "model", timeout=90000)
+    expect(phone.locator("#seat-details-toggle")).to_have_attribute("aria-expanded", "false")
+    phone.wait_for_timeout(1900)
     capture(phone, "phone-seat-eye")
     # Exercise an actual touchscreen swipe in the open cabin.
     region = {"x": 135, "y": 270, "width": 90, "height": 70}
     before = phone.screenshot(clip=region)
     device = context.new_cdp_session(phone)
-    for event, points in (("touchStart", [{"x": 150, "y": 300}]),
-                          ("touchMove", [{"x": 230, "y": 300}]), ("touchEnd", [])):
-        device.send("Input.dispatchTouchEvent", {"type": event, "touchPoints": points})
+    device.send("Input.dispatchTouchEvent", {"type":"touchStart", "touchPoints":[{"x":150, "y":300}]})
+    for x in range(160, 231, 10):
+        device.send("Input.dispatchTouchEvent", {"type":"touchMove", "touchPoints":[{"x":x, "y":300}]})
+        phone.wait_for_timeout(25)
+    device.send("Input.dispatchTouchEvent", {"type":"touchEnd", "touchPoints":[]})
     device.detach()
     phone.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
     assert phone.screenshot(clip=region) != before, "Swiping should turn the seat view"
@@ -205,6 +212,11 @@ with sync_playwright() as pw:
     basic.reload()
     expect(basic.get_by_role("heading", name="Seat confirmed.")).to_be_visible()
     basic.keyboard.press("Escape")
+    for route in ("#seat/7A", "#seat/7A/model", "#seat/7A/panorama"):
+        basic.goto(demo + route)
+        expect(basic.locator("#renderer")).to_have_attribute("data-panorama-seat", "7A", timeout=45000)
+        expect(basic.get_by_role("button", name="View boarding pass")).to_be_visible()
+        expect(basic.locator("[data-perspective]")).to_be_hidden()
     basic.goto(demo + "#seat/7F")
     stage(basic, "intro")
     basic.set_viewport_size({"width": 320, "height": 640})

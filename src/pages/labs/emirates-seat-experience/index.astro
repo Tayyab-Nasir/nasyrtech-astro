@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowLeft, ArrowDown, ArrowUpRight, AirplaneTilt, AirplaneInFlight, MapTrifold, ArrowsOutCardinal, X, Check, Waves, Ticket, Printer } from '@phosphor-icons/react';
+import { ArrowRight, ArrowLeft, ArrowDown, ArrowUpRight, AirplaneTilt, AirplaneInFlight, MapTrifold, ArrowsOutCardinal, CaretUp, X, Check, Waves, Ticket, Printer } from '@phosphor-icons/react';
 import { BrandLogo } from '../../../BrandLogo';
 import { cabins, deckLabel, flight } from '../../../emirates/inventory';
 import { portraitFilmMedia } from '../../../emirates/boarding-framing';
@@ -35,7 +35,7 @@ const base = '/labs/emirates-seat-experience/';
           <div id="renderer"></div><div id="markers"></div>
           <div id="seat-grid" class="seat-map-sheet" hidden></div>
           <div id="world-caption" class="world-caption" hidden><span class="pulse-dot"></span><span></span></div>
-          <button id="seat-view-switch" class="view-switch" data-perspective aria-pressed="false" hidden>Cabin panorama</button>
+          <button id="seat-view-switch" class="view-switch" data-perspective hidden>Cabin panorama</button>
         </div>
         <div class="opening" id="opening">
           <div class="opening-copy">
@@ -75,7 +75,13 @@ const base = '/labs/emirates-seat-experience/';
             <button class="seat-review-link" data-review>Review seat details</button><details class="change-cabin"><summary>Try another cabin</summary>{cabins.map(c=><button data-try={c.id}>{c.name}<ArrowUpRight size={14}/></button>)}</details>
           </div>
         </div>
-        <div id="seat-command" class="seat-command" hidden><span class="dock-selection"><strong id="dock-seat"></strong><small id="dock-fee"></small></span><button class="crumb" data-back-seats><ArrowLeft size={15}/> Other seats</button><button class="primary" data-book><span id="book-caption">Get this seat</span> <ArrowRight size={18}/></button></div>
+        <div id="seat-command" class="seat-command" hidden>
+          <button id="seat-details-toggle" class="dock-selection" aria-controls="seat-panel" aria-expanded="false">
+            <strong id="dock-seat"></strong><small><span id="dock-fee"></span> · Details</small><CaretUp size={13} aria-hidden="true"/>
+          </button>
+          <button class="crumb" data-back-seats><ArrowLeft size={15}/> Other seats</button>
+          <button class="primary" data-book><span id="book-caption">Get this seat</span> <ArrowRight size={18}/></button>
+        </div>
         <div class="journey-foot" id="journey-foot" hidden><button data-home><ArrowLeft size={14}/> Flight overview</button></div>
       </div>
     </section>

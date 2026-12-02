@@ -12,14 +12,14 @@ export const emiratesProject: Omit<CompletedProject, 'status'> & {status:'concep
   demoPath: '/labs/emirates-seat-experience/',
   gallery: [
     {art:'emirates-cabin-plan',title:'Inside Business Class',copy:'A cutaway of six selectable rows. Available seats open at passenger eye height.'},
-    {art:'emirates-seat-view',title:'Inside suite 1A',copy:'A close look at the First Class seat, from its jacquard pillow to the walnut console beside the window.'},
+    {art:'emirates-seat-view',title:'The view from suite 1A',copy:'From the seated passenger’s eye line, the window, suite console and entertainment screen are all within view.'},
   ],
   categories: ['Websites','UI/UX','Apps'], related: [1,2],
   tags: ['Airline booking','Seat maps','3D interaction'],
   brief: 'Help a passenger understand where a seat sits in the aircraft and what they would see from it before confirming their choice.',
   body: [
     'Cabin Atlas follows one illustrative flight from Dubai to London Heathrow. A passenger starts outside the A380, opens the aircraft in a cutaway view and chooses between four cabins on two decks.',
-    'Each of the twenty selectable seats opens from the cutaway or the keyboard-accessible seat map. The 3D view shows the upholstery, armrests and surrounding rows under cabin lighting. A separate AI-generated 360° panorama shows the window and aisle from passenger eye height.',
+    'Each of the twenty selectable seats opens at passenger eye level in the 3D cabin. Choose a window, aisle or middle seat from the cutaway or the keyboard-accessible seat map, then turn to see the fixtures and rows around you. A separate AI-generated 360° panorama is available for each seat.',
     'NasyrTech created Cabin Atlas as an independent design study. Emirates has no affiliation with the project. The prototype uses a representative set of rows, illustrative cabin geometry and simulated fees. Its sample boarding pass has no travel validity.',
   ],
   challenge: 'A row and a letter locate a seat on paper. They say little about the view past a suite partition, the distance to a window or the position of the aisle.',

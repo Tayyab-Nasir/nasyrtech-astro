@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { seatModels } from './furnishings';
+import { cabinFittings } from './cabin-fittings';
 import type { CabinFinishes } from './cabin-finishes';
 import { cabins, floorY, seatsIn, type Cabin, type Deck, type Seat } from './inventory';
 
@@ -94,6 +95,7 @@ function arch(){
 
 function room(deck:Deck,finishes:CabinFinishes){
   const group=new T.Group(),satin=standard('#b9ae98',.43,.38),ceramic=standard('#c6bdaf',.63);
+  group.add(cabinFittings(deck));
   const moulded=new T.MeshStandardMaterial({vertexColors:true,roughness:.58,side:T.DoubleSide});
   const rim=new T.MeshStandardMaterial({vertexColors:true,roughness:.48,side:T.DoubleSide});
   const glazing=new T.MeshPhysicalMaterial({color:'#d9e7e7',transparent:true,opacity:.085,roughness:.12,metalness:.12,envMapIntensity:.72,depthWrite:false,side:T.DoubleSide});
@@ -162,25 +164,26 @@ function room(deck:Deck,finishes:CabinFinishes){
     }
   }
   const bulk=new Batch(block,ceramic),trim=new Batch(block,finishes.wood),back=new Batch(square,standard('#4c514e',.57));
+  const doorSeals=new Batch(block,standard('#746e62',.70));
   const front=deck==='upper'?-23.05:-22.0;
   for(const z of [front,23.8]){
     const face=z<0?1:-1;
     bulk.put(0,1.17,z,6.47,2.39,.17);
     for(const side of [-1,1]){
       const door=side*(deck==='upper'?1.45:1.36);
-      back.put(door,1.02,z+face*.095,.84,2.00,.02);
+      doorSeals.put(door,1.018,z+face*.095,.824,1.989,.02);
       bulk.put(door,1.018,z+face*.112,.80,1.965,.038);
       rail.put(door+side*.28,.95,z+face*.141,.033,.18,.023);
+      for(const y of [.52,1.54])rail.put(door-side*.365,y,z+face*.133,.020,.074,.009);
       trim.put(side*2.58,1.07,z+face*.105,1.02,1.91,.043);
       rail.put(side*2.58,1.00,z+face*.138,.92,.013,.018);
-      reading.put(door,2.082,z+face*.10,.109,.012,.066);
     }
     trim.put(0,.66,z+face*.107,1.53,1.18,.037);
     back.put(0,1.36,z+face*.125,.77,.45,.036);
     const screen=new T.Mesh(new T.PlaneGeometry(.722,.404),finishes.screen);
     screen.position.set(0,1.36,z+face*.148);screen.rotation.y=z<0?0:Math.PI;group.add(screen);
   }
-  for(const batch of [rail,gaps,panels,slots,nozzle,holes,reading,cove,bulk,trim,back])batch.finish(group);
+  for(const batch of [rail,gaps,panels,slots,nozzle,holes,reading,cove,bulk,trim,back,doorSeals])batch.finish(group);
   return group;
 }
 
@@ -275,7 +278,7 @@ export function buildDeck(deck:Deck,finishes:CabinFinishes){
     const places=seatsIn(cabin.id),coach=cabin.id==='premium'||cabin.id==='economy';
     const leading=coach?places.filter(s=>s.row===cabin.rows[0]).map(s=>({...s,z:s.z-cabin.pitch,available:false})):[];
     const furnished=places.concat(leading),preview=distantSeats(cabin,furnished,wood);group.add(preview);previews[cabin.id]=preview;
-    const seats=seatModels(cabin,furnished,screen,wood);group.add(seats);cabinGroups[cabin.id]=seats;
+    const seats=seatModels(cabin,furnished,screen,finishes.cityScreen,wood);group.add(seats);cabinGroups[cabin.id]=seats;
     const shell=sectionShell(cabin,carpet);shell.visible=false;group.add(shell);sections[cabin.id]=shell;
     const extra:Seat[]=[];
     const isAft=cabin.id==='economy'||cabin.id==='business';
