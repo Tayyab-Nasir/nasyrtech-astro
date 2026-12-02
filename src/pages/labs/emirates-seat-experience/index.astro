@@ -2,6 +2,7 @@
 import { ArrowRight, ArrowLeft, ArrowDown, ArrowUpRight, AirplaneTilt, AirplaneInFlight, MapTrifold, ArrowsOutCardinal, X, Check, Waves, Ticket, Printer } from '@phosphor-icons/react';
 import { BrandLogo } from '../../../BrandLogo';
 import { cabins, deckLabel, flight } from '../../../emirates/inventory';
+import { portraitFilmMedia } from '../../../emirates/boarding-framing';
 import '../../../emirates/atlas.css';
 const base = '/labs/emirates-seat-experience/';
 ---
@@ -28,7 +29,7 @@ const base = '/labs/emirates-seat-experience/';
         <div class="visual-world" id="world" aria-label="Interactive aircraft and cabin model">
           <div class="world-sky" aria-hidden="true"></div>
           <div id="boarding-film" class="boarding-film" aria-hidden="true">
-            <picture><source media="(max-width:680px)" srcset="/images/emirates-seat-experience/boarding-phone.webp"/><img src="/images/emirates-seat-experience/boarding-wide.webp" alt="" fetchpriority="high" width="1600" height="900"/></picture>
+            <picture><source media={portraitFilmMedia} srcset="/images/emirates-seat-experience/boarding-phone.webp"/><img src="/images/emirates-seat-experience/boarding-wide.webp" alt="" fetchpriority="high" width="1440" height="810"/></picture>
             <video muted playsinline preload="none"></video>
           </div>
           <div id="renderer"></div><div id="markers"></div>
@@ -47,7 +48,11 @@ const base = '/labs/emirates-seat-experience/';
             <span class="scroll-cue"><ArrowDown size={15}/> Scroll to board</span>
           </div>
         </div>
-        <div class="flight-beat" id="flight-beat" aria-hidden="true"><span class="eyebrow">Opening the upper deck</span></div>
+        <div class="flight-beat" id="flight-beat" hidden>
+          <span class="flight-rail" aria-hidden="true"><i></i></span>
+          <span class="eyebrow" id="boarding-phase">Exterior flyby</span>
+          <a href="#cabins" data-board>Skip to cabins <ArrowRight size={14}/></a>
+        </div>
         <div class="console" id="console" hidden>
           <div class="console-inner" id="overview-panel">
             <div class="dock-title"><div class="eyebrow">Airbus A380–800</div><h2 tabindex="-1">Choose a cabin</h2></div>

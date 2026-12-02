@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { upholstery } from './upholstery';
 import type { Cabin, Seat } from './inventory';
 
 type Colour = THREE.ColorRepresentation;
@@ -65,7 +66,7 @@ function shoulderLine(first:boolean) {
     p.lineTo(.31,1.29);p.bezierCurveTo(.04,1.29,-.12,1.01,-.39,.95);
     p.bezierCurveTo(-.66,.88,-.88,.89,-.93,.79);
   }
-  return p.getPoints(6);
+  return p.getPoints(12);
 }
 
 function sideProfile(first: boolean) {
@@ -75,13 +76,13 @@ function sideProfile(first: boolean) {
   p.moveTo(-.94,.08); p.lineTo(.54,.08); p.quadraticCurveTo(.63,.08,.63,.18);
   for(const point of shoulderLine(first)) p.lineTo(point.x,point.y);
   p.lineTo(-.94,.14); p.quadraticCurveTo(-.94,.08,-.87,.08); p.closePath();
-  const g = new THREE.ExtrudeGeometry(p,{depth:.055,bevelEnabled:true,bevelThickness:.012,bevelSize:.011,bevelSegments:2,curveSegments:6,steps:1});
+  const g = new THREE.ExtrudeGeometry(p,{depth:.055,bevelEnabled:true,bevelThickness:.012,bevelSize:.011,bevelSegments:3,curveSegments:8,steps:1});
   g.translate(0,0,-.0275); g.rotateY(-Math.PI / 2); return g;
 }
 
 function shellLip(first: boolean) {
   const curve = new THREE.CatmullRomCurve3(shoulderLine(first).map(p=>new THREE.Vector3(0,p.y+.018,p.x)));
-  return new THREE.TubeGeometry(curve,27,.010,5,false);
+  return new THREE.TubeGeometry(curve,40,.010,6,false);
 }
 
 function cushionWelt() {
@@ -115,10 +116,180 @@ function glassFace() {
   return g;
 }
 
+/** A forward-facing textile panel with shaped shoulders and thigh-to-shoulder
+ * relief. Planar UVs keep the quilting upright on the sewn face. */
+function backInsert(quilted:boolean) {
+  const geometry = new THREE.PlaneGeometry(1,1,24,24),colours:number[]=[];
+  const position = geometry.getAttribute('position');
+  for(let i=0;i<position.count;i++) {
+    const u=position.getX(i),v=position.getY(i),t=v+.5;
+    const shoulder=.86+.14*Math.sin(Math.PI*t)**.7;
+    const width=shoulder*(1-.065*Math.exp(-((t-.57)**2)/.045));
+    const edge=Math.max(0,1-(Math.abs(2*u)**5+Math.abs(2*v)**8));
+    const bolster=.28*Math.exp(-((Math.abs(u)-.36)**2)/.008);
+    const lumbar=.23*Math.exp(-((t-.24)**2)/.036);
+    const a=(u+v+1)*3,b=(u-v)*3;
+    const stitchDistance=Math.min(Math.abs(a-Math.round(a)),Math.abs(b-Math.round(b)));
+    const relief=quilted ? .046*Math.sin(Math.min(stitchDistance/.31,1)*Math.PI*.5)
+      : .025*Math.exp(-((Math.abs(u)-.31)**2)/.010);
+    position.setXYZ(i,-u*width,v,(-.14-bolster-lumbar-.14*Math.cos(u*Math.PI)-relief)*edge);
+    const shade=.985-.15*Math.abs(2*u)**3-.15*(.5-v)**3;
+    colours.push(shade,shade,shade);
+  }
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+function beltWebbing() {
+  // One continuous strip with a gentle twist across the seat pan. The outer
+  // ends tuck under the cushion and the tongue lies flat at its centre.
+  const positions:number[]=[],uvs:number[]=[],colours:number[]=[],indices:number[]=[];
+  const edges=[-1,-.92,-.80,.80,.92,1],shade=[.64,1,.81,.81,1,.64],stride=edges.length;
+  for(let i=0;i<=14;i++){
+    const t=i/14,arch=Math.sin(t*Math.PI),drop=.85*Math.pow(Math.abs(2*t-1),10);
+    edges.forEach((side,k)=>{
+      positions.push(t-.5,arch*.35-drop+.065*side*Math.sin(2*Math.PI*t),.5*side+.34*Math.sin(1.75*Math.PI*t));
+      uvs.push(t*2,(side*.5+.5)*.28);colours.push(shade[k],shade[k],shade[k]);
+      if(i>0&&k<stride-1){const a=(i-1)*stride+k;indices.push(a,a+1,a+stride,a+1,a+stride+1,a+stride);}
+    });
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));
+  g.setIndex(indices);g.computeVertexNormals();return g;
+}
+
+function lumbarPillow(){
+  const p:number[]=[],uv:number[]=[],col:number[]=[],ix:number[]=[];
+  const horizontal=24,vertical=16,stride=horizontal+1;
+  for(const front of [true,false]){
+    const start=p.length/3;
+    for(let j=0;j<=vertical;j++)for(let i=0;i<=horizontal;i++){
+      const u=i/horizontal,v=j/vertical,x=u-.5,y=v-.5;
+      const sx=Math.sin(u*Math.PI),sy=Math.sin(v*Math.PI);
+      const puff=(Math.max(0,sx*sy))**.56;
+      // A softly pinched seam and diagonal compression folds at the corners.
+      const corner=(1-sx)*(1-sy),crease=corner*Math.cos((Math.abs(x)*2.6-Math.abs(y))*24);
+      p.push(x*(1-.09*sy),y*(1-.12*sx), (front?-1:1)*(.021+.46*puff+.044*crease));
+      uv.push(u,v);const shade=.84+.16*puff-.07*corner;col.push(shade,shade,shade);
+      if(i<horizontal&&j<vertical){const a=start+j*stride+i;
+        if(front)ix.push(a,a+stride,a+1,a+1,a+stride,a+stride+1);
+        else ix.push(a,a+1,a+stride,a+1,a+stride+1,a+stride);}
+    }
+  }
+  // Join the two faces along the narrow sewn flange.
+  const back=stride*(vertical+1);
+  const edge=[...Array.from({length:stride},(_,i)=>i),...Array.from({length:vertical},(_,i)=>(i+1)*stride+horizontal),
+    ...Array.from({length:horizontal},(_,i)=>vertical*stride+horizontal-i-1),...Array.from({length:vertical-1},(_,i)=>(vertical-i-1)*stride)];
+  for(let i=0;i<edge.length;i++){const a=edge[i],b=edge[(i+1)%edge.length];ix.push(a,b,back+a,b,back+b,back+a);}
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(ix);g.computeVertexNormals();return g;
+}
+
+function orchidArrangement(){
+  const p:number[]=[],uv:number[]=[],col:number[]=[],ix:number[]=[];
+  function vertex(x:number,y:number,z:number,c:THREE.Color){
+    p.push(x,y,z);uv.push(0,0);col.push(c.r,c.g,c.b);return p.length/3-1;
+  }
+  const green=new THREE.Color('#536642'),ivory=new THREE.Color('#f5ead9'),pink=new THREE.Color('#c48e83'),lip=new THREE.Color('#a14e58');
+  function stem(points:THREE.Vector3[],radius:number){
+    const tube=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),10,radius,5,false);
+    const pos=tube.getAttribute('position'),start=p.length/3;
+    for(let i=0;i<pos.count;i++)vertex(pos.getX(i),pos.getY(i),pos.getZ(i),green);
+    for(const index of tube.getIndex()!.array)ix.push(start+index);
+    tube.dispose();
+  }
+  const v=(x:number,y:number,z:number)=>new THREE.Vector3(x,y,z);
+  stem([v(0,0,0),v(.003,.095,.003),v(.020,.184,.014),v(.061,.270,.017),v(.100,.282,.013)],.0022);
+  stem([v(0,0,0),v(-.021,.082,.013),v(-.041,.165,.016),v(-.065,.201,.002)],.0019);
+  function petal(cx:number,cy:number,cz:number,a:number,length:number,width:number,inside:boolean){
+    const from=p.length/3;
+    for(let i=0;i<=6;i++)for(let j=0;j<=4;j++){
+      const t=i/6,s=j/2-1,rad=length*t,wing=width*Math.sin(Math.PI*t)**.68*s;
+      const depth=-length*(.48*Math.sin(t*Math.PI*.91)-.15*t)+.004*s*s;
+      const c=(inside?lip:pink).clone().lerp(ivory,inside?.25*t:.46+.53*t);
+      vertex(cx+rad*Math.cos(a)-wing*Math.sin(a),cy+rad*Math.sin(a)+wing*Math.cos(a),cz+depth,c);
+      if(i<6&&j<4){const k=from+i*5+j;ix.push(k,k+5,k+1,k+1,k+5,k+6);}
+    }
+  }
+  for(const [cx,cy,cz,scale] of [[.029,.196,.017,.85],[.060,.249,.010,1],[.096,.278,.012,.76],[-.049,.167,.014,.74],[-.068,.202,.003,.83]]){
+    for(let i=0;i<5;i++)petal(cx,cy,cz,i*2*Math.PI/5+.17,.036*scale,.017*scale,false);
+    for(let i=0;i<3;i++)petal(cx,cy,cz-.010,i*2*Math.PI/3-.70,.014*scale,.006*scale,true);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(ix);g.computeVertexNormals();return g;
+}
+
+function pocketFace() {
+  const g=new THREE.PlaneGeometry(1,1,10,5),p=g.getAttribute('position');
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),arch=1-4*x*x;
+    p.setXYZ(i,x,y-.10*arch*(y+.5),arch*(.30+.50*(y+.5)));
+  }
+  g.computeVertexNormals();return g;
+}
+
+function coachHeadrest(){
+  // Cloth and leather meet on the very same surface. Building each region
+  // from a common rim keeps the hem clean at the closest camera distance.
+  const p:number[]=[],uv:number[]=[],base:number[]=[],cover:number[]=[];
+  const span=24,wrap=28,frontSegments=13;
+  for(let i=0;i<=span;i++)for(let j=0;j<=wrap;j++){
+    const x=i/span-.5,nx=2*Math.abs(x);
+    const radius=Math.pow(Math.max(0,1-nx**3.4),.43);
+    const hem=-1.97+.11*Math.cos(x*2*Math.PI),end=1.16;
+    const theta=j<=frontSegments?THREE.MathUtils.lerp(hem,end,j/frontSegments)
+      :THREE.MathUtils.lerp(end,hem+2*Math.PI,(j-frontSegments)/(wrap-frontSegments));
+    const sn=Math.sin(theta),cs=Math.cos(theta);
+    const y=.5*radius*Math.sign(cs)*Math.abs(cs)**.74-.045*nx*nx;
+    const z=.50*radius*Math.sign(sn)*Math.abs(sn)**.77-.23*nx**2.7;
+    p.push(x,y,z);uv.push(i/span,j/wrap);
+    if(i===span||j===wrap)continue;
+    const a=i*(wrap+1)+j,b=a+wrap+1;
+    const target=i>=4&&i<20&&j<frontSegments?cover:base;
+    target.push(a,a+1,b,a+1,b+1,b);
+  }
+  const shape=new THREE.BufferGeometry();
+  shape.setAttribute('position',new THREE.Float32BufferAttribute(p,3));shape.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  // Smooth the normals *before* splitting the draw groups at the hem.
+  shape.setIndex([...base,...cover]);shape.computeVertexNormals();
+  const full=shape.clone(),body=shape.clone();body.setIndex(base);shape.setIndex(cover);
+  return {full,body,cover:shape};
+}
+
+function buckleFrame(){
+  const outline=roundedOutline(.105,.15),hole=new THREE.Path();
+  hole.moveTo(-.350,-.24);hole.lineTo(-.350,.24);hole.quadraticCurveTo(-.350,.31,-.27,.31);
+  hole.lineTo(.20,.31);hole.quadraticCurveTo(.27,.31,.27,.24);hole.lineTo(.27,-.24);
+  hole.quadraticCurveTo(.27,-.31,.19,-.31);hole.lineTo(-.27,-.31);hole.quadraticCurveTo(-.350,-.31,-.350,-.24);
+  outline.holes.push(hole);
+  const g=new THREE.ExtrudeGeometry(outline,{depth:.58,bevelSize:.022,bevelThickness:.18,bevelSegments:2,curveSegments:4,steps:1});
+  g.translate(0,0,-.29);g.rotateX(-Math.PI/2);return g;
+}
+
+function lampShade() {
+  const p:number[]=[],uv:number[]=[],ix:number[]=[];
+  const rings=[[.38,-.50],[.49,-.46],[.50,-.38],[.36,.40],[.32,.49]];
+  for(let j=0;j<rings.length;j++)for(let i=0;i<=96;i++){
+    const angle=i*Math.PI/48, radius=rings[j][0]*(i%2===0?.97:1.025);
+    p.push(radius*Math.cos(angle),rings[j][1],radius*Math.sin(angle));uv.push(i/96,j/(rings.length-1));
+    if(i<96&&j<rings.length-1){const a=j*97+i;ix.push(a,a+97,a+1,a+1,a+97,a+98);}
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(ix);g.computeVertexNormals();return g;
+}
+
+const coachHead=coachHeadrest();
 const geometries = {
   cushion: loft([[-.48,.86,.88],[-.38,.98,.96],[-.08,1,1],[.30,.99,.99],[.45,.90,.94],[.48,.64,.76]],20),
   back: loft([[-.49,.83,.77],[-.40,.95,.94],[-.23,1,1],[.02,.91,.91],[.25,.91,.86],[.41,.96,.80],[.49,.81,.68]],20),
-  head: loft([[-.49,.73,.64],[-.39,.92,.92],[-.12,1,1],[.19,.99,.96],[.40,.92,.84],[.49,.70,.61]],18,3.1),
+  head:coachHead.full,
+  arm:loft([[-.49,.65,.83],[-.32,.93,.96],[.09,1,1],[.31,.96,.98],[.43,.82,.92],[.49,.54,.78]],24,3.2),
+  armCarrier:loft([[-.49,.66,.64,.035],[-.30,.83,.75,.02],[.13,.94,.93],[.43,1,1],[.49,.91,.96]],20,3.0),
   wing: loft([[-.47,.60,.57],[-.35,.90,.88],[-.12,1,1],[.18,.92,.94],[.39,.75,.78],[.48,.44,.45]],12,2.8),
   shell: loft([[-.49,.68,.68],[-.41,.88,.88],[-.15,.97,.98],[.21,1,1],[.42,.96,.93],[.49,.83,.81]],18),
   wrapped: new RoundedBoxGeometry(1,1,1,1,.10),
@@ -128,11 +299,10 @@ const geometries = {
   screen:glassFace(),bezel:polishedPanel(.065,.11),table:polishedPanel(.15,.038).rotateX(-Math.PI/2),
   monument:polishedPanel(.056,.041),sideInset:polishedPanel(.050,.11).rotateY(-Math.PI/2),
   round: new THREE.CylinderGeometry(.5,.5,1,16),
-  lamp: new THREE.LatheGeometry([
-    new THREE.Vector2(.30,-.49),new THREE.Vector2(.46,-.45),new THREE.Vector2(.50,-.35),
-    new THREE.Vector2(.46,.04),new THREE.Vector2(.37,.31),new THREE.Vector2(.28,.46),
-    new THREE.Vector2(.18,.49),new THREE.Vector2(0,.49),
-  ],20),
+  insert:backInsert(true),coachInsert:backInsert(false),belt:beltWebbing(),headBody:coachHead.body,cover:coachHead.cover,buckle:buckleFrame(),pocket:pocketFace(),lamp:lampShade(),
+  pillow:lumbarPillow(),flowers:orchidArrangement(),
+  vase:new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(.027,0),new THREE.Vector2(.036,.008),new THREE.Vector2(.042,.044),
+    new THREE.Vector2(.037,.073),new THREE.Vector2(.016,.100),new THREE.Vector2(.017,.120),new THREE.Vector2(.013,.120)],24),
   firstPanel: sideProfile(true), businessPanel: sideProfile(false),
   firstRail: shellLip(true), businessRail: shellLip(false),
   welt: cushionWelt(),
@@ -144,32 +314,6 @@ for(const g of Object.values(geometries)) {
   if (g.getAttribute('color')) continue;
   const white = new Float32Array(g.getAttribute('position').count*3); white.fill(1);
   g.setAttribute('color',new THREE.BufferAttribute(white,3));
-}
-
-function grain(kind:'leather'|'cloth'|'quilt') {
-  const canvas = document.createElement('canvas'), n = 192;
-  canvas.width = canvas.height = n;
-  const c = canvas.getContext('2d')!, data = c.createImageData(n,n);
-  let state = 83917;
-  const random = () => ((state = (Math.imul(1664525,state) + 1013904223) >>> 0) / 4294967296);
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    const i = 4 * (y * n + x);
-    const weave = kind === 'cloth' ? ((x % 3 === 0) !== (y % 3 === 0) ? -18 : 4) : 0;
-    const v = Math.max(0,Math.min(255,242 + weave + (random() - .5) * 22));
-    data.data[i] = data.data[i + 1] = data.data[i + 2] = v; data.data[i + 3] = 255;
-  }
-  c.putImageData(data,0,0);
-  if (kind === 'quilt') {
-    for (const direction of [-1,1]) for (let y = -n; y <= n * 2; y += 32) {
-      c.beginPath(); c.moveTo(0,y); c.lineTo(n,y + direction * n);
-      c.strokeStyle='rgba(48,37,32,.22)'; c.lineWidth=2.3; c.stroke();
-      c.translate(0,1.1); c.strokeStyle='rgba(255,255,255,.60)'; c.lineWidth=.9;
-      c.setLineDash([3,2]); c.stroke(); c.setLineDash([]); c.translate(0,-1.1);
-    }
-  }
-  const map = new THREE.CanvasTexture(canvas);
-  map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(kind === 'quilt' ? 3 : 5,kind === 'quilt' ? 1 : 3);
-  map.anisotropy = 4; map.colorSpace = THREE.SRGBColorSpace; return map;
 }
 
 function feather(light: boolean) {
@@ -197,15 +341,54 @@ function displayGlass() {
   return new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,toneMapped:false});
 }
 
+function printedFace(kind:'card'|'controls') {
+  const card=kind==='card', canvas=document.createElement('canvas');
+  canvas.width=card?256:160;canvas.height=card?256:256;
+  const c=canvas.getContext('2d')!,w=canvas.width,h=canvas.height;
+  if(card){
+    c.fillStyle='#e6e2d5';c.fillRect(0,0,w,h);
+    c.fillStyle='#752f34';c.fillRect(0,0,w,56);
+    c.fillStyle='#faf3e5';c.font='bold 25px Arial';c.fillText('A380',12,38);
+    c.textAlign='right';c.font='13px Arial';c.fillText('SAFETY  /  01',w-12,35);c.textAlign='left';
+    c.strokeStyle='#647274';c.lineWidth=2.5;
+    c.beginPath();c.moveTo(132,65);c.lineTo(137,116);c.lineTo(220,160);c.lineTo(220,166);c.lineTo(136,141);
+    c.lineTo(134,191);c.lineTo(152,204);c.lineTo(151,208);c.lineTo(128,201);c.lineTo(107,208);c.lineTo(106,204);
+    c.lineTo(123,190);c.lineTo(121,142);c.lineTo(36,166);c.lineTo(36,159);c.lineTo(122,116);c.closePath();c.stroke();
+    c.fillStyle='#86999a';for(let i=0;i<3;i++)c.fillRect(15,215+i*8,w-32-i*30,2);
+  }else{
+    const glass=c.createLinearGradient(0,0,w,h);glass.addColorStop(0,'#324248');glass.addColorStop(1,'#111c25');c.fillStyle=glass;c.fillRect(0,0,w,h);
+    c.fillStyle='#f6dfad';c.fillRect(15,23,23,3);c.font='13px Arial';c.fillText('SEAT',16,47);
+    c.strokeStyle='#d7dfde';c.lineWidth=3;c.lineCap='round';c.lineJoin='round';
+    for(let i=0;i<3;i++){
+      const y=76+i*60;c.beginPath();c.roundRect(12,y-10,136,46,7);c.strokeStyle='#5d7179';c.lineWidth=1.5;c.stroke();
+      c.strokeStyle='#e4d4ab';c.lineWidth=3;c.beginPath();c.moveTo(26,y+1);c.lineTo(33+i*4,y+19);c.lineTo(51,y+19);c.lineTo(56,y+27);c.stroke();
+      c.fillStyle='#bdcfce';c.font='12px Arial';c.fillText(['Upright','Relax','Flat'][i],70,y+16);
+    }
+  }
+  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;
+  return card ? new THREE.MeshStandardMaterial({map,roughness:.84}) : new THREE.MeshBasicMaterial({map,toneMapped:false});
+}
+
+function pocketWeave(){
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=64;
+  const c=canvas.getContext('2d')!;c.strokeStyle='#ebf0f3';c.lineWidth=2.8;
+  for(let x=-64;x<=128;x+=16)for(const side of [-1,1]){
+    c.beginPath();c.moveTo(x,0);c.lineTo(x+64*side,64);c.stroke();
+  }
+  const map=new THREE.CanvasTexture(canvas);
+  map.colorSpace=THREE.SRGBColorSpace;map.wrapS=map.wrapT=THREE.RepeatWrapping;map.repeat.set(6,2);
+  return new THREE.MeshStandardMaterial({map,alphaTest:.38,roughness:.92});
+}
+
 function makeMaterials() {
   const standard = (roughness:number,metalness=0) => new THREE.MeshStandardMaterial({color:'white',roughness,metalness,vertexColors:true});
-  function textile(kind:'leather'|'cloth'|'quilt',roughness:number) {
-    const m = standard(roughness), map = grain(kind); m.map=map; m.bumpMap=map; m.bumpScale=kind==='cloth' ? .0009 : .0019; return m;
-  }
   return {
-    leather:textile('leather',.70), quilt:textile('quilt',.66), cloth:textile('cloth',.91),
-    shell:standard(.42,.075), rubber:standard(.90), metal:standard(.29,.72),
-    lamp:new THREE.MeshStandardMaterial({color:'#f8e2bb',emissive:'#ffd5a0',emissiveIntensity:.81,roughness:.76}),
+    ...upholstery,
+    safety:printedFace('card'), controls:printedFace('controls'), net:pocketWeave(),
+    petals:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.72,side:THREE.DoubleSide}),
+    satin:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.23,metalness:.77,envMapIntensity:1.45}),
+    shell:new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.48,clearcoat:.17,clearcoatRoughness:.44}), rubber:standard(.90), metal:standard(.29,.72),
+    lamp:new THREE.MeshStandardMaterial({color:'#f8e2bb',emissive:'#ffd5a0',emissiveIntensity:.42,roughness:.84,side:THREE.DoubleSide}),
     pool:feather(true), shadow:feather(false), glass:displayGlass(),
   };
 }
@@ -240,55 +423,81 @@ type Placement = (geo:THREE.BufferGeometry,mat:THREE.Material,x:number,y:number,
   width:number,height:number,depth:number,tint?:Colour,rx?:number,ry?:number,rz?:number) => void;
 
 function chair(put:Placement,m:Swatches,seat:Seat,w:number) {
-  const g=geometries, kind=seat.cabin.id, pod=kind==='first'||kind==='business', club=kind==='premium';
-  const skin = kind==='economy' ? m.cloth : m.leather;
-  const leather = kind==='first' ? (seat.available?'#cd9654':'#b29d87') : kind==='business' ? (seat.available?'#cf9b5e':'#ac9e8e')
-    : club ? (seat.available?'#be9462':'#ac9e8c') : seat.available?'#b28a59':'#43515e';
-  const inset = kind==='first' ? (seat.available?'#e2b67b':'#d6c7b4') : kind==='business' ? (seat.available?'#debb85':'#d0c4b1')
-    : club ? (seat.available?'#d7b887':'#cfc7b9') : seat.available?'#c7a470':'#586570';
-  const head = seat.available ? '#bd8b4c' : kind==='economy' ? '#56616b' : club ? '#af9277' : '#b6a18a';
-  const d=pod ? .61 : club ? .53 : .46;
+  const g=geometries, kind=seat.cabin.id, first=kind==='first', business=kind==='business';
+  const pod=first||business, club=kind==='premium', coach=kind==='economy';
+  const skin=coach?m.cloth:m.leather;
+  const outer=first?'#b7a38e':business?'#8d8075':club?'#c7b7a2':'#293c52';
+  const face=first?'#e4d5bc':business?'#d3bba3':club?'#d6b58c':'#50697e';
+  const head=first?'#cbb69b':business?'#795957':club?'#b39778':'#405369';
+  const binding=seat.available?'#c69c61':coach?'#526272':'#a38c70';
+  const arms=first?'#826d5b':business?'#705c55':club?'#786c5f':'#39444b';
+  const d=pod?.61:club?.53:.46;
   put(g.plane,m.shadow,0,.008,-.005,w+.32,seat.cabin.pitch*.91,1,'white',-Math.PI/2);
-  put(g.hardware,m.shell,0,.285,.048,w*.84,.19,d*.94,'#403e3c');
-  for (const s of [-1,1]) {
-    put(g.hardware,m.metal,s*w*.35,.15,.11,.046,.26,.18,'#8f8e89',-.15);
-    put(g.hardware,m.rubber,s*w*.35,.036,.035,.085,.050,.45,'#363534');
+  put(g.hardware,m.shell,0,.285,.048,w*.84,.19,d*.94,'#393c3f');
+  for(const side of [-1,1]){
+    put(g.hardware,m.metal,side*w*.35,.15,.11,.046,.26,.18,'#949491',-.15);
+    put(g.hardware,m.rubber,side*w*.35,.036,.035,.085,.050,.45,'#303437');
   }
-  put(g.cushion,skin,0,.487,-.028,w,.169,d,leather);
-  put(g.welt,m.leather,0,.505,-.028,w,.69,d,seat.available?'#a77a45':pod||club?'#ac9278':'#42505b');
-  put(g.back,skin,0,.925,.235,w*.99,.803,.196,leather,Y_AXIS_TILT);
-  put(g.back,pod||club ? m.quilt : m.cloth,0,.921,.153,w*.77,.628,.105,inset,Y_AXIS_TILT);
-  for (const s of [-1,1]) {
-    put(g.wing,skin,s*w*.403,.963,.17,w*.18,.58,.184,leather,.085,s*.095,s*.030);
-    put(g.hardware,m.shell,s*(w/2+.018),.634,.018,pod?.078:.045,.171,d*.88,'#4d4843');
-    put(g.wrapped,pod||club ? m.leather : m.rubber,s*(w/2+.018),.734,-.010,pod?.089:club?.073:.045,.057,d*.89,pod||club ? '#8e7966' : '#44484a');
+  // A raised centre pad sits inside the firmer ring of the pan; the separate
+  // welt follows the contour and catches glancing light in the cabin map.
+  put(g.cushion,skin,0,.477,-.028,w,.162,d,outer);
+  put(g.cushion,skin,0,.540,-.052,w*.81,.056,d*.78,face);
+  put(g.welt,m.leather,0,.497,-.028,w,.58,d,binding);
+  put(g.back,skin,0,.925,.235,w*.99,.803,.196,outer,Y_AXIS_TILT);
+  put(g.back,skin,0,.923,.152,w*.77,.625,.104,face,Y_AXIS_TILT);
+  put(coach?g.coachInsert:g.insert,coach?m.cloth:m.quilt,0,.927,.099,w*.73,.608,.090,face,Y_AXIS_TILT);
+  for(const side of [-1,1]){
+    put(g.wing,skin,side*w*.403,.963,.159,w*.177,.58,.184,outer,.085,side*.095,side*.030);
+    put(g.armCarrier,m.shell,side*(w/2+.018),.618,.036,pod?.077:.043,.197,d*.83,'#434645');
+    put(g.arm,pod||club?m.leather:m.rubber,side*(w/2+.018),.729,-.015,pod?.099:club?.081:.052,.069,d*.94,arms);
+    put(g.arm,m.metal,side*(w/2+.018),.699,-.011,pod?.087:club?.074:.045,.012,d*.89,'#aaa192');
   }
-  put(g.head,skin,0,1.257,.227,w*.76,pod?.286:.24,.165,head,.09);
-  for (const s of [-1,1]) {
-    put(g.wing,skin,s*w*.335,1.245,.191,w*.127,.219,.160,head,.075,s*.28,s*.09);
+  if(pod){
+    put(g.head,skin,0,1.254,.192,w*.90,.302,.218,head,.085);
+  }else{
+    put(g.headBody,skin,0,1.266,.192,w*.914,.280,.192,head,.07);
+    put(g.cover,m.cloth,0,1.266,.192,w*.914,.280,.192,club?'#eadac1':seat.row%3===0?'#a4b4be':'#c0cace',.07);
   }
+  if(pod)put(g.pillow,first?m.brocade:m.cloth,-w*.057,.742,.016,w*(first?.64:.78),first?.268:.228,.162,
+    first?'#e6cfb0':'#99857f',.08,-.035,first?-.087:.045);
+  // A woven lap belt is gathered across the pan, with the metal tongue
+  // visible beneath a smaller lift-latch buckle.
+  put(g.belt,m.cloth,0,.576,-.055,w*.99,.041,.048,pod?'#706358':club?'#786b62':'#4c5d6b',0,.094);
+  put(g.buckle,m.satin,w*.03,.594,-.070,.099,.015,.059,'#ccd2d0',0,.10);
+  put(g.table,m.satin,w*.003,.605,-.070,.053,.008,.037,'#c5cbc7',-.16,.10);
+  put(g.round,m.metal,w*.048,.606,-.073,.009,.049,.009,'#c6c9c6',Math.PI/2,.10);
+
 }
 
 function coachSeatback(put:Placement,m:Swatches,w:number,club:boolean,screen:THREE.Material) {
   const g=geometries, tilt=Y_AXIS_TILT;
-  const body=club ? '#c4b6a4' : '#a3a6a3', insert=club ? '#b9a998' : '#929795';
-  // Height follows the reclined back. Positive Z is the surface a passenger
-  // in the following row sees, including the tray and the storage pocket.
-  const rear = (y:number) => .337 + (y-.95)*Math.tan(tilt);
+  const body=club?'#cbbca6':'#adb3b1', insert=club?'#c2b29e':'#a4aba9';
+  const rear=(y:number)=>.337+(y-.95)*Math.tan(tilt);
   put(g.shell,m.shell,0,.940,.288,w*1.035,.865,.154,body,tilt);
-  put(g.bezel,m.rubber,0,1.095,rear(1.095)+.034,w*.90,.274,.050,'#424342',tilt);
-  const sw=club ? .335 : .297;
-  put(g.screen,screen,0,1.10,rear(1.10)+.062,sw,sw*.573,1,'white',tilt);
-  put(g.screen,m.glass,0,1.10,rear(1.10)+.063,sw,sw*.573,1,'white',tilt);
-  put(g.hardware,m.metal,sw*.45,.976,rear(.976)+.062,.017,.008,.006,'#929e99',tilt);
-  put(g.wrapped,m.rubber,0,.821,rear(.821)+.012,w*.852,.247,.049,'#565653',tilt);
-  put(g.wrapped,m.shell,0,.822,rear(.822)+.034,w*.808,.218,.032,insert,tilt);
-  put(g.hardware,m.metal,0,.931,rear(.931)+.050,.051,.018,.014,'#8d8a80',tilt);
-  put(g.back,m.cloth,0,.595,rear(.595)+.016,w*.77,.165,.094,club ? '#786e66' : '#59605e',-.085);
-  put(g.hardware,m.rubber,0,.668,rear(.668)+.061,w*.77,.014,.017,'#494945');
-  if (club) {
-    put(g.wrapped,m.leather,0,.324,-.231,w*.74,.194,.10,'#c2a384',-.22);
-    for (const s of [-1,1]) put(g.hardware,m.metal,s*w*.285,.175,-.172,.026,.045,.245,'#81776d',-.16);
+  // The passenger sees a separate anodised carrier, narrow glass bezel,
+  // and inset service strip, with the ports set into the moulding.
+  const sw=club?.377:.325,sh=sw*.563,centre=1.106;
+  put(g.bezel,m.metal,0,centre,rear(centre)+.023,sw+.037,sh+.050,.050,club?'#8d7e68':'#717d80',tilt);
+  put(g.bezel,m.rubber,0,centre,rear(centre)+.048,sw+.024,sh+.032,.023,'#242b2e',tilt);
+  put(g.screen,screen,0,centre,rear(centre)+.062,sw,sh,1,'white',tilt);
+  put(g.screen,m.glass,0,centre,rear(centre)+.063,sw,sh,1,'white',tilt);
+  put(g.hardware,m.shell,0,.961,rear(.961)+.028,sw*.85,.031,.030,'#515b5a',tilt);
+  for(const side of [-1,1])put(g.hardware,m.rubber,side*sw*.315,.961,rear(.961)+.046,.032,.008,.006,'#21282c',tilt);
+  put(g.hardware,m.metal,sw*.22,.961,rear(.961)+.048,.011,.006,.006,'#a8c5bf',tilt);
+  // A shallow shadow joint follows the folding tray. Its two outboard pivot
+  // bosses and recessed central latch stay visible down an entire row.
+  put(g.wrapped,m.rubber,0,.829,rear(.829)+.012,w*.866,.218,.052,'#575f5d',tilt);
+  put(g.wrapped,m.shell,0,.829,rear(.829)+.034,w*.827,.193,.035,insert,tilt);
+  put(g.hardware,m.rubber,0,.914,rear(.914)+.055,.069,.021,.009,'#595c56',tilt);
+  put(g.hardware,m.metal,0,.916,rear(.916)+.061,.049,.011,.007,'#aaa69b',tilt);
+  for(const side of [-1,1])put(g.hardware,m.metal,side*w*.348,.742,rear(.742)+.044,.033,.018,.024,'#7e8987');
+  put(g.pocket,m.cloth,0,.586,rear(.586)+.012,w*.80,.167,.054,club?'#76675c':'#40505b');
+  put(g.plane,m.safety,-w*.060,.611,rear(.611)+.051,w*.48,.194,1,'white',-.052,0,-.05);
+  put(g.pocket,m.net,0,.580,rear(.580)+.053,w*.79,.169,.035,club?'#615850':'#344650');
+  put(g.wrapped,m.leather,0,.653,rear(.653)+.080,w*.80,.017,.013,club?'#887764':'#485965');
+  if(club){
+    put(g.wrapped,m.leather,0,.324,-.231,w*.74,.194,.10,'#be9f7e',-.22);
+    for(const side of [-1,1])put(g.hardware,m.metal,side*w*.285,.175,-.172,.026,.045,.245,'#81776d',-.16);
   }
 }
 
@@ -298,6 +507,8 @@ function tableLamp(put:Placement,m:Swatches,x:number,z:number,tableY:number,firs
   put(g.round,m.metal,x,tableY+.013,z,.111*size,.023,.111*size,'#a47b48');
   put(g.round,m.metal,x,tableY+.072*size,z,.022*size,.132*size,.022*size,'#a78455');
   put(g.lamp,m.lamp,x,tableY+.17*size,z,.174*size,.142*size,.174*size);
+  put(g.round,m.metal,x,tableY+.100*size,z,.166*size,.004,.166*size,'#ad8b57');
+  put(g.round,m.metal,x,tableY+.242*size,z,.106*size,.005,.106*size,'#b49a6f');
 }
 
 function suite(put:Placement,m:Swatches,s:Seat,w:number,screen:THREE.Material,wood:THREE.Material) {
@@ -310,7 +521,7 @@ function suite(put:Placement,m:Swatches,s:Seat,w:number,screen:THREE.Material,wo
   const aisle=-deskSide*(w*.5+.107), front=-pitch*.63, tableY=first?.785:.754;
   const length=first?1.20:1.03, panel=first?g.firstPanel:g.businessPanel, rail=first?g.firstRail:g.businessRail;
   const chocolate=first ? '#59443a' : '#494640', metal=first ? '#b49164' : '#8c8071';
-  const ven=first ? '#98745e' : '#8a7661', casing=first ? '#c9b69c' : '#b7b0a0';
+  const ven=first ? '#e7c8a6' : '#dbc4ab', casing=first ? '#c6b298' : '#b8afa1';
 
   // Rounded privacy screen rises behind the shoulder; its front edge falls
   // toward the aisle opening. Window-side consoles stay below the glazing.
@@ -329,6 +540,12 @@ function suite(put:Placement,m:Swatches,s:Seat,w:number,screen:THREE.Material,wo
   put(g.shell,m.shell,desk,(tableY+.09)/2,-.02,deskWidth+.027,tableY-.15,first?1.47:1.16,casing);
   put(g.table,wood,desk,tableY,-.025,deskWidth+.037,.033,first?1.47:1.17,ven);
   put(g.table,m.metal,desk,tableY-.020,-.025,deskWidth+.033,.017,first?1.45:1.14,metal);
+  if(first){
+    const vaseX=desk-deskSide*.035,vaseZ=.442;
+    put(g.vase,m.shell,vaseX,tableY+.020,vaseZ,1,1,1,'#dfceaf');
+    put(g.round,m.metal,vaseX,tableY+.139,vaseZ,.035,.005,.035,'#a98753');
+    put(g.flowers,m.petals,vaseX,tableY+.130,vaseZ,1,1,1);
+  }
   const lampZ=first?-.42:-.365;
   tableLamp(put,m,desk,lampZ,tableY+.017,first);
   put(g.round,m.metal,desk,tableY+.021,-.069,.081,.009,.081,metal);
@@ -336,7 +553,7 @@ function suite(put:Placement,m:Swatches,s:Seat,w:number,screen:THREE.Material,wo
   // Flush glass hand control on the side console, with a separate metal rim.
   put(g.hardware,m.metal,desk,tableY+.021,.230,.126,.009,.185,metal);
   put(g.hardware,m.rubber,desk,tableY+.027,.230,.112,.006,.164,'#353836');
-  for(const delta of [-.037,0,.037]) put(g.hardware,m.metal,desk,tableY+.032,.229+delta,.045,.004,.006,'#a79b86');
+  put(g.screen,m.controls,desk,tableY+.032,.230,.103,.152,1,'white',-Math.PI/2);
 
   // Each front monument also forms the aft face of the suite ahead. The
   // display and ottoman stay aligned with this passenger on staggered rows.
