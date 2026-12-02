@@ -11,6 +11,9 @@
 .is-scroll-sequence .service-copy-collection{display:grid}
 .is-scroll-sequence .service-gallery-detail{grid-area:1 / 1}
 .is-scroll-sequence .service-gallery-detail[hidden]{display:grid;visibility:hidden}
+.is-scroll-sequence .service-panel-body img{transition:transform .5s cubic-bezier(.32,0,.18,1)}
+.is-scroll-sequence .service-photo-caption{transition:opacity .28s var(--ease),transform .38s var(--ease)}
+.is-scroll-sequence .is-expanded .service-photo-caption{transition-delay:.1s}
 .is-scroll-sequence .service-gallery{height:clamp(220px,34svh,320px);min-height:0}
 .is-scroll-sequence .service-rail{width:60px;flex-basis:60px;padding:16px 0}
 .is-scroll-sequence .service-panel{flex-basis:60px;min-width:60px}

@@ -1,6 +1,6 @@
 import { PixelReveal } from './PixelReveal';
 import { useEffect, useRef, useState } from "react";
-import { motion as m, useScroll, useMotionValueEvent } from "framer-motion";
+import { motion as m, useScroll, useMotionValueEvent, type Transition } from "framer-motion";
 import { ArrowUpRight, Plus } from "@phosphor-icons/react";
 import { services } from "./content";
 import { AnimatedWords, useSiteMotion, useSiteScroll } from "./MotionExperience";
@@ -8,7 +8,11 @@ import { PhysicsLink } from "./PhysicsControl";
 import { servicePath, contactPath } from "./routes";
 import { useProjectLink } from './project-market-links';
 import { offeringLink, pricingPath } from './service-offerings';
+import { serviceScrollMedia } from './astro/runtime/home-gallery-layout';
 import gsap from 'gsap';
+
+const scrollPanelTransition: Transition = { type: 'tween', duration: .5, ease: [.32, 0, .18, 1] };
+const manualPanelTransition: Transition = { type: 'spring', stiffness: 115, damping: 25 };
 
 export default function ServicesGallery({ heading = true }: { heading?: boolean }) {
   const projectLink = useProjectLink();
@@ -24,8 +28,16 @@ export default function ServicesGallery({ heading = true }: { heading?: boolean 
   const jumpTarget=useRef<number | null>(null);
   const [wide,setWide]=useState(false);
   const scrollMode=heading&&enabled&&wide;
+  const panelTransition = scrollMode ? scrollPanelTransition : manualPanelTransition;
   const {scrollYProgress}=useScroll({target:sequence,offset:['start start','end end']});
-  useEffect(()=>{const query=matchMedia('(min-width: 1000px) and (min-height: 650px)');const sync=()=>setWide(query.matches);sync();query.addEventListener('change',sync);return()=>query.removeEventListener('change',sync);},[]);
+  useEffect(() => {
+    if (!heading) return;
+    const query = matchMedia(serviceScrollMedia);
+    const sync = () => setWide(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, [heading]);
   useEffect(() => {
     const container = sequence.current, details = copy.current;
     if (!scrollMode || !container || !details) return;
@@ -106,7 +118,7 @@ export default function ServicesGallery({ heading = true }: { heading?: boolean 
         const selected = active === index;
         const { image:file, alt, position } = service;
         return <m.article key={service.title} className={`service-panel ${selected?"is-expanded":""}`} initial={false}
-          animate={{flexGrow:selected?1:0}} transition={enabled?{type:"spring",stiffness:115,damping:25}:{duration:0}}
+          animate={{flexGrow:selected?1:0}} transition={enabled ? panelTransition : { duration: 0 }}
           onPointerEnter={event => {if(!scrollMode&&event.pointerType!=="touch" && matchMedia("(hover: hover)").matches) {clearTimeout(intent.current);intent.current=setTimeout(()=>setActive(index),100);}}}
           onPointerLeave={()=>clearTimeout(intent.current)}>
           <button className="service-rail" aria-expanded={selected} aria-controls={`service-detail-${index} service-copy-${service.id}`} onClick={()=>choose(index)} onFocus={()=>{if(!scrollMode)setActive(index);}}>

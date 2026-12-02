@@ -120,18 +120,32 @@ def run(args):
             assert all(a['centerHit'] for a in s['actions']),s;return {'beforeJump':measure,'landed':s}
         # This probe is normally invoked on a fresh page with --case, not after a warmed gallery.
         if args.case and 'cold-sixth-panel-direct-jump' in args.case:check('cold-sixth-panel-direct-jump',cold_jump)
-        def wheel_gallery():
-            el=p.locator('.service-scroll-sequence');expect(el).to_have_class(re.compile('is-scroll-sequence'));p.evaluate(SCROLL,.5)
-            line=el.locator('.service-sequence-status');expect(line).to_be_in_viewport();line.hover();p.wait_for_timeout(400)
+        def wheel_gallery(view, indices=(0,1,0)):
+            el=view.locator('.service-scroll-sequence');expect(el).to_have_class(re.compile('is-scroll-sequence'));view.evaluate(SCROLL,.5)
+            line=el.locator('.service-sequence-status');expect(line).to_be_in_viewport();line.hover();view.wait_for_timeout(400)
+            gallery=el.locator('.service-gallery')
             start=el.evaluate(SNAP);step=el.evaluate('e=>(e.offsetHeight-innerHeight)/7');rows=[start]
+            heights=[round(gallery.bounding_box()['height'],1)]
             assert start['slug']==CATS[0] and abs(start['top']-16)<1.6,start
-            for index,direction in [(1,1),(0,-1)]:
-                before=p.evaluate('scrollY');p.mouse.wheel(0,round(step)*direction)
+            for previous,index in zip(indices,indices[1:]):
+                direction=index-previous
+                before=view.evaluate('scrollY');view.mouse.wheel(0,round(step)*direction)
                 expect(el).to_have_attribute('data-active-service',CATS[index],timeout=3800)
-                p.wait_for_timeout(550);snap=el.evaluate(SNAP);rows.append(snap)
+                view.wait_for_timeout(550);snap=el.evaluate(SNAP);rows.append(snap)
+                heights.append(round(gallery.bounding_box()['height'],1))
                 assert (snap['y']-before)*direction>step*.6 and abs(snap['top']-16)<1.6 and all(a['centerHit'] for a in snap['actions']),snap
-            return [{'y':s['y'],'slug':s['slug'],'stickyTop':s['top']} for s in rows]
-        if args.case and 'real-wheel-forward-and-back' in args.case:check('real-wheel-forward-and-back',wheel_gallery)
+            return [{'y':s['y'],'slug':s['slug'],'stickyTop':s['top'],'galleryHeight':height} for s,height in zip(rows,heights)]
+        if args.case and 'real-wheel-forward-and-back' in args.case:check('real-wheel-forward-and-back',lambda:wheel_gallery(p))
+        def compact_desktop_gallery():
+            context,view=page((1536,639))
+            try:
+                indices=tuple(range(len(CATS)))+tuple(reversed(range(len(CATS)-1)))
+                samples=wheel_gallery(view,indices)
+                assert len({sample['galleryHeight'] for sample in samples})==1,samples
+                picture(view,'compact-desktop-gallery')
+                return samples
+            finally:context.close()
+        if args.case and 'compact-desktop-wheel-gallery' in args.case:check('compact-desktop-wheel-gallery',compact_desktop_gallery)
         def services():
             el=p.locator('.service-scroll-sequence');el.locator('.service-rail').first.evaluate(CENTER);expect(el).to_have_class(re.compile('is-scroll-sequence'));rows=[]
             for i,id_ in enumerate(CATS):

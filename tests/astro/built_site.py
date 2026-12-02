@@ -262,7 +262,10 @@ class BuiltSite(unittest.TestCase):
                     b'.matchday-evidence .matchday-test-note{margin-top:clamp(2.5rem,6vw,6rem)}')
         scroll_gallery = (b'.is-scroll-sequence .service-copy-collection{display:grid}'
                           b'.is-scroll-sequence .service-gallery-detail{grid-area:1 / 1}'
-                          b'.is-scroll-sequence .service-gallery-detail[hidden]{display:grid;visibility:hidden}')
+                          b'.is-scroll-sequence .service-gallery-detail[hidden]{display:grid;visibility:hidden}'
+                          b'.is-scroll-sequence .service-panel-body img{transition:transform .5s cubic-bezier(.32,0,.18,1)}'
+                          b'.is-scroll-sequence .service-photo-caption{transition:opacity .28s var(--ease),transform .38s var(--ease)}'
+                          b'.is-scroll-sequence .is-expanded .service-photo-caption{transition-delay:.1s}')
         original = common.removesuffix(additions)
         for addition in (matchday, editorial, evidence, scroll_gallery):
             self.assertEqual(original.count(addition), 1)
