@@ -8,6 +8,9 @@
 .service-sequence-meter i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left}
 .service-scroll-sequence.is-scroll-sequence{height:400svh}
 .is-scroll-sequence .service-scroll-sticky{position:sticky;top:16px;background:var(--paper)}
+.is-scroll-sequence .service-copy-collection{display:grid}
+.is-scroll-sequence .service-gallery-detail{grid-area:1 / 1}
+.is-scroll-sequence .service-gallery-detail[hidden]{display:grid;visibility:hidden}
 .is-scroll-sequence .service-gallery{height:clamp(220px,34svh,320px);min-height:0}
 .is-scroll-sequence .service-rail{width:60px;flex-basis:60px;padding:16px 0}
 .is-scroll-sequence .service-panel{flex-basis:60px;min-width:60px}

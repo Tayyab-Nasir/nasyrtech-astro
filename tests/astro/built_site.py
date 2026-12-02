@@ -260,8 +260,11 @@ class BuiltSite(unittest.TestCase):
                     b'.matchday-evidence figcaption .text-link{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-top:.3rem}'
                     b'.matchday-evidence .section-intro>p{max-width:38ch}'
                     b'.matchday-evidence .matchday-test-note{margin-top:clamp(2.5rem,6vw,6rem)}')
+        scroll_gallery = (b'.is-scroll-sequence .service-copy-collection{display:grid}'
+                          b'.is-scroll-sequence .service-gallery-detail{grid-area:1 / 1}'
+                          b'.is-scroll-sequence .service-gallery-detail[hidden]{display:grid;visibility:hidden}')
         original = common.removesuffix(additions)
-        for addition in (matchday, editorial, evidence):
+        for addition in (matchday, editorial, evidence, scroll_gallery):
             self.assertEqual(original.count(addition), 1)
             original = original.replace(addition, b'')
         self.assertEqual([hashlib.sha256(data).hexdigest() for data in (original+b'\n',inner)],expect)

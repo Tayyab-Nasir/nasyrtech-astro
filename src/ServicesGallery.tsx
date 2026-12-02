@@ -21,6 +21,7 @@ export default function ServicesGallery({ heading = true }: { heading?: boolean 
   const status=useRef<HTMLDivElement>(null);
   const copy=useRef<HTMLDivElement>(null);
   const mobileTabs=useRef<HTMLDivElement>(null);
+  const jumpTarget=useRef<number | null>(null);
   const [wide,setWide]=useState(false);
   const scrollMode=heading&&enabled&&wide;
   const {scrollYProgress}=useScroll({target:sequence,offset:['start start','end end']});
@@ -51,11 +52,43 @@ export default function ServicesGallery({ heading = true }: { heading?: boolean 
     }, sequence);
     return () => context.revert();
   }, [active, enabled]);
-  useMotionValueEvent(scrollYProgress,'change',progress=>{if(scrollMode)setActive(Math.max(0,Math.min(services.length-1,Math.floor(progress*services.length))));});
+  useEffect(() => {
+    if (!scrollMode) return;
+    const interrupt = () => { jumpTarget.current = null; };
+    const interruptOnKey = (event: KeyboardEvent) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) interrupt();
+    };
+    const finish = () => {
+      if (jumpTarget.current === null) return;
+      interrupt();
+      const index = Math.floor(scrollYProgress.get() * services.length);
+      setActive(Math.max(0, Math.min(services.length - 1, index)));
+    };
+    window.addEventListener('wheel', interrupt, { passive: true });
+    window.addEventListener('touchstart', interrupt, { passive: true });
+    window.addEventListener('keydown', interruptOnKey);
+    window.addEventListener('scrollend', finish);
+    return () => {
+      interrupt();
+      window.removeEventListener('wheel', interrupt);
+      window.removeEventListener('touchstart', interrupt);
+      window.removeEventListener('keydown', interruptOnKey);
+      window.removeEventListener('scrollend', finish);
+    };
+  }, [scrollMode, scrollYProgress]);
+  useMotionValueEvent(scrollYProgress, 'change', progress => {
+    if (!scrollMode) return;
+    const index = Math.max(0, Math.min(services.length - 1, Math.floor(progress * services.length)));
+    if (jumpTarget.current !== null) {
+      if (index !== jumpTarget.current) return;
+      jumpTarget.current = null;
+    }
+    setActive(index);
+  });
   useEffect(()=>{const container=mobileTabs.current;if(!container||container.scrollWidth<=container.clientWidth)return;const selected=container.querySelector<HTMLButtonElement>('[aria-pressed="true"]');if(selected)container.scrollTo({left:selected.offsetLeft-(container.clientWidth-selected.offsetWidth)/2,behavior:'instant'});},[active,scrollMode]);
   function choose(index:number){
     setActive(index);
-    if(scrollMode&&sequence.current){const el=sequence.current;const top=el.getBoundingClientRect().top+window.scrollY;scrollTo(top+Math.max(0,el.offsetHeight-window.innerHeight)*(index+.15)/services.length);}
+    if(scrollMode&&sequence.current){const el=sequence.current;const top=el.getBoundingClientRect().top+window.scrollY;jumpTarget.current=index;scrollTo(top+Math.max(0,el.offsetHeight-window.innerHeight)*(index+.15)/services.length);}
   }
   const intent = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(intent.current), []);
