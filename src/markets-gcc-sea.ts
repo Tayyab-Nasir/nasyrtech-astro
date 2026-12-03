@@ -4,7 +4,7 @@ export const gccSeaMarkets: Market[] = [
   {
     slug: 'riyadh', city: "Riyadh", region: "Riyadh Province", country: "Saudi Arabia",
     focus: "Translation rights enquiries", caseSlug: 'email-outreach',
-    description: "Help publishers explore a Riyadh rights catalog. Plan the website, translation rights enquiries, buyer emails and animated book previews with NasyrTech.",
+    description: "NasyrTech works remotely with Riyadh teams on website design, workflow automation, digital marketing and animation. Explore a publishing enquiry example below.",
   },
   {
     slug: 'jeddah', city: "Jeddah", region: "Makkah Province", country: "Saudi Arabia",
@@ -19,7 +19,7 @@ export const gccSeaMarkets: Market[] = [
   {
     slug: 'kuwait-city', city: "Kuwait City", region: "Capital Governorate", country: "Kuwait",
     focus: "Weaving classes and waitlists", caseSlug: 'animation-mediaone',
-    description: "Plan a Kuwait City workshop website with clear class levels, a waitlist, course emails and an animated preview of what students can make.",
+    description: "NasyrTech works remotely with Kuwait City teams on website design, workflow automation, digital marketing and animation. Explore a workshop enquiry example below.",
   },
   {
     slug: 'manama', city: "Manama", region: "Capital Governorate", country: "Bahrain",

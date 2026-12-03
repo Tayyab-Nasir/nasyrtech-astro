@@ -5,7 +5,7 @@ const blue='#2447ff', paper='#fcfcfa', night='#0b1026';
 const shots=[
   {image:'vora',word:'Distinct.',detail:'Brand worlds with a point of view.'},
   {image:'orbit',word:'Useful.',detail:'Digital experiences, thoughtfully made.'},
-  {image:'relay',word:'Connected.',detail:'Technology with a clear purpose.'},
+  {image:'pulse',word:'Connected.',detail:'Technology with a clear purpose.'},
   {image:'kinetic',word:'In motion.',detail:'Ideas. Identity. Impact.'},
 ];
 const ease=Easing.bezier(.22,1,.36,1);

@@ -75,21 +75,6 @@
     ]
   },
   {
-    "name": "relay",
-    "prompt": "Use case: stylized-concept. A single premium 4K landscape visual ideally3840x2160 for RELAY original business AI automation concept. A luminous glass cube core suspended at the center of a finely engineered dark silver modular network, fiber optic royal blue connections carrying small points of light between glass document panels and compact server modules. A physical sculptural visualization of connected knowledge and automated workflows, dark navy architectural studio, tasteful cyan edge highlights, exquisite refraction and realistic metal, cinematic macro photography feeling. Crisp high-detail foreground, restrained depth of field. No humanoid robot, no brain, no floating generic dashboards, no logos, no text, no watermark.",
-    "source": "assets/generated/relay.png",
-    "sourceWidth": 1672,
-    "sourceHeight": 941,
-    "generator": "ChatGPT built-in image generator; model selector unavailable",
-    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
-    "outputs": [
-      "public/images/generated/relay-720.webp",
-      "public/images/generated/relay-1440.webp",
-      "public/images/generated/relay-2560.webp",
-      "public/images/generated/relay-3840.webp"
-    ]
-  },
-  {
     "name": "signal",
     "prompt": "Use case: ads-marketing. Create one exceptional 4K landscape image ideally3840x2160 for SIGNAL an original launch campaign concept. Editorial outdoor advertising photography in a refined modern city plaza at blue hour, an enormous freestanding royal-blue campaign billboard with bold white exact typography 'SIGNAL' and smaller exact line 'Make yourself heard.' A cobalt architectural wave sculpture projects from the billboard frame, and a matching vertical poster stands beside it. One realistic passerby in understated coat adds scale, face not prominent. Wet stone subtle reflections, cinematic soft light, impeccably composed brand activation, vibrant blue subject against charcoal architecture, no other advertising, no client logos, no watermark.",
     "source": "assets/generated/signal.png",
@@ -102,21 +87,6 @@
       "public/images/generated/signal-1440.webp",
       "public/images/generated/signal-2560.webp",
       "public/images/generated/signal-3840.webp"
-    ]
-  },
-  {
-    "name": "lumen",
-    "prompt": "Use case: ui-mockup. A polished 4K landscape image ideally3840x2160 for LUMEN an original SaaS project planning product. A large desktop display and thin tablet on a monolithic off-white desk, the screen showing the exact brand 'LUMEN' with a coherent spacious SaaS workspace: restrained project columns, a blue timeline, a few useful task cards and avatars, sparse black typography, royal blue highlights. A single elegant sculptural chrome desk lamp echoes the product name, cinematic softbox lighting, pale blue and white architectural backdrop, realistically rendered premium screen reflections but legible interface, beautifully balanced editorial three-quarter framing. No watermarks, no other brands, no fabricated business results, no collage.",
-    "source": "assets/generated/lumen.png",
-    "sourceWidth": 1672,
-    "sourceHeight": 941,
-    "generator": "ChatGPT built-in image generator; model selector unavailable",
-    "delivery": "Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K",
-    "outputs": [
-      "public/images/generated/lumen-720.webp",
-      "public/images/generated/lumen-1440.webp",
-      "public/images/generated/lumen-2560.webp",
-      "public/images/generated/lumen-3840.webp"
     ]
   },
   {

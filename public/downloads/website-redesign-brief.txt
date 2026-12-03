@@ -5,6 +5,21 @@ Project city and time zone:
 Current website:
 Preferred launch window:
 
+REDESIGN SCOPE: REFRESH OR REBUILD?
+
+What is driving this work: a visual refresh, a platform move, a new customer
+journey, or a combination? Note which parts of the current site work well and
+which need to change. Ask the delivery team which approach addresses the
+problem with the fewest unnecessary changes.
+
+Existing pages and files to migrate (approximate count):
+Who supplies, updates and approves copy, images and product information?
+Which forms, booking, payments or CRM connections must continue to work?
+Who owns each third-party account and its ongoing fees?
+What editing access and training does the team need after launch?
+Which launch issues are covered after handover, for how long, and who handles
+ongoing changes? Confirm the package limits and any separately scoped work.
+
 1. VISITOR TASKS
 Name the groups who use the site and the three things they need to do most.
 For each task, record its starting page, the steps to complete it, and how

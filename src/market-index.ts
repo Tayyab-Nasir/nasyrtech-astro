@@ -18,7 +18,7 @@ export const markets: Market[] = [
   {
     slug: "toronto", city: "Toronto", region: "Ontario", country: "Canada",
     focus: "Financial software demos", caseSlug: "animation-cashopera",
-    description: "Bring a financial product to market in Toronto with a clear website, automated demo enquiries, buyer guides and an animated explainer.",
+    description: "Plan website design, automation, marketing and animation in Toronto. Explore a financial software example and scope your project.",
   },
   {
     slug: "vancouver", city: "Vancouver", region: "British Columbia", country: "Canada",

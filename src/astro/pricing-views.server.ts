@@ -4,7 +4,9 @@ import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { markets } from '../market-index';
 import { offerings, offeringPath, offeringContact } from '../service-offerings';
+import { pricingIntroduction, pricingTitle } from '../pricing-groups';
 import { plansFor, money, billingLabel } from '../pricing-data';
+import { standardPackageFeatures } from '../package-guarantees';
 import PricingIsland from './PricingIsland';
 
 // Build-only: native and hydrated views share one component and one catalog.
@@ -41,7 +43,8 @@ export function nativePricingBoot(root = process.cwd()) {
       frames[offer.parent] = [html.slice(start,end)+'</div>',icon];
     }
     const plans = plansFor(offer);
-    rows[offer.slug] = [offer.parent,offer.title,offer.intro,offeringPath(offer),plans[0].note,plans.map(p=>[p.summary,money(p.price),billingLabel(p.billing),p.delivery,p.revisions,offeringContact(offer,p.name),p.features])];
+    // The parser script already carries shared inclusions once for all 255 plans.
+    rows[offer.slug] = [offer.parent,pricingTitle(offer),pricingIntroduction(offer),offeringPath(offer),plans[0].note,plans.map(p=>[p.summary,money(p.price),billingLabel(p.billing),p.delivery,p.revisions,offeringContact(offer,p.name),p.features.filter(feature => !standardPackageFeatures.includes(feature))])];
   }
   const script = buildSync({absWorkingDir:root,entryPoints:['src/astro/pricing-first.ts'],bundle:true,platform:'browser',format:'iife',minify:true,charset:'utf8',write:false,legalComments:'none',define:{PRICING_SHELL:JSON.stringify(section(offerings[0].slug)),PRICING_FRAMES:JSON.stringify(frames),PRICING_ROWS:JSON.stringify(rows),PRICING_MARKETS:JSON.stringify(markets.map(m=>m.slug))}});
   return boot = script.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');

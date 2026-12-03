@@ -1,5 +1,6 @@
 ---
 import AnimatedWords from "./Words.astro";
+import scopeStyles from "../pricing-scope.css?raw";
 import PricingWidget from "./PricingWidget.astro";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { services } from "../content";
@@ -9,7 +10,7 @@ import { linkFromPage } from "../astro/page-links";
 const projectLink = linkFromPage(Astro.url.pathname);
 const faqs=pricingFaqs;
 ---
-<section class="section pricing-hero"><span class="catalog-kicker">Packages / built around your ambition</span><h1><AnimatedWords text="The right scope."/><br/><span class="soft-word"><AnimatedWords text="A clear price."/></span></h1><div><p>Choose a service. Compare the possibilities.<br/>Clear USD pricing. Defined deliverables. Your next move.</p><span>One-time projects & monthly programs.<br/>For ambitious clients worldwide.</span></div></section>
+<style is:inline set:html={scopeStyles}/><section class="section pricing-hero"><span class="catalog-kicker">Packages / built around your ambition</span><h1><AnimatedWords text="The right scope."/><br/><span class="soft-word"><AnimatedWords text="A clear price."/></span></h1><div><p>Choose the work you need, then compare three packages.<br/>Each price includes the listed deliverables and review rounds.</p><span>Prices in USD.<br/>Project, monthly or one-time setup fees.</span></div></section>
     <PricingWidget/>
     <section class="section pricing-custom"><span class="catalog-kicker">Have a bigger picture in mind?</span><h2><AnimatedWords text="Connect the services."/><br/><AnimatedWords text="Build your next chapter."/></h2><p>Branding to launch. Product to campaign. AI to everyday operations.<br/>Choose your packages. We’ll connect the delivery.</p><a href={projectLink("/services/#service-directory")} class="pill-button light">Explore every service <ArrowUpRight size={21}/></a></section>
     <Questions items={faqs} label="Prices, package scope, delivery and working together."/>

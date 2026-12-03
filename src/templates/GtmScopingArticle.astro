@@ -1,0 +1,120 @@
+<article class="resource-article">
+<header class="section resource-article-header">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/resources/">Resources</a><span>/</span><span aria-current="page">GTM project scope</span></nav>
+<p class="resource-kicker">Guide · GTM engineering · <time datetime="2026-11-29">November 29, 2026</time></p>
+<h1>How to scope your first GTM engineering project</h1>
+<p class="resource-intro">Define one enquiry handoff, its owner, exceptions and acceptance tests before building a workflow.</p>
+<p class="resource-byline">By NasyrTech</p></header>
+<figure class="section resource-article-image"><img src="/images/resources/gtm-scoping-guide.webp" alt="A person holds an enquiry card beside a laptop showing a branching workflow diagram" width="1536" height="1024" decoding="async"/><figcaption>Original AI-generated illustration created for NasyrTech.</figcaption></figure>
+<div class="section resource-reading">
+<p>A prospect fills in your contact form. The message reaches a shared inbox, but nobody knows which salesperson owns it. A day later, the same prospect appears in the CRM without a company name. Someone begins researching them again.</p>
+<p>This is a fictional example, but the fix starts with a real question: <strong>what should happen between an enquiry arriving and a person taking the next useful action?</strong></p>
+<p>GTM engineering connects the data, tools and workflows behind sales and marketing. A first project does not need to automate your entire sales operation. It should make one important handoff reliable enough that your team can see what happened, handle exceptions and improve it.</p>
+<h2>1. Choose one handoff and draw its path</h2>
+<p>Pick a recurring problem with an identifiable owner. For example: enquiries from a website form should reach the right sales queue with enough context for a human to respond.</p>
+<p>Write the path in one line:</p>
+<p><strong>Website enquiry → validate the required fields → check the CRM → assign an owner or send to review → create a follow-up task.</strong></p>
+<p>For each arrow, record the system involved, the information passed and the person responsible for maintaining the connection. Agree which system is the source of truth for each important field. A form can collect an email address, for example, while the CRM owns the current account owner.</p>
+<p>Set a boundary too. A first project might route website enquiries while leaving billing and customer support untouched. That makes the first release easier to test and the estimate easier to assess.</p>
+<h2>2. Agree on qualification and exceptions</h2>
+<p>Ask the people who handle enquiries what makes one actionable. They might need a contact method, a service of interest and enough detail to route the request. Avoid forcing every prospect into a rigid score if the team cannot explain how the score changes the next action.</p>
+<p>Decide what should happen when information is missing or conflicting. If two similar CRM records might represent the same buyer, put the enquiry in a review queue instead of silently merging them. If the assigned owner is unavailable, give the queue a backup owner.</p>
+<p>Define exclusions before any outbound workflow is connected. Record opt-outs and other suppression rules in the appropriate system, and test that retries or manual overrides do not accidentally bypass them. Confirm the applicable contact permissions and rules for each market and channel before sending.</p>
+<h2>3. Establish a baseline before you automate</h2>
+<p>Choose a short list of measures your team can calculate from existing records. For enquiry routing, useful examples are:</p>
+<ul>
+<li><strong>Time to first useful human response:</strong> the time from a valid enquiry arriving to a relevant reply, excluding automatic receipts.</li>
+<li><strong>Unassigned enquiries:</strong> the number and proportion of valid enquiries without an owner after the agreed time window.</li>
+<li><strong>Routing corrections:</strong> enquiries moved to a different owner after initial assignment, recorded with a reason where practical.</li>
+<li><strong>Qualified opportunities:</strong> enquiries that meet your team's written criteria and become opportunities, with the total eligible enquiries as the denominator.</li>
+</ul>
+<p>Write down the date range, source, exclusions and who verifies each measure. If the data does not exist, say so. A small, honest baseline is more useful than a precise-looking estimate invented after launch.</p>
+<h2>4. Test the paths that do not work</h2>
+<p>Before connecting a live audience, run representative examples in an agreed test environment using fictional records. Give each test an expected result and an owner.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Expected result to agree with the team</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The same form event arrives twice.</td>
+<td>One enquiry is retained or the duplicate is visibly flagged; no duplicate follow-up task is created.</td>
+</tr>
+<tr>
+<td>An enquiry matches two possible contacts.</td>
+<td>Automatic assignment pauses and the review owner receives the context needed to decide.</td>
+</tr>
+<tr>
+<td>The CRM connection is unavailable.</td>
+<td>The enquiry is retained in the agreed safe place, an owner is alerted and recovery can be checked.</td>
+</tr>
+<tr>
+<td>An opted-out contact appears in an outbound audience.</td>
+<td>The relevant outbound action stays suppressed, including after a retry.</td>
+</tr>
+</tbody>
+</table>
+<p>Do not assume that repeating a failed external action is always safe: a request may have succeeded even if its confirmation was lost. Agree how the team checks the result before retrying.</p>
+<h2>5. Ask what the team will own after handoff</h2>
+<p>An implementation should be understandable after the person who built it leaves the call. Agree the handoff before work begins. Depending on the scope, it can include a workflow map, field definitions, decision and suppression rules, test results, access ownership, operating costs, recovery steps and a support boundary.</p>
+<p>Ask who can change a routing rule, where a failure appears and how the team can pause the workflow. If a third-party platform or integration is involved, confirm its permissions and limits during discovery rather than assuming every action is supported.</p>
+<h2>A worked example: one enquiry, two paths</h2>
+<p>Imagine a regional services company receives a website enquiry for a new project. The form captures the prospect's contact details, service and a short brief. The workflow looks for an existing CRM match.</p>
+<p>When there is one confident match and an assigned owner, it links the enquiry, records the source and creates a follow-up task for that owner. When two records may be the same person, it keeps the new enquiry visible and sends the match for human review. No outreach is sent by the workflow until the company's agreed rules permit it.</p>
+<p>The team tests both paths, an unavailable CRM and a duplicate form event. After launch, it reviews unassigned enquiries and time to first useful reply against its baseline. This is an illustrative design, not a claim about a NasyrTech client or a guaranteed result.</p>
+<h2>Bring this brief to your first conversation</h2>
+<p>Write down the enquiry or signal, the systems it touches, the owner, the action you want, the exceptions that need review and how you will know the change helped. Bring a fictional or redacted example rather than sensitive customer data.</p>
+<p>Copy and complete this one-page brief with the people who handle the work:</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Your answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handoff to improve</td>
+<td>An enquiry arrives from ______ and needs to reach ______.</td>
+</tr>
+<tr>
+<td>Current systems and owners</td>
+<td>The source is ______; the destination is ______; the person responsible for each is ______.</td>
+</tr>
+<tr>
+<td>Minimum useful information</td>
+<td>A person can act when the record contains ______.</td>
+</tr>
+<tr>
+<td>Assignment rule</td>
+<td>Send the enquiry to ______ when ______; otherwise send it to ______ for review.</td>
+</tr>
+<tr>
+<td>Failure and recovery</td>
+<td>If ______ is unavailable, keep the enquiry in ______, alert ______ and check ______ before retrying.</td>
+</tr>
+<tr>
+<td>Out-of-scope work</td>
+<td>This first project will not change ______.</td>
+</tr>
+<tr>
+<td>Acceptance test</td>
+<td>Given ______, the expected result is ______, checked by ______.</td>
+</tr>
+<tr>
+<td>Baseline and review date</td>
+<td>Before launch, measure ______ over ______; review it again on ______.</td>
+</tr>
+<tr>
+<td>Handoff after launch</td>
+<td>______ owns the rules, ______ can pause the workflow, and ______ handles support.</td>
+</tr>
+</tbody>
+</table>
+<p>Leave a field blank if the team has not agreed on it. That gap is a discovery question, not a reason to invent a rule.</p>
+<p>NasyrTech can discuss the scope of a GTM workflow across marketing, sales and CRM handoffs. Its <a href="https://www.nasyrtech.com/services/go-to-market/">go-to-market service</a> focuses on strategy and launch planning; building integrations and automations requires a separately agreed scope. <a href="https://www.nasyrtech.com/contact/?service=marketing-growth&#x26;offering=go-to-market#project-brief">Discuss your workflow</a>, or read <a href="https://www.nasyrtech.com/resources/gtm-engineering-sales-sequences/">what happens after a buyer says yes</a> for another example.</p>
+</div>
+</article>

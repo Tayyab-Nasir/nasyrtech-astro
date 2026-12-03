@@ -1,0 +1,43 @@
+---
+const demo = '/labs/emirates-seat-experience/';
+const study = '/case-studies/emirates-seat-experience/';
+---
+<article class="resource-article">
+  <header class="section resource-article-header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/resources/">Resources</a><span>/</span><span aria-current="page">3D airline seat maps</span></nav>
+    <p class="resource-kicker">Guide · Airline booking · <time datetime="2026-12-02">December 2, 2026</time></p>
+    <h1>Would you pay for this seat? Test a 3D airline seat map</h1>
+    <p class="resource-intro">Let travelers see what changes between two seats before they pay. Here’s how to test the idea on one aircraft configuration and protect the booking flow.</p>
+    <p class="resource-byline">By NasyrTech</p>
+  </header>
+  <figure class="section resource-article-image">
+    <img src="/images/emirates-seat-experience/seat-view.webp" alt="Cabin Atlas preview from A380 suite 1A showing the window, console and entertainment screen" width="1440" height="900" decoding="async"/>
+    <figcaption>Cabin Atlas shows an illustrative view from suite 1A. NasyrTech built the demo as an independent design study.</figcaption>
+  </figure>
+  <div class="section resource-reading">
+    <p class="resource-lead">You’re choosing between two window seats on your phone. One has a console between you and the window. The other puts you closer to the aisle. The map calls both of them window seats. Would you pay the same for either?</p>
+    <p>A 3D airline seat map adds a view from a specific seat to the booking flow. For an airline, the first useful test is simple. Show a real distinction across two rows in one aircraft configuration and measure whether passengers can make a better-informed choice without slowing down checkout.</p>
+    <h2>Take a seat before you choose one</h2>
+    <p>In Cabin Atlas, start with an illustrative Dubai–London flight, open the A380 cutaway and switch between four cabins on two decks. Pick one of 20 selectable seats and move to seated eye level. Turn to see what’s around you, then check the cabin, seat and simulated fee together. You can change the seat and print a sample boarding pass. The cabin geometry and AI-generated panoramas are illustrative. A live deployment needs carrier-approved layouts and imagery. <a href={demo}>Try the Cabin Atlas demo</a>.</p>
+    <figure>
+      <img src="/images/emirates-seat-experience/cabin-plan.webp" alt="Cabin Atlas cutaway showing six selectable rows in the illustrative A380 business-class cabin" width="1440" height="900" loading="lazy" decoding="async"/>
+      <figcaption>The cutaway helps locate a row. The seat-level view shows where that position sits relative to the window and aisle.</figcaption>
+    </figure>
+    <h2>Pick two seats a traveler might confuse</h2>
+    <p>Start with a pair a passenger already compares. An extra-legroom row and a standard row can reveal what an upgrade buys. Two premium window seats can show how the console placement changes privacy and aisle access. Ask a first-time visitor on a phone what changes between the seats, then have them select one and verify the total. Have them repeat the task using the airline’s current map.</p>
+    <h2>Give the booking system the final say</h2>
+    <p>Tie each preview to an airline-approved configuration ID, a versioned layout and the seat identifier returned for that flight segment. The airline’s booking system provides seat availability, eligibility and price. Keep those details consistent in the 3D view, the plain seat map and the order review. If the equipment changes or a seat becomes unavailable, clear the outdated preview, explain what changed and return the traveler to the current seat map. Show the new price before confirmation.</p>
+    <h2>Make the regular seat map work on its own</h2>
+    <p>Offer an accessible, fast seat map or list with equivalent labels, features and prices. Keep the selected seat when travelers switch views. Test keyboard selection and focus when closing the preview, clear announcements for changes, and checkout on a slow connection with 3D disabled. Show carrier-approved text for seat restrictions, including eligibility for exit rows, in both views. <a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">W3C keyboard accessibility guidance</a>.</p>
+    <h2>Measure revenue and booking completion together</h2>
+    <p>Randomize eligible sessions between the current seat map and the same map with a preview. Keep repeat visitors in the same test group and include everyone assigned to each group, even when they never open 3D. That avoids giving the preview credit for passengers who were already more likely to buy.</p>
+    <dl>
+      <dt><strong>Paid seat selection rate</strong></dt><dd>Divide eligible seat-map sessions with a paid selection by all eligible seat-map sessions in each group.</dd>
+      <dt><strong>Net seat revenue per eligible session</strong></dt><dd>Divide seat fees less refunds by the same denominator. Use the same follow-up window for both groups.</dd>
+      <dt><strong>Booking completion and friction</strong></dt><dd>Compare the share of eligible sessions that complete a booking, time to continue on mobile, seat changes after confirmation and seat-related support contacts.</dd>
+    </dl>
+    <p>Agree on an acceptable change in completion and mobile speed before the test. If shoppers spend more on seats while fewer finish booking, use those limits to decide whether to revise the design or expand it.</p>
+    <h2>Scope a pilot with NasyrTech</h2>
+    <p>Bring one layout, two seats passengers often compare and the steps from seat selection through review. NasyrTech can prototype that choice for web or mobile, map the integration to your booking provider and define the experiment with your digital commerce team. <a href="/contact/#project-brief">Discuss a one-cabin pilot</a> or <a href={study}>read the Cabin Atlas case study</a>.</p>
+  </div>
+</article>

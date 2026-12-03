@@ -42,7 +42,7 @@ export function StudyCard({ index }: { index: number }) {
     <span className="study-open" aria-hidden="true"><Plus size={18}/></span>
     <span className="study-reveal-copy" aria-hidden="true">Explore the<br/>{project.status==='completed'?'project.':'concept.'}<ArrowUpRight size={38}/></span>
     <span className="case-magnets" aria-hidden="true">{Array.from({length:6},(_,i)=><MagneticSquare key={i} index={i} x={x} y={y}/>)}</span>
-    <span className="study-info"><span className="study-title">{project.name}</span><span className="study-category">{index===10?'Website, 3D & motion':index===11?'Branding, web & SEO':project.type}{project.status!=='completed'&&<span>{projectAttribution(index)}</span>}</span></span>
+    <span className="study-info"><span className="study-title">{project.name}</span><span className="study-category">{project.slug==='tesla-cybertruck'?'Website, 3D & motion':project.slug==='cdrc'?'Branding, web & SEO':project.type}{project.status!=='completed'&&<span>{projectAttribution(index)}</span>}</span></span>
   </m.a>;
 }
 const capabilities = [ [PenNib,"Brand strategy"],[Code,"Websites"],[Cube,"Digital products"],[Megaphone,"Marketing"],[GameController,"Interactive"],[PenNib,"Identity"],[Cube,"Motion"],[Code,"Development"],[Code,"AI automation"] ] as const;

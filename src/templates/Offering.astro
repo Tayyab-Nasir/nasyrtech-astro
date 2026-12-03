@@ -7,7 +7,7 @@ import { services } from "../content";
 import { ScrollArtwork, serviceArt } from "../VisualMedia";
 import { PortfolioCard, ServiceProcess } from "../ShowcaseExperience";
 import { serviceStories } from "../showcase-content";
-import { servicePath } from "../routes";
+import { servicePath, projectIndex } from "../routes";
 import { offerings, offeringContact, pricingPath } from "../service-offerings";
 import { plansFor, priceSummary } from "../pricing-data";
 import { GameInterfaceBrief } from "../GameInterfaceBrief";
@@ -42,7 +42,7 @@ const faqs=[{title:`What does ${item.title.toLowerCase()} include?`,copy:`${item
     {isGameInterface && <GameInterfaceBrief item={item}/>}
     {isWebsiteDesign && <WebsiteRedesignBrief item={item}/>}
     <ServiceProcess story={story}/>
-    <section class="section offering-work"><div class="section-intro"><h2><AnimatedWords text="See the thinking."/><br/><span class="soft-word"><AnimatedWords text="Explore the work."/></span></h2><p>Relevant projects from the NasyrTech portfolio.<br/>Each case study brings the approach into focus.</p></div><div class="portfolio-exhibition-grid">{projectsByFamily[item.parent].map(project=><PortfolioCard index={project}/>)}</div></section>
+    <section class="section offering-work"><div class="section-intro"><h2><AnimatedWords text="See the thinking."/><br/><span class="soft-word"><AnimatedWords text="Explore the work."/></span></h2><p>Relevant projects from the NasyrTech portfolio.<br/>Each case study brings the approach into focus.</p></div><div class="portfolio-exhibition-grid">{projectsByFamily[item.parent].map(project=><PortfolioCard index={projectIndex(project)}/>)}</div></section>
     <section class="section offering-package-callout"><Icon size={45} weight="light"/><div><h2><AnimatedWords text="The right scope for you."/></h2>{isGameInterface ? <p>{focused.name} covers {focused.summary.toLowerCase()} for {priceSummary(focused)}, with editable Figma files and export assets. The estimated delivery window is {focused.delivery}.</p> : <p>Packages from {priceSummary(focused)}. Compare the deliverables, production stages and review rounds, then choose your next move.</p>}</div><a href={projectLink(pricingPath(family.id,item.slug))} class="pill-button">Compare packages <ArrowUpRight size={20}/></a></section>
     <ServiceMarketExamples family={family.id} offering={item.slug}/>
     <Questions items={faqs} label={`About ${item.title.toLowerCase()}, the scope and where to start.`}/><OfferingDirectory parent={item.parent}/>

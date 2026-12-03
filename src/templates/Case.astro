@@ -48,7 +48,7 @@ const gameInterface = project.slug === 'boddle' ? offerings.find(item => item.sl
       </p>}
     </section>}
     {project.film&&<section class="section completed-project-film" aria-label={`${project.name} website footage`}><MotionFilm film={project.film}/><p class="visual-caption">{project.filmCaption}</p></section>}
-    {(index===0||index===2||index===9)&&<section class="case-extra-media" aria-label="Original concept motion showcase"><MotionFilm film={index===0?"product":"studio"}/></section>}
+    {(index===0||index===2||project.slug==='kinetic')&&<section class="case-extra-media" aria-label="Original concept motion showcase"><MotionFilm film={index===0?"product":"studio"}/></section>}
     <section class="section case-takeaway"><Asterisk size={54} weight="bold" aria-hidden="true"/><h2><AnimatedWords text={notes.takeaway!}/></h2></section>
     <section class="section case-service-links"><h2><AnimatedWords text="Connect the disciplines."/></h2><div>{(project.related||projectServices[index]).map(i=><a class="directory-row pixel-target" href={projectLink(servicePath(services[i].id))}><h3>{services[i].title}</h3><ArrowUpRight size={24}/><PixelReveal compact label="Explore this service."/></a>)}</div></section>
     {projectPath(index)===matchdayCasePath

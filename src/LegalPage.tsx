@@ -8,6 +8,7 @@ import './legal-page.css';
 type LegalSection = { id: string; title: string; content: ReactNode };
 type LegalDocument = {
   title: string;
+  updated: string;
   first: string;
   second: string;
   description: string;
@@ -154,16 +155,19 @@ const termsSections: LegalSection[] = [
     id: 'ownership-and-licenses',
     title: 'Ownership and licenses',
     content: <>
-      <p>We create work for the scope agreed with each client. Ownership, permitted use, source files and any transfer of rights are governed by the project agreement and applicable payment terms. Third-party fonts, stock assets, software, AI tools or other licensed materials may have their own conditions.</p>
+      <p>Our 100% custom artwork promise covers the artwork we design for your project. Your written scope lists the pieces we’ll create from your brief. We identify client-supplied materials and licensed assets, such as fonts, stock photos or footage, separately.</p>
+      <p>Ownership, permitted use, source files and any transfer of rights are governed by the project agreement and applicable payment terms. Third-party fonts, stock assets, software, AI tools or other licensed materials may have their own conditions.</p>
       <p>You are responsible for having permission to provide the names, logos, images, copy and other materials you ask us to use. We will identify third-party licenses and access requirements where relevant to the agreed deliverables.</p>
     </>,
   },
   {
     id: 'cancellations-and-refunds',
-    title: 'Cancellations and refunds',
+    title: 'Refund policy and cancellations',
     content: <>
-      <p>If you need to cancel a project or request a refund, contact us with your project details and the reason for your request. We will review the agreement, work completed, approvals, expenses and any rights you have under applicable law.</p>
-      <p>The applicable cancellation and refund arrangements, including treatment of work already performed or third-party costs, are set out in your project agreement. We will explain the outcome to you in writing.</p>
+      <p>Our 100% satisfaction guarantee and 100% moneyback guarantee apply at your first review, when we present initial work such as a concept, prototype or audit findings.</p>
+      <p>If you’re unhappy with the direction, ask for a refund at that review, before you approve it. We’ll refund 100% of the NasyrTech package fee you’ve paid. For monthly plans, this is the first review of the engagement.</p>
+      <p>Tell your project contact at the review or email <a href={`mailto:${studioContact.email}`}>{studioContact.email}</a> with your project details. Costs paid separately to third parties, such as ad spend or hosting, are outside the studio fee.</p>
+      <p>For other refunds or cancellations, contact us with your project details and the reason for your request. We’ll review the agreement, work completed, approvals, expenses and your rights under applicable law, then explain the outcome in writing.</p>
     </>,
   },
   {
@@ -203,6 +207,7 @@ const termsSections: LegalSection[] = [
 export const documents: Record<'privacy' | 'terms', LegalDocument> = {
   privacy: {
     title: 'Privacy Policy',
+    updated: 'November 20, 2026',
     first: 'Privacy',
     second: 'Policy.',
     description: 'A clear guide to the information you share with NasyrTech and how we handle it.',
@@ -211,6 +216,7 @@ export const documents: Record<'privacy' | 'terms', LegalDocument> = {
   },
   terms: {
     title: 'Terms and Conditions',
+    updated: 'December 2, 2026',
     first: 'Terms and',
     second: 'Conditions.',
     description: 'The details behind working with NasyrTech, from the first conversation to project handover.',
@@ -226,7 +232,7 @@ export default function LegalPage({kind, ready}: {kind: 'privacy' | 'terms'; rea
       <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">{document.title}</span></nav>
       <div className="legal-hero-grid">
         <h1><AnimatedWords text={document.first} play={ready}/><br/><span><AnimatedWords text={document.second} play={ready}/></span></h1>
-        <div className="legal-intro"><p>{document.description}</p><span>Last updated November 20, 2026</span></div>
+        <div className="legal-intro"><p>{document.description}</p><span>Last updated {document.updated}</span></div>
       </div>
     </section>
     <div className="section legal-layout">

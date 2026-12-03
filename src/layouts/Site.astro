@@ -31,12 +31,12 @@ const nativeLinks = needsProjectLinkContext(page.path) ? `/assets/${(await conte
     <title>{head.title}</title>
     <meta name="description" content={head.description} />
     <link rel="canonical" href={head.canonical} />
-    <meta property="og:type" content="website" /><meta property="og:site_name" content="NasyrTech" />
+    <meta property="og:type" content={page.kind === 'resource-article' ? 'article' : 'website'} /><meta property="og:site_name" content="NasyrTech" />
     {['url','image','image:alt'].map(key => <meta property={`og:${key}`} content={head.social[key]} />)}
     <meta name="twitter:card" content="summary_large_image" />
     {['title','description'].map(key => <meta property={`og:${key}`} content={head.social[key]} />)}
     {Object.entries({...head.twitter,...head.verification}).map(([name,content]) => <meta name={name} content={content} />)}
-    {head.noindex && <meta name="robots" content="noindex,follow" />}
+    <meta name="robots" content={head.noindex ? 'noindex,follow' : 'max-image-preview:large'} />
     {head.schemas.map(schema => <script type="application/ld+json" is:inline set:html={jsonLD(schema)} />)}
     <link rel="stylesheet" href={baseCSS} />
     {page.kind !== 'home' && <link rel="stylesheet" href={innerCSS} />}

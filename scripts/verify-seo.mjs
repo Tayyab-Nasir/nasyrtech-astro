@@ -38,23 +38,59 @@ console.log("SEO output verified: one H1/canonical, 7 readable service sections,
 
 const routes = JSON.parse(await readFile("dist/client/route-manifest.json", "utf8"));
 const marketRoutes = routes.filter(route => route.kind === 'market');
-assert.equal(routes.length - marketRoutes.length, 140, "Keep the existing pages and the Emirates Cabin Atlas concept study.");
+assert.equal(routes.length - marketRoutes.length, 141, "Keep all public pages except the two retired case studies.");
 assert.equal(marketRoutes.length, 41);
 for (const slug of ['toronto', 'vancouver', 'new-york', 'sheridan', 'san-francisco', 'los-angeles', 'austin', 'washington-dc', 'chicago', 'boston', 'seattle', 'dallas', 'houston', 'denver', 'miami', 'dubai', 'london', 'sydney']) {
   assert(marketRoutes.some(route => route.path === `/service-areas/${slug}/`), `Missing city guide: ${slug}`);
 }
 const torontoPath = '/services/explainer-videos-toronto/';
 const pageHtml = new Map(await Promise.all(routes.map(async route => [route.path, await readDocument(`dist/client${route.path}index.html`)])));
+const airlineGuidePath = '/resources/3d-airline-seat-map/';
+const airlineGuide = pageHtml.get(airlineGuidePath);
+assert(airlineGuide.includes('/labs/emirates-seat-experience/'), 'Airline guide links to the live demo');
+assert(airlineGuide.includes('/images/emirates-seat-experience/seat-view.webp'), 'Airline guide shows the seat view');
+assert(airlineGuide.includes('/images/emirates-seat-experience/cabin-plan.webp'), 'Airline guide shows the cabin plan');
+assert(pageHtml.get('/resources/').includes(airlineGuidePath), 'Resources directory links to the airline guide');
+const dubaiAppPath = '/resources/dubai-mobile-app-scoping/';
+const dubaiApp = pageHtml.get(dubaiAppPath);
+assert(dubaiApp && dubaiApp.includes('/services/mobile-app-development/'), 'Dubai guide links to app service');
+assert(dubaiApp.includes('/images/resources/dubai-app-scoping.webp'), 'Dubai guide includes its image');
+assert(pageHtml.get('/resources/').includes(dubaiAppPath), 'Resources directory links to Dubai guide');
 const astroVersion = JSON.parse(await readFile("node_modules/astro/package.json", "utf8")).version;
 const generator = `<meta name="generator" content="Astro v${astroVersion}">`;
 for (const [path, document] of pageHtml) {
   assert.equal(document.split(generator).length - 1, 1, `${path}: Astro generator metadata`);
   assert(!/<script\b[^>]*(?:id="__NEXT_DATA__"|src="[^"]*\/_next\/static\/)/i.test(document), `${path}: unexpected Next.js script`);
 }
+for (const {path, kind} of routes) {
+  const document = pageHtml.get(path);
+  assert(document.includes('<meta name="robots" content="max-image-preview:large">'), `${path}: large search image previews`);
+  const socialType = kind === "resource-article" ? "article" : "website";
+  assert(document.includes(`<meta property="og:type" content="${socialType}">`), `${path}: Open Graph page type`);
+}
+// Article is nested in the WebPage node, rather than a separate script.
+const resourceSitemap = await readFile('dist/client/sitemap.xml', 'utf8');
+for (const {path, kind} of routes) {
+  if (kind !== 'resource-article') continue;
+  const document = pageHtml.get(path);
+  const canonical = 'https://www.nasyrtech.com' + path;
+  const schemas = [...document.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1]));
+  const article = schemas.find(node => node.mainEntity?.['@type'] === 'Article')?.mainEntity;
+  assert(article?.headline && article?.datePublished && article?.dateModified, `${path}: article metadata`);
+  assert.equal(article.mainEntityOfPage, canonical, `${path}: article canonical`);
+  const entry = resourceSitemap.split('</url>').find(node => node.includes(`<loc>${canonical}</loc>`));
+  assert(entry?.includes(`<lastmod>${article.dateModified}</lastmod>`), `${path}: sitemap date must match the article edit date`);
+}
 const notFound = await readDocument("dist/client/404.html");
 assert.equal(notFound.split(generator).length - 1, 1, "404: Astro generator metadata");
 console.log(`Astro ${astroVersion} generator verified on all public pages and the 404.`);
 const tourismGuide = pageHtml.get('/resources/tourism-website-redesign/');
+const gtmScopePath = '/resources/gtm-engineering-project-scope/';
+const gtmScope = pageHtml.get(gtmScopePath);
+assert(pageHtml.get('/resources/')?.includes(`href="${gtmScopePath}"`) && pageHtml.get('/resources/gtm-engineering-sales-sequences/')?.includes(`href="${gtmScopePath}"`), 'GTM scope guide must be linked from resources and the related article.');
+assert(gtmScope?.includes('/images/resources/gtm-scoping-guide.webp') && gtmScope.includes('"@type":"Article"') && gtmScope.includes('Copy and complete this one-page brief'), 'GTM scope guide must include its image, article metadata and worksheet.');
+await access('dist/client/images/resources/gtm-scoping-guide.webp');
 assert(pageHtml.get('/resources/')?.includes('href="/resources/tourism-website-redesign/"') && tourismGuide?.includes('/images/resources/tourism-website.webp') && tourismGuide.includes('"@type":"Article"') && tourismGuide.includes('imaginary destination'), 'Tourism guide must be linked, illustrated and expose article metadata.');
 await access('dist/client/images/resources/tourism-website.webp');
 const sportsPath = '/resources/sports-club-website-redesign/';
@@ -107,6 +143,11 @@ for (const asset of ['/downloads/game-hud-state-matrix.csv', '/images/resources/
   assert(hudGuide.includes(asset), 'The HUD guide must link its asset: ' + asset);
   await access('dist/client' + asset);
 }
+const gamePilot = '/downloads/game-ui-ux-pilot-scorecard.csv';
+for (const path of [hudPath, '/services/game-ui-ux/']) {
+  assert(pageHtml.get(path)?.includes('href="' + gamePilot + '" download'), path + ': editable pilot acceptance scorecard');
+}
+await access('dist/client' + gamePilot);
 const redesignGuide = pageHtml.get(redesignPath);
 assert(redesignGuide?.includes('<h1>Website redesign handover checklist</h1>'), 'Redesign handover must render its own article.');
 assert(redesignGuide.includes('"headline":"Website redesign handover checklist"') && redesignGuide.includes('"datePublished":"2026-11-22"'), 'Redesign article metadata must match the page.');
@@ -199,14 +240,21 @@ assert((await readFile("dist/client/404.html", "utf8")).includes('content="noind
 console.log(`Routes verified: ${routes.length} unique documents, ${checkedLinks} internal links, sitemap and 404.`);
 
 assert.equal(routes.filter(route=>route.kind==='specialty').length,12);
-assert.equal(routes.filter(route=>route.kind==='case').length,26);
+assert.equal(routes.filter(route=>route.kind==='case').length,24);
+for(const slug of ['relay','lumen']) {
+  assert(!pageHtml.has(`/case-studies/${slug}/`));
+  for(const [path, html] of pageHtml) assert(!html.includes(`/case-studies/${slug}/`) && !html.includes(`/images/generated/${slug}-`), `${path} links retired work`);
+  for(const family of ['generated','portfolio']) for(const width of [720,1440,2560,3840]) {
+    await assert.rejects(access(`dist/client/images/${family}/${slug}-${width}.webp`),{code:'ENOENT'});
+  }
+}
 for(const route of routes.filter(route=>['service','specialty','offering'].includes(route.kind))) {
   const document=pageHtml.get(route.path);
   assert(document.includes('application/ld+json'), `${route.path}: structured data`);
   assert(document.includes('FAQPage'), `${route.path}: service-specific questions`);
   assert(document.includes('contact/?service='), `${route.path}: preselected brief destination`);
 }
-for(const concept of ['vora','forme','play','orbit','pulse','relay','signal','lumen','kinetic','brandkit','animation','studio','nasyrtech-studio','nasyrtech-stationery','nasyrtech-merch','nasyrtech-packaging']) {
+for(const concept of ['vora','forme','play','orbit','pulse','signal','kinetic','brandkit','animation','studio','nasyrtech-studio','nasyrtech-stationery','nasyrtech-merch','nasyrtech-packaging']) {
   for(const width of [720,1440,2560,3840]) await access(`dist/client/images/generated/${concept}-${width}.webp`);
 }
 for(const film of ['studio','product','material']) for(const quality of ['hd','4k']) await access(`dist/client/videos/nasyrtech-${film}-${quality}.mp4`);
@@ -359,7 +407,10 @@ assert.deepEqual(marketItems.map(entry => new URL(entry.item.url).pathname).sort
 const directoryBody = serviceAreaPage.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
 const cityDescriptions = new Set();
 const cityTitlePilot = new Map([
-  ['toronto', 'Toronto Fintech Explainer Videos & Web Design | NasyrTech'],
+  ['toronto', 'Toronto Web Design & Digital Services | NasyrTech'],
+  ['dubai', 'Dubai Trade Show Websites & Automation | NasyrTech'],
+  ['abu-dhabi', 'Abu Dhabi Web Design for Visitor Experiences | NasyrTech'],
+  ['new-york', 'New York City Web Design & Digital Services | NasyrTech'],
   ['dallas', 'Dallas Showroom Web Design & Product Animation | NasyrTech'],
 ]);
 const { module: { plansFor, priceSummary } } = await runnerImport('/src/pricing-data.ts');
@@ -513,6 +564,7 @@ const worksheetPage = pageHtml.get('/services/workflow-automation/');
 assert(worksheetPage.includes('id="time-savings"') && worksheetPage.includes('first pilot') && worksheetPage.includes('2.3 weeks'));
 assert(worksheetPage.includes('property="og:image" content="' + base + '/images/services/workflow-worksheet-social.webp"'));
 assert(pageHtml.get('/services/ai-automation/').includes('href="/services/workflow-automation/#time-savings"'));
+assert(pageHtml.get('/services/ai-automation/').includes('<title>AI Automation &amp; Agents for Business | NasyrTech</title>'), 'AI automation page title');
 await access('dist/client/images/services/workflow-worksheet-social.webp');
 for (const asset of ['/videos/first-workflow.mp4','/videos/first-workflow.vtt','/images/services/first-workflow-poster.webp']) {
   assert(worksheetPage.includes(asset));

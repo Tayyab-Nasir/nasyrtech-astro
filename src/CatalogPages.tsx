@@ -1,5 +1,6 @@
 import { icons, projectsByFamily, startingPoints, gameInterfaceStory, Questions, OfferingDirectory } from "./CatalogSections";
 import { WidgetSlot } from './astro/WidgetSlot';
+import scopeStyles from './pricing-scope.css?raw';
 import PricingConfigurator from './astro/PricingConfigurator';
 import { buyerQuestions } from './buyer-questions';
 import { ServiceMarketExamples } from './ServiceMarketExamples';
@@ -12,7 +13,7 @@ import { PhysicsLink } from './PhysicsControl';
 import { ScrollArtwork, serviceArt } from './VisualMedia';
 import { PortfolioCard, ServiceProcess } from './ShowcaseExperience';
 import { serviceStories } from './showcase-content';
-import { servicePath } from './routes';
+import { servicePath, projectIndex } from './routes';
 import { offerings, offeringContact, pricingPath } from './service-offerings';
 
 import { plansFor, priceSummary } from './pricing-data';
@@ -48,7 +49,7 @@ export function OfferingPage({index,ready}:{index:number;ready:boolean}) {
     {isGameInterface && <GameInterfaceBrief item={item}/>}
     {isWebsiteDesign && <WebsiteRedesignBrief item={item}/>}
     <ServiceProcess story={story}/>
-    <section className="section offering-work"><div className="section-intro"><h2><AnimatedWords text="See the thinking."/><br/><span className="soft-word"><AnimatedWords text="Explore the work."/></span></h2><p>Relevant projects from the NasyrTech portfolio.<br/>Each case study brings the approach into focus.</p></div><div className="portfolio-exhibition-grid">{projectsByFamily[item.parent].map(project=><PortfolioCard key={project} index={project}/>)}</div></section>
+    <section className="section offering-work"><div className="section-intro"><h2><AnimatedWords text="See the thinking."/><br/><span className="soft-word"><AnimatedWords text="Explore the work."/></span></h2><p>Relevant projects from the NasyrTech portfolio.<br/>Each case study brings the approach into focus.</p></div><div className="portfolio-exhibition-grid">{projectsByFamily[item.parent].map(project=><PortfolioCard key={project} index={projectIndex(project)}/>)}</div></section>
     <section className="section offering-package-callout"><Icon size={45} weight="light"/><div><h2><AnimatedWords text="The right scope for you."/></h2>{isGameInterface ? <p>{focused.name} covers {focused.summary.toLowerCase()} for {priceSummary(focused)}, with editable Figma files and export assets. The estimated delivery window is {focused.delivery}.</p> : <p>Packages from {priceSummary(focused)}. Compare the deliverables, production stages and review rounds, then choose your next move.</p>}</div><PhysicsLink href={projectLink(pricingPath(family.id,item.slug))} className="pill-button">Compare packages <ArrowUpRight size={20}/></PhysicsLink></section>
     <ServiceMarketExamples family={family.id} offering={item.slug}/>
     <Questions items={faqs} label={`About ${item.title.toLowerCase()}, the scope and where to start.`}/><OfferingDirectory parent={item.parent}/>
@@ -60,7 +61,7 @@ export default function PricingPage({ready}:{ready:boolean}) {
   const projectLink=useProjectLink();
   const faqs=pricingFaqs;
   return <>
-    <section className="section pricing-hero"><span className="catalog-kicker">Packages / built around your ambition</span><h1><AnimatedWords text="The right scope." play={ready}/><br/><span className="soft-word"><AnimatedWords text="A clear price." play={ready}/></span></h1><div><p>Choose a service. Compare the possibilities.<br/>Clear USD pricing. Defined deliverables. Your next move.</p><span>One-time projects & monthly programs.<br/>For ambitious clients worldwide.</span></div></section>
+    <style>{scopeStyles}</style><section className="section pricing-hero"><span className="catalog-kicker">Packages / built around your ambition</span><h1><AnimatedWords text="The right scope." play={ready}/><br/><span className="soft-word"><AnimatedWords text="A clear price." play={ready}/></span></h1><div><p>Choose the work you need, then compare three packages.<br/>Each price includes the listed deliverables and review rounds.</p><span>Prices in USD.<br/>Project, monthly or one-time setup fees.</span></div></section>
     <WidgetSlot fallback={<PricingConfigurator/>}/>
     <section className="section pricing-custom"><span className="catalog-kicker">Have a bigger picture in mind?</span><h2><AnimatedWords text="Connect the services."/><br/><AnimatedWords text="Build your next chapter."/></h2><p>Branding to launch. Product to campaign. AI to everyday operations.<br/>Choose your packages. We’ll connect the delivery.</p><PhysicsLink href={projectLink("/services/#service-directory")} className="pill-button light">Explore every service <ArrowUpRight size={21}/></PhysicsLink></section>
     <Questions items={faqs} label="Prices, package scope, delivery and working together."/>

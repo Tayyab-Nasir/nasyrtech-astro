@@ -91,6 +91,27 @@ test('cold roving tab key selects the next category and keeps keyboard focus',as
   assert.equal($('#pricing-category-1').getAttribute('aria-selected'),'true');assert.equal(w.document.activeElement.id,'pricing-category-1');
 });
 
+test('package guarantees are plain feature rows and Choose remains the only card link',async t=>{
+  const {$,w,press,mount}=await fixture(t);
+  const labels=['100% satisfaction guarantee','100% moneyback guarantee','100% custom artwork'];
+  function checkCards(){
+    const cards=[...w.document.querySelectorAll('.pricing-plan')];
+    assert.equal(cards.length,3);
+    for(const card of cards){
+      const rows=[...card.querySelectorAll('li')].map(li=>li.textContent);
+      assert.deepEqual(rows.filter(text=>text.startsWith('100%')),labels);
+      const links=card.querySelectorAll('a');
+      assert.equal(links.length,1);
+      assert.match(links[0].getAttribute('href'),/^\/contact\/\?/);
+    }
+  }
+  checkCards();
+  press($('.pricing-compare-toggle'),' ');
+  checkCards();
+  await mount();
+  checkCards();
+});
+
 test('cold Tab, modified keys, nonprimary clicks and native package links are not consumed',async t=>{
   const {$,w,key,click,mount}=await fixture(t);const cat=$('#pricing-category-1'),link=$('.pricing-plan.is-featured a');
   for(const [k,mod] of [['Tab',{}],['Tab',{shiftKey:true}],['ArrowRight',{ctrlKey:true}],['Home',{metaKey:true}],['Enter',{altKey:true}]])assert.equal(key(cat,k,mod),true);
@@ -322,12 +343,20 @@ function immediatePanel(doc,slug){
   assert.equal(gated(panel.querySelector('a')),false);
 }
 for(const phase of ['parser','held'])test('synchronous all 85 offers, second choice, focus and all plan fields: '+phase,async t=>{
- const {$,w,start,press}=await fixture(t,'',()=>new Promise(()=>{}));if(phase==='held')start();const writes=observeHistory(w),len=w.history.length;
+ const {$,w,start,press}=await fixture(t,'',()=>new Promise(()=>{}));if(phase==='held')start();const writes=observeHistory(w),len=w.history.length;let scopeChanges=0;
  for(const [i,group] of index.entries()){
    const cat=$('#pricing-category-'+i);press(cat,'Enter');immediatePanel(w.document,group.offers[0]);assert.equal(w.document.activeElement,cat);
-   for(const slug of group.offers){press($('#pricing-service-'+slug),' ');immediatePanel(w.document,slug);assert.equal(w.document.activeElement.id,'pricing-service-'+slug);}
+   for(const slug of group.offers){
+     let control=$('#pricing-service-'+slug);
+     if(!control){
+       const parent=expectedView(slug).querySelector('.pricing-service-tabs [aria-selected="true"]').id;
+       press($('#'+parent),'Enter');scopeChanges++;control=$('#pricing-service-'+slug);
+     }
+     assert.ok(control,slug+' must be reachable from its pricing group');
+     press(control,' ');immediatePanel(w.document,slug);assert.equal(w.document.activeElement.id,'pricing-service-'+slug);
+   }
  }
- assert.equal(writes.length,index.length+index.flatMap(g=>g.offers).length);assert.equal(w.history.length,len);
+ assert.equal(writes.length,index.length+index.flatMap(g=>g.offers).length+scopeChanges);assert.equal(w.history.length,len);
 });
 
 // Real parser reentrancy: the sentinel issues input inside the original stream,
@@ -347,4 +376,21 @@ for(const keepOpen of [false,true])test(`partial SSR choice, native defaults, se
  const postTail=state(w);assert.equal(d.querySelectorAll('#packages').length,1);assert.equal(d.querySelectorAll('#pricing-plan-panel').length,1);assert.deepEqual(postTail,keepOpen?snapshots[1]:snapshots[2]);assert.deepEqual(postTail.links,[...expectedDoc.querySelectorAll('.pricing-plan a')].map(a=>a.getAttribute('href')));assert.equal(postTail.focus,'pricing-service-'+second);
  const held=Promise.withResolvers(),done=directive(()=>held.promise,{value:JSON.stringify({index,integrity})},island);assert.ok(pending);await act(async()=>{held.resolve(async()=>{await reactClient(island)(Pricing,{},{},{client:'pricing'});island.removeAttribute('ssr');mounted=true});await done});assert.deepEqual(state(w),postTail);assert.equal(writes.length,2);
  const toggle=d.querySelector('.pricing-compare-toggle');await act(async()=>toggle.click());assert.equal(toggle.getAttribute('aria-expanded'),String(!keepOpen));assert.deepEqual(state(w).rows,keepOpen?snapshots[2].rows:snapshots[1].rows);await act(async()=>toggle.click());assert.deepEqual(state(w),postTail);pending.resolve(viewResponse(second));await new Promise(setImmediate);assert.deepEqual(state(w),postTail);assert.equal(writes.length,2);
+});
+
+test('animation formats show one tab each with separately priced production extras', async t=>{
+ const {$,w,press}=await fixture(t);
+ press($('#pricing-category-4'),'Enter');
+ for(const [base,extended,prices,extra] of [
+   ['2d-animation','animated-explainer-videos',['$499','$599'],'6-second teaser'],
+   ['whiteboard-animation','whiteboard-explainer-videos',['$349','$399'],'PDF guide'],
+ ]){
+   press($('#pricing-service-'+base),'Enter');
+   assert.equal(w.document.querySelectorAll('.pricing-service-tabs #pricing-service-'+extended).length,0);
+   assert.equal($('.pricing-quote strong').textContent,prices[0]);
+   press($('[data-pricing-scope="'+extended+'"]'),'Enter');
+   assert.equal($('.pricing-quote strong').textContent,prices[1]);
+   assert.ok($('.pricing-fit').textContent.includes(extra));
+   assert.equal(new URL($('.pricing-plan a').href).searchParams.get('offering'),extended);
+ }
 });

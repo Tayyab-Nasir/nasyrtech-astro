@@ -13,7 +13,7 @@ const document = documents[kind];
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">{document.title}</span></nav>
       <div class="legal-hero-grid">
         <h1><AnimatedWords text={document.first}/><br/><span><AnimatedWords text={document.second}/></span></h1>
-        <div class="legal-intro"><p>{document.description}</p><span>Last updated November 20, 2026</span></div>
+        <div class="legal-intro"><p>{document.description}</p><span>Last updated {document.updated}</span></div>
       </div>
     </section>
     <div class="section legal-layout">

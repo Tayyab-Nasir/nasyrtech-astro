@@ -45,12 +45,12 @@ export const marketBriefs: Record<string, MarketBrief> = {
       },
     },
     checklist: [
-      "A sample workflow with fictional figures",
-      "The question your sales team answers most",
-      "Where the viewer goes after the explainer",
+      "The customer task and the next action you want",
+      "A sample workflow with fictional figures and the person who reviews exceptions",
+      "Existing pages or systems, approved content and the project approver",
     ],
-    question: "What should go in a Toronto explainer-video brief?",
-    answer: "Pick one viewer and one task. For a reconciliation tool, send a sample transaction, the current screens and the step people find confusing. Name the person who can approve the script and say where the film will play.",
+    question: "What should a Toronto digital project brief include?",
+    answer: "Choose the audience and the task you want to improve. For a website, share the pages, content and enquiry path; for automation, identify the systems, owner and exceptions. For marketing, describe the audience and offer. For an explainer, add a sample workflow, the confusing step, where the film will play and who approves the script.",
   },
   'new-york': {
     headline: "Help a specifier choose a finish",
@@ -64,6 +64,7 @@ export const marketBriefs: Record<string, MarketBrief> = {
       website: {
         slug: 'ecommerce-product-pages',
         text: "Pair installation photographs with dimensions, available finishes and a sample request on the same page.",
+        relatedSlug: 'website-design',
       },
       automation: {
         slug: 'customer-support-workflows',
@@ -506,6 +507,7 @@ export const marketBriefs: Record<string, MarketBrief> = {
       website: {
         slug: 'landing-page-design',
         text: 'Give each fragrance sample a mobile page with collection notes, available bottle sizes and a trade enquiry.',
+        relatedSlug: 'website-design',
       },
       automation: {
         slug: 'business-process-automation',

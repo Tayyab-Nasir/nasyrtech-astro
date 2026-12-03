@@ -11,8 +11,8 @@ const sourceMedia: Record<string, { width:number; height:number; widths:number[]
   'emirates-seat-view': {width:1440,height:900,widths:[1440],src:'/images/emirates-seat-experience/seat-view.webp'},
 };
 export const isSourceArt=(name:string)=>Boolean(sourceMedia[name]);
-export const projectArt = ['vora','forme','play','nasyrtech-stationery','orbit','pulse','relay','signal','lumen','kinetic','cybertruck-web','cdrc-web',...addedCompletedProjects.map(p=>p.art!),...expansionProjects.map(p=>p.art!)];
-export const serviceArt = ['brandkit','orbit','pulse','signal','animation','play','relay'];
+export const projectArt = ['vora','forme','play','nasyrtech-stationery','orbit','pulse','signal','kinetic','cybertruck-web','cdrc-web',...addedCompletedProjects.map(p=>p.art!),...expansionProjects.map(p=>p.art!)];
+export const serviceArt = ['brandkit','orbit','pulse','signal','animation','play','whatsapp-workflow'];
 export const artworkAlt: Record<string,string> = {
   'emirates-cabin-plan':'The Cabin Atlas Business Class model shows four staggered columns, two aisles and a window along each side.',
   'emirates-seat-view':'Passenger-eye 3D view from First Class seat 1A, looking toward the suite screen and the aircraft windows.',
@@ -26,9 +26,7 @@ export const artworkAlt: Record<string,string> = {
   brandkit: 'Royal-blue stationery, textured paper, silver cards and a navy tote in a brand application concept',
   orbit: 'ORBIT e-commerce concept presented on a laptop beside outdoor products on a limestone plinth',
   pulse: 'PULSE mobile wellness app concept displayed on three graphite phones with blue exercise accessories',
-  relay: 'Glass AI core connecting document panels and server modules through illuminated blue data paths',
   signal: 'SIGNAL royal-blue billboard and campaign installation in a modern architectural plaza',
-  lumen: 'LUMEN SaaS planning interface on a desktop and tablet in a refined product workspace',
   kinetic: 'Sculptural metallic M and dimensional cobalt ribbons in a cinematic motion-design scene',
   animation: 'An animation production desk with storyboard frames, character sketches and a dimensional product scene',
   studio: 'An art-directed creative workspace with material samples, design books and a blue workstation',

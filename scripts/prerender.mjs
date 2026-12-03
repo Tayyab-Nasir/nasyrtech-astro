@@ -127,10 +127,12 @@ const contentUpdates = new Map([
   ['/case-studies/', '2026-11-29'],
   ['/case-studies/matchday-pass/', '2026-11-29'],
   ['/resources/', '2026-11-29'],
+  ['/resources/3d-airline-seat-map/', '2026-12-02'],
   ['/resources/football-ticketing-website-design/', '2026-11-29'],
   ['/resources/regional-launch-checklist/', '2026-11-22'],
   ['/resources/game-hud-handoff/', '2026-11-22'],
   ['/resources/gtm-engineering-sales-sequences/', '2026-11-22'],
+  ['/resources/gtm-engineering-project-scope/', '2026-11-29'],
   ['/resources/website-redesign-handover/', '2026-11-22'],
   ['/resources/tourism-website-redesign/', '2026-11-24'],
   ['/resources/sports-club-website-redesign/', '2026-11-29'],
@@ -141,8 +143,11 @@ const contentUpdates = new Map([
   ['/resources/choose-first-workflow-automation/', '2026-11-21'],
 ]);
 export const sitemap = entries => {
-  const urls = entries.map(({path}) => {
-    const date = contentUpdates.get(path);
+  const urls = entries.map(({path, kind, articleModified, articleDate}) => {
+    // Use the editorial date when a guide has no separately recorded change.
+    // A code change or rebuild alone is not a material page edit.
+    const date = contentUpdates.get(path) ??
+      (kind === 'resource-article' ? (articleModified ?? articleDate) : undefined);
     const lastmod = date ? `<lastmod>${date}</lastmod>` : '';
     return `  <url><loc>${origin + path}</loc>${lastmod}</url>`;
   });

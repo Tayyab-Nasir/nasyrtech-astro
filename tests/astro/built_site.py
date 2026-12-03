@@ -15,7 +15,14 @@ ORIGIN = 'https://www.nasyrtech.com'
 # against the 92e3337 original build and its byte-matching live sitemap.
 PUBLIC_PATHS = Path(__file__).with_name('publication-2026-11-28.txt').read_text(encoding='ascii').splitlines()
 SPORTS_PATH = '/resources/sports-club-website-redesign/'
-LAB_EDITORIAL_PATHS = {'/case-studies/matchday-pass/', '/resources/football-ticketing-website-design/', '/case-studies/emirates-seat-experience/'}
+LAB_EDITORIAL_PATHS = {
+    '/case-studies/matchday-pass/',
+    '/case-studies/emirates-seat-experience/',
+    '/resources/football-ticketing-website-design/',
+    '/resources/3d-airline-seat-map/',
+    '/resources/dubai-mobile-app-scoping/',
+    '/resources/gtm-engineering-project-scope/',
+}
 
 
 class Document(HTMLParser):
@@ -63,7 +70,7 @@ class BuiltSite(unittest.TestCase):
         self.assertTrue(manifest.is_file(), 'Missing built source-route manifest in dist/client')
         pages = json.loads(manifest.read_text(encoding='utf8'))
         paths = [p['path'] for p in pages]
-        self.assertEqual(len(set(PUBLIC_PATHS)), 178)
+        self.assertEqual(len(set(PUBLIC_PATHS)), 176)
         self.assertEqual([p for p in paths if p not in LAB_EDITORIAL_PATHS], PUBLIC_PATHS)
         self.assertEqual(set(paths) - set(PUBLIC_PATHS), LAB_EDITORIAL_PATHS)
         self.assertEqual(len(paths), len(set(paths)))
@@ -87,8 +94,8 @@ class BuiltSite(unittest.TestCase):
             self.assertEqual(hub.count(f'href="{SPORTS_PATH}"><h3>{headline}</h3>'), 1)
         with self.subTest('article body, links, labels and metadata'):
             self.assertTrue(route.is_file(), SPORTS_PATH)
-            # Complete v94 article DOM fingerprint. JSX and Astro indentation and
-            # a void element's optional trailing slash do not change its content.
+            # Current published article DOM fingerprint. JSX and Astro indentation
+            # and a void element's optional trailing slash do not change its content.
             fragments = re.findall(rb'<article\b[^>]*>.*?</article>', route.read_bytes(), re.S)
             class Content(HTMLParser):
                 def __init__(self): super().__init__(); self.tokens=[]
@@ -104,7 +111,7 @@ class BuiltSite(unittest.TestCase):
             self.assertEqual(fragments[0].count(crosslink), 1)
             article=Content();article.feed(fragments[0].replace(crosslink, b'').decode())
             encoded=json.dumps(article.tokens,ensure_ascii=False,separators=(',',':')).encode()
-            self.assertEqual(hashlib.sha256(encoded).hexdigest(),'1688e20d7f8620edf0899210d68b228eaed4aafae6ac68fe0ecbef4a929e7541')
+            self.assertEqual(hashlib.sha256(encoded).hexdigest(),'d1fa4b7f77a9503a90eb8c849c60c1b2980fdcb3043ea4083a13fee9e92312dd')
             d = Document(route)
             self.assertEqual(len(d.attrs('h1')), 1)
             self.assertIn(f'<h1>{headline}</h1>'.encode(), fragments[0])
@@ -233,6 +240,26 @@ class BuiltSite(unittest.TestCase):
                 self.assertEqual([p.fragment for p in links],['project-brief']*3)
                 self.assertEqual([parse_qs(p.query) for p in links],
                     [{'service':[families[slug]],'offering':[slug],'package':[plan]} for plan in ('Focused','Complete','Connected')])
+
+    def test_guarantee_labels_on_every_package_and_first_review_terms(self):
+        pricing = doc('/pricing/')
+        guarantees = (
+            '100% satisfaction guarantee',
+            '100% moneyback guarantee',
+            '100% custom artwork',
+        )
+        entities = (json.loads(data).get('mainEntity') for attrs, data, _ in pricing.scripts
+                    if attrs.get('type') == 'application/ld+json')
+        catalog = next(entity for entity in entities if isinstance(entity, dict) and entity.get('@type') == 'OfferCatalog')
+        plans = [plan for service in catalog['itemListElement'] for plan in service['itemListElement']]
+        self.assertEqual(len(plans), 255)
+        for guarantee in guarantees:
+            self.assertEqual(pricing.data.count(guarantee), 3)
+            for plan in plans:
+                self.assertEqual(plan['description'].count(guarantee), 1, plan['name'])
+        terms = doc('/terms-and-conditions/')
+        self.assertIn('cancellations-and-refunds', [a.get('id') for a in terms.attrs('section')])
+        self.assertIn('ask for a refund at that review, before you approve it', ' '.join(terms.data))
 
     def test_artwork_stylesheets(self):
         # Digests of the two approved, served stylesheets. This check reads only

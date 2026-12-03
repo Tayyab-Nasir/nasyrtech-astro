@@ -27,4 +27,4 @@ No unlimited revision, guaranteed ranking, guaranteed sales, unsupported staffin
 
 The pricing document exposes 85 service entries and 255 USD Offers in an OfferCatalog. Each dedicated service document exposes its matching three Offers and visible pricing FAQ. Monthly, project and setup units are explicit. Canonical URLs remain the existing service paths; pricing query filters do not create duplicate indexable pages. This makes the published prices machine-readable without implying a ranking guarantee or an online checkout.
 
-The complete current package inventory is in `pricing-package-inventory.csv` beside this file. It is generated from the built pricing document, so its rows reflect the published structured data rather than a separately maintained price list.
+The companion `pricing-package-inventory.csv` lists all 255 package prices and inclusions in this checkout. The local pricing review uses the existing USD rates.

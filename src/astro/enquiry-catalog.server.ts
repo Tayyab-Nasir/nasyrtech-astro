@@ -9,7 +9,8 @@ export const enquiryCatalog = {
   offers: offerings.map(offer => ({
     slug:offer.slug, title:offer.title, parent:offer.parent,
     plans: plansFor(offer).map(plan => ({
-      name:plan.name, price:priceSummary(plan), summary:plan.summary,
+      name:plan.name, price:priceSummary(plan),
+      summary:[plan.summary, plan.features[0], plan.revisions].join(' · '),
     })),
   })),
 };

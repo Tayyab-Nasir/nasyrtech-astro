@@ -11,7 +11,7 @@ import {
 import { AnimatedWords, usePageActive, useSiteMotion } from "./MotionExperience";
 import { projects } from "./content";
 import { artSrcSet, projectArt } from "./media-catalog";
-import { projectPath } from "./routes";
+import { projectPath, projectIndex } from "./routes";
 import { PixelReveal } from "./PixelReveal";
 
 const slides = [
@@ -21,7 +21,7 @@ const slides = [
     lines: ["Make your", "mark."],
     body: "An identity people recognise. A story they remember. Logo design, brand guidelines, packaging, print and merchandise, considered together from the first sketch to the final detail.",
     tags: ["Logo & guidelines", "Packaging", "Print", "Merchandise"],
-    project: 0,
+    project: 'vora',
     service: "branding-design",
   },
   {
@@ -30,7 +30,7 @@ const slides = [
     lines: ["Build your", "digital home."],
     body: "Website design and development that puts people first. From custom sites and landing pages to Shopify stores, WordPress, Webflow and Walmart or eBay storefronts, built around your business.",
     tags: ["Custom websites", "Shopify", "WordPress / Webflow", "Marketplace stores"],
-    project: 4,
+    project: 'orbit',
     service: "websites-ecommerce",
   },
   {
@@ -39,7 +39,7 @@ const slides = [
     lines: ["From idea", "to everyday."],
     body: "Turn a useful idea into a digital product. UI/UX design, web app development, mobile apps and SaaS interfaces, shaped around the people who will use them every day.",
     tags: ["UI/UX design", "Web apps", "Mobile apps", "SaaS products"],
-    project: 5,
+    project: 'pulse',
     service: "apps-products",
   },
   {
@@ -48,7 +48,7 @@ const slides = [
     lines: ["Reach the", "right people."],
     body: "Connect your brand with its next audience. SEO, Google Ads and PPC, paid social campaigns, social media management, email marketing, cold outreach and lead generation, with a clear plan behind the creative.",
     tags: ["SEO", "Google Ads / PPC", "Social media", "Email & outreach", "Lead generation"],
-    project: 7,
+    project: 'signal',
     service: "marketing-growth",
   },
   {
@@ -57,7 +57,7 @@ const slides = [
     lines: ["Stories that", "move people."],
     body: "Make your message easy to see and remember. 2D and whiteboard explainers, 3D product animation, motion graphics, SaaS videos, promotional films, UGC ad creative and AI avatar videos.",
     tags: ["2D & whiteboard", "3D product", "Motion graphics", "SaaS videos", "UGC & avatars"],
-    project: 9,
+    project: 'kinetic',
     service: "animation-video",
   },
   {
@@ -66,7 +66,7 @@ const slides = [
     lines: ["Built to", "play."],
     body: "Give people a world to take part in. Game design and development, 2D and 3D prototypes, browser and mobile games, WebGL experiences and playful brand interactions, from the first mechanic to the final build.",
     tags: ["2D & 3D games", "Browser & mobile", "WebGL", "Playable brands"],
-    project: 2,
+    project: 'play-shift',
     service: "games-experiences",
   },
   {
@@ -75,7 +75,7 @@ const slides = [
     lines: ["Make work", "flow."],
     body: "Connect the tools and tasks behind your business. Custom AI solutions, chatbots, voice agents, WhatsApp bots and workflow automation, including inventory, customer support and e-commerce operations, with people in control.",
     tags: ["Custom AI", "Chatbots & voice", "WhatsApp bots", "Workflow automation", "Inventory & commerce"],
-    project: 6,
+    project: 'whatsapp-workflow',
     service: "ai-automation",
   },
 ];
@@ -167,7 +167,7 @@ export default function CapabilityReel() {
     return () => cancelAnimationFrame(frame);
   }, [playing, index, cycle, progress]);
   const slide = slides[index],
-    project = projects[slide.project];
+    project = projects[projectIndex(slide.project)];
   return (
     <section
       ref={ref}
@@ -265,10 +265,10 @@ export default function CapabilityReel() {
                 Explore this service <ArrowUpRight size={23} />
               </a>
             </div>
-            <a className="capability-art pixel-target" href={projectPath(slide.project)} aria-label={`Explore ${project.name} concept study`} draggable={false} data-cursor="VIEW">
+            <a className="capability-art pixel-target" href={projectPath(projectIndex(slide.project))} aria-label={`Explore ${project.name} concept study`} draggable={false} data-cursor="VIEW">
               <m.img
                 src={project.image}
-                srcSet={artSrcSet(projectArt[slide.project])}
+                srcSet={artSrcSet(projectArt[projectIndex(slide.project)])}
                 sizes="(max-width: 760px) 92vw, 50vw"
                 alt={project.alt}
                 width="3840"

@@ -3,7 +3,7 @@ const sharp=require('C:/Users/Asus/.cache/codex-runtimes/codex-primary-runtime/d
 const records=JSON.parse(fs.readFileSync(process.argv[2]||'assets/generation-manifest.json','utf8'));
 const imprint='C:/Users/Asus/.codex/skills/impeccable/scripts/impeccable.cmd';
 const families=['branding-design','websites-ecommerce','apps-products','marketing-growth','animation-video','games-experiences','ai-automation'];
-const familyArt=['brandkit','orbit','pulse','signal','animation','play','relay'];
+const familyArt=['brandkit','orbit','pulse','signal','animation','play'];
 (async()=>{
 fs.mkdirSync('assets/generated',{recursive:true});fs.mkdirSync('public/images/generated',{recursive:true});
 const manifest=[];
@@ -23,6 +23,12 @@ for(const item of records){
  }}
  manifest.push({name:item.name,prompt:item.prompt,source:original,sourceWidth:meta.width,sourceHeight:meta.height,generator:'ChatGPT built-in image generator; model selector unavailable',delivery:'Responsive WebP; 2560 and 3840 widths are upscaled from the retained original, not native generated 4K',outputs});
  console.log(`Prepared ${item.name}: ${meta.width}x${meta.height} original; 4 responsive sizes`);
+}
+// The automation service uses the retained workflow example at every responsive size.
+for(const width of [720,1440,2560,3840]){
+ await sharp('public/images/projects/whatsapp-workflow-1672.webp')
+  .resize(width,Math.round(width*9/16),{fit:'cover'}).webp({quality:85})
+  .toFile(`public/images/services/ai-automation-${width}.webp`);
 }
 const old=fs.existsSync('assets/generation-manifest.json')?JSON.parse(fs.readFileSync('assets/generation-manifest.json','utf8')):[];
 fs.writeFileSync('assets/generation-manifest.json',JSON.stringify([...old.filter(x=>!manifest.some(y=>y.name===x.name)),...manifest],null,2));

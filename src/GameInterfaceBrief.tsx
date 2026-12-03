@@ -16,6 +16,7 @@ export function GameInterfaceBrief({ item }: { item: Offering }) {
         <p>A player pauses a fictional puzzle game between checkpoints. Before they return to the map, the exit screen needs to tell them which progress they’ll keep.</p>
         <div className="game-brief-links">
           <a className="game-brief-download" href="/downloads/game-ui-ux-screen-brief.txt" download><DownloadSimple size={18} aria-hidden="true"/>Download the screen brief (.txt)</a>
+          <a className="game-brief-download" href="/downloads/game-ui-ux-pilot-scorecard.csv" download><DownloadSimple size={18} aria-hidden="true"/>Download the pilot acceptance scorecard (.csv)</a>
           <a className="game-brief-compare" href={packages}>Compare Game UI/UX packages <ArrowRight size={17} aria-hidden="true"/></a>
           <a className="game-brief-compare" href="/resources/game-hud-handoff/">Read the game HUD handoff checklist <ArrowRight size={17} aria-hidden="true"/></a>
         </div>
