@@ -1,27 +1,17 @@
-import { artSrc, artworkAlt, projectArt, serviceArt } from './media-catalog';
+import { artSrc, artworkAlt, serviceArt } from './media-catalog';
 import { newConcepts } from "./showcase-content";
 import { completedProjects } from './completed-projects';
 import type { CompletedProject } from './completed-projects';
 import { expansionProjects } from './project-expansion';
-export type Project = {
-  name:string;description:string;type:string;image:string;alt:string;tags:string[];body:string[];
-  status:'concept'|'in-house'|'completed';
-} & Partial<Omit<CompletedProject,'name'|'description'|'type'|'image'|'alt'|'tags'|'body'|'status'>>;
+type ProjectFields = 'slug'|'name'|'description'|'type'|'image'|'alt'|'tags'|'body'|'categories'|'related'|'challenge'|'application'|'takeaway';
+export type Project = Pick<CompletedProject, ProjectFields> & Partial<Omit<CompletedProject, ProjectFields|'status'|'art'>> & {
+  art:string; status:'concept'|'in-house'|'completed';
+};
 export const projects: Project[] = [
   {
-    name: "VORA",
-    description: "Turning up the volume on a new identity.",
-    type: "Brand identity & art direction",
-    image: "/images/vora-audio.webp",
-    alt: "Black VORA headphones and blue packaging on a vivid blue studio backdrop",
-    tags: ["Brand strategy", "Identity", "Art direction"],
-    body: [
-      "A self-initiated concept for an audio brand with something to say. VORA explores how a confident identity can make everyday technology feel personal.",
-      "The direction brings oversized typography, a saturated blue palette, and precise product imagery into one recognisable system. It is designed to travel from packaging and merchandise to a digital storefront.",
-      "Scope explored: positioning, wordmark, packaging direction, art direction, and an e-commerce visual language. This is a concept study, not a commissioned client project.",
-    ],
-  },
-  {
+    slug: 'forme', art: 'forme', status: 'concept' as const,
+    related: [0, 1], categories: ['Branding', 'Websites'],
+    challenge: "Create a skincare direction that makes choosing feel simple. The brief explores how restraint, useful product information and tactile materials could bring clarity to a crowded category.", application: "A packaging family and storefront direction share generous spacing and a clear hierarchy. Silver and chalk-white materials create continuity between the physical product and its digital presentation.", takeaway: "A calm, coherent identity that gives the product room to speak.",
     name: "FORME",
     description: "A quieter kind of confidence.",
     type: "Branding & digital direction",
@@ -35,19 +25,9 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "PLAY/SHIFT",
-    description: "Serious about the power of play.",
-    type: "Campaign & interactive direction",
-    image: "/images/play-shift.webp",
-    alt: "Cobalt and lime game controller and glossy geometric objects in a blue studio",
-    tags: ["Campaign", "3D direction", "Interactive"],
-    body: [
-      "An original concept at the intersection of games, culture, and visual experimentation. PLAY/SHIFT takes the energy of play and turns it into a bold campaign direction.",
-      "Glossy blue forms and sharp lime accents create a world that can move between interactive experiences, animation, and social campaigns. The idea is simple: invite people to participate.",
-      "Scope explored: campaign identity, 3D art direction, motion language, and interactive experience concepts. This is self-initiated exploratory work.",
-    ],
-  },
-  {
+    slug: 'nasyrtech', art: 'nasyrtech-stationery', status: 'in-house' as const,
+    related: [0, 1, 4], categories: ['Branding', 'Websites', 'Motion & video'],
+    challenge: "Connect a broad creative and technology offering through one recognisable identity. The supplied circuit-inspired N and custom wordmark provide the starting point for the NasyrTech experience.", application: "The original mark appears in the opening animation, site navigation, editorial sections and dimensional footer. Royal blue, Archivo typography and repeatable motion connect the identity across the website.", takeaway: "A consistent digital identity with movement built into its expression.",
     name: "NasyrTech",
     description: "Our identity, brought to life.",
     type: "Identity & motion system",
@@ -60,10 +40,14 @@ export const projects: Project[] = [
       "Scope: brand application, logo motion and interactive website direction. This is our own identity study, not a commissioned client engagement."
     ],
   },
-  ...newConcepts,
+  ...newConcepts.map(p => ({...p, art:p.media, status:'concept' as const})),
   ...completedProjects,
   ...expansionProjects,
-].map((project,index):Project=>({...project,status:'status' in project?project.status:index===3?'in-house':'concept',image:artSrc(projectArt[index]),alt:artworkAlt[projectArt[index]] || project.alt}));
+].map((project):Project => {
+  const art = project.art!;
+  return {...project, art, image:artSrc(art), alt:artworkAlt[art] || project.alt};
+});
+export const projectArt = projects.map(project => project.art);
 export const projectAttribution = (index:number) => projects[index].attribution || (projects[index].status==='in-house'?'In-house identity':'Original concept');
 export const projectOrder = () => projects.map((_,index)=>index).sort((a,b)=>
   Number(projects[b].status==='completed')-Number(projects[a].status==='completed') ||

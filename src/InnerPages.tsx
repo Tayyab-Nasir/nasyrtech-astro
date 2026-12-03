@@ -1,5 +1,5 @@
 import { OfferingDirectory } from './CatalogSections';
-import { ImageStage, projectServices, conceptNotes, disciplineIcons } from "./ProjectSections";
+import { ImageStage, disciplineIcons } from "./ProjectSections";
 import LegalPage from './LegalPage';
 import { PixelReveal } from './PixelReveal';
 import { ScrollArtwork, ArtImage, projectArt, artSrcSet } from './VisualMedia';
@@ -12,6 +12,7 @@ import { projects, services, projectAttribution, projectOrder } from "./content"
 import { ExpandedPortfolio, ServiceExperience, SpecialtyPage, MotionFilm, ProjectImage } from "./ShowcaseExperience";
 
 import { ProjectMedia, WorkflowConcept } from './ProjectMedia';
+import { ClientFilm } from './ClientFilm';
 import { ConceptIdentity } from './ConceptIdentity';
 import AboutSection from "./AboutSection";
 import ProcessSection from "./ProcessSection";
@@ -93,7 +94,7 @@ function CasesPage({ ready }: { ready: boolean }) {
 
 function CasePage({ index, ready }: { index:number; ready:boolean }) {
   const projectLink = useProjectLink();
-  const project=projects[index], notes=project.challenge?{challenge:project.challenge,application:project.application,takeaway:project.takeaway}:conceptNotes[index], next=(index+1)%projects.length;
+  const project=projects[index], next=(index+1)%projects.length;
   const completed=project.status==='completed';
   const gameInterface = project.slug === 'boddle' ? offerings.find(item => item.slug === 'game-ui-ux') : undefined;
   return <>
@@ -103,9 +104,9 @@ function CasePage({ index, ready }: { index:number; ready:boolean }) {
       <div className="case-meta"><span>{project.type}</span><span>{projectAttribution(index)}</span>{project.year&&<span>{project.year}</span>}</div>
       {project.liveUrl&&<div className="case-live-link"><PhysicsLink href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-link">Explore the live website <ArrowUpRight size={22}/><span className="sr-only"> (opens in a new tab)</span></PhysicsLink><span>{new URL(project.liveUrl).hostname}</span></div>}
     </section>
-    {project.websiteMedia||project.embedVideoId?<ProjectMedia key={project.name} project={project}/>:<div className="case-cover"><ImageStage src={project.image} alt={project.alt} srcSet={artSrcSet(projectArt[index])} preserveFrame={completed||Boolean(project.workflow)} eager/></div>}
-    <section className="section case-narrative"><aside><h2><AnimatedWords text="The brief."/></h2><p>{project.brief || (index===3?"Our own identity, brought into the digital experience.":"An independent exploration of what a brand could become.")}</p><div className="case-tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div></aside><div><p className="case-lead">{project.body[0]}</p><p>{notes.challenge}</p><h2><AnimatedWords text="The direction."/></h2><p>{project.body[1]}</p><h2><AnimatedWords text={completed?"The delivery.":"The application."}/></h2><p>{notes.application}</p><p className="case-disclosure">{project.body[2]}</p></div></section>
-    <ConceptIdentity index={index}/>
+    {project.clientFilm?<section className="section project-media client-case-film" aria-label={project.clientFilm.label}><ClientFilm film={project.clientFilm}/></section>:project.websiteMedia||project.embedVideoId?<ProjectMedia key={project.name} project={project}/>:<div className="case-cover"><ImageStage src={project.image} alt={project.alt} srcSet={artSrcSet(projectArt[index])} preserveFrame={completed||Boolean(project.workflow)} eager/></div>}
+    <section className="section case-narrative"><aside><h2><AnimatedWords text="The brief."/></h2><p>{project.brief || (project.status==='in-house'?"Our own identity, brought into the digital experience.":"An independent exploration of what a brand could become.")}</p><div className="case-tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div></aside><div><p className="case-lead">{project.body[0]}</p><p>{project.challenge}</p><h2><AnimatedWords text="The direction."/></h2><p>{project.body[1]}</p><h2><AnimatedWords text={completed?"The delivery.":"The application."}/></h2><p>{project.application}</p><p className="case-disclosure">{project.body[2]}</p>{project.technologyNote&&<><h2><AnimatedWords text="On the live storefront."/></h2><p>{project.technologyNote}</p></>}</div></section>
+    <ConceptIdentity slug={project.slug}/>
     {project.workflow&&<WorkflowConcept kind={project.workflow}/>}
     {project.gallery && <section className="section completed-project-gallery" aria-labelledby="project-gallery-title">
       <div className="section-intro">
@@ -123,9 +124,8 @@ function CasePage({ index, ready }: { index:number; ready:boolean }) {
       </p>}
     </section>}
     {project.film&&<section className="section completed-project-film" aria-label={`${project.name} website footage`}><MotionFilm film={project.film}/><p className="visual-caption">{project.filmCaption}</p></section>}
-    {(index===0||index===2||project.slug==='kinetic')&&<section className="case-extra-media" aria-label="Original concept motion showcase"><MotionFilm film={index===0?"product":"studio"}/></section>}
-    <section className="section case-takeaway"><Asterisk size={54} weight="bold" aria-hidden="true"/><h2><AnimatedWords text={notes.takeaway!}/></h2></section>
-    <section className="section case-service-links"><h2><AnimatedWords text="Connect the disciplines."/></h2><div>{(project.related||projectServices[index]).map(i=><a className="directory-row pixel-target" key={services[i].id} href={projectLink(servicePath(services[i].id))}><h3>{services[i].title}</h3><ArrowUpRight size={24}/><PixelReveal compact label="Explore this service."/></a>)}</div></section>
+    <section className="section case-takeaway"><Asterisk size={54} weight="bold" aria-hidden="true"/><h2><AnimatedWords text={project.takeaway}/></h2></section>
+    <section className="section case-service-links"><h2><AnimatedWords text="Connect the disciplines."/></h2><div>{project.related.map(i=><a className="directory-row pixel-target" key={services[i].id} href={projectLink(servicePath(services[i].id))}><h3>{services[i].title}</h3><ArrowUpRight size={24}/><PixelReveal compact label="Explore this service."/></a>)}</div></section>
     {gameInterface
       ? <ProjectInvitation title="Have a game interface" second="in mind?" href={offeringContact(gameInterface)} label="Brief a game interface"/>
       : <ProjectInvitation title="A direction for your brand." second="A place to begin."/>}

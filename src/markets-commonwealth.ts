@@ -13,7 +13,7 @@ export const commonwealthMarkets: Market[] = [
   },
   {
     slug: "ottawa", city: "Ottawa", region: "Ontario", country: "Canada",
-    focus: "Photonics pilot-run enquiries", caseSlug: "animation-straightsource",
+    focus: "Photonics pilot-run enquiries", caseSlug: "microsoft-onenote",
     description: "Help Ottawa photonics buyers scope a pilot fabrication run with a capabilities website, engineering enquiries, technical content and process animation.",
   },
   {
@@ -43,7 +43,7 @@ export const commonwealthMarkets: Market[] = [
   },
   {
     slug: "perth", city: "Perth", region: "Western Australia", country: "Australia",
-    focus: "Industrial robotics field trials", caseSlug: "animation-straightsource",
+    focus: "Industrial robotics field trials", caseSlug: "microsoft-onenote",
     description: "Help Perth technology suppliers scope a field trial with a demonstration website, enquiry routing, buyer materials and animation of the test scenario.",
   },
 ];

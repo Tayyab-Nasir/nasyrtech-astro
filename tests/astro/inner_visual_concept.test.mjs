@@ -16,9 +16,9 @@ const {ConceptIdentity}=await import('../../src/ConceptIdentity.tsx');
 const {MotionEnabled}=await import('../../src/astro/MotionPreference.tsx');
 const selector='.concept-wordmark-panel img';
 async function until(check){for(let n=0;n<200;n++){if(check())return;await delay(5);}assert.ok(check(),'optional registration never became observable');}
-function fixture(index=0) {
-  const html=renderToStaticMarkup(h(MotionEnabled.Provider,{value:false},h(ConceptIdentity,{index})));
-  const dom=new JSDOM(`<body data-page-kind="case" data-page-index="${index}"><main id="main">${html}</main></body>`,{url:'https://local.invalid/case-studies/',pretendToBeVisual:true});
+function fixture(slug='forme') {
+  const html=renderToStaticMarkup(h(MotionEnabled.Provider,{value:false},h(ConceptIdentity,{slug})));
+  const dom=new JSDOM(`<body data-page-kind="case"><main id="main">${html}</main></body>`,{url:'https://local.invalid/case-studies/',pretendToBeVisual:true});
   const w=dom.window, doc=w.document, ios=[], calls=[];
   class Observer {
     targets=new Set(); constructor(fn,options={}){this.fn=fn;this.options=options;ios.push(this);}
@@ -34,7 +34,7 @@ function fixture(index=0) {
   return {doc,saved,section,calls,ios,emit,registered:()=>ios.some(io=>io.targets.has(saved)||io.targets.has(section)),snapshot:()=>{const current=doc.querySelector(selector);return {connected:saved.isConnected,same:saved===current,currentConnected:current?.isConnected,matchingSource:saved.getAttribute('src')===current?.getAttribute('src'),originalAnimations:calls.filter(a=>a.node===saved).length};}};
 }
 
-test('VORA first entry: original img stays connected and receives the authored one-shot reveal',async()=>{
+test('FORME first entry: original img stays connected and receives the authored one-shot reveal',async()=>{
   const f=fixture(), before=f.section.outerHTML; setMotion(true);setIntro(false);installInner();await until(f.registered);
   f.emit(.69); f.emit(.7); await until(()=>!f.saved.isConnected || f.calls.some(a=>a.node===f.saved));
   const state=f.snapshot(); console.log('concept first entry:',JSON.stringify(state));
@@ -49,7 +49,7 @@ test('VORA first entry: original img stays connected and receives the authored o
 });
 
 test('below threshold, OS/site still mode and intro never start a wordmark animation',async()=>{
-  const f=fixture(1);setMotion(true);setIntro(false);installInner();await until(f.registered);
+  const f=fixture('orbit');setMotion(true);setIntro(false);installInner();await until(f.registered);
   f.emit(.69);assert.equal(f.calls.length,0);setMotion(false);f.emit(1);assert.equal(f.calls.length,0);
   f.emit(0);setIntro(true);setMotion(true);f.emit(1);assert.equal(f.calls.length,0);
   setIntro(false);await until(()=>f.calls.some(a=>a.node===f.saved));assert.equal(f.calls.length,1);setMotion(false);

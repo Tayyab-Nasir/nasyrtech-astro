@@ -3,7 +3,8 @@ import { motion as m, useScroll, useTransform } from 'framer-motion';
 import { useSiteMotion } from './MotionExperience';
 
 import { artSrc, artSrcSet, artworkAlt, artDimensions, isSourceArt } from './media-catalog';
-export { artSrc, artSrcSet, artworkAlt, projectArt, serviceArt } from './media-catalog';
+export { projectArt } from './content';
+export { artSrc, artSrcSet, artworkAlt, serviceArt } from './media-catalog';
 
 export function ArtImage({ name, eager = false, wide = false }: { name: string; eager?: boolean; wide?: boolean }) {
   const dimensions=artDimensions(name);

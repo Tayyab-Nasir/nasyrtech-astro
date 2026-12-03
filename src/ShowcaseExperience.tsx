@@ -19,13 +19,13 @@ import { AnimatedWords } from './MotionExperience';
 import { PhysicsLink } from './PhysicsControl';
 import { projects, services, projectAttribution, projectOrder } from './content';
 import { projectPath, projectIndex, contactPath } from './routes';
-import { categoriesForProject, portfolioCategories, serviceStories, specialties, specialtyPath } from './showcase-content';
+import { portfolioCategories, serviceStories, specialties, specialtyPath } from './showcase-content';
 import { offerings, offeringContact, pricingPath } from './service-offerings';
 import { plansFor, priceSummary } from './pricing-data';
 import { PixelReveal } from './PixelReveal';
 import { ArtImage, projectArt } from './VisualMedia';
 
-export function MotionFilm({compact=false,film='studio'}:{compact?:boolean;film?:FilmKind}) {
+export function MotionFilm({compact=false,film='cdrc'}:{compact?:boolean;film?:FilmKind}) {
   return <FilmPlayer compact={compact} detail={filmDetails[film]}/>;
 }
 
@@ -40,7 +40,8 @@ function AnimationPortfolio() {
 export function portfolioEntry(index:number) {
   const project=projects[index];
   return {href:projectPath(index), image:publishedArt(projectArt[index]), name:project.name, type:project.type, status:project.status,
-    ...(project.status==='completed'?{}:{attribution:projectAttribution(index),year:project.year}), categories:categoriesForProject(index),
+    ...(project.status==='completed'?{}:{attribution:projectAttribution(index),year:project.year}), categories:project.categories,
+    ...(project.clientFilm?{clientFilm:project.clientFilm}:{}),
     ...(project.demoPath?{demoPath:project.demoPath,slug:project.slug}:{})};
 }
 export function PortfolioCard({index,eager=false}:{index:number;eager?:boolean}) {
@@ -91,7 +92,7 @@ export function SpecialtyPage({index,ready}:{index:number;ready:boolean}) {
   const item=specialties[index],parent=services[item.parent];
   const offering=offerings.find(entry=>entry.slug===item.slug);
   const enquiry=offering?offeringContact(offering):contactPath(parent.id);
-  return <><section className="section specialty-hero"><nav className="breadcrumbs" aria-label="Breadcrumb"><a href={projectLink("/services/")}>Services</a><span>/</span><a href={projectLink(`/services/${parent.id}/`)}>{parent.title}</a><span>/</span><span aria-current="page">{item.title}</span></nav><h1><AnimatedWords text={item.title} play={ready}/><span className="blue-word">.</span></h1><div className="service-hero-grid"><p className="inner-lede">{item.intro}</p><PhysicsLink href={projectLink(enquiry)} className="pill-button dark">Plan a project <ArrowUpRight size={20}/></PhysicsLink></div><div className="specialty-cover">{item.slug==='motion-graphics'?<MotionFilm compact/>:item.slug==='3d-product-animation'?<MotionFilm compact film="product"/>:<ProjectImage index={projectIndex(item.project)} eager wide/>}</div></section>
+  return <><section className="section specialty-hero"><nav className="breadcrumbs" aria-label="Breadcrumb"><a href={projectLink("/services/")}>Services</a><span>/</span><a href={projectLink(`/services/${parent.id}/`)}>{parent.title}</a><span>/</span><span aria-current="page">{item.title}</span></nav><h1><AnimatedWords text={item.title} play={ready}/><span className="blue-word">.</span></h1><div className="service-hero-grid"><p className="inner-lede">{item.intro}</p><PhysicsLink href={projectLink(enquiry)} className="pill-button dark">Plan a project <ArrowUpRight size={20}/></PhysicsLink></div><div className="specialty-cover">{item.slug==='motion-graphics'?<MotionFilm compact film="cdrc"/>:item.slug==='3d-product-animation'?<MotionFilm compact film="tesla"/>:<ProjectImage index={projectIndex(item.project)} eager wide/>}</div></section>
     {item.slug === 'workflow-automation' && <WidgetSlot fallback={<WorkflowWorksheet contact={enquiry}/>}/>}
     <section className="section specialty-focus"><div><h2><AnimatedWords text={item.first}/><br/><span className="soft-word"><AnimatedWords text={item.second}/></span></h2><p>{item.detail}</p>{item.slug === 'workflow-automation' && <a className="text-link" href="/resources/choose-first-workflow-automation/">Choose your first workflow automation <ArrowUpRight size={18} aria-hidden="true"/></a>}</div><ul>{item.focus.map(t=><li key={t}><Check size={20}/><span>{t}</span></li>)}</ul></section>
     <ServiceExperience index={item.parent} slug={item.slug}/><section className="section page-invitation"><h2><AnimatedWords text="Ready to begin?"/><br/><span className="soft-word"><AnimatedWords text="Let’s shape the idea."/></span></h2><PhysicsLink className="pill-button dark" href={projectLink(enquiry)}>Create your project brief <ArrowUpRight size={20}/></PhysicsLink></section></>;

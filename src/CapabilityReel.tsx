@@ -9,8 +9,8 @@ import {
   Play,
 } from "@phosphor-icons/react";
 import { AnimatedWords, usePageActive, useSiteMotion } from "./MotionExperience";
-import { projects } from "./content";
-import { artSrcSet, projectArt } from "./media-catalog";
+import { projects, projectArt } from "./content";
+import { artSrcSet } from "./media-catalog";
 import { projectPath, projectIndex } from "./routes";
 import { PixelReveal } from "./PixelReveal";
 
@@ -21,7 +21,7 @@ const slides = [
     lines: ["Make your", "mark."],
     body: "An identity people recognise. A story they remember. Logo design, brand guidelines, packaging, print and merchandise, considered together from the first sketch to the final detail.",
     tags: ["Logo & guidelines", "Packaging", "Print", "Merchandise"],
-    project: 'vora',
+    project: 'forme',
     service: "branding-design",
   },
   {
@@ -48,7 +48,7 @@ const slides = [
     lines: ["Reach the", "right people."],
     body: "Connect your brand with its next audience. SEO, Google Ads and PPC, paid social campaigns, social media management, email marketing, cold outreach and lead generation, with a clear plan behind the creative.",
     tags: ["SEO", "Google Ads / PPC", "Social media", "Email & outreach", "Lead generation"],
-    project: 'signal',
+    project: 'gap',
     service: "marketing-growth",
   },
   {
@@ -57,7 +57,7 @@ const slides = [
     lines: ["Stories that", "move people."],
     body: "Make your message easy to see and remember. 2D and whiteboard explainers, 3D product animation, motion graphics, SaaS videos, promotional films, UGC ad creative and AI avatar videos.",
     tags: ["2D & whiteboard", "3D product", "Motion graphics", "SaaS videos", "UGC & avatars"],
-    project: 'kinetic',
+    project: 'microsoft-onenote',
     service: "animation-video",
   },
   {
@@ -66,7 +66,7 @@ const slides = [
     lines: ["Built to", "play."],
     body: "Give people a world to take part in. Game design and development, 2D and 3D prototypes, browser and mobile games, WebGL experiences and playful brand interactions, from the first mechanic to the final build.",
     tags: ["2D & 3D games", "Browser & mobile", "WebGL", "Playable brands"],
-    project: 'play-shift',
+    project: 'boddle',
     service: "games-experiences",
   },
   {

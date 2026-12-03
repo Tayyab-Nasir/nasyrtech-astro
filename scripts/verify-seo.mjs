@@ -38,7 +38,7 @@ console.log("SEO output verified: one H1/canonical, 7 readable service sections,
 
 const routes = JSON.parse(await readFile("dist/client/route-manifest.json", "utf8"));
 const marketRoutes = routes.filter(route => route.kind === 'market');
-assert.equal(routes.length - marketRoutes.length, 141, "Keep all public pages except the two retired case studies.");
+assert.equal(routes.length - marketRoutes.length, 139, "Expected published non-market pages after the portfolio update.");
 assert.equal(marketRoutes.length, 41);
 for (const slug of ['toronto', 'vancouver', 'new-york', 'sheridan', 'san-francisco', 'los-angeles', 'austin', 'washington-dc', 'chicago', 'boston', 'seattle', 'dallas', 'houston', 'denver', 'miami', 'dubai', 'london', 'sydney']) {
   assert(marketRoutes.some(route => route.path === `/service-areas/${slug}/`), `Missing city guide: ${slug}`);
@@ -240,8 +240,8 @@ assert((await readFile("dist/client/404.html", "utf8")).includes('content="noind
 console.log(`Routes verified: ${routes.length} unique documents, ${checkedLinks} internal links, sitemap and 404.`);
 
 assert.equal(routes.filter(route=>route.kind==='specialty').length,12);
-assert.equal(routes.filter(route=>route.kind==='case').length,24);
-for(const slug of ['relay','lumen']) {
+assert.equal(routes.filter(route=>route.kind==='case').length,22);
+for(const slug of ['relay','lumen','vora','play-shift','signal','kinetic','animation-straightsource']) {
   assert(!pageHtml.has(`/case-studies/${slug}/`));
   for(const [path, html] of pageHtml) assert(!html.includes(`/case-studies/${slug}/`) && !html.includes(`/images/generated/${slug}-`), `${path} links retired work`);
   for(const family of ['generated','portfolio']) for(const width of [720,1440,2560,3840]) {
@@ -254,10 +254,10 @@ for(const route of routes.filter(route=>['service','specialty','offering'].inclu
   assert(document.includes('FAQPage'), `${route.path}: service-specific questions`);
   assert(document.includes('contact/?service='), `${route.path}: preselected brief destination`);
 }
-for(const concept of ['vora','forme','play','orbit','pulse','signal','kinetic','brandkit','animation','studio','nasyrtech-studio','nasyrtech-stationery','nasyrtech-merch','nasyrtech-packaging']) {
+for(const concept of ['forme','orbit','pulse','brandkit','animation','studio','nasyrtech-studio','nasyrtech-stationery','nasyrtech-merch','nasyrtech-packaging']) {
   for(const width of [720,1440,2560,3840]) await access(`dist/client/images/generated/${concept}-${width}.webp`);
 }
-for(const film of ['studio','product','material']) for(const quality of ['hd','4k']) await access(`dist/client/videos/nasyrtech-${film}-${quality}.mp4`);
+for(const film of ['material']) for(const quality of ['hd','4k']) await access(`dist/client/videos/nasyrtech-${film}-${quality}.mp4`);
 for(const withdrawn of ['videos/nasyrtech-explainer-hd.mp4','videos/nasyrtech-explainer-4k.mp4','videos/nasyrtech-explainer-mobile-hd.mp4','videos/nasyrtech-explainer-mobile-4k.mp4','images/ai-explainer-poster.webp','images/ai-explainer-mobile-poster.webp']) {
   await assert.rejects(access(`dist/client/${withdrawn}`), {code:'ENOENT'}, `Withdrawn media must not ship: ${withdrawn}`);
 }
@@ -321,12 +321,21 @@ assert(!studioPage.includes('studio-material')&&!studioPage.includes('mixkit.co'
 for(const [route,document] of pageHtml) for(const card of document.matchAll(/<a[^>]*class="(?:study-card|portfolio-piece|case-index-row)[^"]*"[^>]*>[\s\S]*?<\/a>/g)) {
  assert(!/Client (?:project|animation)\s*\/\s*NasyrTech/.test(card[0]), `${route}: client attribution must not obscure project cards`);
 }
-for(const slug of ['fastestvpn','zoox','boddle','cobra-kai','whatsapp-workflow','email-outreach','animation-cashopera','animation-petlea','animation-philips','animation-quality-homes','animation-mediaone','animation-straightsource']) {
+for(const slug of ['fastestvpn','zoox','boddle','cobra-kai','whatsapp-workflow','email-outreach','animation-cashopera','animation-petlea','animation-philips','animation-quality-homes','animation-mediaone']) {
  const page=pageHtml.get(`/case-studies/${slug}/`);
  assert(page,`Missing required case ${slug}`);
  assert(!/<iframe\b/.test(page),`${slug}: third-party content must load only after activation`);
  assert(!/<video\b[^>]*src=/.test(page),`${slug}: new media must not preload before activation`);
  if(slug.startsWith('animation-')) assert(page.includes('Watch the film')&&page.includes('Play the film'),`${slug}: client film playback must be available inside the case study`);
+}
+for(const slug of ['gap','microsoft-onenote','beautyline']) {
+ const path='/case-studies/'+slug+'/', document=pageHtml.get(path);
+ assert(document && pageHtml.get('/portfolio/').includes(path) && pageHtml.get('/case-studies/').includes(path), 'New project missing: '+slug);
+ for(const match of document.matchAll(/(?:src|poster)="(\/(?:videos|images\/projects)\/[^"]+)"/g)) await access('dist/client'+match[1]);
+ if(slug!=='beautyline') {
+  assert(document.includes('"VideoObject"') && document.includes('kind="captions"') && document.includes('preload="none"'),slug+' case film');
+  assert(pageHtml.get('/portfolio/').includes(slug==='gap'?'/videos/gap-campaign.mp4':'/videos/onenote-explainer.mp4'),slug+' portfolio film');
+ }
 }
 for(const name of ['cybertruck','cdrc','fastestvpn','zoox']) {
  const slug=name==='cybertruck'?'tesla-cybertruck':name;
@@ -348,7 +357,7 @@ for(const file of ['videos/whatsapp-workflow-hd.mp4','videos/whatsapp-workflow-4
 for(const [route,document] of pageHtml) {
  for(const match of document.matchAll(/<(?:img|video)\b[^>]*(?:src|poster)="(\/[^"?]+)"/g)) await access(`dist/client${match[1]}`).catch(()=>assert.fail(`${route}: missing media ${match[1]}`));
 }
-console.log(`Catalog verified: 81 linked offerings, 85 specific service pages, ${routes.filter(route=>route.kind==='case').length} case studies, priced packages, four captured walkthroughs, six embedded client films and seven service slides. Removed attribution, external watch links and portfolio closing reel do not ship.`);
+console.log(`Catalog verified: 81 linked offerings, 85 specific service pages, ${routes.filter(route=>route.kind==='case').length} case studies, priced packages, four captured walkthroughs, five embedded films, two captioned project films and seven service slides. Removed attribution, external watch links and portfolio closing reel do not ship.`);
 const inboxDocument=await readFile('server/inbox-html.ts','utf8');
 assert(/<meta name="robots" content="noindex, nofollow">/.test(inboxDocument),'The private inbox must request exclusion from search.');
 await assert.rejects(access('dist/client/assistant-inbox/index.html'),{code:'ENOENT'},'The inbox shell must be served by the Worker so its security headers apply.');

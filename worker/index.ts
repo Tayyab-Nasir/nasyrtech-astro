@@ -10,11 +10,16 @@ import type { ZohoMailEnv } from '../server/zoho-mail-integration';
 import { inboxHtml } from '../server/inbox-html';
 import { campaignName, campaignSources } from '../shared/workflow-campaign';
 import { recordSiteCount } from '../server/site-analytics';
+import { filmResponse } from './film-response';
+import { projectFilmBytes } from '../shared/project-films';
 
 export default {
   async fetch(request: Request, env: AssistantEnv & GoogleCalendarEnv & GmailEnv & ZohoMailEnv, ctx: ExecutionContext) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (Object.hasOwn(projectFilmBytes, path)) {
+      return filmResponse(request, await env.ASSETS.fetch(request), projectFilmBytes[path]);
+    }
     if (path === '/privacy' || path === '/privacy/') {
       return Response.redirect(url.origin + '/privacy-policy/', 308);
     }

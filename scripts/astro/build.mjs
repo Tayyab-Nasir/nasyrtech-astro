@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, rm, cp, readdir, writeFile, readFile } from 'node:fs/promises';
+import { mkdir, rm, cp, readdir, writeFile, readFile, stat } from 'node:fs/promises';
+import { projectFilmBytes } from '../../shared/project-films.ts';
 import { join, resolve } from 'node:path';
 import { build as bundle } from 'esbuild';
 import { root, client, server, sha, hashFile, fileTree, reviewBindings, wranglerConfig } from './package-utils.mjs';
@@ -11,6 +12,9 @@ await rm(join(server,'local-preview.json'),{force:true});
 process.env.ASTRO_TELEMETRY_DISABLED = '1';
 const { build } = await import('astro');
 await build({ root }); // The actual Astro static renderer, not a replacement Vite entry.
+for (const [path, expected] of Object.entries(projectFilmBytes)) {
+  if ((await stat(join(client,path))).size !== expected) throw new Error('Published film size differs: '+path);
+}
 // The football demo is a standalone Astro site with its own base path. Build it
 // from the same locked Astro/Three dependencies and include it in this package.
 const matchdayRoot=resolve(root,'labs/matchday-pass');

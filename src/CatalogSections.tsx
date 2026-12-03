@@ -9,7 +9,7 @@ import { useProjectLink } from './project-market-links';
 
 export const icons=[PenNib,Code,DeviceMobile,Megaphone,FilmStrip,GameController,Circuitry];
 
-export const projectsByFamily=[['cdrc','vora'],['cdrc','tesla-cybertruck'],['fastestvpn','zoox'],['cdrc','signal'],['animation-cashopera','animation-philips'],['boddle','cobra-kai'],['whatsapp-workflow','email-outreach']];
+export const projectsByFamily=[['cdrc','forme'],['beautyline','gap'],['fastestvpn','zoox'],['gap','cdrc'],['microsoft-onenote','animation-philips'],['boddle','cobra-kai'],['whatsapp-workflow','email-outreach']];
 
 export const startingPoints=[
   'Your business story, audience, existing brand files and the applications you need. For print work, include the supplier’s dimensions and production requirements.',

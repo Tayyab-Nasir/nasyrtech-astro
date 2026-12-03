@@ -51,3 +51,11 @@ Portfolio Motion & video remains a card collection; the new films are confined t
 `assets/ambient-media.json` records the exact supplied hero/footer URLs, downloaded source hashes and local delivery files. `scripts/prepare-ambient-media.cjs` creates H.264 mobile/desktop copies and actual first-frame WebP posters without changing scene content. The hero is 551KB at 1280px and 1.12MB at 1920px; the footer is 116KB at 640px and 282KB at 960px. Poster-first playback waits for the intro, visibility and motion, and honors data saving.
 
 The original PNG logo remains preserved; `nasyrtech-logo-ui.webp` is a 1024px alpha-preserving UI delivery copy. WhatsApp/email closing film sections and captions are withdrawn from their pages. Original render files remain in the editable source archive. Current homepage projects remain CDRC, Zoox, Boddle and Philips.
+
+## Gap, Microsoft OneNote and Beautyline · December 2026
+
+The studio supplied both film masters for publication. The full Gap retail film follows a Banana Republic shopping journey and runs 4 minutes 52 seconds. The OneNote explainer combines 2D and 3D animation, runs 60 seconds and retains the visible PREVIEW watermark on the supplied cut. The locally hosted files use H.264 video and AAC audio with selectable English captions. The stills use frames from those same cuts.
+
+The Gap storefront screenshot shows the public US homepage. Wappalyzer 6.12.9 detected Next.js 16.4.1, React, Tailwind CSS, Akamai, Optimizely and New Relic on December 3, 2026. That observation describes the public site on that date. [Gap](https://www.gap.com/)
+
+Beautyline’s storefront, category tiles and Lalisse product page were captured from its Australian store. Responsive images use the published screenshots and film frames. [Beautyline](https://beautyline.com.au/)

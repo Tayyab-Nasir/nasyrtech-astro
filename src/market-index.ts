@@ -32,7 +32,7 @@ export const markets: Market[] = [
   },
   {
     slug: "boston", city: "Boston", region: "Massachusetts", country: "United States",
-    focus: "Research instrument demos", caseSlug: "animation-straightsource",
+    focus: "Research instrument demos", caseSlug: "microsoft-onenote",
     description: "Give lab buyers a way to evaluate an instrument. Explore websites, demo routing, marketing and product animation for Boston research suppliers.",
   },
   {
@@ -52,7 +52,7 @@ export const markets: Market[] = [
   },
   {
     slug: "houston", city: "Houston", region: "Texas", country: "United States",
-    focus: "Project cargo quotations", caseSlug: "animation-straightsource",
+    focus: "Project cargo quotations", caseSlug: "microsoft-onenote",
     description: "Help a shipper request a project cargo quote in Houston with a freight website, enquiry routing, search campaigns and animated handling diagrams.",
   },
   {
@@ -77,7 +77,7 @@ export const markets: Market[] = [
   },
   {
     slug: "seattle", city: "Seattle", region: "Washington", country: "United States",
-    focus: "Vessel repair estimates", caseSlug: "animation-straightsource",
+    focus: "Vessel repair estimates", caseSlug: "microsoft-onenote",
     description: "Give vessel operators a clearer repair estimate in Seattle. Scope service websites, work request routing, search marketing and maintenance animation.",
   },
   {

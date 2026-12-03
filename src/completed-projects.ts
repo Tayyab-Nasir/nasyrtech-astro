@@ -1,15 +1,19 @@
+import { clientCaseStudies } from './client-case-studies';
 import { addedCompletedProjects } from './project-expansion';
 export type CompletedProject = {
   slug: string; name: string; description: string; type: string; image: string; alt: string;
   tags: string[]; body: string[]; challenge: string; application: string; takeaway: string;
   related: number[]; categories: string[]; status: 'completed'; attribution: string;
   liveUrl?: string; demoPath?: string; headline?: string; brief: string; gallery?: { art: string; title: string; copy: string; identity?: boolean }[];
+  clientFilm?: { src:string; poster:string; captions:string; label:string; description:string; duration:string };
+  technologyNote?: string;
   film?: 'tesla' | 'cdrc'; filmCaption?: string;
   art?: string; year?: string; sourceUrl?: string; embedVideoId?: string; workflow?: 'whatsapp' | 'email';
   websiteMedia?: { walkthrough:string; fullImage:string; captured:string };
 };
 
 export const completedProjects: CompletedProject[] = [
+  ...clientCaseStudies,
   {
     slug: 'tesla-cybertruck', name: 'Cybertruck 3D', description: 'The vehicle becomes the experience.',
     type: 'Website design, development & 3D motion', image: '',

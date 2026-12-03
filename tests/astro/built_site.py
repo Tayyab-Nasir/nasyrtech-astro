@@ -11,11 +11,12 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 CLIENT, SERVER = ROOT / 'dist/client', ROOT / 'dist/server'
 ORIGIN = 'https://www.nasyrtech.com'
-# The sealed 177 canonical paths, with the sole addition independently checked
-# against the 92e3337 original build and its byte-matching live sitemap.
+# Preserve the historical URL fixture and apply subsequent publication decisions explicitly.
 PUBLIC_PATHS = Path(__file__).with_name('publication-2026-11-28.txt').read_text(encoding='ascii').splitlines()
+RETIRED_CASES = {'/case-studies/' + slug + '/' for slug in ('vora','play-shift','signal','kinetic','animation-straightsource')}
 SPORTS_PATH = '/resources/sports-club-website-redesign/'
 LAB_EDITORIAL_PATHS = {
+    '/case-studies/gap/', '/case-studies/microsoft-onenote/', '/case-studies/beautyline/',
     '/case-studies/matchday-pass/',
     '/case-studies/emirates-seat-experience/',
     '/resources/football-ticketing-website-design/',
@@ -71,7 +72,8 @@ class BuiltSite(unittest.TestCase):
         pages = json.loads(manifest.read_text(encoding='utf8'))
         paths = [p['path'] for p in pages]
         self.assertEqual(len(set(PUBLIC_PATHS)), 176)
-        self.assertEqual([p for p in paths if p not in LAB_EDITORIAL_PATHS], PUBLIC_PATHS)
+        self.assertTrue(RETIRED_CASES.isdisjoint(paths))
+        self.assertEqual([p for p in paths if p not in LAB_EDITORIAL_PATHS], [p for p in PUBLIC_PATHS if p not in RETIRED_CASES])
         self.assertEqual(set(paths) - set(PUBLIC_PATHS), LAB_EDITORIAL_PATHS)
         self.assertEqual(len(paths), len(set(paths)))
         self.assertNotIn('/404/', paths)

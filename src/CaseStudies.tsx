@@ -1,9 +1,9 @@
-import { artSrcSet, projectArt } from './media-catalog';
+import { artSrcSet } from './media-catalog';
 import { useRef, useState } from "react";
 import { motion as m, useInView, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
 import { ArrowUpRight, Plus, Code, PenNib, Cube, GameController, Megaphone } from "@phosphor-icons/react";
-import { projects, projectAttribution } from "./content";
+import { projects, projectArt, projectAttribution } from "./content";
 import { AnimatedWords, useSiteMotion } from "./MotionExperience";
 import { BrandLogo } from "./BrandLogo";
 import { projectPath } from "./routes";

@@ -47,7 +47,6 @@ const selectedFilms=[
  ['845411719','philips','Philips','2D explainer animation','Information shaped into a visual narrative.'],
  ['845411591','quality-homes','Quality Homes','3D explainer animation','An idea given depth and dimension.'],
  ['845368713','mediaone','MediaOne','Whiteboard explainer animation','A message drawn into focus.'],
- ['845367345','straightsource','StraightSource','Motion graphics explainer','A clear rhythm for a complex story.'],
 ];
 export const animationProjects: ExpansionProject[]=selectedFilms.map(([embedVideoId,slug,name,type,description])=>({
  slug:`animation-${slug}`,name,description,type,image:'',art:`film-${slug}`,alt:`${name} client animation artwork by NasyrTech`,status:'completed',attribution:'Client animation / NasyrTech',year:'2023',embedVideoId,tags:[type,'Animation','Visual storytelling'],categories:['Motion & video'],related:[4],

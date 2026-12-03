@@ -202,13 +202,4 @@ export const expansionMedia:Record<string,{width:number;height:number;widths:num
       1280
     ]
   },
-  "film-straightsource": {
-    "width": 1280,
-    "height": 720,
-    "widths": [
-      640,
-      960,
-      1280
-    ]
-  }
 };

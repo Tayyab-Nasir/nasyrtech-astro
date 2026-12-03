@@ -1,6 +1,6 @@
 // Build-only publication model. Astro owns writing the documents; no old dist,
 // Vite page template, fetch, git history or rebuild timestamp is an input.
-import { services } from '../src/content.ts';
+import { projects, services } from '../src/content.ts';
 import { pages, origin, servicePath } from '../src/routes.ts';
 import { offerings, offeringLink } from '../src/service-offerings.ts';
 import { plansFor } from '../src/pricing-data.ts';
@@ -49,6 +49,8 @@ const packageOffers = item => plansFor(item).map(plan => ({
 export function headFor(page) {
   const specificOffering=offerings.find(item=>page.path===`/services/${item.slug}/`);
   const market = page.kind === 'market' ? markets[page.index] : undefined;
+  const caseProject = page.kind === 'case' ? projects[page.index] : undefined;
+  const film = caseProject?.clientFilm;
   const isBoddleCase = page.path === '/case-studies/boddle/';
   const schema = page.kind === "home" ? organization : {
     "@context": "https://schema.org",
@@ -74,7 +76,9 @@ export function headFor(page) {
       "@type": "CreativeWork", name: isBoddleCase ? 'Boddle educational game case study' : page.title.split(" | ")[0].split(" — ")[0],
       description: page.description, image: origin + page.image, creator: { "@id": `${origin}/#organization` },
       creativeWorkStatus: page.projectStatus || "Concept study",
-      ...(isBoddleCase ? {url: origin + page.path, about: {'@type':'VideoGame', name:'Boddle', url:page.liveUrl}} : page.liveUrl ? {url:page.liveUrl} : {}),
+      ...(film ? {video:{'@type':'VideoObject', name:film.label, description:film.description,
+        thumbnailUrl:origin+film.poster, contentUrl:origin+film.src, duration:film.duration, uploadDate:'2026-12-03T00:00:00+05:00'}} : {}),
+      ...(isBoddleCase ? {url: origin + page.path, about: {'@type':'VideoGame', name:'Boddle', url:page.liveUrl}} : caseProject?.clientFilm || caseProject?.slug==='beautyline' ? {url:origin+page.path,...(page.liveUrl?{about:{'@type':'WebSite',name:caseProject.name,url:page.liveUrl}}:{})} : page.liveUrl ? {url:page.liveUrl} : {}),
     } } : {}),
   };
   if (schema.mainEntity?.['@type'] === 'Service' && !schema.mainEntity.areaServed) schema.mainEntity.areaServed = areaServed;
@@ -100,8 +104,8 @@ export function headFor(page) {
     additional.push({"@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((crumb, index) => ({"@type": "ListItem", position: index + 1, name: crumb.name, item: origin + crumb.path}))});
   }
   const title = page.title, description = page.description, canonical = origin + page.path;
-  const image = origin + (page.image || '/images/vora-audio.webp');
-  const imageAlt = page.imageAlt || 'NasyrTech VORA audio concept: black headphones and blue packaging';
+  const image = origin + (page.image || '/images/generated/nasyrtech-stationery-1440.webp');
+  const imageAlt = page.imageAlt || 'NasyrTech’s blue studio stationery and circuit-inspired identity';
   const social = { title, description, url: canonical, image, 'image:alt': imageAlt };
   const twitter = ['locations', 'service-areas', 'market', 'contact', 'resources', 'resource-article'].includes(page.kind)
     ? { 'twitter:title': title, 'twitter:description': description, 'twitter:image': image, 'twitter:image:alt': imageAlt } : {};
@@ -123,8 +127,9 @@ const contentUpdates = new Map([
   ['/terms-and-conditions/', '2026-11-20'],
   ['/services/workflow-automation/', '2026-11-20'],
   ['/services/ai-automation/', '2026-11-20'],
-  ['/portfolio/', '2026-11-29'],
-  ['/case-studies/', '2026-11-29'],
+  ['/portfolio/', '2026-12-03'],
+  ['/case-studies/', '2026-12-03'],
+  ...['gap','microsoft-onenote','beautyline'].map(slug => [`/case-studies/${slug}/`, '2026-12-03']),
   ['/case-studies/matchday-pass/', '2026-11-29'],
   ['/resources/', '2026-11-29'],
   ['/resources/3d-airline-seat-map/', '2026-12-02'],

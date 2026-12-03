@@ -26,7 +26,9 @@ Project pages identify the delivered scope and distinguish commissioned work, th
 - [Case study directory](https://www.nasyrtech.com/case-studies/)
 - [Canadian Design Resource Center, completed branding and website project](https://www.nasyrtech.com/case-studies/cdrc/)
 - [NasyrTech, in-house identity](https://www.nasyrtech.com/case-studies/nasyrtech/)
-- [VORA, original brand identity concept](https://www.nasyrtech.com/case-studies/vora/)
+- [Gap, e-commerce website, social media, paid advertising and campaign film](https://www.nasyrtech.com/case-studies/gap/)
+- [Microsoft OneNote, a 60-second 2D and 3D animated explainer](https://www.nasyrtech.com/case-studies/microsoft-onenote/)
+- [Beautyline, Australian e-commerce storefront](https://www.nasyrtech.com/case-studies/beautyline/)
 
 ## Practical guides
 
