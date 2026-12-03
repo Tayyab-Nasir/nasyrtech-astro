@@ -17,12 +17,18 @@ def run(chrome,output):
             req=route.request
             if not req.url.startswith(base+'/'):return route.abort()
             if req.method!='POST':
+                if req.url==base+'/api/assistant/config':
+                    response=route.fetch()
+                    config=response.json()
+                    config['emailConnected']=True
+                    return route.fulfill(response=response,json=config)
                 if '/assets/enquiry-options/' in req.url:options.append(req.url.split('/')[-1])
                 return route.continue_()
             if req.url!=base+'/api/assistant/leads':return route.fulfill(status=204)
             data=req.post_data_json;seen.append(data)
             assert UUID(data['idempotencyKey']).version==4
             assert (data['offering'],data['plan'],data['consent'],data['emailConsent'],data['calendarConsent'])==('brand-strategy','Focused',True,False,False)
+            assert data['teamEmailConsent'] is True
             assert req.headers.get('x-assistant-csrf')
             body={'message':'Test transport unavailable'} if len(seen)==1 else dict(status='received',message='Recorded test response',reference='NT-00000000-0000-4000-8000-000000000001')
             route.fulfill(status=503 if len(seen)==1 else 201,json=body)
@@ -32,6 +38,8 @@ def run(chrome,output):
         form=page.locator('#project-brief')
         expect(form.locator('.brief-package-selection')).to_contain_text('Focused / $499 USD')
         assert form.locator('[data-service="branding-design"]').is_checked()
+        expect(form.get_by_role('checkbox',name='Email me a confirmation of my enquiry (optional).')).not_to_be_checked()
+        assert not form.locator('[name="emailConsent"]').evaluate('(box) => box.required')
         submit=form.get_by_role('button',name='Send my enquiry');submit.click();assert not seen
         for key,val in dict(firstName='Local',lastName='Review',email='local@example.invalid',phone='+1 202 555 0100',message='Review the approved brand strategy package.').items():
             form.locator('[name="'+key+'"]').fill(val)

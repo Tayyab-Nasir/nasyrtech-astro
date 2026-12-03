@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight, Plus, Check } from '@phosphor-icons/react';
 import { services } from '../content';
+import { teamEmailConsentVersion, teamEmailConsentLabel, receiptLabel } from '../../shared/enquiry-consent';
 const budgets=['Under $2,000','$2,000–$5,000','$5,000–$10,000','$10,000+','Let’s discuss'];
 ---
 <form id="project-brief" aria-label="Project brief" tabindex="-1" aria-busy="true" data-enquiry-form>
@@ -18,7 +19,7 @@ const budgets=['Under $2,000','$2,000–$5,000','$5,000–$10,000','$10,000+','L
     <label class="choice"><input type="radio" name="budget" value={budget} required checked={i===4}/><span>{budget}</span></label>
   )}</div></fieldset>
   <label class="message-field">A little about your project<textarea name="message" rows="3" placeholder="The idea, the challenge, the dream. We’re all ears." required minlength="12" maxlength="2000"></textarea></label>
-  <label class="contact-consent"><input type="checkbox" name="consent" required/> <span>I agree to send my details to NasyrTech for a project follow-up.</span></label>
+  <label class="contact-consent"><input type="checkbox" name="consent" value={teamEmailConsentVersion} required/> <span>{teamEmailConsentLabel}</span></label>
   <p class="contact-privacy">Read our <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy<span class="sr-only"> (opens in a new tab)</span></a>.</p>
   <div class="form-submit"><button type="submit" class="pill-button dark" disabled>Preparing form…<ArrowUpRight size={19}/></button><span>Your details go to our team.<br/>No payment is taken.</span></div>
   <p class="form-status" role="status"></p>
@@ -26,7 +27,7 @@ const budgets=['Under $2,000','$2,000–$5,000','$5,000–$10,000','$10,000+','L
 <template id="brief-market"><div class="brief-market"><span>Project market <strong></strong></span><button type="button" aria-label="Remove project market">Remove</button></div></template>
 <template id="brief-package"><div class="brief-package-selection" role="status"><span>Your selected service</span><strong></strong><p></p></div></template>
 <template id="brief-campaign"><label class="contact-consent"><input type="checkbox" checked name="campaignConsent"/><span></span></label></template>
-<template id="brief-email"><label class="contact-consent"><input type="checkbox" name="emailConsent" required/> <span>I agree to receive an email acknowledgement and have my enquiry details sent to the NasyrTech team by email.</span></label></template>
+<template id="brief-email"><label class="contact-consent"><input type="checkbox" name="emailConsent"/> <span>{receiptLabel}</span></label></template>
 <template id="brief-offline"><p class="form-error" role="status">Email notifications are temporarily unavailable. Please also email <a href="mailto:contact@nasyrtech.com">contact@nasyrtech.com</a> so our team receives your enquiry.</p></template>
 <template id="brief-failed"><p class="form-error" role="status">We couldn’t connect the enquiry form. Please retry or email <a href="mailto:contact@nasyrtech.com">contact@nasyrtech.com</a>.</p><button type="button" class="contact-restart">Retry connection</button></template>
 <script>

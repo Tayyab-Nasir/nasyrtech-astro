@@ -3,6 +3,7 @@
  * owner-authorized transport. Provider acceptance is never presented as delivery.
  */
 import { catalogBySlug } from './catalog';
+import { teamEmailConsentVersion } from '../shared/enquiry-consent';
 
 export type NotificationRole = 'visitor' | 'owner';
 export type NotificationMessage = {idempotencyKey:string;from:string;to:string;subject:string;text:string;html:string};
@@ -16,7 +17,7 @@ export type NotificationState = 'pending'|'sending'|'accepted'|'uncertain'|'reje
 type NoticeRow = {
   id:string; booking_id:string; recipient_role:NotificationRole; state:NotificationState;
   booking_state:string; conference:string; meet_url:string; start_at:number; end_at:number;
-  first_name:string|null; last_name:string|null; email:string|null; phone:string|null; brief:string|null;
+  first_name:string|null; last_name:string|null; email:string|null; phone:string|null; company:string|null; brief:string|null;
   offering:string|null; specialist:string|null; timezone:string|null; consent_version:string|null; calendar_consent:number|null; email_consent:number|null; expires_at:number|null;
 };
 const roles:NotificationRole[]=['visitor','owner'];
@@ -28,6 +29,31 @@ function email(value:unknown):value is string {
 }
 export function notificationSettingsReady(settings:NotificationSettings|undefined):boolean {
   return Boolean(settings&&email(settings.senderAddress)&&email(settings.ownerAddress)&&settings.gateway&&typeof settings.gateway.send==='function');
+}
+
+// Older forms used one opt-in for both recipients. New forms record the team
+// disclosure separately, so the visitor can decline their own copy.
+export function canEmailRecipient(row: Pick<NoticeRow, 'recipient_role' | 'email_consent' | 'consent_version'>) {
+  return row.email_consent === 1 || (row.recipient_role === 'owner' && row.consent_version === teamEmailConsentVersion);
+}
+export function recipientConsentSql(role: '?' | 'assistant_notifications.recipient_role') {
+  return `(l.email_consent=1 OR (${role}='owner' AND l.consent_version='${teamEmailConsentVersion}'))`;
+}
+
+export function ownerContactDetails(name: string, address: string, phone: string | null, company: string | null) {
+  const number = line(phone || '');
+  const telephone = number.replace(/[^+\d]/g, '');
+  const companyName = line(company || '');
+  const mailto = 'mailto:' + encodeURIComponent(address).replace('%40', '@');
+  const phoneLink = telephone ? `<a href="tel:${escape(telephone)}">${escape(number)}</a>` : 'Not provided';
+  return {
+    text: `Visitor: ${name}\nPhone: ${number || 'Not provided'}\nEmail: ${address}${companyName ? '\nCompany: '+companyName : ''}`,
+    html: `<div style="border-left:4px solid #2447ff;background:#f2f4ff;padding:16px 20px;font-size:16px;line-height:1.6">
+      <h2 style="font-size:18px;margin:0 0 8px">Visitor details</h2>
+      <strong>Name:</strong> ${escape(name)}<br><strong>Phone:</strong> ${phoneLink}
+      <br><strong>Email:</strong> <a href="${escape(mailto)}">${escape(address)}</a>
+      ${companyName ? '<br><strong>Company:</strong> '+escape(companyName) : ''}</div>`,
+  };
 }
 function meetLink(value:unknown):string {
   if(typeof value!=='string')return '';
@@ -50,10 +76,11 @@ function compose(row:NoticeRow,settings:NotificationSettings):NotificationMessag
   const isVisitor=row.recipient_role==='visitor';
   const subject=isVisitor?`NasyrTech: ${service} meeting confirmed`:`NasyrTech: ${service} meeting booked`;
   const intro=isVisitor?`Hi ${first}, your NasyrTech meeting is on the calendar.`:`A NasyrTech meeting is on the calendar with ${name}.`;
-  const contact=isVisitor?'':`\nVisitor: ${name}\nEmail: ${row.email}\nPhone: ${line(row.phone||'')}\nProject: ${(row.brief||'').trim()}\n`;
-  const text=`${intro}\n\nService: ${service}\nSpecialist: ${specialist}\nStart: ${start} (${row.timezone})\nEnd: ${end} (${row.timezone})\nUTC: ${utc}\nGoogle Meet: ${meeting}\n${contact}\nThis message relates to a meeting requested through NasyrTech.`;
-  const details=isVisitor?'':`<p><strong>Visitor:</strong> ${escape(name)}<br><strong>Email:</strong> ${escape(row.email)}<br><strong>Phone:</strong> ${escape(line(row.phone||''))}</p><p style="white-space:pre-wrap"><strong>Project:</strong> ${escape((row.brief||'').trim())}</p>`;
-  const html=`<!doctype html><html><body style="margin:0;background:#f5f6fa;color:#11172b;font-family:Arial,sans-serif"><div style="max-width:600px;margin:32px auto;padding:32px;background:#fff"><p style="color:#2447ff;font-weight:bold;letter-spacing:2px">NASYRTECH</p><h1 style="font-size:28px;line-height:1.15">Your next conversation.</h1><p>${escape(intro)}</p><div style="background:#f2f4ff;padding:20px;line-height:1.7"><strong>Service:</strong> ${escape(service)}<br><strong>Specialist:</strong> ${escape(specialist)}<br><strong>Start:</strong> ${escape(start)} (${escape(row.timezone)})<br><strong>End:</strong> ${escape(end)} (${escape(row.timezone)})<br><strong>UTC:</strong> ${escape(utc)}</div><p><a href="${escape(meeting)}" style="display:inline-block;background:#2447ff;color:#fff;padding:14px 20px;text-decoration:none">Open Google Meet</a></p>${details}<p style="font-size:12px;color:#687085">This message relates to a meeting requested through NasyrTech.</p></div></body></html>`;
+  const contact=isVisitor?undefined:ownerContactDetails(name,row.email,row.phone,row.company);
+  const brief=(row.brief||'').trim();
+  const text=`${contact?contact.text+'\n\n':''}${intro}\n\nService: ${service}\nSpecialist: ${specialist}\nStart: ${start} (${row.timezone})\nEnd: ${end} (${row.timezone})\nUTC: ${utc}\nGoogle Meet: ${meeting}${isVisitor?'':'\nProject: '+brief}\nThis message relates to a meeting requested through NasyrTech.`;
+  const details=isVisitor?'':`<p style="white-space:pre-wrap"><strong>Project:</strong> ${escape(brief)}</p>`;
+  const html=`<!doctype html><html><body style="margin:0;background:#f5f6fa;color:#11172b;font-family:Arial,sans-serif"><div style="max-width:600px;margin:32px auto;padding:32px;background:#fff"><p style="color:#2447ff;font-weight:bold;letter-spacing:2px">NASYRTECH</p><h1 style="font-size:28px;line-height:1.15">${isVisitor?'Your next conversation.':'New meeting booking'}</h1>${contact?.html||''}<p>${escape(intro)}</p><div style="background:#f2f4ff;padding:20px;line-height:1.7"><strong>Service:</strong> ${escape(service)}<br><strong>Specialist:</strong> ${escape(specialist)}<br><strong>Start:</strong> ${escape(start)} (${escape(row.timezone)})<br><strong>End:</strong> ${escape(end)} (${escape(row.timezone)})<br><strong>UTC:</strong> ${escape(utc)}</div><p><a href="${escape(meeting)}" style="display:inline-block;background:#2447ff;color:#fff;padding:14px 20px;text-decoration:none">Open Google Meet</a></p>${details}<p style="font-size:12px;color:#687085">This message relates to a meeting requested through NasyrTech.</p></div></body></html>`;
   return {idempotencyKey:row.id,from:settings.senderAddress,to:isVisitor?row.email:settings.ownerAddress,subject,text,html};
 }
 
@@ -63,15 +90,15 @@ export async function queueMeetingNotifications(db:D1Database,bookingId:string,n
   const statements=roles.map(role=>db.prepare(`INSERT INTO assistant_notifications (id,booking_id,recipient_role,state,created_at,updated_at)
     SELECT ?,b.id,?,'pending',?,? FROM assistant_bookings b JOIN assistant_leads l ON l.id=b.id AND l.session_hash=b.session_hash
     WHERE b.id=? AND b.state='confirmed' AND b.conference='ready' AND b.meet_url != '' AND b.start_at > ?
-      AND l.status='meeting_requested' AND l.consent_version != '' AND l.calendar_consent=1 AND l.email_consent=1 AND l.expires_at > ?
-    ON CONFLICT(booking_id,recipient_role) DO NOTHING`).bind(crypto.randomUUID(),role,now,now,bookingId,now,now));
+      AND l.status='meeting_requested' AND l.consent_version != '' AND l.calendar_consent=1 AND ${recipientConsentSql('?')} AND l.expires_at > ?
+    ON CONFLICT(booking_id,recipient_role) DO NOTHING`).bind(crypto.randomUUID(),role,now,now,bookingId,now,role,now));
   const results=await db.batch(statements);
   return results.reduce((total,result)=>total+(result.meta.changes||0),0);
 }
 
 async function rowFor(db:D1Database,id:string) {
   return db.prepare(`SELECT n.id,n.booking_id,n.recipient_role,n.state,b.state AS booking_state,b.conference,b.meet_url,b.start_at,b.end_at,
-    l.first_name,l.last_name,l.email,l.phone,l.brief,l.offering,l.specialist,l.timezone,l.consent_version,l.calendar_consent,l.email_consent,l.expires_at
+    l.first_name,l.last_name,l.email,l.phone,l.company,l.brief,l.offering,l.specialist,l.timezone,l.consent_version,l.calendar_consent,l.email_consent,l.expires_at
     FROM assistant_notifications n JOIN assistant_bookings b ON b.id=n.booking_id
     LEFT JOIN assistant_leads l ON l.id=b.id AND l.session_hash=b.session_hash WHERE n.id=? AND n.kind='meeting'`)
     .bind(id).first<NoticeRow>();
@@ -86,7 +113,7 @@ export async function deliverMeetingNotification(db:D1Database,id:string,setting
   if(row.state!=='pending')return {state:row.state};
   const now=clock();
   if(!Number.isSafeInteger(now)||row.booking_state!=='confirmed'||row.conference!=='ready'||row.start_at<=now
-    ||!row.consent_version||row.calendar_consent!==1||row.email_consent!==1||!row.expires_at||row.expires_at<=now||!roles.includes(row.recipient_role)){
+    ||!row.consent_version||row.calendar_consent!==1||!canEmailRecipient(row)||!row.expires_at||row.expires_at<=now||!roles.includes(row.recipient_role)){
     await db.prepare("UPDATE assistant_notifications SET state='cancelled',updated_at=? WHERE id=? AND state='pending'").bind(now,id).run();
     return {state:'cancelled'};
   }
@@ -95,7 +122,7 @@ export async function deliverMeetingNotification(db:D1Database,id:string,setting
   const claimed=await db.prepare(`UPDATE assistant_notifications SET state='sending',updated_at=? WHERE id=? AND state='pending'
     AND EXISTS(SELECT 1 FROM assistant_bookings b JOIN assistant_leads l ON l.id=b.id AND l.session_hash=b.session_hash
       WHERE b.id=assistant_notifications.booking_id AND b.state='confirmed' AND b.conference='ready' AND b.start_at>?
-        AND l.status='meeting_requested' AND l.consent_version!='' AND l.calendar_consent=1 AND l.email_consent=1 AND l.expires_at>?)`).bind(now,id,now,now).run();
+        AND l.status='meeting_requested' AND l.consent_version!='' AND l.calendar_consent=1 AND ${recipientConsentSql('assistant_notifications.recipient_role')} AND l.expires_at>?)`).bind(now,id,now,now).run();
   if(!claimed.meta.changes){const current=await rowFor(db,id);return {state:current?.state||'not_found'};}
   let response:NotificationResult;
   try{response=await settings.gateway.send(message);}catch{response={kind:'unknown'};}

@@ -117,9 +117,9 @@ export const jsonLD = value => JSON.stringify(value).replace(/</g, "\\u003c");
 const contentUpdates = new Map([
   ['/', '2026-11-22'],
   ['/about/', '2026-11-22'],
-  ['/contact/', '2026-11-22'],
+  ['/contact/', '2026-12-03'],
   ['/locations/', '2026-11-22'],
-  ['/privacy-policy/', '2026-11-20'],
+  ['/privacy-policy/', '2026-12-03'],
   ['/terms-and-conditions/', '2026-11-20'],
   ['/services/workflow-automation/', '2026-11-20'],
   ['/services/ai-automation/', '2026-11-20'],

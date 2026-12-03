@@ -1,4 +1,5 @@
 import type { AssistantConfig, LeadInput, LeadReceipt, Specialist } from '../shared/assistant';
+import { teamEmailConsentVersion } from '../shared/enquiry-consent';
 import { answerChat, configuredProvider, groqFallbackReady } from './provider';
 import { findStudioContactAnswer } from './knowledge';
 import { answerGuide } from './guide';
@@ -19,6 +20,7 @@ export type AssistantEnv = ProviderEnv & {
   DB: D1Database; ASSETS: Fetcher;
   ASSISTANT_OWNER_USER_ID?: string;
   ASSISTANT_LEAD_CAPTURE_ENABLED?: string;
+  ASSISTANT_ZOHO_ENABLED?: string;
   CHAT_DAILY_LIMIT?: string;
   GROQ_DAILY_LIMIT?: string;
 };
@@ -60,19 +62,21 @@ function receipt(id: string, status: string): LeadReceipt {
     message:status==='meeting_requested' ? 'Your meeting request is saved. Your preferred time awaits team confirmation; it is not booked yet. Email delivery is not confirmed.' : 'Your project enquiry is saved for the NasyrTech team. Email delivery is not confirmed. Keep this reference or download your request.',
   };
 }
-type SavedLead = {id:string;status:string;first_name:string;last_name:string;email:string;phone:string;company:string;website:string;offering:string;plan:string;specialist:string;brief:string;timezone:string;preferred_time:string;preferred_at:number|null;calendar_consent:number;email_consent:number};
+type SavedLead = {id:string;status:string;first_name:string;last_name:string;email:string;phone:string;company:string;website:string;offering:string;plan:string;specialist:string;brief:string;timezone:string;preferred_time:string;preferred_at:number|null;calendar_consent:number;email_consent:number;consent_version:string};
 async function findSavedLead(db:D1Database,sessionHash:string,idempotencyKey:string) {
-  return db.prepare(`SELECT id,status,first_name,last_name,email,phone,company,website,offering,plan,specialist,brief,timezone,preferred_time,preferred_at,calendar_consent,email_consent
+  return db.prepare(`SELECT id,status,first_name,last_name,email,phone,company,website,offering,plan,specialist,brief,timezone,preferred_time,preferred_at,calendar_consent,email_consent,consent_version
     FROM assistant_leads WHERE session_hash = ? AND idempotency_key = ?`).bind(sessionHash,idempotencyKey).first<SavedLead>();
 }
 function requireSameLead(saved:SavedLead,lead:LeadInput) {
   const actual=[saved.first_name,saved.last_name,saved.email,saved.phone,saved.company,saved.website,saved.offering,saved.plan,saved.specialist,saved.brief,saved.timezone,saved.preferred_time,saved.preferred_at,saved.calendar_consent,saved.email_consent];
   const submitted=[lead.firstName,lead.lastName,lead.email,lead.phone,lead.company,lead.website,lead.offering,lead.plan,lead.specialist,lead.brief,lead.timezone,lead.preferredTime,lead.preferredInstant??null,lead.calendarConsent?1:0,lead.emailConsent?1:0];
-  if(actual.some((value,index)=>value!==submitted[index]))throw new HttpError(409,'request_changed',`An earlier version was already saved as NT-${saved.id}. To send your changes, start a new request.`);
+  const consentChanged=(saved.consent_version===teamEmailConsentVersion)!==Boolean(lead.teamEmailConsent);
+  if(consentChanged||actual.some((value,index)=>value!==submitted[index]))throw new HttpError(409,'request_changed',`An earlier version was already saved as NT-${saved.id}. To send your changes, start a new request.`);
 }
 async function createLead(request: Request, env: AssistantEnv, session: Session, ip: string, now: number, settings?:NotificationSettings, ctx?:{waitUntil(promise:Promise<unknown>):void}) {
   const lead = validateLead(await bodyJSON(request),now);
-  const queue=()=>notificationSettingsReady(settings)?requestQueueStatements(env.DB,session.hash,lead.idempotencyKey,now):[];
+  const queue=()=>notificationSettingsReady(settings)||env.ASSISTANT_ZOHO_ENABLED==='true'
+    ?requestQueueStatements(env.DB,session.hash,lead.idempotencyKey,now):[];
   const dispatch=async(id:string)=>{
     if(!settings||!notificationSettingsReady(settings))return;
     const task=dispatchRequestNotifications(env.DB,id,settings).catch(()=>undefined);
@@ -89,8 +93,8 @@ async function createLead(request: Request, env: AssistantEnv, session: Session,
   const id = crypto.randomUUID();
   const status = lead.preferredTime ? 'meeting_requested' : 'received';
   const insert=env.DB.prepare(`INSERT INTO assistant_leads (id, session_hash, idempotency_key, first_name, last_name, email, phone, company, website, offering, plan, specialist, brief, timezone, preferred_time, preferred_at, status, consent_version, calendar_consent, email_consent, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(session_hash, idempotency_key) DO NOTHING`)
-    .bind(id,session.hash,lead.idempotencyKey,lead.firstName,lead.lastName,lead.email,lead.phone,lead.company,lead.website,lead.offering,lead.plan,lead.specialist,lead.brief,lead.timezone,lead.preferredTime,lead.preferredInstant,status,'2026-10-29',lead.calendarConsent?1:0,lead.emailConsent?1:0,now,now+90*86400000);
-  // The saved request and its two optional notification records commit together.
+    .bind(id,session.hash,lead.idempotencyKey,lead.firstName,lead.lastName,lead.email,lead.phone,lead.company,lead.website,lead.offering,lead.plan,lead.specialist,lead.brief,lead.timezone,lead.preferredTime,lead.preferredInstant,status,lead.teamEmailConsent?teamEmailConsentVersion:'2026-10-29',lead.calendarConsent?1:0,lead.emailConsent?1:0,now,now+90*86400000);
+  // Commit the request and each authorized recipient together.
   const [inserted]=await env.DB.batch([insert,...queue()]);
   const saved = await findSavedLead(env.DB,session.hash,lead.idempotencyKey);
   if (!saved) throw new HttpError(503,'save_failed','Your request was not saved. Please try again.');

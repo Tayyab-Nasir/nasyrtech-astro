@@ -113,7 +113,8 @@ export function validateLead(body: unknown, now = Date.now()): LeadInput {
     preferredInstant=value.preferredInstant;
   }
   if ((value.calendarConsent!==undefined && typeof value.calendarConsent!=='boolean')
-    || (value.emailConsent!==undefined && typeof value.emailConsent!=='boolean')) throw new HttpError(400,'invalid_input','Please check your meeting permissions.');
+    || (value.emailConsent!==undefined && typeof value.emailConsent!=='boolean')
+    || (value.teamEmailConsent!==undefined && typeof value.teamEmailConsent!=='boolean')) throw new HttpError(400,'invalid_input','Please check your enquiry permissions.');
   const calendarConsent=value.calendarConsent===true, emailConsent=value.emailConsent===true;
   if ((preferredInstant!==null)!==calendarConsent)
     throw new HttpError(400,'consent_required','Please confirm the calendar and notification permissions for your selected time.');
@@ -127,6 +128,6 @@ export function validateLead(body: unknown, now = Date.now()): LeadInput {
     firstName: textField(value.firstName, 'your first name', 1, 80), lastName: textField(value.lastName, 'your last name', 1, 80),
     email, phone, website, offering, plan, specialist, preferredTime, idempotencyKey,
     company: textField(value.company ?? '', 'your company', 0, 140), brief: textField(value.brief, 'your project brief', 12, 2500),
-    timezone, consent: true, calendarConsent, emailConsent, websiteTrap: '', preferredInstant,
+    timezone, consent: true, teamEmailConsent:value.teamEmailConsent===true, calendarConsent, emailConsent, websiteTrap: '', preferredInstant,
   };
 }

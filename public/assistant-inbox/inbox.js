@@ -128,11 +128,13 @@ function card(item) {
   const state=item.booking_state==='held'&&Number(item.booking_hold_until)<=Date.now()?'expired':item.booking_state;
   const stateLabels={confirmed:'Meeting on calendar',uncertain:'Booking needs review',submitting:'Booking in progress',held:'Time held',cancelled:'Meeting cancelled',expired:'Hold expired',rejected:'Booking not accepted',unavailable:'Time unavailable'};
   top.append(element('span',stateLabels[state]||(item.status==='meeting_requested'?'Meeting requested':'Project enquiry'),'badge'),element('time',shortDate(item.created_at)));
-  article.append(top,element('h2',`${item.first_name} ${item.last_name}`),element('p',item.offering_title||'Service to be discussed','service'),element('p',item.brief,'brief'));
+  const contact=element('dl',null,'details');
+  const replyTo=`mailto:${encodeURIComponent(item.email).replace('%40','@')}`;
+  addDetail(contact,'PHONE',item.phone,`tel:${(item.phone||'').replace(/[^+\d]/g,'')}`);
+  addDetail(contact,'EMAIL',item.email,replyTo);
+  addDetail(contact,'COMPANY',item.company);
+  article.append(top,element('h2',`${item.first_name} ${item.last_name}`),contact,element('p',item.offering_title||'Service to be discussed','service'),element('p',item.brief,'brief'));
   const details=element('dl',null,'details');
-  addDetail(details,'EMAIL',item.email,`mailto:${encodeURIComponent(item.email)}`);
-  addDetail(details,'PHONE',item.phone,`tel:${encodeURIComponent(item.phone)}`);
-  addDetail(details,'COMPANY',item.company);
   addDetail(details,'CURRENT WEBSITE',item.website,safeWebsite(item.website));
   addDetail(details,'SPECIALIST',names[item.specialist]||'Project consultant');
   addDetail(details,'PACKAGE',item.plan);
@@ -149,7 +151,7 @@ function card(item) {
   article.append(details,leadQualification(item));
   const bottom=element('div',null,'card-bottom');
   bottom.append(element('span',`Reference NT-${item.id}`));
-  bottom.append(link('Reply by email ↗',`mailto:${encodeURIComponent(item.email)}`));
+  bottom.append(link('Reply by email ↗',replyTo));
   article.append(bottom);
   return article;
 }

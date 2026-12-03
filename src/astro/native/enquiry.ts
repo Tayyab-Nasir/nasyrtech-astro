@@ -3,6 +3,7 @@ import { requestedWorksheet } from '../../workflow-worksheet';
 import { marketChange, marketFromQuery } from '../project-navigation';
 import { campaignBriefLine, campaignName, campaignSourceFor, launchCampaign, redesignCampaign, type CampaignTag } from '../../../shared/workflow-campaign';
 import type { LeadInput } from '../../../shared/assistant';
+import { readEnquiryConsent } from '../../../shared/enquiry-consent';
 import type { EnquiryCatalog } from '../enquiry-catalog.server';
 
 type Offer = EnquiryCatalog['offers'][number];
@@ -115,7 +116,7 @@ export function bindEnquiry(form:HTMLFormElement) {
       firstName:value('firstName'),lastName:value('lastName'),email:value('email'),phone:value('phone'),company:value('company'),website:'',
       offering:offer?.slug||'',plan:offer?plan()?.name||'':'',specialist:'consultant' as const,
       brief:(where?'Project market: '+where.city+', '+where.country+'\n':'')+'Services: '+[...selected].join(', ')+'\nBudget: '+value('budget')+campaignLine+'\n\n'+value('message'),
-      timezone:'UTC',preferredTime:'',preferredInstant:null,consent:value('consent')==='on',calendarConsent:false,
+      timezone:'UTC',preferredTime:'',preferredInstant:null,...readEnquiryConsent(data),calendarConsent:false,
       emailConsent:email&&value('emailConsent')==='on',websiteTrap:'',
     };
     const signature=JSON.stringify(values);

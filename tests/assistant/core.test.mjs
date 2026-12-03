@@ -683,6 +683,52 @@ test('a consented project enquiry sends distinct acknowledgements once without i
     assert.equal((await call(noEmail)).status,201);assert.equal(sent.length,2);
   }finally{session.db.close();}
 });
+test('new enquiry consent sends prominent contact details to the studio independently of the visitor receipt', async () => {
+  const session = await setup();
+  try {
+    const messages = [];
+    const settings = {senderAddress:'sender@example.test', ownerAddress:'owner@example.test',
+      gateway:{send:async message => { messages.push(message); return {kind:'accepted'}; }}};
+    const send = input => handleAssistant(api('leads',input,session),session.env,undefined,provider(),undefined,settings);
+    const date = new Date(Date.now()+86400000).toISOString().slice(0,16);
+    for (const preferredTime of ['', date]) {
+      for (const emailConsent of [false,true]) {
+        const input = {...lead, idempotencyKey:crypto.randomUUID(), timezone:'UTC', preferredTime, teamEmailConsent:true, emailConsent};
+        const start = messages.length;
+        assert.equal((await send(input)).status,201);
+        assert.equal((await send(input)).status,200);
+        const sent = messages.slice(start);
+        assert.deepEqual(sent.map(message=>message.to).sort(),emailConsent?['owner@example.test',lead.email]:['owner@example.test']);
+        const owner = sent.find(message=>message.to==='owner@example.test');
+        assert(owner.text.startsWith('Visitor: Test Visitor\nPhone: '+lead.phone+'\nEmail: '+lead.email));
+        assert(owner.text.includes('Package: Focused'));
+        assert(owner.html.indexOf('Visitor details') < owner.html.indexOf('<strong>Service:'));
+        assert(owner.html.includes('href="tel:+12025550100"') && owner.html.includes('href="mailto:visitor@example.test"'));
+        assert(owner.html.includes(lead.company) && owner.html.includes(lead.brief));
+        assert(!owner.subject.includes(lead.email) && !owner.subject.includes(lead.phone));
+        if (emailConsent) assert(!sent.find(message=>message.to===lead.email).html.includes('Visitor details'));
+        assert.equal((await send({...input,teamEmailConsent:false})).status,409);
+      }
+    }
+    assert.equal((await send({...lead,teamEmailConsent:true,consent:false})).status,400);
+  } finally {session.db.close();}
+});
+
+test('a configured studio keeps the authorized owner alert pending while mail is unavailable', async () => {
+  const session = await setup();
+  try {
+    const input = {...lead,teamEmailConsent:true,emailConsent:false};
+    const response = await handleAssistant(api('leads',input,session),{...session.env,ASSISTANT_ZOHO_ENABLED:'true'});
+    assert.equal(response.status,201);
+    const row = session.db.prepare('SELECT recipient_role,state FROM assistant_notifications').get();
+    assert.deepEqual([row.recipient_role,row.state],['owner','pending']);
+    const sent = [];
+    const gateway = {send:async message=>{sent.push(message);return {kind:'accepted'};}};
+    await recoverPendingNotifications(session.env.DB,{senderAddress:'sender@example.test',ownerAddress:'owner@example.test',gateway},()=>Date.now()+60000);
+    assert.deepEqual(sent.map(message=>message.to),['owner@example.test']);
+  } finally {session.db.close();}
+});
+
 test('project enquiry and its notifications commit together, and an uncertain send is not replayed',async()=>{
   const session=await setup();try{
     const sent=[];const settings={senderAddress:'sender@example.test',ownerAddress:'owner@example.test',gateway:{send:async message=>{sent.push(message.to);return message.to===lead.email?{kind:'unknown'}:{kind:'accepted'};}}};

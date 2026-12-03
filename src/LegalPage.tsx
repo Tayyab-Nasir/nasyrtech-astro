@@ -22,7 +22,7 @@ const privacySections: LegalSection[] = [
     title: 'Information we collect',
     content: <>
       <p>When you contact us, request a quote, use the studio assistant or ask for a meeting, you may share your name, email address, phone number, company, website, project requirements, preferred service and time zone. You may also provide information in messages or materials you choose to send us.</p>
-      <p>If a city is selected, you can remove it from the enquiry. If you come from a recognised campaign, a separate checkbox lets you include its source with your enquiry. Your project details reach our team when you agree to follow-up and submit the form.</p>
+      <p>If a city is selected, you can remove it from the enquiry. If you come from a recognised campaign, a separate checkbox lets you include its source with your enquiry. When you submit a form or assistant enquiry, you agree to email your name, phone number, email address and enquiry to our team at {studioContact.email} for follow-up. You can also choose to receive an email confirmation.</p>
       <p>When you visit the website, our hosting and security providers may receive technical information such as your IP address, browser, device, requested pages and connection details. We use a hashed connection address, when available, to help limit abusive requests.</p>
     </>,
   },
@@ -207,7 +207,7 @@ const termsSections: LegalSection[] = [
 export const documents: Record<'privacy' | 'terms', LegalDocument> = {
   privacy: {
     title: 'Privacy Policy',
-    updated: 'November 20, 2026',
+    updated: 'December 3, 2026',
     first: 'Privacy',
     second: 'Policy.',
     description: 'A clear guide to the information you share with NasyrTech and how we handle it.',

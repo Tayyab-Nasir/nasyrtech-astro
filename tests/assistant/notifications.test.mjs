@@ -93,6 +93,22 @@ test('manual request sends are claimed once and uncertain outcomes are not repla
   }finally{release?.();db.close();}
 });
 
+test('confirmed meeting under the new disclosure sends the owner details when the visitor declines a copy',async()=>{
+  const {db,adapter}=await database();
+  try {
+    db.prepare("UPDATE assistant_leads SET consent_version='2026-12-03',email_consent=0").run();
+    assert.equal(await queueMeetingNotifications(adapter,bookingId,now),1);
+    const sent=[];
+    const gateway={send:async message=>{sent.push(message);return {kind:'accepted'};}};
+    const id=idFor(db,'owner');
+    await deliverMeetingNotification(adapter,id,settings(gateway),()=>now);
+    await deliverMeetingNotification(adapter,id,settings(gateway),()=>now);
+    assert.deepEqual(sent.map(message=>message.to),['owner@example.test']);
+    assert(sent[0].text.startsWith('Visitor: Ava Test\nPhone: +12025550100\nEmail: visitor@example.test'));
+    assert(sent[0].html.indexOf('Visitor details')<sent[0].html.indexOf('<strong>Service:'));
+  }finally{db.close();}
+});
+
 test('confirmed future meetings queue each recipient once without storing contact details',async()=>{
   const {db,adapter}=await database();try{
     assert.equal(await queueMeetingNotifications(adapter,bookingId,now),2);

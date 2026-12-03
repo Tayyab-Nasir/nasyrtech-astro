@@ -4,6 +4,7 @@ import { ArrowUpRight, Plus, Check } from "@phosphor-icons/react";
 import { PhysicsButton } from "../PhysicsControl";
 import type { EnquiryCatalog } from './enquiry-catalog.server';
 import type { LeadInput } from '../../shared/assistant';
+import { teamEmailConsentVersion, teamEmailConsentLabel, receiptLabel, readEnquiryConsent } from '../../shared/enquiry-consent';
 import { removeRequestedMarket, useRequestedMarket } from '../project-market-links';
 import { loadContactConfig, submitContactRequest } from '../contact-request';
 import { campaignBriefLine, campaignName, campaignSourceFor, launchCampaign, redesignCampaign, type CampaignTag } from '../../shared/workflow-campaign';
@@ -70,7 +71,7 @@ export default function ContactForm({services, offers}: EnquiryCatalog) {
       specialist:'consultant' as const,
       brief:`${market ? 'Project market: ' + market.city + ', ' + market.country + '\n' : ''}Services: ${selectedServices.join(', ')}\nBudget: ${form.get('budget')}${campaignLine}\n\n${form.get('message')}`,
       timezone:'UTC', preferredTime:'', preferredInstant:null,
-      consent:form.get('consent') === 'on', calendarConsent:false,
+      ...readEnquiryConsent(form), calendarConsent:false,
       emailConsent:emailAvailable && form.get('emailConsent') === 'on', websiteTrap:'',
     };
     const signature=JSON.stringify(values);
@@ -206,8 +207,8 @@ export default function ContactForm({services, offers}: EnquiryCatalog) {
         <input type="checkbox" checked={includeCampaign} onChange={event => setIncludeCampaign(event.target.checked)}/>
         <span>Include the {enquiryCampaign.name === launchCampaign.name ? 'product launch checklist' : enquiryCampaign.name === redesignCampaign.name ? 'website redesign' : 'worksheet'} link from {enquiryCampaign.source} as the source of this enquiry.</span>
       </label>}
-      <label className="contact-consent"><input type="checkbox" name="consent" required /> <span>I agree to send my details to NasyrTech for a project follow-up.</span></label>
-      {emailAvailable && <label className="contact-consent"><input type="checkbox" name="emailConsent" required /> <span>I agree to receive an email acknowledgement and have my enquiry details sent to the NasyrTech team by email.</span></label>}
+      <label className="contact-consent"><input type="checkbox" name="consent" value={teamEmailConsentVersion} required /> <span>{teamEmailConsentLabel}</span></label>
+      {emailAvailable && <label className="contact-consent"><input type="checkbox" name="emailConsent" /> <span>{receiptLabel}</span></label>}
       <p className="contact-privacy">Read our <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy<span className="sr-only"> (opens in a new tab)</span></a>.</p>
       {configStatus === 'ready' && !emailAvailable && <p className="form-error" role="status">Email notifications are temporarily unavailable. Please also email <a href="mailto:contact@nasyrtech.com">contact@nasyrtech.com</a> so our team receives your enquiry.</p>}
       {configStatus === 'unavailable' && <p className="form-error" role="status">We couldn’t connect the enquiry form. Please retry or email <a href="mailto:contact@nasyrtech.com">contact@nasyrtech.com</a>.</p>}
