@@ -52,14 +52,17 @@ for(const routePath of ['/services/websites-ecommerce/','/services/workflow-auto
  const {w,q,all,close}=setup(routePath,'.specific-faq');try{const [first,b]=all('.specific-faq button'),json=q('script').textContent,minus=first.querySelector('path').getAttribute('d'),plus=b.querySelector('path').getAttribute('d');installInner();press(w,b,' ');const immediate=!q('#specific-answer-1').hidden&&q('#specific-answer-0').hidden;await settle();assert.ok(immediate,'FAQ did not switch on first native click');assert.equal(q('.specific-faq [aria-expanded=true]'),b);assert.equal(b.querySelector('path').getAttribute('d'),minus);assert.equal(first.querySelector('path').getAttribute('d'),plus);assert.equal(q('script').textContent,json);b.querySelector('svg').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));assert.ok(q('#specific-answer-1').hidden);assert.equal(q('[aria-expanded=true]'),null);assert.equal(w.document.activeElement,b);}finally{close()}});
 test('portfolio first Motion & video matches exact membership/order/status before and after grid adoption',async()=>{
  const {w,q,all,close}=setup('/portfolio/','.portfolio-exhibition');try{const links=()=>all('.portfolio-piece').map(a=>a.getAttribute('href'));const before=links(),expected=all('[data-inner-card]').filter(a=>JSON.parse(a.dataset.innerCard).categories.includes('Motion & video')).map(a=>JSON.parse(a.dataset.innerCard).href);assert.ok(expected.length>0&&expected.length<before.length);const buttons=all('.portfolio-filters button'),b=buttons.find(x=>x.textContent==='Motion & video');installInner();press(w,b);const immediate=links();await settle();assert.deepEqual(immediate,expected,'still showed All work after first Enter');assert.deepEqual(links(),expected);assert.ok(q('[data-astro-surface="ready"] .portfolio-exhibition-grid .portfolio-media'),'actual card grid must mount, not remain on its static fallback');assert.equal(q('[role=status]').textContent,`${expected.length} projects`);assert.equal(q('.portfolio-filters .is-selected'),b);assert.equal(w.document.activeElement,b);buttons[0].click();assert.deepEqual(links(),before);}finally{close()}});
-test('portfolio keeps the active native film connected until its disclosure closes',async()=>{
+test('Gap and OneNote cards open their case studies before and after grid adoption',async()=>{
  const {q,close}=setup('/portfolio/','.portfolio-exhibition');
  try {
-  const panel=q('details.portfolio-film'), video=panel.querySelector('video');
-  panel.open=true; installInner(); await settle();
-  assert.ok(video.isConnected && panel.open); assert.equal(q('details.portfolio-film video'),video);
-  panel.open=false; await settle();
-  assert.ok(q('[data-astro-surface="ready"] .portfolio-exhibition-grid .portfolio-media'));
+  function checkCards(){
+   for(const slug of ['gap','microsoft-onenote']) {
+    const card=q('a.portfolio-piece[href="/case-studies/'+slug+'/"]');
+    assert.ok(card?.querySelector('h2'));
+    assert.equal(card.closest('.portfolio-exhibition-grid').querySelector('details.portfolio-film,video'),null);
+   }
+  }
+  checkCards(); installInner(); await settle(); checkCards();
  } finally { close(); }
 });
 for(const [slug,title] of [['whatsapp-workflow','CRM handoff'],['email-outreach','Reply and handoff']])test(slug+' first action on last step; Replay and Next each advance once',async()=>{

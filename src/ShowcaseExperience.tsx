@@ -41,11 +41,10 @@ export function portfolioEntry(index:number) {
   const project=projects[index];
   return {href:projectPath(index), image:publishedArt(projectArt[index]), name:project.name, type:project.type, status:project.status,
     ...(project.status==='completed'?{}:{attribution:projectAttribution(index),year:project.year}), categories:project.categories,
-    ...(project.clientFilm?{clientFilm:project.clientFilm}:{}),
     ...(project.demoPath?{demoPath:project.demoPath,slug:project.slug}:{})};
 }
 export function PortfolioCard({index,eager=false}:{index:number;eager?:boolean}) {
-  return <PortfolioPiece card={portfolioEntry(index)} eager={eager}/>;
+  return <PortfolioPiece card={{...portfolioEntry(index),clientFilm:projects[index].clientFilm}} eager={eager}/>;
 }
 
 export function ExpandedPortfolio({ready}:{ready:boolean}) {
