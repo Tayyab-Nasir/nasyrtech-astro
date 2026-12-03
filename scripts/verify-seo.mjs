@@ -337,6 +337,8 @@ for(const slug of ['gap','microsoft-onenote','beautyline']) {
   assert(!pageHtml.get('/portfolio/').includes('class="portfolio-film"'),slug+' portfolio card opens its case directly');
   const playerPath='/api/project-films/'+(slug==='gap'?'gap-campaign':'onenote-explainer')+'.mp4';
   assert(document.includes('<source src="'+playerPath+'"'),slug+' seekable case video');
+  const crawlRules = await readFile('dist/client/robots.txt','utf8');
+  assert(crawlRules.split(/\r?\n/).includes('Allow: '+playerPath+'$'),slug+' public playback crawl exception');
  }
 }
 for(const name of ['cybertruck','cdrc','fastestvpn','zoox']) {

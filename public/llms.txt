@@ -16,6 +16,8 @@ The pricing page lists USD prices, deliverables, billing periods and review roun
 - [Games and interactive experiences](https://www.nasyrtech.com/services/games-experiences/)
 - [AI and automation](https://www.nasyrtech.com/services/ai-automation/)
 - [Brand strategy and positioning packages](https://www.nasyrtech.com/services/brand-strategy/)
+- [Shopify development and store packages](https://www.nasyrtech.com/services/shopify-development/)
+- [Website design scope and packages](https://www.nasyrtech.com/services/website-design/)
 - [Workflow automation and time savings calculator](https://www.nasyrtech.com/services/workflow-automation/)
 
 ## Portfolio and case studies
@@ -35,6 +37,8 @@ Project pages identify the delivered scope and distinguish commissioned work, th
 - [Resources and project guides](https://www.nasyrtech.com/resources/)
 - [Sports club website redesign checklist](https://www.nasyrtech.com/resources/sports-club-website-redesign/)
 - [How to choose a first workflow to automate](https://www.nasyrtech.com/resources/choose-first-workflow-automation/)
+- [Animated explainer brief for planning scope and review rounds](https://www.nasyrtech.com/resources/animated-explainer-brief/)
+- [Website redesign handover and launch checklist](https://www.nasyrtech.com/resources/website-redesign-handover/)
 - [How to follow a website enquiry from form to owner](https://www.nasyrtech.com/resources/website-enquiry-handoff/)
 - [Editable website redesign brief, plain text](https://www.nasyrtech.com/downloads/website-redesign-brief.txt)
 

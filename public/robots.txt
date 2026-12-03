@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Allow: /api/project-films/gap-campaign.mp4$
+Allow: /api/project-films/onenote-explainer.mp4$
 Disallow: /assistant-inbox
 Sitemap: https://www.nasyrtech.com/sitemap.xml
 Sitemap: https://www.nasyrtech.com/service-areas-sitemap.xml
