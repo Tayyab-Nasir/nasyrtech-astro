@@ -69,6 +69,18 @@ function registration(el:Element,load:Loader,when:When,handoff?:Handoff){
     };
     try {
       const [render,{mountSurface}]=await Promise.all([load(),import('./surface-react')]);
+      // Preserve a native player started before the portfolio motion code arrived.
+      // Filtering out its card or closing the film lets the grid take over.
+      if (el.matches('.portfolio-exhibition-grid') && el.querySelector('details.portfolio-film[open]')) {
+        await new Promise<void>(resolve => {
+          const observer = new window.MutationObserver(() => {
+            if (el.querySelector('details.portfolio-film[open]')) return;
+            observer.disconnect();
+            resolve();
+          });
+          observer.observe(el, {subtree:true, childList:true, attributes:true, attributeFilter:['open']});
+        });
+      }
       if(!el.isConnected){clear();return;}
       const focused=document.activeElement && el.contains(document.activeElement)?locate(el,document.activeElement):null;
       const drafts=[...el.querySelectorAll<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>('input,textarea,select')].filter(e=>!e.matches('[type="password"],[type="file"],[type="hidden"]')).map(field=>({address:locate(el,field),value:field.value,checked:field instanceof HTMLInputElement?field.checked:undefined}));

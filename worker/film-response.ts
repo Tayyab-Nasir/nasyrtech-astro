@@ -3,7 +3,7 @@
 export function filmResponse(request: Request, response: Response, publishedBytes?: number): Response {
   if (response.status !== 200 || !['GET','HEAD'].includes(request.method)) return response;
   const size = Number(response.headers.get('Content-Length') || publishedBytes);
-  if (!Number.isSafeInteger(size) || size < 1 || response.headers.has('Content-Encoding')) return response;
+  if (!Number.isSafeInteger(size) || size < 1 || !['identity', null].includes(response.headers.get('Content-Encoding'))) return response;
 
   const headers = new Headers(response.headers);
   headers.set('Accept-Ranges', 'bytes');

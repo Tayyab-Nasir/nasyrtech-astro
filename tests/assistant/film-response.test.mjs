@@ -1,11 +1,16 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {filmResponse} from '../../worker/film-response.ts';
-import {projectFilmBytes} from '../../shared/project-films.ts';
+import {projectFilmBytes,filmPlaybackPath,projectFilmEndpoint} from '../../shared/project-films.ts';
 import {wranglerConfig} from '../../scripts/astro/package-utils.mjs';
 
 test('each published film is routed through the Worker',()=>{
- for(const path of Object.keys(projectFilmBytes)) assert.ok(wranglerConfig().assets.run_worker_first.includes(path));
+ const patterns=wranglerConfig().assets.run_worker_first;
+ assert.ok(patterns.includes(projectFilmEndpoint+'*'));
+ for(const path of Object.keys(projectFilmBytes)) {
+  assert.ok(patterns.includes(path));
+  assert.ok(filmPlaybackPath(path).startsWith(projectFilmEndpoint));
+ }
 });
 
 const asset='https://local.invalid/videos/gap-campaign.mp4';
@@ -35,4 +40,17 @@ test('an asset stream without Content-Length seeks across chunk boundaries',asyn
  }});
  const out=filmResponse(new Request(asset,{headers:{Range:'bytes=2-7'}}),new Response(stream),10);
  assert.equal(out.status,206);assert.equal(out.headers.get('Content-Range'),'bytes 2-7/10');assert.equal(await out.text(),'234567');
+});
+
+test('a public playback URL reads the allowed asset and returns its requested bytes',async()=>{
+ const {default:worker}=await import('../../worker/index.ts');
+ const request=new Request('https://local.invalid'+filmPlaybackPath('/videos/gap-campaign.mp4'),{headers:{Range:'bytes=2-4'}});
+ const ASSETS={fetch:async upstreamRequest=>{
+  assert.equal(new URL(upstreamRequest.url).pathname,'/videos/gap-campaign.mp4');
+  assert.equal(upstreamRequest.headers.get('Accept-Encoding'),'identity');
+  assert.equal(upstreamRequest.headers.get('Range'),null);
+  return upstream();
+ }};
+ const response=await worker.fetch(request,{ASSETS},{});
+ assert.equal(response.status,206);assert.equal(await response.text(),'234');
 });

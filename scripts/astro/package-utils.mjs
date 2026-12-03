@@ -30,7 +30,7 @@ export function wranglerConfig() {
   return {name:'nasyrtech-astro-local-review', main:'index.js', compatibility_date:'2026-05-15',
     compatibility_flags:['nodejs_compat'], workers_dev:false, preview_urls:false,
     assets:{directory:'../client',binding:'ASSETS',not_found_handling:'404-page',run_worker_first:[
-      '/videos/gap-campaign.mp4','/videos/onenote-explainer.mp4',
+      '/api/project-films/*','/videos/gap-campaign.mp4','/videos/onenote-explainer.mp4',
       '/api/assistant/*','/api/site-count','/privacy','/privacy/','/assistant-inbox','/assistant-inbox/*',
       '/services/explainer-videos-toronto','/services/explainer-videos-toronto/','/first-workflow','/first-workflow/*','/game-brief','/game-brief/',
     ]},

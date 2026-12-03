@@ -335,6 +335,8 @@ for(const slug of ['gap','microsoft-onenote','beautyline']) {
  if(slug!=='beautyline') {
   assert(document.includes('"VideoObject"') && document.includes('kind="captions"') && document.includes('preload="none"'),slug+' case film');
   assert(pageHtml.get('/portfolio/').includes(slug==='gap'?'/videos/gap-campaign.mp4':'/videos/onenote-explainer.mp4'),slug+' portfolio film');
+  const playerPath='/api/project-films/'+(slug==='gap'?'gap-campaign':'onenote-explainer')+'.mp4';
+  assert([document,pageHtml.get('/portfolio/')].every(html=>html.includes('<source src="'+playerPath+'"')),slug+' seekable video source');
  }
 }
 for(const name of ['cybertruck','cdrc','fastestvpn','zoox']) {

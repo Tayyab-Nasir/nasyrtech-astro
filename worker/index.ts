@@ -11,14 +11,21 @@ import { inboxHtml } from '../server/inbox-html';
 import { campaignName, campaignSources } from '../shared/workflow-campaign';
 import { recordSiteCount } from '../server/site-analytics';
 import { filmResponse } from './film-response';
-import { projectFilmBytes } from '../shared/project-films';
+import { projectFilmBytes, projectFilmEndpoint } from '../shared/project-films';
 
 export default {
   async fetch(request: Request, env: AssistantEnv & GoogleCalendarEnv & GmailEnv & ZohoMailEnv, ctx: ExecutionContext) {
     const url = new URL(request.url);
     const path = url.pathname;
-    if (Object.hasOwn(projectFilmBytes, path)) {
-      return filmResponse(request, await env.ASSETS.fetch(request), projectFilmBytes[path]);
+    // The production static host handles existing URLs before the Worker.
+    // Give native players a dedicated endpoint that can honor byte ranges.
+    const filmAsset = path.startsWith(projectFilmEndpoint) ? path.replace(projectFilmEndpoint, '/videos/') : path;
+    if (Object.hasOwn(projectFilmBytes, filmAsset)) {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return new Response(null, {status:405, headers:{Allow:'GET, HEAD'}});
+      }
+      const upstream = new Request(new URL(filmAsset, url), {method:request.method, headers:{'Accept-Encoding':'identity'}});
+      return filmResponse(request, await env.ASSETS.fetch(upstream), projectFilmBytes[filmAsset]);
     }
     if (path === '/privacy' || path === '/privacy/') {
       return Response.redirect(url.origin + '/privacy-policy/', 308);
