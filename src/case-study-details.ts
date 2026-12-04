@@ -543,32 +543,40 @@ export const caseStudyDetails: Partial<Record<string, CaseStudyDetail>> = {
     }
   },
   "animation-philips": {
-    headline: "How two illustrated people carry a Philips explainer",
-    opening: "Pause on the two people in the Philips film. One wears pink, the other dark blue. Their faces have almost no detail, yet it takes a glance to tell them apart. That decision matters in an 81-second explanation where the audience has to recognise a person and absorb new information at the same time.",
-    direction: "The production gives each figure a distinctive outline and an uninterrupted field of colour. The turquoise background stays quiet. The result is a pair of people the eye can find straight away, even when the frame is reduced to a small video player.",
-    application: "The people provide a point of reference for the audience. A presenter can pause on the frame, identify the figures and continue the explanation without first decoding a room full of objects. The case is a close look at how character illustration serves an information-heavy film.",
-    workflowHeading: "Reading the Philips scene from the figures out",
+    headline: "Philips HealthSuite and the woman pushing a wall",
+    opening: "About 25 seconds into the film, a woman in pink plants her feet and pushes against a dark shape taller than she is. On the other side, two people take up a rope and pull. Until this moment, the narrator has been talking about what each of us can do for our health. Now the picture asks a better question. Who helps when changing a habit gets hard?",
+    direction: "The film gives the difficulty of change a physical form. The woman leans in, arms extended. One of the people pulling wears a white coat. As the narrator introduces the doctors and psychologists behind the Philips programme, you can see the effort being shared. That is the audience’s first introduction to coaching, several beats before it appears as a word on screen.",
+    application: "Philips HealthSuite brought readings from connected health devices into an app with personal goals and coaching. For someone weighing up the programme, a list of compatible devices would leave an important question unanswered. Once I have a reading, what do I do with it? This 81-second explainer follows that question back into the kinds of choices a person makes at home.",
+    workflowHeading: "From an escalator ride to a reason to check in tomorrow",
     workflow: [
       {
-        title: "Establish the pair",
-        copy: "The figures stand side by side at different heights. Their hair, shoulders and poses make different silhouettes. That lets a viewer recognise each outline before paying attention to any smaller graphic detail."
+        title: "Recognise a moment from your own day",
+        copy: "Early on, two people ride an escalator. In another scene, someone lies in bed. Small pictures of people at desks, on a sofa and on the move gather across the screen as the voice moves through food, activity, sleep and stress. Each moment is ordinary enough to pass unnoticed. Seeing them together makes the idea of a habit easier to grasp."
       },
       {
-        title: "Separate the figures from the explanation",
-        copy: "Pink and deep blue hold the foreground against a flat turquoise field. A thin line passes behind the pair. Its position makes it supporting graphic information and keeps the people readable in front."
+        title: "See why a reading alone leaves a gap",
+        copy: "Around 18 seconds, the narration turns to weight, blood pressure and heart health. The pictures briefly give way to simple symbols, including a drop with a dial. Then the woman meets the wall. The cut gives the reading a human context. Knowing what to measure is one thing. Finding the support to change a routine is another."
       },
       {
-        title: "Leave room for the viewer’s eye to move",
-        copy: "The close grouping leaves open space around the pair. The composition can introduce another piece of information without first moving the viewer to a different location or asking them to identify a new cast."
+        title: "Understand what the programme offers",
+        copy: "In the middle of the film, an illustrated phone shows five circular indicators. The explanation expands into a blue circle with people at its centre and three labels around them. “Measure”, “Monitor” and “Motivate” each name a different job. A single reading gives someone a starting point. Checking again lets them see a pattern. The coaching gives them a reason to act on what they see."
+      },
+      {
+        title: "Follow the idea off the phone",
+        copy: "A football, pieces of fruit and a clock appear around the man in blue. In the final passage, the narrator follows a day from waking through activity to sleep. The viewer ends up back in familiar territory, with a clearer idea of when the programme might be useful to them."
       }
     ],
-    technologyHeading: "Using flat 2D layers to set the reading order",
-    technology: "The technique is 2D character illustration and motion graphics. Broad colour shapes define clothing and silhouettes. Compositing puts the people in front of the line and the background. Those few layers establish depth and emphasis without relying on a detailed set or a moving 3D camera.",
-    industry: {
-      heading: "Where it helps teams explaining technology",
-      copy: "For a technology educator, a graphic can be accurate and still be hard to follow if the viewer loses track of the people in it. This frame offers a practical test for a storyboard review. Show it briefly at phone size, then ask who was present and what caught the eye first. The answer tells the team whether the illustration supports the explanation."
+    technologyHeading: "How the animation makes a change of scale readable",
+    technology: "The film combines flat 2D character animation, illustrated settings and animated interface graphics. You can recognise the woman by her pink top and tied-up hair even when her face carries little detail. At the wall, bent knees and the taut rope make effort legible. At the phone, the figures give way to rings and short labels so the eye can follow an idea about measurement. The edit times those shifts to the voiceover. The diagram arrives just as the narrator gives the three parts of the programme their names.",
+    source: {
+      href: "https://www.usa.philips.com/c-w/terms/terms-conditions-healthsuite-health-app.html",
+      label: "Philips’ description of the HealthSuite app and connected devices"
     },
-    takeaway: "Two silhouettes give the eye a place to return to as the explanation unfolds."
+    industry: {
+      heading: "Where this helps someone considering a digital health programme",
+      copy: "A person who already owns a blood pressure monitor may understand perfectly well how to take a reading. What they may want to know is why they would open an app afterwards. The film gives them a way to think about that decision. They can follow one reading into a pattern over time and see where coaching fits a personal goal. For the educator introducing the programme, the circle on screen is a useful place to pause and ask which of those steps the viewer wants help with."
+    },
+    takeaway: "A reading tells someone where they are today. The film explains why they might come back tomorrow."
   },
   "animation-quality-homes": {
     headline: "Quality Homes makes the air in a kitchen visible",
