@@ -31,6 +31,7 @@ Project pages identify the delivered scope and distinguish commissioned work, th
 - [Gap, e-commerce website, social media, paid advertising and campaign film](https://www.nasyrtech.com/case-studies/gap/)
 - [Microsoft OneNote, a 60-second 2D and 3D animated explainer](https://www.nasyrtech.com/case-studies/microsoft-onenote/)
 - [Beautyline, Australian e-commerce storefront](https://www.nasyrtech.com/case-studies/beautyline/)
+- [BookieWookie, authoring and EPUB publishing workflow](https://www.nasyrtech.com/case-studies/bookiewookie/)
 
 ## Practical guides
 

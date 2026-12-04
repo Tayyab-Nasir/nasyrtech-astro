@@ -5,6 +5,7 @@ import { offerings } from './service-offerings';
 import { marketPath, markets } from './market-index';
 import { marketPhotos } from './market-photos';
 import { ticketingGuidePath, ticketingGuideTitle } from './matchday-content';
+import { burgerLabProject } from './burger-lab';
 
 export const origin = "https://www.nasyrtech.com";
 export const navigation = [
@@ -51,13 +52,14 @@ const caseSearchDescriptions = new Map([
   ['cdrc', 'Watch the Canadian Design Resource Center website walkthrough and see how NasyrTech connected the brand, architecture portfolio and service pages.'],
 ]);
 
-export type Page = { path: string; kind: "home" | "about" | "services" | "service" | "specialty" | "offering" | "pricing" | "portfolio" | "cases" | "case" | "contact" | "locations" | "service-areas" | "market" | "privacy" | "terms" | "resources" | "resource-article" | "not-found"; title: string; description: string; index?: number; image?: string; imageAlt?: string; projectStatus?: string; liveUrl?: string; articleHeadline?: string; articleDate?: string; articleModified?: string };
+export type Page = { path: string; kind: "home" | "about" | "services" | "service" | "specialty" | "offering" | "pricing" | "portfolio" | "labs" | "cases" | "case" | "contact" | "locations" | "service-areas" | "market" | "privacy" | "terms" | "resources" | "resource-article" | "not-found"; title: string; description: string; index?: number; image?: string; imageAlt?: string; projectStatus?: string; liveUrl?: string; articleHeadline?: string; articleDate?: string; articleModified?: string };
 export const pages: Page[] = [
   { path: "/", kind: "home", title: "NasyrTech | Branding, Web Development & AI Automation", description: "NasyrTech connects branding, website and app development, animation, digital marketing and AI automation. Explore our services and plan your next project." },
   { path: "/about/", kind: "about", title: "About NasyrTech | A Creative & Technology Studio", description: "Meet NasyrTech: a creative digital agency connecting brand design, development, motion, marketing and AI. Discover our approach to thoughtful digital work." },
   { path: "/services/", kind: "services", title: "Design, Development & AI Services | NasyrTech", description: "Explore NasyrTech services: branding, websites, e-commerce, apps, digital marketing, animation, games and AI automation. Find the right direction for your project." },
   { path: "/pricing/", kind: "pricing", title: "Service Pricing & Packages | NasyrTech", description: "Compare USD prices and package inclusions for branding, websites, apps, SEO, social media, animation, games and AI automation. One-time projects and monthly plans." },
   { path: "/portfolio/", kind: "portfolio", title: "Web, Apps, Games & Animation Portfolio | NasyrTech", description: "Explore Gap’s website and marketing film, the Microsoft OneNote explainer and Beautyline’s store alongside NasyrTech’s app, game and interactive projects." },
+  { path: "/labs/", kind: "labs", title: "NasyrTech Labs | Interactive Product Demos", description: "Try Burger Lab, Emirates Cabin Atlas, Matchday Pass and BookieWookie. Explore NasyrTech’s ordering, ticketing and publishing demos.", image: burgerLabProject.image, imageAlt: burgerLabProject.alt },
   { path: "/case-studies/", kind: "cases", title: "Digital, AI & Animation Case Studies | NasyrTech", description: "Read NasyrTech case studies on Gap’s storefront and campaign, the Microsoft OneNote explainer, Beautyline e-commerce, games and interactive experiences." },
   { path: "/contact/", kind: "contact", title: "Contact NasyrTech | Phone, Addresses & Project Enquiries", description: `Contact NasyrTech for project enquiries. Find our U.S., Canadian and GCC headquarters and all listed addresses in ${cityNames}.`, image: "/images/nasyrtech-locations.png", imageAlt: "Map of NasyrTech locations in Canada, the United States and the United Arab Emirates" },
   { path: "/privacy-policy/", kind: "privacy", title: "Privacy Policy | NasyrTech", description: "Learn how NasyrTech handles enquiries, assistant conversations, cookies and personal information, and how to contact us with privacy requests." },

@@ -3,10 +3,12 @@ import type { Page } from '../routes';
 import { headFor, jsonLD, noscriptCSS } from '../../scripts/prerender.mjs';
 import Shell from '../templates/Shell.astro';
 import { needsProjectLinkContext } from '../astro/project-navigation';
+import { burgerLabCasePath } from '../burger-lab';
 import { contextAsset } from '../../scripts/astro/context-asset.mjs';
 import { uiPrelude } from '../../scripts/astro/ui-prelude.mjs';
 import baseCSS from '../astro/common.css?url';
 import innerCSS from '../astro/inner.css?url';
+import labsCSS from '../labs.css?url';
 import assistantStyle from '../assistant-panel.css?url';
 import archivo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
 interface Props { page: Page }
@@ -40,6 +42,7 @@ const nativeLinks = needsProjectLinkContext(page.path) ? `/assets/${(await conte
     {head.schemas.map(schema => <script type="application/ld+json" is:inline set:html={jsonLD(schema)} />)}
     <link rel="stylesheet" href={baseCSS} />
     {page.kind !== 'home' && <link rel="stylesheet" href={innerCSS} />}
+    {(page.kind === 'labs' || page.path === burgerLabCasePath) && <link rel="stylesheet" href={labsCSS} />}
     {nativeLinks && <script is:inline data-project-link-context src={nativeLinks}></script>}
     {earlyControls && <script is:inline set:html={earlyControls} />}
     {earlyWorksheet && <script is:inline set:html={earlyWorksheet} />}

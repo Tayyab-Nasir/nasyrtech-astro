@@ -1,0 +1,38 @@
+---
+import AnimatedWords from './Words.astro';
+import { ArtImage } from '../VisualMedia';
+import { burgerLabProject } from '../burger-lab';
+import { emiratesProject } from '../emirates-project';
+import { matchdayProject } from '../matchday-content';
+import { bookieWookieProject } from '../bookiewookie-project';
+
+const demos = [
+  { project: burgerLabProject, label: 'Food & hospitality', text: 'Build a burger, inspect the layers in 3D and place a sample pickup or delivery order.' },
+  { project: emiratesProject, label: 'Airline seat booking', text: 'Explore both A380 decks and see the cabin from your selected seat.' },
+  { project: matchdayProject, label: 'Sports ticketing', text: 'Find seats together, preview the view of the pitch and see which gate to use.' },
+  { project: bookieWookieProject, label: 'Authoring & publishing', text: 'Edit a chapter, design the cover, and download a real EPUB or print proof.' },
+];
+---
+<section class="section inner-hero labs-heading">
+  <h1><AnimatedWords text="NasyrTech Labs."/></h1>
+  <p class="inner-lede">Try the studio’s interactive prototypes for restaurant ordering, seat selection, stadium ticketing and book publishing.</p>
+</section>
+
+<section class="section labs-grid" aria-label="Interactive demos">
+  {demos.map(({ project, label, text: description }, index) => (
+    <article class:list={['labs-card', { 'labs-feature': index === 0 }]}>
+      <a class="labs-art" href={project.demoPath} tabindex="-1" aria-hidden="true">
+        <ArtImage name={project.art} eager={index === 0} wide={index === 0}/>
+      </a>
+      <div class="labs-card-copy">
+        <p class="labs-category">{label}</p>
+        <h2>{project.name}</h2>
+        <p class="labs-description">{description}</p>
+        <div class="labs-actions">
+          <a class="pill-button dark" href={project.demoPath}>Try {project.name}</a>
+          <a class="text-link" href={`/case-studies/${project.slug}/`} aria-label={`Read the ${project.name} case study`}>Read case study</a>
+        </div>
+      </div>
+    </article>
+  ))}
+</section>

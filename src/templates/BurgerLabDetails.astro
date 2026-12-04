@@ -1,0 +1,62 @@
+---
+import { burgerLabDemoPath, burgerLabScreens } from '../burger-lab';
+
+const workflow = [
+  ['Choose a starting point', 'Begin with a signature burger, a saved recipe or a new stack. Add sides and change quantities in the bag.'],
+  ['Review the recipe and price', 'Ingredient changes appear on the stack and the itemized receipt together. The optional 3D view lets customers rotate the burger and separate its layers.'],
+  ['Choose pickup or delivery', 'Pickup shows the collection location. Delivery checks the postal code and shows its fee before confirmation. The Labs demo supplies a sample address automatically.'],
+  ['Send a kitchen ticket', 'In the full prototype the backend recalculates the order and saves the item quantities, layer order and fulfillment details. If the kitchen received the order before a connection dropped, a retry retrieves the same ticket and total.'],
+  ['Track progress and reorder', 'The customer can follow preparation, pickup or dispatch from the ticket and order a past meal again. The public demo simulates these stages.'],
+];
+
+const stack = [
+  ['React, Next.js & TypeScript', 'The web app shares its menu, recipe and pricing rules across the builder, bag and checkout. SQLite stores tickets, account profiles and saved addresses in the full prototype.'],
+  ['Vite & Capacitor', 'Vite bundles the shared interface for the browser-based Labs demo and the Android and iOS projects. In the public demo, an in-browser counter handles sample pricing and tickets.'],
+  ['Three.js, Fabric.js, GSAP & Forma', 'Three.js renders the ingredient models. Fabric.js draws the deli-paper and flag textures, GSAP animates the view, and Forma supplied the enamel plate that loads as a GLB. The 3D viewer loads when opened.'],
+  ['Stripe Checkout & Playwright', 'The full prototype includes hosted card checkout and payment confirmation, exercised with a local fixture. Playwright covered ordering, account sync, tracking and recovery in Chromium and WebKit.'],
+];
+---
+<section class="section burger-screens" aria-labelledby="burger-screens-heading">
+  <div class="burger-section-heading">
+    <h2 id="burger-screens-heading">Inside the app.</h2>
+    <p>Real screens from the ordering experience. Open any image to inspect it at full resolution.</p>
+  </div>
+  <div class="burger-screen-grid">
+    {burgerLabScreens.map(screen => (
+      <figure>
+        <a href={`/images/burger-lab/${screen.file}.webp`} target="_blank" rel="noopener" aria-label={`Open the ${screen.title.toLowerCase()} screenshot in a new tab`}>
+          <img src={`/images/burger-lab/${screen.file}.webp`} alt={screen.alt} width="856" height="1852" loading="lazy" decoding="async"/>
+        </a>
+        <figcaption><h3>{screen.title}</h3><p>{screen.detail}</p></figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<section class="section burger-detail" aria-labelledby="burger-workflow-heading">
+  <h2 id="burger-workflow-heading">From menu to handoff.</h2>
+  <ol class="burger-steps">
+    {workflow.map(([title, content]) => <li><h3>{title}</h3><p>{content}</p></li>)}
+  </ol>
+</section>
+
+<section class="section burger-detail" aria-labelledby="burger-stack-heading">
+  <h2 id="burger-stack-heading">How it was built.</h2>
+  <dl class="burger-technologies">
+    {stack.map(([tool, role]) => <div><dt>{tool}</dt><dd>{role}</dd></div>)}
+  </dl>
+</section>
+
+<section class="section burger-detail" aria-labelledby="burger-value-heading">
+  <h2 id="burger-value-heading">Where it helps restaurants.</h2>
+  <div class="burger-copy">
+    <h3>Quick-service and fast-casual restaurants</h3>
+    <p>A visual builder helps customers understand paid extras and ingredient choices before they commit. The kitchen gets a structured ticket with the same recipe and quantities, so staff can start from the customer's exact selection.</p>
+    <h3>Pickup counters and delivery kitchens</h3>
+    <p>One checkout makes pickup and restaurant-managed delivery comparable. Showing the fee, service area and handoff details before confirmation helps set expectations. Order progress gives customers a place to check their meal, and saved recipes make repeat orders easier.</p>
+    <h3>What the prototype tests showed</h3>
+    <p class="burger-metric"><strong>6.28 s to 1.94 s</strong><span>Median builder load for the largest visible content in throttled mobile tests.</span></p>
+    <p>We replaced remote ingredient photo requests with bundled assets and sized the menu’s hero photo for phones. The comparison used three fresh sessions per version, a 1.6 Mbit/s download and a fourfold CPU slowdown. The test suite passed 34 checks in Chromium and 33 applicable checks in WebKit against a sample counter.</p>
+    <a class="pill-button dark" href={burgerLabDemoPath}>Build a burger in the demo</a>
+  </div>
+</section>

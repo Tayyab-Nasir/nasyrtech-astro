@@ -4,6 +4,8 @@ import { expansionMedia } from './expansion-media';
 import { addedCompletedProjects, expansionProjects } from './project-expansion';
 import { matchdayProject } from './matchday-content';
 import { emiratesProject } from './emirates-project';
+import { burgerLabProject } from './burger-lab';
+import { bookieWookieProject } from './bookiewookie-project';
 const sourceMedia: Record<string, { width:number; height:number; widths:number[]; src?:string }> = {
   ...completedMedia,...expansionMedia,
   'gap-storefront': {width:1440,height:960,widths:[640,1440],src:'/images/projects/gap-storefront.webp'},
@@ -19,10 +21,17 @@ const sourceMedia: Record<string, { width:number; height:number; widths:number[]
   'emirates-aircraft': {width:1672,height:941,widths:[1672],src:emiratesProject.image},
   'emirates-cabin-plan': {width:1440,height:900,widths:[1440],src:'/images/emirates-seat-experience/cabin-plan.webp'},
   'emirates-seat-view': {width:1440,height:900,widths:[1440],src:'/images/emirates-seat-experience/seat-view.webp'},
+  'burger-lab-cover': {width:1440,height:900,widths:[640,1440],src:burgerLabProject.image},
+  'bookiewookie-cover': {width:1440,height:900,widths:[1440],src:bookieWookieProject.image},
+  'bookiewookie-design': {width:1440,height:900,widths:[1440],src:'/images/bookiewookie/design.webp'},
+  'bookiewookie-proof': {width:1440,height:900,widths:[1440],src:'/images/bookiewookie/proof.webp'},
 };
 export const isSourceArt=(name:string)=>Boolean(sourceMedia[name]);
 export const serviceArt = ['brandkit','orbit','pulse','gap-campaign','animation','boddle-game','whatsapp-workflow'];
 export const artworkAlt: Record<string,string> = {
+  'bookiewookie-cover': bookieWookieProject.alt,
+  'bookiewookie-design': 'BookieWookie design options for cover colour and reading layout alongside a green cover proof',
+  'bookiewookie-proof': 'BookieWookie proof with the chapter word count and download buttons for EPUB and print',
   'gap-detail':'Illustrated shopper talking to an associate in a clothing store in Gap’s retail film',
   'onenote-notebook':'An open OneNote notebook on multiple devices inside a dimensional purple set',
   'gap-campaign':'An illustrated shopper beside a Banana Republic Summer Picks screen in the Gap retail marketing film',

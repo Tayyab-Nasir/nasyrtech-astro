@@ -1,6 +1,7 @@
 // Build-only publication model. Astro owns writing the documents; no old dist,
 // Vite page template, fetch, git history or rebuild timestamp is an input.
 import { projects, services } from '../src/content.ts';
+import { caseStudyDetails } from '../src/case-study-details.ts';
 import { pages, origin, servicePath } from '../src/routes.ts';
 import { offerings, offeringLink } from '../src/service-offerings.ts';
 import { plansFor } from '../src/pricing-data.ts';
@@ -119,6 +120,10 @@ export const jsonLD = value => JSON.stringify(value).replace(/</g, "\\u003c");
 
 // Use the date of a material page edit. A rebuild alone does not change it.
 const contentUpdates = new Map([
+  ...Object.keys(caseStudyDetails).map(slug => [`/case-studies/${slug}/`, '2026-12-04']),
+  ['/case-studies/', '2026-12-04'],
+  ['/portfolio/', '2026-12-04'],
+  ['/labs/', '2026-12-04'],
   ['/', '2026-11-22'],
   ['/about/', '2026-11-22'],
   ['/contact/', '2026-12-03'],
@@ -127,10 +132,6 @@ const contentUpdates = new Map([
   ['/terms-and-conditions/', '2026-11-20'],
   ['/services/workflow-automation/', '2026-11-20'],
   ['/services/ai-automation/', '2026-11-20'],
-  ['/portfolio/', '2026-12-03'],
-  ['/case-studies/', '2026-12-03'],
-  ...['gap','microsoft-onenote','beautyline'].map(slug => [`/case-studies/${slug}/`, '2026-12-03']),
-  ['/case-studies/matchday-pass/', '2026-11-29'],
   ['/resources/', '2026-11-29'],
   ['/resources/3d-airline-seat-map/', '2026-12-02'],
   ['/resources/football-ticketing-website-design/', '2026-11-29'],

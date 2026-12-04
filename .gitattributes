@@ -1,0 +1,3 @@
+# Preserve the bytes written by Vite, including its embedded GLSL sources.
+/public/labs/burger-lab/** -text
+/public/labs/burger-lab/assets/*.js -diff

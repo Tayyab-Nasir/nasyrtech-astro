@@ -1,0 +1,108 @@
+---
+import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, DownloadSimple, FileText, Feather, Palette, Printer, UploadSimple } from '@phosphor-icons/react';
+import { casePath, demoPath, layouts, palettes, sample } from '../../../bookiewookie/sample';
+import '../../../bookiewookie/studio.css';
+const paragraphs = sample.manuscript.split('\n\n');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>BookieWookie Studio | Try the NasyrTech Labs demo</title>
+  <meta name="description" content="Edit a sample manuscript, design its cover, and export an EPUB or print proof in the BookieWookie publishing studio demo."/>
+  <meta name="robots" content="noindex,follow"/>
+  <meta name="theme-color" content="#f8f3e9"/>
+  <link rel="icon" href="/images/bookiewookie/mark.png"/>
+  <link rel="canonical" href={'https://www.nasyrtech.com' + demoPath}/>
+  <link rel="preload" as="font" href="/fonts/emirates/instrument-serif-regular.woff2" type="font/woff2" crossorigin/>
+</head>
+<body>
+  <a class="skip" href="#studio">Skip to the writing studio</a>
+  <header class="masthead shell">
+    <a class="brand" href={demoPath}><img src="/images/bookiewookie/mark.png" alt="" width="40" height="40">BookieWookie</a>
+    <nav aria-label="About this demo"><a href="/labs/"><ArrowLeft size={16} aria-hidden="true"/> NasyrTech Labs</a><a href={casePath}>Read the case study</a></nav>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow">The author’s publishing studio</p>
+        <h1 id="intro-title">From first page<br><em>to finished edition.</em></h1>
+        <p class="intro-note">Open a sample chapter, make it yours, and download an EPUB you can read outside the studio.</p>
+        <a class="primary" href="#studio">Try the editor <ArrowDown size={18} aria-hidden="true"/></a>
+      </div>
+      <div class="intro-art">
+        <img src="/images/bookiewookie/owl.webp" alt="BookieWookie, a paper owl wearing a bookmark scarf and holding a plum book" width="950" height="950" fetchpriority="high"/>
+      </div>
+    </section>
+
+    <section id="studio" aria-labelledby="studio-title">
+      <div class="studio-intro">
+        <h2 id="studio-title">Your edition</h2>
+        <p>Use the sample or open a plain-text file. The demo keeps the manuscript in this tab.</p>
+      </div>
+      <noscript><p class="notice">Enable JavaScript to edit and export your own edition. The sample below shows what the studio looks like.</p></noscript>
+      <div class="workspace">
+        <div class="workbench">
+          <nav class="stages" aria-label="Publishing steps">
+            <button type="button" data-step="write" aria-current="step"><Feather size={18} aria-hidden="true"/> Manuscript</button>
+            <button type="button" data-step="design"><Palette size={18} aria-hidden="true"/> Design</button>
+            <button type="button" data-step="export"><BookOpen size={18} aria-hidden="true"/> Proof</button>
+          </nav>
+          <section data-panel="write" aria-labelledby="write-title">
+            <div class="panel-heading"><h3 id="write-title" tabindex="-1">Edit the manuscript</h3><p>Try changing the opening line. It updates the proof beside the editor.</p></div>
+            <label>Book title <input data-edition="title" maxlength="96" value={sample.title}/></label>
+            <label>Author <input data-edition="author" maxlength="96" value={sample.author}/></label>
+            <label>Chapter title <input data-edition="chapter" maxlength="96" value={sample.chapter}/></label>
+            <label>Chapter text <textarea data-edition="manuscript" rows="8" maxlength="64000">{sample.manuscript}</textarea></label>
+            <div class="row">
+              <div class="file-control"><UploadSimple size={18} aria-hidden="true"/><label for="import-text">Open a text file</label><input id="import-text" type="file" accept=".txt,text/plain" aria-describedby="file-help"/></div>
+              <small id="file-help">UTF-8 .txt, up to 64 kB</small>
+            </div>
+            <button class="primary next" data-go="design" type="button">Design the edition <ArrowRight size={17} aria-hidden="true"/></button>
+          </section>
+          <section data-panel="design" aria-labelledby="design-title" hidden>
+            <div class="panel-heading"><h3 id="design-title" tabindex="-1">Design the edition</h3><p>Set the cover colour and the reading size for the preview and EPUB.</p></div>
+            <fieldset>
+              <legend>Cover colour</legend>
+              <div class="palettes">
+                {Object.entries(palettes).map(([key, palette]) => <label class="option"><input type="radio" name="palette" value={key} checked={key === 'plum'}/><span class="swatch" style={{background: palette.background}}></span>{palette.label}</label>)}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Reading layout</legend>
+              <div class="layouts">
+                {Object.entries(layouts).map(([key, layout]) => <label class="option"><input type="radio" name="layout" value={key} checked={key === 'classic'}/>{layout.label}</label>)}
+              </div>
+            </fieldset>
+            <button class="primary next" data-go="export" type="button">Review the proof <ArrowRight size={17} aria-hidden="true"/></button>
+          </section>
+          <section data-panel="export" aria-labelledby="export-title" hidden>
+            <div class="panel-heading"><h3 id="export-title" tabindex="-1">Take your book with you</h3><p>Read a reflowable EPUB in a reader app or open a print proof. This demo creates the files on your device.</p></div>
+            <p class="measure"><FileText size={19} aria-hidden="true"/><span data-word-count></span></p>
+            <div class="export-actions">
+              <button class="primary" id="download-epub" type="button"><DownloadSimple size={19} aria-hidden="true"/> Download EPUB</button>
+              <button class="secondary" id="print-proof" type="button"><Printer size={19} aria-hidden="true"/> Print or save PDF</button>
+            </div>
+          </section>
+          <p class="notice" id="studio-status" role="status"></p>
+        </div>
+        <article class="proof" aria-labelledby="proof-title">
+          <div class="proof-head"><h3 id="proof-title">Edition preview</h3><p>Cover &amp; chapter</p></div>
+          <div class="paper-cover" data-cover>
+            <span class="cover-glyph" aria-hidden="true">✴</span>
+            <p class="cover-title" data-preview="title">{sample.title}</p>
+            <p class="cover-author" data-preview="author">{sample.author}</p>
+          </div>
+          <div class="paper-page">
+            <div class="page-title" data-preview="chapter">{sample.chapter}</div>
+            <div class="page-body" data-preview="manuscript">{paragraphs.map(paragraph => <p>{paragraph}</p>)}</div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><a href="/labs/">NasyrTech Labs</a><p>BookieWookie interactive demo</p></footer>
+  <script>import '../../../bookiewookie/studio';</script>
+</body>
+</html>

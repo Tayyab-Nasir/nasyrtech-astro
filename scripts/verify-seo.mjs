@@ -38,7 +38,7 @@ console.log("SEO output verified: one H1/canonical, 7 readable service sections,
 
 const routes = JSON.parse(await readFile("dist/client/route-manifest.json", "utf8"));
 const marketRoutes = routes.filter(route => route.kind === 'market');
-assert.equal(routes.length - marketRoutes.length, 139, "Expected published non-market pages after the portfolio update.");
+assert.equal(routes.length - marketRoutes.length, 141, "Expected published non-market pages after the Labs and portfolio update.");
 assert.equal(marketRoutes.length, 41);
 for (const slug of ['toronto', 'vancouver', 'new-york', 'sheridan', 'san-francisco', 'los-angeles', 'austin', 'washington-dc', 'chicago', 'boston', 'seattle', 'dallas', 'houston', 'denver', 'miami', 'dubai', 'london', 'sydney']) {
   assert(marketRoutes.some(route => route.path === `/service-areas/${slug}/`), `Missing city guide: ${slug}`);
@@ -99,6 +99,26 @@ const ticketingPath = '/resources/football-ticketing-website-design/';
 const matchdayCasePath = '/case-studies/matchday-pass/';
 const matchdayDemoPath = '/labs/matchday-pass/';
 const emiratesDemoPath = '/labs/emirates-seat-experience/';
+const burgerDemoPath = '/labs/burger-lab/';
+const burgerCasePath = '/case-studies/burger-lab/';
+const bookieDemoPath = '/labs/bookiewookie/';
+const bookieCasePath = '/case-studies/bookiewookie/';
+for (const path of [burgerDemoPath, matchdayDemoPath, emiratesDemoPath, bookieDemoPath]) {
+  assert(pageHtml.get('/labs/')?.includes(`href="${path}"`), `Labs must link to ${path}.`);
+}
+assert(pageHtml.get('/portfolio/').includes(`href="${burgerDemoPath}"`), 'The portfolio must link to Burger Lab.');
+assert(pageHtml.get('/case-studies/').includes(`href="${burgerCasePath}"`), 'The case study index must include Burger Lab.');
+assert(pageHtml.get(burgerCasePath)?.includes(`href="${burgerDemoPath}"`), 'The Burger Lab study must link to its demo.');
+assert(pageHtml.get('/portfolio/').includes(`href="${bookieDemoPath}"`), 'The portfolio must link to the BookieWookie demo.');
+assert(pageHtml.get('/case-studies/').includes(`href="${bookieCasePath}"`), 'The case-study directory must list BookieWookie.');
+assert(pageHtml.get(bookieCasePath)?.includes(`href="${bookieDemoPath}"`), 'The BookieWookie study must link to its demo.');
+const bookieDemo = await readFile('dist/client/labs/bookiewookie/index.html', 'utf8');
+assert(bookieDemo.includes('noindex,follow') && bookieDemo.includes('Download EPUB'), 'The standalone demo must offer export and stay out of search.');
+const burgerDemo = await readFile('dist/client/labs/burger-lab/index.html', 'utf8');
+assert(burgerDemo.includes('/labs/burger-lab/assets/') && burgerDemo.includes('Burger Lab'), 'Burger Lab must serve its own app bundle under Labs.');
+for (const file of ['cover.webp','cover-640.webp','menu.webp','builder.webp','viewer.webp','checkout.webp']) {
+  await access(`dist/client/images/burger-lab/${file}`);
+}
 assert(pageHtml.get('/portfolio/').includes(`href="${emiratesDemoPath}"`), 'Portfolio must link to Cabin Atlas.');
 assert(pageHtml.get('/case-studies/emirates-seat-experience/')?.includes(`href="${emiratesDemoPath}"`), 'The concept study must open its demo.');
 assert(pageHtml.get('/portfolio/').includes(`href="${matchdayDemoPath}"`), 'Portfolio must link to the demo.');
@@ -207,7 +227,7 @@ for (const route of routes) {
       checkedLinks++;
       continue;
     }
-    const target = url.pathname.startsWith(matchdayDemoPath) || url.pathname === emiratesDemoPath
+    const target = url.pathname.startsWith(matchdayDemoPath) || [emiratesDemoPath, burgerDemoPath].includes(url.pathname)
       ? await readDocument(`dist/client${url.pathname}index.html`)
       : pageHtml.get(url.pathname);
     assert(target, `${route.path}: missing destination ${url.pathname}`);
@@ -240,7 +260,7 @@ assert((await readFile("dist/client/404.html", "utf8")).includes('content="noind
 console.log(`Routes verified: ${routes.length} unique documents, ${checkedLinks} internal links, sitemap and 404.`);
 
 assert.equal(routes.filter(route=>route.kind==='specialty').length,12);
-assert.equal(routes.filter(route=>route.kind==='case').length,22);
+assert.equal(routes.filter(route=>route.kind==='case').length,23);
 for(const slug of ['relay','lumen','vora','play-shift','signal','kinetic','animation-straightsource']) {
   assert(!pageHtml.has(`/case-studies/${slug}/`));
   for(const [path, html] of pageHtml) assert(!html.includes(`/case-studies/${slug}/`) && !html.includes(`/images/generated/${slug}-`), `${path} links retired work`);
@@ -299,8 +319,17 @@ for (const [slug, live] of [['tesla-cybertruck','https://tesla-3d.framer.website
   const page = pageHtml.get(`/case-studies/${slug}/`);
   assert(page.includes(`href="${live}"`), `${slug}: live project destination`);
   assert(page.includes('"creativeWorkStatus":"Completed"'), `${slug}: truthful completed-work schema`);
-  assert(page.includes('The delivery.'), `${slug}: completed scope is visible`);
   assert(!page.includes('An independent exploration of what a brand could become.'), `${slug}: no concept-only brief`);
+}
+for (const [path, page] of pageHtml) {
+  if (!path.startsWith('/case-studies/') || path === '/case-studies/') continue;
+  if (path === '/case-studies/burger-lab/') {
+    assert(!page.includes('id="case-workflow"'), 'Burger Lab retains its own case study');
+    continue;
+  }
+  assert.match(page, /<h2 id="case-workflow">/, `${path}: project workflow is visible in the HTML`);
+  assert.match(page, /<h2 id="case-technology">/, `${path}: production or prototype detail is visible`);
+  assert.match(page, /<h2 id="case-industry">/, `${path}: industry takeaway is visible`);
 }
 const actualMedia = JSON.parse(await readFile('assets/completed-projects/manifest.json','utf8'));
 for (const asset of actualMedia) for (const file of asset.outputs) { await access(file.replace(/^public\//,'dist/client/')); await access(file.replace(/^public\//,'dist/client/')+'.json'); }

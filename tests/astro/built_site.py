@@ -16,6 +16,7 @@ PUBLIC_PATHS = Path(__file__).with_name('publication-2026-11-28.txt').read_text(
 RETIRED_CASES = {'/case-studies/' + slug + '/' for slug in ('vora','play-shift','signal','kinetic','animation-straightsource')}
 SPORTS_PATH = '/resources/sports-club-website-redesign/'
 LAB_EDITORIAL_PATHS = {
+    '/labs/', '/case-studies/burger-lab/',
     '/case-studies/gap/', '/case-studies/microsoft-onenote/', '/case-studies/beautyline/',
     '/case-studies/matchday-pass/',
     '/case-studies/emirates-seat-experience/',
