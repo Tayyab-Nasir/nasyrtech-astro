@@ -79,7 +79,7 @@ export function headFor(page) {
       creativeWorkStatus: page.projectStatus || "Concept study",
       ...(film ? {video:{'@type':'VideoObject', name:film.label, description:film.description,
         thumbnailUrl:origin+film.poster, contentUrl:origin+film.src, duration:film.duration, uploadDate:'2026-12-03T00:00:00+05:00'}} : {}),
-      ...(isBoddleCase ? {url: origin + page.path, about: {'@type':'VideoGame', name:'Boddle', url:page.liveUrl}} : caseProject?.clientFilm || caseProject?.slug==='beautyline' ? {url:origin+page.path,...(page.liveUrl?{about:{'@type':'WebSite',name:caseProject.name,url:page.liveUrl}}:{})} : page.liveUrl ? {url:page.liveUrl} : {}),
+      ...(isBoddleCase ? {url: origin + page.path, about: {'@type':'VideoGame', name:'Boddle', url:page.liveUrl}} : caseProject?.clientFilm || ['beautyline','tesla-cybertruck','cobra-kai'].includes(caseProject?.slug) ? {url:origin+page.path,...(page.liveUrl?{about:{'@type':'WebSite',name:caseProject.name,url:page.liveUrl}}:{})} : page.liveUrl ? {url:page.liveUrl} : {}),
     } } : {}),
   };
   if (schema.mainEntity?.['@type'] === 'Service' && !schema.mainEntity.areaServed) schema.mainEntity.areaServed = areaServed;

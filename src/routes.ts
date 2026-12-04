@@ -45,6 +45,13 @@ const offeringSearchDescriptions = new Map([
 ]);
 
 const caseSearchDescriptions = new Map([
+  ['cobra-kai', 'Step into the dojo in The Strike Back. See how the Cobra Kai season-three campaign connects a Unity WebGL fighting game, a trailer and its arcade identity.'],
+  ['tesla-cybertruck', 'Explore the Framer Cybertruck showcase. Follow the 3D light-bar reveal into the cargo bed, power features and specifications, with screenshots and film.'],
+  ['animation-cashopera', 'How a 61-second CashOpera film explains an airport cash exchange. Follow two travellers from a currency offer in the app to the handover of their notes.'],
+  ['animation-petlea', 'A crocodile at the vet and a hamster in training introduce Petlea’s pet directory. See how character illustration and music carry a 33-second film.'],
+  ['animation-quality-homes', 'See how a character opening an oven makes ventilation visible in a passive-house documentary. Explore the 3D kitchen, character animation and compositing.'],
+  ['animation-mediaone', 'Inside the whiteboard film for MediaOne’s All Screens Video service. See how drawing order and narration help a media buyer compare campaign placements.'],
+  ['animation-philips', 'A frame study of an 81-second Philips explainer. See how two illustrated figures, flat colour and compositing guide the eye in a phone-sized player.'],
   ['gap', 'Explore NasyrTech’s work for Gap across e-commerce development, social media posts, paid advertising and the campaign film. Watch the film and visit the store.'],
   ['microsoft-onenote', 'Watch NasyrTech’s 60-second Microsoft OneNote explainer and see how 2D animation and 3D sequences introduce the digital notebook.'],
   ['beautyline', 'Explore Beautyline’s Australian e-commerce store, built by NasyrTech. See how shoppers browse by brand or category and compare products before checkout.'],

@@ -331,6 +331,9 @@ for (const [path, page] of pageHtml) {
     continue;
   }
   assert.match(page, /<h2 id="case-workflow">/, `${path}: project workflow is visible in the HTML`);
+  assert.match(page, /id="case-application">[^<]+<\/p>/, `${path}: project application is readable without JavaScript`);
+  const workflow = page.split('id="case-workflow"')[1].split('id="case-technology"')[0];
+  assert((workflow.match(/<h3>/g) || []).length >= 3, `${path}: the workflow follows at least three concrete steps`);
   assert.match(page, /<h2 id="case-technology">/, `${path}: production or prototype detail is visible`);
   assert.match(page, /<h2 id="case-industry">/, `${path}: industry takeaway is visible`);
 }

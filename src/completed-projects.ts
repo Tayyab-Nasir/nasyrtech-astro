@@ -19,7 +19,7 @@ export const completedProjects: CompletedProject[] = [
     type: 'Website design, development & 3D motion', image: '',
     alt: 'Actual Cybertruck showcase homepage with the rendered 3D vehicle, illuminated light bar and product interface',
     tags: ['Website design', 'Development', '3D modeling', 'Animation', 'Motion graphics'],
-    status: 'completed', attribution: 'Client project / NasyrTech',
+    status: 'completed', attribution: 'Published Framer concept / PRODIGI-Studios',
     liveUrl: 'https://tesla-3d.framer.website/',
     art: 'cybertruck-web', websiteMedia: {walkthrough:'/videos/cybertruck-homepage-walkthrough.mp4',fullImage:'/images/projects/cybertruck-full-homepage.webp',captured:'10 October 2026'},
     brief: 'Create a complete digital experience around the Cybertruck, with a 3D vehicle model and motion built into the story.',

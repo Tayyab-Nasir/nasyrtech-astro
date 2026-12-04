@@ -1,5 +1,9 @@
 type CaseStudyDetail = {
   headline: string;
+  opening: string;
+  direction: string;
+  application: string;
+  takeaway: string;
   workflowHeading: string;
   workflow: { title: string; copy: string }[];
   technologyHeading: string;
@@ -10,475 +14,684 @@ type CaseStudyDetail = {
 };
 
 export const caseStudyDetails: Partial<Record<string, CaseStudyDetail>> = {
-  bookiewookie: {
-    headline: 'BookieWookie, from manuscript to a readable edition',
-    workflowHeading: 'From the first line to the exported book',
-    technologyHeading: 'The author workspace and browser demo',
+  "bookiewookie": {
+    headline: "BookieWookie, from manuscript to a readable edition",
+    opening: "Tess finds a paper moth in the first chapter of The Lantern Library. Change it to a beetle. Now open the book you would send to an editor. Which creature is on the page? That small test gets to the heart of BookieWookie. A writer can fix a sentence in seconds. The hard part is knowing which version the next reader will see.",
+    direction: "We designed the demo around a late correction. The writer has one chapter, one byline and one edition in front of them. The cover and the typeset page sit beside the controls, so a change to the byline shows up where the reader will actually encounter it. Writing, design and proofing all draw on the same edition.",
+    application: "The author can start with our fictional chapter or bring a short manuscript of their own. The handoff is a file they can open on an e-reader or print for someone who prefers a pencil. Their words stay in the browser tab while they work.",
+    workflowHeading: "Follow one edit into the reader’s copy",
     workflow: [
       {
-        title: 'Make a change and see it in the proof',
-        copy: 'The sample opens to The Lantern Library. Change the author’s name or rewrite the sentence about the paper moth. The new byline appears on the cover and the new sentence appears in the chapter preview. You can also open a plain-text file in the editor and work from it within the tab.',
+        title: "Make the late correction",
+        copy: "In the manuscript step, change the creature in the opening paragraph or replace the chapter with a plain-text file. The proof sets the new text in paragraphs as you edit. Changing the author’s name updates the byline on the facing cover."
       },
       {
-        title: 'Choose the cover and reading layout',
-        copy: 'Switch the cover from midnight plum to library green and choose Large type. The edition preview keeps the cover and the chapter together so you can see what both changes do. The proof step then puts the downloadable EPUB and the print or PDF option alongside that preview.',
+        title: "Give the chapter a different reading pace",
+        copy: "Choose Library green for the cover, then switch from Classic to Large type. The title treatment changes on one side of the proof. On the other, the same words take up more space between lines. The writer can judge both choices on an actual passage."
       },
       {
-        title: 'Hand off the same edition you reviewed',
-        copy: 'The EPUB carries the book title, author, title page, contents and revised chapter. It reflows in compatible readers. The print option gives the cover its own page and flows the chapter onto the pages that follow.',
-      },
+        title: "Put the proof in another pair of hands",
+        copy: "Download the EPUB and use its contents page to find the chapter you just edited. A reader can resize that text in a compatible reading app. For an editor marking up paper, the print command starts the cover on its own page and follows it with the revised chapter."
+      }
     ],
-    technology: 'The main BookieWookie product uses Next.js and React for the author workspace, Tiptap for rich-text editing, Supabase PostgreSQL for project records, and Python services for tasks such as document processing. The NasyrTech demo is a separate Astro interface. It uses browser file APIs for import, fflate to package the EPUB, and a print stylesheet for PDF or paper proofs.',
+    technologyHeading: "How the same edit reaches two formats",
+    technology: "The full author workspace uses Next.js and React, Tiptap for manuscript editing, Supabase PostgreSQL for project records and Python services for document processing. We built a smaller Astro studio for the public demo. At download, fflate packages the title page, chapter, contents, styles and book metadata into an EPUB. The print stylesheet lays out the current edition for paper or PDF. Both outputs read the title, author and manuscript directly from the open editor.",
     industry: {
-      heading: 'Where it helps independent authors and small presses',
-      copy: 'A title change or a final edit often arrives late. Keeping the manuscript, edition metadata and proof together gives the author or editor one place to check that the export reflects the latest decision. A small press can use the same workflow to hand an editor a reading copy and prepare a separate print proof for review.',
+      heading: "When an editor asks for one last change",
+      copy: "For an independent author, the practical test is whether the proof they email contains the correction they just made. For a small press, the same working edition can supply a reflowable reading copy for the author and a print proof for a copy editor. Both people can check the wording in the format they will actually use."
     },
+    takeaway: "Open the exported chapter. The beetle should be there."
   },
-  forme: {
-    headline: 'A skincare range you can recognise on the shelf',
-    workflowHeading: 'From the carton to the product page',
-    technologyHeading: 'Materials, typography and storefront design',
+  "forme": {
+    headline: "FORME and the small print on a silver bottle",
+    opening: "Put the silver pump beside the chalk-white jar. They look like part of the same skincare range before you can read either label. Now imagine seeing them as thumbnails on a phone. What survives when you can no longer see the grain of the stone or the finish on the cap?",
+    direction: "For this self-initiated study we gave the name a fixed place on each pack and let the containers do some of the identifying. The wide spacing in FORME is especially visible on the carton. On the narrow pump the same five letters have to hold together in much less space.",
+    application: "The campaign image shows the family at once. A product page has a different job. Someone looking for the pump needs to recognise its silhouette, then read enough about the product to choose it. The storefront direction carries that order from the physical pack to the screen.",
+    workflowHeading: "Reading the range at three distances",
     workflow: [
       {
-        title: 'Set the order of information on the pack',
-        copy: 'FORME starts with a shelf problem. A skincare range needs enough visual continuity to look related and enough difference for someone to find the product they came for. The identity study uses chalk white and silver as the shared palette. Type and spacing carry the information so the material treatment can stay quiet.',
+        title: "Across the shelf",
+        copy: "The upright bottles and low cream jar give the range a recognisable outline. Silver, white and the small black wordmark tie the shapes together. The jar can look related to the pump without sharing its proportions."
       },
       {
-        title: 'Carry the same hierarchy online',
-        copy: 'The same order carries into the storefront direction. Product photography establishes the range, clear product information answers the first questions, and the layouts leave room to compare. The study follows the same decision from the pack in a customer’s hand to the page on a small screen.',
+        title: "With the pack in hand",
+        copy: "On the box, the broad face leaves space around the name. On the bottle, the lettering crosses a curved, reflective surface. The composition puts light along the metal while keeping the type in a quiet area where it can still be read."
       },
+      {
+        title: "On a phone",
+        copy: "The blue fabric and rough travertine give the campaign picture depth at full size. At thumbnail size, the difference between the tall pump and the short jar does more work. That distinction is worth keeping when the range becomes a row of product images."
+      }
     ],
-    technology: 'The work is a visual design study spanning packaging layouts, campaign art direction and storefront interface mockups. The proofs explore how surface finish, directional light and restrained typography work together across print and digital. A commerce platform and packaging production specifications would be decided during implementation.',
+    technologyHeading: "Building the mark and the material study",
+    technology: "The wordmark is a vector artwork supplied in SVG, so its proportions carry from a large identity panel to a small digital label. The campaign mockup explores brushed metal, matte packaging, water and directional light. Responsive WebP images carry that detail into the online case study. The packaging and storefront are design studies.",
     industry: {
-      heading: 'Where it helps skincare brands',
-      copy: 'Set the hierarchy for product name, purpose and variant before extending a range. Carry the same distinctions onto collection pages and product detail pages. A customer who recognises the pack should be able to identify the same product online without reading a new set of labels.',
+      heading: "When a skincare customer comes back for the same jar",
+      copy: "A repeat buyer may remember the squat white jar more readily than the name printed on it. Keeping its shape and label visible online gives them a way to recognise it. For a brand extending a range, the same exercise reveals where two packs look too similar and need clearer product or variant information."
     },
+    takeaway: "A customer can remember the jar before they remember its name."
   },
-  nasyrtech: {
-    headline: 'One studio identity, from the opening to the enquiry',
-    workflowHeading: 'Where the circuit mark does its work',
-    technologyHeading: 'Astro, React and the motion system',
+  "nasyrtech": {
+    headline: "What happens after someone likes a piece of our work?",
+    opening: "Someone lands on a NasyrTech case study through a shared link. They like what they see and want something similar. They may never visit our homepage. The question for our own studio site was how far that single page could carry them towards a useful conversation.",
+    direction: "The circuit-shaped N introduces the studio, then gives way to the work. We saved the fuller motion treatment for places where a visitor is exploring. At the point where someone needs a service, a scope or a price, a readable label and a direct link do the work.",
+    application: "Take brand strategy. A reader can move from an identity project to the branding service, compare the package scopes and choose Focused. The enquiry opens with that selection already filled in. The next thing the visitor writes can be about their business.",
+    workflowHeading: "Following a brief back to the studio",
     workflow: [
       {
-        title: 'Give the mark a different role at each point',
-        copy: 'The identity begins with the circuit-inspired N and the original wordmark. We worked out where each should lead. The animated opening can take a moment to introduce the symbol. Navigation needs an immediately recognisable mark. The footer gives the same geometry room to become a dimensional object.',
+        title: "Start with the work that earned the visit",
+        copy: "A case page pairs its project with the disciplines involved. Someone exploring the FORME packaging, for example, can follow the branding link at the end of the story. They can enter the service catalogue from the example that brought them here."
       },
       {
-        title: 'Carry the identity through to an enquiry',
-        copy: 'Royal blue and Archivo carry through service pages, case studies and enquiries. The website connects work to the service that produced it, then to an appropriate next step. Motion supports that progression with reveals and transitions, and visitors can pause it or use their system’s reduced-motion preference.',
+        title: "Turn an interest into a specific scope",
+        copy: "The pricing catalogue separates brand strategy from the other branding services. Focused, Complete and Connected expose their scopes and prices side by side. The visitor can decide how much help they want while the alternatives are still visible."
       },
+      {
+        title: "Carry the choice into the enquiry",
+        copy: "The package link passes the service and plan to the enquiry form. When a visitor submits, the studio receives their project context alongside the contact details. The person answering can pick up at the point where the visitor made a choice."
+      }
     ],
-    technology: 'Astro generates the public pages as HTML. React handles selected interactive components. GSAP drives animation, Lenis supports smooth scrolling, and Three.js renders dimensional scenes. The Cloudflare Worker and D1 support the server-side enquiry workflow while the portfolio pages can be served as static content.',
+    technologyHeading: "Where Astro ends and the enquiry begins",
+    technology: "Astro generates the public pages as HTML, including their service links. React handles selected interactive controls. GSAP and Lenis run motion and scrolling, while Three.js renders the dimensional scenes. A Cloudflare Worker handles form submissions, with D1 storing the enquiry. That lets a public case page be read as a document and a submitted brief be handled as a record.",
     industry: {
-      heading: 'Where it helps creative studios',
-      copy: 'Define where a brand earns a moment of attention and where visitors need immediate access to information. A distinctive opening and a predictable service or enquiry path can share the same identity. The test is whether someone can move from a piece of work they like to what they need to commission.',
+      heading: "When the first page is a referral",
+      copy: "For a studio selling several disciplines, a referral often points to one piece of work. Connecting that example to a named scope helps the prospective client explain what they want. Receiving the service and plan with the enquiry also gives whoever replies a better opening question than asking which part of the site they saw."
     },
+    takeaway: "The package a visitor chooses reaches the person answering the enquiry."
   },
-  orbit: {
-    headline: 'A lifestyle storefront with two ways in',
-    workflowHeading: 'From a collection story to a product choice',
-    technologyHeading: 'Responsive storefront interface design',
+  "orbit": {
+    headline: "How do you sell the Traverse Pack to two different shoppers?",
+    opening: "The Traverse Pack sits twice in the opening image. One is a bag on a stone plinth, big enough to see the buckles. The other is a product on a laptop screen, where someone has to decide whether to open it. ORBIT starts in the space between those two views.",
+    direction: "We built this independent retail concept around a single lead product. Sand-coloured fabric, outdoor photography and a blue collection button set the tone. A plain Shop link in the header gives someone who already knows what they want a shorter route.",
+    application: "The concept works as a merchandising brief. A seasonal feature can lead with one recognisable object. The category strip beneath it gives the rest of the catalogue a place on the same page, even when the campaign belongs to a single pack.",
+    workflowHeading: "Following the pack through the storefront",
     workflow: [
       {
-        title: 'Give browsers and returning shoppers a route',
-        copy: 'ORBIT explores two ways into a lifestyle catalogue. Someone arriving from a featured collection can follow that edit, while a shopper who already knows the category can go straight to it. The editorial opening and the ordinary shop navigation therefore have distinct jobs.',
+        title: "Spot the object",
+        copy: "The opening gives the backpack enough room to see its top flap, front straps and pockets. Its name sits beside it. A visitor can connect the headline to something they might actually carry."
       },
       {
-        title: 'Make the catalogue easy to scan',
-        copy: 'The visual study pairs large collection imagery with repeatable product layouts. Category names stay direct and product information follows a consistent order. On narrower screens the concept carries that order into a single-column journey so the move from story to browsing still makes sense.',
+        title: "Choose how to browse",
+        copy: "The blue collection button picks up the editorial story. Directly underneath, the Packs, Accessories and Everyday tiles offer a different decision. Someone shopping for a bottle can go to Accessories while a visitor drawn to the landscape can stay with the collection."
       },
+      {
+        title: "Find your bearings again",
+        copy: "The ORBIT wordmark, shop navigation and bag icon stay distinct from the feature artwork. Those familiar positions are the part of the design a retailer can carry forward when it changes its lead product or replaces the seasonal photograph."
+      }
     ],
-    technology: 'The deliverable is a responsive UI and e-commerce design concept covering the homepage, category entry points and a proposed shopping journey. The interface studies define a reusable hierarchy for collection imagery and product information. Inventory, checkout and payments are implementation decisions for a working store.',
+    technologyHeading: "How the storefront concept was made",
+    technology: "The design combines a vector wordmark with responsive interface studies. The hierarchy has a large campaign headline, a smaller product name and a compact category row. The website presents the mockup as a set of WebP image sizes. The shopping journey is a design proposal, with checkout and inventory outside its scope.",
     industry: {
-      heading: 'Where it helps lifestyle retailers',
-      copy: 'Give customers a direct category route even when the homepage is built around a campaign. Agree on a standard order for product attributes before adding categories. That helps shoppers compare items and gives a merchandising team a structure it can maintain as the catalogue grows.',
+      heading: "A homepage a merchandiser can change with the season",
+      copy: "Outdoor and lifestyle retailers need space for photography, but a returning customer may have arrived just to replace an accessory. The two routes let a merchandising team tell a new collection story while giving repeat visitors familiar category names to look for."
     },
+    takeaway: "The campaign can change while a returning shopper still knows where to look."
   },
-  pulse: {
-    headline: 'A wellbeing app that starts with today’s session',
-    workflowHeading: 'From choosing a session to reviewing the week',
-    technologyHeading: 'Mobile interface and progress states',
+  "pulse": {
+    headline: "PULSE and the ten minutes left for movement",
+    opening: "The day’s walk is ticked off. Mobility is still open, with ten minutes beside it. On the next phone, a ring shows 8,420 steps. Both screens describe the same sort of day, but only one answers the question someone has before their next meeting. What can I fit in now?",
+    direction: "For this wellbeing concept we separated choosing an activity from looking back at one. A duration belongs beside the activity, where it changes a decision. The daily total belongs on the overview, where someone has time to make sense of it.",
+    application: "The three phone mockups follow a person from the invitation to get started, through a daily overview, to a plan they can read item by item. The walk has a route and a completion mark. Mobility has a duration and an empty circle. That small visual difference tells the reader what is still available.",
+    workflowHeading: "Reading a day in PULSE",
     workflow: [
       {
-        title: 'Put the next session within reach',
-        copy: 'The design starts with a person deciding whether they have time to move today. The daily screen gives that decision priority by featuring a session and an obvious next action. A separate weekly view lets someone look back at their activity after they have made the immediate choice.',
+        title: "See what has already happened",
+        copy: "The overview centres the step total and makes the selected day visible in the week above it. The date gives the number a time frame. A person returning tomorrow can recognise the same view without having to learn a new chart."
       },
       {
-        title: 'Give weekly progress a place of its own',
-        copy: 'The mobile studies connect session discovery, a focused daily view and a simple progress summary. Large touch targets make the first action easy to find. The sample activity illustrates how the two time scales work together, from the session in front of the user to the pattern across the week.',
+        title: "Open the walk in context",
+        copy: "The route view puts a line on the map and lists the walk’s distance, time and elevation together. The tick beside Morning Walk in Today’s Plan connects the completed activity to a particular item in the day."
       },
+      {
+        title: "Pick something that fits",
+        copy: "Below the walk, Mobility takes ten minutes and Mindful Moment takes five. Showing duration on the list lets someone with a short break make a choice before opening another screen. The design study ends at that choice."
+      }
     ],
-    technology: 'PULSE is a mobile UX and interface concept. The screens document navigation, component hierarchy and example progress states using illustrative activity. A future app would need to define how sessions are stored, how progress is calculated and which data users control.',
+    technologyHeading: "Designing the states behind the screens",
+    technology: "The mobile interface study uses a progress ring for a total, a plotted line for a route and check marks for completion. Each answers a different question about activity. The screens use illustrative data. Live sensor readings, route tracking and session storage would belong to a working app.",
     industry: {
-      heading: 'Where it helps wellbeing products',
-      copy: 'Keep the question of what to do today distinct from the question of how the week went. When evaluating a prototype, ask someone to find a session and then explain their weekly progress from the screen. Those two tasks reveal whether the hierarchy supports action as well as reflection.',
+      heading: "Where a short break changes the design brief",
+      copy: "For a wellbeing product team, the useful test is whether a person with ten free minutes can find an activity they can finish. Showing durations and completed items together helps that person plan around the day they actually have. The separate activity view lets someone interested in their walk go into more detail."
     },
+    takeaway: "Ten minutes is enough information to choose the next activity."
   },
-  gap: {
-    headline: 'Gap.com, from campaign imagery to the shopping bag',
-    workflowHeading: 'From the campaign to a department or product',
-    technologyHeading: 'The storefront stack',
+  "gap": {
+    headline: "Gap.com and the green knit that brought a shopper in",
+    opening: "A green knit outfit fills the Gap homepage. One photograph shows how the pieces hang together. In the next, you are close enough to see the texture. That pair of pictures has to earn a tap from someone who spotted the look in a campaign. Meanwhile, someone who opened the very same page for children’s clothes needs to find their department.",
+    direction: "We gave both shoppers room in the first screen. The campaign photography answers questions about the clothes. A separate row of department names lets a customer with a list get straight to work. NasyrTech designed and developed the storefront, and produced social posts, paid advertising and a film for Gap.",
+    application: "The film, The Future of Commerce, takes the shopping story beyond the site. Its protagonist, Mary, chooses Banana Republic items on her phone and asks to try them in store. The film imagines what an associate would need to know before Mary reaches the fitting room.",
+    workflowHeading: "An outfit, a department and a fitting room",
     workflow: [
       {
-        title: 'Design for two reasons to visit',
-        copy: 'We designed two storefront journeys side by side. A campaign visitor can follow the collection from a styled outfit into the range. A returning shopper can use a department link or search directly. The campaign feature pairs a full-length view with a close-up, giving the first shopper a sense of fit and fabric while department navigation stays in reach for the second.',
+        title: "Follow the photograph",
+        copy: "The wide shot gives the pieces a silhouette. The close crop shows the knit in enough detail to decide whether to explore the collection. Side by side, they answer two questions that a single product image leaves open."
       },
       {
-        title: 'Carry campaign and everyday shopping onto mobile',
-        copy: 'The build carries that hierarchy to phone layouts and keeps account, search and the bag in the header. Keyboard skip links provide access to key areas. Beyond the storefront, NasyrTech created social posts, paid advertising and a retail film. The film follows a Banana Republic shopper across mobile and the physical store, showing the kinds of handoffs a retail team needs to consider.',
+        title: "Take the shorter route",
+        copy: "Baby & Toddler and Accessories are visible above that same feature. A shopper who remembers the name of an item can use search. On a keyboard, skip links take the visitor straight to the navigation, the bag or the main content."
       },
+      {
+        title: "Hand Mary’s choices to Cindy",
+        copy: "In the film, Cindy receives Mary’s try-on request and gathers the selected items. Mary can request another colour from the fitting room. This is the film’s retail vision. The storefront gallery shows the separate shopping interface that went live."
+      }
     ],
-    technology: 'The Gap storefront uses Next.js, React and Tailwind CSS for responsive components and layouts. Akamai supports asset delivery, Optimizely supports experience testing, and New Relic supports performance monitoring. Together these give the retail team a way to publish campaign features, deliver image-heavy pages and observe how the storefront is running.',
+    technologyHeading: "How the storefront handles a changing campaign",
+    technology: "Next.js and React structure the storefront into components. Tailwind CSS adapts the header, department links and campaign imagery to different screen widths. Akamai delivers assets, Optimizely supports experiments with the experience, and New Relic lets the team watch page performance as image-heavy features change.",
     industry: {
-      heading: 'Where it helps fashion retailers',
-      copy: 'Plan the social creative, campaign landing page and product navigation together. A shopper who taps a knitwear campaign should see the same outfit on arrival and be able to reach the collection. A returning shopper who came for jeans needs search or department navigation on the same screen. Test both journeys on a phone before signing off the campaign.',
+      heading: "What a fashion merchandiser can take from it",
+      copy: "A campaign can introduce an outfit in a social feed and let the customer recognise it again on arrival. The department links are just as consequential. When the featured collection changes next week, the parent looking for baby clothes still knows where to go."
     },
+    takeaway: "An outfit can lead a campaign while the department menu serves the shopper who came with a list."
   },
-  'microsoft-onenote': {
-    headline: 'A bicycle project, organised in OneNote in 60 seconds',
-    workflowHeading: 'From a loose sketch to an organised notebook',
-    technologyHeading: '2D interface animation and 3D scenes',
+  "microsoft-onenote": {
+    headline: "OneNote and the bicycle that outgrew a sticky note",
+    opening: "A reminder will fit on a sticky note. A bicycle build soon needs more room. There are parts to tick off, measurements to keep beside the drawing and routes to save for the first ride. The OneNote film lets the project grow until the viewer can see why it needs a notebook.",
+    direction: "The bicycle gives a 60-second product film a reason to move between scales. A close shot makes a check mark or handwritten measurement readable. A wider shot reveals the pages around the sketch. By the time a second device enters the picture, the viewer knows exactly which work they would want to find on it.",
+    application: "For somebody new to OneNote, a blank notebook can feel like a decision about filing before they have written a word. The film offers an easier place to start. Capture one loose thought, make a page when the thought needs space, then group the pages when the project grows.",
+    workflowHeading: "Follow the bike from first thought to reading across devices",
     workflow: [
       {
-        title: 'Ground the story in a real task',
-        copy: 'The film gives OneNote a job to do in its first minute. A bicycle project supplies familiar objects, measurements and a parts checklist. The story moves from that recognisable activity into the digital notebook, where annotations, pages and sections show how someone could organise the same work.',
+        title: "Catch the thought while it is small",
+        copy: "A cluster of sticky notes introduces quick capture. As the notes take on different colours, grouping them becomes a visible action. The idea can stay small until the person writing it has something more to add."
       },
       {
-        title: 'Move between the desk and the interface',
-        copy: 'The film starts wide enough to make sense of the desk, then moves close enough to read the parts checklist. Viewers can see where a drawing or measurement belongs on the page. A wider view at the end shows the notebook on different devices.',
+        title: "Give the build list room to grow",
+        copy: "The camera comes close enough to read the component checklist beside a bicycle drawing. Handwritten dimensions sit beside the parts they describe. Someone planning the build can keep the visual reference and the shopping list on the same page."
       },
+      {
+        title: "Give related pages a place",
+        copy: "Pulling back reveals pages for the build list, training plan and cycling routes. A notebook now answers a different question from the sticky note. A rider returning next week has somewhere to look for each part of the project."
+      },
+      {
+        title: "Recognise the same project on another device",
+        copy: "The bicycle sketch reappears across screens near the end. Repeating that familiar drawing lets the audience recognise the project before the narration finishes explaining access across devices."
+      }
     ],
-    technology: 'The 60-second explainer combines 2D interface animation and compositing with 3D objects, lighting and camera movement. The dimensional scenes establish the setting. The flat interface views make the checklist and annotations readable. The portfolio player includes an English caption track.',
+    technologyHeading: "When to use the 3D camera and when to hold on the UI",
+    technology: "The production combines 3D objects, lighting and camera movement with 2D interface animation and compositing. Notebook navigation and digital ink need to hold steady long enough to read. The spatial shots handle the bigger transitions between a note, a notebook and a group of devices. The player also carries English captions.",
     industry: {
-      heading: 'Where it helps software teams',
-      copy: 'Choose one recognisable task and follow it to a finished state. A viewer should be able to explain what the product helped someone do after the film ends. Use closer interface views for the actions that matter and reserve wider shots for establishing context.',
+      heading: "Where it helps product educators and new OneNote users",
+      copy: "An educator can use the bicycle example to show what belongs on one page and when it is worth opening another. A software team teaching a similar product can choose one object that keeps reappearing, as this film does with the bicycle. The viewer can then follow what happened to their work through each change of screen."
     },
+    takeaway: "The bicycle drawing gives the viewer a thread to follow across pages and devices."
   },
-  beautyline: {
-    headline: 'Beautyline, from brand or category to the same cart',
-    workflowHeading: 'From the catalogue to a Lalisse serum page',
-    technologyHeading: 'Shopify collections and product pages',
+  "beautyline": {
+    headline: "Beautyline and the serum with two ways to find it",
+    opening: "The name on the little orange bottle is enough for one Beautyline customer. Another knows only that they are looking for a face serum. Ask them to use the same menu and one has to guess how the shop files what they need. At Beautyline, either clue can lead to the same 10 ml Lalisse bottle.",
+    direction: "For the Sydney retailer, we organised a single Shopify catalogue around those two kinds of memory. A department menu uses everyday product names. Alongside it, an alphabetical brand list gives regulars a quick way back to a label they already trust.",
+    application: "The two routes meet on the product detail page. Here the shopper can compare the pictured bottle with the one at home, read the name and size, and decide how many to put in the cart. Shipping information is available from the store before checkout.",
+    workflowHeading: "Finding the Lalisse bottle",
     workflow: [
       {
-        title: 'Give replenishment and discovery their own routes',
-        copy: 'The catalogue gives shoppers two starting points. A customer restocking a familiar item can use the alphabetical brand directory. Someone looking for a type of product can enter one of six departments and narrow from a broader area such as skincare to a specific category.',
+        title: "Look under L",
+        copy: "Open Brands and find Lalisse in the L–R group. A returning customer can browse that maker’s range even if they have forgotten the serum’s full name."
       },
       {
-        title: 'Bring both routes to one product page',
-        copy: 'Both routes lead to the same product detail page, where the product photography, description, quantity selector and Add to cart control sit together. The Lalisse serum page in the gallery shows how a brand or category visit ends at the same purchase decision. Delivery information is available from the storefront.',
+        title: "Start with face care",
+        copy: "From Skincare & Beauty, Face Care groups serum alongside cleanser, moisturiser and face oil. That vocabulary gives a first-time shopper a manageable starting point inside a store that also sells honey and household goods."
       },
+      {
+        title: "Check the item before adding it",
+        copy: "On the Lalisse Anti-Spot Skin Serum No.1 page, the photo shows the packaging beside the bottle. The title includes the 10 ml size. Quantity and Add to cart sit in the same purchase area, so a shopper can check both the item and the count."
+      }
     ],
-    technology: 'Beautyline’s public store runs on Shopify. The storefront uses the platform’s catalogue, collection, product and cart features. Category and brand navigation organise the same set of products around two shopping behaviours, while a shared product layout gives individual brands room for their own imagery and descriptions.',
+    technologyHeading: "One Shopify product behind both routes",
+    technology: "Shopify collections group the catalogue for browsing. The brand directory and category menus point into those collections, and the product template displays the image, description, price and cart controls. A product reached through either route has the same purchase details.",
     industry: {
-      heading: 'Where it helps multibrand retailers',
-      copy: 'Organise a multibrand catalogue for both replenishment and discovery. Keep brand naming consistent and place an item in the categories a first-time shopper would actually use. Review important product pages from both entry paths and check that quantity, price, delivery information and the purchase action are easy to locate.',
+      heading: "Where it helps a multibrand shop",
+      copy: "Regulars can replenish by label. New shoppers can browse by use. For the person maintaining a large catalogue, the benefit is equally practical. A change in size, imagery or description belongs on one product record, and both journeys pick up the change."
     },
+    takeaway: "The brand name and the product category lead back to the same bottle."
   },
-  'tesla-cybertruck': {
-    headline: 'Cybertruck 3D, from vehicle reveal to specifications',
-    workflowHeading: 'From the light bar to the product details',
-    technologyHeading: 'Framer and scroll-driven 3D',
+  "tesla-cybertruck": {
+    headline: "Cybertruck 3D and the question a light bar cannot answer",
+    opening: "A strip of light appears before the truck does. As the visitor scrolls, the angle changes and the shape of the Cybertruck emerges. The reveal earns a closer look. A visitor picturing a load of equipment in the bed, though, still needs to see the opening, the space and the specifications.",
+    direction: "The showcase uses motion while the shape of the vehicle is the subject. A different kind of scene takes over when the question becomes practical. One image shows the rear open and a ramp lowered onto rock. It says more about loading the bed than another turn of the camera could.",
+    application: "The published Framer concept, credited on the site to PRODIGI-Studios, lets a visitor follow the full sequence or jump to Capability, Powershare, Specs and The Vault. The same page serves both the person exploring the design and the person looking up a particular feature.",
+    workflowHeading: "Follow the bodywork, then look inside",
     workflow: [
       {
-        title: 'Reveal the vehicle in motion',
-        copy: 'The opening introduces the vehicle through the light bar, the 3D model and a changing camera angle. Scrolling hands the story from that first reveal to the details a visitor came to investigate, including the vehicle’s capability, interior, Powershare and specifications.',
+        title: "See the outline emerge",
+        copy: "The front light bar provides a fixed reference in the dark opening. Moving through the scroll sequence changes the view of the model and gives the angular panels a sense of depth."
       },
       {
-        title: 'Hand the story over to product information',
-        copy: 'The experience alternates between spatial presentation and readable product chapters. The vehicle can carry the sense of scale and form in the opening. Photography and written information then explain features in a way visitors can scan, revisit and use to answer specific questions.',
+        title: "Inspect a task",
+        copy: "The cargo chapter shifts attention to the bed, its cover and how it can be used. Inside the cabin, separate panels describe seat and wheel adjustment, access height and the touchscreens. Each feature has somewhere to be examined."
       },
+      {
+        title: "Check a condition before drawing a conclusion",
+        copy: "The Powershare section explains that backing up a home requires compatible equipment and installation. Specifications and FAQs let a visitor revisit that detail directly after seeing the visual introduction."
+      }
     ],
-    technology: 'The live showcase is built in Framer. It combines 3D vehicle modelling, scroll-driven camera work, motion graphics, responsive website layouts and video. The website capture and footage on this case page let readers compare the moving opening with the editorial product chapters.',
+    technologyHeading: "How the scroll, film and product chapters fit together",
+    technology: "Framer provides the responsive page and navigation. The opening combines vehicle modelling, changing camera angles and scroll-driven motion. Footage and still images carry later scenes, while specifications and FAQs remain readable as page text. Each medium handles the part of the product it can explain most clearly.",
     industry: {
-      heading: 'Where it helps automotive teams',
-      copy: 'Give immersive media a precise task, such as making a vehicle’s shape or scale easier to understand. Pair it with an accessible, readable path to specifications and features. A shopper who wants cargo or power details should still be able to reach them quickly after the opening reveal.',
+      heading: "Where it helps shoppers comparing complex products",
+      copy: "A shopper can get a sense of scale from the ramp image, then go straight to the cargo dimensions. Someone interested in backup power can find the installation condition. The visual sequence gives both visitors a reason to explore, and the written chapters give each a detail they can take into a buying conversation."
     },
+    takeaway: "The light bar shows the shape. The open bed shows how someone might use it."
   },
-  cdrc: {
-    headline: 'CDRC, from studio identity to a project enquiry',
-    workflowHeading: 'From a project image to an enquiry',
-    technologyHeading: 'Next.js, static hosting and search foundations',
+  "cdrc": {
+    headline: "How a room in London leads to an enquiry at CDRC",
+    opening: "A yellow sofa draws the eye in a photograph of a London residence. If a prospective client forwards that room to a partner, the image can start a conversation. It cannot tell them who designed the space, whether the practice works on whole homes, or how to commission one. The website gives that conversation somewhere to go.",
+    direction: "Canadian Design Resource Center supplied the architecture, interiors and imagery. NasyrTech built the identity and website around them. The emblem, warm palette and editorial type carry from the cinematic opening into quieter project pages where a visitor can spend time with the rooms.",
+    application: "CDRC can send a client directly to the London residence, the Dubai residence or the City Business Center. Someone arriving on one of those project URLs can explore the practice’s expertise, read how a commission progresses and contact the studio.",
+    workflowHeading: "Following a room back to its practice",
     workflow: [
       {
-        title: 'Use the identity to introduce the practice',
-        copy: 'Canadian Design Resource Center needed the brand, architectural work and services to read as one practice. The site uses the emblem, editorial typography and a material-led opening to establish that identity, then gives visitors distinct paths into projects, expertise, process and contact.',
+        title: "Open the residence",
+        copy: "Selected Work introduces each project with its name and location. A visit can start with a particular interior and continue on a standalone project page, which also makes the reference easy to share."
       },
       {
-        title: 'Give each project a page of its own',
-        copy: 'The portfolio structure takes someone from a selected project image to a standalone story. A prospective client can see interiors and architecture in context, then learn what the studio offers and how to get in touch. The film pairs architecture footage supplied by CDRC with the studio’s animated identity.',
+        title: "Work out which service fits",
+        copy: "The expertise section distinguishes architecture, interiors and turnkey delivery. A homeowner considering a single room and a developer bringing a full building to the practice have different questions to ask."
       },
+      {
+        title: "See what a commission involves",
+        copy: "The process takes the visitor from an initial conversation through spatial planning, materials and contractors to handover. By the time they reach the enquiry link, they have a project and a stage of work they can name."
+      }
     ],
-    technology: 'The published site uses Next.js with static export on Netlify. Its SEO foundations include descriptive titles, semantic page content, internal links, a robots file and a sitemap. Responsive layouts and separate project URLs make individual work easy to open and share.',
+    technologyHeading: "Publishing each project as a shareable page",
+    technology: "Next.js exports the site as static pages served by Netlify. Individual project URLs, descriptive titles and internal links give people and crawlers direct routes to the work. The opening film pairs the studio’s supplied footage with its animated mark. Visitors can turn motion off and keep exploring.",
     industry: {
-      heading: 'Where it helps design practices',
-      copy: 'Give each project a page with enough context to make the photographs useful. Organise the portfolio so visitors can move from a relevant example to the practice’s expertise and then to an enquiry. This is particularly valuable when the link shared by a referral goes straight to a project page.',
+      heading: "Where it helps an architecture practice",
+      copy: "A referral rarely arrives with a complete brief. Sending the page for a specific residence gives a prospective client and the practice something concrete to discuss, down to whether the next conversation concerns materials, floor planning or coordination through construction."
     },
+    takeaway: "One shared photograph can give a client and an architect a place to start."
   },
-  fastestvpn: {
-    headline: 'FastestVPN, from device choice to connection',
-    workflowHeading: 'From finding the right device to opening the app',
-    technologyHeading: 'VPN clients, browser extensions and protocols',
+  "fastestvpn": {
+    headline: "FastestVPN and the moment the screen says Connected",
+    opening: "On the phone screen in the gallery, Chicago sits above a blue power button. One small word, Connected, tells the user whether the VPN is active. Reaching that point begins on a website that offers apps for many devices. A download for the wrong platform would end the journey before the button ever appeared.",
+    direction: "We treated the download page and the first connection as parts of the same task. The website has space to explain compatible devices and show the app. Once inside the client, connection state and location deserve the most attention. Protocol choices can wait until someone needs them.",
+    application: "The product supports two useful starting points. A person who simply wants a connection can let the app choose a server. Someone who needs a particular location can choose it deliberately and check the result on screen.",
+    workflowHeading: "From choosing a device to choosing a server",
     workflow: [
       {
-        title: 'Put platform choice on the website',
-        copy: 'The website and app work starts with discovery. Visitors need to understand what the service does, select the device they use and find the relevant download or support path. The site connects its product information and device choices to actual application previews so customers know what they are about to install.',
+        title: "Get the correct client",
+        copy: "The site presents downloads by platform. FastestVPN’s Windows guide takes the user through the installer and account sign-in before asking them to choose a server."
       },
       {
-        title: 'Carry the visual language into the VPN client',
-        copy: 'The case study shows those choices through the published homepage walkthrough and client product imagery. The website has room to explain the offering and support paths. The app views carry the same visual language into the smaller space where someone needs to see connection state and take an action.',
+        title: "Let the app pick, or choose a city",
+        copy: "Smart Connect chooses a server for the user. In the Windows client, All Locations offers a second route. Expand a country, select a location and wait for the connection state to change."
       },
+      {
+        title: "Read the result",
+        copy: "The published mobile screen puts the connected city and status together beside the main control. A user can distinguish the server they meant to select from the connection the app is actually reporting."
+      }
     ],
-    technology: 'FastestVPN provides platform-specific clients and browser extensions. Its Windows app supports WireGuard, OpenVPN and IKEv2, with automatic protocol selection available. The everyday connection flow can stay simple while the settings give users a way to change protocols when they need to.',
-    source: { href: 'https://support.fastestvpn.com/tutorials/windows/app/', label: 'FastestVPN’s Windows app guide' },
+    technologyHeading: "Where VPN protocols belong in the interface",
+    technology: "On Windows, FastestVPN supports WireGuard, OpenVPN and IKEv2. Automatic protocol selection lets a person connect without comparing transports. The settings give someone troubleshooting a connection a way to disconnect, turn off automatic selection and try another supported protocol.",
     industry: {
-      heading: 'Where it helps privacy software teams',
-      copy: 'Treat the gap between a marketing page and an installed app as part of onboarding. A visitor should know which version to download, what the app will look like and where help lives. Inside the client, make connection state clear enough to interpret at a glance.',
+      heading: "Where it helps customers and support staff",
+      copy: "A customer has something precise to report when asking for help. The platform, the selected location and the visible connection state each narrow down what happened. The same information that reassures a new user gives a support agent a sensible place to start."
     },
+    takeaway: "A city name and a connection state answer two different questions.",
+    source: {
+      href: "https://support.fastestvpn.com/tutorials/windows/app/",
+      label: "FastestVPN’s Windows app guide"
+    }
   },
-  zoox: {
-    headline: 'Zoox, from learning about the robotaxi to requesting a ride',
-    workflowHeading: 'From the website to the pickup point',
-    technologyHeading: 'Website and mobile rider interfaces',
+  "zoox": {
+    headline: "Zoox and the rider waiting at the kerb",
+    opening: "A robotaxi has arrived at a busy pickup point. If there are two Zoox vehicles nearby, which one is yours? There is no driver at the window to ask. That ordinary moment explains why the website story and the details on a rider’s phone have to agree.",
+    direction: "The website gives a first-time rider time to learn where the service operates and what boarding looks like. The phone has a different job. Once a ride is requested, the pickup point, arrival state and the identity of the assigned vehicle need to be within reach.",
+    application: "The published app screens follow that handoff. A map and trip card support the request. The arrival screen marks the vehicle on the map and offers the control for opening the doors. One screen helps the passenger plan, the other helps them recognise when they can act.",
+    workflowHeading: "Finding the ride and getting aboard",
     workflow: [
       {
-        title: 'Explain where and how to ride',
-        copy: 'The website introduces the robotaxi and answers practical questions a first-time rider would have, including where to ride and how to get the app. The rider app continues that journey with a smaller set of immediate tasks. Zoox’s rider manual describes how applicable app-based journeys move from a ride request to waiting, vehicle arrival and pickup.',
+        title: "Check the service area",
+        copy: "Where to Ride lets a visitor establish whether the service is an option for the journey. How to Ride introduces the process before a first-time passenger has to make a decision at the kerb."
       },
       {
-        title: 'Keep the next action visible in the app',
-        copy: 'The website and app views give the same service two different types of information. The web experience can explain the vehicle and the service area. The mobile experience has to keep the next action and rider status clear while someone is preparing to board or looking for help.',
+        title: "Make the request",
+        copy: "In locations supporting app-based requests, a passenger chooses a destination and waits for a match. The app provides an estimated wait and an arrival update. Those are different pieces of information for somebody deciding whether to stay put."
       },
+      {
+        title: "Identify the assigned vehicle",
+        copy: "Zoox documents a light and sound feature for recognising a matched vehicle in a crowded pickup area. The arrival screen and boarding instructions carry the passenger through the final few metres to the door."
+      }
     ],
-    technology: 'The documented experience spans the public website and native mobile rider-app surfaces, with location, ride status and support presented in the rider interface. The case study focuses on the rider-facing product and its design. The gallery uses public imagery from Zoox’s app listing and website.',
-    source: { href: 'https://zoox.com/app', label: 'Zoox’s rider app' },
+    technologyHeading: "The rider-facing technology",
+    technology: "The web experience links riders to the service information and mobile downloads. The iOS and Android apps present mapping, ride matching updates and vehicle identification. For a matched ride, Zoox’s FindMyZoox feature associates a light and sound cue with that particular robotaxi. The project story concerns these passenger interfaces.",
     industry: {
-      heading: 'Where it helps mobility operators',
-      copy: 'Make the handoff from explanation to action explicit. A first-time rider should be able to find the service area before downloading the app and identify their immediate next step once a ride is requested. Instructions worth understanding in advance also need to be easy to find on the day of travel.',
+      heading: "Where it helps people travelling alone",
+      copy: "Being told that a vehicle is nearby still leaves a decision to make. A passenger can compare the map, arrival message and identifying cue before boarding. Mobility teams can evaluate the whole pickup by asking a first-time rider to explain where they would wait and how they would recognise their ride."
     },
+    takeaway: "At pickup, the passenger needs to recognise one particular vehicle.",
+    source: {
+      href: "https://zoox.com/support",
+      label: "Zoox’s guide to pickup and rider support"
+    }
   },
-  boddle: {
-    headline: 'Boddle, from arcade play to a maths question',
-    workflowHeading: 'How a player knows what to do next',
-    technologyHeading: '3D gameplay, adaptive questions and audio aids',
+  "boddle": {
+    headline: "Boddle and the child who needs to hear the question",
+    opening: "Four baseball bats sit beside the letters A to D. A child may know which is longest before they can comfortably read the question. In Boddle’s lesson, a speaker control sits beside the answers. The child can hear the words and look straight back at the same four bats.",
+    direction: "We started with what the child needs to recognise in a single glance. A bright world can invite them in. Once play begins, the picture has to show what they can do next, how they know it counted and where they can find help.",
+    application: "Two screens show how that decision works in practice. The burger activity makes an ordered task visible one ingredient at a time. The geometry lesson gives the learner a visual comparison and a way to hear the prompt. They are separate activities with different demands on the same player.",
+    workflowHeading: "Two moments inside the game",
     workflow: [
       {
-        title: 'Show the next ingredient and confirm progress',
-        copy: 'Boddle translates elementary learning into activities that children can act on. One published arcade screen asks a player to assemble a burger from ingredients. Check marks record completed actions, an arrow identifies the next ingredient, and counters frame the game. A separate geometry example brings the same clarity to a comparison task using baseball bats.',
+        title: "Finish a burger in order",
+        copy: "Two green check marks show which ingredients have already been added. An arrow points to the cheese. The child can recover their place by looking at the burger, even with a timer and coin counter on screen."
       },
       {
-        title: 'Put the learning support beside the problem',
-        copy: 'The geometry example gives learners a picture, answer choices and an audio aid near the task. Boddle’s public product also describes adaptive practice and instructional support. The design challenge is keeping the next action legible across gameplay, questions and feedback so the student can return to the task after using a help control.',
+        title: "Compare the four bats",
+        copy: "In the separate lesson, the letters identify the bats while their lengths provide the evidence for an answer. A short instructional video is visible on the question screen, so help stays close to the task."
       },
+      {
+        title: "Listen, then choose",
+        copy: "A learner can use the audio control, look back at the relevant bat and choose an answer. Hearing the question leaves the mathematical comparison for the child to make."
+      }
     ],
-    technology: 'The public product is a 3D educational game available in web browsers and on mobile. Its documented learning features include adaptive difficulty, text-to-speech and instructional video. The case imagery shows how interface elements such as feedback, audio controls and progress indicators sit inside the game experience.',
-    source: { href: 'https://www.boddlelearning.com/accessibility-statement', label: 'Boddle’s accessibility and learning features' },
+    technologyHeading: "Game feedback and learning support",
+    technology: "Boddle runs its 3D learning game in the browser and on mobile. Text-to-speech can read questions, instructions and feedback. Its adaptive learning system adjusts question difficulty in response to performance, while teachers can also assign material to particular learners. A visual cue tells the child what to do now. Adaptation affects what they encounter over time.",
     industry: {
-      heading: 'Where it helps educational game teams',
-      copy: 'Review the learning action and the game action in the same screen. A player should be able to identify the task, see whether an action counted, and find help without leaving the activity. That gives a team specific design questions to test with students before evaluating learning outcomes.',
+      heading: "Where it helps a mixed-ability classroom",
+      copy: "A teacher can set a comparison exercise for pupils who read at different speeds. The learner who needs the spoken prompt still works with the lengths of the same four bats. For an education team, that is a concrete distinction between support with reading and the skill the exercise is meant to practise."
     },
+    takeaway: "A child can listen to the question and still solve the comparison themselves.",
+    source: {
+      href: "https://www.boddlelearning.com/accessibility-statement",
+      label: "Boddle’s accessibility and learning features"
+    }
   },
-  'cobra-kai': {
-    headline: 'Cobra Kai, from character select to browser combat',
-    workflowHeading: 'From choosing a fighter to reading the action',
-    technologyHeading: 'Browser-game delivery and hosting',
+  "cobra-kai": {
+    headline: "Cobra Kai and the arcade hidden behind a campaign link",
+    opening: "A coin slot and a blinking start prompt greet the visitor, although there is no cabinet and no coin to insert. The Strike Back borrowed the ritual of an arcade to put a Cobra Kai fan in the dojo. A key press turns someone who came for a trailer into a player.",
+    direction: "The visual direction takes its cue from the rivalry in the show. The start screen carries the red and yellow lettering into a dojo where black and white uniforms distinguish the sides. The campaign page keeps the trailer close for people who would rather watch.",
+    application: "The experience accompanied the third season. The playable fight, trailer and downloadable game-track ringtone each offered a different way to spend time with the campaign. The production credits appear on the original campaign page alongside the trailer and game.",
+    workflowHeading: "From the campaign page to the dojo",
     workflow: [
       {
-        title: 'Use character selection to open the campaign',
-        copy: 'The campaign translates an entertainment property into a short browser-based arcade experience. Character selection gives the player a recognisable entry point. The visual design carries the same energy into the fighting screen, where the selected character becomes part of the action.',
+        title: "Choose how to enter",
+        copy: "Play Game and Watch Trailer sit on the campaign page. Choosing play brings up the arcade title screen and a prompt to begin. The page’s terms describe an experience that requires no registration."
       },
       {
-        title: 'Make combat feedback easy to read',
-        copy: 'The interface moves from a deliberate choice to fast combat feedback. The gallery captures the arcade presentation in use. It shows the design problem behind a playable campaign: keeping the screen expressive enough to feel like the property and clear enough for someone to understand during play.',
+        title: "Step onto the mat",
+        copy: "Character selection turns recognition of a fighter into a choice. In the dojo artwork, the fighters face one another across the mat, with stacked training pads and a punching bag placing the action inside a working gym."
       },
+      {
+        title: "Go back to the series",
+        copy: "The surrounding page offers the season trailer after the interactive experience. Someone arriving for the game has a path back to the show, and a visitor who only wanted the trailer can reach it without playing."
+      }
     ],
-    technology: 'The deliverable is a web-delivered arcade game with character selection, combat states and responsive visual feedback. The original public game link uses Amazon S3 website hosting. The case evidence shows the playable browser delivery and game UI.',
+    technologyHeading: "How a Unity game runs inside a web page",
+    technology: "The campaign page loads Unity’s WebGL player into a dedicated part of the page. The published build manifest identifies Unity 2019.4, WebAssembly code and a separate game data file. Amazon S3 serves the web build. The trailer and language controls sit in the surrounding page, outside the game canvas.",
     industry: {
-      heading: 'Where it helps entertainment marketers',
-      copy: 'Build the game around an action that already belongs to the story world. Make the first playable moment arrive quickly, then test whether a first-time player understands the choice and the feedback. The campaign should feel recognisable during the interaction as well as on the opening screen.',
+      heading: "Where it helps an entertainment campaign",
+      copy: "A fan can spend a few minutes doing something recognisable from the series. Someone with less time can watch the trailer. Giving those two visitors separate entry points keeps a game download from becoming the price of seeing the campaign."
     },
+    takeaway: "A fan can go straight to the trailer or step onto the mat."
   },
-  'whatsapp-workflow': {
-    headline: 'A WhatsApp enquiry, from first message to handoff',
-    workflowHeading: 'From incoming message to an owned next step',
-    technologyHeading: 'React prototype and proposed integrations',
+  "whatsapp-workflow": {
+    headline: "A WhatsApp enquiry, from first message to handoff",
+    opening: "“I need a website for my new business.” That is the entire first message in this demonstration. An account manager can recognise a project enquiry straight away. They still have too little information to quote it. We built the story around what the team should do in the space between those two facts.",
+    direction: "We made the first reply a question. The example asks what the website should help people do. That gives the visitor an easy way to explain the work and gives the person taking over something more useful than a lead labelled “website”. The point at which someone might promise price, scope or delivery belongs to a person.",
+    application: "A studio can walk its intake team through the five stages before connecting a business number. The operator can inspect the wording a visitor would see, the interpretation behind it and the discovery task proposed for the next person.",
+    workflowHeading: "A website enquiry reaches the discovery desk",
     workflow: [
       {
-        title: 'Classify the enquiry and draft a response',
-        copy: 'The demo follows a synthetic enquiry as it is classified, given a draft response, referred for review and prepared for a CRM handoff. Each stage exposes enough context for a reader to see what information travels with the message and where someone can take ownership.',
+        title: "Read the message as the visitor wrote it",
+        copy: "The first panel keeps the visitor’s short sentence intact. The next panel classifies the request as a website project needing discovery. That label gives it a destination while leaving the unanswered questions open."
       },
       {
-        title: 'Put a reviewer before the CRM handoff',
-        copy: 'A human review step sits between interpreting the enquiry and making a project commitment. The interactive panels let a visitor inspect the stages without contacting anyone. For example, a team could approve a standard answer about business hours and send a question about a project price to an account owner with the original message attached.',
+        title: "Ask for the one missing detail",
+        copy: "The sample draft asks what the website should help people do. A site for taking table bookings and one for selling clothing could both start with the same incoming message. The answer to this question would give the account manager a reason to take a different next step."
       },
+      {
+        title: "Hand the conversation to someone who can scope it",
+        copy: "A human review stage sits before the proposed CRM task. The reviewer checks scope and commitments. The final panel pairs the enquiry with a discovery task so the account manager has the reason for the conversation when they pick it up."
+      }
     ],
-    technology: 'The public prototype is a browser-based React demonstration using predefined sample messages and UI states. WhatsApp Business, an AI intent and drafting service, and a CRM are proposed integration points. A production build would require approved account access, input validation, audit logs and a way to retry a failed handoff.',
+    technologyHeading: "How we made the handoff inspectable",
+    technology: "An Astro page renders a React component with five predefined message states. A small browser script switches the active stage and updates the sample message, its explanation and the selected button. An accompanying Remotion film uses the same five beats. The proposed WhatsApp Business and CRM connections are represented by the example on screen. All of the interactions use synthetic data.",
     industry: {
-      heading: 'Where it helps service and support teams',
-      copy: 'Decide who owns the next action before automating a response. Carry the original enquiry and the proposed action into the handoff so staff can respond without asking the visitor to repeat themselves. Review ambiguous requests with a real operator before enabling automated routing.',
+      heading: "Where the first reply matters to a service business",
+      copy: "A studio owner or support lead can sit with the person who answers the inbox and review the handoff line by line. In this example, the visitor gets a question they can answer without writing a brief. The account manager gets a discovery task that explains why the visitor got in touch. The team can agree which promises require a human before putting an automated reply in front of a customer."
     },
+    takeaway: "The handoff carries the customer’s question into the discovery call."
   },
-  'email-outreach': {
-    headline: 'An outreach draft, from research to a reviewed reply',
-    workflowHeading: 'From a brief to a decision on the reply',
-    technologyHeading: 'React prototype and proposed mail workflow',
+  "email-outreach": {
+    headline: "An outreach draft, from research to a reviewed reply",
+    opening: "A website refresh is a reason to start a conversation. It is also the kind of vague observation that can make a recipient delete an email after the first line. In NasyrTech’s outreach study, the person reviewing the draft has to decide whether there is anything worth sending. The example gives them one specific idea to judge.",
+    direction: "The sample brief narrows the subject to the path from a homepage to an enquiry. That observation travels with the draft into approval. We also wrote the end of the conversation into the concept. If someone replies with interest, a person needs to pick it up while the original reason for writing is still clear.",
+    application: "The interactive example works as a desk exercise for a sales lead and the colleague who will handle replies. They can read the proposed opening, check its relevance, tone and permissions, then trace what happens to an interested response after an approved draft reaches the sample queue.",
+    workflowHeading: "Follow the homepage observation into a conversation",
     workflow: [
       {
-        title: 'Give the reviewer the context behind the draft',
-        copy: 'The demo starts from a synthetic business brief. It carries relevant context into a draft and makes human approval a distinct stage before a simulated send. When a sample reply comes back, the workflow shows three possible next actions: follow up, pass it to a person or close the task.',
+        title: "Give the draft something concrete to say",
+        copy: "The first panel introduces a fictional business and its website refresh. The draft offers to discuss the route from the homepage to an enquiry. That gives the reviewer a claim they can check against the brief."
       },
       {
-        title: 'Route the reply to the person or task that needs it',
-        copy: 'The key design choice is keeping source context, draft and decision visible together. A reviewer can ask whether the opening claim is supported, whether the recipient has a reason to care, and whether a reply requires a person to take over. The interface gives those choices a place in the workflow.',
+        title: "Make a decision before scheduling",
+        copy: "The approval stage asks a person to review relevance, tone and permission to make contact. The following panel shows where an approved message would sit in a queue. Moving between the panels lets a reviewer inspect what would leave the business before a sending service is connected."
       },
+      {
+        title: "Give an interested reply a destination",
+        copy: "The final example takes an interested reply into a discovery conversation. The person following up can return to the original question of how the recipient’s website turns a visit into an enquiry. That is a more useful starting point for a call than a label that simply says someone replied."
+      }
     ],
-    technology: 'This browser-based React prototype uses predefined data and simulated workflow states. Drafting and reply classification are proposed AI steps. A production integration would need a permissioned contact source, a managed sending provider, opt-out handling and logs that preserve the reviewer’s decision.',
+    technologyHeading: "How the review sequence works",
+    technology: "The Astro case page renders the five stages from a React component. Each stage has a label, sample text and an explanation. Browser-side TypeScript updates those fields and the active control together when the reader advances or replays the example. Drafting, scheduling and reply classification are simulated. A live campaign would also need a permissioned contact source, sending and opt-out handling.",
     industry: {
-      heading: 'Where it helps sales and partnership teams',
-      copy: 'Design the reply process at the same time as the draft process. Define which replies stop further follow-up, which need a handoff and what evidence a reviewer should see before approval. That gives the team a process it can supervise as activity grows.',
+      heading: "A rehearsal for sales and partnership teams",
+      copy: "The sample lets a team test two different responsibilities with the same piece of work. A reviewer can decide whether the homepage observation warrants contact. The person handling replies can see what an interested recipient expects to discuss. Those decisions are useful to settle before a team connects its mailbox or scales its outreach."
     },
+    takeaway: "The colleague taking the call needs to know what the first email offered."
   },
-  'animation-cashopera': {
-    headline: 'Cashopera’s 61-second illustrated explainer',
-    workflowHeading: 'How an airliner sets the scene in seconds',
-    technologyHeading: '2D illustration, motion and editing',
+  "animation-cashopera": {
+    headline: "CashOpera and the cash left in a traveller’s pocket",
+    opening: "At the end of a trip, a handful of foreign notes can sit in a drawer for years. At the other end of the same airport, someone who has just landed could use those notes for a taxi. Those travellers explain the idea behind CashOpera’s 61-second film. The app’s purpose is to help them find each other.",
+    direction: "The illustration puts us beside the fuselage of an airliner. A row of blue windows and a flash of yellow are enough to place us at an airport. That setting does some storytelling of its own. People travelling in opposite directions have a reason to want opposite currencies.",
+    application: "For a prospective user, the practical question is who hands over the money. CashOpera matches travellers who have cash to exchange. They arrange the time and airport through the app and exchange the notes in person.",
+    workflowHeading: "What happens to the money after the flight?",
     workflow: [
       {
-        title: 'Establish the setting with a few shapes',
-        copy: 'The 61-second Cashopera film presents its message through illustrated scenes. The frame shown here uses an airplane in solid blue, white and yellow to establish a recognisable setting with very little visual detail. Large, distinct shapes let the audience identify the scene quickly in a short edit.',
+        title: "Start with what is in the wallet",
+        copy: "The traveller who has finished a trip knows the currency and amount left over. Those are the two numbers another traveller needs before either person can judge whether meeting is worth the detour."
       },
       {
-        title: 'Give the important action time to register',
-        copy: 'The sweep of the blue fuselage and the row of windows do most of the work in this shot. Those large shapes are legible in a small player. In a film this short, recognising the setting quickly leaves more time to follow the idea that the scene introduces.',
+        title: "Find a traveller going the other way",
+        copy: "In CashOpera’s published workflow, someone can browse exchange offers or create one with an amount, currency, flight and airport. Place and timing narrow the search to people who could actually meet."
       },
+      {
+        title: "Take the exchange off the screen",
+        copy: "The agreed airport meeting point is where the notes change hands. A traveller can rate the exchange afterwards. Explaining that last step makes the difference between finding a match online and completing the exchange in person clear."
+      }
     ],
-    technology: 'The finished film uses 2D illustration, motion graphics, scene timing and editing. Flat shapes and a limited palette make the imagery legible in a small player. The published version is delivered through Vimeo on this case page.',
+    technologyHeading: "Drawing an airport in a handful of shapes",
+    technology: "The film uses 2D illustration, character animation and editing. The windows repeat at the same scale. The blue under the fuselage and yellow trim give the aircraft a profile that still reads when the player is small. That economy leaves the minute available for the exchange itself.",
     industry: {
-      heading: 'Where it helps service marketers',
-      copy: 'When a service is difficult to picture, storyboard it around familiar situations. Screen the rough sequence on a phone and ask a viewer what each shot represents. Any scene that needs a second explanation is a candidate for simpler imagery or a clearer transition.',
+      heading: "Where it helps travel and marketplace teams",
+      copy: "Two-sided services ask people to picture a stranger’s side of a transaction. Here, one person’s leftover cash is another person’s first meal abroad. A product team can use that example to explain who supplies what, how the match happens and which part the customer still has to do in person."
     },
+    takeaway: "The app finds the other traveller. The notes change hands at the airport.",
+    source: {
+      href: "https://cashopera.com/features/",
+      label: "How the airport exchange works"
+    }
   },
-  'animation-petlea': {
-    headline: 'Petlea’s hand-drawn introduction for pet owners',
-    workflowHeading: 'How the film earns attention in 33 seconds',
-    technologyHeading: '2D character work and textured lettering',
+  "animation-petlea": {
+    headline: "Petlea puts a crocodile in the vet’s chair",
+    opening: "A vet climbs a stepladder and peers into a crocodile’s open mouth. The picture does the work before the eye reaches the word beside it. In a 33-second invitation to Petlea.com, that little joke is also a remarkably economical way to explain who belongs on a site for pet lovers.",
+    direction: "Every audience gets a gag of its own. Hand lettering, pencil outlines and a paper texture make a crocodile, a hamster and an octopus feel as though they came from the same sketchbook. A jaunty electro-swing rhythm holds the vignettes together.",
+    application: "Petlea’s invitation has to make sense to people looking for different things. A person interested in vets needs a different clue from someone interested in training or pet-friendly places. Each service gets a picture an owner can recognise before the web address appears.",
+    workflowHeading: "Three jokes that explain a directory",
     workflow: [
       {
-        title: 'Make the audience the subject of the frame',
-        copy: 'Petlea uses a 33-second 2D film to speak to a pet audience. Its artwork pairs a paper-like surface and hand-lettered type with a friendly illustrated approach. The callout shown in the case image makes the audience the subject of the frame and can be read in a glance.',
+        title: "Make the label visible in the action",
+        copy: "A tiny vet examining enormous teeth gives the veterinary category a scene to itself. The steep difference in scale also makes a still frame worth looking at long enough to read the label."
       },
       {
-        title: 'Carry one illustration style through the edit',
-        copy: 'The opening artwork uses a pale blue circle to frame the words for pet owners. The pencil-like lettering and paper texture connect typography to the character illustration. Petlea can establish who the film is for with a single readable image.',
+        title: "Change the joke when the category changes",
+        copy: "A trainer with a whistle and stopwatch times a hamster in its wheel. An octopus takes up the drums under the heading for pet-friendly places. The lettering stays familiar while the audience gets a fresh reason to look."
       },
+      {
+        title: "Bring the animals to the address",
+        copy: "In the website frame, the animals gather around an open laptop. The screen carries the Petlea name and address. The animals the viewer has been following now point to the place those services live."
+      }
     ],
-    technology: 'The published film uses 2D illustration, character animation, hand-drawn lettering and textured compositing. These techniques keep the on-screen copy and illustrated scenes in the same visual world. The portfolio uses the original Vimeo player for playback.',
+    technologyHeading: "Illustration, lettering and a musical beat",
+    technology: "The 2D character drawings keep the irregular edges of ink on paper. A line can carry a crocodile’s grin, while the coloured wash separates its belly from its snout. The categories have room for large lettering beside the drawings. The music gives the cuts a common pulse even as each animal behaves differently.",
     industry: {
-      heading: 'Where it helps pet brands',
-      copy: 'Put the person the film is for into the opening idea. A short introduction for a pet audience can establish its tone through one readable message and a visual style that suits the relationship people have with their animals. Save extra product detail for the page the film leads to.',
+      heading: "Where it helps pet directories and membership sites",
+      copy: "Directories often serve owners, providers and venues on the same landing page. A visitor who recognises the trainer or veterinary scene already has a reason to explore that category. The invitation can name several audiences in half a minute without making someone read a directory aloud."
     },
+    takeaway: "By the time the web address appears, a pet owner has a reason to visit.",
+    source: {
+      href: "https://alchemiqstudio.com/en/portfolio/petlea-2d-animation/",
+      label: "Character artwork and production credits at Alchemiq Studio"
+    }
   },
-  'animation-philips': {
-    headline: 'Philips, explained through illustrated people',
-    workflowHeading: 'How the film keeps people at the centre',
-    technologyHeading: '2D figures, graphic transitions and compositing',
+  "animation-philips": {
+    headline: "How two illustrated people carry a Philips explainer",
+    opening: "Pause on the two people in the Philips film. One wears pink, the other dark blue. Their faces have almost no detail, yet it takes a glance to tell them apart. That decision matters in an 81-second explanation where the audience has to recognise a person and absorb new information at the same time.",
+    direction: "The production gives each figure a distinctive outline and an uninterrupted field of colour. The turquoise background stays quiet. The result is a pair of people the eye can find straight away, even when the frame is reduced to a small video player.",
+    application: "The people provide a point of reference for the audience. A presenter can pause on the frame, identify the figures and continue the explanation without first decoding a room full of objects. The case is a close look at how character illustration serves an information-heavy film.",
+    workflowHeading: "Reading the Philips scene from the figures out",
     workflow: [
       {
-        title: 'Establish who the scene concerns',
-        copy: 'The 81-second Philips film uses illustrated people to give the information a human context. In the published artwork, the simple silhouettes and a small number of colours make the people the focus. The visual language gives the film room to introduce new information without asking viewers to decode a new illustration style in each scene.',
+        title: "Establish the pair",
+        copy: "The figures stand side by side at different heights. Their hair, shoulders and poses make different silhouettes. That lets a viewer recognise each outline before paying attention to any smaller graphic detail."
       },
       {
-        title: 'Give each new piece of information space',
-        copy: 'In the published frame, two people stand against a turquoise background. Their pink and blue clothes make them easy to distinguish without introducing facial detail. Keeping the people immediately readable leaves room for graphics to carry the information around them.',
+        title: "Separate the figures from the explanation",
+        copy: "Pink and deep blue hold the foreground against a flat turquoise field. A thin line passes behind the pair. Its position makes it supporting graphic information and keeps the people readable in front."
       },
+      {
+        title: "Leave room for the viewer’s eye to move",
+        copy: "The close grouping leaves open space around the pair. The composition can introduce another piece of information without first moving the viewer to a different location or asking them to identify a new cast."
+      }
     ],
-    technology: 'The finished explainer uses 2D character illustration, flat-colour graphics, animated transitions and compositing. The limited visual palette helps separate the main figures from supporting detail. The original film is available through the embedded Vimeo player.',
+    technologyHeading: "Using flat 2D layers to set the reading order",
+    technology: "The technique is 2D character illustration and motion graphics. Broad colour shapes define clothing and silhouettes. Compositing puts the people in front of the line and the background. Those few layers establish depth and emphasis without relying on a detailed set or a moving 3D camera.",
     industry: {
-      heading: 'Where it helps consumer technology teams',
-      copy: 'For an information-heavy film, assign each scene a single audience question and decide what viewers need to remember. Use a consistent visual vocabulary across scenes, then check the rough edit with someone unfamiliar with the subject to see where context still needs to be added.',
+      heading: "Where it helps teams explaining technology",
+      copy: "For a technology educator, a graphic can be accurate and still be hard to follow if the viewer loses track of the people in it. This frame offers a practical test for a storyboard review. Show it briefly at phone size, then ask who was present and what caught the eye first. The answer tells the team whether the illustration supports the explanation."
     },
+    takeaway: "Two silhouettes give the eye a place to return to as the explanation unfolds."
   },
-  'animation-quality-homes': {
-    headline: 'Quality Homes, seen through an everyday kitchen scene',
-    workflowHeading: 'How a daily activity sets the scale of a room',
-    technologyHeading: '3D characters, modelling, materials and light',
+  "animation-quality-homes": {
+    headline: "Quality Homes makes the air in a kitchen visible",
+    opening: "A man in red trainers opens the oven. We can see the food and the cabinets. What we usually cannot see is the air moving around him. That is the storytelling problem behind this short 3D sequence for a documentary about passive houses.",
+    direction: "Begin with what a viewer already knows about cooking. The counter, oven door and mixing bowl give the room a familiar scale. Once the kitchen is established, smoke makes a change in the air visible against those same cabinets and windows.",
+    application: "For an audience learning about passive houses, cooking provides a way into a technical discussion about indoor air. A viewer can watch what changes in an occupied room and bring that observation to the larger explanation of how the building works.",
+    workflowHeading: "Building the room before explaining its air",
     workflow: [
       {
-        title: 'Put a character to work in the kitchen',
-        copy: 'Quality Homes uses a 58-second 3D film to place the audience inside a lived-in home. In the published kitchen scene, a character mixes ingredients at the counter. Daylight, cabinetry and ordinary objects give the action a believable scale and make the space understandable through use.',
+        title: "Give the kitchen an occupant",
+        copy: "The character prepares food at the counter and bends to look inside the oven. The stirring bowl, cookware and open door put his hands and feet in relation to a real task. We can read the size of the kitchen from how he moves through it."
       },
       {
-        title: 'Frame the action and the space together',
-        copy: 'The 3D staging puts the character and the environment in the same shot. The composition guides attention towards the action while keeping the kitchen readable around it. That is a production decision with a direct effect on the story: viewers can understand both what someone is doing and where it is happening.',
+        title: "Let the air become part of the picture",
+        copy: "Smoke fills the kitchen in a production still. Cabinets, windows and the figure give the viewer fixed points to compare as the air changes. The shot makes a normally invisible subject available for the documentary to explain."
       },
+      {
+        title: "Connect the room to the whole house",
+        copy: "The production artwork moves between the occupied kitchen, a person in a bath and exterior house models. A close view can explain the activity inside one room. The house views give that activity a place in the larger building."
+      }
     ],
-    technology: 'The film uses 3D character animation, environment modelling, materials, lighting and rendered camera shots. Props and contact with the character give the environment a sense of use. The case page delivers the finished film through Vimeo.',
+    technologyHeading: "How the character and the building met in 3D",
+    technology: "The production breakdown credits Photoshop, Maya, 3ds Max and After Effects across the 2D and 3D work. Character designs provided the reference for the models. Animation put the figure into contact with the oven and counter, while lighting, materials and compositing made the room and its changing air readable in the finished shots.",
     industry: {
-      heading: 'Where it helps residential property teams',
-      copy: 'Use an ordinary activity to communicate scale and context. A short scene of someone cooking, arriving or sitting down can help a viewer interpret a room faster than an empty camera move. Match the setting and activity to the part of the home a buyer most needs to understand.',
+      heading: "Where it helps housing educators and building designers",
+      copy: "A floor plan can show where the kitchen is. A cooking scene gives a resident a reason to ask where smoke and stale air go. For an educator introducing ventilation, that question is a starting point people can recognise in their own homes."
     },
+    takeaway: "Once the oven opens, ventilation becomes a question about an ordinary room.",
+    source: {
+      href: "https://www.mana.tv/work/quality-homes-3d",
+      label: "See the kitchen sequence and character studies at Mana"
+    }
   },
-  'animation-mediaone': {
-    headline: 'MediaOne’s message, drawn one step at a time',
-    workflowHeading: 'How the drawings carry the explanation',
-    technologyHeading: 'Whiteboard illustration and timed reveals',
+  "animation-mediaone": {
+    headline: "MediaOne draws out what an advertiser buys across screens",
+    opening: "A media buyer hears that a campaign can run across screens. That can mean the phone in someone’s hand, the television in the living room or a display they pass during the day. MediaOne’s 73-second whiteboard film gives a sales conversation about its All Screens Video service a common starting point.",
+    direction: "A whiteboard is a good place to explain a relationship. A drawing can stay in sight as a second element appears beside it. The viewer can keep the first idea in mind while seeing what the next one adds. That matters when the offer is the relationship between placements across a campaign.",
+    application: "A buyer and an account manager can watch the same short explanation before discussing the actual media plan. The useful follow-up is specific. Which screens will this audience encounter, what creative belongs on each and how will the advertiser judge the response?",
+    workflowHeading: "Explaining a media plan one connection at a time",
     workflow: [
       {
-        title: 'Show a relationship before adding the next step',
-        copy: 'MediaOne’s 73-second whiteboard explainer presents its message as a sequence of drawn ideas. The format can hold a connection on screen as the next part is introduced, giving the audience time to read a relationship before the edit moves on.',
+        title: "Start with the buyer’s question",
+        copy: "The project brief identifies All Screens Video as the service to explain. An advertiser first needs to understand what buying video across screens entails. The film gives that question its own minute before a sales team has to introduce placement details."
       },
       {
-        title: 'Give the finished explanation a branded close',
-        copy: 'A drawing can introduce a part of the process and stay on screen while the next part appears. The brand frame has a different job. It clears space for the green and blue MediaOne mark so the viewer can connect the explanation to the company that provided it.',
+        title: "Build the explanation on a shared surface",
+        copy: "Whiteboard-style reveals control when each piece of information enters the frame. Because a drawing can remain visible, the viewer can connect an earlier point to a new one without having to remember a previous slide."
       },
+      {
+        title: "Hand the conversation back to MediaOne",
+        copy: "The green-and-blue M1 mark and MediaOne.digital address occupy a clean brand frame. Someone who has followed the explanation now has a name and destination to take into a discussion about their own audience and screens."
+      }
     ],
-    technology: 'The production uses 2D whiteboard-style illustration, timed reveals, composition and editing. The drawing order supplies structure within a scene and cuts divide the larger explanation into sections. The public film is embedded through Vimeo.',
+    technologyHeading: "Whiteboard illustration and timed reveals",
+    technology: "The edit uses 2D drawings, timed graphic reveals and narration to pace the explanation. Visual information can accumulate within one composition, then clear for the company mark. The contrast between the explanatory drawings and the sparse logo frame makes the change of purpose easy to read.",
     industry: {
-      heading: 'Where it helps B2B service teams',
-      copy: 'For a process or service that depends on several connected steps, sketch the order a new buyer needs to understand them. Reveal each relationship when it matters and leave time to read it. The same sequence can help a sales team find the point where a prospect needs more context.',
+      heading: "Where it helps media agencies and their clients",
+      copy: "A sales team can use a short explanation to establish what a service includes before quoting placements. A client can then ask whether a proposed screen fits the audience and what creative it needs. Those are more useful questions than asking for the same video everywhere."
     },
+    takeaway: "Knowing which screen carries the ad changes what a media buyer needs to ask.",
+    source: {
+      href: "https://www.cloudanimations.com/mediaone",
+      label: "See the MediaOne whiteboard film at Cloud Animations"
+    }
   },
-  'matchday-pass': {
-    headline: 'Designing a Mobile-First Football Ticketing Experience',
-    workflowHeading: 'From the players’ tunnel to gate N2',
-    technologyHeading: 'Astro, Three.js and the stadium model',
+  "matchday-pass": {
+    headline: "Designing a Mobile-First Football Ticketing Experience",
+    opening: "Two seats behind the north goal are €6 apart. On a block plan, North B12 and B14 look almost interchangeable. Sit in B14 and the reason for the cheaper ticket comes into view. A safety rail crosses the sightline. Matchday Pass makes that difference visible while a supporter can still change their mind.",
+    direction: "We started with the choice a fan has to live with for the whole match. The stadium needed to work at two scales. From the tunnel it had to feel like a ground on matchday. From row B it had to be accurate to the individual chair in our model. We gave the tunnel, seats, rail and pitch positions in the same model so a supporter can turn around and look back at the same obstruction.",
+    application: "The sample fixture lets a supporter compare the clear view and the lower price, or find a wheelchair platform with room for a companion. Someone who already knows the ground can go straight to the seat list and make the same booking by keyboard.",
+    workflowHeading: "Walk in with the players, leave with a seat and gate",
     workflow: [
       {
-        title: 'Find a seat and check the view',
-        copy: 'The prototype follows a supporter from the players’ tunnel to the pitch, up to the stadium map and then into an individual seat view. A phone user can compare blocks, inspect what a rail does to the view and return to the selection with the seat identity intact.',
+        title: "Get your bearings at halfway",
+        copy: "Scroll out of the west tunnel, cross the grass and rise above the centre spot. From here the north block is behind the goal and the east block is across the pitch. Pick North N12 to bring the rows within reach."
       },
       {
-        title: 'Carry the seat and access route to the gate',
-        copy: 'North B14 has a safety rail in view and costs €22 in the simulation. North B12 offers a clear view at €28. The accessible platform lets a wheelchair user add an adjacent companion place. The review carries those choices forward with the price, and the sample pass identifies the gate and access route.',
+        title: "See what six euros buys",
+        copy: "Open B14 and look towards the pitch from behind the rail. Its simulated price is €22. Return to the row and choose B12. The view clears and the price changes to €28. The sold-out B13 between them stays unavailable."
       },
+      {
+        title: "Take the access route through to entry",
+        copy: "On the North platform, a supporter can choose wheelchair space P01 and add the adjacent P02 companion place for €0 in this fixture. The mock pass lists both places, Gate N2 and the level route. Those details are still there after the seat map closes."
+      }
     ],
-    technology: 'Astro serves the standalone demo. Three.js renders the bowl, pitch and individually modelled seats, with 21 selectable places in the sample inventory. Seat IDs tie the list to the camera and the mock pass. Separate portrait and landscape films use 504 model-rendered frames at 60 frames per second for the opening flight.',
+    technologyHeading: "Why each chair needed an address",
+    technology: "Astro serves the demo. Three.js places 67,472 chairs in the model, with 21 selectable places tied to seat records. A seat ID sets the camera position and links the sightline to its price and entry details. The 8.4-second approach uses 504 rendered frames, composed separately for portrait and landscape. The final frame matches the interactive map. Still views rendered from that model carry the booking through when 3D is unavailable.",
+    industry: {
+      heading: "Where a view warning earns its place",
+      copy: "A supporter comparing two prices can see the rail before committing money. A wheelchair user and companion can check whether they will sit together and use the same entrance. For a club’s ticketing and access teams, the sample pass is a useful acceptance test. Follow one pair from selection to entry and check that the seats, cost and route still agree. A live club would need to verify those details in its own ground."
+    },
+    takeaway: "The view, price and gate all belong to the same seat.",
     evidence: {
-      heading: 'What we checked in Chrome',
-      copy: 'In the desktop test, the supporter switched from the €28 seat to the €22 restricted-view seat and received the expected N2 gate on the sample confirmation. A separate keyboard-only test booked a wheelchair place and its companion seat on a phone viewport. The test suite also exercised booking with WebGL disabled.',
-    },
-    industry: {
-      heading: 'Where it helps clubs and venue operators',
-      copy: 'Keep the seat identifier consistent through discovery, price review and entry. Give restricted views and companion options plain-language descriptions where the choice happens. Before rollout, verify the sightlines and access route at the real venue and make sure the same information reaches the confirmation.',
-    },
+      heading: "What we checked in Chrome",
+      copy: "In the desktop test, the supporter switched from the €28 seat to the €22 restricted-view seat and received the expected N2 gate on the sample confirmation. A separate keyboard-only test booked a wheelchair place and its companion seat on a phone viewport. The test suite also exercised booking with WebGL disabled."
+    }
   },
-  'emirates-seat-experience': {
-    headline: 'Choosing an A380 seat in three dimensions',
-    workflowHeading: 'From the aircraft cutaway to the view from 1A',
-    technologyHeading: 'Astro, Three.js and seat-level panoramas',
+  "emirates-seat-experience": {
+    headline: "Choosing an A380 seat in three dimensions",
+    opening: "Suite 1A and seat 54A both get the same label on a seat map, “window”. On the main deck, 54A sits in a group of three. Upstairs, 1A has a partition, a console and a window of its own. Cabin Atlas starts with what that label cannot tell a passenger before a long flight.",
+    direction: "We put the camera where the passenger’s head would be. An overhead cutaway is useful for finding the row. Turning towards the window or back towards the aisle answers a different question about the space you will occupy. A traveller can move between those views without losing the seat they came to inspect.",
+    application: "The demo follows one illustrative Dubai to London Heathrow flight across two decks and four cabins. Try comparing the window positions, then take one seat as far as the sample boarding pass. The airline, aircraft and cabin layout provide a setting for an independent design study.",
+    workflowHeading: "Take a window seat all the way to the pass",
     workflow: [
       {
-        title: 'Open the deck and choose a seat',
-        copy: 'Cabin Atlas follows a sample Dubai to London Heathrow journey from the aircraft exterior into a two-deck cutaway. Travellers can choose a cabin and select one of twenty sample seats from the 3D view or keyboard-accessible seat map. The view opens at a seated passenger’s eye level so a traveller can inspect the window, aisle and fixtures.',
+        title: "Find the row inside the aircraft",
+        copy: "Open the A380 cutaway and switch between the upper and main decks. First Class uses a 1–2–1 layout. Economy uses 3–4–3. Select 1A from the cabin or use the keyboard-accessible map for the same suite."
       },
       {
-        title: 'Check the view, fee and sample boarding pass',
-        copy: 'The cabin, seat and illustrative fee travel together into the review. From suite 1A, the passenger can turn from the window towards the console and entertainment screen. They can go back to the map, choose another seat, and review the new selection before printing a sample pass. A 360° illustration is available from the seat if they want another view.',
+        title: "Look back into the cabin",
+        copy: "At 1A the view opens at seated eye height. Turn from the window towards the console and entertainment screen. Return to the map and try 54A to see how the relationship between window, neighbours and aisle changes downstairs. An optional 360° illustration gives another impression of each place."
       },
+      {
+        title: "Check the fee against the seat you chose",
+        copy: "The review keeps the flight, seat and illustrative fee together. For 1A it shows AED 450. For 54A it shows AED 65. The final action generates a printable sample pass for that selection. The booking journey ends there."
+      }
     ],
-    technology: 'The demo uses Astro and Three.js for the web interface and 3D cabin. The seat inventory maps individual selections to camera positions inside the cabin. Separate AI-generated 360° panoramas illustrate the sample seats, and the confirmation generates a printable example for the simulated journey.',
+    technologyHeading: "Connecting a seat code to a camera position",
+    technology: "Astro delivers the interface and Three.js renders the cutaway and cabins. A shared inventory describes each cabin’s deck, rows, columns, spacing and fees. Twenty available seat codes map to positions in the scene. The seat’s location also sets the starting camera direction, aiming a window passenger outwards and an aisle passenger towards the cabin. The optional AI-generated panoramas are separate illustrations.",
     industry: {
-      heading: 'Where it helps airline booking teams',
-      copy: 'Show the physical differences that matter to a passenger as close as possible to the seat choice. Keep the seat and any additional fee visible in review. An airline implementation would need aircraft-specific inventory and verified cabin references, especially when equipment changes on a route.',
+      heading: "What a passenger can decide before paying",
+      copy: "Someone choosing a long-haul seat can inspect how enclosed a suite feels or where the aisle falls in relation to a window group, then weigh that against the fee. For an airline product team, this puts a concrete question to every cabin image. Does it describe the exact seat the passenger can buy? Connecting this design to a real booking system would require verified layouts and inventory for the aircraft assigned to the flight."
     },
+    takeaway: "The window label stays the same. The view from 1A and 54A tells you why the choice matters."
   },
 };

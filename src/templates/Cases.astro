@@ -1,5 +1,6 @@
 ---
 import AnimatedWords from "./Words.astro";
+import { caseStudyDetails } from "../case-study-details";
 import PageHeading from "./PageHeading.astro";
 import ProjectInvitation from "./ProjectInvitation.astro";
 import { PixelReveal } from "../PixelReveal";
@@ -11,5 +12,5 @@ import { linkFromPage } from "../astro/page-links";
 const projectLink = linkFromPage(Astro.url.pathname);
 ---
 <PageHeading first="Behind the work." second="Inside the thinking." body="From the first question to a finished experience. Explore websites, apps, games and animation work, alongside our original brand and AI concept studies."/>
-    <section class="section case-index" aria-label="Case studies">{projectOrder().map(index=>{const project=projects[index];return <a href={projectLink(projectPath(index))} class="case-index-row pixel-target" data-cursor="READ"><div class="case-index-image"><ProjectImage index={index}/><PixelReveal label={project.status==='completed'?'Explore the project.':'Explore the concept.'}/></div><div class="case-index-copy"><h2><AnimatedWords text={project.name}/></h2><p class="case-category">{project.type}</p><p class="case-index-description">{project.description}</p><span class="case-read">{project.status==='completed'?'Explore the case study':'Explore the concept'} <ArrowUpRight size={22}/></span>{project.status!=='completed'&&<span class="concept-label">{projectAttribution(index)}{project.year&&` / ${project.year}`}</span>}</div></a>;})}</section>
+    <section class="section case-index" aria-label="Case studies">{projectOrder().map(index=>{const project=projects[index];return <a href={projectLink(projectPath(index))} class="case-index-row pixel-target" data-cursor="READ"><div class="case-index-image"><ProjectImage index={index}/><PixelReveal label={project.status==='completed'?'Explore the project.':'Explore the concept.'}/></div><div class="case-index-copy"><h2><AnimatedWords text={project.name}/></h2><p class="case-category">{project.type}</p><p class="case-index-description">{caseStudyDetails[project.slug]?.takeaway || project.description}</p><span class="case-read">{project.status==='completed'?'Explore the case study':'Explore the concept'} <ArrowUpRight size={22}/></span>{project.status!=='completed'&&<span class="concept-label">{projectAttribution(index)}{project.year&&` / ${project.year}`}</span>}</div></a>;})}</section>
     <ProjectInvitation/>
