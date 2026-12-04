@@ -54,7 +54,7 @@ const caseSearchDescriptions = new Map([
   ['animation-philips', 'Inside the Philips HealthSuite film. See how a woman pushing a wall, an animated phone and a coaching diagram explain the link between health readings and daily habits.'],
   ['gap', 'Follow Mary from a summer reel to a fitting room in Gap’s retail film. Explore NasyrTech’s Gap.com design and development, campaign creative, social posts and paid media.'],
   ['microsoft-onenote', 'See how NasyrTech used a bicycle build, digital ink and 2D and 3D animation to explain Microsoft OneNote, from a first sticky note to the same page on two devices.'],
-  ['beautyline', 'Explore Beautyline’s Australian e-commerce store, built by NasyrTech. See how shoppers browse by brand or category and compare products before checkout.'],
+  ['beautyline', 'Follow a 10 ml Lalisse serum from the Beautyline shelf to checkout. See how NasyrTech built a Shopify beauty store around ingredients, pack sizes and delivery.'],
   ['nasyrtech', 'See how NasyrTech applied its in-house identity to its website, from the circuit-inspired N and custom lettering to the animated opening and navigation.'],
   ['cdrc', 'Watch the Canadian Design Resource Center website walkthrough and see how NasyrTech connected the brand, architecture portfolio and service pages.'],
 ]);

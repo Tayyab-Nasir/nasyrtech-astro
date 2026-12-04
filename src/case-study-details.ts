@@ -219,32 +219,40 @@ export const caseStudyDetails: Partial<Record<string, CaseStudyDetail>> = {
     takeaway: "The pink mark beside the wheel is how you know the work came with you."
   },
   "beautyline": {
-    headline: "Beautyline and the serum with two ways to find it",
-    opening: "The name on the little orange bottle is enough for one Beautyline customer. Another knows only that they are looking for a face serum. Ask them to use the same menu and one has to guess how the shop files what they need. At Beautyline, either clue can lead to the same 10 ml Lalisse bottle.",
-    direction: "For the Sydney retailer, we organised a single Shopify catalogue around those two kinds of memory. A department menu uses everyday product names. Alongside it, an alphabetical brand list gives regulars a quick way back to a label they already trust.",
-    application: "The two routes meet on the product detail page. Here the shopper can compare the pictured bottle with the one at home, read the name and size, and decide how many to put in the cart. Shipping information is available from the store before checkout.",
-    workflowHeading: "Finding the Lalisse bottle",
+    headline: "Beautyline, from the number on the bottle to checkout",
+    opening: "There are two Lalisse Anti-Spot serums on Beautyline’s shelf. Both bottles hold 10 ml. If you are standing at the bathroom sink with an almost-empty No.1, searching for “Lalisse serum” only gets you halfway. You still have to recognise the right bottle, check what is in it and decide whether it is worth having one sent from Sydney.",
+    direction: "We built Beautyline’s storefront around what a shopper can bring to that first visit. Someone replacing a bottle might remember the maker. Someone trying a serum for the first time may know only where it fits in their routine. The homepage offers six departments alongside a way to shop by brand. A regular can go straight to Lalisse while a newcomer can start in Skin Care & Beauty.",
+    application: "For the Sydney retailer, the design work continued past the catalogue. A product card needs enough detail to distinguish two similar formulas on a phone. A product page has room for the carton, the ingredient list and the directions. At checkout the question changes again. The shopper already knows which serum they want. Now they need to know what it will cost to get it home.",
+    workflowHeading: "Following one bottle through Beautyline",
     workflow: [
       {
-        title: "Look under L",
-        copy: "Open Brands and find Lalisse in the L–R group. A returning customer can browse that maker’s range even if they have forgotten the serum’s full name."
+        title: "Find the small difference on the shelf",
+        copy: "Choose Lalisse from the homepage’s brand carousel. In the collection, No.1 and No.2 each have a photograph, a price and a product name that includes the number and size. With the old bottle in hand, you can choose No.1 right there. Opening each result just to find its number would be a lot to ask on a small screen."
       },
       {
-        title: "Start with face care",
-        copy: "From Skincare & Beauty, Face Care groups serum alongside cleanser, moisturiser and face oil. That vocabulary gives a first-time shopper a manageable starting point inside a store that also sells honey and household goods."
+        title: "Turn the bottle around",
+        copy: "On the No.1 page, the photograph shows the bottle beside its carton. The online equivalent of turning that carton over is opening the longer description. The ingredient list includes apricot seed extract and powdered pearl extract, followed by the maker’s directions. Someone comparing formulas can read the label in their own time, then return to the quantity control on the same page."
       },
       {
-        title: "Check the item before adding it",
-        copy: "On the Lalisse Anti-Spot Skin Serum No.1 page, the photo shows the packaging beside the bottle. The title includes the 10 ml size. Quantity and Add to cart sit in the same purchase area, so a shopper can check both the item and the count."
+        title: "Check what one bottle means in the basket",
+        copy: "We followed a single No.1 through the store. The basket carried its full name, its 10 ml size and a quantity of one. In the Pakistan storefront, the item subtotal was PKR 4,500 on our visit. The product page had already flagged that shipping would be calculated at checkout, so there was still one figure to find."
+      },
+      {
+        title: "Open the summary before paying",
+        copy: "At checkout, expanding the order summary brought the same serum back into view. International Standard delivery with a signature added PKR 6,100 to this basket, bringing the quoted total to PKR 10,600. For this destination, sending the parcel cost more than the serum itself. Seeing both amounts gave the shopper a reason to pause while the decision was still theirs."
       }
     ],
-    technologyHeading: "One Shopify product behind both routes",
-    technology: "Shopify collections group the catalogue for browsing. The brand directory and category menus point into those collections, and the product template displays the image, description, price and cart controls. A product reached through either route has the same purchase details.",
+    technologyHeading: "How we built the Shopify storefront",
+    technology: "We used Shopify collections to organise the range and a custom Beautyline theme to present it. The Liquid product template brings the selected item’s title, images and purchase form onto the page. CSS sets the layout, and Shopify’s image CDN supplies different image sizes for different screens. JavaScript sends the selected variant and quantity to Shopify’s Ajax Cart API. Shopify Checkout then uses that basket to show the order summary and delivery options for the destination.",
     industry: {
-      heading: "Where it helps a multibrand shop",
-      copy: "Regulars can replenish by label. New shoppers can browse by use. For the person maintaining a large catalogue, the benefit is equally practical. A change in size, imagery or description belongs on one product record, and both journeys pick up the change."
+      heading: "Why the details matter at a beauty counter",
+      copy: "A shopper replenishing a favourite needs the number on the bottle. A shopper comparing an unfamiliar formula needs its ingredients. A shopper overseas may make the final decision on postage alone. Putting each detail where the question comes up lets all three people use the same catalogue. It also lets the retailer maintain one product record wherever that bottle appears."
     },
-    takeaway: "The brand name and the product category lead back to the same bottle."
+    takeaway: "At checkout you can still see exactly which bottle you picked, and what it costs to bring it home.",
+    source: {
+      href: "https://beautyline.com.au/products/lalisse-anti-spot-skin-serum-no-1-10ml",
+      label: "Explore the 10 ml serum on Beautyline"
+    }
   },
   "tesla-cybertruck": {
     headline: "Cybertruck 3D and the question a light bar cannot answer",
