@@ -246,7 +246,7 @@ export const caseStudyDetails: Partial<Record<string, CaseStudyDetail>> = {
     headline: "Cybertruck 3D and the question a light bar cannot answer",
     opening: "A strip of light appears before the truck does. As the visitor scrolls, the angle changes and the shape of the Cybertruck emerges. The reveal earns a closer look. A visitor picturing a load of equipment in the bed, though, still needs to see the opening, the space and the specifications.",
     direction: "The showcase uses motion while the shape of the vehicle is the subject. A different kind of scene takes over when the question becomes practical. One image shows the rear open and a ramp lowered onto rock. It says more about loading the bed than another turn of the camera could.",
-    application: "The published Framer concept, credited on the site to PRODIGI-Studios, lets a visitor follow the full sequence or jump to Capability, Powershare, Specs and The Vault. The same page serves both the person exploring the design and the person looking up a particular feature.",
+    application: "The published Framer concept lets a visitor follow the full sequence or jump to Capability, Powershare, Specs and The Vault. The same page serves both the person exploring the design and the person looking up a particular feature.",
     workflowHeading: "Follow the bodywork, then look inside",
     workflow: [
       {
