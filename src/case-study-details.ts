@@ -155,64 +155,68 @@ export const caseStudyDetails: Partial<Record<string, CaseStudyDetail>> = {
     takeaway: "Ten minutes is enough information to choose the next activity."
   },
   "gap": {
-    headline: "Gap.com and the green knit that brought a shopper in",
-    opening: "A green knit outfit fills the Gap homepage. One photograph shows how the pieces hang together. In the next, you are close enough to see the texture. That pair of pictures has to earn a tap from someone who spotted the look in a campaign. Meanwhile, someone who opened the very same page for children’s clothes needs to find their department.",
-    direction: "We gave both shoppers room in the first screen. The campaign photography answers questions about the clothes. A separate row of department names lets a customer with a list get straight to work. NasyrTech designed and developed the storefront, and produced social posts, paid advertising and a film for Gap.",
-    application: "The film, The Future of Commerce, takes the shopping story beyond the site. Its protagonist, Mary, chooses Banana Republic items on her phone and asks to try them in store. The film imagines what an associate would need to know before Mary reaches the fitting room.",
-    workflowHeading: "An outfit, a department and a fitting room",
+    headline: "Gap, from a summer reel to a fitting room",
+    opening: "Mary asks her phone for shoes, jewellery and a purse to go with a dinner-party outfit. A few minutes later she is in a Banana Republic fitting room, asking for another colour. She never has to describe the outfit twice. NasyrTech’s film for Gap Inc., The Future of Commerce, follows the work it would take to make that feel ordinary.",
+    direction: "We told the story from both sides of the fitting-room door. Mary knows what she wants to wear. Cindy, the store associate, needs to know which pieces to find and when to have them ready. Giving Cindy her own scenes lets the audience see what happens between a shopper tapping her screen and someone greeting her by name.",
+    application: "For Gap, NasyrTech designed and developed Gap.com, created the social posts and paid campaign creative, and ran paid media advertising. A post has to make the outfit legible in a moving feed. The storefront has room to show the fabric, the fit and where to shop the collection. In The Future of Commerce, we took a longer view and used a Banana Republic shopping trip to imagine what happens after someone follows a look into a store.",
+    workflowHeading: "What happens to the outfit Mary saves",
     workflow: [
       {
-        title: "Follow the photograph",
-        copy: "The wide shot gives the pieces a silhouette. The close crop shows the knit in enough detail to decide whether to explore the collection. Side by side, they answer two questions that a single product image leaves open."
+        title: "A summer reel gives Mary something to try",
+        copy: "Mary follows a look from a reel to a Banana Republic page with influencer and customer imagery. The pastel trousers and floral top are there, with her size already selected. She checks a summary of reviews from people with a similar build. Only then does she ask the voice assistant for accessories. By the time she asks to try everything in store, we know what is in her bag and why."
       },
       {
-        title: "Take the shorter route",
-        copy: "Baby & Toddler and Accessories are visible above that same feature. A shopper who remembers the name of an item can use search. On a keyboard, skip links take the visitor straight to the navigation, the bag or the main content."
+        title: "Cindy has a rail to fill before Mary arrives",
+        copy: "The film cuts to Cindy on the shop floor. A notification gives her Mary’s try-on time. An RFID store map helps her locate the clothes, and Mary’s fit preferences help her choose a few more pieces for the fitting room. We move between an illustrated clothing rail, Cindy’s phone and a close view of the map. The viewer can see what the radio tag does for Cindy as she gathers the order."
       },
       {
-        title: "Hand Mary’s choices to Cindy",
-        copy: "In the film, Cindy receives Mary’s try-on request and gathers the selected items. Mary can request another colour from the fitting room. This is the film’s retail vision. The storefront gallery shows the separate shopping interface that went live."
+        title: "The fitting-room tablet earns its place",
+        copy: "Cindy meets Mary with the clothes ready. Inside, the tablet recognises Mary’s $33 in rewards. When she wants another colour, she can request it from the room. Her final choices update the bag at checkout. Later, Mary posts a photo review of her own. The woman who needed someone else’s opinion on fit now has something to offer the next shopper."
+      },
+      {
+        title: "Give the campaign a destination on Gap.com",
+        copy: "On the storefront pictured below, the green knit is knotted over the model’s shoulders in one crop and carried over his arm in the other. The first shows the ribbing up close. The second shows how the layers look worn together. That pairing gives the campaign room to tell a clothing story. Search, the bag and the department links stay above it, within reach of the customer who came looking for jeans."
       }
     ],
-    technologyHeading: "How the storefront handles a changing campaign",
-    technology: "Next.js and React structure the storefront into components. Tailwind CSS adapts the header, department links and campaign imagery to different screen widths. Akamai delivers assets, Optimizely supports experiments with the experience, and New Relic lets the team watch page performance as image-heavy features change.",
+    technologyHeading: "How we built the storefront and animated the shopping trip",
+    technology: "We built Gap.com’s storefront with Next.js and React, using Tailwind CSS for responsive layouts. Akamai helps deliver the photography. Optimizely supports testing variations, and New Relic supports performance monitoring. The film needed a different kind of precision. We paired illustrated characters with enlarged phone and tablet screens, timed the taps to the narration and cut to the other person when a decision changed hands. That cut explains what connects the two screens.",
     industry: {
-      heading: "What a fashion merchandiser can take from it",
-      copy: "A campaign can introduce an outfit in a social feed and let the customer recognise it again on arrival. The department links are just as consequential. When the featured collection changes next week, the parent looking for baby clothes still knows where to go."
+      heading: "Where the story helps a retail team",
+      copy: "A merchandiser, a store manager and an e-commerce designer can all watch the same fitting-room scene and ask different questions. Is the outfit recognisable from the campaign? Can the associate actually locate the right size? Does the bag reflect what the customer kept? Following one outfit makes those questions specific enough for the teams to answer together."
     },
-    takeaway: "An outfit can lead a campaign while the department menu serves the shopper who came with a list."
+    takeaway: "By the time Mary opens the fitting-room door, Cindy already knows which outfit she came for."
   },
   "microsoft-onenote": {
-    headline: "OneNote and the bicycle that outgrew a sticky note",
-    opening: "A reminder will fit on a sticky note. A bicycle build soon needs more room. There are parts to tick off, measurements to keep beside the drawing and routes to save for the first ride. The OneNote film lets the project grow until the viewer can see why it needs a notebook.",
-    direction: "The bicycle gives a 60-second product film a reason to move between scales. A close shot makes a check mark or handwritten measurement readable. A wider shot reveals the pages around the sketch. By the time a second device enters the picture, the viewer knows exactly which work they would want to find on it.",
-    application: "For somebody new to OneNote, a blank notebook can feel like a decision about filing before they have written a word. The film offers an easier place to start. Capture one loose thought, make a page when the thought needs space, then group the pages when the project grows.",
-    workflowHeading: "Follow the bike from first thought to reading across devices",
+    headline: "Microsoft OneNote, a bicycle build across two screens",
+    opening: "There is a small pink “700 × 23” beside a bicycle wheel. On the same page, someone has ticked off the tyre, left the pedal unchecked and drawn an arrow to the saddle. When the wheel turns up on a phone later in the film, those marks are still beside it. That moment does most of the explaining in our one-minute film for Microsoft OneNote.",
+    direction: "We wanted a first-time user to know what to do with an empty page. A bicycle in pieces gave us a subject that needed a checklist, a picture and handwritten measurements all at once. The viewer has a reason to look closely at the page before we pull back to show where it belongs.",
+    application: "The film starts one step earlier, with the sort of thought you might lose before you open a notebook. A shopping reminder calls for guanciale and Pecorino Romano. Beside it sits an idea for a carbonara birthday dinner. When both notes turn yellow, you can spot the connection across the screen. Much later, a birthday-dinner page brings that small idea back.",
+    workflowHeading: "Inside Amanda’s notebook",
     workflow: [
       {
-        title: "Catch the thought while it is small",
-        copy: "A cluster of sticky notes introduces quick capture. As the notes take on different colours, grouping them becomes a visible action. The idea can stay small until the person writing it has something more to add."
+        title: "Let a scrap of paper behave like paper",
+        copy: "Letters and coloured shapes drift into view and gather into the purple OneNote mark. A sticky note tips towards us, its corner lifting clear of its shadow. Two smaller notes change colour together while a quotation stays purple. We give the colour change a beat of its own so the audience can see what grouping did."
       },
       {
-        title: "Give the build list room to grow",
-        copy: "The camera comes close enough to read the component checklist beside a bicycle drawing. Handwritten dimensions sit beside the parts they describe. Someone planning the build can keep the visual reference and the shopping list on the same page."
+        title: "Stay close enough to read the build list",
+        copy: "The view settles over the bike in pieces. A purple pointer checks parts off the Build List. Pink ink marks the tyre size, and an orange line points from the frame to a handwritten note. Someone standing in a bike shop could use that one page to check which part they still need and which size to ask for."
       },
       {
-        title: "Give related pages a place",
-        copy: "Pulling back reveals pages for the build list, training plan and cycling routes. A notebook now answers a different question from the sticky note. A rider returning next week has somewhere to look for each part of the project."
+        title: "Pull back until the filing system makes sense",
+        copy: "Build List becomes one entry beside Training Plan and Best Biking Routes. A little farther out, Biking sits alongside Recipes and Goals in Amanda’s Notebook. Opening Inspiration reveals Quotes and Podcasts. The order of those shots matters. The audience has already used a page before it has to learn the difference between a page, a section and a notebook."
       },
       {
-        title: "Recognise the same project on another device",
-        copy: "The bicycle sketch reappears across screens near the end. Repeating that familiar drawing lets the audience recognise the project before the narration finishes explaining access across devices."
+        title: "Put the same wheel on the phone",
+        copy: "A tall phone screen slides alongside the wider page. The bike is cropped to fit, but the pink tyre size is plainly visible on both. After that reveal, the film turns to a product launch, a birthday dinner and a family photoshoot. Those last projects give viewers a chance to picture what they would put in their own notebook."
       }
     ],
-    technologyHeading: "When to use the 3D camera and when to hold on the UI",
-    technology: "The production combines 3D objects, lighting and camera movement with 2D interface animation and compositing. Notebook navigation and digital ink need to hold steady long enough to read. The spatial shots handle the bigger transitions between a note, a notebook and a group of devices. The player also carries English captions.",
+    technologyHeading: "How we combined 2D interface animation and 3D motion",
+    technology: "We used light, shadow and shallow focus to give the floating letters, curled paper and purple blocks depth. For the software demonstration, the animation follows the pointer, the check marks and the strokes of digital ink. We hold the camera close while there is something to read. The wider 3D composition returns when two devices need to share the frame. The narration introduces cross-device access just as the marked wheel comes back into view.",
     industry: {
-      heading: "Where it helps product educators and new OneNote users",
-      copy: "An educator can use the bicycle example to show what belongs on one page and when it is worth opening another. A software team teaching a similar product can choose one object that keeps reappearing, as this film does with the bicycle. The viewer can then follow what happened to their work through each change of screen."
+      heading: "What a trainer can do with this minute of film",
+      copy: "A trainer introducing OneNote can pause on the bike and ask a new user where they would write the tyre size. Then they can ask where next weekend’s route belongs. One answer needs an arrow on a picture. The other needs its own page. It gives someone learning the software a practical way to decide how much organisation their work calls for."
     },
-    takeaway: "The bicycle drawing gives the viewer a thread to follow across pages and devices."
+    takeaway: "The pink mark beside the wheel is how you know the work came with you."
   },
   "beautyline": {
     headline: "Beautyline and the serum with two ways to find it",
