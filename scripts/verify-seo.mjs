@@ -38,7 +38,7 @@ console.log("SEO output verified: one H1/canonical, 7 readable service sections,
 
 const routes = JSON.parse(await readFile("dist/client/route-manifest.json", "utf8"));
 const marketRoutes = routes.filter(route => route.kind === 'market');
-assert.equal(routes.length - marketRoutes.length, 141, "Expected published non-market pages after the Labs and portfolio update.");
+assert.equal(routes.length - marketRoutes.length, 142, "Expected published non-market pages after the Labs and portfolio update.");
 assert.equal(marketRoutes.length, 41);
 for (const slug of ['toronto', 'vancouver', 'new-york', 'sheridan', 'san-francisco', 'los-angeles', 'austin', 'washington-dc', 'chicago', 'boston', 'seattle', 'dallas', 'houston', 'denver', 'miami', 'dubai', 'london', 'sydney']) {
   assert(marketRoutes.some(route => route.path === `/service-areas/${slug}/`), `Missing city guide: ${slug}`);
@@ -227,7 +227,7 @@ for (const route of routes) {
       checkedLinks++;
       continue;
     }
-    const target = url.pathname.startsWith(matchdayDemoPath) || [emiratesDemoPath, burgerDemoPath].includes(url.pathname)
+    const target = url.pathname.startsWith(matchdayDemoPath) || [emiratesDemoPath, burgerDemoPath, bookieDemoPath].includes(url.pathname)
       ? await readDocument(`dist/client${url.pathname}index.html`)
       : pageHtml.get(url.pathname);
     assert(target, `${route.path}: missing destination ${url.pathname}`);
@@ -240,7 +240,9 @@ const serviceSitemap = await readFile("dist/client/service-areas-sitemap.xml", "
 assert.deepEqual([...serviceSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname).sort(),
   ['/service-areas/', ...marketRoutes.map(route => route.path)].sort());
 const catalogSitemap = await readFile("dist/client/services-sitemap.xml", "utf8");
-assert(![sitemap,serviceSitemap,catalogSitemap].some(xml=>xml.includes(matchdayDemoPath)), 'The demo remains outside public sitemaps.');
+for (const path of [matchdayDemoPath, emiratesDemoPath, burgerDemoPath, bookieDemoPath]) {
+  assert(![sitemap, serviceSitemap, catalogSitemap].some(xml => xml.includes(path)), `${path} remains outside public sitemaps.`);
+}
 for (const document of [sitemap, serviceSitemap, catalogSitemap]) {
   for (const match of document.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const url = new URL(match[1]);
@@ -260,7 +262,8 @@ assert((await readFile("dist/client/404.html", "utf8")).includes('content="noind
 console.log(`Routes verified: ${routes.length} unique documents, ${checkedLinks} internal links, sitemap and 404.`);
 
 assert.equal(routes.filter(route=>route.kind==='specialty').length,12);
-assert.equal(routes.filter(route=>route.kind==='case').length,23);
+assert.equal(routes.filter(route=>route.kind==='case').length,24);
+assert(sitemap.includes(`<loc>${base}${bookieCasePath}</loc><lastmod>2026-12-04</lastmod>`), 'BookieWookie’s case must carry its publication date.');
 for(const slug of ['relay','lumen','vora','play-shift','signal','kinetic','animation-straightsource']) {
   assert(!pageHtml.has(`/case-studies/${slug}/`));
   for(const [path, html] of pageHtml) assert(!html.includes(`/case-studies/${slug}/`) && !html.includes(`/images/generated/${slug}-`), `${path} links retired work`);
