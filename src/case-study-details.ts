@@ -220,8 +220,8 @@ export const caseStudyDetails: Partial<Record<string, CaseStudyDetail>> = {
   },
   "beautyline": {
     headline: "Beautyline, from the number on the bottle to checkout",
-    opening: "There are two Lalisse Anti-Spot serums on Beautyline’s shelf. Both bottles hold 10 ml. If you are standing at the bathroom sink with an almost-empty No.1, searching for “Lalisse serum” only gets you halfway. You still have to recognise the right bottle, check what is in it and decide whether it is worth having one sent from Sydney.",
-    direction: "We built Beautyline’s storefront around what a shopper can bring to that first visit. Someone replacing a bottle might remember the maker. Someone trying a serum for the first time may know only where it fits in their routine. The homepage offers six departments alongside a way to shop by brand. A regular can go straight to Lalisse while a newcomer can start in Skin Care & Beauty.",
+    opening: "There are two Lalisse Anti-Spot serums on Beautyline’s shelf. Both bottles hold 10 ml. If you are standing at the bathroom sink in Melbourne with an almost-empty No.1, searching for “Lalisse serum” only gets you halfway. You still have to recognise the right bottle, check what is in it and decide whether it is worth having one sent from Sydney.",
+    direction: "NasyrTech’s U.S.-based team built Beautyline’s Australian storefront around what a shopper remembers when they come back for a refill. Someone replacing a bottle might remember the maker. Someone trying a serum for the first time may know only where it fits in their routine. The homepage offers six departments alongside a way to shop by brand. A regular can go straight to Lalisse while a newcomer can start in Skin Care & Beauty.",
     application: "For the Sydney retailer, the design work continued past the catalogue. A product card needs enough detail to distinguish two similar formulas on a phone. A product page has room for the carton, the ingredient list and the directions. At checkout the question changes again. The shopper already knows which serum they want. Now they need to know what it will cost to get it home.",
     workflowHeading: "Following one bottle through Beautyline",
     workflow: [
@@ -235,18 +235,18 @@ export const caseStudyDetails: Partial<Record<string, CaseStudyDetail>> = {
       },
       {
         title: "Check what one bottle means in the basket",
-        copy: "We followed a single No.1 through the store. The basket carried its full name, its 10 ml size and a quantity of one. In the Pakistan storefront, the item subtotal was PKR 4,500 on our visit. The product page had already flagged that shipping would be calculated at checkout, so there was still one figure to find."
+        copy: "The Australian store listed the No.1 at AUD 23.99 for 10 ml when we checked. In the basket, the full name, bottle size and quantity stay together. You can glance from the label on the old bottle to the item you are about to order and catch a mix-up before paying."
       },
       {
         title: "Open the summary before paying",
-        copy: "At checkout, expanding the order summary brought the same serum back into view. International Standard delivery with a signature added PKR 6,100 to this basket, bringing the quoted total to PKR 10,600. For this destination, sending the parcel cost more than the serum itself. Seeing both amounts gave the shopper a reason to pause while the decision was still theirs."
+        copy: "Expand the order summary and the No.1 is there again, with postage on its own line. For a refill heading from Sydney to Melbourne, Beautyline’s delivery guide estimates three to five business days with standard shipping or one to three with express. The shopper can weigh the delivery charge against how much serum is left in the bottle."
       }
     ],
     technologyHeading: "How we built the Shopify storefront",
     technology: "We used Shopify collections to organise the range and a custom Beautyline theme to present it. The Liquid product template brings the selected item’s title, images and purchase form onto the page. CSS sets the layout, and Shopify’s image CDN supplies different image sizes for different screens. JavaScript sends the selected variant and quantity to Shopify’s Ajax Cart API. Shopify Checkout then uses that basket to show the order summary and delivery options for the destination.",
     industry: {
       heading: "Why the details matter at a beauty counter",
-      copy: "A shopper replenishing a favourite needs the number on the bottle. A shopper comparing an unfamiliar formula needs its ingredients. A shopper overseas may make the final decision on postage alone. Putting each detail where the question comes up lets all three people use the same catalogue. It also lets the retailer maintain one product record wherever that bottle appears."
+      copy: "A shopper replenishing a favourite needs the number on the bottle. A shopper comparing an unfamiliar formula needs its ingredients. A shopper in Melbourne who is down to the last few drops may care most about when the parcel will arrive. Putting each detail where the question comes up lets all three people use the same catalogue. It also lets the retailer maintain one product record wherever that bottle appears."
     },
     takeaway: "At checkout you can still see exactly which bottle you picked, and what it costs to bring it home.",
     source: {
