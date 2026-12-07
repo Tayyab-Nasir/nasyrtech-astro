@@ -14,6 +14,34 @@ type CaseStudyDetail = {
 };
 
 export const caseStudyDetails: Partial<Record<string, CaseStudyDetail>> = {
+  wildkard: {
+    headline: 'WildKard, a Shopify storefront for weekly streetwear drops',
+    opening: 'You arrive on eight letters filled with streetwear photography. Scroll and those letters give way to the first pieces in the drop. WildKard explores how a storefront can open like a campaign and still let someone find the right hoodie, pick a size and see what’s in the bag.',
+    direction: 'We used clothing photography and bold colour to give each piece a distinct frame. The opening sets the mood. As soon as the clothes come into view, the shopper can open a piece or go straight to the catalog.',
+    application: 'The live demo ties three ways of shopping to the same catalog. Browse the opening carousel, tap an outfit in the lookbook or filter the collection by product type. Each route leads to the same size and colour choices.',
+    workflowHeading: 'Follow a piece from the drop to the bag',
+    workflow: [
+      {
+        title: 'Meet the drop as you scroll',
+        copy: 'The wordmark opens into a row of product cards. Continue to the cobalt Everyday Hoodie, then use the thumbnail strip to switch to another piece.',
+      },
+      {
+        title: 'Pick a piece from a look',
+        copy: 'Tap the hotspot in the laundromat photograph to find the Heavy Crewneck in Chalk. The lookbook brings the outfit and the product choice together in one step.',
+      },
+      {
+        title: 'Review the selected variant',
+        copy: 'Choose Cobalt and size L for the Everyday Hoodie, then add it to the bag. The bag shows the selected variant and lets you change the quantity before opening the order summary.',
+      },
+    ],
+    technologyHeading: 'From browser demo to Shopify theme',
+    technology: 'GSAP and Lenis connect the opening and gallery to scroll. The interactive demo runs on Netlify. The Shopify Liquid theme includes dedicated product and collection pages, editable review sections and a bag that hands off to Shopify Checkout on a configured store.',
+    industry: {
+      heading: 'Designed for recurring drops',
+      copy: 'A new drop needs an editorial image, but shoppers also need to compare colours and sizes quickly. Keeping the story, gallery and filters connected to one catalog gives the brand room to change the campaign without rebuilding the shopping flow.',
+    },
+    takeaway: 'Let the campaign introduce the clothes. Keep the path to the bag clear.',
+  },
   "bookiewookie": {
     headline: "BookieWookie, from manuscript to a readable edition",
     opening: "Tess finds a paper moth in the first chapter of The Lantern Library. Change it to a beetle. Now open the book you would send to an editor. Which creature is on the page? That small test gets to the heart of BookieWookie. A writer can fix a sentence in seconds. The hard part is knowing which version the next reader will see.",

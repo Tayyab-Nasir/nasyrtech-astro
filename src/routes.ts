@@ -45,6 +45,7 @@ const offeringSearchDescriptions = new Map([
 ]);
 
 const caseSearchDescriptions = new Map([
+  ['wildkard', 'Explore WildKard, a Shopify streetwear storefront concept with a scroll-led opening, shoppable lookbook, product variants and a live checkout preview.'],
   ['cobra-kai', 'Step into the dojo in The Strike Back. See how the Cobra Kai season-three campaign connects a Unity WebGL fighting game, a trailer and its arcade identity.'],
   ['tesla-cybertruck', 'Explore the Framer Cybertruck showcase. Follow the 3D light-bar reveal into the cargo bed, power features and specifications, with screenshots and film.'],
   ['animation-cashopera', 'How a 61-second CashOpera film explains an airport cash exchange. Follow two travellers from a currency offer in the app to the handover of their notes.'],

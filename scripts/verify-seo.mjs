@@ -38,7 +38,7 @@ console.log("SEO output verified: one H1/canonical, 7 readable service sections,
 
 const routes = JSON.parse(await readFile("dist/client/route-manifest.json", "utf8"));
 const marketRoutes = routes.filter(route => route.kind === 'market');
-assert.equal(routes.length - marketRoutes.length, 142, "Expected published non-market pages after the Labs and portfolio update.");
+assert.equal(routes.length - marketRoutes.length, 143, "Expected published non-market pages including WildKard.");
 assert.equal(marketRoutes.length, 41);
 for (const slug of ['toronto', 'vancouver', 'new-york', 'sheridan', 'san-francisco', 'los-angeles', 'austin', 'washington-dc', 'chicago', 'boston', 'seattle', 'dallas', 'houston', 'denver', 'miami', 'dubai', 'london', 'sydney']) {
   assert(marketRoutes.some(route => route.path === `/service-areas/${slug}/`), `Missing city guide: ${slug}`);
@@ -103,6 +103,11 @@ const burgerDemoPath = '/labs/burger-lab/';
 const burgerCasePath = '/case-studies/burger-lab/';
 const bookieDemoPath = '/labs/bookiewookie/';
 const bookieCasePath = '/case-studies/bookiewookie/';
+const wildkardCasePath = '/case-studies/wildkard/';
+const wildkardDemoUrl = 'https://wildkard.netlify.app/';
+assert(pageHtml.get('/portfolio/').includes(`href="${wildkardDemoUrl}"`), 'The portfolio must link to the WildKard demo.');
+assert(pageHtml.get('/case-studies/').includes(`href="${wildkardCasePath}"`), 'The case study index must include WildKard.');
+assert(pageHtml.get(wildkardCasePath)?.includes(`href="${wildkardDemoUrl}"`), 'The WildKard case study must link to its demo.');
 for (const path of [burgerDemoPath, matchdayDemoPath, emiratesDemoPath, bookieDemoPath]) {
   assert(pageHtml.get('/labs/')?.includes(`href="${path}"`), `Labs must link to ${path}.`);
 }
@@ -262,7 +267,8 @@ assert((await readFile("dist/client/404.html", "utf8")).includes('content="noind
 console.log(`Routes verified: ${routes.length} unique documents, ${checkedLinks} internal links, sitemap and 404.`);
 
 assert.equal(routes.filter(route=>route.kind==='specialty').length,12);
-assert.equal(routes.filter(route=>route.kind==='case').length,24);
+assert.equal(routes.filter(route=>route.kind==='case').length,25);
+assert(sitemap.includes(`<loc>${base}${wildkardCasePath}</loc><lastmod>2026-12-07</lastmod>`), 'The WildKard case must carry its publication date.');
 assert(sitemap.includes(`<loc>${base}${bookieCasePath}</loc><lastmod>2026-12-04</lastmod>`), 'BookieWookie’s case must carry its publication date.');
 for(const slug of ['relay','lumen','vora','play-shift','signal','kinetic','animation-straightsource']) {
   assert(!pageHtml.has(`/case-studies/${slug}/`));

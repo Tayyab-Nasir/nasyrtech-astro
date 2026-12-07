@@ -3,6 +3,7 @@ import { matchdayProject } from './matchday-content';
 import { emiratesProject } from './emirates-project';
 import { burgerLabProject } from './burger-lab';
 import { bookieWookieProject } from './bookiewookie-project';
+import { wildkardProject } from './wildkard-project';
 type ExpansionProject = Omit<CompletedProject,'status'> & {status:'completed'|'concept'};
 const websiteMedia=(name:string)=>({walkthrough:`/videos/${name}-homepage-walkthrough.mp4`,fullImage:`/images/projects/${name}-full-homepage.webp`,captured:'10 October 2026'});
 
@@ -56,4 +57,4 @@ export const animationProjects: ExpansionProject[]=selectedFilms.map(([embedVide
  body:[`${name} is a NasyrTech client animation project. Visual storytelling, composition and timing bring the message into a ${type.toLowerCase().replace('2d','2D').replace('3d','3D')} format.`, type.startsWith('3D')?'Depth, staging and camera perspective give the visual explanation a tangible setting. The sequence directs attention from one idea to the next while keeping the central message in focus.':type.startsWith('Whiteboard')?'The drawing-led sequence introduces the message piece by piece. A clear hierarchy and deliberate pacing keep the explanation approachable as the story develops.':type.startsWith('Motion')?'Graphic elements and typography carry the explanation. Transitions connect the ideas, while composition and timing help the viewer follow the changing information.':'Illustration and animation give the message a visual rhythm. Each scene introduces a focused idea, with movement and transitions connecting it to the next part of the story.', 'Creative direction, visual storytelling and animation for the client’s message. The project artwork shows the finished visual language.'],
  challenge:'Turn the message into a sequence viewers can follow, with a clear visual hierarchy and a consistent pace.',application:`The ${type.toLowerCase().replace('2d','2D').replace('3d','3D')} connects the visual language and story through illustration, transitions and deliberate timing. Each scene keeps the central message in focus.`,takeaway:'A story you can see in motion.',
 }));
-export const expansionProjects=[...automationConcepts,...animationProjects,bookieWookieProject,matchdayProject,emiratesProject,burgerLabProject];
+export const expansionProjects=[...automationConcepts,...animationProjects,bookieWookieProject,matchdayProject,emiratesProject,burgerLabProject,wildkardProject];

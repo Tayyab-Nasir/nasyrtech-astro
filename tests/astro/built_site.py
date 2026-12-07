@@ -20,6 +20,7 @@ LAB_EDITORIAL_PATHS = {
     '/case-studies/gap/', '/case-studies/microsoft-onenote/', '/case-studies/beautyline/',
     '/case-studies/matchday-pass/',
     '/case-studies/emirates-seat-experience/',
+    '/case-studies/wildkard/',
     '/resources/football-ticketing-website-design/',
     '/resources/3d-airline-seat-map/',
     '/resources/dubai-mobile-app-scoping/',
