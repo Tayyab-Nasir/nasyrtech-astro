@@ -38,13 +38,30 @@ console.log("SEO output verified: one H1/canonical, 7 readable service sections,
 
 const routes = JSON.parse(await readFile("dist/client/route-manifest.json", "utf8"));
 const marketRoutes = routes.filter(route => route.kind === 'market');
-assert.equal(routes.length - marketRoutes.length, 143, "Expected published non-market pages including WildKard.");
+assert.equal(routes.length - marketRoutes.length, 147, "Expected published non-market pages including the automation quote guide.");
 assert.equal(marketRoutes.length, 41);
 for (const slug of ['toronto', 'vancouver', 'new-york', 'sheridan', 'san-francisco', 'los-angeles', 'austin', 'washington-dc', 'chicago', 'boston', 'seattle', 'dallas', 'houston', 'denver', 'miami', 'dubai', 'london', 'sydney']) {
   assert(marketRoutes.some(route => route.path === `/service-areas/${slug}/`), `Missing city guide: ${slug}`);
 }
 const torontoPath = '/services/explainer-videos-toronto/';
 const pageHtml = new Map(await Promise.all(routes.map(async route => [route.path, await readDocument(`dist/client${route.path}index.html`)])));
+const quotePath = '/resources/workflow-automation-quote-checklist/';
+const quoteGuide = pageHtml.get(quotePath);
+assert(quoteGuide?.includes('Workflow Automation Quotes: A Toronto Buyer’s Checklist') && quoteGuide.includes('"@type":"Article"'), 'Automation quote guide has its headline and article metadata');
+assert(pageHtml.get('/resources/')?.includes(`href="${quotePath}"`) && pageHtml.get('/resources/choose-first-workflow-automation/')?.includes(`href="${quotePath}"`), 'Automation quote guide is linked from the directory and related guide');
+assert(quoteGuide.includes('/downloads/automation-quote-comparison.csv') && quoteGuide.includes('/images/resources/automation-quote-review-flow.svg'), 'Automation quote guide exposes the worksheet and routing diagram');
+for (const asset of ['downloads/automation-quote-comparison.csv', 'images/resources/automation-quote-review-flow.svg', 'images/resources/automation-quote-comparison.webp']) await access(`dist/client/${asset}`);
+for (const [path, image] of [
+  ['/resources/2d-vs-3d-explainer-videos/', '/images/resources/2d-vs-3d-explainer.webp'],
+  ['/resources/ai-workflow-testing/', '/images/resources/ai-workflow-testing.webp'],
+  ['/resources/dubai-restaurant-launch-marketing/', '/images/resources/dubai-restaurant-launch.webp'],
+]) {
+  assert(pageHtml.get(path)?.includes(image), `${path}: article image`);
+  assert(pageHtml.get('/resources/')?.includes(`href="${path}"`), `${path}: resource directory link`);
+  await access(`dist/client${image}`);
+}
+assert(pageHtml.get('/resources/ai-workflow-testing/')?.includes('/downloads/ai-workflow-acceptance-checklist.csv'), 'Workflow guide links to its checklist');
+await access('dist/client/downloads/ai-workflow-acceptance-checklist.csv');
 const airlineGuidePath = '/resources/3d-airline-seat-map/';
 const airlineGuide = pageHtml.get(airlineGuidePath);
 assert(airlineGuide.includes('/labs/emirates-seat-experience/'), 'Airline guide links to the live demo');
@@ -227,7 +244,7 @@ for (const route of routes) {
   for (const match of document.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
     const url = new URL(match[1].replaceAll("&amp;", "&"), base + route.path);
     if (url.origin !== base) continue;
-    if (/\.(mp4|vtt|webp|png|pdf|txt|csv|xlsx)$/.test(url.pathname)) {
+    if (/\.(mp4|vtt|webp|png|svg|pdf|txt|csv|xlsx)$/.test(url.pathname)) {
       await access(`dist/client${url.pathname}`);
       checkedLinks++;
       continue;
@@ -461,10 +478,10 @@ assert.deepEqual(marketItems.map(entry => new URL(entry.item.url).pathname).sort
 const directoryBody = serviceAreaPage.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
 const cityDescriptions = new Set();
 const cityTitlePilot = new Map([
-  ['toronto', 'Toronto Web Design & Digital Services | NasyrTech'],
-  ['dubai', 'Dubai Trade Show Websites & Automation | NasyrTech'],
+  ['toronto', 'Toronto Web Design & AI Automation | NasyrTech'],
+  ['dubai', 'Dubai Web Design & AI Automation | NasyrTech'],
   ['abu-dhabi', 'Abu Dhabi Web Design for Visitor Experiences | NasyrTech'],
-  ['new-york', 'New York City Web Design & Digital Services | NasyrTech'],
+  ['new-york', 'NYC Web Design & AI Automation | NasyrTech'],
   ['dallas', 'Dallas Showroom Web Design & Product Animation | NasyrTech'],
 ]);
 const { module: { plansFor, priceSummary } } = await runnerImport('/src/pricing-data.ts');

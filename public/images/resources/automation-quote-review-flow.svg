@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760" role="img" aria-labelledby="title desc">
+<title id="title">An enquiry workflow with a visible review path</title>
+<desc id="desc">An enquiry is validated and checked for duplicates. A new complete enquiry goes to an assigned owner. Missing information, duplicates and unavailable services enter a review queue. A person reviews any reply before it is approved for sending.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#204bff"/></marker><style>text{font-family:Arial,sans-serif;fill:#112345}.label{font-size:19px}.small{font-size:17px}.box{fill:#eef4ff;stroke:#204bff;stroke-width:2}.line{stroke:#204bff;stroke-width:3;fill:none;marker-end:url(#arrow)}</style></defs>
+<rect width="1100" height="760" rx="24" fill="#fff"/>
+<text x="55" y="55" font-size="28" font-weight="700">A route for the enquiry. A person at the decision.</text>
+<rect class="box" x="365" y="90" width="370" height="70" rx="14"/><text class="label" x="550" y="133" text-anchor="middle">Enquiry received</text>
+<path class="line" d="M550 160V195"/>
+<rect class="box" x="365" y="200" width="370" height="80" rx="14"/><text class="label" x="550" y="234" text-anchor="middle">Validate required information</text><text class="small" x="550" y="259" text-anchor="middle">Check for duplicate delivery</text>
+<path class="line" d="M440 280V330H250V370"/><path class="line" d="M660 280V330H850V370"/>
+<text class="small" x="250" y="321" text-anchor="middle">Needs investigation</text><text class="small" x="850" y="321" text-anchor="middle">New and complete</text>
+<rect x="55" y="375" width="390" height="110" rx="14" fill="#f2f7e3" stroke="#64782b" stroke-width="2"/><text class="label" x="250" y="408" text-anchor="middle">Visible review queue</text><text class="small" x="250" y="437" text-anchor="middle">Missing information · possible duplicate</text><text class="small" x="250" y="463" text-anchor="middle">Connection unavailable · named owner</text>
+<rect class="box" x="655" y="375" width="390" height="110" rx="14"/><text class="label" x="850" y="420" text-anchor="middle">Assign the agreed owner</text><text class="small" x="850" y="452" text-anchor="middle">Keep the original enquiry and receipt</text>
+<path class="line" d="M250 485V525H450V555"/><path class="line" d="M850 485V525H650V555"/>
+<rect class="box" x="320" y="560" width="460" height="75" rx="14"/><text class="label" x="550" y="592" text-anchor="middle">A person checks any proposed reply</text><text class="small" x="550" y="617" text-anchor="middle">Resolve uncertainty before approval</text>
+<path class="line" d="M550 635V670"/><rect x="365" y="675" width="370" height="48" rx="12" fill="#112345"/><text x="550" y="705" text-anchor="middle" font-size="19" style="fill:white">Send only after approval</text>
+</svg>

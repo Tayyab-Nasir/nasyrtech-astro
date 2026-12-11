@@ -1,8 +1,34 @@
-# NasyrTech — Astro edition
+# NasyrTech — Astro website source and product studies
 
-The updated Astro site is on `main`. [Open the preview](http://127.0.0.1:4871/), [read the AI source guide](public/llms.txt), or review the [speed and search findings](qa/astro-search/README.md). The [v94 migration review](docs/ASTRO-DELIVERY.md) includes the visual comparisons, test receipts and rollback procedure.
+NasyrTech is a US-based creative and digital agency working across branding, web and e-commerce development, web and mobile apps, animation, marketing and AI automation. This repository contains the Astro website source and interactive product studies. Explore the public site at [nasyrtech.com](https://www.nasyrtech.com/).
 
-This is the independent Astro migration of NasyrTech. Astro builds all 178 canonical pages and the 404 from native route templates. Small browser modules provide the original introduction, scroll and pointer interactions, maps, and studio assistant. The original Worker and D1 schema serve the enquiry and assistant APIs. The live website is not deployed from this checkout.
+[Services](https://www.nasyrtech.com/services/) · [Portfolio](https://www.nasyrtech.com/portfolio/) · [Case studies](https://www.nasyrtech.com/case-studies/) · [Discuss a project](https://www.nasyrtech.com/contact/)
+
+## Explore the interactive demos
+
+| Demo | What you can inspect | Scope |
+| --- | --- | --- |
+| [Burger Lab](https://www.nasyrtech.com/labs/burger-lab/) | A mobile-first menu, custom burger builder, optional 3D view, itemized bag and pickup/delivery checkout. | Independent restaurant-ordering prototype; the public demo uses sample data and simulated orders. |
+| [Matchday Pass](https://www.nasyrtech.com/labs/matchday-pass/) | Stand and seat selection, pitch views, restricted-view information and a demo pass carrying the gate and access note. | Independent ticketing study; no club affiliation, payment or admission credential. |
+| [Cabin Atlas](https://www.nasyrtech.com/labs/emirates-seat-experience/) | A representative A380 cutaway, cabin and seat comparison, seated views and a simulated boarding pass. | Independent design study, not an airline commission; geometry and fees are illustrative and the pass is not valid for travel. |
+
+[![Actual Burger Lab interface screens showing the menu, custom builder and sample delivery checkout](public/images/burger-lab/cover.webp)](https://www.nasyrtech.com/labs/burger-lab/)
+
+Project pages explain NasyrTech’s contribution and distinguish client projects from original studio studies. The demos demonstrate a journey; they do not establish client sales or conversion results.
+
+## Resources for scoping a project
+
+- [Workflow automation quote checklist](https://www.nasyrtech.com/resources/workflow-automation-quote-checklist/): compare integrations, usage fees, review points, acceptance tests and handover with an editable supplier-comparison worksheet.
+- [Game HUD handoff checklist](https://www.nasyrtech.com/resources/game-hud-handoff/): document states, input changes and acceptance checks alongside the interface design.
+- [Animated explainer brief](https://www.nasyrtech.com/resources/animated-explainer-brief/): agree the audience, message, production reviews, versions and usage rights before animation.
+
+For a project discussion, share the user journey, current tools, intended channels and launch constraints through [NasyrTech’s project brief](https://www.nasyrtech.com/contact/). The live service and pricing pages describe the currently offered scope.
+
+## About this source
+
+Astro builds the configured canonical routes and the 404 from native templates. Browser modules provide the introduction, scroll and pointer interactions, maps and studio assistant; the Worker and D1 schema support the enquiry and assistant APIs. Source changes and public website releases are reviewed separately. This documentation change does not deploy the website.
+
+Read the [AI source guide](public/llms.txt), [speed and search findings](qa/astro-search/README.md), and [migration review](docs/ASTRO-DELIVERY.md) for the technical background. To run a local preview, use the commands below; a localhost URL is not a public demo.
 
 ## Build and review locally
 
