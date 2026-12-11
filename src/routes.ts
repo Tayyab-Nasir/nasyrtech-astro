@@ -26,11 +26,22 @@ export const servicePath = (id: string) => `/services/${id}/`;
 export const contactPath = (id?: string) => id ? `/contact/?service=${encodeURIComponent(id)}#project-brief` : "/contact/";
 
 const marketSearchTitles = new Map([
-  ['toronto', 'Toronto Web Design & Digital Services | NasyrTech'],
-  ['dubai', 'Dubai Trade Show Websites & Automation | NasyrTech'],
+  ['toronto', 'Toronto Web Design & AI Automation | NasyrTech'],
+  ['dubai', 'Dubai Web Design & AI Automation | NasyrTech'],
   ['abu-dhabi', 'Abu Dhabi Web Design for Visitor Experiences | NasyrTech'],
-  ['new-york', 'New York City Web Design & Digital Services | NasyrTech'],
+  ['new-york', 'NYC Web Design & AI Automation | NasyrTech'],
   ['dallas', 'Dallas Showroom Web Design & Product Animation | NasyrTech'],
+]);
+const marketSearchDescriptions = new Map([
+  ['toronto', 'Scope a Toronto website or automation project with NasyrTech. Review deliverables, project examples and handover requirements before requesting a quote.'],
+  ['new-york', 'Plan a New York City website or workflow automation project. Explore NasyrTech services, project examples and a clear path from your brief to a scoped quote.'],
+  ['dubai', 'Turn Dubai business enquiries into clear next steps with website design, workflow automation and product content. Discuss your project with NasyrTech.'],
+]);
+const serviceSearchTitles = new Map([
+  ['websites-ecommerce', 'Website & E-commerce Development | NasyrTech'],
+]);
+const serviceSearchDescriptions = new Map([
+  ['websites-ecommerce', 'Plan a business website or Shopify store with clear user journeys, responsive layouts and product content. Compare scope and request a project quote.'],
 ]);
 const offeringSearchTitles = new Map([
   ['website-design', 'Custom Website Design & Development | NasyrTech'],
@@ -38,10 +49,15 @@ const offeringSearchTitles = new Map([
   ['lead-generation', 'Lead Generation Services | NasyrTech'],
   ['game-prototypes', 'Game Prototypes & Interactive Testing | NasyrTech'],
   ['game-ui-ux', 'Game UI/UX Design Services | NasyrTech'],
+  ['3d-explainer-videos', '3D Explainer Video Production | NasyrTech'],
+  ['webgl-threejs', 'WebGL & Three.js Development | NasyrTech'],
 ]);
 const offeringSearchDescriptions = new Map([
   ['website-design', 'Plan a custom website or redesign. Download the editable project brief and URL map, and compare NasyrTech’s design and development packages.'],
   ['go-to-market', 'Plan your product launch with NasyrTech. Define target audiences, positioning, channels, campaign briefs and how your team will measure results.'],
+  ['3d-explainer-videos', 'Explain products and processes with 3D animation. Compare production scope, review stages and final formats, then brief NasyrTech on your video.'],
+  ['webgl-threejs', 'Build interactive 3D product and web experiences with responsive controls, accessible fallbacks and a defined performance plan. Discuss your project.'],
+  ['game-ui-ux', 'Get game menus, HUDs, UI states and editable Figma files for your development team. Compare scope and review rounds, then discuss your game interface.'],
 ]);
 
 const caseSearchDescriptions = new Map([
@@ -95,11 +111,11 @@ export const pages: Page[] = [
   ...markets.map((market, index): Page => ({
     kind: 'market', index, path: marketPath(market.slug),
     title: marketSearchTitles.get(market.slug) ?? `${market.city} Web Design, Automation, Marketing & Animation | NasyrTech`,
-    description: market.description,
+    description: marketSearchDescriptions.get(market.slug) ?? market.description,
     image: marketPhotos[market.slug] ? `/images/markets/${market.slug}-1280.webp` : `/images/markets/${market.slug}-atlas.webp`,
     imageAlt: marketPhotos[market.slug]?.alt ?? `Atlas centered on ${market.city}, ${market.country}`,
   })),
-  ...services.map((service, index): Page => ({ path: servicePath(service.id), kind: "service", index, title: service.id === 'ai-automation' ? 'AI Automation & Agents for Business | NasyrTech' : `${service.title} Services | NasyrTech`, description: service.description, image: `/images/services/${service.image}-1440.webp`, imageAlt: service.alt })),
+  ...services.map((service, index): Page => ({ path: servicePath(service.id), kind: "service", index, title: serviceSearchTitles.get(service.id) ?? (service.id === 'ai-automation' ? 'AI Automation & Agents for Business | NasyrTech' : `${service.title} Services | NasyrTech`), description: serviceSearchDescriptions.get(service.id) ?? service.description, image: `/images/services/${service.image}-1440.webp`, imageAlt: service.alt })),
   ...specialties.map((item,index):Page=>{
     const worksheet = item.slug === 'workflow-automation';
     return {path:`/services/${item.slug}/`, kind:"specialty", index,
