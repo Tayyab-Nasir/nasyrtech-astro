@@ -36,6 +36,7 @@ Project pages identify the delivered scope and distinguish commissioned work, th
 ## Practical guides
 
 - [Resources and project guides](https://www.nasyrtech.com/resources/)
+- [Workflow automation quote checklist and editable supplier comparison](https://www.nasyrtech.com/resources/workflow-automation-quote-checklist/)
 - [Sports club website redesign checklist](https://www.nasyrtech.com/resources/sports-club-website-redesign/)
 - [How to choose a first workflow to automate](https://www.nasyrtech.com/resources/choose-first-workflow-automation/)
 - [Animated explainer brief for planning scope and review rounds](https://www.nasyrtech.com/resources/animated-explainer-brief/)

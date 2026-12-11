@@ -1,0 +1,42 @@
+---
+---
+<article class="resource-article">
+  <header class="section resource-article-header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/resources/">Resources</a><span>/</span><span aria-current="page">AI workflow testing</span></nav>
+    <p class="resource-kicker">Guide · AI automation · <time datetime="2026-12-07">December 7, 2026</time></p>
+    <h1>How to test an AI workflow before you let it handle real enquiries</h1>
+    <p class="resource-intro">Use a sandbox to test ownership, duplicates, interruptions and human review before launch.</p>
+    <p class="resource-byline">By NasyrTech</p>
+  </header>
+  <figure class="section resource-article-image"><img src="/images/resources/ai-workflow-testing.webp" alt="Blue paths carry blank cards through a glass junction while an amber path pauses at an exception marker" width="1440" height="810" decoding="async"/><figcaption>Illustration created for NasyrTech.</figcaption></figure>
+  <div class="section resource-reading">
+<p>A workflow demo usually begins with a perfect enquiry. The customer picks a service, the CRM is available and the right colleague is at their desk. The request arrives in the right place. Everyone smiles.</p>
+<p>Before you approve a launch, ask to see what happens when that neat sequence breaks. A useful test is not just whether the automation can process one example. It is whether your team can see uncertainty, recover from failure and stay in control of customer-facing actions.</p>
+<p>Use these checks when reviewing an AI agent, a lead-routing workflow or a conventional automation built around your website and CRM. Start in a sandbox with fictional records. Turn off live messages and other real-world actions until the relevant tests have passed.</p>
+<h2>1. Agree on what a good result looks like</h2>
+<p>Choose one process and write down its beginning and end. For a website enquiry, that might be: “A completed form creates one CRM record, assigns an owner and places a reply draft in a review queue.”</p>
+<p>Agree which fields are needed, who owns each service category, who handles exceptions and what the reviewer must approve. Set the timing with your team; a response window appropriate for a small studio may not suit a high-volume support desk.</p>
+<p>Ask the provider to show the actual record, assignment and review step—not just a green success message.</p>
+<h2>2. Remove the information the workflow expects</h2>
+<p>Try a form with the service field blank. Try another that mentions two services. Does the workflow invent a category, silently discard the request or route it for review?</p>
+<p>A workable design has a defined fallback: for example, an intake owner receives uncertain items with the original message and the reason for review. The right fallback is a decision for your business, but it should be visible before launch.</p>
+<h2>3. Send the same event twice</h2>
+<p>A network retry or a double-click can deliver the same input more than once. In the test environment, submit the same enquiry using the same test identifier and check the outcome.</p>
+<p>Your agreed result may be one CRM record and one task, with the duplicate recorded for troubleshooting. The important question is whether a retry creates a second follow-up or overwrites a different customer’s information.</p>
+<h2>4. Interrupt a connection</h2>
+<p>Simulate the CRM being unavailable. Then restore it and retry. The team should be able to answer three questions: Where is the waiting enquiry? Who knows about the failure? What happens when the connection returns?</p>
+<p>A queue, alert and documented recovery process are useful only if someone can operate them. Ask the person who will own the workflow to perform the recovery during the demonstration.</p>
+<h2>5. Put a person at the right decision point</h2>
+<p>If the system drafts an email, ask to inspect the exact draft before it goes out. For quotes, account changes or other consequential actions, agree which person must approve the action and what happens when they are unavailable.</p>
+<p>Also test an enquiry containing an instruction that conflicts with the workflow, such as a request to ignore routing rules. It should remain customer-provided content rather than become authorization for a privileged action. OWASP describes why instructions embedded in outside content need special attention in AI systems: <a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">https://genai.owasp.org/llm2026/llm012026-prompt-injection/</a>.</p>
+<h2>6. Test ownership, access and the off switch</h2>
+<p>Ask for a walkthrough of the minimum information sent between systems, which accounts can see it and how access is removed. Then pause the workflow in the sandbox. New enquiries should have an agreed holding or manual-handling path; “we can switch it off” is not much comfort if nobody knows where the waiting work goes.</p>
+<p>Record the test input, expected result, observed result, owner and evidence. NIST’s AI Risk Management Framework playbook recommends testing, monitoring and keeping information that helps teams investigate errors: <a href="https://airc.nist.gov/airmf-resources/playbook/measure/">https://airc.nist.gov/airmf-resources/playbook/measure/</a>.</p>
+<h2>A small pilot is easier to judge</h2>
+<p>This example is illustrative. Suppose a business receives enquiries about website design and automation. Its pilot might route clear requests to the appropriate team, place ambiguous ones with an intake coordinator and require approval of a reply draft. Run the normal, missing-field, duplicate and outage tests before adding other channels or actions.</p>
+<p>Agree what the pilot will measure: perhaps the number of enquiries left without an owner, the time until assignment and the number needing manual correction. Record a baseline first. Do not promise savings until the business has measured its own process and accounted for review and support work.</p>
+<h2>How NasyrTech can help</h2>
+<p>NasyrTech can map the current handoff, define a focused workflow, build agreed integrations where platform access permits, and test the normal and exception paths with your team. The scope should identify ownership, review points, acceptance criteria and the handover before implementation starts.</p>
+<p>Start with the <a href="https://www.nasyrtech.com/services/ai-automation/">AI automation service</a> or explore <a href="https://www.nasyrtech.com/resources/choose-first-workflow-automation/">how to choose your first workflow</a>. <a href="/downloads/ai-workflow-acceptance-checklist.csv">Download the 14-test workflow checklist</a>. Use fictional records and record expected and observed outcomes; a blank result is not a pass.</p>
+  </div>
+</article>
