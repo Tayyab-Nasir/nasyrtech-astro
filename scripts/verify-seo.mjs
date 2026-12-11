@@ -478,10 +478,10 @@ assert.deepEqual(marketItems.map(entry => new URL(entry.item.url).pathname).sort
 const directoryBody = serviceAreaPage.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
 const cityDescriptions = new Set();
 const cityTitlePilot = new Map([
-  ['toronto', 'Toronto Web Design & Digital Services | NasyrTech'],
-  ['dubai', 'Dubai Trade Show Websites & Automation | NasyrTech'],
+  ['toronto', 'Toronto Web Design & AI Automation | NasyrTech'],
+  ['dubai', 'Dubai Web Design & AI Automation | NasyrTech'],
   ['abu-dhabi', 'Abu Dhabi Web Design for Visitor Experiences | NasyrTech'],
-  ['new-york', 'New York City Web Design & Digital Services | NasyrTech'],
+  ['new-york', 'NYC Web Design & AI Automation | NasyrTech'],
   ['dallas', 'Dallas Showroom Web Design & Product Animation | NasyrTech'],
 ]);
 const { module: { plansFor, priceSummary } } = await runnerImport('/src/pricing-data.ts');
