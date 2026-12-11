@@ -25,6 +25,10 @@ LAB_EDITORIAL_PATHS = {
     '/resources/3d-airline-seat-map/',
     '/resources/dubai-mobile-app-scoping/',
     '/resources/gtm-engineering-project-scope/',
+    '/resources/2d-vs-3d-explainer-videos/',
+    '/resources/ai-workflow-testing/',
+    '/resources/dubai-restaurant-launch-marketing/',
+    '/resources/workflow-automation-quote-checklist/',
 }
 
 

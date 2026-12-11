@@ -133,7 +133,7 @@ const contentUpdates = new Map([
   ['/terms-and-conditions/', '2026-11-20'],
   ['/services/workflow-automation/', '2026-11-20'],
   ['/services/ai-automation/', '2026-11-20'],
-  ['/resources/', '2026-11-29'],
+  ['/resources/', '2026-12-11'],
   ['/resources/3d-airline-seat-map/', '2026-12-02'],
   ['/resources/football-ticketing-website-design/', '2026-11-29'],
   ['/resources/regional-launch-checklist/', '2026-11-22'],
@@ -147,7 +147,7 @@ const contentUpdates = new Map([
   ['/services/go-to-market/', '2026-11-22'],
   ['/resources/website-enquiry-handoff/', '2026-11-21'],
   ['/resources/animated-explainer-brief/', '2026-11-21'],
-  ['/resources/choose-first-workflow-automation/', '2026-11-21'],
+  ['/resources/choose-first-workflow-automation/', '2026-12-11'],
 ]);
 export const sitemap = entries => {
   const urls = entries.map(({path, kind, articleModified, articleDate}) => {
