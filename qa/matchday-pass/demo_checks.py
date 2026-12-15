@@ -173,8 +173,9 @@ def stands(review):
             link(page, "Preview pitch view").tap()
             arrive(page, review.base, f"view/{slug}/b12/")
             price(page, price_eur)
-            picture = page.locator(f'img[src$="/sightlines/{slug}-b12.webp"]')
+            picture = page.locator(".view-figure img")
             expect(picture).to_be_visible()
+            assert urlsplit(picture.get_attribute("src")).path == DEMO + f"art/sightlines/{slug}-b12.webp"
             assert picture.evaluate("el => el.complete && el.naturalWidth > 200")
             status, _, image = fetch(review.base, urlsplit(picture.get_attribute("src")).path)
             assert status == 200 and image[8:12] == b"WEBP"
@@ -247,7 +248,7 @@ def inventory(review):
             assert bool(view.select_one(".restriction-note")) == (code == "b14")
             image = view.select_one(".view-figure img")
             single_seat = code.removesuffix("-pair")
-            assert image["src"].endswith(f"/sightlines/{slug}-{single_seat}.webp"), image
+            assert urlsplit(image["src"]).path == DEMO + f"art/sightlines/{slug}-{single_seat}.webp", image
             if not paired:
                 status, _, photo = fetch(review.base, image["src"])
                 assert status == 200 and photo[8:12] == b"WEBP", image["src"]
