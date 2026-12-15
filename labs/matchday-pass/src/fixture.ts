@@ -1,5 +1,6 @@
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
-export const url = (path = '') => base + path;
+// Refresh the walkout and its fallback plates together when the model changes.
+export const url = (path = '') => base + path + (path.startsWith('art/') ? '?v=floodlights-1' : '');
 export const currency = (euros: number) => '€' + euros;
 
 export const fixture = {

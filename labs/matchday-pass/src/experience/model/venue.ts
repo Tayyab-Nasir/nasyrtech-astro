@@ -104,7 +104,7 @@ export function createVenue() {
   }
   const concrete=Promise.all([image('concrete-color',true),image('concrete-normal'),image('concrete-rough')]).then(([map,n,r])=>{
     for(const m of [p.concrete,p.treads,p.riser]){m.map=map;m.normalMap=n;m.normalScale.set(.36,.36);m.roughnessMap=r;m.needsUpdate=true;}
-    p.rubber.normalMap=n;p.rubber.normalScale.set(.15,.15);p.rubber.roughness=.56;p.rubber.roughnessMap=r;p.rubber.needsUpdate=true;
+    p.rubber.normalMap=n;p.rubber.normalScale.set(.28,.28);p.rubber.roughness=.83;p.rubber.roughnessMap=r;p.rubber.needsUpdate=true;
   });
   const iron=Promise.all([image('roof-color',true),image('roof-normal'),image('roof-orm')]).then(([map,n,r])=>{
     p.roof.map=map;p.roof.normalMap=n;p.roof.normalScale.set(.52,.52);p.roof.roughnessMap=r;p.roof.metalnessMap=r;p.roof.needsUpdate=true;
@@ -118,7 +118,7 @@ export function createVenue() {
   });
   const lighting=new RGBELoader().loadAsync(assets+'stadium-light.hdr').then(tex=>{
     if(disposed){tex.dispose();return;}external.push(tex);tex.mapping=T.EquirectangularReflectionMapping;
-    scene.environment=tex;scene.environmentIntensity=.48;
+    scene.environment=tex;scene.environmentIntensity=.32;
   });
   const ready=Promise.allSettled([concrete,iron,turf,lighting]).then(results=>{if(!disposed) {
     const failed=results.filter(result=>result.status==='rejected');if(failed.length)console.warn('Some stadium materials used their built-in finish',failed.length);

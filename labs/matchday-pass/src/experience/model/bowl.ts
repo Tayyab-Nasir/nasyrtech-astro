@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { Builder, buyable, out, point, right, ring, sideHalf, sides, up, v, type Side, type StandId } from './geometry';
 import { boundaries,blockCenter,terraceDepth,terraceFloor,tierRows } from './chairs';
+import { floodlights, LampBank, lounge } from './lighting';
 import { label, placeLabel, type Palette } from './materials';
 
 export type Section={id:string;stand:StandId|null;code:string;reason?:string;mesh:T.Mesh;center:T.Vector3;outline:T.Vector3[]};
@@ -12,6 +13,7 @@ function ribbon(b:Builder,m:T.Material,front:T.Vector3[],back:T.Vector3[],repeat
 }
 function arc(cx:number,cz:number,a:number,r:number,y:number) {return v(cx*33+r*Math.cos(a),y,cz*51+r*Math.sin(a));}
 export function buildBowl(world:T.Group,roof:T.Group,b:Builder,cover:Builder,p:Palette) {
+  const boxes=lounge(), lights=new LampBank(), rack=floodlights(cover,p,lights);
   const targets:Section[]=[],hits=new T.MeshBasicMaterial({visible:false,side:T.DoubleSide});
   const suiteWall=new T.MeshStandardMaterial({color:'#584a41',emissive:'#322b20',emissiveIntensity:.22,roughness:.78,vertexColors:true});
   const upholstery=new T.MeshStandardMaterial({color:'#a38869',roughness:.64,metalness:.035,vertexColors:true});
@@ -65,7 +67,10 @@ export function buildBowl(world:T.Group,roof:T.Group,b:Builder,cover:Builder,p:P
         b.quad(p.riser,at(l,d+.47,f+.01),at(h,d+.47,f+.01),at(h,d+.47,f+r*.5),at(l,d+.47,f+r*.5),.45,.1);
         for(const [dd,y] of [[d+.07,f+.025],[d+.48,f+r*.5+.007]]) {
           b.beam(p.warmSteel,at(l+.035,dd,y),at(h-.035,dd,y),.035,.038);
-          b.beam(p.practical,at(t-.23,dd-.024,y-.015),at(t+.23,dd-.024,y-.015),.023,.023);
+          for(const edge of [-.49,.49]){
+            b.box(p.dark,at(t+edge,dd-.022,y-.043),.146,.068,.035,angle);
+            b.box(p.practical,at(t+edge,dd-.042,y-.042),.085,.033,.018,angle);
+          }
         }
         if(row%4===1 || row%4===2) {
           const a=at(t+.45,d+.1,f+.84),x=at(t+.45,d+.1+step,f+r+.84);
@@ -99,10 +104,12 @@ export function buildBowl(world:T.Group,roof:T.Group,b:Builder,cover:Builder,p:P
     }
     for(let t=-half+1.45;t<half; t+=3.35){
       b.box(p.warmSteel,point(s,t,18.74,13.79),.075,1.76,.075,angle);
-      b.box(suiteWall,point(s,t+1.66,20.10,13.74),3.25,1.64,.11,angle);
+      const pane=(offset:number,y:number)=>point(s,t+offset,20.09,y);
+      b.quad(boxes,pane(0,12.95),pane(3.35,12.95),pane(3.35,14.57),pane(0,14.57),.125,1,1,Math.floor(t/3.35)*.125);
+      b.box(p.amber,point(s,t+1.63,18.82,14.48),3.29,.026,.04,angle);
       b.box(p.rubber,point(s,t+1.65,19.38,12.99),3.29,.075,1.53,angle);
       b.box(p.dark,point(s,t+1.65,19.48,14.60),3.29,.08,1.77,angle);
-      b.box(p.glass,point(s,t+2.56,18.75,13.73),1.31,1.45,.046,angle);
+      b.box(p.glass,point(s,t+1.67,18.75,13.73),3.28,1.45,.046,angle);
       b.box(p.amber,point(s,t+1.64,19.76,14.40),2.88,.055,.055,angle);
       for(const offset of [.42,1.12,1.82]){
         b.box(upholstery,point(s,t+offset,19.32,13.37),.47,.095,.44,angle);
@@ -135,6 +142,7 @@ export function buildBowl(world:T.Group,roof:T.Group,b:Builder,cover:Builder,p:P
   ribbon(b,p.sign,ring(18.48,14.61),ring(18.48,15.31),14);
   ribbon(b,p.practical,ring(18.52,14.50),ring(18.52,14.535),10);
   ribbon(b,p.dark,ring(33.78,24.50),ring(33.78,25.29),3);
+  ribbon(b,boxes,ring(20.28,12.98),ring(20.28,14.56),27);
   ribbon(b,p.riser,ring(59.85,49.2),ring(59.85,53.05),3);
   for(const s of buyable){
     placeLabel(labeled,label(({north:'N12',east:'E08',west:'W04'})[s],s.toUpperCase()+'  STAND'),point(s,blockCenter[s],18.04,12.62),out[s].clone().negate(),1.68,1.08);
@@ -152,10 +160,10 @@ export function buildBowl(world:T.Group,roof:T.Group,b:Builder,cover:Builder,p:P
     ribbon(b,p.concrete,ring(33.75,y),ring(41.1,y+.05),3,2.45);
     ribbon(b,p.riser,ring(33.75,y-.40),ring(33.75,y),3,.16);
     ribbon(b,p.sign,ring(33.68,y-.27),ring(33.68,y+.28),16,.85);
-    ribbon(b,p.dark,ring(38.98,y+.25),ring(38.98,y+2.69),3,.82);
+    ribbon(b,boxes,ring(37.6,y+.25),ring(37.6,y+2.75),34);
     ribbon(b,p.soffit,ring(33.5,y+2.76),ring(39.0,y+2.76),3,1.83);
     ribbon(b,p.warmSteel,ring(34.1,y+.48),ring(34.1,y+.58),3);
-    ribbon(b,p.amber,ring(35.92,y+2.71),ring(35.92,y+2.73),3,1);
+    ribbon(b,p.amber,ring(33.72,y+2.64),ring(33.72,y+2.71),3,1);
     const a=edgeAt(34.8,y+.24);for(let i=0;i<a.length;i++){
       const l=a[i],r=a[(i+1)%a.length],delta=r.clone().sub(l),h=delta.length(),n=Math.max(1,Math.round(h/2.07));
       for(let k=0;k<n;k++){
@@ -168,6 +176,17 @@ export function buildBowl(world:T.Group,roof:T.Group,b:Builder,cover:Builder,p:P
       }
     }
   }
+  ribbon(b,p.dark,ring(33.67,31.83),ring(33.67,33.1),4);
+  ribbon(b,p.sign,ring(33.55,32.1),ring(33.55,32.96),15);
+  // Service gantry below the overhang and banks of aiming lights.
+  const gantry=edgeAt(33.02,31.53);
+  for(let i=0;i<gantry.length;i++){
+    const a=gantry[i],c=gantry[(i+1)%gantry.length],mid=a.clone().lerp(c,.5);
+    cover.beam(p.guard,a,c,.095);
+    cover.beam(p.steel,a,a.clone().addScaledVector(up,.89),.106);
+    cover.beam(p.steel,a,c.clone().addScaledVector(up,.83),.08);
+    if(i%3===0)rack(mid,v(c.z-a.z,0,a.x-c.x).normalize(),.83);
+  }
   // Roof ribs follow radial offsets of the same rounded stadium. Closely spaced
   // points are sampled by angle so every cable remains paired across rings.
   const roofStep=128, segment=(d:number,y:number,a:number)=>{
@@ -178,7 +197,7 @@ export function buildBowl(world:T.Group,roof:T.Group,b:Builder,cover:Builder,p:P
     const p=sx*dx+sz*dz,disc=p*p-(sx*sx+sz*sz-r*r),along=p+Math.sqrt(Math.max(0,disc));
     return v(along*dx,y,along*dz);
   };
-  const membrane=new T.MeshStandardMaterial({color:'#ced6e0',emissive:'#cad8e8',emissiveIntensity:.48,side:T.DoubleSide,vertexColors:true,roughness:.84,metalness:.04});
+  const membrane=p.roof;
   const cables=new T.MeshStandardMaterial({color:'#9faaa7',metalness:.55,roughness:.46,side:T.DoubleSide});
   const shellMat=new T.MeshStandardMaterial({color:'#c9c8be',roughness:.92,vertexColors:true,side:T.DoubleSide});
   function dome(turn:number,depth:number){
@@ -191,12 +210,15 @@ export function buildBowl(world:T.Group,roof:T.Group,b:Builder,cover:Builder,p:P
     for(let j=0;j<7;j++){
       const depth=2.5+60.5*j/7,back=2.5+60.5*(j+1)/7;
       const a=dome(i,depth),c=dome(i+1,depth),d=dome(i+1,back),e=dome(i,back);
-      cover.quad(membrane,a,c,d,e,1,1,.82+.13*j/7+.022*(i%2));
-      if(i%2===0){const anchor=a.clone().addScaledVector(up,-.15);cover.tube(cables,anchor,e.clone().addScaledVector(up,-.15),j%4===0?.093:.073,6);}
+      cover.quad(membrane,a,c,d,e,1,1,1.32-.90*j/7+.10*(i%2));
+      if(i%2===0){const anchor=a.clone().addScaledVector(up,-.15);cover.tube(cables,anchor,e.clone().addScaledVector(up,-.15),j%4===0?.16:.122,6);}
       if(i%2===0) {
         const sag=(x:number)=>.27+2.22*Math.sin(Math.PI*x/7);
         const lower=a.clone().addScaledVector(up,-sag(j)),next=e.clone().addScaledVector(up,-sag(j+1));
-        cover.tube(cables,lower,next,.072,6);
+        cover.tube(cables,lower,next,.14,6);
+        cover.beam(p.steel,lower,e,.105);
+        cover.beam(p.steel,lower,dome(i+2,depth).addScaledVector(up,-sag(j)),.088);
+        if(j===2||j===4)cover.tube(cables,lower,dome(i+2,back).addScaledVector(up,-sag(j+1)),.054,5);
         if(j>0)cover.tube(cables,lower,a,.034,5);
         if(j===2||j===5)cover.tube(cables,lower,e,.034,5);
       }
@@ -208,17 +230,16 @@ export function buildBowl(world:T.Group,roof:T.Group,b:Builder,cover:Builder,p:P
     const tip=dome(i,2.5),to=dome(i+1,2.5),rim=dome(i,63),other=dome(i+1,63);
     cover.tube(cables,tip,to,.235,10); cover.beam(shellMat,rim,other,.48,.45);
     const stub=segment(62,50.6,Math.PI*2*i/roofStep); cover.beam(p.steel,stub,rim,.34,.58);
-    if(i%2===0){
-      const end=dome(i,10.0),ang=Math.atan2(tip.x,tip.z),tangent=v(Math.cos(ang),0,-Math.sin(ang));
-      const bar=tip.clone().addScaledVector(up,-1.58);cover.beam(cables,tip,bar,.12,.14);
-      cover.box(p.housing,bar,4.78,.48,.50,ang);
-      for(let m=-3;m<=3;m++){
-        const panel=bar.clone().addScaledVector(tangent,m*.62).addScaledVector(v(tip.x,0,tip.z).normalize(),-.258);
-        cover.box(p.practical,panel,.53,.261,.03,ang);
-      }
-      cover.tube(cables,bar,end.clone().addScaledVector(up,-.15),.037,6);
+    const lower=tip.clone().addScaledVector(up,-1.62),next=to.clone().addScaledVector(up,-1.62);
+    cover.beam(p.steel,tip,lower,.14);
+    cover.beam(cables,lower,next,.19);
+    cover.beam(p.steel,lower,to,.092);
+    if(i%3===0) {
+      rack(lower,v(tip.x,0,tip.z).normalize(),1.25);
+      cover.tube(cables,lower,dome(i,10),.085,6);
     }
   }
+  lights.mount(roof);
   // Pale open reinforced-concrete floors and posts form the exterior circulation galleries.
   for(const level of [5.0,14.0,23.0,32.0,41.0,49.3]){
     const a=ring(55,level-.48),c=ring(62.5,level),d=ring(62.5,level-.48);
@@ -230,10 +251,10 @@ export function buildBowl(world:T.Group,roof:T.Group,b:Builder,cover:Builder,p:P
       if(k%2===0)b.beam(p.concrete,a.clone().addScaledVector(up,-.46),a.clone().addScaledVector(up,-8.45),.66,.85);
     }
   }
-  const score=label('00   :   00','BARCELONA    /    REAL MADRID','#192426','#d7eaa3');
+  const score=label('0     :     0','BARCELONA      /      REAL MADRID','#101935','#ffffff');
   for(const s of ['north','south'] as Side[]){
-    const face=point(s,0,47.8,48.0);cover.box(p.housing,face,14.4,3.3,.48,Math.atan2(out[s].x,out[s].z));
-    placeLabel(roof,score,face.clone().addScaledVector(out[s],-.27),out[s].clone().negate(),14.0,3.13);
+    const face=point(s,0,43.6,47.2);cover.box(p.housing,face,19.8,5.8,.48,Math.atan2(out[s].x,out[s].z));
+    placeLabel(roof,score,face.clone().addScaledVector(out[s],-.27),out[s].clone().negate(),19.2,5.2);
   }
   return targets;
 }

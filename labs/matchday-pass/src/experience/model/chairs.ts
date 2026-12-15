@@ -19,7 +19,7 @@ function shell(detail:boolean) {
   function skin(nx:number,ny:number,vertex:(u:number,v:number,layer:number)=>[number,number,number,number],slot=false) {
     const first=xyz.length/3,layerSize=(nx+1)*(ny+1);
     const offset=(i:number,j:number,f:number)=>first+f*layerSize+j*(nx+1)+i;
-    const cut=(i:number,j:number)=>slot && j===ny-2 && i>nx*.30 && i<nx*.70;
+    const cut=(i:number,j:number)=>slot && j===3 && i>=nx*.33 && i<nx*.66;
     for(let f=0;f<2;f++)for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
       const [x,y,z,c]=vertex(i/nx,j/ny,f);
       xyz.push(x,y,z);cols.push(c*.99,c,c);uv.push(i/nx,j/ny);
@@ -35,27 +35,27 @@ function shell(detail:boolean) {
       if(j===ny-1||cut(i,j+1))q(d,h,g,c);
     }
   }
-  skin(detail?10:5,detail?8:4,(u,t,l)=>{
+  skin(detail?12:5,detail?11:4,(u,t,l)=>{
     const ox=2*u-1, ax=Math.abs(ox), width=.197+.034*Math.sin(Math.PI*t)**.43-.009*(1-t)**5;
     const x=ox*width,y=.352+t*.513-.033*ax**7*t**4+.029*ax**4*(1-t)**3;
     const z=.102+.092*t-.073*ox*ox-.034*Math.exp(-((t-.36)**2)/.024)+l*(.030+.008*Math.sin(t*Math.PI));
-    return [x,y,z,(l?.84:1)*(.66+.34*Math.sin(t*Math.PI*.5))*(1-.08*ax**4)];
-  },false);
+    return [x,y,z,(l?.60:1)*(.20+.82*t**.65+.45*t**14)*(1-.24*ax**4)];
+  },detail);
   skin(detail?8:4,detail?5:3,(u,t,l)=>{
     const ox=2*u-1,ax=Math.abs(ox),width=.193+.025*Math.sin(Math.PI*t)**.42;
     const edge=.027*ax**3+.015*(1-t)**4;
     const z=-.253+.326*t+.021*ax**5*(1-t)**3;
     return [ox*width,.443-.054*Math.sin(t*Math.PI)-.025*t+edge-l*.026,
-      z,(l?.64:.85+.14*(1-t))*(1-.08*ax**3)];
+      z,(l?.32:.32+.84*(1-t)**1.6)*(1-.08*ax**3)];
   });
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
   g.setAttribute('color',new T.Float32BufferAttribute(cols,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(index);g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
 type Stamp={p:T.Vector3;angle:number;tone:number;intensity:number};
-const seatColours=['#1b325b','#233e69','#20375f','#1d365f','#28446e','#74263c','#812b42','#70273a','#852e43','#d9c16c'];
+const seatColours=['#164999','#154492','#13428e','#113f8c','#1c4b9a','#a0143b','#aa153e','#951639','#a21840','#ffdc54'];
 const toneColors=seatColours.map(c=>new T.Color(c));
-const chairSurface=new T.MeshStandardMaterial({color:'#ffffff',vertexColors:true,roughness:.49,metalness:.01,side:T.DoubleSide,envMapIntensity:.83});
-const support=new T.MeshStandardMaterial({color:'#454e4d',metalness:.46,roughness:.47});
+const chairSurface=new T.MeshStandardMaterial({color:'#ffffff',vertexColors:true,roughness:.36,metalness:.024,side:T.DoubleSide,envMapIntensity:.52});
+const support=new T.MeshStandardMaterial({color:'#242730',metalness:.46,roughness:.47});
 function stamp(group:T.Group,geo:T.BufferGeometry,mat:T.Material,copies:Stamp[],colour=false) {
   if(!copies.length)return;
   const chair=new T.InstancedMesh(geo,mat,copies.length),ob=new T.Object3D(),mix=new T.Color();
@@ -70,7 +70,7 @@ function silhouette() {
   const pan=[[-.195,.466,-.231],[0,.458,-.253],[.195,.466,-.231],[-.202,.420,.073],[0,.394,.073],[.202,.420,.073]];
   const strip=[[-.183,.776,.195],[0,.796,.238],[.183,.776,.195]];
   [...back,...pan,...strip].forEach((p,i)=>{
-    points.push(...p);const c=i<3?.63:i<6?.86:i<9?.98:i<12?.83:i<15?.62:.68;tones.push(c,c,c);
+    points.push(...p);const c=i<3?.20:i<6?.69:i<9?1.18:i<12?1:i<15?.27:.79;tones.push(c,c,c);
   });
   const q=(a:number,b:number,c:number,d:number)=>indices.push(a,d,c,a,c,b);
   q(0,1,4,3);q(1,2,5,4);q(3,4,7,6);q(4,5,8,7);q(9,10,13,12);q(10,11,14,13);q(6,7,16,15);q(7,8,17,16);
@@ -101,8 +101,8 @@ function decalSheet() {
   const {el,ctx}=canvas(1024,512);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 26px Arial';
   for(let i=0;i<96;i++){
     const x=i%8*128,y=Math.floor(i/8)*42;
-    ctx.fillStyle='#cdd3c3';ctx.beginPath();ctx.roundRect(x+18,y+4,92,34,7);ctx.fill();
-    ctx.fillStyle='#243d36';ctx.fillText(String(i+1).padStart(2,'0'),x+64,y+22);
+    ctx.fillStyle='#fff4db';ctx.beginPath();ctx.roundRect(x+18,y+4,92,34,7);ctx.fill();
+    ctx.fillStyle='#111936';ctx.fillText(String(i+1).padStart(2,'0'),x+64,y+22);
   }
   const m=new T.MeshBasicMaterial({map:map(el),transparent:true,alphaTest:.48,side:T.DoubleSide,vertexColors:true});return m;
 }
@@ -149,13 +149,13 @@ export function buildSeats(parent:T.Group,build:Builder,marks:T.Group,p:Palette)
     const bearing=Math.atan2(pos.z,pos.x); const garnet=Math.floor((bearing+Math.PI+.1)*4.7+(pos.y<13?.10:pos.y<26?1.38:3.01))%4<=1;
     const h=ivory?9:garnet?5+jitter%4:jitter%5;
     const tier=pos.y<14?(pos.y-1.45)/11:pos.y<26?(pos.y-15.35)/9.5:(pos.y-33.1)/20;
-    const overhang=1.03-.25*Math.max(0,Math.min(1,tier));
-    const bounce=.96+.07*Math.sin(pos.x*.063+pos.z*.046);
-    const beamShade=.94+.06*Math.cos((Math.abs(pos.x)>48?pos.z:pos.x)*.82+pos.y*.45);
+    const overhang=1.24-.82*Math.max(0,Math.min(1,tier))**3;
+    const bounce=.98+.19*Math.sin(pos.x*.082+pos.z*.077);
+    const beamShade=.91+.25*Math.cos(bearing*26+pos.y*.17)+.14*Math.sin(bearing*18-pos.y*.09);
     (quality===2?near:quality===1?medium:far).push({p:pos,angle,tone:h,intensity:overhang*bounce*beamShade});
     if(quality!==2)return;
     const i=(number-1+96)%96, x=i%8*128, y=Math.floor(i/8)*42;
-    const q=(a:number,b:number)=>local(pos,angle,a,.790+b,.177+b*.16);
+    const q=(a:number,b:number)=>local(pos,angle,a,.791+b,.168+b*.16);
     // The seating sticker faces the pitch, on the top of the actual moulded shell.
     build.quad(decal,q(.061,-.021),q(-.061,-.021),q(-.061,.021),q(.061,.021),-.125,42/512,1,(x+128)/1024,1-(y+42)/512);
   }
