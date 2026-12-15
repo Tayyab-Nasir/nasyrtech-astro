@@ -26,18 +26,21 @@ export async function loadCabinFinishes(loader:T.TextureLoader) {
     weave.repeat.set(8,64);
   }
   const wood = new T.MeshPhysicalMaterial({
-    map:veneer, color:veneer ? '#ffffff' : '#987151', roughness:.40, metalness:0,
-    clearcoat:.70, clearcoatRoughness:.24,
+    map:veneer, color:veneer ? '#f9e7de' : '#987151', roughness:.34, metalness:0,
+    clearcoat:.82, clearcoatRoughness:.20, bumpMap:veneer, bumpScale:.00032,
   });
   const carpet = new T.MeshStandardMaterial({
-    map:weave, color:weave ? '#ffffff' : '#514951', roughness:.97,
+    map:weave, color:weave ? '#cad9f2' : '#514951', roughness:.97,
+    bumpMap:weave,bumpScale:.00055,
   });
   const lining = new T.MeshStandardMaterial({
-    map:panels, color:panels ? '#ffffff' : '#cdc2ae', roughness:.70, side:T.DoubleSide,
+    map:panels, color:panels ? '#fffcf4' : '#cdc2ae', roughness:.53, side:T.DoubleSide,
+    bumpMap:panels,bumpScale:.00085,
   });
   // The orthographic flight chart uses the site's Natural Earth coastline
   // artwork, the great-circle course and the same EK 003 trip as the booking.
-  const screen = new T.MeshBasicMaterial({map:display, color:display ? '#e3e8ee' : '#244452', toneMapped:false});
+  const screen = new T.MeshBasicMaterial({map:display, color:display ? '#f7fbff' : '#244452', toneMapped:false});
+  if(display)screen.color.multiplyScalar(1.34);
   const cityScreen = destination ? new T.MeshBasicMaterial({map:destination, color:'#eef3f7', toneMapped:false}) : screen;
   return {wood, carpet, lining, screen, cityScreen, probe};
 }

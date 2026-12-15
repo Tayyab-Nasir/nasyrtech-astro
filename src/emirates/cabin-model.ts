@@ -2,11 +2,13 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { seatModels } from './furnishings';
 import { cabinFittings } from './cabin-fittings';
+import { windowBay } from './cabin-light';
 import type { CabinFinishes } from './cabin-finishes';
 import { cabins, floorY, seatsIn, type Cabin, type Deck, type Seat } from './inventory';
 
 const standard = (color: T.ColorRepresentation, roughness=.68, metalness=.03) => new T.MeshStandardMaterial({color,roughness,metalness});
 const block = new RoundedBoxGeometry(1,1,1,1,.12);
+const pad = new RoundedBoxGeometry(1,1,1,1,.27);
 const square = new T.BoxGeometry(1,1,1);
 const dummy = new T.Object3D();
 
@@ -28,7 +30,7 @@ class Batch {
 
 const aperture=(a:number,r:number)=>Math.sign(Math.cos(a))*Math.pow(Math.abs(Math.cos(a)),.66)*r;
 function windowLoop(w:number,h:number,n=40){
-  return Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return [aperture(a,w),1.38+aperture(a-Math.PI/2,h)];});
+  return Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return [aperture(a,w),windowBay.centre+aperture(a-Math.PI/2,h)];});
 }
 function windowPanel(){
   const s=new T.Shape();s.moveTo(-.495,0);s.lineTo(.495,0);s.lineTo(.495,2.10);s.lineTo(-.495,2.10);s.closePath();
@@ -107,7 +109,7 @@ function room(deck:Deck,finishes:CabinFinishes){
     const mesh=new T.InstancedMesh(profiles[j],materials[j],52);
     for(let k=0;k<52;k++){
       const x=side*(j===2?3.315:3.16);
-      dummy.position.set(x,0,-25.5+k*.99);dummy.rotation.set(0,-side*Math.PI/2,0);dummy.scale.set(1,1,1);
+      dummy.position.set(x,0,windowBay.first+k*windowBay.spacing);dummy.rotation.set(0,-side*Math.PI/2,0);dummy.scale.set(1,1,1);
       dummy.updateMatrix();mesh.setMatrixAt(k,dummy.matrix);
     }
     mesh.receiveShadow=j!==2;mesh.castShadow=j!==2;mesh.computeBoundingSphere();group.add(mesh);
@@ -124,12 +126,12 @@ function room(deck:Deck,finishes:CabinFinishes){
     [1.24,2.20,'#ccc4b5'],[1.14,2.13,'#cbc2b0'],[.82,2.09,'#c4bbac'],
     [.42,2.07,'#b4aa9b'],[.04,2.095,'#aa9f91'],[.014,2.13,'#8c8276'],[.014,2.48,'#b5a991'],
   ];
-  const warmLamp=new T.MeshBasicMaterial({color:'#ffe4ae',toneMapped:false});
-  const rail=new Batch(block,satin),gaps=new Batch(square,standard('#746d65',.74));
+  const warmLamp=new T.MeshBasicMaterial({color:new T.Color('#ffdb99').multiplyScalar(3.25),toneMapped:false});
+  const rail=new Batch(block,satin),gaps=new Batch(square,standard('#544e47',.72));
   const panels=new Batch(block,ceramic),slots=new Batch(square,standard('#575954',.60));
   const discs=new T.CylinderGeometry(.5,.5,1,16);
   const nozzle=new Batch(discs,satin),holes=new Batch(discs,standard('#444641',.57));
-  const reading=new Batch(discs,new T.MeshBasicMaterial({color:'#f4dfae'})),cove=new Batch(square,warmLamp);
+  const reading=new Batch(discs,warmLamp),cove=new Batch(square,warmLamp);
   for(const side of [-1,1]){
     const door=new Batch(longitudinalProfile(outerBin,1.535,side),moulded);
     const central=new Batch(longitudinalProfile(centreBin,1.535,side),moulded);
@@ -144,9 +146,17 @@ function room(deck:Deck,finishes:CabinFinishes){
       panels.put(side*2.36,1.932,z,.44,.023,.98);
       for(let k=0;k<7;k++)slots.put(side*(2.50+k*.011),1.917,z,.004,.004,.47);
       for(const along of [-.20,.055]){
-        nozzle.put(side*2.29,1.911,z+along,.074,.015,.074);
-        holes.put(side*2.29,1.901,z+along,.048,.007,.048);
-        reading.put(side*2.39,1.913,z+along,.043,.009,.043);
+        holes.put(side*2.29,1.917,z+along,.083,.011,.083);
+        nozzle.put(side*2.29,1.910,z+along,.073,.015,.073);
+        holes.put(side*2.29,1.901,z+along,.052,.007,.052);
+        nozzle.put(side*2.29,1.897,z+along,.029,.008,.029);
+        nozzle.put(side*2.39,1.914,z+along,.058,.010,.058);
+        reading.put(side*2.39,1.908,z+along,.040,.008,.040);
+      }
+      if(deck==='main'){
+        gaps.put(side*1.207,2.177,z,.016,.025,.195);
+        rail.put(side*1.211,2.175,z,.023,.012,.145);
+        gaps.put(side*.97,2.104,z,.036,.009,.34);
       }
     }
     door.finish(group);central.finish(group);
@@ -158,9 +168,12 @@ function room(deck:Deck,finishes:CabinFinishes){
     gaps.put(side*3.136,.555,0,.037,.011,52.2);
     if(deck==='main')cove.put(side*1.223,2.302,0,.016,.009,52);
     for(let w=0;w<52;w++){
-      const z=-25.50+w*.99;
-      panels.put(side*3.223,1.743,z,.040,.025,.25);
-      rail.put(side*3.196,1.735,z,.029,.014,.123);
+      const z=windowBay.first+w*windowBay.spacing;
+      gaps.put(side*3.232,1.746,z,.054,.022,.246);
+      panels.put(side*3.212,1.739,z,.053,.023,.212);
+      rail.put(side*3.18,1.729,z,.028,.014,.128);
+      gaps.put(side*3.168,1.734,z,.006,.005,.086);
+      gaps.put(side*3.16,.95,z-.493,.003,1.86,.003);
     }
   }
   const bulk=new Batch(block,ceramic),trim=new Batch(block,finishes.wood),back=new Batch(square,standard('#4c514e',.57));
@@ -211,17 +224,18 @@ function sectionShell(cabin:Cabin,carpet:T.Material){
 // Distant sections share an inexpensive representation. The selected compartment
 // gets the upholstered shells, metalwork, glazing and seatback entertainment.
 function distantSeats(c:Cabin,places:Seat[],wood:T.Material,screen?:T.Material){
-  const group=new T.Group(),cloth=new Batch(block,standard('#ffffff',.80)),trim=new Batch(square,standard('#ffffff',.50)),desk=new Batch(block,wood);
+  const group=new T.Group(),cloth=new Batch(pad,standard('#ffffff',.80)),trim=new Batch(square,standard('#ffffff',.50)),desk=new Batch(block,wood);
   const displays=screen?new Batch(new T.PlaneGeometry(1,1),screen):undefined;
-  const rear=screen?new Batch(block,standard('#ffffff',.66)):undefined;
+  const rear=screen?new Batch(block,standard('#ffffff',.56)):undefined;
   const pod=c.id==='first'||c.id==='business',club=c.id==='premium',w=c.width;
   for(const seat of places){
     const {x,z}=seat,side=Math.sign(x);
-    const skin=screen?(pod?'#baad99':club?'#d1bfa7':'#526f8a'):seat.available?'#d6a561':pod?'#b9a891':club?'#baaaa0':'#727b80';
+    const skin=screen?(pod?'#baad99':club?'#d1bfa7':'#2e435e'):seat.available?'#d6a561':pod?'#ab8c7c':club?'#b8a18b':'#3c5367';
     cloth.put(x,.49,z-.04,w,.22,pod?.62:.44,skin);
     cloth.put(x,.94,z+.22,w,.86,.17,skin,.10);
-    const head=screen?(c.id==='business'?'#875767':club?'#c5ad94':pod?'#dacbb8':'#53647d'):seat.available?'#d3a25c':'#9d9283';
-    cloth.put(x,1.26,z+.18,w*.76,.24,.14,head);
+    const head=screen?(c.id==='business'?'#875767':club?'#c5ad94':pod?'#dacbb8':'#253955'):seat.available?'#d3a25c':pod?'#96605f':club?'#baa48b':'#57708d';
+    cloth.put(x,1.26,z+.18,w*.92,.28,.19,head);
+    if(!pod)cloth.put(x,1.316,z+.18,w*.65,.187,.20,club?'#e1c6a4':'#b8c3ce',.09);
     for(const a of [-1,1])trim.put(x+a*(w*.50+.015),.68,z,.06,.14,.46,'#615c56');
     if(pod){
       const outer=x+side*(w*.5+.20);
@@ -232,15 +246,20 @@ function distantSeats(c:Cabin,places:Seat[],wood:T.Material,screen?:T.Material){
     }else if(displays&&rear){
       // The next compartment is visible along the aisle. Model the reverse
       // side of each extra row as well as the coloured headrest on its front.
-      rear.put(x,.98,z+.268,w*1.03,.83,.16,'#c4bfb2',.10);
-      rear.put(x,1.094,z+.367,w*.89,w*.52,.020,'#33363b',.10);
-      displays.put(x,1.094,z+.380,w*.82,w*.461,1,'#ffffff',.10);
-      rear.put(x,.78,z+.342,w*.78,.235,.030,'#d3c9b6',.10);
-      rear.put(x,.61,z+.312,w*.77,.096,.044,'#625a54',.10);
-      cloth.put(x,1.30,z+.151,w*.72,.161,.090,'#d5d4c9',.10);
-      for(const side of [-1,1])cloth.put(x+side*w*.402,1.24,z+.125,w*.14,.26,.15,head,.08);
+      rear.put(x,.93,z+.266,w*1.03,.75,.16,club?'#ceb79e':'#bac1c3',.10);
+      rear.put(x,1.094,z+.379,w*.83,w*.49,.039,'#252b31',.10);
+      displays.put(x,1.094,z+.401,w*.76,w*.427,1,'#ffffff',.10);
+      rear.put(x,.804,z+.345,w*.78,.212,.043,club?'#d3c9b6':'#a0a9ab',.10);
+      trim.put(x,.871,z+.384,.069,.016,.014,'#505651',.10);
+      trim.put(x,.948,z+.366,w*.71,.037,.030,'#35383b',.10);
+      trim.put(x,.637,z+.317,w*.46,.081,.021,'#823637');
+      rear.put(x,.577,z+.332,w*.77,.136,.051,club?'#625a54':'#263546',.10);
+      for(const side of [-1,1])cloth.put(x+side*w*.392,1.24,z+.145,w*.14,.238,.15,head,.08);
       trim.put(x,.262,z+.07,w*.64,.34,.32,'#484642');
-    }else trim.put(x,1.08,z+.328,w*.77,.23,.022,'#374451',.1);
+    }else{
+      cloth.put(x,.952,z+.30,w,.70,.10,club?'#cbb89d':'#b6babc',.10);
+      trim.put(x,1.08,z+.373,w*.77,.23,.022,'#273442',.1);
+    }
   }
   for(const batch of [cloth,trim,desk,displays,rear])batch?.finish(group);return group;
 }

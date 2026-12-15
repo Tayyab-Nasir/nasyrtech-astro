@@ -66,10 +66,14 @@ def check_eye(page, code):
         const draw = gl.drawElementsInstanced;
         let view;
         gl.drawElementsInstanced = function(...args) {
-            if (!view && !this.getParameter(this.FRAMEBUFFER_BINDING)) {
+            if (!view) {
                 const program = this.getParameter(this.CURRENT_PROGRAM);
+                // The passenger camera may render to an HDR target first.
+                // Exclude orthographic shadow maps and fullscreen passes.
+                const projection = this.getUniformLocation(program, 'projectionMatrix');
                 const loc = this.getUniformLocation(program, 'viewMatrix');
-                if (loc) view = Array.from(this.getUniform(program, loc));
+                if (loc && projection && this.getUniform(program, projection)[11] === -1)
+                    view = Array.from(this.getUniform(program, loc));
             }
             return draw.apply(this, args);
         };

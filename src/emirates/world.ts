@@ -3,6 +3,9 @@ import { makeAirframe } from './airframe';
 import { boardingFraming } from './boarding-framing';
 import { headPosition, seatInspection } from './seat-inspection';
 import { buildDeck } from './cabin-model';
+import { cabinLighting, cabinUniforms } from './cabin-light';
+import { cabinComposite } from './cabin-composite';
+import { consoleLayout } from './furnishings';
 import { loadCabinFinishes } from './cabin-finishes';
 import { loadSeatMaterials } from './upholstery';
 import { cabins, floorY, initialHeading, panoramaUrl, seatsIn, type Cabin, type Deck, type Seat } from './inventory';
@@ -56,6 +59,7 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;
   const canvas=renderer.domElement;canvas.setAttribute('aria-label','Aircraft model. Choose Seat map for a keyboard-accessible list.');host.append(canvas);
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.035,520);
+  const shadeCabin=cabinComposite(renderer);
   scene.environment=sky;scene.environmentIntensity=.65;
   const daylight=new T.HemisphereLight('#fff4d9','#716252',1.00);scene.add(daylight);
   const sun=new T.DirectionalLight('#fff3d9',2.05);sun.position.set(-28,36,-21);scene.add(sun);
@@ -67,7 +71,7 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   scene.add(hull.group);
   const decks={upper:buildDeck('upper',finishes),main:buildDeck('main',finishes)};scene.add(decks.upper.group,decks.main.group);
   // Preserve the tapered profile at both ends of the cut while the roof travels.
-  const ceiling={value:-40}, exterior={value:1}, materials=new Set<T.Material>();
+  const ceiling={value:-40}, exterior={value:1}, lighting={value:new T.Vector2()}, materials=new Set<T.Material>();
   for(const deck of Object.values(decks))deck.group.traverse(obj=>{
     if(!(obj instanceof T.Mesh))return;
     const batch:T.Material[]=Array.isArray(obj.material)?obj.material:[obj.material];
@@ -85,6 +89,10 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
         shader.fragmentShader='varying vec3 vCabin;uniform float uCabinCut;uniform float uExterior;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
           float width=3.38-.095*max(0.,vCabin.z-14.)-.062*max(0.,-21.-vCabin.z);
           if(uExterior>.5 && (vCabin.z<-25.6 || vCabin.z>min(20.6,uCabinCut) || abs(vCabin.x)>width)) discard;`);
+        if((mat as T.MeshStandardMaterial).isMeshStandardMaterial){
+          shader.uniforms.uDeck=lighting;
+          shader.fragmentShader=cabinUniforms+shader.fragmentShader.replace('#include <opaque_fragment>',cabinLighting+'\n#include <opaque_fragment>');
+        }
       };
     }
   });
@@ -164,11 +172,16 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
   let applied=false,viewFade:Animation|undefined;
   let inspection:ReturnType<typeof seatInspection> | undefined;
   let modelHeading={yaw:0,pitch:0},photoHeading={yaw:0,pitch:0};
+  function renderView(){
+    if(shadeCabin&&mode.kind!=='boarding'&&!panorama.visible){
+      shadeCabin(scene,camera,lighting.value.y>0);
+    }else renderer.render(scene,camera);
+  }
   function dissolveView(duration:number){
     const frame=document.createElement('canvas');frame.className='deck-transition';frame.setAttribute('aria-hidden','true');
     frame.width=canvas.width;frame.height=canvas.height;const ctx=frame.getContext('2d');
     if(!ctx)return;
-    renderer.render(scene,camera);ctx.drawImage(canvas,0,0);host.append(frame);
+    renderView();ctx.drawImage(canvas,0,0);host.append(frame);
     viewFade=frame.animate([{opacity:1},{opacity:0}],{duration,easing:'cubic-bezier(.36,0,.22,1)'});
     viewFade.onfinish=viewFade.oncancel=()=>frame.remove();
   }
@@ -188,11 +201,11 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       const aspect=T.MathUtils.lerp(filmAspect,camera.aspect,fit);
       const angle=T.MathUtils.radToDeg(2*Math.atan(tan*T.MathUtils.lerp(Math.min(1,filmAspect/camera.aspect),1,fit)));
       const distance=portrait?T.MathUtils.lerp(155,92,t):72.8/(2*tan*aspect*T.MathUtils.lerp(.62,.93,t));
-      const target=v(portrait?-1:T.MathUtils.lerp(-6.5,0,t),1.2,0);
-      const direction=portrait?v(.27,.83,.56).lerp(v(.16,.92,.43),t):v(.69,.72,-.085).lerp(v(.22,.975,.002),t);
+      const target=v(portrait?-1:T.MathUtils.lerp(-7.6,0,t),portrait?1.2:T.MathUtils.lerp(3.1,1.2,t),0);
+      const direction=portrait?v(.27,.83,.56).lerp(v(.16,.92,.43),t):v(.85,.56,-.39).lerp(v(.22,.975,.002),t);
       direction.x+=flyby*(portrait?.16:.06);
-      direction.y-=flyby*(portrait?.14:.28);
-      direction.z-=flyby*(portrait?.085:.62);
+      direction.y-=flyby*(portrait?.14:.24);
+      direction.z-=flyby*(portrait?.085:.55);
       target.z-=flyby*(portrait?2.1:3.3);
       const radius=Math.max(T.MathUtils.lerp(portrait?123:111,portrait?72:50,t),distance)*(1-.065*flyby);
       return {eye:orbitEye(direction.normalize().multiplyScalar(radius).add(target),target),target,fov:angle};
@@ -242,13 +255,15 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
     }
     const deck=mode.kind==='boarding'?mode.deck:mode.kind==='cabin'?mode.cabin.deck:mode.seat.cabin.deck;
     const seated=(mode.kind==='seat'||tween?.flySeat?.cabin.deck===deck)&&camera.position.y<floorY(deck)+2.16;
-    const d=decks[deck];d.interior.visible=seated;d.outsideRows.visible=!seated;for(const part of Object.values(d.sections))part.visible=!seated;hull.group.visible=!seated;
+    lighting.value.set(floorY(deck),seated?1:0);
+    const d=decks[deck];d.interior.visible=seated;d.outsideRows.visible=!seated;for(const part of Object.values(d.sections))part.visible=!seated;
+    hull.fromCabin(seated);
     const aspect=width/height;
     const filmFrame=mode.kind==='boarding'?boardingFraming(aspect,mode.progress):undefined;
     const clouds=(filmFrame?filmFrame.portrait:width<height)?cloudsPhone:cloudsWide;
     if(seated){
       scene.background=sky;scene.environment=finishes.probe??sky;
-      scene.environmentIntensity=finishes.probe ? 1.22 : .58;
+      scene.environmentIntensity=finishes.probe ? 1.12 : .54;
     }
     else{
       const source=clouds.image.width/clouds.image.height;
@@ -263,23 +278,24 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
         clouds.repeat.set(T.MathUtils.lerp(filmX*cropX,rx,fit),T.MathUtils.lerp(filmY*cropY,ry,fit));
         clouds.offset.set(T.MathUtils.lerp((1-filmX)*panX+filmX*(1-cropX)/2,(1-rx)*panX,fit),T.MathUtils.lerp((1-filmY)*panY+filmY*(1-cropY)/2,(1-ry)*panY,fit));
       }
-      scene.background=clouds;scene.environment=sky;scene.environmentIntensity=mode.kind==='cabin'?.43:.65;
+      scene.background=clouds;scene.environment=sky;scene.environmentIntensity=mode.kind==='cabin'?.43:.40;
     }
-    daylight.intensity=seated?.64:mode.kind==='cabin'?.72:1.02;
-    fill.intensity=seated?1.32:.54;
+    daylight.intensity=seated?.47:mode.kind==='cabin'?.72:.58;
+    fill.intensity=seated?.93:mode.kind==='cabin'?.54:.82;
     if(seated){
       const seat=mode.kind==='seat'?mode.seat:tween?.flySeat;
-      fill.position.set((Math.sign(seat?.x??-1)||1)*6.8,4.65,-5.8);
+      fill.position.set((Math.sign(seat?.x??-1)||1)*6.8,3.35,3.1);
     }
-    sun.intensity=seated?1.23:mode.kind==='cabin'?2.45:2.05;
-    cabinLight.intensity=seated?1.64:0;windowLight.intensity=seated?9.8:0;
+    sun.color.set(mode.kind==='boarding'?'#ffda9b':seated?'#ffdfac':'#fff3d9');
+    sun.intensity=seated?1.65:mode.kind==='cabin'?2.45:4.7;
+    cabinLight.intensity=seated?(deck==='upper'?.125:1.15):0;windowLight.intensity=seated?8.3:0;
     // The roof disappears during the descent. Bake the seated shadow only
     // after the modelled window cutouts and overhead bins enter the scene.
     if(shadowedInterior!==seated){
       shadowedInterior=seated;
       daylight.color.set(seated?'#eff5ff':'#fff4d9');
-      daylight.groundColor.set(seated?'#aca3a3':'#716252');
-      fill.color.set(seated?'#e1edff':'#c0dbea');
+      daylight.groundColor.set(seated?'#897e85':'#716252');
+      fill.color.set(seated?'#c9e1ff':'#c0dbea');
       // Daylight reflected from the broad front window bank defines the seat
       // face while the sun and passenger-service lights pick out its edges.
       if(!seated)fill.position.set(18,13,17);
@@ -341,7 +357,7 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       }
       b.hidden=!p.front;b.style.left=x+'px';b.style.top=y+'px';
     }
-    renderer.render(scene,camera);host.dataset.painted='true';if(tween||opacity.value!==goal||nextPhoto)request();
+    renderView();host.dataset.painted='true';if(tween||opacity.value!==goal||nextPhoto)request();
   }
   function request(){if(!frame&&shown&&!dead)frame=requestAnimationFrame(draw);}
   function setView(next:View,move=true){
@@ -374,11 +390,11 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       const z=next.kind==='cabin'?mid(next.cabin):next.seat.z;
       const seatLight=next.kind==='seat',radius=seatLight?5.7:11;
       sun.target.position.set(seatLight?next.seat.x*.44:0,floorY(deck)+(seatLight ? .77 : 0),z);
-      sun.position.copy(sun.target.position).add(seatLight?v(-10.5,3.35,-4.8):v(-9.5,9,-6.5));
+      sun.position.copy(sun.target.position).add(seatLight?v(-10.5,1.64,7.25):v(-9.5,9,-6.5));
       Object.assign(sun.shadow.camera,{left:-radius,right:radius,top:radius+1,bottom:-radius-1});
       sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=seatLight ? .009 : .025;
       renderer.shadowMap.needsUpdate=true;
-    }else{sun.target.position.set(0,0,0);sun.position.set(-28,36,-21);}
+    }else{sun.target.position.set(0,0,0);sun.position.set(-38,25.5,20);}
     if(next.kind==='seat'&&(prev.kind!=='seat'||prev.seat.id!==next.seat.id)){
       ({yaw,pitch}=inspection?modelHeading:photoHeading);
     }
@@ -404,7 +420,14 @@ export async function createWorld(host:HTMLElement,markers:HTMLElement,onCabin:(
       const seat=next.seat,y=floorY(deck);
       // Broad indirect ceiling and window fill. Keeping the sources away from
       // the liner avoids the inverse-square hotspot beside a window seat.
-      cabinLight.position.set(seat.x*.33,y+2.70,seat.z+.50);
+      if(deck==='upper'){
+        const {desk,tableY,lampZ}=consoleLayout(seat);
+        cabinLight.position.set(seat.x+desk,y+tableY+.173,seat.z+lampZ);
+        cabinLight.color.set('#ffb653');
+      }else{
+        cabinLight.position.set(seat.x*.33,y+2.70,seat.z+.50);
+        cabinLight.color.set('#ffdfac');
+      }
       windowLight.position.set((Math.sign(seat.x)||1)*5.14,y+2.06,seat.z-1.18);
     }
     hoverLabel.hidden=true;canvas.style.cursor='';canvas.tabIndex=next.kind==='seat'?0:-1;
