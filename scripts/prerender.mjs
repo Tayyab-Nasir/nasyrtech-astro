@@ -150,10 +150,9 @@ const contentUpdates = new Map([
 ]);
 export const sitemap = entries => {
   const urls = entries.map(({path, kind, articleModified, articleDate}) => {
-    // Use the editorial date when a guide has no separately recorded change.
-    // A code change or rebuild alone is not a material page edit.
-    const date = contentUpdates.get(path) ??
-      (kind === 'resource-article' ? (articleModified ?? articleDate) : undefined);
+    // A guide's explicit editorial revision takes precedence over the older sitemap date.
+    const date = articleModified ?? contentUpdates.get(path) ??
+      (kind === 'resource-article' ? articleDate : undefined);
     const lastmod = date ? `<lastmod>${date}</lastmod>` : '';
     return `  <url><loc>${origin + path}</loc>${lastmod}</url>`;
   });
