@@ -260,6 +260,12 @@ for (const route of routes) {
   for (const match of document.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
     const url = new URL(match[1].replaceAll("&amp;", "&"), base + route.path);
     if (url.origin !== base) continue;
+    if (url.pathname === '/downloads/airline-seat-checkout-sandbox.html') {
+      const sandbox = await readDocument(`dist/client${url.pathname}`);
+      assert(sandbox.includes('<meta name="robots" content="noindex">'), 'Sandbox stays out of the index.');
+      checkedLinks++;
+      continue;
+    }
     if (/\.(mp4|vtt|webp|png|svg|pdf|txt|csv|xlsx)$/.test(url.pathname)) {
       await access(`dist/client${url.pathname}`);
       checkedLinks++;

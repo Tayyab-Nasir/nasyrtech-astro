@@ -37,6 +37,9 @@ const study = '/case-studies/emirates-seat-experience/';
       <li><strong>Pricing and recovery.</strong> Change the fee before review and separately interrupt the final availability check. Verify the buyer can review the new total and retry from current inventory without adding the same seat twice.</li>
       <li><strong>Features and fallback.</strong> Clear an armrest detail that the new layout cannot confirm, test keyboard selection and focus, and finish with the plain map when the preview is unavailable.</li>
     </ul>
+    <h2 id="seat-checkout-sandbox">Try three seat checkout failures</h2>
+    <p>In NasyrTech’s checkout sandbox, remove a selected seat, raise its fee from AED 65 to AED 80, or lose the confirmation response after the simulated booking updates. Check that the traveler can pick another seat, review the changed total, or recover the booking state without recording a second seat update.</p>
+    <p><a href="/downloads/airline-seat-checkout-sandbox.html">Open the seat checkout sandbox</a> to try all three scenarios before running the worksheet with your provider. The sandbox is a separate browser exercise with sample fares and inventory.</p>
     <h2>Measure revenue and booking completion together</h2>
     <p>Randomize eligible sessions between the current seat map and the same map with a preview. Keep repeat visitors in the same test group and include everyone assigned to each group, even when they never open 3D. That avoids giving the preview credit for passengers who were already more likely to buy.</p>
     <dl>
