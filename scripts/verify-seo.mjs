@@ -56,6 +56,14 @@ const dubaiApp = pageHtml.get(dubaiAppPath);
 assert(dubaiApp && dubaiApp.includes('/services/mobile-app-development/'), 'Dubai guide links to app service');
 assert(dubaiApp.includes('/images/resources/dubai-app-scoping.webp'), 'Dubai guide includes its image');
 assert(pageHtml.get('/resources/').includes(dubaiAppPath), 'Resources directory links to Dubai guide');
+for (const [source, guide] of [
+  ['/case-studies/emirates-seat-experience/', airlineGuidePath],
+  ['/services/mobile-app-development/', dubaiAppPath],
+  ['/services/animated-explainer-videos/', '/resources/animated-explainer-brief/'],
+]) {
+  assert(pageHtml.get(source)?.includes(`href="${guide}"`), `${source} links to its practical guide`);
+  assert(pageHtml.get(guide)?.includes(`href="${source}"`), `${guide} links back to ${source}`);
+}
 const astroVersion = JSON.parse(await readFile("node_modules/astro/package.json", "utf8")).version;
 const generator = `<meta name="generator" content="Astro v${astroVersion}">`;
 for (const [path, document] of pageHtml) {

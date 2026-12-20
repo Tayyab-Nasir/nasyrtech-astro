@@ -52,6 +52,7 @@ const headline = project.headline || detail?.headline;
           {detail.source && <p><a class="text-link" href={detail.source.href}>{detail.source.label} <ArrowUpRight size={18} aria-hidden="true"/></a></p>}
           <h2 id="case-industry"><AnimatedWords text={detail.industry.heading}/></h2>
           <p>{detail.industry.copy}</p>
+          {project.slug === 'emirates-seat-experience' && <p><a class="text-link" href="/resources/3d-airline-seat-map/">Read the 3D airline seat map pilot guide <ArrowUpRight size={18} aria-hidden="true"/></a></p>}
           {detail.evidence && <><h2><AnimatedWords text={detail.evidence.heading}/></h2><p>{detail.evidence.copy}</p></>}
         </> : <>
           <p class="case-lead">{project.body[0]}</p><p>{project.challenge}</p>
