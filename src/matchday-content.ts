@@ -4,6 +4,7 @@ export const matchdayDemoPath = '/labs/matchday-pass/';
 export const matchdayCasePath = '/case-studies/matchday-pass/';
 export const ticketingGuidePath = '/resources/football-ticketing-website-design/';
 export const ticketingGuideTitle = 'Football Ticketing Website Design: A Matchday Checklist for Clubs';
+export const ticketingGuideModified = '2026-12-21';
 export const ticketingEnquiry = '/contact/?service=websites-ecommerce&offering=website-design#project-brief';
 
 export const matchdayProject: Omit<CompletedProject, 'status'> & { status: 'concept' } = {

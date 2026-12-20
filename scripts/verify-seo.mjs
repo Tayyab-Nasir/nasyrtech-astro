@@ -164,6 +164,9 @@ assert(pageHtml.get('/case-studies/emirates-seat-experience/')?.includes(`href="
 assert(pageHtml.get('/portfolio/').includes(`href="${matchdayDemoPath}"`), 'Portfolio must link to the demo.');
 assert(pageHtml.get('/case-studies/').includes(`href="${matchdayCasePath}"`), 'Case-study directory must include Matchday Pass.');
 assert(pageHtml.get('/resources/').includes(`href="${ticketingPath}"`) && sportsGuide.includes(`href="${ticketingPath}"`), 'The ticketing guide must be linked.');
+const ticketingGuide = pageHtml.get(ticketingPath);
+assert(ticketingGuide.includes('id="keep-integrate-or-build"') && ticketingGuide.includes('href="/downloads/football-ticketing-platform-checklist.csv" download=""'),
+  'The ticketing guide must have its platform comparison and editable checklist.');
 for (const [path, schemaType] of [[matchdayCasePath,'CreativeWork'],[ticketingPath,'Article']]) {
   const document=pageHtml.get(path);
   const schemas=[...document.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match=>JSON.parse(match[1]));

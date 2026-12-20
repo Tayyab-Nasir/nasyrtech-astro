@@ -1,6 +1,6 @@
 import { ArrowUpRight } from '@phosphor-icons/react';
 import { useProjectLink } from './project-market-links';
-import { matchdayCasePath, matchdayDemoPath, ticketingEnquiry, ticketingGuidePath, ticketingGuideTitle } from './matchday-content';
+import { matchdayCasePath, matchdayDemoPath, ticketingEnquiry, ticketingGuideModified, ticketingGuidePath, ticketingGuideTitle } from './matchday-content';
 
 const selectionImage = '/images/matchday-pass/selection.webp';
 const entryImage = '/images/matchday-pass/entry.webp';
@@ -51,7 +51,7 @@ export function FootballTicketingArticle() {
   return <article className="resource-article">
     <header className="section resource-article-header">
       <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/resources/">Resources</a><span>/</span><span aria-current="page">Football ticketing website design</span></nav>
-      <p className="resource-kicker">Guide · Websites · <time dateTime="2026-11-29">November 29, 2026</time></p>
+      <p className="resource-kicker">Guide · Websites · <time dateTime="2026-11-29">November 29, 2026</time> · Updated <time dateTime={ticketingGuideModified}>December 21, 2026</time></p>
       <h1>{ticketingGuideTitle}</h1>
       <p className="resource-intro">A football ticketing website should tell a supporter which fixture they’re buying for, what they’ll see from a seat, what their party will pay and which gate to use. Test all four answers with one home fixture before opening sales.</p>
       <p className="resource-byline">By NasyrTech</p>
@@ -63,6 +63,15 @@ export function FootballTicketingArticle() {
       <figcaption>Seat B14 in the simulated Camp Nou concept. The labels identify the selected place and its sightline warning in the Matchday Pass prototype.</figcaption>
     </figure>
     <div className="section resource-reading">
+      <h2 id="keep-integrate-or-build">Should a football club keep its ticketing software or build a custom booking site?</h2>
+      <p>Keep hosted ticketing if it already handles your seat holds, payments, refunds and gate scans. Redesign the club site around that checkout when supporters struggle to find a fixture or choose a seat. Scope a custom booking flow only where a specific requirement remains unmet and the club can test and support it.</p>
+      <ul>
+        <li><strong>Keep the hosted checkout.</strong> Test that each fixture button leads to the right match and retains the selected price and accessibility information. Confirm who owns edits, refund requests and fan support.</li>
+        <li><strong>Integrate the club site with the ticketing provider.</strong> Check which endpoints your contract includes, which system controls availability and fees, and how fans reach the hosted booking page if the connection fails. Never show a cached seat as available when the provider cannot confirm it.</li>
+        <li><strong>Scope a custom booking flow.</strong> Name the requirement the current system cannot meet. Ask the box office to demonstrate seat holds, payment reconciliation, partial refunds, gate scanning and the recovery plan before moving real ticket sales.</li>
+      </ul>
+      <p>Compare what providers show publicly with what your contract covers. For example, <a href="https://www.kaizenticketing.com/product/">Kaizen describes access-control integrations and scanning reports</a>. Ask each supplier which scanner, refund and data export capabilities can be tested for your club.</p>
+      <p><a href="/downloads/football-ticketing-platform-checklist.csv" download>Download the football ticketing platform comparison checklist</a> and compare all three approaches against the same home fixture.</p>
       <h2>Which fixture is on sale?</h2>
       <p>Show the home and away teams, venue, date, kick-off time and time zone on the fixture card and again at review. Label a provisional kick-off explicitly. For a soccer club hosting teams from different time zones, say whether the published time is local to the ground. Have the fixture editor move a test match from Saturday to Sunday and check every place that still quotes Saturday.</p>
       <h2>Can someone select the same seat without using the map?</h2>
