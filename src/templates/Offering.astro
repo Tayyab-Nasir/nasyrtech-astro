@@ -21,6 +21,7 @@ const item=offerings[index],family=services[item.parent],Icon=icons[item.parent]
 const isGameInterface = item.slug === 'game-ui-ux';
 const isWebsiteDesign = item.slug === 'website-design';
 const isContentStrategy = item.slug === 'content-strategy';
+const isWalmartStore = item.slug === 'walmart-store-design';
 const isEbayStore = item.slug === 'ebay-store-design';
 const story = isGameInterface ? gameInterfaceStory : serviceStories[item.parent];
 
@@ -38,7 +39,11 @@ const faqs=[{title:isEbayStore ? 'What do eBay Store design services include?' :
       <div>
         <span class="catalog-kicker">The deliverables</span>
         <h2><AnimatedWords text="A focused brief."/><br/><span class="soft-word"><AnimatedWords text="A useful outcome."/></span></h2>
-        <p>{isEbayStore ? <>For a bike-light seller, the Store could feature front lights, rear lights, and light sets. In each listing, put mounting fit and what comes in the box where a mobile shopper can find them. We plan the Store around your active listings and <a href="https://www.ebay.com/sellercenter/selling/how-to-sell/set-up-your-store">the controls eBay provides</a>.</> : isContentStrategy ? 'See how a launch guide answers one buyer question, supports it with a published source, and sends the reader to a useful next step. The sample brief includes two follow-up ideas you can adapt.' : story.intro}</p>
+        {isWalmartStore ? (
+          <p>A storage brand could group pantry bins and closet organizers into separate Shelves. On a phone, tap each collection and confirm the products open the correct listings. Check dimensions, pack sizes and approved imagery against the actual items. Review <a href="https://marketplacelearn.walmart.com/releasenotes/updated-image-requirements-for-marketplace-listings">Walmart’s image requirements</a> and <a href="https://marketplacelearn.walmart.com/guides/walmart-connect-solutions-brand-shop-shelf">Brand Shop submission guidance</a> before launch.</p>
+        ) : (
+          <p>{isEbayStore ? <>For a bike-light seller, the Store could feature front lights, rear lights, and light sets. In each listing, put mounting fit and what comes in the box where a mobile shopper can find them. We plan the Store around your active listings and <a href="https://www.ebay.com/sellercenter/selling/how-to-sell/set-up-your-store">the controls eBay provides</a>.</> : isContentStrategy ? 'See how a launch guide answers one buyer question, supports it with a published source, and sends the reader to a useful next step. The sample brief includes two follow-up ideas you can adapt.' : story.intro}</p>
+        )}
         {isContentStrategy && <a class="text-link redesign-brief-related" href="/downloads/content-strategy-brief.csv" download>Download the example content brief <ArrowUpRight size={19} aria-hidden="true"/></a>}
         {isWebsiteDesign && <a class="text-link redesign-brief-related" href="#website-redesign-brief">Get the website redesign brief <ArrowUpRight size={19} aria-hidden="true"/></a>}
         {item.slug === 'game-testing' && <a class="text-link redesign-brief-related" href={projectLink('/services/game-ui-ux/#game-interface-brief')}>Use the Game UI/UX pilot scorecard <ArrowUpRight size={19} aria-hidden="true"/></a>}

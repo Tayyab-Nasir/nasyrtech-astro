@@ -646,7 +646,7 @@ assert(robots.includes('Disallow: /api/') && robots.includes('Disallow: /assista
 console.log('SEO identity, website entity, breadcrumb hierarchy and crawl directives verified.');
 
 // Buyer-focused answers must be visible and match FAQ JSON-LD on the real route.
-const buyerRoutes=['website-design','landing-page-design','shopify-development','ebay-store-design','ecommerce-product-pages','workflow-automation','custom-ai-solutions','ai-chatbots','ai-voice-agents','whatsapp-automation','go-to-market','content-strategy'];
+const buyerRoutes=['website-design','landing-page-design','shopify-development','walmart-store-design','ebay-store-design','ecommerce-product-pages','workflow-automation','custom-ai-solutions','ai-chatbots','ai-voice-agents','whatsapp-automation','go-to-market','content-strategy'];
 for(const slug of buyerRoutes){
   const document=pageHtml.get(`/services/${slug}/`);
   assert(document,`${slug}: buyer route exists`);

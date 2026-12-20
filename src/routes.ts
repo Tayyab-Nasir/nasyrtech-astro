@@ -45,6 +45,7 @@ const serviceSearchDescriptions = new Map([
 ]);
 const offeringSearchTitles = new Map([
   ['website-design', 'Custom Website Design & Development | NasyrTech'],
+  ['walmart-store-design', 'Walmart Brand Shop & Listing Design | NasyrTech'],
   ['ebay-store-design', 'eBay Store Design & Listing Setup | NasyrTech'],
   ['go-to-market', 'Go-to-Market Strategy & Launch Planning | NasyrTech'],
   ['lead-generation', 'Lead Generation Services | NasyrTech'],
@@ -54,6 +55,7 @@ const offeringSearchTitles = new Map([
   ['webgl-threejs', 'WebGL & Three.js Development | NasyrTech'],
 ]);
 const offeringSearchDescriptions = new Map([
+  ['walmart-store-design', 'Plan a Walmart Brand Shop in Shop Builder, organize product Shelves and refresh Marketplace listings. Compare eligibility and packages for up to 60 listings.'],
   ['ebay-store-design', 'Design or refresh your eBay Store with category navigation, branded artwork, and consistent listings. Compare packages for 10, 30, or 60 listings.'],
   ['content-strategy', 'Get a content audit, buyer-led topic map, editorial calendar and writing briefs from NasyrTech. Download a worked example and compare strategy packages.'],
   ['website-design', 'Plan a custom website or redesign. Download the editable project brief and URL map, and compare NasyrTech’s design and development packages.'],
