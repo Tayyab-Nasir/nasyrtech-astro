@@ -107,6 +107,8 @@ for (const {path, kind} of routes) {
   const article = schemas.find(node => node.mainEntity?.['@type'] === 'Article')?.mainEntity;
   assert(article?.headline && article?.datePublished && article?.dateModified, `${path}: article metadata`);
   assert.equal(article.mainEntityOfPage, canonical, `${path}: article canonical`);
+  const visibleRevision = document.match(/Updated\s+<time datetime="(\d{4}-\d{2}-\d{2})">/)?.[1];
+  if (visibleRevision) assert.equal(article.dateModified, visibleRevision, `${path}: article edit date must match the visible revision`);
   const entry = resourceSitemap.split('</url>').find(node => node.includes(`<loc>${canonical}</loc>`));
   assert(entry?.includes(`<lastmod>${article.dateModified}</lastmod>`), `${path}: sitemap date must match the article edit date`);
 }
