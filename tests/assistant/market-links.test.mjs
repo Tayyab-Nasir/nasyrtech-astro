@@ -28,6 +28,21 @@ test('the public YouTube profile link has a contact-only campaign label', () => 
   assert.equal(analyticsChannelFor('/contact/', params), 'untagged');
 });
 
+test('the YouTube demos label applies only to the published Labs link', () => {
+  const tags = 'utm_source=youtube&utm_medium=organic_social&utm_campaign=interactive_demos';
+  assert.equal(analyticsChannelFor('/labs/', new URLSearchParams(tags)), 'interactive_demos:youtube');
+  for (const otherPage of ['/contact/', '/labs/emirates-seat-experience/', '/services/workflow-automation/']) {
+    assert.equal(analyticsChannelFor(otherPage, new URLSearchParams(tags)), 'untagged');
+  }
+  for (const otherTags of [
+    '',
+    tags.replace('youtube', 'linkedin'),
+    tags.replace('organic_social', 'cpc'),
+    tags.replace('interactive_demos', 'channel_profile'),
+    tags + '&utm_campaign=interactive_demos',
+  ]) assert.equal(analyticsChannelFor('/labs/', new URLSearchParams(otherTags)), 'untagged');
+});
+
 test('the product launch article tags only its go-to-market enquiry journey', () => {
   const name = 'product_launch_checklist';
   const campaign = {name, source: 'linkedin'};
