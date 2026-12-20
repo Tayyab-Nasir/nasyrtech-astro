@@ -1,6 +1,13 @@
 ---
 import { websiteRedesignBriefPath } from "../WebsiteRedesignBrief";
 import { linkFromPage } from "../astro/page-links";
+import { plansFor, priceSummary } from "../pricing-data";
+import { offerings, pricingPath } from "../service-offerings";
+
+const website = offerings.find(item => item.slug === "website-design");
+if (!website) throw new Error("Missing website design service");
+const plans = plansFor(website);
+const connected = plans[2];
 const projectLink = linkFromPage(Astro.url.pathname);
 ---
 <article class="resource-article">
@@ -8,9 +15,9 @@ const projectLink = linkFromPage(Astro.url.pathname);
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a><span>/</span><a href="/resources/">Resources</a><span>/</span><span aria-current="page">Website redesign handover</span>
       </nav>
-      <p class="resource-kicker">Guide · Websites · <time dateTime="2026-11-22">November 22, 2026</time></p>
+      <p class="resource-kicker">Guide · Websites · Updated <time datetime="2026-12-21">December 21, 2026</time></p>
       <h1>Website redesign handover checklist</h1>
-      <p class="resource-intro">Plan how to move important pages, test customer enquiries, and give your team control of the new site.</p>
+      <p class="resource-intro">Compare redesign prices, then use the checklist to plan redirects, test enquiries and hand the new site over to your team.</p>
       <p class="resource-byline">By NasyrTech</p>
     </header>
     <figure class="section resource-article-image">
@@ -21,6 +28,20 @@ const projectLink = linkFromPage(Astro.url.pathname);
       <p class="resource-lead">Before a redesigned website goes live, map the pages customers already use, verify that enquiries reach the right person, and confirm that the business controls the accounts needed to run the site. Give each check an owner, an expected result, and a way to verify it after launch.</p>
       <p>Imagine a café whose private-events page moves during a redesign. A customer follows the old link from a business directory. A permanent redirect can take that customer to the new private-events page without asking them to start over. This fictional example is one journey a launch team could test.</p>
       <p><a href="/downloads/website-redesign-brief.txt" download>Download the editable redesign brief (TXT)</a> and <a href="/downloads/website-redesign-url-map.csv" download>download the URL map (CSV)</a> to record your checks.</p>
+
+      <h2 id="website-redesign-cost">How much does a small-business website redesign cost?</h2>
+      <p>For a 15-page small-business website, NasyrTech’s {connected.name} package is {priceSummary(connected)}. It covers up to 20 pages and two integrations, with an estimated delivery window of {connected.delivery}. For a redesign, ask the quote to list the pages to move, which redirects will be tested, what CMS training covers, and who handles launch issues.</p>
+      <ul>
+        {plans.map(plan => <li><strong>{plan.name}: {priceSummary(plan)}</strong> · {plan.summary} · estimated {plan.delivery}</li>)}
+      </ul>
+      <p>Connected includes migration for up to 20 pages, a launch walkthrough and 60 days of defect correction. Budget separately for hosting, domains, paid plugins and third-party subscriptions. Confirm the legacy URL count, any rewritten content, and post-launch support scope before signing. <a href={pricingPath("websites-ecommerce", website.slug)}>Compare the website design packages</a>.</p>
+
+      <h2>What should a redesign quote include?</h2>
+      <ol>
+        <li><strong>Design and build.</strong> Count unique page designs separately from the total pages to migrate. List any form, booking or CRM integration and who tests it.</li>
+        <li><strong>Search migration.</strong> Keep useful addresses where possible, agree on a redirect map for changes and include a test of the old addresses, new sitemap and priority pages.</li>
+        <li><strong>Training and launch.</strong> Ask a staff editor to make a change in staging. Record which credentials are handed over, who checks the live site and how launch defects are reported.</li>
+      </ol>
 
       <h2>Start with the jobs visitors need to do</h2>
       <p>Pick three important tasks, such as getting a quote, booking an appointment, or checking whether you serve a particular area. Ask the people who answer the phone and inbox which pages they send customers to. Record where each journey starts, where it should end, and who will check it.</p>
