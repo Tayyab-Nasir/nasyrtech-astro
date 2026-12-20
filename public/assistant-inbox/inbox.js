@@ -10,6 +10,7 @@ let reviewLoading = false;
 let noticeCursor = null;
 let noticeLoaded = 0;
 let noticeLoading = false;
+let totalsRequest = 0;
 let calendarConnected = false;
 let emailConnected = false;
 
@@ -111,6 +112,7 @@ function leadQualification(item) {
       if (!response.ok || result.qualification !== qualification) throw new Error('Unconfirmed review');
       item.qualification = result.qualification;
       message.textContent = 'Saved as ' + title.toLowerCase() + '.';
+      void loadEnquiryTotals();
     } catch {
       message.textContent = 'Could not confirm the change. Save again or refresh the inbox to check.';
     } finally {
@@ -228,7 +230,7 @@ function inboxShell() {
   const toolbar=element('div',null,'toolbar');
   const count=element('p','Loading enquiries…');count.id='inbox-count';
   const actions=element('div',null,'toolbar-actions');
-  const refresh=element('button','Refresh ↻','secondary');refresh.type='button';refresh.addEventListener('click',()=>Promise.all([load(true),loadReview(true),loadNotices(true)]));
+  const refresh=element('button','Refresh ↻','secondary');refresh.type='button';refresh.addEventListener('click',refreshInbox);
   actions.append(refresh,link('Sign out ↗','/signout-with-chatgpt?return_to=%2Fassistant-inbox%2F'));
   toolbar.append(count,actions);
   const review=element('section',null,'review');review.id='booking-review';review.hidden=true;
@@ -249,7 +251,60 @@ function inboxShell() {
   const message=element('p','','message');message.id='inbox-message';message.setAttribute('role','alert');
   const moreWrap=element('div',null,'more-wrap');
   const more=element('button','Load more enquiries ↓','secondary');more.type='button';more.id='inbox-more';more.hidden=true;more.addEventListener('click',()=>load(false));
-  moreWrap.append(more);inbox.replaceChildren(toolbar,review,notices,cards,message,moreWrap);
+  const totals=element('section',null,'review');totals.setAttribute('aria-labelledby','enquiry-totals-title');
+  const totalsHeader=element('div',null,'review-header');
+  const totalsTitle=element('div',null,'review-title');
+  const title=element('h2','Enquiry outcomes');title.id='enquiry-totals-title';totalsTitle.append(title);
+  totalsHeader.append(totalsTitle,element('p','Two complete 28-day periods in UTC. Meeting requests are saved preferences.'));
+  const totalsCards=element('div',null,'cards');totalsCards.id='enquiry-totals-cards';
+  const totalsStatus=element('p','Loading enquiry outcomes…','qualification-status');
+  totalsStatus.id='enquiry-totals-status';totalsStatus.setAttribute('role','status');
+  totals.append(totalsHeader,totalsStatus,totalsCards);
+  moreWrap.append(more);inbox.replaceChildren(toolbar,totals,review,notices,cards,message,moreWrap);
+}
+function periodTotalsCard(period) {
+  const card=element('article',null,'card');
+  card.append(element('h3',period.period==='current'?'Latest 28 days':'Prior 28 days'),
+    element('p',`${period.startDate} to ${period.endDate}`,'service'));
+  const metrics=element('dl',null,'details');
+  const counts=[
+    ['Saved enquiries',period.saved], ['Qualified enquiries',period.qualified],
+    ['Excluded enquiries',period.excluded], ['Awaiting review',period.unreviewed],
+    ['Project enquiries',period.projectEnquiries], ['Meeting requests',period.meetingRequests],
+    ['Without a reviewed campaign label',period.withoutReviewedCampaignSource],
+  ];
+  for (const [label,value] of counts) addDetail(metrics,label,String(value));
+  card.append(metrics,element('h4','Campaign labels from enquiries'));
+  if (!period.campaignSources.length) {
+    card.append(element('p','No campaign labels in this period.','qualification-help'));
+    return card;
+  }
+  const sources=element('ul');
+  for (const source of period.campaignSources) {
+    sources.append(element('li',`${source.source.replaceAll('_',' ').replace(':',' · ')} — ${source.taggedEnquiries} saved, ${source.qualified} qualified`,'qualification-help'));
+  }
+  card.append(sources);
+  return card;
+}
+async function loadEnquiryTotals() {
+  const request=++totalsRequest;
+  const cards=document.getElementById('enquiry-totals-cards');
+  const status=document.getElementById('enquiry-totals-status');
+  if (!cards || !status) return;
+  status.textContent='Loading enquiry outcomes…';
+  try {
+    const data=await read('/api/assistant/admin/enquiry-totals');
+    if (request!==totalsRequest) return;
+    cards.replaceChildren(...data.periods.slice().reverse().map(periodTotalsCard));
+    status.textContent='';
+  } catch {
+    if (request!==totalsRequest) return;
+    cards.replaceChildren();
+    status.textContent='Enquiry outcomes are unavailable. Refresh to try again.';
+  }
+}
+function refreshInbox() {
+  return Promise.all([load(true),loadReview(true),loadNotices(true),loadEnquiryTotals()]);
 }
 async function loadNotices(reset) {
   if(noticeLoading)return;
@@ -313,7 +368,7 @@ async function start() {
       gate('One last connection.',[element('p','The studio inbox still needs to be linked to the approved owner account.'),element('p','Use the account ID below to complete the server configuration.'),id,element('p','This identifier belongs to your account on this site.','detail')],link('Sign out ↗','/signout-with-chatgpt?return_to=%2Fassistant-inbox%2F','secondary'));
     } else if(!session.authorized){
       gate('This inbox is private.',[element('p','This account does not have access to the studio inbox. Sign in with the approved owner account to continue.')],link('Sign out ↗','/signout-with-chatgpt?return_to=%2Fassistant-inbox%2F','secondary'));
-    } else { calendarConnected=session.calendarConnected===true;emailConnected=session.emailConnected===true;inboxShell();await Promise.all([load(true),loadReview(true),loadNotices(true)]); }
+    } else { calendarConnected=session.calendarConnected===true;emailConnected=session.emailConnected===true;inboxShell();await refreshInbox(); }
   } catch(error) {
     gate('The inbox is unavailable.',[element('p',error instanceof Error?error.message:'Please try again shortly.')],link('Reload page ↻','/assistant-inbox/','secondary'));
   }

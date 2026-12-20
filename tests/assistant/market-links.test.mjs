@@ -11,6 +11,38 @@ import { resolvePage } from '../../src/routes.ts';
 import { createServer } from 'vite';
 import react from '@vitejs/plugin-react';
 
+test('the public YouTube profile link has a contact-only campaign label', () => {
+  const tags = 'utm_source=youtube&utm_medium=organic_social&utm_campaign=channel_profile';
+  const params = new URLSearchParams(tags);
+  assert.equal(analyticsChannelFor('/contact/', params), 'channel_profile:youtube');
+  assert.equal(analyticsChannelFor('/services/workflow-automation/', params), 'untagged');
+  assert.equal(analyticsChannelFor('/contact/', new URLSearchParams()), 'untagged');
+  for (const [field, value] of [['utm_source', 'linkedin'], ['utm_medium', 'cpc'], ['utm_campaign', 'unknown']]) {
+    const changed = new URLSearchParams(tags);
+    changed.set(field, value);
+    assert.equal(analyticsChannelFor('/contact/', changed), 'untagged');
+    changed.delete(field);
+    assert.equal(analyticsChannelFor('/contact/', changed), 'untagged');
+  }
+  params.append('utm_source', 'youtube');
+  assert.equal(analyticsChannelFor('/contact/', params), 'untagged');
+});
+
+test('the YouTube demos label applies only to the published Labs link', () => {
+  const tags = 'utm_source=youtube&utm_medium=organic_social&utm_campaign=interactive_demos';
+  assert.equal(analyticsChannelFor('/labs/', new URLSearchParams(tags)), 'interactive_demos:youtube');
+  for (const otherPage of ['/contact/', '/labs/emirates-seat-experience/', '/services/workflow-automation/']) {
+    assert.equal(analyticsChannelFor(otherPage, new URLSearchParams(tags)), 'untagged');
+  }
+  for (const otherTags of [
+    '',
+    tags.replace('youtube', 'linkedin'),
+    tags.replace('organic_social', 'cpc'),
+    tags.replace('interactive_demos', 'channel_profile'),
+    tags + '&utm_campaign=interactive_demos',
+  ]) assert.equal(analyticsChannelFor('/labs/', new URLSearchParams(otherTags)), 'untagged');
+});
+
 test('the product launch article tags only its go-to-market enquiry journey', () => {
   const name = 'product_launch_checklist';
   const campaign = {name, source: 'linkedin'};
