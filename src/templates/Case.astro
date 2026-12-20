@@ -24,6 +24,7 @@ const {index} = Astro.props;
 const project=projects[index], next=(index+1)%projects.length;
 const completed=project.status==='completed';
 const gameInterface = project.slug === 'boddle' ? offerings.find(item => item.slug === 'game-ui-ux') : undefined;
+const cabinPilot = project.slug === 'emirates-seat-experience' ? offerings.find(item => item.slug === 'web-app-development') : undefined;
 const detail = caseStudyDetails[project.slug];
 const headline = project.headline || detail?.headline;
 ---
@@ -85,6 +86,8 @@ const headline = project.headline || detail?.headline;
     <section class="section case-service-links"><h2><AnimatedWords text="Connect the disciplines."/></h2><div>{project.related.map(i=><a class="directory-row pixel-target" href={projectLink(servicePath(services[i].id))}><h3>{services[i].title}</h3><ArrowUpRight size={24}/><PixelReveal compact label="Explore this service."/></a>)}</div></section>
     {projectPath(index)===matchdayCasePath
       ? <ProjectInvitation title="Planning a ticketing website" second="for your club?" href={ticketingEnquiry} label="Discuss your ticketing project"/>
+      : cabinPilot
+      ? <ProjectInvitation title="Planning a seat map" second="for your airline?" href={offeringContact(cabinPilot)} label="Discuss a one-cabin pilot"/>
       : gameInterface
       ? <ProjectInvitation title="Have a game interface" second="in mind?" href={offeringContact(gameInterface)} label="Brief a game interface"/>
       : <ProjectInvitation title="A direction for your brand." second="A place to begin."/>}
