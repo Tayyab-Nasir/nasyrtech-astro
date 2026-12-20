@@ -142,24 +142,41 @@ async function listOwnerEnquiryTotals(db: D1Database, now: number) {
   const { results } = await db.prepare(`
     WITH periods(label, start_at, end_at) AS (
       VALUES ('previous', ?, ?), ('current', ?, ?)
+    ), periodEnquiries AS (
+      SELECT p.*, l.id, l.status, q.qualification, q.campaign_source
+      FROM periods p
+      LEFT JOIN assistant_leads l ON l.created_at >= p.start_at AND l.created_at < p.end_at AND l.expires_at > ?
+      LEFT JOIN assistant_lead_reviews q ON q.lead_id = l.id
+    ), campaignTotals AS (
+      SELECT label, campaign_source AS source,
+        COUNT(id) AS taggedEnquiries,
+        COUNT(*) FILTER (WHERE qualification = 'qualified') AS qualified,
+        COUNT(*) FILTER (WHERE qualification = 'excluded') AS excluded,
+        COUNT(*) FILTER (WHERE qualification = 'unreviewed') AS unreviewed
+      FROM periodEnquiries
+      WHERE campaign_source IS NOT NULL
+      GROUP BY label, campaign_source
     )
     SELECT p.label AS period,
       date(p.start_at / 1000, 'unixepoch') AS startDate,
       date(p.end_at / 1000, 'unixepoch', '-1 day') AS endDate,
-      COUNT(l.id) AS saved,
-      COUNT(*) FILTER (WHERE l.status = 'received') AS projectEnquiries,
-      COUNT(*) FILTER (WHERE l.status = 'meeting_requested') AS meetingRequests,
-      COUNT(*) FILTER (WHERE q.qualification = 'qualified') AS qualified,
-      COUNT(*) FILTER (WHERE q.qualification = 'excluded') AS excluded,
-      COUNT(*) FILTER (WHERE l.id IS NOT NULL AND
-        (q.qualification IS NULL OR q.qualification = 'unreviewed')) AS unreviewed
-    FROM periods p
-    LEFT JOIN assistant_leads l ON l.created_at >= p.start_at AND l.created_at < p.end_at AND l.expires_at > ?
-    LEFT JOIN assistant_lead_reviews q ON q.lead_id = l.id
+      COUNT(p.id) AS saved,
+      COUNT(*) FILTER (WHERE p.status = 'received') AS projectEnquiries,
+      COUNT(*) FILTER (WHERE p.status = 'meeting_requested') AS meetingRequests,
+      COUNT(*) FILTER (WHERE p.qualification = 'qualified') AS qualified,
+      COUNT(*) FILTER (WHERE p.qualification = 'excluded') AS excluded,
+      COUNT(*) FILTER (WHERE p.id IS NOT NULL AND
+        (p.qualification IS NULL OR p.qualification = 'unreviewed')) AS unreviewed,
+      COUNT(*) FILTER (WHERE p.id IS NOT NULL AND p.campaign_source IS NULL) AS withoutReviewedCampaignSource,
+      (SELECT json_group_array(json_object('source', source, 'taggedEnquiries', taggedEnquiries,
+        'qualified', qualified, 'excluded', excluded, 'unreviewed', unreviewed) ORDER BY source)
+        FROM campaignTotals c WHERE c.label = p.label) AS campaignSources
+    FROM periodEnquiries p
     GROUP BY p.label, p.start_at, p.end_at
     ORDER BY p.start_at
-  `).bind(previousStart, currentStart, currentStart, end, now).all();
-  return { timeZone: 'UTC', periods: results };
+  `).bind(previousStart, currentStart, currentStart, end, now).all<{ campaignSources: string }>();
+  const periods = results.map(({ campaignSources, ...totals }) => ({ ...totals, campaignSources: JSON.parse(campaignSources) }));
+  return { timeZone: 'UTC', periods };
 }
 
 type NotificationReviewRow = {id:string;booking_id:string;recipient_role:string;kind:string;state:string;updated_at:number;has_enquiry:number};

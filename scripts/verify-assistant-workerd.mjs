@@ -245,7 +245,7 @@ try{
   const projectSend=body=>mf.dispatchFetch('https://nasyrtech.test/api/assistant/leads',{
     method:'POST',headers:{Origin:'https://nasyrtech.test',Cookie:projectCookie,'X-Assistant-CSRF':projectInfo.csrf,'Content-Type':'application/json','CF-Connecting-IP':'203.0.113.52'},body:JSON.stringify(body),
   });
-  const projectLead={...manualLead,brief:'Project market: Toronto, Canada\nServices: AI & automation, Websites & e-commerce, Digital marketing\nBudget: undecided\n\nA synthetic website project.',preferredTime:'',preferredInstant:null,calendarConsent:false,emailConsent:true,idempotencyKey:randomUUID()};
+  const projectLead={...manualLead,brief:'Project market: Toronto, Canada\nServices: AI & automation, Websites & e-commerce, Digital marketing\nBudget: undecided\nCampaign link: website_redesign_brief / linkedin\n\nA synthetic website project.',preferredTime:'',preferredInstant:null,calendarConsent:false,emailConsent:true,idempotencyKey:randomUUID()};
   const projectResponse=await projectSend(projectLead);assert.equal(projectResponse.status,201);
   const projectReceipt=await projectResponse.json();assert.equal(projectReceipt.status,'received');assert.match(projectReceipt.message,/delivery is not confirmed/);
   const projectId=projectReceipt.reference.slice(3),projectDeadline=Date.now()+8000;
@@ -401,7 +401,7 @@ try{
       qualification: outcome,
       service_families: '["ai-automation","marketing-growth","websites-ecommerce"]',
       offering_slug: 'website-design',
-      campaign_source: null,
+      campaign_source: 'linkedin',
     }]);
   }
   const inbox = await mf.dispatchFetch('https://nasyrtech.test/api/assistant/admin/leads', {headers: ownerHeaders});
@@ -427,22 +427,26 @@ try{
     const date = daysAgo => new Date(utcToday - daysAgo * dayMs).toISOString().slice(0, 10);
     assert.deepEqual(result, {timeZone: 'UTC', periods: [
       { period: 'previous', startDate: date(56), endDate: date(29),
-        saved: 1, projectEnquiries: 0, meetingRequests: 1, qualified: 0, excluded: 0, unreviewed: 1 },
+        saved: 1, projectEnquiries: 0, meetingRequests: 1, qualified: 0, excluded: 0, unreviewed: 1,
+        withoutReviewedCampaignSource: 1, campaignSources: [] },
       { period: 'current', startDate: date(28), endDate: date(1),
-        projectEnquiries: totals.saved, meetingRequests: 0, unreviewed: 0, ...totals },
+        projectEnquiries: totals.saved, meetingRequests: 0, unreviewed: 0, withoutReviewedCampaignSource: 0,
+        ...totals },
     ]});
   };
-  await fetchAndCheck({saved: 1, qualified: 0, excluded: 1});
+  await fetchAndCheck({saved: 1, qualified: 0, excluded: 1,
+    campaignSources: [{source: 'linkedin', taggedEnquiries: 1, qualified: 0, excluded: 1, unreviewed: 0}]});
   assert.equal((await reviewProject('qualified')).status, 200);
-  await fetchAndCheck({saved: 1, qualified: 1, excluded: 0});
+  await fetchAndCheck({saved: 1, qualified: 1, excluded: 0,
+    campaignSources: [{source: 'linkedin', taggedEnquiries: 1, qualified: 1, excluded: 0, unreviewed: 0}]});
   const removedProject = await mf.dispatchFetch('https://nasyrtech.test/api/assistant/leads/' + projectReceipt.reference, {
     method: 'DELETE', headers: {Origin: 'https://nasyrtech.test', Cookie: projectCookie, 'X-Assistant-CSRF': projectInfo.csrf},
   });
   assert.equal(removedProject.status, 200);
   assert.equal((await reviewProject('qualified')).status, 404);
-  await fetchAndCheck({saved: 0, qualified: 0, excluded: 0});
+  await fetchAndCheck({saved: 0, qualified: 0, excluded: 0, campaignSources: []});
   assert.deepEqual((await db.prepare('SELECT * FROM assistant_lead_reviews').all()).results, []);
-  console.log('PASS: local workerd AI conversation, page privacy, pricing, booking, notification recovery, consent gates, owner lead qualification, aggregate reporting, deletion cascade and blocked redirect (synthetic providers only).');
+  console.log('PASS: local workerd AI conversation, page privacy, pricing, booking, notification recovery, consent gates, owner lead qualification, campaign aggregate reporting, deletion cascade and blocked redirect (synthetic providers only).');
 }finally{
   await mf.dispose();
 }
