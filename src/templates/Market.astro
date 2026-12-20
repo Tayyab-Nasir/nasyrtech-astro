@@ -23,10 +23,14 @@ const project = projects.find(entry => entry.slug === market.caseSlug)!;
 const studio = studioLocations.find(location => location.id === (market.slug === 'new-york' ? 'brooklyn' : market.slug));
 const enquiry = withProjectMarket('/contact/#project-brief', market);
 const isToronto = market.slug === 'toronto';
+const isDubai = market.slug === 'dubai';
 const animation = isToronto && offerings.find(item => item.slug === brief.services.animation.slug);
-const planningEnquiry = isToronto
-  ? withProjectMarket('/contact/?service=websites-ecommerce&offering=website-design#project-brief', market)
-  : enquiry;
+const planning = new Map([
+  ['toronto', { slug: 'website-design', label: 'Discuss your website brief' }],
+  ['dubai', { slug: 'whatsapp-automation', label: 'Discuss your WhatsApp pilot' }],
+]).get(market.slug);
+const planningOffering = offerings.find(item => item.slug === planning?.slug);
+const planningEnquiry = planningOffering ? withProjectMarket(offeringContact(planningOffering), market) : enquiry;
 ---
 <div class="service-area-page">
     <section class="section market-intro city-intro">
@@ -72,9 +76,10 @@ const planningEnquiry = isToronto
     <section class="section market-planning" aria-labelledby="planning-title">
       <div><h2 id="planning-title"><AnimatedWords text="Before you brief us"/></h2><h3>{brief.question}</h3><p>{brief.answer}</p>
         {isToronto && <a class="location-inline" href="/resources/website-redesign-handover/">Use the website redesign handover checklist</a>}
+        {isDubai && <a class="location-inline" href="/downloads/whatsapp-crm-handoff-checklist.csv" download>Download the WhatsApp-to-CRM handoff test</a>}
       </div>
       <div class="market-checklist"><h3>What to send</h3><ul>{brief.checklist.map(item => <li>{item}</li>)}</ul>
-        <a class="market-button" href={planningEnquiry}>{isToronto ? 'Discuss your website brief' : 'Start a project'}</a></div>
+        <a class="market-button" href={planningEnquiry}>{planning?.label ?? 'Start a project'}</a></div>
     </section>
     <section class="section market-delivery" aria-label="Working with the studio">
       {studio ? <div><h2>Our {studio.city} studio</h2><a class="location-inline" href={'/locations/#' + studio.id}>View the studio address and directions</a></div>

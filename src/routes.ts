@@ -35,7 +35,7 @@ const marketSearchTitles = new Map([
 const marketSearchDescriptions = new Map([
   ['toronto', 'Scope a Toronto website or automation project with NasyrTech. Review deliverables, project examples and handover requirements before requesting a quote.'],
   ['new-york', 'Plan a New York City website or workflow automation project. Explore NasyrTech services, project examples and a clear path from your brief to a scoped quote.'],
-  ['dubai', 'Turn Dubai business enquiries into clear next steps with website design, workflow automation and product content. Discuss your project with NasyrTech.'],
+  ['dubai', 'Plan Dubai website, automation and creative projects with NasyrTech. Use the Arabic and English WhatsApp-to-CRM handoff checklist for a sales pilot.'],
 ]);
 const serviceSearchTitles = new Map([
   ['websites-ecommerce', 'Website & E-commerce Development | NasyrTech'],
@@ -58,6 +58,7 @@ const offeringSearchTitles = new Map([
   ['game-prototypes', 'Game Prototypes & Interactive Testing | NasyrTech'],
   ['game-ui-ux', 'Game UI/UX Design Services | NasyrTech'],
   ['3d-explainer-videos', '3D Explainer Video Production | NasyrTech'],
+  ['whatsapp-automation', 'WhatsApp Business Automation & CRM Handoffs | NasyrTech'],
   ['webgl-threejs', 'WebGL & Three.js Development | NasyrTech'],
 ]);
 const offeringSearchDescriptions = new Map([
@@ -67,6 +68,7 @@ const offeringSearchDescriptions = new Map([
   ['website-design', 'Plan a custom website or redesign. Download the editable project brief and URL map, and compare NasyrTech’s design and development packages.'],
   ['go-to-market', 'Plan your product launch with NasyrTech. Define target audiences, positioning, channels, campaign briefs and how your team will measure results.'],
   ['3d-explainer-videos', 'Explain products and processes with 3D animation. Compare production scope, review stages and final formats, then brief NasyrTech on your video.'],
+  ['whatsapp-automation', 'Plan a WhatsApp Business workflow with CRM routing, Arabic and English test cases, and a human handoff. Download the pilot checklist and compare setup scopes.'],
   ['webgl-threejs', 'Build interactive 3D product and web experiences with responsive controls, accessible fallbacks and a defined performance plan. Discuss your project.'],
   ['game-ui-ux', 'Get game menus, HUDs, UI states and editable Figma files for your development team. Compare scope and review rounds, then discuss your game interface.'],
 ]);

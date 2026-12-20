@@ -510,8 +510,9 @@ export const marketBriefs: Record<string, MarketBrief> = {
         relatedSlug: 'website-design',
       },
       automation: {
-        slug: 'business-process-automation',
-        text: 'Carry the fragrance reference and sales territory from the enquiry into the correct rep’s follow-up task.',
+        slug: 'whatsapp-automation',
+        text: 'Keep the sample code and the buyer’s reply language with the CRM enquiry so the distributor rep can pick up the conversation.',
+        relatedSlug: 'business-process-automation',
       },
       marketing: {
         slug: 'email-marketing',
@@ -524,11 +525,11 @@ export const marketBriefs: Record<string, MarketBrief> = {
     },
     checklist: [
       'The fragrance range and approved trade sheets',
-      'The languages your team can review and reply in',
-      'Who owns distributor, quote and sample requests',
+      'Approved Arabic and English replies and a reviewer for each',
+      'A CRM test queue and a named owner for distributor and quote requests',
     ],
-    question: 'Can the same stand page serve English and Arabic readers?',
-    answer: 'Yes, if you have approved copy and someone who can handle replies in each language. Scope the right-to-left layout, product names and form acknowledgements together, then test both versions on a phone before printing the QR code.',
+    question: 'How do you test Arabic and English WhatsApp enquiries before connecting a Dubai sales team?',
+    answer: 'Start with one sample-card enquiry. Ask for a reply language, keep the fragrance code and buyer request when they switch languages, and create one CRM task if the message arrives twice. A named rep takes over price and distributor questions. Check the account, templates and escalation path before connecting the live number.',
   },
   london: {
     headline: 'Walk a merchant through a refund',

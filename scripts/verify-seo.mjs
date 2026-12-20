@@ -662,6 +662,13 @@ const productFilm = pageHtml.get('/services/3d-product-animation/');
 assert(productFilm.includes('href="/downloads/3d-product-animation-shot-brief.csv" download'));
 assert(productFilm.includes('href="/case-studies/tesla-cybertruck/"'));
 assert(productFilm.includes('<title>3D Product Animation from CAD | NasyrTech</title>'));
+const whatsappPilot = pageHtml.get('/services/whatsapp-automation/');
+const dubaiPilot = pageHtml.get('/service-areas/dubai/');
+for (const html of [whatsappPilot, dubaiPilot]) {
+  assert(html.includes('href="/downloads/whatsapp-crm-handoff-checklist.csv" download'));
+}
+assert(whatsappPilot.includes('href="/case-studies/whatsapp-workflow/"'));
+assert(dubaiPilot.includes('offering=whatsapp-automation&amp;market=dubai#project-brief'));
 const contentStrategyPage = pageHtml.get('/services/content-strategy/');
 assert(contentStrategyPage.includes('href="/downloads/content-strategy-brief.csv" download'));
 assert(pageHtml.get('/resources/regional-launch-checklist/').includes('href="/services/content-strategy/"'));

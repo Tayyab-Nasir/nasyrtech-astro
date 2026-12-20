@@ -15,6 +15,7 @@ test('buyer answers are distinct and do not promise search or business outcomes'
     'walmart-store-design':3,
     'workflow-automation':3,
     'website-design':3,
+    'whatsapp-automation':3,
   };
   const titles=[];
   for(const [service,items] of Object.entries(buyerQuestions)) {
