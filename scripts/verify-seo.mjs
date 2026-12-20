@@ -644,7 +644,7 @@ assert(robots.includes('Disallow: /api/') && robots.includes('Disallow: /assista
 console.log('SEO identity, website entity, breadcrumb hierarchy and crawl directives verified.');
 
 // Buyer-focused answers must be visible and match FAQ JSON-LD on the real route.
-const buyerRoutes=['website-design','landing-page-design','shopify-development','walmart-store-design','ebay-store-design','ecommerce-product-pages','workflow-automation','custom-ai-solutions','ai-chatbots','ai-voice-agents','whatsapp-automation','go-to-market','content-strategy'];
+const buyerRoutes=['website-design','landing-page-design','shopify-development','walmart-store-design','ebay-store-design','ecommerce-product-pages','workflow-automation','custom-ai-solutions','ai-chatbots','ai-voice-agents','whatsapp-automation','go-to-market','content-strategy','3d-product-animation'];
 for(const slug of buyerRoutes){
   const document=pageHtml.get(`/services/${slug}/`);
   assert(document,`${slug}: buyer route exists`);
@@ -658,6 +658,10 @@ for(const slug of buyerRoutes){
   assert(document.includes(`offering=${slug}`),`${slug}: enquiry preserves the selected offering`);
 }
 console.log(`${buyerRoutes.length} high-intent buyer pages verified: visible answers, matching FAQ schema and offering-preserving enquiry links.`);
+const productFilm = pageHtml.get('/services/3d-product-animation/');
+assert(productFilm.includes('href="/downloads/3d-product-animation-shot-brief.csv" download'));
+assert(productFilm.includes('href="/case-studies/tesla-cybertruck/"'));
+assert(productFilm.includes('<title>3D Product Animation from CAD | NasyrTech</title>'));
 const contentStrategyPage = pageHtml.get('/services/content-strategy/');
 assert(contentStrategyPage.includes('href="/downloads/content-strategy-brief.csv" download'));
 assert(pageHtml.get('/resources/regional-launch-checklist/').includes('href="/services/content-strategy/"'));

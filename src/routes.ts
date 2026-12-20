@@ -43,6 +43,12 @@ const serviceSearchTitles = new Map([
 const serviceSearchDescriptions = new Map([
   ['websites-ecommerce', 'Plan a business website or Shopify store with clear user journeys, responsive layouts and product content. Compare scope and request a project quote.'],
 ]);
+const specialtySearch = new Map([
+  ['3d-product-animation', {
+    title: '3D Product Animation from CAD | NasyrTech',
+    description: 'Plan a 3D product demo from CAD or approved references. See what to supply, compare film and cutdown packages, and download a 30-second shot brief.',
+  }],
+]);
 const offeringSearchTitles = new Map([
   ['website-design', 'Custom Website Design & Development | NasyrTech'],
   ['walmart-store-design', 'Walmart Brand Shop & Listing Design | NasyrTech'],
@@ -123,9 +129,10 @@ export const pages: Page[] = [
   ...services.map((service, index): Page => ({ path: servicePath(service.id), kind: "service", index, title: serviceSearchTitles.get(service.id) ?? (service.id === 'ai-automation' ? 'AI Automation & Agents for Business | NasyrTech' : `${service.title} Services | NasyrTech`), description: serviceSearchDescriptions.get(service.id) ?? service.description, image: `/images/services/${service.image}-1440.webp`, imageAlt: service.alt })),
   ...specialties.map((item,index):Page=>{
     const worksheet = item.slug === 'workflow-automation';
+    const search = specialtySearch.get(item.slug);
     return {path:`/services/${item.slug}/`, kind:"specialty", index,
-      title: worksheet ? 'Workflow Automation & Savings Calculator | NasyrTech' : `${item.title} | NasyrTech`,
-      description: worksheet ? 'Compare up to three workflows, estimate weekly time saved and see when setup pays back. Plan a workflow automation pilot with NasyrTech.' : item.intro,
+      title: worksheet ? 'Workflow Automation & Savings Calculator | NasyrTech' : search?.title ?? `${item.title} | NasyrTech`,
+      description: worksheet ? 'Compare up to three workflows, estimate weekly time saved and see when setup pays back. Plan a workflow automation pilot with NasyrTech.' : search?.description ?? item.intro,
       image: worksheet ? '/images/services/workflow-worksheet-social.webp' : projects[projectIndex(item.project)].image,
       imageAlt: worksheet ? 'Workflow worksheet example showing 1 hour 45 minutes of estimated weekly capacity from routing 25 enquiries' : projects[projectIndex(item.project)].alt};
   }),

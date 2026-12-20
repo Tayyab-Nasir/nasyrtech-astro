@@ -9,7 +9,7 @@ import { ArrowUpRight, Check } from "@phosphor-icons/react";
 import { services } from "../content";
 import { contactPath, projectIndex } from "../routes";
 import { specialties } from "../showcase-content";
-import { offerings, offeringContact } from "../service-offerings";
+import { offerings, offeringContact, pricingPath } from "../service-offerings";
 import { MotionFilm, ServiceExperience } from "../ShowcaseExperience";
 import { linkFromPage } from "../astro/page-links";
 const projectLink = linkFromPage(Astro.url.pathname);
@@ -39,6 +39,12 @@ const coverSizes = '(max-width: 520px) calc((100vw - 44px) * 80 / 63), (max-widt
       <div>
         <h2><AnimatedWords text={item.first}/><br/><span class="soft-word"><AnimatedWords text={item.second}/></span></h2>
         <p>{item.detail}</p>
+        {item.slug === '3d-product-animation' && (
+          <>
+            <p>Start with the <a href="/downloads/3d-product-animation-shot-brief.csv" download>editable 30-second product animation brief</a>. If your product team uses Fusion, see <a href="https://help.autodesk.com/view/fusion360/ENU/?contextId=TPD-DESIGN-EXPORT">Autodesk’s STEP export guidance</a>. Compare <a href={projectLink(pricingPath(parent.id, item.slug))}>film lengths, cutdowns and aspect ratios</a> in the NasyrTech packages.</p>
+            <p>See the <a href="/case-studies/tesla-cybertruck/">independent Cybertruck web showcase</a> for how a camera move can reveal a product feature. Use the shot brief to plan a film around your own product and approval criteria.</p>
+          </>
+        )}
         {item.slug === 'workflow-automation' && <a class="text-link" href="/resources/choose-first-workflow-automation/">Choose your first workflow automation <ArrowUpRight size={18} aria-hidden="true"/></a>}
         {item.slug === 'mobile-app-development' && <a class="text-link" href="/resources/dubai-mobile-app-scoping/">Read the Dubai mobile app scoping guide <ArrowUpRight size={18} aria-hidden="true"/></a>}
         {item.slug === 'animated-explainer-videos' && <a class="text-link" href="/resources/animated-explainer-brief/">Plan your animated explainer brief <ArrowUpRight size={18} aria-hidden="true"/></a>}
