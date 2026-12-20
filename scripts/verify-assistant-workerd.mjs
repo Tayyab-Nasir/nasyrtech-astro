@@ -395,13 +395,43 @@ try{
   }
   const inbox = await mf.dispatchFetch('https://nasyrtech.test/api/assistant/admin/leads', {headers: ownerHeaders});
   assert.equal((await inbox.json()).leads.find(item => item.id === projectId).qualification, 'excluded');
+  const totalsUrl = 'https://nasyrtech.test/api/assistant/admin/enquiry-totals';
+  const fetchTotals = (headers = ownerHeaders) => mf.dispatchFetch(totalsUrl, { headers });
+  assert.equal((await fetchTotals({})).status, 401);
+  assert.equal((await fetchTotals({...ownerHeaders, 'oai-authenticated-user-id': 'another-user'})).status, 403);
+  assert.equal((await fetchTotals({...ownerHeaders, Origin: 'https://other.example.test'})).status, 403);
+  const utcToday = Math.floor(Date.now() / 86400000) * 86400000;
+  const dayMs = 86400000;
+  await db.batch([
+    db.prepare('UPDATE assistant_leads SET created_at=? WHERE id=?').bind(utcToday - 28 * dayMs, projectId),
+    db.prepare('UPDATE assistant_leads SET created_at=? WHERE id=?').bind(utcToday - 28 * dayMs - 1, manualId),
+    db.prepare('UPDATE assistant_leads SET created_at=?, expires_at=? WHERE id=?').bind(utcToday - dayMs, utcToday, pendingId),
+  ]);
+  const fetchAndCheck = async (totals) => {
+    const response = await fetchTotals();
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('Cache-Control'), /private, no-store/);
+    assert.equal(response.headers.get('X-Robots-Tag'), 'noindex');
+    const result = await response.json();
+    const date = daysAgo => new Date(utcToday - daysAgo * dayMs).toISOString().slice(0, 10);
+    assert.deepEqual(result, {timeZone: 'UTC', periods: [
+      { period: 'previous', startDate: date(56), endDate: date(29),
+        saved: 1, projectEnquiries: 0, meetingRequests: 1, qualified: 0, excluded: 0, unreviewed: 1 },
+      { period: 'current', startDate: date(28), endDate: date(1),
+        projectEnquiries: totals.saved, meetingRequests: 0, unreviewed: 0, ...totals },
+    ]});
+  };
+  await fetchAndCheck({saved: 1, qualified: 0, excluded: 1});
+  assert.equal((await reviewProject('qualified')).status, 200);
+  await fetchAndCheck({saved: 1, qualified: 1, excluded: 0});
   const removedProject = await mf.dispatchFetch('https://nasyrtech.test/api/assistant/leads/' + projectReceipt.reference, {
     method: 'DELETE', headers: {Origin: 'https://nasyrtech.test', Cookie: projectCookie, 'X-Assistant-CSRF': projectInfo.csrf},
   });
   assert.equal(removedProject.status, 200);
   assert.equal((await reviewProject('qualified')).status, 404);
+  await fetchAndCheck({saved: 0, qualified: 0, excluded: 0});
   assert.deepEqual((await db.prepare('SELECT * FROM assistant_lead_reviews').all()).results, []);
-  console.log('PASS: local workerd AI conversation, page privacy, pricing, booking, notification recovery, consent gates, owner lead qualification, deletion cascade and blocked redirect (synthetic providers only).');
+  console.log('PASS: local workerd AI conversation, page privacy, pricing, booking, notification recovery, consent gates, owner lead qualification, aggregate reporting, deletion cascade and blocked redirect (synthetic providers only).');
 }finally{
   await mf.dispose();
 }

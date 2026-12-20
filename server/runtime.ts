@@ -134,6 +134,34 @@ export function ownerIdentity(request: Request, env: AssistantEnv) {
 }
 type LeadRow = {id:string;created_at:number;[key:string]:unknown};
 type ReviewRow = {id:string;start_at:number;end_at:number;state:string;conference:string;updated_at:number;has_enquiry:number};
+async function listOwnerEnquiryTotals(db: D1Database, now: number) {
+  const dayMs = 86400000;
+  const end = Math.floor(now / dayMs) * dayMs;
+  const currentStart = end - 28 * dayMs;
+  const previousStart = currentStart - 28 * dayMs;
+  const { results } = await db.prepare(`
+    WITH periods(label, start_at, end_at) AS (
+      VALUES ('previous', ?, ?), ('current', ?, ?)
+    )
+    SELECT p.label AS period,
+      date(p.start_at / 1000, 'unixepoch') AS startDate,
+      date(p.end_at / 1000, 'unixepoch', '-1 day') AS endDate,
+      COUNT(l.id) AS saved,
+      COUNT(*) FILTER (WHERE l.status = 'received') AS projectEnquiries,
+      COUNT(*) FILTER (WHERE l.status = 'meeting_requested') AS meetingRequests,
+      COUNT(*) FILTER (WHERE q.qualification = 'qualified') AS qualified,
+      COUNT(*) FILTER (WHERE q.qualification = 'excluded') AS excluded,
+      COUNT(*) FILTER (WHERE l.id IS NOT NULL AND
+        (q.qualification IS NULL OR q.qualification = 'unreviewed')) AS unreviewed
+    FROM periods p
+    LEFT JOIN assistant_leads l ON l.created_at >= p.start_at AND l.created_at < p.end_at AND l.expires_at > ?
+    LEFT JOIN assistant_lead_reviews q ON q.lead_id = l.id
+    GROUP BY p.label, p.start_at, p.end_at
+    ORDER BY p.start_at
+  `).bind(previousStart, currentStart, currentStart, end, now).all();
+  return { timeZone: 'UTC', periods: results };
+}
+
 type NotificationReviewRow = {id:string;booking_id:string;recipient_role:string;kind:string;state:string;updated_at:number;has_enquiry:number};
 async function listOwnerLeads(request: Request, db: D1Database, now: number) {
   const cursor=new URL(request.url).searchParams.get('cursor');
@@ -226,7 +254,7 @@ export async function handleAssistant(request: Request, env: AssistantEnv, ctx?:
       const identity=ownerIdentity(request,env);
       return json(identity.authorized?{...identity,calendarConnected:Boolean(scheduling&&specialists.some(specialist=>Boolean(scheduling.specialists[specialist]))),emailConnected:notificationSettingsReady(notifications)}:identity);
     }
-    if ((request.method==='GET'&&['/api/assistant/admin/leads','/api/assistant/admin/booking-review','/api/assistant/admin/notification-review'].includes(path))
+    if ((request.method==='GET'&&['/api/assistant/admin/leads','/api/assistant/admin/enquiry-totals','/api/assistant/admin/booking-review','/api/assistant/admin/notification-review'].includes(path))
       ||(request.method==='POST'&&['/api/assistant/admin/reconcile','/api/assistant/admin/send-pending-notification','/api/assistant/admin/lead-qualification'].includes(path))) {
       const identity=ownerIdentity(request,env);
       if(!identity.authorized){
@@ -234,6 +262,7 @@ export async function handleAssistant(request: Request, env: AssistantEnv, ctx?:
         throw new HttpError(identity.signedIn?403:401,'forbidden','This inbox is available only to the approved studio account.');
       }
       if(path==='/api/assistant/admin/leads'&&request.method==='GET')return json(await listOwnerLeads(request,env.DB,now));
+      if(path==='/api/assistant/admin/enquiry-totals')return json(await listOwnerEnquiryTotals(env.DB,now),200,{'X-Robots-Tag':'noindex'});
       if(path==='/api/assistant/admin/lead-qualification'&&request.method==='POST'){
         if(request.headers.get('Origin')!==new URL(request.url).origin)throw new HttpError(403,'origin_rejected','Please open the studio inbox on the NasyrTech website.');
         await requireSession(request,env,now);
