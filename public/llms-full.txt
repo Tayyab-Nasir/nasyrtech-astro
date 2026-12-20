@@ -1,0 +1,36 @@
+# NasyrTech
+
+> NasyrTech is a creative digital agency offering branding, web and app development, marketing, animation, games and workflow automation.
+
+## Services
+
+- [Service directory](https://www.nasyrtech.com/services/): Explore the studio's service families.
+- [Branding and design](https://www.nasyrtech.com/services/branding-design/): Identity and design services.
+- [Websites and e-commerce](https://www.nasyrtech.com/services/websites-ecommerce/): Website and online-store work.
+- [Apps and digital products](https://www.nasyrtech.com/services/apps-products/): App and digital-product services.
+- [Marketing and growth](https://www.nasyrtech.com/services/marketing-growth/): Digital marketing services.
+- [Animation and video](https://www.nasyrtech.com/services/animation-video/): Animation and video services.
+- [Games and interactive experiences](https://www.nasyrtech.com/services/games-experiences/): Game and interactive experience services.
+- [AI and automation](https://www.nasyrtech.com/services/ai-automation/): AI and workflow automation services.
+- [Pricing and package details](https://www.nasyrtech.com/pricing/): Current USD prices, deliverables and review rounds.
+
+## Work and resources
+
+- [Portfolio](https://www.nasyrtech.com/portfolio/): Project work and original concepts.
+- [Case studies](https://www.nasyrtech.com/case-studies/): Project descriptions and scope.
+- [Canadian Design Resource Center](https://www.nasyrtech.com/case-studies/cdrc/): Branding and website project.
+- [NasyrTech identity](https://www.nasyrtech.com/case-studies/nasyrtech/): In-house identity.
+- [Resources](https://www.nasyrtech.com/resources/): Practical guides for buyers.
+- [Choosing a first workflow](https://www.nasyrtech.com/resources/choose-first-workflow-automation/): A guide to selecting automation work.
+- [Website enquiry handoff](https://www.nasyrtech.com/resources/website-enquiry-handoff/): A guide to routing enquiries.
+
+## Company and contact
+
+- [About](https://www.nasyrtech.com/about/): Agency information.
+- [Locations](https://www.nasyrtech.com/locations/): Studio addresses.
+- [Service areas](https://www.nasyrtech.com/service-areas/): City service guides.
+- [Contact](https://www.nasyrtech.com/contact/): Project enquiries.
+
+## Optional
+
+- [Sitemap](https://www.nasyrtech.com/sitemap.xml): Public pages.

@@ -55,3 +55,4 @@ The studio directory gives the addresses in Toronto, Sheridan, Brooklyn and Duba
 ## Optional
 
 - [Complete public URL sitemap](https://www.nasyrtech.com/sitemap.xml)
+- [Expanded NasyrTech guide](https://www.nasyrtech.com/llms-full.txt)

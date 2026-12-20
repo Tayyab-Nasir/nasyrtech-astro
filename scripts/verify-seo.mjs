@@ -588,12 +588,19 @@ for (const line of assistantGuide.split('\n').filter(line => line.startsWith('- 
   assert(!guidePaths.has(url.pathname), `Repeated llms.txt destination: ${url.pathname}`);
   guidePaths.add(url.pathname);
   if (!pageHtml.has(url.pathname)) {
-    assert(['/downloads/website-redesign-brief.txt','/sitemap.xml'].includes(url.pathname), `Unpublished llms.txt destination: ${url.pathname}`);
+    assert(['/downloads/website-redesign-brief.txt','/sitemap.xml','/llms-full.txt'].includes(url.pathname), `Unpublished llms.txt destination: ${url.pathname}`);
     await access('dist/client' + url.pathname);
   }
 }
-for (const path of ['/services/','/pricing/','/case-studies/','/resources/','/locations/','/service-areas/','/contact/']) assert(guidePaths.has(path));
+for (const path of ['/services/','/pricing/','/case-studies/','/resources/','/locations/','/service-areas/','/contact/','/llms-full.txt']) assert(guidePaths.has(path));
 console.log(`llms.txt verified with ${guidePaths.size} public destinations.`);
+const expandedGuide = (await readFile('dist/client/llms-full.txt', 'utf8')).replace(/\r\n/g, '\n');
+assert(expandedGuide.startsWith('# NasyrTech\n\n> '));
+for (const [, destination] of expandedGuide.matchAll(/\]\(([^)\s]+)\)/g)) {
+  const url = new URL(destination);
+  assert.equal(url.href, base + url.pathname);
+  assert(pageHtml.has(url.pathname) || url.pathname === '/sitemap.xml', `Unpublished llms-full.txt destination: ${url.pathname}`);
+}
 assert(robots.includes(`Sitemap: ${base}/sitemap.xml`));
 assert(robots.includes(`Sitemap: ${base}/services-sitemap.xml`));
 assert(robots.includes('Disallow: /api/') && robots.includes('Disallow: /assistant-inbox'));
