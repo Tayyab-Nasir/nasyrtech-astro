@@ -28,7 +28,7 @@ export const marketBriefs: Record<string, MarketBrief> = {
     services: {
       website: {
         slug: 'landing-page-design',
-        text: "Show one everyday task, with sample figures and a clear route to request a walkthrough.",
+        text: "Show a representative payment or reconciliation step with sample figures. Place the demo request beside it and tell the buyer who will reply.",
         relatedSlug: 'website-design',
       },
       automation: {
@@ -45,12 +45,12 @@ export const marketBriefs: Record<string, MarketBrief> = {
       },
     },
     checklist: [
-      "The customer task and the next action you want",
-      "A sample workflow with fictional figures and the person who reviews exceptions",
-      "Existing pages or systems, approved content and the project approver",
+      "One audience and the action you want them to take",
+      "Approved sample figures and the person who reviews product claims",
+      "Current page URLs, enquiry fields and the team that should receive a test request",
     ],
-    question: "What should a Toronto digital project brief include?",
-    answer: "Choose the audience and the task you want to improve. For a website, share the pages, content and enquiry path; for automation, identify the systems, owner and exceptions. For marketing, describe the audience and offer. For an explainer, add a sample workflow, the confusing step, where the film will play and who approves the script.",
+    question: "What should a Toronto financial services website redesign brief include?",
+    answer: "Start with one audience and one next step, such as helping a finance team understand a payments product and request a demo. Ask the agency how it will use sample data, keep important URLs working and confirm enquiries reach the right owner. Agree on who approves the copy and which checks must pass before launch.",
   },
   'new-york': {
     headline: "Help a specifier choose a finish",
