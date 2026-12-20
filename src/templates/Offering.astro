@@ -35,6 +35,7 @@ const faqs=[{title:`What does ${item.title.toLowerCase()} include?`,copy:`${item
         {isWebsiteDesign && <a class="text-link redesign-brief-related" href="#website-redesign-brief">Get the website redesign brief <ArrowUpRight size={19} aria-hidden="true"/></a>}
         {item.slug === 'go-to-market' && <a class="text-link redesign-brief-related" href="/resources/regional-launch-checklist/">Get the product launch checklist <ArrowUpRight size={19} aria-hidden="true"/></a>}
         {item.slug === 'go-to-market' && <a class="text-link redesign-brief-related" href="/resources/gtm-engineering-sales-sequences/">How GTM engineering connects your CRM and sales sequences <ArrowUpRight size={19} aria-hidden="true"/></a>}
+        {item.slug === '3d-explainer-videos' && <a class="text-link redesign-brief-related" href="/resources/2d-vs-3d-explainer-videos/">Compare 2D, 3D and hybrid explainer videos <ArrowUpRight size={19} aria-hidden="true"/></a>}
         {item.slug === 'wordpress-webflow' && <a class="text-link redesign-brief-related" href={projectLink(websiteRedesignBriefPath)}>Plan your redesign and URL migration <ArrowUpRight size={19} aria-hidden="true"/></a>}
       </div>
       <div class="offering-scope-grid">{item.scope.map((scope,i)=><div><span>0{i+1}<Icon size={26} weight="light"/></span><h3><AnimatedWords text={scope}/></h3></div>)}</div>
