@@ -1,4 +1,11 @@
 ---
+import { plansFor, priceSummary } from '../pricing-data';
+import { offerings, pricingPath } from '../service-offerings';
+
+const explainer = offerings.find(item => item.slug === '3d-explainer-videos');
+if (!explainer) throw new Error('Missing 3D explainer service');
+const plans = plansFor(explainer);
+const connected = plans[2];
 ---
 <article class="resource-article">
   <header class="section resource-article-header">
@@ -28,6 +35,12 @@
 <h2>A practical hybrid approach</h2>
 <p>Imagine a fictional manufacturer explaining a new filtration unit. A short 3D cutaway shows where the filter sits. Two-dimensional labels identify the components, and a simple diagram explains the maintenance sequence. The product team checks the cutaway; the service team checks the maintenance instructions. The example is illustrative, not a claim about a NasyrTech client or a finished installation.</p>
 <p>This approach can focus the detailed work where depth adds information. It does not automatically make the project cheaper: a complex 3D model, multiple languages and several delivery formats can still expand the scope.</p>
+<h2 id="3d-explainer-cost">How much does a 3D explainer video cost?</h2>
+<p>NasyrTech’s {connected.name} package for a 60-second 3D explainer is {priceSummary(connected)} for five scenes and up to five simple models. The estimated production window is {connected.delivery}. Shorter packages cover fewer scenes and models. Compare the model work, review rounds, and final formats before choosing a package.</p>
+<ul>
+{plans.map(plan => <li><strong>{plan.name}: {priceSummary(plan)}</strong> · {plan.summary} · estimated {plan.delivery}</li>)}
+</ul>
+<p>For software onboarding built around menus and screen states, ask for a 2D or hybrid estimate as well. Use 3D when a shot needs to show the product turning, opening, or moving in space. Complex character rigging and fluid simulations require a separate scope. Confirm the voiceover, captions, usage rights, and editable files on the quote. <a href={pricingPath('animation-video', explainer.slug)}>Compare the 3D explainer packages</a>.</p>
 <h2>What actually changes the quote?</h2>
 <p>Duration matters, but two videos of the same length can need very different work. Compare estimates using the same assumptions:</p>
 <ol>
@@ -39,7 +52,7 @@
 <li><strong>Outputs:</strong> Specify the main duration, aspect ratios, resolutions, social cutdowns and any required editable project files.</li>
 <li><strong>Future use:</strong> Clarify rights to the finished work, music, fonts, stock, talent and source assets, and whether the 3D model can be reused in later campaigns.</li>
 </ol>
-<p>Request a line-item scope and production schedule from each supplier. Avoid comparing headline prices until the number of scenes, revisions, deliverables and rights are comparable. A real estimate depends on the brief; no fixed price or delivery time is implied here.</p>
+<p>Request a line-item scope and production schedule from each supplier. Avoid comparing headline prices until the number of scenes, revisions, deliverables and rights are comparable. Confirm the project price and delivery window against your brief.</p>
 <h2>A five-question briefing exercise</h2>
 <p>Before contacting a studio, write down:</p>
 <ul>
