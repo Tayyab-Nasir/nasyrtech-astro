@@ -6,7 +6,7 @@ import { pages, origin, servicePath } from '../src/routes.ts';
 import { offerings, offeringLink } from '../src/service-offerings.ts';
 import { plansFor } from '../src/pricing-data.ts';
 import { specialties } from '../src/showcase-content.ts';
-import { socialProfiles } from '../src/social-links.ts';
+import { clutchProfileUrl, socialProfiles } from '../src/social-links.ts';
 import { studioContact, studioLocations, studioLocationRoles, studioLocationSummary, serviceMarkets, mapUrl } from '../shared/studio-locations.ts';
 import { markets, marketPath } from '../src/market-index.ts';
 
@@ -31,7 +31,7 @@ const organization = {
   "@context": "https://schema.org", "@type": "Organization", "@id": `${origin}/#organization`,
   name: "NasyrTech", url: `${origin}/`, email: studioContact.email, telephone: studioContact.telephone,
   address: places.map(place => place.address), location: places, areaServed,
-  contactPoint: { "@type": "ContactPoint", contactType: "sales", email: studioContact.email, telephone: studioContact.telephone, url: `${origin}/contact/` }, logo: `${origin}/images/nasyrtech-logo.png`, sameAs: [...socialProfiles.map(profile => profile.url), 'https://x.com/NasyrTech'],
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", email: studioContact.email, telephone: studioContact.telephone, url: `${origin}/contact/` }, logo: `${origin}/images/nasyrtech-logo.png`, sameAs: [...socialProfiles.map(profile => profile.url), 'https://x.com/NasyrTech', clutchProfileUrl],
   description: `Creative digital agency for branding, websites, apps, games, animation, marketing and custom AI automation. ${studioLocationSummary}`,
   hasOfferCatalog: { "@type": "OfferCatalog", name: "NasyrTech services", itemListElement: services.map(service => ({
     "@type": "OfferCatalog", name: service.title, url: `${origin}/services/${service.id}/`, itemListElement: service.items.map(name => ({

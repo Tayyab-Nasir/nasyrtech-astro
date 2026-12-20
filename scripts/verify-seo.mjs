@@ -14,6 +14,9 @@ async function readDocument(file) {
 const html = await readDocument("dist/client/index.html");
 const documents = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
 const organization = documents.find(item => item["@type"] === "Organization");
+const clutchProfileUrl = 'https://clutch.co/profile/nasyrtech';
+assert(organization?.sameAs.includes(clutchProfileUrl), 'Organization links to the canonical Clutch profile');
+assert((await readDocument('dist/client/about/index.html')).includes(`href="${clutchProfileUrl}"`), 'About page exposes the Clutch profile link');
 const faq = documents.find(item => item["@type"] === "FAQPage");
 assert.equal(organization.hasOfferCatalog.itemListElement.length, 7);
 assert.equal(faq.mainEntity.length, 9);
