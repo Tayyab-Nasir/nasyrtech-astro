@@ -73,6 +73,8 @@ assert(airlineGuide.includes('/images/emirates-seat-experience/cabin-plan.webp')
 const airlineWorksheet = '/downloads/airline-seat-map-pilot-checklist.csv';
 assert(airlineGuide.includes(`href="${airlineWorksheet}" download`), 'Airline guide offers a direct pilot worksheet download');
 await access(`dist/client${airlineWorksheet}`);
+const airlineSandbox = '/downloads/airline-seat-checkout-sandbox/';
+assert(airlineGuide.includes(`href="${airlineSandbox}"`), 'Airline guide links directly to the checkout sandbox');
 assert(pageHtml.get('/resources/').includes(airlineGuidePath), 'Resources directory links to the airline guide');
 const dubaiAppPath = '/resources/dubai-mobile-app-scoping/';
 const dubaiApp = pageHtml.get(dubaiAppPath);
@@ -260,18 +262,12 @@ for (const route of routes) {
   for (const match of document.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
     const url = new URL(match[1].replaceAll("&amp;", "&"), base + route.path);
     if (url.origin !== base) continue;
-    if (url.pathname === '/downloads/airline-seat-checkout-sandbox.html') {
-      const sandbox = await readDocument(`dist/client${url.pathname}`);
-      assert(sandbox.includes('<meta name="robots" content="noindex">'), 'Sandbox stays out of the index.');
-      checkedLinks++;
-      continue;
-    }
     if (/\.(mp4|vtt|webp|png|svg|pdf|txt|csv|xlsx)$/.test(url.pathname)) {
       await access(`dist/client${url.pathname}`);
       checkedLinks++;
       continue;
     }
-    const target = url.pathname.startsWith(matchdayDemoPath) || [emiratesDemoPath, burgerDemoPath, bookieDemoPath].includes(url.pathname)
+    const target = url.pathname.startsWith(matchdayDemoPath) || [emiratesDemoPath, burgerDemoPath, bookieDemoPath, airlineSandbox].includes(url.pathname)
       ? await readDocument(`dist/client${url.pathname}index.html`)
       : pageHtml.get(url.pathname);
     assert(target, `${route.path}: missing destination ${url.pathname}`);
@@ -284,7 +280,9 @@ const serviceSitemap = await readFile("dist/client/service-areas-sitemap.xml", "
 assert.deepEqual([...serviceSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname).sort(),
   ['/service-areas/', ...marketRoutes.map(route => route.path)].sort());
 const catalogSitemap = await readFile("dist/client/services-sitemap.xml", "utf8");
-for (const path of [matchdayDemoPath, emiratesDemoPath, burgerDemoPath, bookieDemoPath]) {
+assert((await readDocument(`dist/client${airlineSandbox}index.html`)).includes('<meta name="robots" content="noindex">'),
+  'The checkout sandbox has a noindex directive.');
+for (const path of [matchdayDemoPath, emiratesDemoPath, burgerDemoPath, bookieDemoPath, airlineSandbox]) {
   assert(![sitemap, serviceSitemap, catalogSitemap].some(xml => xml.includes(path)), `${path} remains outside public sitemaps.`);
 }
 for (const document of [sitemap, serviceSitemap, catalogSitemap]) {
