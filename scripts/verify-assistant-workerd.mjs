@@ -115,6 +115,17 @@ try{
   assert.equal((await count(launchCount, {'Sec-GPC': '1'})).status, 204);
   const launch = (await db.prepare('SELECT page, total FROM site_daily_counts WHERE channel=? ORDER BY page').bind(launchCount.channel).all()).results;
   assert.deepEqual(launch, [{page: '/contact/', total: 1}, {page: launchCount.page, total: 1}]);
+  const youtube = {event: 'page_open', page: '/contact/', channel: 'channel_profile:youtube'};
+  for (const fields of [
+    {...youtube, page: sample.page}, {...youtube, page: '/'},
+    {...youtube, event: 'worksheet_brief_start'},
+  ]) assert.equal((await count(fields)).status, 400);
+  assert.equal((await count(youtube, {'Sec-GPC': '1'})).status, 204);
+  assert.equal((await count(youtube, {DNT: '1'})).status, 204);
+  assert.equal((await count({...youtube, consent:false})).status, 204);
+  assert.equal((await count(youtube)).status, 204);
+  assert.deepEqual((await dailyRows()).results.filter(row => row.channel === youtube.channel).map(({day, ...row}) => row),
+    [{page: '/contact/', event: 'page_open', channel: youtube.channel, total: 1}]);
   assert.deepEqual((await db.prepare('PRAGMA table_info(site_daily_counts)').all()).results.map(row => row.name),
     ['day', 'page', 'event', 'channel', 'total']);
   console.log('PASS: daily totals increment atomically and omit private input, blocked requests and expired dates.');

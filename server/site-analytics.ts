@@ -1,5 +1,5 @@
 import { pages } from '../src/routes';
-import { analyticsChannels, analyticsEvents, countablePage, worksheetPath } from '../shared/site-analytics';
+import { analyticsChannels, analyticsEvents, countablePage, worksheetPath, youtubeProfileChannel } from '../shared/site-analytics';
 import { isRedesignLanding, launchCampaign, redesignCampaign } from '../shared/workflow-campaign';
 import { bodyJSON, HttpError } from './validation';
 
@@ -28,6 +28,7 @@ export async function recordSiteCount(request: Request, db: D1Database): Promise
         typeof page !== 'string' || !publicPages.has(page) ||
         typeof channel !== 'string' || !channels.has(channel)) return reply(400);
     if (event !== 'page_open' && page !== worksheetPath) return reply(400);
+    if (channel === youtubeProfileChannel && (page !== '/contact/' || event !== 'page_open')) return reply(400);
     if (channel !== 'untagged' && page !== '/contact/') {
       const campaign = channel.split(':')[0];
       const validLanding = campaign === launchCampaign.name ? page === launchCampaign.articlePath
