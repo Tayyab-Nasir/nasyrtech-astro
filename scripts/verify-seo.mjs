@@ -632,7 +632,7 @@ assert(robots.includes('Disallow: /api/') && robots.includes('Disallow: /assista
 console.log('SEO identity, website entity, breadcrumb hierarchy and crawl directives verified.');
 
 // Buyer-focused answers must be visible and match FAQ JSON-LD on the real route.
-const buyerRoutes=['website-design','landing-page-design','shopify-development','ecommerce-product-pages','workflow-automation','custom-ai-solutions','ai-chatbots','ai-voice-agents','whatsapp-automation','go-to-market'];
+const buyerRoutes=['website-design','landing-page-design','shopify-development','ecommerce-product-pages','workflow-automation','custom-ai-solutions','ai-chatbots','ai-voice-agents','whatsapp-automation','go-to-market','content-strategy'];
 for(const slug of buyerRoutes){
   const document=pageHtml.get(`/services/${slug}/`);
   assert(document,`${slug}: buyer route exists`);
@@ -646,6 +646,10 @@ for(const slug of buyerRoutes){
   assert(document.includes(`offering=${slug}`),`${slug}: enquiry preserves the selected offering`);
 }
 console.log(`${buyerRoutes.length} high-intent buyer pages verified: visible answers, matching FAQ schema and offering-preserving enquiry links.`);
+const contentStrategyPage = pageHtml.get('/services/content-strategy/');
+assert(contentStrategyPage.includes('href="/downloads/content-strategy-brief.csv" download'));
+assert(pageHtml.get('/resources/regional-launch-checklist/').includes('href="/services/content-strategy/"'));
+await access('dist/client/downloads/content-strategy-brief.csv');
 const worksheetPage = pageHtml.get('/services/workflow-automation/');
 assert(worksheetPage.includes('id="time-savings"') && worksheetPage.includes('first pilot') && worksheetPage.includes('2.3 weeks'));
 assert(worksheetPage.includes('property="og:image" content="' + base + '/images/services/workflow-worksheet-social.webp"'));

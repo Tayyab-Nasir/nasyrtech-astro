@@ -4,7 +4,7 @@ import {buyerQuestions} from '../../src/buyer-questions.ts';
 test('buyer answers are distinct and do not promise search or business outcomes',()=>{
   // Published service routes, not an outdated count (which also misses substitutions).
   assert.deepEqual(Object.keys(buyerQuestions).sort(), [
-    '3d-explainer-videos','ai-chatbots','ai-voice-agents','custom-ai-solutions','ecommerce-product-pages',
+    '3d-explainer-videos','ai-chatbots','ai-voice-agents','content-strategy','custom-ai-solutions','ecommerce-product-pages',
     'go-to-market','landing-page-design',
     'shopify-development','website-design','whatsapp-automation','workflow-automation',
   ]);

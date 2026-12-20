@@ -53,6 +53,7 @@ const offeringSearchTitles = new Map([
   ['webgl-threejs', 'WebGL & Three.js Development | NasyrTech'],
 ]);
 const offeringSearchDescriptions = new Map([
+  ['content-strategy', 'Get a content audit, buyer-led topic map, editorial calendar and writing briefs from NasyrTech. Download a worked example and compare strategy packages.'],
   ['website-design', 'Plan a custom website or redesign. Download the editable project brief and URL map, and compare NasyrTech’s design and development packages.'],
   ['go-to-market', 'Plan your product launch with NasyrTech. Define target audiences, positioning, channels, campaign briefs and how your team will measure results.'],
   ['3d-explainer-videos', 'Explain products and processes with 3D animation. Compare production scope, review stages and final formats, then brief NasyrTech on your video.'],
