@@ -21,6 +21,11 @@
 - [Canadian Design Resource Center](https://www.nasyrtech.com/case-studies/cdrc/): Branding and website project.
 - [NasyrTech identity](https://www.nasyrtech.com/case-studies/nasyrtech/): In-house identity.
 - [Resources](https://www.nasyrtech.com/resources/): Practical guides for buyers.
+- [3D airline seat map pilot](https://www.nasyrtech.com/resources/3d-airline-seat-map/): Interactive seat preview and an airline booking pilot plan.
+- [Workflow automation quote checklist](https://www.nasyrtech.com/resources/workflow-automation-quote-checklist/): Compare scope, fees, acceptance checks and handover.
+- [AI workflow testing checklist](https://www.nasyrtech.com/resources/ai-workflow-testing/): Test routing, duplicate handling, failures and human review.
+- [2D vs 3D explainer videos](https://www.nasyrtech.com/resources/2d-vs-3d-explainer-videos/): Compare 2D, 3D and hybrid approaches before commissioning a film.
+- [Dubai restaurant launch marketing](https://www.nasyrtech.com/resources/dubai-restaurant-launch-marketing/): Connect bilingual mobile pages and creator ads to a reservation journey.
 - [Choosing a first workflow](https://www.nasyrtech.com/resources/choose-first-workflow-automation/): A guide to selecting automation work.
 - [Website enquiry handoff](https://www.nasyrtech.com/resources/website-enquiry-handoff/): A guide to routing enquiries.
 
