@@ -12,6 +12,7 @@ test('buyer answers are distinct and do not promise search or business outcomes'
     '3d-product-animation':4,
     'ebay-store-design':3,
     'ecommerce-product-pages':3,
+    'shopify-development':3,
     'walmart-store-design':3,
     'workflow-automation':3,
     'website-design':3,

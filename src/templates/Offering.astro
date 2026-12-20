@@ -20,6 +20,7 @@ const {index} = Astro.props;
 const item=offerings[index],family=services[item.parent],Icon=icons[item.parent];
 const isGameInterface = item.slug === 'game-ui-ux';
 const isWebsiteDesign = item.slug === 'website-design';
+const isShopify = item.slug === 'shopify-development';
 const isContentStrategy = item.slug === 'content-strategy';
 const isWalmartStore = item.slug === 'walmart-store-design';
 const isEbayStore = item.slug === 'ebay-store-design';
@@ -57,6 +58,18 @@ const faqs=[{title:isEbayStore ? 'What do eBay Store design services include?' :
     </section>
     {isGameInterface && <GameInterfaceBrief item={item}/>}
     {isWebsiteDesign && <WebsiteRedesignBrief item={item}/>}
+    {isShopify && (
+      <section class="section resource-reading" id="shopify-redesign-checklist" aria-labelledby="shopify-redesign-checklist-heading">
+        <h2 id="shopify-redesign-checklist-heading">What should you test before a Shopify redesign goes live?</h2>
+        <p>Before publishing a redesigned Shopify theme, test the same products in the current and preview themes. Keep valuable product and collection addresses where possible, check redirects for any that change, and confirm that the selected variant, price, stock status and quantity carry from the product page into the cart and checkout.</p>
+        <ol>
+          <li><strong>Search and campaigns.</strong> Record priority product and collection URLs before the work. Open links from search, ads and email after launch. Check the final page, canonical and availability of the right product.</li>
+          <li><strong>Variants and cart.</strong> Try a direct link to an available variant and switch to one that is out of stock. Verify the labels and purchase controls, then place an available variant in the cart and check its SKU, price and quantity.</li>
+          <li><strong>Checkout and support.</strong> On an agreed test order, confirm shipping and any required app steps. Name the person who can restore the previous theme and agree who will check for errors after publishing.</li>
+        </ol>
+        <p>Use the <a href="/downloads/shopify-redesign-launch-scorecard.csv" download>editable Shopify redesign launch scorecard</a> to record the expected result, owner and evidence for each test. Review <a href="/case-studies/beautyline/">the Beautyline Shopify storefront</a> for a real NasyrTech example of a product page carrying the selected item and quantity into the basket. Shopify explains when and how to use <a href="https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect">URL redirects</a>.</p>
+      </section>
+    )}
     <ServiceProcess story={story}/>
     <section class="section offering-work"><div class="section-intro"><h2><AnimatedWords text="See the thinking."/><br/><span class="soft-word"><AnimatedWords text="Explore the work."/></span></h2>{isGameInterface ? <p>The Boddle case study shows how two game screens guide the player through a task and keep help within reach.</p> : <p>Relevant projects from the NasyrTech portfolio.<br/>Each case study brings the approach into focus.</p>}</div><div class="portfolio-exhibition-grid">{projectsByFamily[item.parent].map(project=><PortfolioCard index={projectIndex(project)}/>)}</div></section>
     <section class="section offering-package-callout"><Icon size={45} weight="light"/><div><h2><AnimatedWords text="The right scope for you."/></h2>{isGameInterface ? <p>{focused.name} covers {focused.summary.toLowerCase()} for {priceSummary(focused)}, with editable Figma files and export assets. The estimated delivery window is {focused.delivery}.</p> : <p>Packages from {priceSummary(focused)}. Compare the deliverables, production stages and review rounds, then choose your next move.</p>}</div><a href={projectLink(pricingPath(family.id,item.slug))} class="pill-button">Compare packages <ArrowUpRight size={20}/></a></section>
