@@ -645,7 +645,7 @@ const assistantGuide = await readFile('dist/client/llms.txt', 'utf8');
 assert(assistantGuide.startsWith('# NasyrTech\n\n> '));
 const guidePaths = new Set();
 for (const line of assistantGuide.split('\n').filter(line => line.startsWith('- '))) {
-  const link = line.match(/^- \[[^\]]+\]\(([^)\s]+)\)$/);
+  const link = line.match(/^- \[[^\]]+\]\(([^)\s]+)\)(?:: \S.*)?$/);
   assert(link, `Invalid Markdown link in llms.txt: ${line}`);
   const url = new URL(link[1]);
   assert.equal(url.origin, base);
