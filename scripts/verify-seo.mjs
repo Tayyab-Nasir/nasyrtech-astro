@@ -14,6 +14,9 @@ async function readDocument(file) {
 const html = await readDocument("dist/client/index.html");
 const documents = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
 const organization = documents.find(item => item["@type"] === "Organization");
+const clutchProfileUrl = 'https://clutch.co/profile/nasyrtech';
+assert(organization?.sameAs.includes(clutchProfileUrl), 'Organization links to the canonical Clutch profile');
+assert((await readDocument('dist/client/about/index.html')).includes(`href="${clutchProfileUrl}"`), 'About page exposes the Clutch profile link');
 const faq = documents.find(item => item["@type"] === "FAQPage");
 assert.equal(organization.hasOfferCatalog.itemListElement.length, 7);
 assert.equal(faq.mainEntity.length, 9);
@@ -38,24 +41,54 @@ console.log("SEO output verified: one H1/canonical, 7 readable service sections,
 
 const routes = JSON.parse(await readFile("dist/client/route-manifest.json", "utf8"));
 const marketRoutes = routes.filter(route => route.kind === 'market');
-assert.equal(routes.length - marketRoutes.length, 143, "Expected published non-market pages including WildKard.");
+assert.equal(routes.length - marketRoutes.length, 147, "Expected published non-market pages including the automation quote guide.");
 assert.equal(marketRoutes.length, 41);
 for (const slug of ['toronto', 'vancouver', 'new-york', 'sheridan', 'san-francisco', 'los-angeles', 'austin', 'washington-dc', 'chicago', 'boston', 'seattle', 'dallas', 'houston', 'denver', 'miami', 'dubai', 'london', 'sydney']) {
   assert(marketRoutes.some(route => route.path === `/service-areas/${slug}/`), `Missing city guide: ${slug}`);
 }
 const torontoPath = '/services/explainer-videos-toronto/';
 const pageHtml = new Map(await Promise.all(routes.map(async route => [route.path, await readDocument(`dist/client${route.path}index.html`)])));
+const quotePath = '/resources/workflow-automation-quote-checklist/';
+const quoteGuide = pageHtml.get(quotePath);
+assert(quoteGuide?.includes('Workflow Automation Quotes: A Toronto Buyer’s Checklist') && quoteGuide.includes('"@type":"Article"'), 'Automation quote guide has its headline and article metadata');
+assert(pageHtml.get('/resources/')?.includes(`href="${quotePath}"`) && pageHtml.get('/resources/choose-first-workflow-automation/')?.includes(`href="${quotePath}"`), 'Automation quote guide is linked from the directory and related guide');
+assert(quoteGuide.includes('/downloads/automation-quote-comparison.csv') && quoteGuide.includes('/images/resources/automation-quote-review-flow.svg'), 'Automation quote guide exposes the worksheet and routing diagram');
+for (const asset of ['downloads/automation-quote-comparison.csv', 'images/resources/automation-quote-review-flow.svg', 'images/resources/automation-quote-comparison.webp']) await access(`dist/client/${asset}`);
+for (const [path, image] of [
+  ['/resources/2d-vs-3d-explainer-videos/', '/images/resources/2d-vs-3d-explainer.webp'],
+  ['/resources/ai-workflow-testing/', '/images/resources/ai-workflow-testing.webp'],
+  ['/resources/dubai-restaurant-launch-marketing/', '/images/resources/dubai-restaurant-launch.webp'],
+]) {
+  assert(pageHtml.get(path)?.includes(image), `${path}: article image`);
+  assert(pageHtml.get('/resources/')?.includes(`href="${path}"`), `${path}: resource directory link`);
+  await access(`dist/client${image}`);
+}
+assert(pageHtml.get('/resources/ai-workflow-testing/')?.includes('/downloads/ai-workflow-acceptance-checklist.csv'), 'Workflow guide links to its checklist');
+await access('dist/client/downloads/ai-workflow-acceptance-checklist.csv');
 const airlineGuidePath = '/resources/3d-airline-seat-map/';
 const airlineGuide = pageHtml.get(airlineGuidePath);
 assert(airlineGuide.includes('/labs/emirates-seat-experience/'), 'Airline guide links to the live demo');
 assert(airlineGuide.includes('/images/emirates-seat-experience/seat-view.webp'), 'Airline guide shows the seat view');
 assert(airlineGuide.includes('/images/emirates-seat-experience/cabin-plan.webp'), 'Airline guide shows the cabin plan');
+const airlineWorksheet = '/downloads/airline-seat-map-pilot-checklist.csv';
+assert(airlineGuide.includes(`href="${airlineWorksheet}" download`), 'Airline guide offers a direct pilot worksheet download');
+await access(`dist/client${airlineWorksheet}`);
+const airlineSandbox = '/downloads/airline-seat-checkout-sandbox/';
+assert(airlineGuide.includes(`href="${airlineSandbox}"`), 'Airline guide links directly to the checkout sandbox');
 assert(pageHtml.get('/resources/').includes(airlineGuidePath), 'Resources directory links to the airline guide');
 const dubaiAppPath = '/resources/dubai-mobile-app-scoping/';
 const dubaiApp = pageHtml.get(dubaiAppPath);
 assert(dubaiApp && dubaiApp.includes('/services/mobile-app-development/'), 'Dubai guide links to app service');
 assert(dubaiApp.includes('/images/resources/dubai-app-scoping.webp'), 'Dubai guide includes its image');
 assert(pageHtml.get('/resources/').includes(dubaiAppPath), 'Resources directory links to Dubai guide');
+for (const [source, guide] of [
+  ['/case-studies/emirates-seat-experience/', airlineGuidePath],
+  ['/services/mobile-app-development/', dubaiAppPath],
+  ['/services/animated-explainer-videos/', '/resources/animated-explainer-brief/'],
+]) {
+  assert(pageHtml.get(source)?.includes(`href="${guide}"`), `${source} links to its practical guide`);
+  assert(pageHtml.get(guide)?.includes(`href="${source}"`), `${guide} links back to ${source}`);
+}
 const astroVersion = JSON.parse(await readFile("node_modules/astro/package.json", "utf8")).version;
 const generator = `<meta name="generator" content="Astro v${astroVersion}">`;
 for (const [path, document] of pageHtml) {
@@ -79,6 +112,8 @@ for (const {path, kind} of routes) {
   const article = schemas.find(node => node.mainEntity?.['@type'] === 'Article')?.mainEntity;
   assert(article?.headline && article?.datePublished && article?.dateModified, `${path}: article metadata`);
   assert.equal(article.mainEntityOfPage, canonical, `${path}: article canonical`);
+  const visibleRevision = document.match(/Updated\s+<time datetime="(\d{4}-\d{2}-\d{2})">/)?.[1];
+  if (visibleRevision) assert.equal(article.dateModified, visibleRevision, `${path}: article edit date must match the visible revision`);
   const entry = resourceSitemap.split('</url>').find(node => node.includes(`<loc>${canonical}</loc>`));
   assert(entry?.includes(`<lastmod>${article.dateModified}</lastmod>`), `${path}: sitemap date must match the article edit date`);
 }
@@ -129,6 +164,9 @@ assert(pageHtml.get('/case-studies/emirates-seat-experience/')?.includes(`href="
 assert(pageHtml.get('/portfolio/').includes(`href="${matchdayDemoPath}"`), 'Portfolio must link to the demo.');
 assert(pageHtml.get('/case-studies/').includes(`href="${matchdayCasePath}"`), 'Case-study directory must include Matchday Pass.');
 assert(pageHtml.get('/resources/').includes(`href="${ticketingPath}"`) && sportsGuide.includes(`href="${ticketingPath}"`), 'The ticketing guide must be linked.');
+const ticketingGuide = pageHtml.get(ticketingPath);
+assert(ticketingGuide.includes('id="keep-integrate-or-build"') && ticketingGuide.includes('href="/downloads/football-ticketing-platform-checklist.csv" download=""'),
+  'The ticketing guide must have its platform comparison and editable checklist.');
 for (const [path, schemaType] of [[matchdayCasePath,'CreativeWork'],[ticketingPath,'Article']]) {
   const document=pageHtml.get(path);
   const schemas=[...document.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match=>JSON.parse(match[1]));
@@ -227,12 +265,12 @@ for (const route of routes) {
   for (const match of document.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
     const url = new URL(match[1].replaceAll("&amp;", "&"), base + route.path);
     if (url.origin !== base) continue;
-    if (/\.(mp4|vtt|webp|png|pdf|txt|csv|xlsx)$/.test(url.pathname)) {
+    if (/\.(mp4|vtt|webp|png|svg|pdf|txt|csv|xlsx)$/.test(url.pathname)) {
       await access(`dist/client${url.pathname}`);
       checkedLinks++;
       continue;
     }
-    const target = url.pathname.startsWith(matchdayDemoPath) || [emiratesDemoPath, burgerDemoPath, bookieDemoPath].includes(url.pathname)
+    const target = url.pathname.startsWith(matchdayDemoPath) || [emiratesDemoPath, burgerDemoPath, bookieDemoPath, airlineSandbox].includes(url.pathname)
       ? await readDocument(`dist/client${url.pathname}index.html`)
       : pageHtml.get(url.pathname);
     assert(target, `${route.path}: missing destination ${url.pathname}`);
@@ -245,7 +283,34 @@ const serviceSitemap = await readFile("dist/client/service-areas-sitemap.xml", "
 assert.deepEqual([...serviceSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname).sort(),
   ['/service-areas/', ...marketRoutes.map(route => route.path)].sort());
 const catalogSitemap = await readFile("dist/client/services-sitemap.xml", "utf8");
-for (const path of [matchdayDemoPath, emiratesDemoPath, burgerDemoPath, bookieDemoPath]) {
+assert(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+const imagePages = new Set();
+const listedImages = new Set();
+for (const [ , pageUrl, entry ] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>([^\n]*)<\/url>/g)) {
+  const images = [...entry.matchAll(/<image:image><image:loc>([^<]+)<\/image:loc><\/image:image>/g)];
+  if (!images.length) continue;
+  const path = new URL(pageUrl).pathname;
+  assert(!imagePages.has(path), `Duplicate image sitemap page: ${path}`);
+  imagePages.add(path);
+  const document = pageHtml.get(path);
+  assert(document && !document.includes('<meta name="robots" content="noindex'), `Non-indexable image landing page: ${path}`);
+  const initialImages = [...document.matchAll(/<img\b[^>]*>/g)].map(([img]) => img.match(/\ssrc="([^"]+)"/)?.[1]);
+  for (const [ , imageUrl ] of images) {
+    const url = new URL(imageUrl);
+    assert.equal(url.href, base + url.pathname);
+    assert(url.pathname.startsWith('/images/'), `Unexpected image sitemap URL: ${url.href}`);
+    assert(initialImages.includes(url.pathname), `Missing initial HTML image: ${path} → ${url.pathname}`);
+    assert(!listedImages.has(url.href), `Duplicate sitemap image: ${url.href}`);
+    listedImages.add(url.href);
+    await access('dist/client' + url.pathname);
+  }
+}
+assert.equal(imagePages.size, 5);
+assert.equal(listedImages.size, 11);
+assert(![serviceSitemap, catalogSitemap].some(document => document.includes('<image:')));
+assert((await readDocument(`dist/client${airlineSandbox}index.html`)).includes('<meta name="robots" content="noindex">'),
+  'The checkout sandbox has a noindex directive.');
+for (const path of [matchdayDemoPath, emiratesDemoPath, burgerDemoPath, bookieDemoPath, airlineSandbox]) {
   assert(![sitemap, serviceSitemap, catalogSitemap].some(xml => xml.includes(path)), `${path} remains outside public sitemaps.`);
 }
 for (const document of [sitemap, serviceSitemap, catalogSitemap]) {
@@ -461,10 +526,10 @@ assert.deepEqual(marketItems.map(entry => new URL(entry.item.url).pathname).sort
 const directoryBody = serviceAreaPage.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
 const cityDescriptions = new Set();
 const cityTitlePilot = new Map([
-  ['toronto', 'Toronto Web Design & Digital Services | NasyrTech'],
-  ['dubai', 'Dubai Trade Show Websites & Automation | NasyrTech'],
+  ['toronto', 'Toronto Web Design & AI Automation | NasyrTech'],
+  ['dubai', 'Dubai Web Design & AI Automation | NasyrTech'],
   ['abu-dhabi', 'Abu Dhabi Web Design for Visitor Experiences | NasyrTech'],
-  ['new-york', 'New York City Web Design & Digital Services | NasyrTech'],
+  ['new-york', 'NYC Web Design & AI Automation | NasyrTech'],
   ['dallas', 'Dallas Showroom Web Design & Product Animation | NasyrTech'],
 ]);
 const { module: { plansFor, priceSummary } } = await runnerImport('/src/pricing-data.ts');
@@ -580,7 +645,7 @@ const assistantGuide = await readFile('dist/client/llms.txt', 'utf8');
 assert(assistantGuide.startsWith('# NasyrTech\n\n> '));
 const guidePaths = new Set();
 for (const line of assistantGuide.split('\n').filter(line => line.startsWith('- '))) {
-  const link = line.match(/^- \[[^\]]+\]\(([^)\s]+)\)$/);
+  const link = line.match(/^- \[[^\]]+\]\(([^)\s]+)\)(?:: \S.*)?$/);
   assert(link, `Invalid Markdown link in llms.txt: ${line}`);
   const url = new URL(link[1]);
   assert.equal(url.origin, base);
@@ -588,19 +653,26 @@ for (const line of assistantGuide.split('\n').filter(line => line.startsWith('- 
   assert(!guidePaths.has(url.pathname), `Repeated llms.txt destination: ${url.pathname}`);
   guidePaths.add(url.pathname);
   if (!pageHtml.has(url.pathname)) {
-    assert(['/downloads/website-redesign-brief.txt','/sitemap.xml'].includes(url.pathname), `Unpublished llms.txt destination: ${url.pathname}`);
+    assert(['/downloads/website-redesign-brief.txt','/sitemap.xml','/llms-full.txt'].includes(url.pathname), `Unpublished llms.txt destination: ${url.pathname}`);
     await access('dist/client' + url.pathname);
   }
 }
-for (const path of ['/services/','/pricing/','/case-studies/','/resources/','/locations/','/service-areas/','/contact/']) assert(guidePaths.has(path));
+for (const path of ['/services/','/pricing/','/case-studies/','/resources/','/locations/','/service-areas/','/contact/','/llms-full.txt']) assert(guidePaths.has(path));
 console.log(`llms.txt verified with ${guidePaths.size} public destinations.`);
+const expandedGuide = (await readFile('dist/client/llms-full.txt', 'utf8')).replace(/\r\n/g, '\n');
+assert(expandedGuide.startsWith('# NasyrTech\n\n> '));
+for (const [, destination] of expandedGuide.matchAll(/\]\(([^)\s]+)\)/g)) {
+  const url = new URL(destination);
+  assert.equal(url.href, base + url.pathname);
+  assert(pageHtml.has(url.pathname) || url.pathname === '/sitemap.xml', `Unpublished llms-full.txt destination: ${url.pathname}`);
+}
 assert(robots.includes(`Sitemap: ${base}/sitemap.xml`));
 assert(robots.includes(`Sitemap: ${base}/services-sitemap.xml`));
 assert(robots.includes('Disallow: /api/') && robots.includes('Disallow: /assistant-inbox'));
 console.log('SEO identity, website entity, breadcrumb hierarchy and crawl directives verified.');
 
 // Buyer-focused answers must be visible and match FAQ JSON-LD on the real route.
-const buyerRoutes=['website-design','landing-page-design','shopify-development','workflow-automation','custom-ai-solutions','ai-chatbots','ai-voice-agents','whatsapp-automation','go-to-market'];
+const buyerRoutes=['website-design','landing-page-design','shopify-development','walmart-store-design','ebay-store-design','ecommerce-product-pages','workflow-automation','custom-ai-solutions','ai-chatbots','ai-voice-agents','whatsapp-automation','go-to-market','content-strategy','3d-product-animation'];
 for(const slug of buyerRoutes){
   const document=pageHtml.get(`/services/${slug}/`);
   assert(document,`${slug}: buyer route exists`);
@@ -614,6 +686,21 @@ for(const slug of buyerRoutes){
   assert(document.includes(`offering=${slug}`),`${slug}: enquiry preserves the selected offering`);
 }
 console.log(`${buyerRoutes.length} high-intent buyer pages verified: visible answers, matching FAQ schema and offering-preserving enquiry links.`);
+const productFilm = pageHtml.get('/services/3d-product-animation/');
+assert(productFilm.includes('href="/downloads/3d-product-animation-shot-brief.csv" download'));
+assert(productFilm.includes('href="/case-studies/tesla-cybertruck/"'));
+assert(productFilm.includes('<title>3D Product Animation from CAD | NasyrTech</title>'));
+const whatsappPilot = pageHtml.get('/services/whatsapp-automation/');
+const dubaiPilot = pageHtml.get('/service-areas/dubai/');
+for (const html of [whatsappPilot, dubaiPilot]) {
+  assert(html.includes('href="/downloads/whatsapp-crm-handoff-checklist.csv" download'));
+}
+assert(whatsappPilot.includes('href="/case-studies/whatsapp-workflow/"'));
+assert(dubaiPilot.includes('offering=whatsapp-automation&amp;market=dubai#project-brief'));
+const contentStrategyPage = pageHtml.get('/services/content-strategy/');
+assert(contentStrategyPage.includes('href="/downloads/content-strategy-brief.csv" download'));
+assert(pageHtml.get('/resources/regional-launch-checklist/').includes('href="/services/content-strategy/"'));
+await access('dist/client/downloads/content-strategy-brief.csv');
 const worksheetPage = pageHtml.get('/services/workflow-automation/');
 assert(worksheetPage.includes('id="time-savings"') && worksheetPage.includes('first pilot') && worksheetPage.includes('2.3 weeks'));
 assert(worksheetPage.includes('property="og:image" content="' + base + '/images/services/workflow-worksheet-social.webp"'));

@@ -1,0 +1,89 @@
+// NasyrTech game HUD handoff reference: one player and one scan marker.
+// Wire the game and input callbacks to this class on the main thread.
+// Pass the ID returned by StartScan to subsequent callbacks for that attempt.
+namespace NasyrTech.Samples
+{
+    public enum ScanState { OutOfRange, Ready, Scanning, Interrupted, Complete }
+    public enum HudInput { Touch, Controller }
+
+    public sealed class ScanHud
+    {
+        private int lastAttempt;
+
+        public ScanState State { get; private set; } = ScanState.OutOfRange;
+        public HudInput Input { get; private set; } = HudInput.Touch;
+        public int Progress { get; private set; }
+        public bool RouteRevealed => State == ScanState.Complete;
+
+        public void SetInput(HudInput input)
+        {
+            Input = input;
+        }
+
+        public void SetInRange(bool inRange)
+        {
+            if (State == ScanState.Complete)
+                return;
+
+            if (inRange)
+            {
+                if (State != ScanState.Scanning)
+                    State = ScanState.Ready;
+                return;
+            }
+
+            if (State == ScanState.Scanning)
+                ResetTo(ScanState.Interrupted);
+            else if (State == ScanState.Ready)
+                State = ScanState.OutOfRange;
+        }
+
+        public int? StartScan()
+        {
+            if (State != ScanState.Ready)
+                return null;
+
+            State = ScanState.Scanning;
+            return ++lastAttempt;
+        }
+
+        public bool ReportProgress(int attempt, int percent)
+        {
+            if (!IsCurrent(attempt) || percent < Progress || percent >= 100)
+                return false;
+
+            Progress = percent;
+            return true;
+        }
+
+        public bool FinishScan(int attempt)
+        {
+            if (!IsCurrent(attempt))
+                return false;
+
+            Progress = 100;
+            State = ScanState.Complete;
+            return true;
+        }
+
+        public bool CancelScan(int attempt)
+        {
+            if (!IsCurrent(attempt))
+                return false;
+
+            ResetTo(ScanState.Ready);
+            return true;
+        }
+
+        private bool IsCurrent(int attempt)
+        {
+            return State == ScanState.Scanning && attempt == lastAttempt;
+        }
+
+        private void ResetTo(ScanState state)
+        {
+            Progress = 0;
+            State = state;
+        }
+    }
+}

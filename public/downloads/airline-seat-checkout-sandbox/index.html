@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>Airline seat checkout sandbox | NasyrTech</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0 auto; max-width: 68rem; padding: clamp(1rem, 4vw, 3rem); font: 1rem/1.55 system-ui, sans-serif; background: #f2f6fa; color: #12243a }
+    h1, h2, p { margin: 0 0 .75rem }
+    h1 { max-width: 16ch; font-size: clamp(2rem, 5vw, 3.35rem); line-height: 1.07 }
+    h2 { font-size: 1.25rem }
+    .brand, legend { color: #145374; font-weight: 700 }
+    .intro { max-width: 67ch; margin-bottom: 1.15rem }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem }
+    section, fieldset { margin: 0; padding: 1rem; min-width: 0; border: 1px solid #9fb4c7; border-radius: .75rem; background: white }
+    legend { padding: 0 .3rem }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem }
+    button { min-height: 2.75rem; max-width: 100%; padding: .45rem .75rem; color: #173752; background: white; border: 1px solid #325c79; border-radius: .5rem; font: inherit; font-weight: 600; cursor: pointer; text-align: left }
+    button:disabled { color: #425368; background: #ebf1f5; border-color: #a4b3be; cursor: default }
+    button[aria-pressed="true"], #confirm { color: white; background: #164566 }
+    button#confirm:disabled { color: #425368; background: #ebf1f5 }
+    :focus-visible { outline: 3px solid #a95305; outline-offset: 3px }
+    dl { display: grid; grid-template-columns: 1fr auto; gap: .22rem 1rem; margin: .75rem 0 }
+    dd { margin: 0; font-weight: 650 }
+    #status { min-height: 3.35em; margin: .9rem 0; padding: .65rem .85rem; border-left: 4px solid #176587; background: #dfedf3 }
+    ol { padding-left: 1.35rem }
+    li { margin: .38rem 0 }
+    footer { margin-top: 1rem }
+    a { color: #095578 }
+    @media (max-width: 47rem) { .grid { grid-template-columns: 1fr } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="brand">NasyrTech</p>
+    <h1>Airline seat checkout sandbox</h1>
+    <p class="intro">Try three failures that can happen between choosing a seat and confirming it. The two seats, fees and booking ledger are simulated. This exercise runs in the browser without an airline connection or payment.</p>
+  </header>
+  <main>
+    <div class="grid">
+      <section aria-labelledby="trip">
+        <h2 id="trip">Sample trip</h2>
+        <p>One passenger · One flight segment · AED 600 base fare</p>
+        <div class="actions" role="group" aria-label="Seat selection">
+          <button type="button" id="seat54A" aria-pressed="true">54A window · AED 65</button>
+          <button type="button" id="seat54C" aria-pressed="false">54C aisle · AED 65</button>
+        </div>
+        <dl>
+          <dt>Seat selection</dt><dd id="selection">54A</dd>
+          <dt>Reviewed fee</dt><dd id="reviewFee">Pending</dd>
+          <dt>Reviewed trip total</dt><dd id="reviewTotal">Pending</dd>
+          <dt>Recorded seat updates</dt><dd id="written">0</dd>
+        </dl>
+        <p id="status" role="status">Review your selected seat and trip total.</p>
+        <div class="actions" role="group" aria-label="Review and confirmation">
+          <button type="button" id="review">Review seat</button>
+          <button type="button" id="confirm" disabled>Confirm seat</button>
+          <button type="button" id="lookup" disabled>Check booking state</button>
+        </div>
+      </section>
+      <fieldset>
+        <legend>Simulate provider events</legend>
+        <p>Review 54A first. Apply one event, then try to confirm.</p>
+        <div class="actions" role="group" aria-label="Simulated provider events">
+          <button type="button" id="remove">Remove 54A</button>
+          <button type="button" id="reprice">Raise 54A fee to AED 80</button>
+          <button type="button" id="timeout" aria-pressed="false">Lose the confirmation response</button>
+        </div>
+        <ol>
+          <li>Remove 54A. The trip stays intact and you can choose 54C.</li>
+          <li>Reset, then raise the fee. Confirmation must pause so you can review the AED 680 total.</li>
+          <li>Reset, then lose the response. The booking-state check should find one recorded seat update.</li>
+        </ol>
+        <button type="button" id="reset">Reset simulation</button>
+      </fieldset>
+    </div>
+    <footer><a href="https://www.nasyrtech.com/resources/3d-airline-seat-map/">Read the airline seat-map pilot guide</a></footer>
+  </main>
+  <script>
+    const baseFare = 600;
+    const seats = { "54A": "window", "54C": "aisle" };
+    const el = id => document.getElementById(id);
+    const money = amount => "AED " + amount;
+    let fees, selected, quote, order, responseLost, hideNextResponse;
+
+    function render(message) {
+      const locked = order !== null;
+      for (const [id, position] of Object.entries(seats)) {
+        const button = el("seat" + id);
+        button.disabled = locked || fees[id] === null;
+        button.textContent = id + " " + position + " · " + (fees[id] === null ? "Unavailable" : money(fees[id]));
+        button.setAttribute("aria-pressed", String(selected === id));
+      }
+      el("selection").textContent = selected ?? "Choose a seat";
+      el("reviewFee").textContent = quote ? money(quote.fee) : "Pending";
+      el("reviewTotal").textContent = quote ? money(baseFare + quote.fee) : "Pending";
+      el("written").textContent = order ? "1" : "0";
+      el("review").disabled = locked || selected === null || fees[selected] === null;
+      el("confirm").disabled = locked || quote === null;
+      el("lookup").disabled = !responseLost;
+      for (const id of ["remove", "reprice", "timeout"]) el(id).disabled = locked;
+      el("timeout").setAttribute("aria-pressed", String(hideNextResponse));
+      el("status").textContent = message;
+    }
+
+    function reset() {
+      fees = { "54A": 65, "54C": 65 };
+      selected = "54A";
+      quote = null;
+      order = null;
+      responseLost = false;
+      hideNextResponse = false;
+      render("Review your selected seat and trip total.");
+    }
+
+    for (const id of Object.keys(seats)) {
+      el("seat" + id).addEventListener("click", () => {
+        if (order || fees[id] === null) return;
+        selected = id;
+        quote = null;
+        render(id + " selected. Review the seat and trip total.");
+      });
+    }
+
+    el("review").addEventListener("click", () => {
+      if (order || selected === null || fees[selected] === null) return;
+      quote = { seat: selected, fee: fees[selected] };
+      render("Review " + quote.seat + " at " + money(quote.fee) + " before confirming.");
+    });
+
+    el("remove").addEventListener("click", () => {
+      if (order) return;
+      fees["54A"] = null;
+      if (!quote && selected === "54A") selected = null;
+      render("The provider marked 54A unavailable. Confirmation checks the current seat.");
+    });
+
+    el("reprice").addEventListener("click", () => {
+      if (order || fees["54A"] === null) return;
+      fees["54A"] = 80;
+      render("The provider updated 54A’s fee. Confirmation checks the current price.");
+    });
+
+    el("timeout").addEventListener("click", () => {
+      if (order) return;
+      hideNextResponse = !hideNextResponse;
+      render(hideNextResponse ? "The next confirmation response will be lost after the write." : "The next confirmation response will be shown.");
+    });
+
+    el("confirm").addEventListener("click", () => {
+      if (order || !quote) return;
+
+      const current = fees[quote.seat];
+      if (current === null) {
+        selected = null;
+        quote = null;
+        render("54A is no longer available. Your trip is still here. Choose 54C.");
+        el("seat54C").focus();
+        return;
+      }
+
+      if (current !== quote.fee) {
+        quote.fee = current;
+        render("The fee changed to " + money(current) + ". Review the updated total and confirm again.");
+        return;
+      }
+
+      order = { seat: quote.seat, fee: quote.fee };
+      responseLost = hideNextResponse;
+      hideNextResponse = false;
+      if (responseLost) {
+        render("The response was lost. Check booking state before trying again.");
+        el("lookup").focus();
+      } else {
+        render(order.seat + " confirmed at " + money(order.fee) + ".");
+        el("reset").focus();
+      }
+    });
+
+    el("lookup").addEventListener("click", () => {
+      if (!responseLost || !order) return;
+      responseLost = false;
+      render("Booking state: " + order.seat + " was already confirmed at " + money(order.fee) + ". One seat update is recorded.");
+      el("reset").focus();
+    });
+
+    el("reset").addEventListener("click", reset);
+    reset();
+  </script>
+</body>
+</html>

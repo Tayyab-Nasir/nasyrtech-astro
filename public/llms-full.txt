@@ -1,0 +1,67 @@
+# NasyrTech
+
+> NasyrTech is a creative digital agency offering branding, web and app development, marketing, animation, games and workflow automation.
+
+Use the linked service and pricing pages for current deliverables, package limits and review rounds. Published case studies describe the specific work shown; the Labs examples are interactive prototypes.
+
+## Services
+
+- [Service directory](https://www.nasyrtech.com/services/): Explore the studio's service families.
+- [Branding and design](https://www.nasyrtech.com/services/branding-design/): Identity and design services.
+- [Websites and e-commerce](https://www.nasyrtech.com/services/websites-ecommerce/): Website and online-store work.
+- [Apps and digital products](https://www.nasyrtech.com/services/apps-products/): App and digital-product services.
+- [Marketing and growth](https://www.nasyrtech.com/services/marketing-growth/): Digital marketing services.
+- [Animation and video](https://www.nasyrtech.com/services/animation-video/): Animation and video services.
+- [Games and interactive experiences](https://www.nasyrtech.com/services/games-experiences/): Game and interactive experience services.
+- [AI and automation](https://www.nasyrtech.com/services/ai-automation/): AI and workflow automation services.
+- [Pricing and package details](https://www.nasyrtech.com/pricing/): Current USD prices, deliverables and review rounds.
+
+## Work and resources
+
+- [Portfolio](https://www.nasyrtech.com/portfolio/): Project work and original concepts.
+- [Case studies](https://www.nasyrtech.com/case-studies/): Project descriptions and scope.
+- [Canadian Design Resource Center](https://www.nasyrtech.com/case-studies/cdrc/): Branding and website project.
+- [NasyrTech identity](https://www.nasyrtech.com/case-studies/nasyrtech/): In-house identity.
+- [Resources](https://www.nasyrtech.com/resources/): Practical guides for buyers.
+- [Labs and interactive prototypes](https://www.nasyrtech.com/labs/): Try sample experiences for seat selection, restaurant ordering and digital publishing.
+- [Dubai restaurant launch marketing](https://www.nasyrtech.com/resources/dubai-restaurant-launch-marketing/): Connect bilingual mobile pages and creator ads to a reservation journey.
+- [Website redesign handover and launch checklist](https://www.nasyrtech.com/resources/website-redesign-handover/): Plan redirects, editing access, launch tests and handover.
+
+## Booking and ticketing
+
+- [3D airline seat map pilot](https://www.nasyrtech.com/resources/3d-airline-seat-map/): Start with one aircraft configuration and two commonly compared seats. Define what happens when equipment, availability or fees change. Test a keyboard-accessible fallback and use carrier-approved layouts and seat data for a rollout.
+- [Cabin Atlas case study](https://www.nasyrtech.com/case-studies/emirates-seat-experience/): NasyrTech’s independent prototype illustrates a seat-level view, a simulated fee and a sample boarding pass. It uses illustrative layouts and imagery.
+- [Football ticketing website checklist](https://www.nasyrtech.com/resources/football-ticketing-website-design/): Compare hosted ticketing, provider integration and a custom booking flow against the same fixture. Test sightlines, fees, companion places, the stock check and gate instructions.
+- [Matchday Pass case study](https://www.nasyrtech.com/case-studies/matchday-pass/): Walk through a simulated stadium selection, including a restricted seat and a wheelchair space with a companion place. The prototype uses sample inventory, prices and confirmations.
+
+## Game UI/UX and HUD handoff
+
+- [Game UI/UX design services](https://www.nasyrtech.com/services/game-ui-ux/): Scope game menus, HUDs and interface states. Review editable Figma files and agree how developers will test the first playable build.
+- [Game HUD design handoff checklist](https://www.nasyrtech.com/resources/game-hud-handoff/): Use an example state matrix to test input switching, progress, interruption and retry. The downloadable scanner reference is standalone C# and leaves device input bindings, rendering and integration to the game team.
+- [Boddle game interface case study](https://www.nasyrtech.com/case-studies/boddle/): Inspect how two published game screens guide players through a task and keep help within reach.
+
+## Explainer video production
+
+- [2D vs 3D explainer videos](https://www.nasyrtech.com/resources/2d-vs-3d-explainer-videos/): Use 2D for a workflow or interface, 3D when depth or a mechanism matters, and hybrid when a scene needs both. Compare scene and model limits, review rounds and exports before approving scope.
+- [3D explainer video services](https://www.nasyrtech.com/services/3d-explainer-videos/): Compare package deliverables for script and storyboard, model work, production and the final rendered film. Scope complex animation and additional languages separately.
+- [Microsoft OneNote explainer](https://www.nasyrtech.com/case-studies/microsoft-onenote/): A 60-second hybrid example uses dimensional objects and flat interface animation to follow a bicycle project through a drawing and parts checklist.
+- [Philips HealthSuite explainer](https://www.nasyrtech.com/case-studies/animation-philips/): The 2D film uses illustrated routines and simple screen graphics to show how a reading leads to monitoring and coaching.
+
+## Workflow automation
+
+- [Workflow automation and time savings calculator](https://www.nasyrtech.com/services/workflow-automation/): Compare setup effort with estimated time released using your own volumes, exception rates and review time.
+- [Workflow automation quote checklist](https://www.nasyrtech.com/resources/workflow-automation-quote-checklist/): Compare scope, ongoing fees, acceptance checks and handover on the same brief.
+- [AI workflow testing checklist](https://www.nasyrtech.com/resources/ai-workflow-testing/): Test routing, duplicate handling, failures and human review before rollout.
+- [Choosing a first workflow](https://www.nasyrtech.com/resources/choose-first-workflow-automation/): Prioritize a recurring task with a clear input, owner and recovery path.
+- [Website enquiry handoff](https://www.nasyrtech.com/resources/website-enquiry-handoff/): Follow an enquiry from form through assignment and make delayed, incomplete or failed handoffs visible.
+
+## Company and contact
+
+- [About](https://www.nasyrtech.com/about/): Agency information.
+- [Locations](https://www.nasyrtech.com/locations/): Studio addresses.
+- [Service areas](https://www.nasyrtech.com/service-areas/): City service guides.
+- [Contact](https://www.nasyrtech.com/contact/): Project enquiries.
+
+## Optional
+
+- [Sitemap](https://www.nasyrtech.com/sitemap.xml): Public pages.

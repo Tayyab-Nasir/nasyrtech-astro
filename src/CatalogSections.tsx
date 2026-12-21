@@ -22,6 +22,7 @@ export const startingPoints=[
 ];
 
 export const gameInterfaceStory = {
+  answer: 'NasyrTech designs game menus, heads-up displays (HUDs) and player feedback for teams preparing a playable build. You get editable Figma files and interface assets for your developers. Start with one player decision so your team can agree what the screen should communicate and what to test in the build.',
   intro: 'We design the screens a player uses to start, make a choice, and understand what the game did in response. You receive editable Figma source and interface assets for your development team. Engine implementation and gameplay art are scoped separately.',
   startingPoint: 'Share a current screen or sketch, the decision it needs to support, the target device and input, and what the game should remember after that action. A short recording of the existing flow helps if you have one.',
   steps: [
@@ -31,6 +32,7 @@ export const gameInterfaceStory = {
     {title:'Hand off the Figma files',copy:'Share editable Figma source, interface assets and the state notes your development team needs to implement the flow.'},
   ],
   faqs: [
+    {title:'Can we start with one flow before redesigning the full game UI?',copy:'Yes. Pick one decision, such as leaving a level, and agree what the player should see, what input they use and what happens if they cancel. The Focused package covers six interface screens with editable Figma files and export assets. Use the pilot scorecard to agree the checks for your first playable build.'},
     {title:'How do you handle different input methods?',copy:'We agree the target device and input before designing. The Connected package includes controller and touch adaptations. If you need keyboard navigation, share your focus order and key conventions when you brief the work.'},
     {title:'Does Game UI/UX include building the screens in my engine?',copy:'Game UI/UX covers the interface design and handoff. Your development team receives editable Figma source and export assets. Engine implementation and gameplay art can be scoped as separate work.'},
   ],
