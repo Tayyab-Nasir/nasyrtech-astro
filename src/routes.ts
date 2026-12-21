@@ -50,6 +50,7 @@ const specialtySearch = new Map([
   }],
 ]);
 const offeringSearchTitles = new Map([
+  ["ugc-ad-creative", "UGC Ad Creative & Editing | NasyrTech"],
   ['website-design', 'Custom Website Design & Development | NasyrTech'],
   ['walmart-store-design', 'Walmart Brand Shop & Listing Design | NasyrTech'],
   ['ebay-store-design', 'eBay Store Design & Listing Setup | NasyrTech'],
@@ -62,6 +63,7 @@ const offeringSearchTitles = new Map([
   ['webgl-threejs', 'WebGL & Three.js Development | NasyrTech'],
 ]);
 const offeringSearchDescriptions = new Map([
+  ["ugc-ad-creative", "Turn your creator footage into vertical ads with hooks, scripts, captions and brand graphics. Compare NasyrTech packages for 3, 6 or 10 edits."],
   ['shopify-development', 'Build or redesign a Shopify store with NasyrTech. See the Beautyline storefront and download a launch checklist for URLs, variants, cart and checkout.'],
   ['walmart-store-design', 'Plan a Walmart Brand Shop in Shop Builder, organize product Shelves and refresh Marketplace listings. Compare eligibility and packages for up to 60 listings.'],
   ['ebay-store-design', 'Design or refresh your eBay Store with category navigation, branded artwork, and consistent listings. Compare packages for 10, 30, or 60 listings.'],
