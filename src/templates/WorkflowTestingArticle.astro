@@ -5,7 +5,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/resources/">Resources</a><span>/</span><span aria-current="page">AI workflow testing</span></nav>
     <p class="resource-kicker">Guide · AI automation · <time datetime="2026-12-07">December 7, 2026</time></p>
     <h1>How to test an AI workflow before you let it handle real enquiries</h1>
-    <p class="resource-intro">Use a sandbox to test ownership, duplicates, interruptions and human review before launch.</p>
+    <p class="resource-intro">Before an AI workflow handles real enquiries, test it in a sandbox with fictional records and live messages disabled. Check normal routing, missing information, duplicate deliveries, outages and human approval. Record what actually happened, name the person who owns each exception, and repeat failed tests before approving launch.</p>
     <p class="resource-byline">By NasyrTech</p>
   </header>
   <figure class="section resource-article-image"><img src="/images/resources/ai-workflow-testing.webp" alt="Blue paths carry blank cards through a glass junction while an amber path pauses at an exception marker" width="1440" height="810" decoding="async"/><figcaption>Illustration created for NasyrTech.</figcaption></figure>
@@ -33,10 +33,16 @@
 <p>Ask for a walkthrough of the minimum information sent between systems, which accounts can see it and how access is removed. Then pause the workflow in the sandbox. New enquiries should have an agreed holding or manual-handling path; “we can switch it off” is not much comfort if nobody knows where the waiting work goes.</p>
 <p>Record the test input, expected result, observed result, owner and evidence. NIST’s AI Risk Management Framework playbook recommends testing, monitoring and keeping information that helps teams investigate errors: <a href="https://airc.nist.gov/airmf-resources/playbook/measure/">https://airc.nist.gov/airmf-resources/playbook/measure/</a>.</p>
 <h2>A small pilot is easier to judge</h2>
-<p>This example is illustrative. Suppose a business receives enquiries about website design and automation. Its pilot might route clear requests to the appropriate team, place ambiguous ones with an intake coordinator and require approval of a reply draft. Run the normal, missing-field, duplicate and outage tests before adding other channels or actions.</p>
-<p>Agree what the pilot will measure: perhaps the number of enquiries left without an owner, the time until assignment and the number needing manual correction. Record a baseline first. Do not promise savings until the business has measured its own process and accounted for review and support work.</p>
+<p>Start with one intake form and one CRM. Give the pilot a clear rule for missing information and require a person to approve any reply. Record the number of unassigned enquiries, time to assignment and manual corrections before the pilot so you have a baseline. If the scope is still open, see <a href="/resources/choose-first-workflow-automation/">how to choose your first workflow</a>.</p>
+<h2 id="workflow-launch-decision">When the workflow should stay in the sandbox</h2>
+<p>Suppose you send the same fictional enquiry twice after a simulated CRM outage. Use the same test ID on both deliveries.</p>
+<ul>
+  <li><strong>Expected result.</strong> One CRM record, one task assigned to the right owner, and one reply draft waiting for approval.</li>
+  <li><strong>Example observation.</strong> The CRM contains one record and the owner has two follow-up tasks after the retry. The duplicate task makes the test fail.</li>
+  <li><strong>Launch decision.</strong> Keep live messages disabled. Assign the duplicate-task fix, then rerun the normal enquiry, duplicate delivery and outage-recovery cases. Attach the task history and review-queue record to the checklist before asking the workflow owner to sign off.</li>
+</ul>
 <h2>How NasyrTech can help</h2>
 <p>NasyrTech can map the current handoff, define a focused workflow, build agreed integrations where platform access permits, and test the normal and exception paths with your team. The scope should identify ownership, review points, acceptance criteria and the handover before implementation starts.</p>
-<p>Start with the <a href="https://www.nasyrtech.com/services/ai-automation/">AI automation service</a> or explore <a href="https://www.nasyrtech.com/resources/choose-first-workflow-automation/">how to choose your first workflow</a>. <a href="/downloads/ai-workflow-acceptance-checklist.csv">Download the 14-test workflow checklist</a>. Use fictional records and record expected and observed outcomes; a blank result is not a pass.</p>
+<p><a href="/downloads/ai-workflow-acceptance-checklist.csv" download>Download the 14-test workflow checklist</a> and use it to record expected and observed outcomes. If you are comparing suppliers, use the <a href="/resources/workflow-automation-quote-checklist/">workflow automation quote checklist</a> to make testing and sign-off part of the scope. Explore <a href="/services/business-process-automation/">NasyrTech’s business process automation services</a> when you are ready to plan a pilot.</p>
   </div>
 </article>
