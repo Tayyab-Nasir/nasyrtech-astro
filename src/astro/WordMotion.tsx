@@ -10,10 +10,10 @@ export function RollLetters({ text, singleVisibleRow = false, eager = false }: {
   const inIsland=useContext(HydratedWords);
   if (import.meta.env?.SSR && !inIsland && !eager) {
     const words=text.split(' ');
-    return <><span className="sr-only">{text}</span><span aria-hidden="true" data-roll-text={singleVisibleRow?'single':'double'}>{words.map((word,i)=><span className="roll-word" key={i}><span className="roll-window roll-rest">{word}</span>{i<words.length-1?' ':''}</span>)}</span></>;
+    return <><span className="sr-only">{text}</span><span aria-hidden="true" data-nosnippet="" data-roll-text={singleVisibleRow?'single':'double'}>{words.map((word,i)=><span className="roll-word" key={i}><span className="roll-window roll-rest">{word}</span>{i<words.length-1?' ':''}</span>)}</span></>;
   }
   let position = 0;
-  return <><span className="sr-only">{text}</span><span aria-hidden="true">{text.split(" ").map((word, wi, words) => {
+  return <><span className="sr-only">{text}</span><span aria-hidden="true" data-nosnippet="">{text.split(" ").map((word, wi, words) => {
     const start = position;
     position += word.length + 1;
     return <span className="roll-word" key={wi}>{[...word].map((letter, i) => {
