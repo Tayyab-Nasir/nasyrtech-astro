@@ -36,6 +36,9 @@ Project pages identify the delivered scope and distinguish commissioned work, th
 ## Practical guides
 
 - [Resources and project guides](https://www.nasyrtech.com/resources/)
+- [3D airline seat map pilot](https://www.nasyrtech.com/resources/3d-airline-seat-map/): One-cabin pilot, seat availability, aircraft changes and checkout fallback.
+- [Football ticketing website checklist](https://www.nasyrtech.com/resources/football-ticketing-website-design/): Seat views, accessible and companion places, pricing and gate information.
+- [Choosing 2D, 3D or hybrid explainer video](https://www.nasyrtech.com/resources/2d-vs-3d-explainer-videos/): Production scope, examples and package pricing.
 - [Workflow automation quote checklist and editable supplier comparison](https://www.nasyrtech.com/resources/workflow-automation-quote-checklist/)
 - [Sports club website redesign checklist](https://www.nasyrtech.com/resources/sports-club-website-redesign/)
 - [How to choose a first workflow to automate](https://www.nasyrtech.com/resources/choose-first-workflow-automation/)

@@ -2,6 +2,8 @@
 
 > NasyrTech is a creative digital agency offering branding, web and app development, marketing, animation, games and workflow automation.
 
+Use the linked service and pricing pages for current deliverables, package limits and review rounds. Published case studies describe the specific work shown; the Labs examples are interactive prototypes.
+
 ## Services
 
 - [Service directory](https://www.nasyrtech.com/services/): Explore the studio's service families.
@@ -21,13 +23,31 @@
 - [Canadian Design Resource Center](https://www.nasyrtech.com/case-studies/cdrc/): Branding and website project.
 - [NasyrTech identity](https://www.nasyrtech.com/case-studies/nasyrtech/): In-house identity.
 - [Resources](https://www.nasyrtech.com/resources/): Practical guides for buyers.
-- [3D airline seat map pilot](https://www.nasyrtech.com/resources/3d-airline-seat-map/): Interactive seat preview and an airline booking pilot plan.
-- [Workflow automation quote checklist](https://www.nasyrtech.com/resources/workflow-automation-quote-checklist/): Compare scope, fees, acceptance checks and handover.
-- [AI workflow testing checklist](https://www.nasyrtech.com/resources/ai-workflow-testing/): Test routing, duplicate handling, failures and human review.
-- [2D vs 3D explainer videos](https://www.nasyrtech.com/resources/2d-vs-3d-explainer-videos/): Compare 2D, 3D and hybrid approaches before commissioning a film.
+- [Labs and interactive prototypes](https://www.nasyrtech.com/labs/): Try sample experiences for seat selection, restaurant ordering and digital publishing.
 - [Dubai restaurant launch marketing](https://www.nasyrtech.com/resources/dubai-restaurant-launch-marketing/): Connect bilingual mobile pages and creator ads to a reservation journey.
-- [Choosing a first workflow](https://www.nasyrtech.com/resources/choose-first-workflow-automation/): A guide to selecting automation work.
-- [Website enquiry handoff](https://www.nasyrtech.com/resources/website-enquiry-handoff/): A guide to routing enquiries.
+- [Website redesign handover and launch checklist](https://www.nasyrtech.com/resources/website-redesign-handover/): Plan redirects, editing access, launch tests and handover.
+
+## Booking and ticketing
+
+- [3D airline seat map pilot](https://www.nasyrtech.com/resources/3d-airline-seat-map/): Start with one aircraft configuration and two commonly compared seats. Define what happens when equipment, availability or fees change. Test a keyboard-accessible fallback and use carrier-approved layouts and seat data for a rollout.
+- [Cabin Atlas case study](https://www.nasyrtech.com/case-studies/emirates-seat-experience/): NasyrTech’s independent prototype illustrates a seat-level view, a simulated fee and a sample boarding pass. It uses illustrative layouts and imagery.
+- [Football ticketing website checklist](https://www.nasyrtech.com/resources/football-ticketing-website-design/): Compare hosted ticketing, provider integration and a custom booking flow against the same fixture. Test sightlines, fees, companion places, the stock check and gate instructions.
+- [Matchday Pass case study](https://www.nasyrtech.com/case-studies/matchday-pass/): Walk through a simulated stadium selection, including a restricted seat and a wheelchair space with a companion place. The prototype uses sample inventory, prices and confirmations.
+
+## Explainer video production
+
+- [2D vs 3D explainer videos](https://www.nasyrtech.com/resources/2d-vs-3d-explainer-videos/): Use 2D for a workflow or interface, 3D when depth or a mechanism matters, and hybrid when a scene needs both. Compare scene and model limits, review rounds and exports before approving scope.
+- [3D explainer video services](https://www.nasyrtech.com/services/3d-explainer-videos/): Compare package deliverables for script and storyboard, model work, production and the final rendered film. Scope complex animation and additional languages separately.
+- [Microsoft OneNote explainer](https://www.nasyrtech.com/case-studies/microsoft-onenote/): A 60-second hybrid example uses dimensional objects and flat interface animation to follow a bicycle project through a drawing and parts checklist.
+- [Philips HealthSuite explainer](https://www.nasyrtech.com/case-studies/animation-philips/): The 2D film uses illustrated routines and simple screen graphics to show how a reading leads to monitoring and coaching.
+
+## Workflow automation
+
+- [Workflow automation and time savings calculator](https://www.nasyrtech.com/services/workflow-automation/): Compare setup effort with estimated time released using your own volumes, exception rates and review time.
+- [Workflow automation quote checklist](https://www.nasyrtech.com/resources/workflow-automation-quote-checklist/): Compare scope, ongoing fees, acceptance checks and handover on the same brief.
+- [AI workflow testing checklist](https://www.nasyrtech.com/resources/ai-workflow-testing/): Test routing, duplicate handling, failures and human review before rollout.
+- [Choosing a first workflow](https://www.nasyrtech.com/resources/choose-first-workflow-automation/): Prioritize a recurring task with a clear input, owner and recovery path.
+- [Website enquiry handoff](https://www.nasyrtech.com/resources/website-enquiry-handoff/): Follow an enquiry from form through assignment and make delayed, incomplete or failed handoffs visible.
 
 ## Company and contact
 
