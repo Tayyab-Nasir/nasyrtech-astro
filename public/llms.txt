@@ -14,6 +14,7 @@ The pricing page lists USD prices, deliverables, billing periods and review roun
 - [Digital marketing and growth](https://www.nasyrtech.com/services/marketing-growth/)
 - [Animation and video](https://www.nasyrtech.com/services/animation-video/)
 - [Games and interactive experiences](https://www.nasyrtech.com/services/games-experiences/)
+- [Game UI/UX service and pilot scope](https://www.nasyrtech.com/services/game-ui-ux/)
 - [AI and automation](https://www.nasyrtech.com/services/ai-automation/)
 - [Brand strategy and positioning packages](https://www.nasyrtech.com/services/brand-strategy/)
 - [Shopify development and store packages](https://www.nasyrtech.com/services/shopify-development/)
@@ -32,10 +33,12 @@ Project pages identify the delivered scope and distinguish commissioned work, th
 - [Microsoft OneNote, a 60-second 2D and 3D animated explainer](https://www.nasyrtech.com/case-studies/microsoft-onenote/)
 - [Beautyline, Australian e-commerce storefront](https://www.nasyrtech.com/case-studies/beautyline/)
 - [BookieWookie, authoring and EPUB publishing workflow](https://www.nasyrtech.com/case-studies/bookiewookie/)
+- [Boddle game interface case study](https://www.nasyrtech.com/case-studies/boddle/)
 
 ## Practical guides
 
 - [Resources and project guides](https://www.nasyrtech.com/resources/)
+- [Game HUD design handoff checklist](https://www.nasyrtech.com/resources/game-hud-handoff/): State matrix, touch and controller checks, and a standalone C# example.
 - [3D airline seat map pilot](https://www.nasyrtech.com/resources/3d-airline-seat-map/): One-cabin pilot, seat availability, aircraft changes and checkout fallback.
 - [Football ticketing website checklist](https://www.nasyrtech.com/resources/football-ticketing-website-design/): Seat views, accessible and companion places, pricing and gate information.
 - [Choosing 2D, 3D or hybrid explainer video](https://www.nasyrtech.com/resources/2d-vs-3d-explainer-videos/): Production scope, examples and package pricing.

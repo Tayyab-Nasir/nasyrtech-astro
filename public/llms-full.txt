@@ -34,6 +34,12 @@ Use the linked service and pricing pages for current deliverables, package limit
 - [Football ticketing website checklist](https://www.nasyrtech.com/resources/football-ticketing-website-design/): Compare hosted ticketing, provider integration and a custom booking flow against the same fixture. Test sightlines, fees, companion places, the stock check and gate instructions.
 - [Matchday Pass case study](https://www.nasyrtech.com/case-studies/matchday-pass/): Walk through a simulated stadium selection, including a restricted seat and a wheelchair space with a companion place. The prototype uses sample inventory, prices and confirmations.
 
+## Game UI/UX and HUD handoff
+
+- [Game UI/UX design services](https://www.nasyrtech.com/services/game-ui-ux/): Scope game menus, HUDs and interface states. Review editable Figma files and agree how developers will test the first playable build.
+- [Game HUD design handoff checklist](https://www.nasyrtech.com/resources/game-hud-handoff/): Use an example state matrix to test input switching, progress, interruption and retry. The downloadable scanner reference is standalone C# and leaves device input bindings, rendering and integration to the game team.
+- [Boddle game interface case study](https://www.nasyrtech.com/case-studies/boddle/): Inspect how two published game screens guide players through a task and keep help within reach.
+
 ## Explainer video production
 
 - [2D vs 3D explainer videos](https://www.nasyrtech.com/resources/2d-vs-3d-explainer-videos/): Use 2D for a workflow or interface, 3D when depth or a mechanism matters, and hybrid when a scene needs both. Compare scene and model limits, review rounds and exports before approving scope.
