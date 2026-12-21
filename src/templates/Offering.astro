@@ -9,7 +9,7 @@ import { PortfolioCard, ServiceProcess } from "../ShowcaseExperience";
 import { serviceStories } from "../showcase-content";
 import { servicePath, projectIndex } from "../routes";
 import { offerings, offeringContact, pricingPath } from "../service-offerings";
-import { plansFor, priceSummary } from "../pricing-data";
+import { money, plansFor, priceSummary } from "../pricing-data";
 import { GameInterfaceBrief } from "../GameInterfaceBrief";
 import { WebsiteRedesignBrief, websiteRedesignBriefPath } from "../WebsiteRedesignBrief";
 import { icons, projectsByFamily, startingPoints, gameInterfaceStory, Questions, OfferingDirectory } from "../CatalogSections";
@@ -34,13 +34,17 @@ const ugcAdSteps = [
 const story = isGameInterface ? gameInterfaceStory : serviceStories[item.parent];
 
 const servicePlans=plansFor(item);
-const focused = servicePlans[0];
+const [focused, complete] = servicePlans;
 const contentStrategyIntro = 'NasyrTech’s content strategy services give your team a plan it can publish from. We audit your content and competitors, map buyer questions to topics and search intent, and deliver an editorial calendar and content briefs. Choose a package around the audiences and channels you need to cover.';
 const ebayStoreIntro = 'NasyrTech designs and refreshes eBay Stores around how shoppers browse your catalog. We plan store categories, design a logo treatment and banner from your brand assets, and refine listing titles, descriptions, and image layouts. Choose a package for up to 10, 30, or 60 listings, with a handover your team can use for future products.';
 const intro = isGameInterface ? gameInterfaceStory.answer : isContentStrategy ? contentStrategyIntro : isEbayStore ? ebayStoreIntro : item.intro;
 const startingPoint = isEbayStore ? 'Share your Store link if you have one, your seller account and Store subscription status, brand assets, and a few representative listings. Include product photos, specifications, and any category or listing problems you want to fix. We can scope the work from public links and sample product data before agreeing on access.' : isUgcAdCreative ? 'Send the footage you have permission to use, your brand assets, the approved offer and claims, the intended platform, and the destination link. Tell us which shot demonstrates the benefit and whether the opening hook is already filmed.' : startingPoints[item.parent];
 const familyFaqs = isGameInterface ? gameInterfaceStory.faqs : (isEbayStore || isUgcAdCreative) ? [] : story.faqs.slice(1, 3);
-const faqs=[{title:isEbayStore ? 'What do eBay Store design services include?' : `What does ${item.title.toLowerCase()} include?`,copy:isGameInterface || isContentStrategy || isEbayStore || isUgcAdCreative ? intro : `${item.intro} The scope can include ${item.scope.map(s=>s.toLowerCase()).join(', ')}. Each package lists its deliverable limits and review stages.`},{title:'What do you need from us to start?',copy:isGameInterface ? gameInterfaceStory.startingPoint : startingPoint},{title:'How is the project priced?',copy:`${item.title} packages are ${servicePlans.map(plan=>`${plan.name}: ${priceSummary(plan)}`).join('; ')}. Compare the package limits, included deliverables and review rounds on our pricing page. ${focused.note}`},...(buyerQuestions[item.slug] ?? []),...familyFaqs];
+const pricingQuestion = isEbayStore ? {
+  title: 'What does an eBay Store redesign with 30 listings cost?',
+  copy: `NasyrTech’s ${complete.name} package costs ${money(complete.price)} ${complete.currency} for one eBay Store and up to 30 product listings. It covers storefront branding, category navigation and listing presentation within Seller Hub. Share your Store link, brand files, product photos and item specifics. eBay fees, photography and inventory operations are separate.`,
+} : {title:'How is the project priced?',copy:`${item.title} packages are ${servicePlans.map(plan=>`${plan.name}: ${priceSummary(plan)}`).join('; ')}. Compare the package limits, included deliverables and review rounds on our pricing page. ${focused.note}`};
+const faqs=[{title:isEbayStore ? 'What do eBay Store design services include?' : `What does ${item.title.toLowerCase()} include?`,copy:isGameInterface || isContentStrategy || isEbayStore || isUgcAdCreative ? intro : `${item.intro} The scope can include ${item.scope.map(s=>s.toLowerCase()).join(', ')}. Each package lists its deliverable limits and review stages.`},{title:'What do you need from us to start?',copy:isGameInterface ? gameInterfaceStory.startingPoint : startingPoint},pricingQuestion,...(buyerQuestions[item.slug] ?? []),...familyFaqs];
 ---
 <section class="section offering-hero"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href={projectLink("/services/")}>Services</a><span>/</span><a href={projectLink(servicePath(family.id))}>{family.title}</a><span>/</span><span aria-current="page">{item.title}</span></nav><div class="offering-eyebrow"><Icon size={22}/><span>{family.title} / NasyrTech</span></div><h1><AnimatedWords text={item.title}/><span class="blue-word">.</span></h1><div class="offering-hero-bottom"><p class="inner-lede">{intro}</p><div><a class="pill-button dark" href={projectLink(offeringContact(item))}>Plan this project <ArrowUpRight size={20}/></a><a class="text-link" href={projectLink(pricingPath(family.id,item.slug))}>Explore packages <ArrowUpRight size={19}/></a></div></div><div class="offering-visual"><ScrollArtwork name={serviceArt[item.parent]}/><span>{family.preview}</span></div></section>
     <section class="section offering-scope">
