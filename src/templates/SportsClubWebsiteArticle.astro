@@ -1,12 +1,13 @@
 ---
-
+import { linkFromPage } from "../astro/page-links";
+const projectLink = linkFromPage(Astro.url.pathname);
 ---
 <article class="resource-article">
     <header class="section resource-article-header">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/resources/">Resources</a><span>/</span><span aria-current="page">Sports club website redesign</span></nav>
       <p class="resource-kicker">Guide · Websites · <time dateTime="2026-11-28">November 28, 2026</time></p>
       <h1>Sports club website redesign checklist</h1>
-      <p class="resource-intro">Plan a website that helps families register, keeps fixtures current and gives volunteers a clear way to publish updates.</p>
+      <p class="resource-intro">Start a sports club website redesign with one program. Make its current season, fee and registration status easy to find on a phone. Check that families reach the right form and know whether their place is confirmed. Let a volunteer publish a venue change, then verify it on the public schedule.</p>
       <p class="resource-byline">By NasyrTech</p>
     </header>
     <figure class="section resource-article-image">
@@ -41,6 +42,6 @@
       <p><a href="/downloads/sports-club-website-one-program-test.xlsx" download>Download the editable one-program test worksheet (Excel)</a> to record what happened, assign fixes and schedule a retest.</p>
       <h2>How NasyrTech can help</h2>
       <p>Send us one program page, its registration link and an example of a schedule update. NasyrTech can map the handoffs, identify which fixes fit your current site, and turn the findings into a prioritized implementation brief. If a rebuild is needed, we can design the program and fixture templates, connect the agreed registration provider, and test redirects and editor handover before launch. Where a provider limits access, we can scope the integration around what its API or hosted forms support.</p>
-      <p><a href="/services/website-design/">Explore website design</a> or <a href="/contact/">discuss your club’s website with NasyrTech</a>.</p>
+      <p><a href="/services/website-design/">Explore website design</a> or <a href={projectLink("/contact/?service=websites-ecommerce&offering=website-design#project-brief")}>discuss your club’s website with NasyrTech</a>.</p>
     </div>
   </article>
