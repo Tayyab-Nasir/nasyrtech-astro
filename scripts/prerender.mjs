@@ -148,19 +148,48 @@ const contentUpdates = new Map([
   ['/resources/animated-explainer-brief/', '2026-11-21'],
   ['/resources/choose-first-workflow-automation/', '2026-12-11'],
 ]);
-export const sitemap = entries => {
+// List selected editorial images already rendered on the canonical page.
+// Keep recurring card art, footer assets and responsive variants out.
+const sitemapImages = new Map([
+  ['/case-studies/boddle/', [
+    '/images/projects/boddle-hero-800.webp',
+    '/images/projects/boddle-game-1029.webp',
+    '/images/projects/boddle-world-1200.webp',
+  ]],
+  ['/case-studies/microsoft-onenote/', [
+    '/images/projects/onenote-notebook.webp',
+    '/images/projects/onenote-detail.webp',
+  ]],
+  ['/resources/3d-airline-seat-map/', [
+    '/images/emirates-seat-experience/seat-view.webp',
+    '/images/emirates-seat-experience/cabin-plan.webp',
+  ]],
+  ['/resources/workflow-automation-quote-checklist/', [
+    '/images/resources/automation-quote-comparison.webp',
+    '/images/resources/automation-quote-review-flow.svg',
+  ]],
+  ['/services/3d-explainer-videos/', [
+    '/images/projects/onenote-explainer.webp',
+    '/images/projects/film-philips-1280.webp',
+  ]],
+]);
+
+export const sitemap = (entries, includeImages = false) => {
   const urls = entries.map(({path, kind, articleModified, articleDate}) => {
     // A guide's explicit editorial revision takes precedence over the older sitemap date.
     const date = articleModified ?? contentUpdates.get(path) ??
       (kind === 'resource-article' ? articleDate : undefined);
     const lastmod = date ? `<lastmod>${date}</lastmod>` : '';
-    return `  <url><loc>${origin + path}</loc>${lastmod}</url>`;
+    const images = includeImages ? sitemapImages.get(path) ?? [] : [];
+    const imageEntries = images.map(image => `<image:image><image:loc>${origin + image}</image:loc></image:image>`).join('');
+    return `  <url><loc>${origin + path}</loc>${lastmod}${imageEntries}</url>`;
   });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+  const imageNamespace = includeImages ? ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' : '';
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${imageNamespace}>\n${urls.join("\n")}\n</urlset>\n`;
 };
 
 export const publications = {
-  'sitemap.xml': () => sitemap(pages),
+  'sitemap.xml': () => sitemap(pages, true),
   'service-areas-sitemap.xml': () => sitemap(pages.filter(page => page.kind === 'service-areas' || page.kind === 'market')),
   'services-sitemap.xml': () => sitemap(pages.filter(page => page.path.startsWith('/services/'))),
   'route-manifest.json': () => JSON.stringify(pages.map(({ path, title, kind }) => ({ path, title, kind })), null, 2),

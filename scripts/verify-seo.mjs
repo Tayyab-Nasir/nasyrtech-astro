@@ -283,6 +283,31 @@ const serviceSitemap = await readFile("dist/client/service-areas-sitemap.xml", "
 assert.deepEqual([...serviceSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname).sort(),
   ['/service-areas/', ...marketRoutes.map(route => route.path)].sort());
 const catalogSitemap = await readFile("dist/client/services-sitemap.xml", "utf8");
+assert(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+const imagePages = new Set();
+const listedImages = new Set();
+for (const [ , pageUrl, entry ] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>([^\n]*)<\/url>/g)) {
+  const images = [...entry.matchAll(/<image:image><image:loc>([^<]+)<\/image:loc><\/image:image>/g)];
+  if (!images.length) continue;
+  const path = new URL(pageUrl).pathname;
+  assert(!imagePages.has(path), `Duplicate image sitemap page: ${path}`);
+  imagePages.add(path);
+  const document = pageHtml.get(path);
+  assert(document && !document.includes('<meta name="robots" content="noindex'), `Non-indexable image landing page: ${path}`);
+  const initialImages = [...document.matchAll(/<img\b[^>]*>/g)].map(([img]) => img.match(/\ssrc="([^"]+)"/)?.[1]);
+  for (const [ , imageUrl ] of images) {
+    const url = new URL(imageUrl);
+    assert.equal(url.href, base + url.pathname);
+    assert(url.pathname.startsWith('/images/'), `Unexpected image sitemap URL: ${url.href}`);
+    assert(initialImages.includes(url.pathname), `Missing initial HTML image: ${path} → ${url.pathname}`);
+    assert(!listedImages.has(url.href), `Duplicate sitemap image: ${url.href}`);
+    listedImages.add(url.href);
+    await access('dist/client' + url.pathname);
+  }
+}
+assert.equal(imagePages.size, 5);
+assert.equal(listedImages.size, 11);
+assert(![serviceSitemap, catalogSitemap].some(document => document.includes('<image:')));
 assert((await readDocument(`dist/client${airlineSandbox}index.html`)).includes('<meta name="robots" content="noindex">'),
   'The checkout sandbox has a noindex directive.');
 for (const path of [matchdayDemoPath, emiratesDemoPath, burgerDemoPath, bookieDemoPath, airlineSandbox]) {
