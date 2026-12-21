@@ -50,7 +50,7 @@ export const marketBriefs: Record<string, MarketBrief> = {
       "Current page URLs, enquiry fields and the team that should receive a test request",
     ],
     question: "What should a Toronto financial services website redesign brief include?",
-    answer: "Start with one audience and one next step, such as helping a finance team understand a payments product and request a demo. Ask the agency how it will use sample data, keep important URLs working and confirm enquiries reach the right owner. Agree on who approves the copy and which checks must pass before launch.",
+    answer: "A Toronto financial services redesign brief should set three launch checks. Ask a reviewer to approve a sample product page in the CMS. Open an important old URL and confirm it lands on the right page. Submit a test demo request, then verify its CRM owner and what happens if delivery fails.",
   },
   'new-york': {
     headline: "Help a specifier choose a finish",
