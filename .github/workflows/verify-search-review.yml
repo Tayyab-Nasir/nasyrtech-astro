@@ -1,0 +1,49 @@
+name: Verify NasyrTech search review
+
+on:
+  push:
+    branches:
+      - codex/verify-search-review-9b2454c
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      REVIEW_SHA: 9b2454c140fa8ab29cdb61f099b345f6f1b70571
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Check out the exact draft revision
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 9b2454c140fa8ab29cdb61f099b345f6f1b70571
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify checkout and install locked dependencies
+        run: |
+          test "$(git rev-parse HEAD)" = "$REVIEW_SHA"
+          npm ci --no-audit --no-fund
+      - name: Build the production package
+        run: npm run build
+      - name: Verify the search release
+        run: npm run verify:seo
+      - name: Test the generated site
+        run: npm run test:astro
+      - name: Verify the build receipt
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFile } from 'node:fs/promises';
+          const receipt = JSON.parse(await readFile('dist/server/local-preview.json', 'utf8'));
+          assert.equal(receipt.sourceRevision, process.env.REVIEW_SHA);
+          assert.equal(receipt.sourceDirtyAtBuild, false);
+          console.log('Verified source: ' + receipt.sourceRevision);
+          console.log('Build ID: ' + receipt.buildId);
+          NODE
