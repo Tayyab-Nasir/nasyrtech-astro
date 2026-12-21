@@ -6,7 +6,7 @@ import { pages, origin, servicePath } from '../src/routes.ts';
 import { offerings, offeringLink } from '../src/service-offerings.ts';
 import { plansFor } from '../src/pricing-data.ts';
 import { specialties } from '../src/showcase-content.ts';
-import { socialProfiles } from '../src/social-links.ts';
+import { clutchProfileUrl, socialProfiles } from '../src/social-links.ts';
 import { studioContact, studioLocations, studioLocationRoles, studioLocationSummary, serviceMarkets, mapUrl } from '../shared/studio-locations.ts';
 import { markets, marketPath } from '../src/market-index.ts';
 
@@ -31,7 +31,7 @@ const organization = {
   "@context": "https://schema.org", "@type": "Organization", "@id": `${origin}/#organization`,
   name: "NasyrTech", url: `${origin}/`, email: studioContact.email, telephone: studioContact.telephone,
   address: places.map(place => place.address), location: places, areaServed,
-  contactPoint: { "@type": "ContactPoint", contactType: "sales", email: studioContact.email, telephone: studioContact.telephone, url: `${origin}/contact/` }, logo: `${origin}/images/nasyrtech-logo.png`, sameAs: [...socialProfiles.map(profile => profile.url), 'https://x.com/NasyrTech'],
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", email: studioContact.email, telephone: studioContact.telephone, url: `${origin}/contact/` }, logo: `${origin}/images/nasyrtech-logo.png`, sameAs: [...socialProfiles.map(profile => profile.url), 'https://x.com/NasyrTech', clutchProfileUrl],
   description: `Creative digital agency for branding, websites, apps, games, animation, marketing and custom AI automation. ${studioLocationSummary}`,
   hasOfferCatalog: { "@type": "OfferCatalog", name: "NasyrTech services", itemListElement: services.map(service => ({
     "@type": "OfferCatalog", name: service.title, url: `${origin}/services/${service.id}/`, itemListElement: service.items.map(name => ({
@@ -133,8 +133,7 @@ const contentUpdates = new Map([
   ['/terms-and-conditions/', '2026-11-20'],
   ['/services/workflow-automation/', '2026-11-20'],
   ['/services/ai-automation/', '2026-11-20'],
-  ['/resources/', '2026-11-29'],
-  ['/resources/3d-airline-seat-map/', '2026-12-02'],
+  ['/resources/', '2026-12-11'],
   ['/resources/football-ticketing-website-design/', '2026-11-29'],
   ['/resources/regional-launch-checklist/', '2026-11-22'],
   ['/resources/game-hud-handoff/', '2026-11-22'],
@@ -147,14 +146,13 @@ const contentUpdates = new Map([
   ['/services/go-to-market/', '2026-11-22'],
   ['/resources/website-enquiry-handoff/', '2026-11-21'],
   ['/resources/animated-explainer-brief/', '2026-11-21'],
-  ['/resources/choose-first-workflow-automation/', '2026-11-21'],
+  ['/resources/choose-first-workflow-automation/', '2026-12-11'],
 ]);
 export const sitemap = entries => {
   const urls = entries.map(({path, kind, articleModified, articleDate}) => {
-    // Use the editorial date when a guide has no separately recorded change.
-    // A code change or rebuild alone is not a material page edit.
-    const date = contentUpdates.get(path) ??
-      (kind === 'resource-article' ? (articleModified ?? articleDate) : undefined);
+    // A guide's explicit editorial revision takes precedence over the older sitemap date.
+    const date = articleModified ?? contentUpdates.get(path) ??
+      (kind === 'resource-article' ? articleDate : undefined);
     const lastmod = date ? `<lastmod>${date}</lastmod>` : '';
     return `  <url><loc>${origin + path}</loc>${lastmod}</url>`;
   });

@@ -42,6 +42,7 @@ export function OfferingPage({index,ready}:{index:number;ready:boolean}) {
         {isWebsiteDesign && <a className="text-link redesign-brief-related" href="#website-redesign-brief">Get the website redesign brief <ArrowUpRight size={19} aria-hidden="true"/></a>}
         {item.slug === 'go-to-market' && <a className="text-link redesign-brief-related" href="/resources/regional-launch-checklist/">Get the product launch checklist <ArrowUpRight size={19} aria-hidden="true"/></a>}
         {item.slug === 'go-to-market' && <a className="text-link redesign-brief-related" href="/resources/gtm-engineering-sales-sequences/">How GTM engineering connects your CRM and sales sequences <ArrowUpRight size={19} aria-hidden="true"/></a>}
+        {item.slug === '3d-explainer-videos' && <a className="text-link redesign-brief-related" href="/resources/2d-vs-3d-explainer-videos/">Compare 2D, 3D and hybrid explainer videos <ArrowUpRight size={19} aria-hidden="true"/></a>}
         {item.slug === 'wordpress-webflow' && <a className="text-link redesign-brief-related" href={projectLink(websiteRedesignBriefPath)}>Plan your redesign and URL migration <ArrowUpRight size={19} aria-hidden="true"/></a>}
       </div>
       <div className="offering-scope-grid">{item.scope.map((scope,i)=><m.div key={scope} whileHover={enabled?{y:-5}:undefined} transition={{type:'spring',stiffness:160,damping:21}}><span>0{i+1}<Icon size={26} weight="light"/></span><h3><AnimatedWords text={scope}/></h3></m.div>)}</div>

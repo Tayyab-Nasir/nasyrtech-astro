@@ -7,7 +7,7 @@ const projectLink = linkFromPage(Astro.url.pathname);
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a><span>/</span><a href="/resources/">Resources</a><span>/</span><span aria-current="page">Game HUD handoff checklist</span>
       </nav>
-      <p class="resource-kicker">Guide · Game UI/UX · <time dateTime="2026-11-22">November 22, 2026</time></p>
+      <p class="resource-kicker">Guide · Game UI/UX · Updated <time datetime="2026-12-21">December 21, 2026</time></p>
       <h1>Game HUD design handoff checklist</h1>
       <p class="resource-intro">Give developers the states, input rules and device checks they need to build a HUD for touch and controller.</p>
       <p class="resource-byline">By NasyrTech</p>
@@ -31,9 +31,18 @@ const projectLink = linkFromPage(Astro.url.pathname);
       <p>Write down which gameplay event enters or exits each state. Ask who owns that event in the engine and how the interface receives it. If a late completion arrives after cancellation, agree which event wins before two components implement competing rules.</p>
       <h2>Specify what changes when the input changes</h2>
       <p>Draw both the touch layout and the controller layout. Place touch controls where they remain usable without covering important gameplay. If the player switches to a controller during a scan, update the cancel prompt and keep the scan running. Treat a held button at the moment of the switch as held. Require a fresh press before it activates a newly available action.</p>
-      <p>For HUD panels that take controller focus, such as the map, show where focus starts, what each direction selects and where it returns when the panel closes. Make the focused target visually distinct. Test switching back to touch while a panel is open. <a href="https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/112">Xbox Accessibility Guideline on UI navigation</a></p>
+      <p>For HUD panels that take controller focus, such as the map, show where focus starts, what each direction selects and where it returns when the panel closes. Make the focused target visually distinct. Test switching back to touch while a panel is open. <a href="https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-112-ui-navigation">Xbox Accessibility Guideline on UI navigation</a></p>
+      <h2 id="unity-hud-handoff-reference">A C# handoff reference for a Unity HUD pilot</h2>
+      <p>Hand off touch and controller HUD designs with the same gameplay state rules and separate input prompts. In the scanner example, changing controls swaps the prompt and preserves progress. Leaving range interrupts the scan. Returning to range enables a new attempt, and a late event from the old scan cannot reveal the route.</p>
+      <p><a href="/downloads/ScanHud.cs.txt" download="ScanHud.cs">Download the scanner state reference (C#)</a> and read it alongside the state matrix. The reference covers one player and one marker. It runs as standalone C# and leaves input bindings, focus, timers and rendering to your game.</p>
+      <p>With Unity’s Input System, the input-change callback can refresh the displayed prompt from the current binding. Keep the active scan on the gameplay side. Gate the next action on a fresh press in the input adapter. <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.PlayerInput.html#UnityEngine_InputSystem_PlayerInput_onControlsChanged">Unity PlayerInput documentation</a></p>
+      <ol>
+        <li><strong>Switch input at 40%.</strong> The player sees the controller prompt and still has 40% scan progress.</li>
+        <li><strong>Leave range and retry.</strong> The HUD shows an interruption. Return to range and start a new scan. A completion from the interrupted attempt cannot clear the new scan or reveal the route.</li>
+        <li><strong>Finish the new scan.</strong> The route shows on the map after the confirmation clears. Repeat Back and focus return with the actual devices in the first playable build.</li>
+      </ol>
       <h2>Make important feedback visible under pressure</h2>
-      <p>Give a scan interruption a short message and a distinctive symbol. An optional sound can reinforce it. Test the same moment with the sound off and the artwork at its brightest. On supported devices, preview the smallest layout, display safe areas, larger text and a long translation. The action, status and recovery instructions should stay legible in the scene itself. <a href="https://learn.microsoft.com/en-us/xbox/accessibility/guidelines">Xbox Accessibility Guidelines</a></p>
+      <p>Give a scan interruption a short message and a distinctive symbol. An optional sound can reinforce it. Test the same moment with the sound off and the artwork at its brightest. On supported devices, preview the smallest layout, display safe areas, larger text and a long translation. The action, status and recovery instructions should stay legible in the scene itself. <a href="https://docs.xbox.com/build/game-principles/accessibility/xbox-accessibility-guidelines">Xbox Accessibility Guidelines</a></p>
       <h2>Put acceptance checks beside the Figma frames</h2>
       <p>Share a versioned Figma link, named component variants, icon exports, typography and spacing values, localization strings, and examples of transitions. Include a matrix row for each state, with entry and exit events, visible feedback, supported actions and a measurable result. Agree on who signs off after the check runs in the engine.</p>
       <p>One useful check starts on touch. Begin scanning, connect a controller, then move out of range. Pass when progress survives the input switch, the controller prompt reflects the active binding, the interruption explains the cause, and the scanner returns to Ready after the player moves back in range.</p>
